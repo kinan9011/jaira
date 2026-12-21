@@ -2,7 +2,7 @@
 id: 01MADABJG17PNVFERXMRFZBPD2
 title: TUI delete removes a ticket that others still reference
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 goal: "Deleting in the TUI refuses a referenced ticket, as CLI and web do"
 context: |-
@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-21T23:20:04Z
+updated-at: 2026-12-21T23:20:05Z
 assignee: Kinan
 updated-by: Kinan
 ---
