@@ -1,0 +1,39 @@
+---
+id: 01MADABG882W8ZPV9G7W7QZGSR
+title: Web board stays on Loading after a broken repo is fixed
+status: backlog
+ready: false
+creator: Kinan
+goal: "The selected repo shows its board again once it can be opened, without pressing r"
+context: |-
+  Selected repo fails to open, then gets fixed: the page stays on Loading with the old boardError until r or a ticket change.
+  core/web/ui/src/shared/lib/live.ts:195-203: a 'repos' event only reloads the list; reconcile() returns early for an unchanged repo and board.
+  Found by the bug hunt on YWGZM3, older than it (b4f9e80b). Reproduced with a script: only /api/repos is fetched.
+definition-of-done: "A repos event for a selected repo that had a boardError refetches its board, with a test in live.test.ts"
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MA7AC9XJVA2EWBB890YWGZM3
+commits: []
+created-at: 2026-12-21T22:08:03Z
+updated-at: 2026-12-21T22:08:03Z
+---
+
+# Web board stays on Loading after a broken repo is fixed
+
+## Definition of Done
+
+- [ ] A repos event for a selected repo that had a boardError refetches its board, with a test in live.test.ts
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
