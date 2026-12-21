@@ -19,7 +19,9 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-21T17:04:39Z
+updated-at: 2026-12-21T23:19:42Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # Web board: ticket address match, board without repo, keys while panel focused
