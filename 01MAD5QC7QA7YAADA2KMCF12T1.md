@@ -21,7 +21,9 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-21T20:47:10Z
+updated-at: 2026-12-21T23:19:50Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
