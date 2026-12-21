@@ -2,7 +2,7 @@
 id: 01MADABG882W8ZPV9G7W7QZGSR
 title: Web board stays on Loading after a broken repo is fixed
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 goal: "The selected repo shows its board again once it can be opened, without pressing r"
 context: |-
@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-21T23:19:59Z
+updated-at: 2026-12-21T23:20:01Z
 assignee: Kinan
 updated-by: Kinan
 ---
