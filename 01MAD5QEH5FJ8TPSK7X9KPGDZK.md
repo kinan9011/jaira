@@ -20,7 +20,9 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-21T20:47:12Z
+updated-at: 2026-12-21T23:19:55Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # lane remove leaves a lane file not named <id>.md
