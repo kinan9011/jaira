@@ -2,7 +2,7 @@
 id: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 title: "lane remove leaves a lane file not named <id>.md"
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 goal: "Removing a lane removes its file whatever the file is named, so the lane does not come back on the next load."
 context: |-
@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-21T23:19:55Z
+updated-at: 2026-12-21T23:19:56Z
 assignee: Kinan
 updated-by: Kinan
 ---
