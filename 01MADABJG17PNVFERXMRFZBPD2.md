@@ -17,7 +17,9 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-21T22:08:06Z
+updated-at: 2026-12-21T23:20:04Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # TUI delete removes a ticket that others still reference
