@@ -17,7 +17,9 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-21T22:08:03Z
+updated-at: 2026-12-21T23:19:59Z
+assignee: Kinan
+updated-by: Kinan
 ---
 
 # Web board stays on Loading after a broken repo is fixed
