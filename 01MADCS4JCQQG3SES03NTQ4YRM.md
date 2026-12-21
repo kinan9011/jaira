@@ -1,0 +1,42 @@
+---
+id: 01MADCS4JCQQG3SES03NTQ4YRM
+title: "Web: a milestone change that cannot be queued for the remote is reported as saved"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "When a milestone change made in the web board will not reach the other clones, the page says so."
+context: |-
+  Putting a ticket into a milestone in the web board can look saved although teammates never get it.
+  The change is written to the local file. If queueing it for the remote fails, the answer is still 200 without push_error, so the page shows no 'not pushed yet'.
+  Where: internal/cli/web_write.go:181. A comment there says the push reports the failure; it does not: publishUnsent (core/refsync/refsync.go:610) skips a milestone that already has a ref. The change goes out only with a later write of the same milestone.
+  Older than 7VBM68 (commit 56b37844). Found by its bug hunt on 2026-12-21 by reading; it was not run. First step: reproduce it with a queue that cannot be written.
+definition-of-done: "A milestone change whose queueing fails answers with push_error, and the panel shows it; a Go test makes the queueing fail"
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MA7AC5ZATBSKW5YFWB7VBM68
+commits: []
+created-at: 2026-12-21T22:50:27Z
+updated-at: 2026-12-21T22:50:27Z
+---
+
+# Web: a milestone change that cannot be queued for the remote is reported as saved
+
+## Definition of Done
+
+- [ ] A milestone change whose queueing fails answers with push_error, and the panel shows it; a Go test makes the queueing fail
+- [ ] The queued-later path is checked: the change reaches a second clone without another write to that milestone, or the message says what to do
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
