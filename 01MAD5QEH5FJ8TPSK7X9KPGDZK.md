@@ -1,0 +1,44 @@
+---
+id: 01MAD5QEH5FJ8TPSK7X9KPGDZK
+title: "lane remove leaves a lane file not named <id>.md"
+status: backlog
+ready: false
+creator: Kinan
+goal: "Removing a lane removes its file whatever the file is named, so the lane does not come back on the next load."
+context: |-
+  What is wrong: core/lane/order.go:393 removes a lane by deleting <id>.md only.
+  A lane whose file has another name (the id in its frontmatter differs from the file name) keeps its file after 'remove'. The lane is taken out of the order, but the file stays in .jaira/lanes/.
+  Not checked yet: whether the left-over file brings the lane back on the next load or only leaves litter.
+  Older than the web work: the bug hunt on 095710 (web settings and lane editor) found it 2026-12-21 and marked it pre-existing. The web lane editor, the TUI and the CLI all call this same code, so one fix covers all three.
+  Fix direction: find the file that holds the lane (lane.Load knows the path) and delete that file, not <id>.md.
+definition-of-done: "remove deletes the file that actually holds the lane, also when it is not named <id>.md; test in core/lane"
+tags:
+  - cli
+  - tui
+blocked-by: []
+related: []
+follows: 01MA7ACNACBM7N415J29095710
+commits: []
+created-at: 2026-12-21T20:47:12Z
+updated-at: 2026-12-21T20:47:12Z
+---
+
+# lane remove leaves a lane file not named <id>.md
+
+## Definition of Done
+
+- [ ] remove deletes the file that actually holds the lane, also when it is not named <id>.md; test in core/lane
+- [ ] after remove, the lane does not appear in 'jaira lanes' or on the board; test
+- [ ] go test ./... -race green; release note line in core/release/notes/<ID>.md if the behaviour visible to users changes
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
