@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:26:36Z
+updated-at: 2026-12-22T08:32:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -32,6 +32,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: none. The fix removed the only duplicate (hand-made gates in the settings browser test) and the only cast; no caller or helper is left unused.
+test-verdict: "pass: npm test 462/462, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 72/72 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-3 verified in tree and tests: all five writes and activatePlus covered; notice clearing on a switch has no committed test, checked with a scratch browser test (Chromium, passed); server code unchanged"
 ---
 
 # Web roadmap page shows the previous repo's milestones after a late write answer
