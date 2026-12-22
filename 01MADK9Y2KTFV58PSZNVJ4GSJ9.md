@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:24:22Z
+updated-at: 2026-12-22T12:24:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -172,3 +172,4 @@ Which kind of loop: it converges. The findings get rarer in use and smaller (one
 Yes or no:
 1. (Recommended) Yes, one more round: two conditions (CheckFresh treats a queued delete as 'no write waiting'; a ticket write that replaces a delete keeps its own lease). Already tried: 12 variants, the 57-case sweep, core/refsync, core/outbox and core/edit green. With it a table test over every pair of queued entry and new entry, so the spot is closed as a whole. If critique finds something there again, I stop for good.
 2. No: accept it as a known limit, note it for signoff, go on to the review.
+- **2026-12-22 12:24 · Kinan** — TEAMLEAD DECISION 2026-12-22: one more repair round, yes. It is a loss of a teammate's text that this branch introduced and the repair is tried. Part of the round: a table test over every pair of queued entry and new entry (write, delete, move off the board; same and different updated-by; same second and later), and one comment at that spot stating which lease wins. Critique reads the table for missing rows. If it then finds another loss there that this branch introduced: stop, ask the teamlead with the option to take the last repair out; a loss already on 6517b0ef becomes a follow-up.
