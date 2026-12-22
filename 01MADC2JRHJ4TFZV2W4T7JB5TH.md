@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:09:36Z
+updated-at: 2026-12-22T08:09:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:49Z
@@ -44,7 +44,7 @@ claimed-at: 2026-12-22T07:25:49Z
 
 - [x] Start after CF12T1 is committed: core/web/ui/src/shared/lib/shown.ts (createShown) is the only repo check this ticket uses; the counter in step 6 is about dialogs, not repos. If createShown does not fit, change shown.ts and its test, not the page
 - [x] Browser tests in core/web/ui/e2e/move.e2e.ts (red), beside the CF12T1 one and with its repoTwo(), a milestone placed in each repo: 'Next colour' stalled in repo one, switch, let through: repo two's milestone stays and repo one's never shows; the same with a refusal: no notice; a [+] whose GET roadmap/connectable is stalled, answered and refused: no dialog and no notice on repo two
-- [ ] Browser test (red) for the writes with a dialog, as one table over create, edit, connect and remove: send, stall, switch by browser back/forward: the dialog closes; let through: nothing on repo two changes. One case more for repo one, two, one: a dialog opened after coming back stays open with its text when the old answer arrives
+- [x] Browser test (red) for the writes with a dialog, as one table over create, edit, connect and remove: send, stall, switch by browser back/forward: the dialog closes; let through: nothing on repo two changes. One case more for repo one, two, one: a dialog opened after coming back stays open with its text when the old answer arrives
 - [ ] RoadmapPage.svelte: replace reading, reload() and the body of write() by createShown(fetchRoadmap, ...). Its state callback calls take(d) for data, sets data to null for none, and sets loadError. The effect on refresh and repo calls shown.load(repo). write() sets notice from push_error only when the answer is not null
 - [ ] RoadmapPage.svelte: an effect on repo alone, placed before the reading one, resets sel to { kind: 'bubble', id: '' }, detail, notice and calls close(), so no dialog, drawer or notice of the previous repo stays
 - [ ] RoadmapPage.svelte: one counter 'turn', raised by close(), openEdit(), askRemove() and the start of activatePlus(). activatePlus() returns after its await, in both the answer and the error path, when turn moved. submit(), pick() and remove() take turn before the write and set sel, dialogError or close() only when it is unchanged. The n key needs no change: it opens the form only at stage 'choose'
