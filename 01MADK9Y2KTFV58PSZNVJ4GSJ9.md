@@ -23,10 +23,10 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:24:43Z
+updated-at: 2026-12-22T12:40:05Z
 updated-by: Kinan
-claimed-by: DZQ75T-3987898
-claimed-at: 2026-12-22T12:14:44Z
+claimed-by: DZQ75T-702581
+claimed-at: 2026-12-22T12:40:05Z
 question: ""
 outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by; an unknown base is refused without a push, and a delete over such an entry keeps its own lease; the merge compares which copy is newer by whole second."
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
