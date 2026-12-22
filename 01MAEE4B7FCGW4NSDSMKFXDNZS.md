@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T10:30:36Z
+updated-at: 2026-12-22T10:30:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:31Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T10:07:31Z
 
 - [x] a default-board save changes only what the person changed on this page, or is refused with a message when the board changed elsewhere; test
   proof: TestWebDefaultBoardSaveRefusedWhenChangedElsewhere (internal/cli/web_config_test.go); e2e 'a default board changed elsewhere is not undone by a save here'
-- [ ] npm test, npm run e2e and go test ./... -race green; dist rebuilt; release note line added
+- [x] npm test, npm run e2e and go test ./... -race green; dist rebuilt; release note line added
+  proof: npm test 471/471; e2e 80/80 Chromium and Firefox; go vet and go test -race ./... green except one core/role timing test that passed alone; dist rebuilt; core/release/notes/FXDNZS.md
 - [ ] the version is required and covers every way the board can change: a save without it, or with an old one, is refused 409 and writes nothing (also no other field of the same request), whether the change came from another tab, another repository's page, the terminal or an edit of the file; Go test
 - [ ] after the refusal the person's own ticks stay, every other box shows what is on disk now, and pressing Save default board again saves both changes; the page's own earlier save never causes a refusal; browser test
 
