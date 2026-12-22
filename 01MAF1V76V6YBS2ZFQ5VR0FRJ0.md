@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:04:41Z
+updated-at: 2026-12-22T15:04:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:13Z
@@ -41,6 +41,13 @@ review-gaps: |-
   note: elsewhere: SBS7R9 - a long line at the bottom of the terminal board can run two characters past the edge
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD 1-3; by hand, board, logbook, archive and reject, each ours and theirs: the printed commands exit 0 and a second clone has the chosen text; web PATCH answers 200 with the same line in push_error"
 hunt-verdict: "pass: bughunt done at 49807f82, 1 change edge accepted (a rejection's kind and duplicate target are lost by the printed commands), 0 pre-existing"
+review-verdict: "accept: all three definition-of-done items are met; one half sentence goes back once as fix-now together with J4GSJ9"
+review-round: 2
+review-verdict-gaps: |-
+  note: edge: fix-now: a ticket rejected as obsolete or as a duplicate comes back as plain wontfix, without the link to the original, when a person types the printed commands: restore takes the rejection off and the text asks to note only the reason. The dispatcher decided that this is fixed as soon as the review sends anything back, which J4GSJ9 does. Fix: "note the reason and kind first" in core/refsync/ticketmerge.go TicketLine and in core/release/notes/R0FRJ0.md, same commit
+  note: limit: the message cannot know how a ticket was filed, so it names all three ways and the person picks
+  note: limit: the message for a filed ticket is long, one line of about 500 characters
+  note: elsewhere: SBS7R9 - a long line at the bottom of the terminal board can run two characters past the edge
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
