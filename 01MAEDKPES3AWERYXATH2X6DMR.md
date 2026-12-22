@@ -19,13 +19,14 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:48:32Z
+updated-at: 2026-12-22T09:48:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
 outcome-what: "OverrideOf in core/selfupdate reads the address with url.Parse. Plain http is accepted only for localhost, 127.0.0.1 or ::1 without a user part."
 outcome-why: "http://localhost:80@evil.example.com was accepted and the upgrade went in cleartext to the remote host."
 outcome-resolves: "Every refused form of the definition of done is in one table test, https stays accepted, and the market address goes through the same function."
+review-summary: none
 ---
 
 # Release override accepts a remote host disguised as loopback
