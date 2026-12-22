@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:57:23Z
+updated-at: 2026-12-22T07:57:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-515273
 claimed-at: 2026-12-22T07:57:17Z
@@ -77,3 +77,4 @@ Tried on a scratch copy of live.ts together with the 7QZGSR and 8HWPKK changes: 
 - **2026-12-22 07:43 · Kinan** — critique: no finding. Read live.ts together with 7QZGSR and 8HWPKK. Stands on the note of 07:29: the double read at start is accepted, reading only after onopen was rejected.
 - **2026-12-22 07:48 · Kinan** — hunt report: 0 findings (0 change) | modules read whole: live.ts and its test, plus what each change touches; not read as a diff. Not run: unit, Go and e2e suites (asked not to); no browser. A vite build into a scratch dir matches the committed dist; minified bundles not read by eye; deleted old bundle names are listed but no longer exist. A 20000-seed fuzz of createLive (break, repair, stream drop, pause, repo switch) converged every time.
 - **2026-12-22 07:48 · Kinan** — bughunt: done at ec8db063 - 0 findings in 5 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/1KE1PC.md core/web/ui/dist/assets/index-D7yzpAm_.js core/web/ui/dist/index.html core/web/ui/src/shared/lib/live.test.ts core/web/ui/src/shared/lib/live.ts
+- **2026-12-22 07:57 · Kinan** — review: done at ec8db063
