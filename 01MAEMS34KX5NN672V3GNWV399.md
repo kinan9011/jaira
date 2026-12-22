@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:04:52Z
+updated-at: 2026-12-22T15:04:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-918677
 claimed-at: 2026-12-22T15:00:58Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-22T15:00:58Z
   proof: TestOverriddenHidesTheUserInfo, TestMarketOverriddenHidesTheUserInfo
 - [x] Errors hide it as well: a 401 from the mirror, a refused connection, --version '1%zz'; tested
   proof: TestOverrideErrorsHideThePassword (401, refused connection, --version 1%zz)
-- [ ] The mirror still receives the user name and password: a test server that asks for them is answered
+- [x] The mirror still receives the user name and password: a test server that asks for them is answered
+  proof: TestOverrideWarningsHideThePassword: privateMirror answers only with us3r:s3cr
 - [ ] Acceptance rule: hiding a harmless address is better than showing a secret
 
 ## Options
