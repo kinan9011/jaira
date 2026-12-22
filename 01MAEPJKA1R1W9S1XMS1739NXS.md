@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:46:11Z
+updated-at: 2026-12-22T15:46:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -75,3 +75,4 @@ Test in core/web/ui/e2e/move.e2e.ts, after "a save that lands late keeps the ref
 Then rebuild dist, npm test, e2e. No change to the release note.
 - **2026-12-22 15:37 · Kinan** — critique round 2: the blocker is closed by 34333462. sent and told are counted under repo and row, the key is read when the save is sent, errors stays by row, and the new browser test walks the reported path. Read by eye, browser test not run here. Nothing new opened.
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:110-129 - class: the page-wide 'Saved' is not taken back by a newer refusal; example: change a row twice, the first save answers ok, the second is refused: 'Saved' stands beside the error under the row. ran: read (base 265ff936 had the same)
+- **2026-12-22 15:46 · Kinan** — hunt report: 1 finding, pre-existing | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
