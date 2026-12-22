@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:33Z
+updated-at: 2026-12-22T15:13:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -42,7 +42,8 @@ claimed-at: 2026-12-22T14:42:23Z
   proof: TestSectionsOfHeadings 'subheading naming nothing', 'subheading opens definition of done', 'subheading opens after done'
 - [x] No section that is found today is lost: '(extended)' and ', as agreed with ...' behind the name, dash and underscore, any case, indented, CRLF, the German names, '## Implementation plan' beside the other sections, a glued '#Definition of Done'; tested. A ticket title that contains plan, steps or nach der Abnahme swallows no section below it; tested
   proof: TestSectionsOfHeadings 'extended', 'agreed with', 'dash', 'underscore', 'any case', 'indented', 'crlf', 'german', 'implementation plan', 'glued definition of done', 'title with ...'
-- [ ] Every reader and writer uses the same walk: ParseX, SetItemState, SetItemProof, SetItemText, AddItem, StripChecklistSections; the test that compares them covers every body of the table
+- [x] Every reader and writer uses the same walk: ParseX, SetItemState, SetItemProof, SetItemText, AddItem, StripChecklistSections; the test that compares them covers every body of the table
+  proof: TestCheckboxReadersAndWritersAgree; walk in core/ticket/sections.go scanSections
 - [ ] The tickets of this repository give the same items and proofs before and after the change
 - [ ] Acceptance rule: counting one checkbox too many is better than missing one, and a Definition of Done or After done section is never lost
 - [ ] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
