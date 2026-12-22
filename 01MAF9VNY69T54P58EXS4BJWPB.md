@@ -1,7 +1,7 @@
 ---
 id: 01MAF9VNY69T54P58EXS4BJWPB
 title: "Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:04:59Z
+updated-at: 2026-12-22T17:05:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
-outcome-what: "The web board's new-ticket form now offers a Discard button when its ticket was deleted elsewhere (read 404) or is off the board (read answers filed_away: archived, rejected, logbook). The text stays until Discard is pressed; Discard sends no request and offers no Undo. Page only, no Go change."
+outcome-what: "The web board's new-ticket form offers a Discard button when its ticket was deleted elsewhere or is off the board (read answers filed_away: archived, rejected, logbook). A 404 counts as deleted only when the board of that repository reads and its warnings name no file of that ticket, so an unreadable file or an unknown repository shows no Discard. Page only, no Go change."
 outcome-why: "The form could never be saved or left, so no further new ticket could be created without a reload that threw the typed text away."
-outcome-resolves: "Items 1-7 ticked with tests: npm test 494/0, random test 400000 runs, npm run e2e 142/0 in Chromium and Firefox. Checked: concurrency (Discard is queued behind a running save, drops only its own draft), error paths (no status/409/500/503 show no Discard; unknown repository told apart by GET /api/repos, a failing /api/repos counts as that failure), unusual input (cleared field, restored ticket), permissions (no new input from outside is trusted beyond the server's own status and filed_away)."
+outcome-resolves: "Items 1-7 ticked with tests: npm test 494/0, random test 400000 runs, npm run e2e 143/0 in Chromium and Firefox. Critique round 1 findings 1-3 fixed."
 review-summary: |-
   1. MUST (item 5 not met): core/web/ui/src/features/create-ticket/model/draft.svelte.ts:24 takes every 404 of a known repository for a deletion. A ticket file that is still there but cannot be parsed (git conflict markers in the frontmatter, an emptied file) also reads as 404, so the form would say "deleted elsewhere" and offer Discard. Reproduced against the built server. The page can tell without a Go change: replace the GET /api/repos check by one GET /api/repos/<repo>/board. It answers 404 itself for an unknown repository, and its warnings name "<ticket id>-...md" for an unreadable file and nothing for a deleted one. Any failure of that board read, or a warning that starts with the ticket id, is passed on without status 404 (show the warning as the reason); only what is left is deleted. Add a browser case with real conflict markers: no "deleted elsewhere", no Discard, text kept, and Save saves once the file is repaired; fit the unknown-repository mock to the new request.
   2. SHOULD, same edit: core/web/ui/src/features/create-ticket/model/draft.ts:103 look() nests two then-callbacks in part() in a catch, returns null and needs d.gone!. Flat shape: one try/catch around api.read, one assignment of d.gone (filed_away: off, 404: deleted, else undefined), then throw the GONE text, or "Not saved: name (reason)", or return the ticket. part() has no other caller left: inline it and delete it.
