@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:00:34Z
+updated-at: 2026-12-22T23:00:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -45,6 +45,7 @@ claimed-at: 2026-12-22T23:00:27Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [ ] web: delete features/create-ticket, New epic button and n open the epic form, remove lane + and title box
+- [ ] server: POST tickets needs follows; CreateEpic names jaira share when there is no remote
 
 ## Progress
 
