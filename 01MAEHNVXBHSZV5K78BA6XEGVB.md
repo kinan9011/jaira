@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:05:48Z
+updated-at: 2026-12-22T16:12:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -53,7 +53,7 @@ blocker-rule: "a body whose move to done was refused on 265ff936 passes now, or 
 - [x] Items below a subheading inside a section are counted in that section, also when the subheading names nothing ('### Backend'); a subheading that names Definition of Done or After done opens that section; tested
   proof: TestSectionsOfHeadings 'subheading naming nothing', 'subheading opens definition of done', 'subheading opens after done', 'notes subheading inside done', 'bare names as subheadings of done'
 - [x] No section that is found today is lost: '(extended)' and ', as agreed with ...' behind the name, dash and underscore, any case, indented, CRLF, the German names, '## Implementation plan' beside the other sections, a glued '#Definition of Done'; tested. A ticket title that contains plan, steps or nach der Abnahme swallows no section below it; tested
-  proof: TestSectionsOfHeadings 'extended', 'agreed with', 'dash', 'underscore', 'any case', 'indented', 'crlf', 'german', 'implementation plan', 'glued ...', 'title with ...'; TestOpenStepUnderAnUnusualPlanHeadingBlocks (core/gate/plan_test.go)
+  proof: TestSectionsOfHeadings 'extended', 'agreed with', 'dash', 'underscore', 'any case', 'indented', 'crlf', 'german', 'implementation plan', 'glued ...', 'title with ...'; TestAnOpenBoxBelowAPlanOrDoneLineAlwaysBlocks (core/gate/plan_test.go)
 - [x] Every reader and writer uses the same walk: ParseX, SetItemState, SetItemProof, SetItemText, AddItem, StripChecklistSections; the test that compares them covers every body of the table
   proof: TestCheckboxReadersAndWritersAgree; walk in core/ticket/sections.go scanSections
 - [x] The tickets of this repository give the same items and proofs before and after the change
