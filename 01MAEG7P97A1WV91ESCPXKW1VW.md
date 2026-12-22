@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:45:21Z
+updated-at: 2026-12-22T10:45:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
@@ -94,3 +94,4 @@ HKV7KM in the backlog describes the same fault as this ticket. It can be rejecte
 How to see it: open a ticket, n, type a title, ctrl+s, esc, then m and a lane. The follow-up moves, not the ticket on screen. Shown on 2026-12-22 with a throwaway test in a copy outside the worktree; with the one line added it passes.
 Test to add: after ctrl+s and esc the ticket on screen is also the one m moves.
 Checked and fine: the only callers of edit.Create are 'jaira create', the web and three places in the terminal board, and of the store create edit.Create and sync-tasks. The command and the web return on the error before they touch the ticket; web_write.go is unchanged. The change in core/ticket/store.go only checks before it writes, and a failing write leaves no file. A trial merge with feat/j4gsj9 (0c5e89cd) and with feat/0z7v07, written to no branch, has no conflict. In the copy the tests of core/ticket, core/edit and internal/tui and the create and sync tests of internal/cli pass.
+- **2026-12-22 10:45 · Kinan** — blockTags keeps its unread return value: it shares the table type with blockOutbox, whose path the sync test needs.
