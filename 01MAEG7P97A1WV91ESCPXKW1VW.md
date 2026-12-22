@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T11:02:11Z
+updated-at: 2026-12-22T14:25:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
@@ -128,3 +128,4 @@ Checked and fine: the only callers of edit.Create are 'jaira create', the web an
 - **2026-12-22 10:47 · Kinan** — bughunt: done at 84e39066 - 1 finding (0 change, 1 pre-existing), follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/create.go core/edit/latecreate_test.go core/release/notes/XKW1VW.md core/ticket/store.go internal/cli/latecreate_test.go internal/cli/sync.go internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/latecreate_test.go internal/tui/model.go internal/tui/signoff.go
 - **2026-12-22 11:01 · Kinan** — review: done at 84e39066
 - **2026-12-22 11:02 · Kinan** — report: fixed, reviewed and accepted on feat/2x6dmr, head 84e39066 | signoff, context unknown | open: nothing for this ticket; Kinan accepts it with the whole umbrella
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
