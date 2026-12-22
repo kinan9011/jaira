@@ -1,0 +1,45 @@
+---
+id: 01MAEGGC8TT2BMMZEA950T35J1
+title: "A 'proof:' line inside a progress note replaces the proof of a checklist item above it"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A checklist item shows the proof written under it, never a line out of a progress note."
+context: |-
+  A ticket body with '### Plan' typed inside '## Progress' shows the wrong proof for its item, and the real proof is shown nowhere in the web panel.
+  Body that shows it: '## Progress', '### Plan', '- [x] step', '  proof: real', then a note '- **2026-01-01 10:00 · Ada** — note' whose next line is 'proof: from the note'.
+  ParsePlanItems returns the item with proof 'from the note'.
+  Cause: checklistUnder in core/ticket/schema.go takes any later 'proof:' line in the section as the proof of the last item; a note's dated heading does not end the item. The rule dates from commit e7577d98 (August 2026).
+  The web panel (internal/cli/web_panel.go, 'rest') takes the notes out first and then the proof line, so 'proof: real' is lost there. Before commit 87684229 it was still shown as text.
+  Found in the critique of G3FG8F. None of the 341 markdown files under .jaira has such a body, so it is rare.
+definition-of-done: "For the body in the context, the Plan item has the proof 'real'; a Go test covers it"
+tags:
+  - web
+  - tui
+blocked-by: []
+related: []
+follows: 01MADBY55XVA8Y9HAR2WG3FG8F
+commits: []
+created-at: 2026-12-22T09:14:49Z
+updated-at: 2026-12-22T09:14:49Z
+---
+
+# A 'proof:' line inside a progress note replaces the proof of a checklist item above it
+
+## Definition of Done
+
+- [ ] For the body in the context, the Plan item has the proof 'real'; a Go test covers it
+- [ ] In the web panel 'proof: real' and the note's 'proof: from the note' each show exactly once
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
