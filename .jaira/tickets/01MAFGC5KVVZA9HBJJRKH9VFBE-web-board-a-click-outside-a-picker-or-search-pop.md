@@ -20,21 +20,33 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:51:42.001Z
+updated-at: 2026-12-22T19:04:35.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-2552611
-claimed-at: 2026-12-22T18:32:10Z
-outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; four browser tests; release note"
+claimed-by: DZQ75T-3105454
+claimed-at: 2026-12-22T19:02:48Z
+outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; browser tests, now also for the move dialog; release note"
 outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
-outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them"
-review-summary: none
-review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
-test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 unit tests, go vet and go test ./...; the new popup test fails on the build before the change"
-hunt-verdict: "fail: in Firefox a tap beside a popup also presses the button under it"
-round: 2
-back-from: testing
+outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them; the move dialog and roadmap form stay open"
+review-summary: "The search, tags, people, milestones, lane and key map popups now close when you click or tap in the dimmed page beside them. One small shared helper (core/web/ui/src/shared/lib/beside.ts) does it for all of them: it closes only when the press began outside the popup and the click also ended outside, so clicking the popup's own padding or dragging a text selection out of it keeps it open. It closes on the click, the last event of a tap, so Firefox has nothing left to hand to the button underneath. Closing takes the same path as Esc, so unapplied ticks are dropped. The move dialog and the roadmap form do not use the helper and stay open."
+review-gaps: "note: edge: fix-now: core/web/ui/e2e/move.e2e.ts has no test that the move dialog stays open on a click beside it (DoD 3); only the roadmap form has one. It does stay open: a throwaway test passed in Chromium and Firefox. Fix: in the test 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert that the note still holds the text."
+test-verdict: "pass: at e8bb4ea1, 148 e2e tests in Chromium and Firefox, one Chromium failure in the new popup test, a timing slip of the test, fixed at 30c85665 and then 16 of 16 green; 495 unit tests; go test core/web, core/release. All 150 e2e green in both browsers on feat/4535vt, which contains 30c85665"
+hunt-verdict: "pass: bughunt done at 30c85665, 0 change, 0 pre-existing; the round 1 blocker is gone"
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
+review-verdict: "accept: all four criteria hold in Chromium and Firefox, and no defect found in the touched modules; one missing test goes back as fix-now"
+review-round: 2
+review-verdict-gaps: "note: edge: fix-now: core/web/ui/e2e/move.e2e.ts has no test that the move dialog stays open on a click beside it (DoD 3); only the roadmap form has one. It does stay open: a throwaway test passed in Chromium and Firefox. Fix: in the test 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert that the note still holds the text."
+review-check: |-
+  1. In the worktree /home/rukawa/orca/workspaces/jaira/h9vfbe run: go run ./cmd/jaira web. The board opens in the browser.
+  2. Press t, tick a tag, then click the dimmed page beside the popup. The popup closes and the board is not filtered.
+  3. Press t again and click the empty edge inside the popup. It stays open. Press Esc.
+  4. Repeat the click beside with Ctrl+K (search), u (people), ? (key map), the Milestones button, and m on a focused card (lane picker). Each one closes.
+  5. Press Ctrl+K, type a word, and drag a text selection from the field out into the dimmed page. The search stays open.
+  6. Focus a card in todo, press m and pick Done. A dialog lists what is missing. Type into a field and click beside it. The dialog stays and keeps your text.
+  7. On the Roadmap page edit a milestone, type a goal and click beside the form. The form stays and keeps your text.
+  8. On a touchscreen, in Firefox if you can, open the search and tap beside it, right over the Theme button. The search closes and the theme does not change.
 ---
 
 # Web board: a click outside a picker or search popup does not close it
@@ -46,7 +58,7 @@ back-count: 1
 - [x] An outside click on a picker leaves the filter as it was, like Esc
   proof: same test: a tag ticked, then a click beside; the address holds no tag: filter
 - [x] The move dialog and the roadmap dialog still stay open on an outside click
-  proof: roadmap: e2e "a click beside the roadmap form keeps it and what was typed"; MoveDialog.svelte does not use closeBeside
+  proof: e2e "a click beside the roadmap form keeps it and what was typed" and "a retried note the server rejects keeps its field and text" (move dialog)
 - [x] A tap beside a popup closes it and presses nothing under it, in Firefox and Chromium
   proof: e2e "a tap beside a popup closes it and presses nothing under it"; fails in Firefox with closedby="any"
 
@@ -65,3 +77,7 @@ back-count: 1
 - **2026-12-22 18:50 · Kinan** — hunt report: 1 finding, 1 change (blocker), 0 pre-existing, noted on H9VFBE | read whole: the four dialog components, App.svelte, BoardPage.svelte, MoveDialog.svelte, shared/lib/keys.ts; e2e/move.e2e.ts only its diff and its setup/helpers | not checked: Safari, a real touchscreen, the generated dist bundle, the full e2e suite. LanePicker and TickPicker were not tapped through in Firefox touch over a live button; they are listed because they carry the same attribute
 - **2026-12-22 18:50 · Kinan** — bughunt: done at 311b9b4f - 1 findings (1 change, 0 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
 - **2026-12-22 18:51 · Kinan** — closedby="any" is out: Firefox hands the tap on to the button under it (Mozilla bug 2022750). src/shared/lib/beside.ts closes on click, the last event of a tap; works in every browser.
+- **2026-12-22 18:58 · Kinan** — hunt report: round 2, 0 findings; the round 1 blocker is gone at 30c85665: a tap beside search and lane picker over Claim writes nothing to disk, a tap beside all five popups over the theme button switches nothing, in Playwright Firefox and Chromium | read whole: shared/lib/beside.ts; read as a diff since 311b9b4f: the four dialog components, e2e/move.e2e.ts, the release note. Also ran, both browsers: padding clicks, drags in and out, right and middle click, Space and Enter in the dialogs, Esc | not checked: Safari, a real touchscreen, the generated dist bundle, the full e2e suite. The new tap test guards the Firefox fault only when run with JAIRA_E2E_BROWSER=firefox, since Chromium never had it. Scripts: /tmp/claude-1000/s/677358430457/scratchpad/hunt/r2.mjs and r2claim.mjs
+- **2026-12-22 18:58 · Kinan** — bughunt: done at 30c85665 - 0 findings (0 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/shared/lib/beside.ts core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
+- **2026-12-22 19:03 · Kinan** — review: done at 30c85665
+- **2026-12-22 19:03 · Kinan** — review: fix-now: core/web/ui/e2e/move.e2e.ts - no test that the move dialog stays open on a click beside it (DoD 3). Behaviour is right in Chromium and Firefox. In 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert the note still holds the text.
