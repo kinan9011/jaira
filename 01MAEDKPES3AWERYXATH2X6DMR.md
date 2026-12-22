@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:13:26Z
+updated-at: 2026-12-22T09:13:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-2556931
 claimed-at: 2026-12-22T09:12:27Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-22T09:12:27Z
 
 - [x] OverrideOf refuses a plain-http URL with userinfo or a non-loopback hostname; a table test covers localhost:80@host, 127.0.0.1@host, [::1] with a port and the plain loopback forms
   proof: core/selfupdate/override_test.go TestReleaseHostOverrideRefusesCleartextAndOddSchemes and ...HonoursHTTPSAndLoopback; core/selfupdate/selfupdate.go OverrideOf
-- [ ] every form that is not plainly loopback is refused, one table test over all of them: userinfo (also empty, and in front of a loopback host), backslash before @, localhost.evil.com, percent-encoded host, empty host, 'localhost.' with a trailing dot, 127.0.0.2, 0.0.0.0, an IPv6 zone, http:localhost without slashes
+- [x] every form that is not plainly loopback is refused, one table test over all of them: userinfo (also empty, and in front of a loopback host), backslash before @, localhost.evil.com, percent-encoded host, empty host, 'localhost.' with a trailing dot, 127.0.0.2, 0.0.0.0, an IPv6 zone, http:localhost without slashes
+  proof: TestReleaseHostOverrideRefusesCleartextAndOddSchemes lists every refused form
 - [ ] https stays accepted, also with user:password for a private mirror; https without a host is refused; an upper-case scheme counts as the same scheme
 - [ ] acceptance rule: refusing a strange but harmless loopback address is better than accepting one remote host over plain http
 
