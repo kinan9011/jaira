@@ -1,0 +1,45 @@
+---
+id: 01MAFGC5KVVZA9HBJJRKH9VFBE
+title: "Web board: a click outside a picker or search popup does not close it"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A click outside the search, people, tags, milestones, lane or key map popup of the web board closes it, as Esc does."
+context: |-
+  In 'jaira web', click Milestones, Tags or the search box at the top: a popup opens. A click beside it does nothing; only Esc, Cancel or the popup's own key closes it.
+  Cause: each popup is a native <dialog> opened with showModal(). A browser does not close such a dialog on an outside click unless it carries closedby="any", and none of them does.
+  Files: SearchDialog.svelte, TickPicker.svelte (people, tags, milestones), LanePicker.svelte, KeyMap.svelte under core/web/ui/src.
+  Support: Chrome 134, Firefox 141, Safari 27.3. Older browsers keep today's behaviour.
+  Left out on purpose: MoveDialog and the roadmap's dialog hold typed text or a confirmation, which a stray click would lose.
+  Found by Kinan while testing feat/web-board (PR 290) on 2026-12-22.
+definition-of-done: "A click outside the search, people, tags, milestones, lane and key map popups closes them, and a click inside does not"
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-22T18:31:46Z
+updated-at: 2026-12-22T18:31:46.001Z
+updated-by: Kinan
+---
+
+# Web board: a click outside a picker or search popup does not close it
+
+## Definition of Done
+
+- [ ] A click outside the search, people, tags, milestones, lane and key map popups closes them, and a click inside does not
+- [ ] An outside click on a picker leaves the filter as it was, like Esc
+- [ ] The move dialog and the roadmap dialog still stay open on an outside click
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
