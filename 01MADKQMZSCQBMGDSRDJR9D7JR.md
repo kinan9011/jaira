@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T09:48:46Z
+updated-at: 2026-12-22T09:48:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:42Z
@@ -30,6 +30,7 @@ claimed-at: 2026-12-22T09:26:42Z
 ## Definition of Done
 
 - [ ] A test with three writes in one second whose last restores an earlier state: exit 0 and the ref holds it
+- [ ] A write or pull that meets another process's send of the same ticket is neither refused as stale nor put back to the earlier state
 
 ## Options
 
