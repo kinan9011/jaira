@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:21:12Z
+updated-at: 2026-12-22T16:21:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -110,3 +110,4 @@ Replayed with the real shown.ts, 12 orders: the save answered away landed or ref
 Days and default-board row go through the same code; a switch has already emptied days and ticks, so the early return leaves nothing behind there. Math.max is needed: an older answer may arrive after a newer one.
 Left: a newest save refused while another repository is shown is told nowhere, the accepted limit in the planning note of 7SM3HX.
 - **2026-12-22 16:21 · Kinan** — review: walked by script against the real write() and shown.ts: every order of 2 and 3 saves of one row, landed or refused, with 0 to 4 repository switches anywhere, 13368 runs, 0 wrong; the same walk at adf71c7e finds the old blocker. Fresh dist build identical to the committed one, npm test 478/478, 12 focused settings tests green in Chromium and in Firefox. Full suites not rerun in this review.
+- **2026-12-22 16:21 · Kinan** — review: done at ece19097
