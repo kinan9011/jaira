@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:22:39Z
+updated-at: 2026-12-22T13:39:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -35,7 +35,7 @@ back-count: 1
 review-gaps: |-
   Round 1 folded msRecorder and recordLog into lateRecorder, dropped the untrue fallback of msDone, folded three send hooks and four copies of the send step into noted in shared/lib/push.ts, and brought spec lines 104 and 109 up to date. Round 2 at 65265fbc: all three made as asked, no export, import or index entry left over. Left: draft.svelte.ts of create-ticket uses the type Draft without importing it, older than this branch; Recorded.add beside note; Unqueued.svelte beside the loop in RoadmapPage.svelte; the not_queued text of a bulk move can name a ticket a later move of the batch queued.
   Round 3 at fd20f159: none to cut. Recorded.into replaces the three ifs that a refused move would have repeated; writeFailure takes the record as a parameter, which only the ticket writes fill.
-test-verdict: "fail: suites green, but the not-queued message names 'jaira resolve <H>', which only lists the field; --take-ours is what sends it (definition of done 2)"
+test-verdict: "pass: 14c52ae4, own clone: go vet ok, core/web ok, internal/cli ok on the second -race run (first run red in one timing subtest, see note), npm test 477/477, build leaves dist unchanged, e2e 120/120 Chromium and Firefox. By hand with a second clone: after an unqueued note, title and tag the new message followed word for word delivers all three; a refused single move with typed text and a broken queue answers 409 with not_queued, keeps text and lane, claims nothing when nothing was typed."
 hunt-verdict: "fail: bughunt done at 65265fbc, 1 change (not a blocker, rides along with the round testing starts), 1 pre-existing filed as 8YD0P2"
 ---
 
