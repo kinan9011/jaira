@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:38:47Z
+updated-at: 2026-12-22T08:38:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:46Z
@@ -123,3 +123,4 @@ Let stand, not blocking: (1) saving the same change again before the next fetch 
 - **2026-12-22 08:30 · Kinan** — testing: note: pre-existing, same subject, for the person (run on this head, scratch board): a later milestone write can undo an unqueued one before any fetch. Queue broken, remove A2 then remove A1: the file lists A2 again. Cause: the catch-up in core/milestone/write.go lockAndMigrate takes bytes equal to an older ref version for a stale copy (untouched by this branch). Both answers carried push_error, and the advised check after the next fetch still finds it. Seen too: two parallel healthy writes, one answered 'the remote was not reached; 1 change(s) wait to be sent'; both reached the second clone.
 - **2026-12-22 08:30 · Kinan** — testing: note: edge: hunter's two 'change: blocker' notes counted as not blocking. (1) notices.ts clearing the warning on a later clean write is the known limit accepted in pre-process (07:30) and by critique; the answer to the write itself shows it. (2) Several milestones in one write naming only the first: the page sends one name per click; 'make it again' redoes the whole request, so following it recovers all. Fix if wanted: join the names in EditAll/saveAll. The pre-existing EditFields note stays for the person.
 - **2026-12-22 08:38 · Kinan** — review: judged the two contested hunt findings. (1) Notice cleared by a later write: not a blocker, criterion 1 (answer carries push_error, panel shows it) holds; but it is wider than the hunt said, a second pick on the same ticket is enough. Follow-up for both pages: needs a rule for when the warning ends, and RoadmapPage.svelte belongs to feat/cf12t1. (2) Several milestones in one write, first named only: note. Repeating the whole action restores all; also reachable from the page by unplacing a milestone with successors. No ticket filed: the lane prompt leaves that to the person.
+- **2026-12-22 08:38 · Kinan** — review: done at 84beab9c
