@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:41:40.001Z
+updated-at: 2026-12-22T18:41:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -28,6 +28,7 @@ outcome-what: "Four popups (search, people/tags/milestones picker, lane picker, 
 outcome-why: "A modal <dialog> ignores outside clicks unless closedby=\"any\" is set"
 outcome-resolves: "A click beside those popups closes them through the same onclose path as Esc, so nothing is applied"
 review-summary: none
+review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
 ---
 
 # Web board: a click outside a picker or search popup does not close it
