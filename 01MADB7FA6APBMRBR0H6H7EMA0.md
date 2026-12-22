@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:27:51Z
+updated-at: 2026-12-22T10:27:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -43,8 +43,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
 
 - [x] After a failed save of a follow-up nothing the person typed is lost without a word: every field is on the ticket after the next save, or the draft stays open and says what was not written; test that makes the save fail once
   proof: internal/tui/followup_retry_test.go TestFollowUpSaveThatFailsKeepsTheDraft and TestFollowUpIsSavedInOneWrite
-- [ ] after a failed save, closing the message leads back to the draft in the editor, with everything typed still there; driven by real key presses in the test
-  proof: followup_retry_test.go failedSave presses esc and lands in the editor with the typed goal
+- [x] after a failed save, closing the message leads back to the draft in the editor, with everything typed still there; driven by real key presses in the test
+  proof: TestFollowUpSaveThatFailsKeepsTheDraft presses esc and finds the editor with what was typed
 - [-] the message after a failed second write names the ticket that already exists and says that its last changes are not written yet
   proof: there is no second write any more; XKW1VW covers a create that fails after the file exists
 - [-] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
