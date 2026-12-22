@@ -1,7 +1,7 @@
 ---
 id: 01MADC3SHJ0B1N4MXPQRHFZQ85
 title: sync-tasks and move --executed-by still store line breaks that split a row in jaira list
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,9 +20,13 @@ tags:
 blocked-by: []
 related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
-commits: []
+commits:
+  - 31e3fd6186969d66beaa84aedfaec2a87c44f503
+  - 7512597a170a1370736b7916988bb3f5884f947b
+  - a61456ca6d5f30c7646c8982bfcb1355aa25eaf8
+  - 0536ad042839920c1a59ce0832c2dd915c7be292
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T14:25:09Z
+updated-at: 2026-12-22T14:25:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
