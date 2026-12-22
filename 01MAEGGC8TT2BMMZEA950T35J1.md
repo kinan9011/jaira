@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T14:51:16Z
+updated-at: 2026-12-22T15:21:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:32Z
@@ -47,7 +47,7 @@ claimed-at: 2026-12-22T14:42:32Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Needs 6XEGVB (checklistUnder and StripChecklistSections on sectionScan); do that ticket first
+- [x] Needs 6XEGVB (checklistUnder and StripChecklistSections on sectionScan); do that ticket first
 - [ ] Failing test core/ticket/proof_test.go TestProofInANoteIsNotTheItemsProof: the body of the context, plus the rows of the definition of done; compares ParsePlanItems and StripChecklistSections
 - [ ] core/ticket/schema.go checklistUnder: a line that matches noteStart (body.go, on the untrimmed line, as Notes reads it) ends the item above it, at the same place where a heading ends it since 6XEGVB. A proof line after it belongs to no item until the next checkbox
 - [ ] core/ticket/bodyview.go StripChecklistSections, first pass: the same condition, so 'proof: from the note' is not marked as drawn and stays as text in the terminal detail view, which does not take the notes out
