@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:31:15Z
+updated-at: 2026-12-22T07:31:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T07:25:39Z
 
 - [x] tests first in core/web/ui/src/shared/lib/live.test.ts: turn 'the very first open does not reload; a browser-side reconnect does' into 'every open rereads'; add: a change between the first board answer and onopen is shown; onopen before the /api/repos answer gives exactly one board read; onopen while paused loads nothing, resume reloads once
 - [x] live.ts connect(): onopen always calls reloadAll(), or sets dirty while paused; delete the variable 'dropped' and its line in onerror; fix the rule list in the file header (every open rereads, the first one too)
-- [ ] keep start() as it is: connect() first, then reloadAll() at once; do not make the first read wait for the stream
+- [x] keep start() as it is: connect() first, then reloadAll() at once; do not make the first read wait for the stream
 - [ ] write core/release/notes/1KE1PC.md, one line starting '- '
 - [ ] in core/web/ui: npm test, npm run build; commit src, core/web/ui/dist, the note and the ticket file together as fix(1KE1PC); no browser test needed
 
