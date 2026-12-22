@@ -20,14 +20,14 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T13:53:22Z
+updated-at: 2026-12-22T13:59:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
 outcome-what: A default-board save now names the version it read (hash of what is on plus warnings) and is refused 409 when the board changed; check and write are under a lock file; the Save button is disabled while its own save is out.
 outcome-why: "The whole selection was saved unchecked, so it silently undid a lane or option changed elsewhere since the page was read."
 outcome-resolves: "A stale or missing version writes nothing and shows a message; ticks stay, other boxes show the disk, a second press saves both. Checked: concurrency (lock file, two repos/servers; terminal and editor take no lock), error paths (409 writes nothing, lost answer re-reads), unusual input (no version, broken or missing file), permissions (nothing new trusted from the client)."
-review-summary: none
+review-summary: "The settings answer now carries a version of the default board: a hash of the lanes and options that are on, plus the warnings. Save default board sends that version back. If the board was changed meanwhile, in another tab, in the terminal or in the file, the save is answered 409 and nothing of the request is written. The check and the write happen under one lock file, so two web servers or two repositories cannot slip past each other. On the page the person's own ticks stay, the other boxes are read again, and a second press saves both changes. The button is off while its own save is out, so a save never refuses itself. Checked by a run: editing a lane file in the lane editor on the same page does not cause a false refusal."
 review-gaps: "none to cut (read at 076ea98a). Considered and left: the lanes and options lists in defaultBoardNow, because Selected also returns what is off and hashing its maps would refuse a save after a new lane that is off; LockFile, sha and ErrConflict are the existing helpers; MkdirAll before the lock is the pattern of settings.Update."
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (TestWebDefaultBoard*, e2e default-board tests). Real servers: stale or missing version 409 and nothing written, logbook_days in the same request included; two servers saving at once, 30 rounds, always one 200 and one 409."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 1 pre-existing already filed as 3MK5JX"
