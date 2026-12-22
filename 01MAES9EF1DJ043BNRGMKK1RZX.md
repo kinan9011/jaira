@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:42:52Z
+updated-at: 2026-12-22T15:46:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -77,3 +77,4 @@ Still true from the first note: the web page already names every one and gets on
 - three milestones with one cause: the cause is repeated behind each name. Long, but clear, and right when the causes differ.
 - old write.go under the new tests: the core and command tests fail, the web test passes, as the note of 15:40 says.
 Definition of done 2 is still open: full suite with -race on the merged state.
+- **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: core/milestone/migrate.go:209-213 and core/refsync/refsync.go:676-680 - class: of several milestones that could not be queued only the first is named (same class as this ticket, on the migrate and publish-unsent paths). ran: read
