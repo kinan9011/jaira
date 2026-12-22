@@ -24,10 +24,10 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:42:24Z
+updated-at: 2026-12-22T15:43:02Z
 updated-by: Kinan
-claimed-by: DZQ75T-3130981
-claimed-at: 2026-12-22T15:42:10Z
+claimed-by: DZQ75T-3365283
+claimed-at: 2026-12-22T15:43:02Z
 outcome-what: "One walk over the headings (core/ticket/sections.go) used by all four checklist parsers, the writers, StripChecklistSections and ReadsAsStructure; only HeadingText lines are headings, subheadings stay in their section, '#' lines in closed code fences are text."
 outcome-why: "A hand-typed '#79' line, a subheading or a code-block comment ended a section, so open checkboxes were not counted and the gate passed."
 outcome-resolves: "Items below such lines are counted again (TestSectionsOfHeadings); readers and writers agree for every body (TestCheckboxReadersAndWritersAgree); 349 existing ticket files parse identically. Checked: unusual input (CRLF, indent, stray and unclosed fences); no concurrency, error-path or permission change, the parser is pure."
