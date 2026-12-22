@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:58:13Z
+updated-at: 2026-12-22T08:58:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2187518
 claimed-at: 2026-12-22T08:58:08Z
@@ -123,3 +123,9 @@ Older tickets, checked over all 337 files: notes outside Progress (this ticket h
 - **2026-12-22 08:39 · Kinan** — decision (teamlead 2026-12-22): the hunt finding on internal/tui/view.go:1034 (flush, 989) is fixed in this ticket, in one more round. Lines like '#79 is the cause' or '#42 blocks this' are ordinary text and the release note says the terminal shows them. Only '#' signs followed by a space are a heading, and a heading with no text below it keeps its label. Test through renderBodySections with the hunt's four examples. An empty section the views leave out today (a fresh ticket's Progress, an untouched Plan) still must not appear: definition-of-done item 4 stands.
 - **2026-12-22 08:40 · Kinan** — decision (teamlead 2026-12-22): the move review -> signoff is made with a build of this branch, without --force, once the follow-up hunt's closing line names the new head and the dry run passes. Why: the installed jaira 0.6.13 finds '## Progress' inside a criterion of this ticket and so does not see the hunt note; this branch matches the heading as a whole line (MF8HD1).
 - **2026-12-22 08:48 · Kinan** — Round 3: one rule, ticket.HeadingText ('#' signs then space or end), used by renderBodySections, StripChecklistSections and ReadsAsStructure. A '#42 ...' line naming no section now stays inside its checklist section; the parsers are unchanged and still end the section there, so items after it are unparsed and show as text. Bare names that may go when empty: the checklist and options names, Progress, and Notes (older tickets seed it).
+- **2026-12-22 08:58 · Kinan** — critique: internal/cli/web_panel.go:79 strips the checklists before the notes, so body text after an emptied checklist section below Progress is in no place in the web panel; call StripNotes first: DropLeadingTitle(StripChecklistSections(StripNotes(t.Body)))
+Body that loses text (ran at 1ee98695): '## Progress', a note, '## After done', '- [ ] item', '### Details', 'prose'. The panel's rest is empty; the same with '# Other' as the last heading.
+Why: the strip drops the emptied '## After done' heading, so the notes section in the stripped body runs on over '### Details' and StripNotes cuts it. Notes() reads the original body and ends at '## After done', so the text is no note either. Breaks definition of done 2 and 5. Older than this ticket (same at 9c6cc3f4), but it is the ticket's goal. The terminal view is right, it does not call StripNotes.
+Add this body to the Go test of the web panel (internal/cli/web_panel_test.go).
+Checked: 200000 random bodies with '#79', '#plan x', '# x', CRLF, items, proofs. Every line shows exactly once in the terminal; in the web panel too when the order is swapped.
+Let stand: a hand-edited note that holds a line such as '#plan' and then a checkbox shows that item in the note and in the checklist. The parser reads it so, it is older, and 'jaira note' guards against it (ReadsAsStructure). Twice is better than lost.
