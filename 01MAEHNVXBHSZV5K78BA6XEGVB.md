@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:32:54Z
+updated-at: 2026-12-22T16:33:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
@@ -186,3 +186,4 @@ limit: two stray fence signs below Definition of Done count the Plan and Options
 - **2026-12-22 16:26 · Kinan** — bughunt: done at b2cd356e - 0 findings, 0 modules read whole, follow-up hunt of the merge seam since 0794b3cd; concurrency, error paths, input, permissions checked; files: core/gate/plan_test.go core/release/notes/6XEGVB.md core/ticket/afterdone_test.go core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go core/ticket/checklist.go core/ticket/schema.go core/ticket/sections.go core/ticket/sections_test.go internal/tui/checklist_test.go
 - **2026-12-22 16:30 · Kinan** — limit: sorts the 16:16 'change: blocker' hunt note on sections.go:91-92 - a '### Migration plan' (or '###Plan') subheading below After done does not open Plan and does not hold the move to done. No blocker: it is the exception of definition-of-done item 9, decided by the teamlead. Seen on dev and release builds of b2cd356e: move --dry-run to done allowed, jaira logbook refuses with exit 3.
 - **2026-12-22 16:32 · Kinan** — review: done at b2cd356e
+- **2026-12-22 16:33 · Kinan** — report: every box below a line that is no heading of another section counts; one walk over the headings for readers and writers | lane signoff, dispatcher context 269k of 1000k, cache warm 60 min after its last answer | head b2cd356e, contains feat/web-board 1b018ff3: race suite, vet, npm test 478, browser tests 137/137 in Chromium and Firefox green; ticket-commit check red on 6e724f62 only; last ticket state left uncommitted in the worktree | open: nothing for a person; tickets that went through before can be refused now, the release note says so; limits are in review-gaps
