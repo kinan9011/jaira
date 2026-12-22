@@ -1,0 +1,46 @@
+---
+id: 01MAFNAXWPT0W1Q194SSJMDM7T
+title: "Web board: write the service files and the first-paint theme script independently of Kanzo"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The parts of the web board that read closest to Kanzo's source are jaira's own text, so jaira stays plain MIT."
+context: |-
+  Three small parts of feat/web-board read close to Kanzo (AGPL-3.0), while jaira is MIT.
+  Where: core/service/service.go (the macOS plist and the Windows task XML), core/web/ui/index.html (the script that sets the theme before the first paint), core/web/ui/public/sw.js (two event listeners).
+  What triggered it: a text comparison of both repositories on 2026-12-22, asked for by Kinan. Longest shared run: 76 tokens, in the plist.
+  Already known: most of the overlap is the file format Apple and Microsoft prescribe. No shared icons, images or palette, and no other longer match in core/web/ui.
+  Limit: those formats fix the element names, so some equal lines always remain. Whoever does this ticket has seen both sources, so this is a rewrite, not a clean-room build.
+definition-of-done: "The plist and the task XML are built from Go data, not from an XML text template, and every existing test in core/service passes"
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-22T19:58:28Z
+updated-at: 2026-12-22T19:58:28.001Z
+updated-by: Kinan
+---
+
+# Web board: write the service files and the first-paint theme script independently of Kanzo
+
+## Definition of Done
+
+- [ ] The plist and the task XML are built from Go data, not from an XML text template, and every existing test in core/service passes
+- [ ] The installed service behaves as before: same command, port, environment, restart rule and log path on each system
+- [ ] index.html picks the first-paint theme by the same rule as shared/lib/theme.ts, for a saved, an unknown, a missing and an unreadable choice
+- [ ] sw.js carries no listener the board does not need
+- [ ] core/web/ui/dist is what the sources build, and go test ./... and npm test pass
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
