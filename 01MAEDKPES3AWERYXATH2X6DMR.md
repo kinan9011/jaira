@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:13:14Z
+updated-at: 2026-12-22T09:13:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-2556931
 claimed-at: 2026-12-22T09:12:27Z
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T09:12:27Z
 
 - [x] core/selfupdate/override_test.go: extend the two existing table tests with the refused and accepted forms from the definition of done; run them and see localhost:80@evil.example.com and 127.0.0.1@evil.example.com fail on today's code, and http://[::1]:8080 too (today it is wrongly refused)
 - [x] core/selfupdate/selfupdate.go, OverrideOf: replace the hand splitting with url.Parse. Parse error or empty Hostname(): refuse. https: accept. http: accept only when User is nil and Hostname() is exactly localhost, 127.0.0.1 or ::1. Anything else: refuse. Return the text as given, as today
-- [ ] correct the comment on OverrideOf: the host is read by the same parser http.Client uses, so the host that is checked is the host that is dialled
+- [x] correct the comment on OverrideOf: the host is read by the same parser http.Client uses, so the host that is checked is the host that is dialled
 - [ ] add one test that OverrideOf for JAIRA_MARKET_API refuses the disguised host as well: core/market calls the same function, no change there
 - [ ] release note core/release/notes/2X6DMR.md, one line: use https or a plain localhost, 127.0.0.1 or [::1] address in JAIRA_RELEASE_API, JAIRA_RELEASE_DOWNLOADS and JAIRA_MARKET_API; an http address with a user name in front of the host is ignored now
 - [ ] gofmt and vet; go test -race ./core/selfupdate/ ./core/market/ and the self and market tests in ./internal/cli/; commit code, note and ticket file together. cache.go stays untouched
