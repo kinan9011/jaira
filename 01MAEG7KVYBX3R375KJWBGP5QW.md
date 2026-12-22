@@ -20,13 +20,14 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:56:53Z
+updated-at: 2026-12-22T15:07:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-622387
 claimed-at: 2026-12-22T14:50:18Z
 outcome-what: "New core/selfupdate/address.go (trusted, ShownAddress, CheckStep, NewHTTPClient, CleanError), used by both the release and the market client; market download_url checked too; release note."
 outcome-why: "net/http follows a redirect from https to plain http, and its errors print passwords and user names."
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
+review-summary: "none. Smaller, no send-back: core/market/market.go Fetch calls c.fetch and relies on List having checked the entry's URL, c.download would make it hold on its own; 'lanes market adopt' drops List's warnings (older), so a lane refused for a plain http download_url reads as 'no lane'; scripts/install.sh uses curl -L without --proto-redir, GitHub only, outside this ticket."
 ---
 
 # Self upgrade follows a redirect from https to plain http
