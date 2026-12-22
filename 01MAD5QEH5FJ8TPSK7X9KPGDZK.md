@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:06:11Z
+updated-at: 2026-12-22T10:06:14Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -94,3 +94,4 @@ Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneD
 - **2026-12-22 09:58 · Kinan** — bughunt: change: blocker: core/lane/order.go:383 - Removing a lane can delete the lane file of a different project and leave its own file in place. The folder path is used as a search pattern, so characters like [ ] * ? in a folder name change which folder is searched. Example: projects in folders x1 and x[1] side by side; 'jaira lanes remove blocked' inside x[1] deletes x1/.jaira/lanes/blocked.md and reports success. Before this branch the file was addressed by its exact path. It needs two folders with such names, so it is rare. Ran it with the built binary in a fresh temporary folder: exit 0, x1 lost blocked.md, x[1] kept it. The same pattern search is older at core/lane/lane.go:570 and :751, where it makes x[1] show the lanes of x1.
 - **2026-12-22 09:58 · Kinan** — hunt report: 1 finding, brought in by this branch, noted above | read whole: core/lane/order.go; lane.go, boards.go, web_config.go, lanes.go and the terminal lane screen read only around the lane loading and removal paths | not checked: those files were not read whole
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 1 finding (1 change, 0 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/lane/order.go
+- **2026-12-22 10:06 · Kinan** — testing: class: the lane folder path is used as a search pattern, so [ ] * ? in a folder name change which folder is searched; example: folders x1 and x[1] side by side, 'jaira lanes remove blocked' inside x[1] exits 0, deletes x1/.jaira/lanes/blocked.md and keeps its own; fix: in laneFiles list the folder itself (os.ReadDir, keep names ending .md) instead of filepath.Glob, with a test over folder names holding [ ] * ?. The same pattern search in core/lane/lane.go is older and filed as 6ZAR07. The rest of the check passed: full suite green, another file name, two files with one id (exit 3, nothing changed) and two parallel removes work.
