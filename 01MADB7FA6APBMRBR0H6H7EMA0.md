@@ -20,21 +20,39 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T11:00:49Z
+updated-at: 2026-12-22T11:01:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-508338
 claimed-at: 2026-12-22T11:00:41Z
 outcome-what: "A follow-up in the terminal board is saved in one write: edit.Create takes question, mode and waiting-on. The second write and its retry code are gone, and the draft closes before the board is read again."
 outcome-why: "A retry had to guess whether a value on the new ticket came from the failed write or from another session, and it guessed wrong."
 outcome-resolves: "A failed save writes nothing and keeps the draft; a refused mode leaves no ticket; a failed reload after the write leaves one ticket open. A create that fails after writing the file is XKW1VW."
-review-summary: "none"
-review-gaps: "none left. Commit 6e5c07e4 puts question, mode and waiting-on into the fields map with the others and deletes the extra loop. The other changed lines in that map are only realigned by gofmt."
+review-summary: "A follow-up written in the terminal board is now saved in one write. Question, mode and waiting-on used to be added in a second write after the ticket existed; when that failed, the next save could lose edits or overwrite another session's text. Now edit.Create takes all three with the other fields, checks them before any file exists, and the whole retry machinery is gone. If the save is refused, nothing is written, the message shows over the editor, and esc leads back to the draft with everything typed. Once the ticket is written the draft closes at once, so a later save cannot make a second one, even when reading the board again fails. Tried in the running board: a wrong mode was refused, the draft stayed, and the corrected save made one ticket."
+review-gaps: |-
+  note: limit: definition-of-done items 3 to 6 are marked dropped; they described the second write and its retry, which no longer exist (teamlead decision 2026-12-22 in the notes)
+  note: elsewhere: internal/tui/followup.go renderSplit - pressing e on a saved follow-up in the two-pane view edits without showing the editor; older, filed as A38VPF
+  note: elsewhere: internal/tui/edit.go:93 - on an existing ticket ctrl+s hides a refused save and drops the text; older, filed as XDKS0M
 round: 5
 back-from: optimize
 back-by: lane
 back-count: 1
 test-verdict: "pass: Head 84e39066: build, gofmt, go vet, go test -race of all packages, npm test 470/470, e2e Chromium and Firefox 78/78 pass; check-ticket-commits is red on 6e724f62 only. DoD 1, 2, 7, 8, 9 verified by the named tests in internal/tui and core/edit, all green; items 3 to 6 are dropped by the teamlead's one-write decision. Terminal board behaviour checked through its tests only. A follow-up is one write, so no second writer can be overwritten."
 hunt-verdict: "pass: bughunt done at 84e39066, 0 change, 0 pre-existing in the last fix; older findings from earlier rounds are HKV7KM, XDKS0M and A38VPF"
+review-verdict: "accept: every criterion that still applies holds; nothing typed is lost and one save makes one ticket"
+review-round: 5
+review-check: |-
+  1. In a scratch folder run: git init && jaira init && jaira create "Source"
+  2. Run: jaira - pick this board, press Enter, then Enter on the ticket Source.
+  3. Press n. The follow-up opens on the right, with the cursor in goal. Type: my goal
+  4. Press Tab six times until the arrow is at mode. Type: wrong
+  5. Press ctrl+s. You should see a message that mode is "conversational" or empty. The editor is still behind it.
+  6. Press esc. You are back in the editor; "wrong" and "my goal" are still there.
+  7. Delete "wrong", type: conversational - and press ctrl+s.
+  8. The follow-up is open on the right with your goal. Leave the board and run: jaira list - there are exactly two tickets.
+review-verdict-gaps: |-
+  note: limit: definition-of-done items 3 to 6 are marked dropped; they described the second write and its retry, which no longer exist (teamlead decision 2026-12-22 in the notes)
+  note: elsewhere: internal/tui/followup.go renderSplit - pressing e on a saved follow-up in the two-pane view edits without showing the editor; older, filed as A38VPF
+  note: elsewhere: internal/tui/edit.go:93 - on an existing ticket ctrl+s hides a refused save and drops the text; older, filed as XDKS0M
 ---
 
 # TUI follow-up: saving again after a failed save drops the edits made in between
