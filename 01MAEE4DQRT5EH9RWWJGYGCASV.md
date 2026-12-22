@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:52:02Z
+updated-at: 2026-12-22T13:52:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -32,7 +32,9 @@ round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none to cut (read at ab54c23f). Considered and left: dialogWrite replaces three copies of the same turn check; refused beside notice and the not-queued lines, because each ends differently."
+review-gaps: |-
+  none to cut (read at ab54c23f). Considered and left: dialogWrite replaces three copies of the same turn check; refused beside notice and the not-queued lines, because each ends differently.
+  Round at ebb050a7: none worth a round. Considered and left: the send counter asked, still needed when the same change is sent twice and the older refusal comes late, and its repository in the key, since two checkouts can hold the same IDs; the test of Remove sent again after a rename, which still proves the key by ID; of the two rename tests either would prove the rule, the goal-only one is the case the bughunt found; heldWrites beside holdBack in move.e2e.ts, which releases all requests at once instead of one by one.
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (e2e refused-dialog tests). Browser probe with a real server refusal after Escape: line on the page, stays through another write, not shown on repo two. Page change only, no new write."
 hunt-verdict: "fail: bughunt done at 65265fbc, 1 change: an older refusal stays although a newer send of the same edit landed (definition of done 3)"
 ---
