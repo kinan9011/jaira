@@ -10,6 +10,7 @@ package service
 
 import (
 	"bytes"
+	"encoding/binary"
 	"encoding/xml"
 	"errors"
 	"fmt"
@@ -48,6 +49,9 @@ type Spec struct {
 	// Windows runs the task with the user's own environment and ignores it.
 	Env []string
 }
+
+// args are the arguments the service gives the binary, the same on every system.
+func (s Spec) args() []string { return []string{"web", "--no-open", "--port", strconv.Itoa(s.Port)} }
 
 // Manager installs, restarts and removes the service for one user.
 type Manager struct {
@@ -351,7 +355,7 @@ func sdQuote(s string, execLine bool) string {
 func Unit(s Spec) string {
 	var b strings.Builder
 	b.WriteString("[Unit]\nDescription=jaira web board\n\n[Service]\n")
-	fmt.Fprintf(&b, "ExecStart=%s web --no-open --port %d\n", sdQuote(s.Exe, true), s.Port)
+	fmt.Fprintf(&b, "ExecStart=%s %s\n", sdQuote(s.Exe, true), strings.Join(s.args(), " "))
 	for _, e := range s.Env {
 		fmt.Fprintf(&b, "Environment=%s\n", sdQuote(e, false))
 	}
@@ -359,97 +363,144 @@ func Unit(s Spec) string {
 	return b.String()
 }
 
-func xmlText(s string) string {
-	var b bytes.Buffer
-	_ = xml.EscapeText(&b, []byte(s))
+// entry is one key of a plist dictionary. A slice of them keeps the order a
+// person reads the file in, which a map would not.
+type entry struct {
+	key   string
+	value any
+}
+
+// putPlist writes a value as the property list element for its Go type.
+func putPlist(e *xml.Encoder, value any) error {
+	el := func(name string) xml.StartElement { return xml.StartElement{Name: xml.Name{Local: name}} }
+	switch v := value.(type) {
+	case bool:
+		return e.EncodeElement("", el(strconv.FormatBool(v)))
+	case string:
+		return e.EncodeElement(v, el("string"))
+	case []string:
+		if err := e.EncodeToken(el("array")); err != nil {
+			return err
+		}
+		for _, s := range v {
+			if err := putPlist(e, s); err != nil {
+				return err
+			}
+		}
+		return e.EncodeToken(el("array").End())
+	case []entry:
+		if err := e.EncodeToken(el("dict")); err != nil {
+			return err
+		}
+		for _, kv := range v {
+			if err := e.EncodeElement(kv.key, el("key")); err != nil {
+				return err
+			}
+			if err := putPlist(e, kv.value); err != nil {
+				return err
+			}
+		}
+		return e.EncodeToken(el("dict").End())
+	}
+	return fmt.Errorf("no plist element for %T", value)
+}
+
+// Plist is the launchd agent that runs the board; the keys are those of
+// launchd.plist(5). It starts at login and is started again only when it
+// fails, not when it was stopped on purpose.
+func Plist(s Spec, logPath string) string {
+	agent := []entry{
+		{"Label", Label},
+		{"ProgramArguments", append([]string{s.Exe}, s.args()...)},
+		{"RunAtLoad", true},
+		{"KeepAlive", []entry{{"SuccessfulExit", false}}},
+	}
+	if len(s.Env) > 0 {
+		var env []entry
+		for _, e := range s.Env {
+			k, v, _ := strings.Cut(e, "=")
+			env = append(env, entry{k, v})
+		}
+		agent = append(agent, entry{"EnvironmentVariables", env})
+	}
+	agent = append(agent, entry{"StandardOutPath", logPath}, entry{"StandardErrorPath", logPath})
+	var b strings.Builder
+	b.WriteString(xml.Header)
+	b.WriteString(`<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">` + "\n")
+	b.WriteString(`<plist version="1.0">`)
+	e := xml.NewEncoder(&b)
+	e.Indent("", "  ")
+	// A strings.Builder never fails and agent holds only types putPlist knows.
+	_ = putPlist(e, agent)
+	_ = e.Flush()
+	b.WriteString("\n</plist>\n")
 	return b.String()
 }
 
-// Plist is the launchd agent that runs the board. It starts at login and is
-// started again only when it fails, not when it was stopped on purpose.
-func Plist(s Spec, logPath string) string {
-	var b strings.Builder
-	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-	<key>Label</key>
-	<string>` + Label + `</string>
-	<key>ProgramArguments</key>
-	<array>
-`)
-	for _, a := range []string{s.Exe, "web", "--no-open", "--port", strconv.Itoa(s.Port)} {
-		fmt.Fprintf(&b, "\t\t<string>%s</string>\n", xmlText(a))
+// The parts of a Task Scheduler definition the board sets, named as in
+// Microsoft's Task Scheduler schema; everything else keeps its default.
+type (
+	taskDef struct {
+		XMLName   xml.Name      `xml:"http://schemas.microsoft.com/windows/2004/02/mit/task Task"`
+		Version   string        `xml:"version,attr"`
+		Logon     taskLogon     `xml:"Triggers>LogonTrigger"`
+		Principal taskPrincipal `xml:"Principals>Principal"`
+		Settings  taskSettings
+		Actions   taskActions
 	}
-	b.WriteString("\t</array>\n")
-	if len(s.Env) > 0 {
-		b.WriteString("\t<key>EnvironmentVariables</key>\n\t<dict>\n")
-		for _, e := range s.Env {
-			k, v, _ := strings.Cut(e, "=")
-			fmt.Fprintf(&b, "\t\t<key>%s</key>\n\t\t<string>%s</string>\n", xmlText(k), xmlText(v))
-		}
-		b.WriteString("\t</dict>\n")
+	taskLogon struct {
+		Enabled bool
+		UserID  string `xml:"UserId,omitempty"`
 	}
-	fmt.Fprintf(&b, `	<key>RunAtLoad</key>
-	<true/>
-	<key>KeepAlive</key>
-	<dict>
-		<key>SuccessfulExit</key>
-		<false/>
-	</dict>
-	<key>StandardOutPath</key>
-	<string>%[1]s</string>
-	<key>StandardErrorPath</key>
-	<string>%[1]s</string>
-</dict>
-</plist>
-`, xmlText(logPath))
-	return b.String()
-}
+	taskPrincipal struct {
+		ID        string `xml:"id,attr"`
+		UserID    string `xml:"UserId,omitempty"`
+		LogonType string
+		RunLevel  string
+	}
+	taskSettings struct {
+		MultipleInstancesPolicy    string
+		DisallowStartIfOnBatteries bool
+		StopIfGoingOnBatteries     bool
+		ExecutionTimeLimit         string
+		RetryEvery                 string `xml:"RestartOnFailure>Interval"`
+		Retries                    int    `xml:"RestartOnFailure>Count"`
+	}
+	taskActions struct {
+		Context   string `xml:",attr"`
+		Command   string `xml:"Exec>Command"`
+		Arguments string `xml:"Exec>Arguments"`
+	}
+)
 
 // TaskXML is the Task Scheduler definition, as the UTF-16 file schtasks reads.
 // It starts the board at the user's logon through conhost --headless, which is
 // what keeps a console window from opening. The path is quoted as a Windows
 // command line; a % in it is passed on as it is.
 func TaskXML(s Spec, user string) []byte {
-	var b strings.Builder
-	b.WriteString(`<?xml version="1.0" encoding="UTF-16"?>
-<Task version="1.2" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
-  <Triggers>
-    <LogonTrigger>
-      <Enabled>true</Enabled>
-`)
-	if user != "" {
-		fmt.Fprintf(&b, "      <UserId>%s</UserId>\n", xmlText(user))
+	const owner = "Author" // ties the action to the account it runs as
+	def := taskDef{
+		Version:   "1.2",
+		Logon:     taskLogon{Enabled: true, UserID: user},
+		Principal: taskPrincipal{ID: owner, UserID: user, LogonType: "InteractiveToken", RunLevel: "LeastPrivilege"},
+		Settings: taskSettings{
+			MultipleInstancesPolicy: "IgnoreNew",
+			ExecutionTimeLimit:      "PT0S", // no limit
+			RetryEvery:              "PT1M",
+			Retries:                 3,
+		},
+		Actions: taskActions{
+			Context:   owner,
+			Command:   "conhost.exe",
+			Arguments: `--headless "` + s.Exe + `" ` + strings.Join(s.args(), " "),
+		},
 	}
-	b.WriteString("    </LogonTrigger>\n  </Triggers>\n  <Principals>\n    <Principal id=\"Author\">\n")
-	if user != "" {
-		fmt.Fprintf(&b, "      <UserId>%s</UserId>\n", xmlText(user))
-	}
-	b.WriteString(`      <LogonType>InteractiveToken</LogonType>
-      <RunLevel>LeastPrivilege</RunLevel>
-    </Principal>
-  </Principals>
-  <Settings>
-    <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
-    <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
-    <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
-    <ExecutionTimeLimit>PT0S</ExecutionTimeLimit>
-    <RestartOnFailure>
-      <Interval>PT1M</Interval>
-      <Count>3</Count>
-    </RestartOnFailure>
-  </Settings>
-  <Actions Context="Author">
-    <Exec>
-      <Command>conhost.exe</Command>
-`)
-	fmt.Fprintf(&b, "      <Arguments>%s</Arguments>\n", xmlText(fmt.Sprintf(`--headless "%s" web --no-open --port %d`, s.Exe, s.Port)))
-	b.WriteString("    </Exec>\n  </Actions>\n</Task>\n")
-	u := utf16.Encode([]rune(b.String()))
-	out := []byte{0xFF, 0xFE}
-	for _, c := range u {
-		out = append(out, byte(c), byte(c>>8))
+	// Strings, bools and ints only: there is nothing here Marshal can refuse.
+	body, _ := xml.MarshalIndent(def, "", "  ")
+	text := `<?xml version="1.0" encoding="UTF-16"?>` + "\n" + string(body) + "\n"
+	out := []byte{0xFF, 0xFE} // little-endian byte order mark
+	for _, c := range utf16.Encode([]rune(text)) {
+		out = binary.LittleEndian.AppendUint16(out, c)
 	}
 	return out
 }

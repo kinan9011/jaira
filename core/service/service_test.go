@@ -75,6 +75,16 @@ func TestPlistRoundTripsHostileStrings(t *testing.T) {
 		if !reflect.DeepEqual(strs, want) {
 			t.Errorf("exe %q: strings %q; want %q", exe, strs, want)
 		}
+		// starts at login, and again only after a failure
+		flat := strings.Join(strings.Fields(got), "")
+		for _, key := range []string{
+			"<key>RunAtLoad</key><true></true>",
+			"<key>KeepAlive</key><dict><key>SuccessfulExit</key><false></false></dict>",
+		} {
+			if !strings.Contains(flat, key) {
+				t.Errorf("exe %q: plist lacks %s:\n%s", exe, key, got)
+			}
+		}
 	}
 }
 
@@ -99,6 +109,15 @@ func TestTaskXMLQuotesTheCommandLine(t *testing.T) {
 			Arguments string `xml:"Actions>Exec>Arguments"`
 			User      string `xml:"Principals>Principal>UserId"`
 			Trigger   string `xml:"Triggers>LogonTrigger>UserId"`
+			Enabled   string `xml:"Triggers>LogonTrigger>Enabled"`
+			LogonType string `xml:"Principals>Principal>LogonType"`
+			RunLevel  string `xml:"Principals>Principal>RunLevel"`
+			Instances string `xml:"Settings>MultipleInstancesPolicy"`
+			NoBattery string `xml:"Settings>DisallowStartIfOnBatteries"`
+			StopOnBat string `xml:"Settings>StopIfGoingOnBatteries"`
+			Limit     string `xml:"Settings>ExecutionTimeLimit"`
+			Interval  string `xml:"Settings>RestartOnFailure>Interval"`
+			Count     string `xml:"Settings>RestartOnFailure>Count"`
 		}
 		d := xml.NewDecoder(strings.NewReader(got))
 		d.CharsetReader = func(_ string, r io.Reader) (io.Reader, error) { return r, nil }
@@ -110,6 +129,11 @@ func TestTaskXMLQuotesTheCommandLine(t *testing.T) {
 		}
 		if task.User != `PC\ann & <bo>` || task.Trigger != task.User {
 			t.Errorf("user %q, trigger %q", task.User, task.Trigger)
+		}
+		// at logon without administrator rights, on battery too, never cut off, again after a failure
+		rules := []string{task.Enabled, task.LogonType, task.RunLevel, task.Instances, task.NoBattery, task.StopOnBat, task.Limit, task.Interval, task.Count}
+		if want := []string{"true", "InteractiveToken", "LeastPrivilege", "IgnoreNew", "false", "false", "PT0S", "PT1M", "3"}; !reflect.DeepEqual(rules, want) {
+			t.Errorf("task rules %q; want %q", rules, want)
 		}
 	}
 }
