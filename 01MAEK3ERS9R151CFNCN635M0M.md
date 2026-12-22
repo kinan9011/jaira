@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T14:48:57Z
+updated-at: 2026-12-22T14:49:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:05Z
@@ -55,3 +55,8 @@ claimed-at: 2026-12-22T14:42:05Z
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
 - **2026-12-22 14:48 · Kinan** — teamlead 2026-12-22: scope frozen. No change in internal/tui (a test there broken by a shared function may be adapted); a ticket that needs one stops with a question to the teamlead. Defects older than this branch: file only data loss or a security fault. Any other: one line in the review notes.
+- **2026-12-22 14:49 · Kinan** — Every caller of OverrideOf: apiBase, downloadBase and Overridden in core/selfupdate; apiBase and Overridden in core/market. Commands behind them: self upgrade and lanes market [adopt]. next, resume, claim, move, the terminal board and jaira web only read the cached answer (PollCache) and never the address.
+The hourly check runs 'self upgrade --check --json' as a child with stderr on the null device (SpawnRefresh in cache.go), so it stays quiet without a special case.
+Why stderr also with --json: the existing 'overridden by' warnings of self upgrade are on stderr, but are left out with --json. A script that set a mirror and gets GitHub is exactly who has to hear it, and stderr does not disturb the JSON.
+Why before the request: on a machine without GitHub access the command fails, and the skipped address is the reason.
+Why the value is not shown: the variable name is enough to find it, and an address that does not parse cannot be cleaned (see the note on BGP5QW).
