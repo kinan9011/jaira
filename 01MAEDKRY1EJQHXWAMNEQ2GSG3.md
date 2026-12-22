@@ -1,7 +1,7 @@
 ---
 id: 01MAEDKRY1EJQHXWAMNEQ2GSG3
 title: Update check never refreshes after a cache timestamp from the future
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T12:40:10Z
+updated-at: 2026-12-22T12:40:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
