@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:05:24Z
+updated-at: 2026-12-22T16:05:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -144,3 +144,6 @@ Optimize: TestOpenStepUnderAnUnusualPlanHeadingBlocks is covered by the new gate
 Measured with the patch: 400000 bodies in two seeds, no refusal lost except boxes in a subheading below After done; 354 ticket files parse as before 1e2f8b84; readers and writers agree on 60000 bodies; core/ticket, core/gate, core/edit and the focused cli and tui tests green; 200000 unclosed fences 0.03 s. No change in internal/tui, release note fits.
 Remaining, the smaller mistake each time: two stray fence signs below Definition of Done count the Plan and Options boxes between them there, one refusal too many instead of one missed; '#79 blocks the plan' below Notes or After done opens Plan, as before the ticket; '### Migration plan' below After done stays there, so the logbook waits for it and not the move to done (ticket rule).
 - **2026-12-22 16:05 · Kinan** — dispatcher: question sent to the teamlead about the round 3 patch. 1. take it: where no Plan or Definition of Done is open, any '#' line naming one opens it (Recommended). 2. stay strictly with HeadingText as in 304455b1 and say so in the release note. The patch is prepared in the worktree, not committed before the answer.
+- **2026-12-22 16:05 · Kinan** — decision (teamlead 2026-12-22): take the round 3 patch. The gate must not let through what it refused before the ticket: a box counted too often is visible and fixable, an open box that passes is not. HeadingText stays the only rule for what a heading is and what ends a section; the extra opening by a '#' line applies only where neither Plan nor Definition of Done is open.
+Conditions: a test proves that jaira logbook refuses the excepted boxes in a subheading below After done; a small fixed table of the odd spellings is the test, the generated comparison stays out of the repository; the release note says that a '#' line naming the plan, such as '#79 blocks the plan', can open Plan, as before.
+Stop rule: this is the last design round. A later finding goes back only if a body refused on 265ff936 passes now, or if a normal heading ('## Plan', '## Definition of Done') is read wrongly. Everything else is a note that starts with 'limit:'.
