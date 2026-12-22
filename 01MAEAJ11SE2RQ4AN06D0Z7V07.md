@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T13:00:57Z
+updated-at: 2026-12-22T13:01:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
@@ -76,3 +76,4 @@ Left as it is, not part of this ticket: Close pressed while a save is out opens 
 - **2026-12-22 13:00 · Kinan** — bughunt: pre-existing: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte save()/reloadFile() - class: every 409 is taken for 'the file changed on disk'; example: New lane with an id that exists shows 'Reload from disk', which does nothing (reloadFile returns for mode new); in an edit, changing the id gets 409 and the offered Reload throws the typed text away. read (status===409 and the early return are older than the ticket).
 - **2026-12-22 13:00 · Kinan** — bughunt: pre-existing: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte save() and Close button - class: Close does not end a request that is out; example: press Save then Close: a success opens the closed form again, a refusal is stored in editError with no form to show it, so the failure is never seen. The comment at 'let visit' says it moves when the editor is closed; it moves only on repo change and unmount. read.
 - **2026-12-22 13:00 · Kinan** — hunt report: 2 findings (0 change), notes on 0Z7V07 | read whole: LaneEditor.svelte, shown.ts, web_config.go | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
+- **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 2 findings (0 change, 2 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
