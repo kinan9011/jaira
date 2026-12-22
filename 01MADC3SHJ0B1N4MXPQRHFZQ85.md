@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:45:24Z
+updated-at: 2026-12-22T09:45:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-3112741
 claimed-at: 2026-12-22T09:32:14Z
@@ -55,7 +55,7 @@ claimed-at: 2026-12-22T09:32:14Z
 - [x] internal/cli/checklist.go, setOption: clean the name with edit.CleanLine before it is compared with the options that exist, so a second call finds the item the first one made
 - [x] internal/cli/claim.go: clean the value of --session once, before claim and --release both use it. internal/cli/session.go: clean --focus, which 'jaira sessions' prints in a row
 - [x] go once more over the list of writers in the note on this ticket and correct it if one was missed
-- [ ] release note core/release/notes/HFZQ85.md, one line; gofmt, vet, go test -race ./internal/cli/; commit code, note and ticket file together
+- [x] release note core/release/notes/HFZQ85.md, one line; gofmt, vet, go test -race ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
 - **2026-12-22 09:11 · Kinan** — All writers in internal/cli, without web_*.go. 7VBM68 is in this branch, edit.CleanLine is there.
