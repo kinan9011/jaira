@@ -1,0 +1,43 @@
+---
+id: 01MADW5QG4RKDSWF8RVQMKQ650
+title: "Archive, File away and Reject move a ticket off the board without the ticket lock"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A write that runs beside archive, logbook, reject or delete is either kept or refused: a ticket never ends up both on the board and in the archive, and only a ticket still in the terminal lane is filed"
+context: |-
+  Archiving or filing a ticket while another session writes it can leave it in two places or file unfinished work.
+  Seen at 6d2fb769 on a scratch board: 'jaira note <id> x & jaira archive <id> & wait' left the ticket on the board AND in the archive (1 of 60).
+  'jaira logbook <id>' beside 'jaira move <id> --to todo --force' filed a ticket whose status was todo (2 of 50).
+  Cause: core/ticket/store.go Archive (line 414), Reject (466), Delete without a version (543) and Logbook (582) check the ticket, then move the file without the ticket lock. core/edit/file.go Logbook checks the terminal lane once and never again.
+  The web panel's Archive, File away and Reject reach the same functions.
+  Delete was read, not reproduced. Older than Z5WFVA and 82PDE7; found by their bug hunt.
+definition-of-done: "Archive, logbook, reject and delete check and move the ticket under the ticket lock; logbook checks the terminal lane inside it; a test runs a parallel write against each and finds the ticket in one place only"
+tags:
+  - concurrency
+blocked-by: []
+related: []
+follows: 01MADG3KC9HPF2BEVQ0H82PDE7
+commits: []
+created-at: 2026-12-22T03:19:29Z
+updated-at: 2026-12-22T03:19:29Z
+---
+
+# Archive, File away and Reject move a ticket off the board without the ticket lock
+
+## Definition of Done
+
+- [ ] Archive, logbook, reject and delete check and move the ticket under the ticket lock; logbook checks the terminal lane inside it; a test runs a parallel write against each and finds the ticket in one place only
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
