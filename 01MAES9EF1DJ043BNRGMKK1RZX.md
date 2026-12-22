@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:49:28Z
+updated-at: 2026-12-22T14:49:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -33,7 +33,7 @@ claimed-at: 2026-12-22T14:42:29Z
 
 - [ ] removing a milestone whose own ref and whose successors' refs cannot be queued names every one of them, on the web page and in the command; Go test
 - [ ] a removal where everything was queued says nothing new; go test ./... -race green; release note line added
-- [ ] the terminal roadmap (x) names every one of them too; Go test
+- [ ] the terminal roadmap (x) names every one of them too, with no change in internal/tui: a core/milestone Go test builds its text the way recordOnly does, from Name and Err of the one *RecordError, and finds every name
 
 ## Options
 
