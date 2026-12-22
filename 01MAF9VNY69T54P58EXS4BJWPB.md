@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:46:31Z
+updated-at: 2026-12-22T17:46:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-2000989
 claimed-at: 2026-12-22T17:46:16Z
@@ -131,3 +131,4 @@ Let stand: Discard queued behind a running save, no Undo, the shared off-board t
 - **2026-12-22 17:29 · Kinan** — bughunt: done at 6dc44dbb - 0 findings (0 change, 0 pre-existing) in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/4BJWPB.md core/web/ui/dist/assets/index-B-sNA6i7.css core/web/ui/dist/assets/index-B6SlEzbD.js core/web/ui/dist/assets/index-Bwx-OzQU.js core/web/ui/dist/assets/index-CmSKvFS4.css core/web/ui/dist/assets/index-TkmmeR49.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/create-ticket/model/draft.svelte.ts core/web/ui/src/features/create-ticket/model/draft.test.ts core/web/ui/src/features/create-ticket/model/draft.ts core/web/ui/src/features/create-ticket/ui/DraftForm.svelte
 - **2026-12-22 17:43 · Kinan** — testing: note: edge: at 6dc44dbb, neither blocks. (1) e2e "Ctrl-clicked cards move together" (e2e/move.e2e.ts:522, not touched by this branch) failed once in Chromium (2 !== 3) under load beside go test -race; the suite alone is 144/0. (2) "jaira fetch" can exit 1 with "cannot lock ref" when it meets the running jaira web updating the same ticket ref; a second run works; no Go change on this branch.
 - **2026-12-22 17:46 · Kinan** — review: done at 6dc44dbb
+- **2026-12-22 17:46 · Kinan** — report: the new-ticket form says when its ticket was deleted or is off the board, keeps the text and offers Discard; page code only, 3 commits, head 6dc44dbb, umbrella 67d65bde unmoved | signoff, context 176k of 1000k, cache warm 60 min | open: acceptance by Kinan; limits as note: lines in review-gaps, no follow-up ticket filed
