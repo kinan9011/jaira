@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:48:52Z
+updated-at: 2026-12-22T09:50:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
@@ -27,6 +27,7 @@ outcome-what: "OverrideOf in core/selfupdate reads the address with url.Parse. P
 outcome-why: "http://localhost:80@evil.example.com was accepted and the upgrade went in cleartext to the remote host."
 outcome-resolves: "Every refused form of the definition of done is in one table test, https stays accepted, and the market address goes through the same function."
 review-summary: none
+review-gaps: "none to remove. Considered and left: core/web/web.go has a loopback check of its own (about line 364), but it accepts every loopback address and OverrideOf accepts three exact names on purpose, so they stay two checks. The small test for JAIRA_MARKET_API repeats one table row, but the plan asked for it."
 ---
 
 # Release override accepts a remote host disguised as loopback
