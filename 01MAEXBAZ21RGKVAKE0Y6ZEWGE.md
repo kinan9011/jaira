@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T15:28:27Z
+updated-at: 2026-12-22T15:28:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T14:42:15Z
 
 ## Definition of Done
 
-- [ ] tsc reports no TS2304 for core/web/ui/src/features/create-ticket/model/draft.svelte.ts; npm test green
+- [x] tsc reports no TS2304 for core/web/ui/src/features/create-ticket/model/draft.svelte.ts; npm test green
+  proof: npx tsc --noEmit -p . names draft.svelte.ts no more (before: TS2304 at 15,17 and 18,19); npm test 478/478; draft.svelte.ts import from './draft'
 
 ## Options
 
