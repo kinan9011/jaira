@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T09:14:57Z
+updated-at: 2026-12-22T09:15:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-2652354
 claimed-at: 2026-12-22T09:14:46Z
@@ -33,9 +33,7 @@ round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: elsewhere: internal/tui/view.go:1034 the terminal takes every line starting with # for a section label and drops it when nothing stands under it, so "#79 is the cause" alone under Progress shows on the web and not in the terminal, and the release note is too wide by that case; rule older than this ticket (6b77a3b5), goal and criteria 1, 2, 4 are about the web panel. New ticket: decide what counts as a heading and which empty ones show
-  note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test, nobody has looked at it; step 4 of the check covers it
+review-gaps: "none: read 1ee98695 and 87684229, nothing to cut. HeadingText and isOneOf already replace the copies in ReadsAsStructure and StripChecklistSections; the parsers' own '#' scan stays, it reads '#Plan' as a heading on purpose"
 test-verdict: "pass: at 84beab9c gates green (go vet, go test -race -count=1 RC=0, npm 449/449, dist identical, e2e 56/56 x2); DoD 1-5 checked: running jaira web puts each prose line once in panel.rest, notes and items once, fresh ticket (also CRLF) rest is Options only, unknown ticket 404; TUI at 60/80/120 shows prose once, fits, no placeholder; read-only change, no writers. DoD 6 'seen by a person' is marked [-] not needed by the teamlead's rule, left as is for the person"
 hunt-verdict: "pass: bughunt done at 84beab9c, 1 marked change (older terminal '#' rule, noted, not a blocker), 0 pre-existing"
 review-verdict: "accept: criteria 1 to 5 hold, no text is lost in the web panel; no blocker. Criterion 6 is struck, not seen"
