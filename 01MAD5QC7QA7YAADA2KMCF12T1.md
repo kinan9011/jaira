@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:38:48Z
+updated-at: 2026-12-22T07:38:50Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -34,7 +34,8 @@ claimed-at: 2026-12-22T07:25:42Z
 
 - [x] a PATCH answer for a repo other than the one shown is dropped; test in core/web/ui settings model
   proof: test 'a PATCH answer for a repo other than the one shown is dropped' (core/web/ui/src/features/edit-settings/model/settings.test.ts); e2e 'a settings answer of a repo left behind is dropped'
-- [ ] an older PATCH answer arriving after a newer one is dropped; test
+- [x] an older PATCH answer arriving after a newer one is dropped; test
+  proof: tests 'an older PATCH answer after a newer one is dropped: the same row / two rows' (settings.test.ts)
 - [ ] saving one row keeps unsaved values of other rows (logbook days, default-board ticks); test
 - [ ] npm test and go test ./... -race green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
 - [ ] switching repo empties the page at once: no row, typed value, tick, error or 'Saved' of the previous repo is shown while the new one loads; test
