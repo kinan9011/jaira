@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:49:56Z
+updated-at: 2026-12-22T14:49:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -44,7 +44,7 @@ claimed-at: 2026-12-22T14:42:29Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] core/milestone/write.go saveAll(): collect every *RecordError and return errors.Join of them (nil when there is none) instead of the first. EditAll(): the same, recErr = errors.Join(recErr, err). Correct both comments ('the first ref failure comes back'). A failed save still stops both and is returned alone, as today. errors.As(err, &re) keeps finding the first one in a join, so EditFields, lockAndMigrate and msDone work unchanged. Rename and Create use saveAndRecord and keep their plain *RecordError.
+- [ ] core/milestone/write.go: one *RecordError tells of every milestone, so no reader changes. New method func (e *RecordError) also(o *RecordError) { e.Err = fmt.Errorf("%w; nor could milestone %q: %w", e.Err, o.Name, o.Err) }. Name stays the first milestone. Say in the comment at RecordError: Err also holds the later milestones of the same write, by name, because every reader prints Name and Err.
 - [ ] core/milestone/write.go, beside RecordError: func RecordErrors(err error) []*RecordError, every one an error holds, in order: err itself when it is one, else walk Unwrap() []error, else Unwrap() error, recursively (EditAll nests a join in a join).
 - [ ] The two readers that name only one. internal/cli/milestones.go warnIfRecordOnly(): lost := milestone.RecordErrors(err); none: return err; else one warnRef per entry with the payload and text of today, return nil. internal/tui/layer.go recordOnly(): the same list, one line per entry in the text of today, joined with newlines into one m.notify (renderMessage wraps and splits on newlines). internal/cli/web_late.go needs no change: lateRecorder notes each milestone as it is recorded.
 - [ ] Core test, core/milestone/write_test.go beside TestEditTakingAMilestoneOutClosesTheChain: a, b and c after a, fakeRec{err: ...}: Edit a with Unplace: RecordErrors names a, b, c in this order, all three files are saved, errors.As still finds one. With no err: Edit returns nil. EditAll over two milestones with a failing recorder: both named. RecordErrors(nil) and of a foreign error: empty.
