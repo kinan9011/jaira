@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T10:01:50Z
+updated-at: 2026-12-22T10:01:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:36Z
@@ -39,11 +39,11 @@ hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (
 review-verdict: "accept: criteria 1 to 5 hold, no text is lost in the web panel; no blocker. Criterion 6 is struck, not seen"
 review-round: 2
 review-check: |-
-  1. In this repository: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -v /tmp:/out -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /out/jaira-try ./cmd/jaira ; J=/tmp/jaira-try
-  2. In a throwaway board (steps 2 and 3 of the check on TQ4YRM) run $J pull <id of Demo> and open the file in .jaira/tickets/ in an editor. Type: Prose under plan. below ## Plan ; Prose between. below the item in ## Definition of Done ; Prose under progress. below ## Progress . Save. Then $J note <id> a note
-  3. $J web --port 4811 , open the ticket Demo. The Body part shows each of the three sentences once, under Plan, Definition of Done and Progress. The item and the note each show once, in their own lists. The line <Steps, in order ...> is nowhere.
-  4. Stop the web board, run $J in the terminal, open Demo. The three sentences stand readable below the checklists, none runs past the edge; make the window narrow and look again.
-  5. Create a second ticket and open it on the web: no empty Plan or Progress heading.
+  1. Do steps 1 to 3 of the check on TQ4YRM: they build /tmp/jaira-try as $J and make a throwaway board with the ticket Demo.
+  2. $J pull <id of Demo> , then open its file in .jaira/tickets/ in an editor. Type these lines and save: "Prose under plan." below ## Plan ; "Prose between." and "#42 blocks this" below the item in ## Definition of Done ; "Prose under progress." and "#79 is the cause" below ## Progress ; "### Plan C: after the freeze" as the last line. Then run: $J note <id of Demo> "a note"
+  3. Run: $J web --port 4811 , open http://127.0.0.1:4811/ and the ticket Demo. The Body part shows each typed line once, under Definition of Done, Plan and Progress. The item "one" shows once under Done when, the note once under Notes. The line starting <Steps, in order is nowhere.
+  4. Create a second ticket with $J create Fresh --goal g --context c --dod one and open it on the web. Its Body shows Options only, no empty Plan or Progress heading.
+  5. Stop the web board and run $J in the terminal. Press Enter twice: once for the board, once for Demo. The same lines stand readable below the checklists, "#42 blocks this" and "#79 is the cause" included, and "plan c: after the freeze" has a line of its own. Make the window narrow: no line runs past the edge.
 review-verdict-gaps: |-
   note: elsewhere: internal/tui/view.go:1034 the terminal takes every line starting with # for a section label and drops it when nothing stands under it, so "#79 is the cause" alone under Progress shows on the web and not in the terminal, and the release note is too wide by that case; rule older than this ticket (6b77a3b5), goal and criteria 1, 2, 4 are about the web panel. New ticket: decide what counts as a heading and which empty ones show
   note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test, nobody has looked at it; step 4 of the check covers it
