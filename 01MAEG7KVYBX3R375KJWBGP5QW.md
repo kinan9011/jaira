@@ -20,10 +20,10 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:48:49Z
+updated-at: 2026-12-22T14:50:19Z
 updated-by: Kinan
-claimed-by: DZQ75T-199472
-claimed-at: 2026-12-22T14:41:56Z
+claimed-by: DZQ75T-622387
+claimed-at: 2026-12-22T14:50:18Z
 ---
 
 # Self upgrade follows a redirect from https to plain http
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T14:41:56Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] New file core/selfupdate/address.go: func trusted(u *url.URL) bool, cut out of OverrideOf without changing its rule (host not empty; https, or http without user info on localhost, 127.0.0.1, ::1). OverrideOf calls it; TestReleaseHostOverride* stays green unchanged
+- [~] New file core/selfupdate/address.go: func trusted(u *url.URL) bool, cut out of OverrideOf without changing its rule (host not empty; https, or http without user info on localhost, 127.0.0.1, ::1). OverrideOf calls it; TestReleaseHostOverride* stays green unchanged
 - [ ] address.go: func ShownAddress(raw string) string, the only way an address reaches a message. It parses raw and returns scheme, host and path, without user info, query and fragment. When raw does not parse, or an @ is left in path, query or fragment, it returns the fixed text '(address not shown)'
 - [ ] address.go: func CheckStep(from, to *url.URL) error. Refuses when to is not trusted, and when from is https and to is http (loopback too). Text: 'refused to go from <ShownAddress(from)> to <ShownAddress(to)>: only https is allowed there'
 - [ ] address.go: func NewHTTPClient() *http.Client with Timeout 30s and CheckRedirect: stop at len(via) >= 10 with 'stopped after 10 redirects', else CheckStep(via[len(via)-1].URL, req.URL). selfupdate.New and market.New both use it
