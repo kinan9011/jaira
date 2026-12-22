@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:43:04Z
+updated-at: 2026-12-22T07:43:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -62,3 +62,4 @@ Cost of the double read: /api/repos is answered from memory. The board is read t
 Rejected: reading only after onopen. It avoids every double read, but a proxy that holds the stream back would leave the page on Loading for ever; it would need a timer.
 Paused: onopen sets dirty, resume() reloads. Reconnect: same path as before.
 Tried on a scratch copy of live.ts together with the 7QZGSR and 8HWPKK changes: only the one old test named in step 1 breaks.
+- **2026-12-22 07:43 · Kinan** — critique: no finding. Read live.ts together with 7QZGSR and 8HWPKK. Stands on the note of 07:29: the double read at start is accepted, reading only after onopen was rejected.
