@@ -20,13 +20,21 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:41:24.001Z
+updated-at: 2026-12-22T18:51:42.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
-outcome-what: "Four popups (search, people/tags/milestones picker, lane picker, key map) carry closedby=\"any\"; dist rebuilt; two browser tests; release note"
-outcome-why: "A modal <dialog> ignores outside clicks unless closedby=\"any\" is set"
-outcome-resolves: "A click beside those popups closes them through the same onclose path as Esc, so nothing is applied"
+outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; four browser tests; release note"
+outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
+outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them"
+review-summary: none
+review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
+test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 unit tests, go vet and go test ./...; the new popup test fails on the build before the change"
+hunt-verdict: "fail: in Firefox a tap beside a popup also presses the button under it"
+round: 2
+back-from: testing
+back-by: lane
+back-count: 1
 ---
 
 # Web board: a click outside a picker or search popup does not close it
@@ -38,7 +46,9 @@ outcome-resolves: "A click beside those popups closes them through the same oncl
 - [x] An outside click on a picker leaves the filter as it was, like Esc
   proof: same test: a tag ticked, then a click beside; the address holds no tag: filter
 - [x] The move dialog and the roadmap dialog still stay open on an outside click
-  proof: roadmap: e2e "a click beside the roadmap form keeps it and what was typed"; MoveDialog.svelte:43 unchanged, carries no closedby
+  proof: roadmap: e2e "a click beside the roadmap form keeps it and what was typed"; MoveDialog.svelte does not use closeBeside
+- [x] A tap beside a popup closes it and presses nothing under it, in Firefox and Chromium
+  proof: e2e "a tap beside a popup closes it and presses nothing under it"; fails in Firefox with closedby="any"
 
 ## Options
 
@@ -51,3 +61,7 @@ outcome-resolves: "A click beside those popups closes them through the same oncl
 
 ## Progress
 - **2026-12-22 18:41 · Kinan** — closedby="any" instead of an own click handler: a click on the dialog's padding also has the dialog as target, so a handler needs geometry and drag cases the browser already covers. The e2e popup test must stand before the roadmap tests, which leave the page on another repo.
+- **2026-12-22 18:50 · Kinan** — bughunt: change: blocker: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:65 - class: in Firefox with touch input, a tap beside a closedby="any" dialog closes it and also presses whatever lies under the finger; same attribute in features/filter-board/ui/TickPicker.svelte:43, features/move-ticket/ui/LanePicker.svelte:32, widgets/key-map/ui/KeyMap.svelte:12. Cause: the dialog closes on pointerup, and Firefox sends mousedown/mouseup/click after touchend to the page that is no longer inert. Example: ticket panel open, search open, tap beside it over "Claim": the search closes and the ticket file on disk is written (updated_at changed, Claim button gone). Over the theme button the theme switches, 3 of 3. With closedby removed from the live dialog the same tap writes nothing. Not affected: Firefox with a mouse, Chromium with mouse or touch. Limit: seen in Playwright Firefox 159 with synthesized touch, not on a real touchscreen. The new e2e test clicks with the mouse only, so it cannot see this. ran: node /tmp/claude-1000/s/677358430457/scratchpad/hunt/h4.mjs (Claim) and h2.mjs (theme)
+- **2026-12-22 18:50 · Kinan** — hunt report: 1 finding, 1 change (blocker), 0 pre-existing, noted on H9VFBE | read whole: the four dialog components, App.svelte, BoardPage.svelte, MoveDialog.svelte, shared/lib/keys.ts; e2e/move.e2e.ts only its diff and its setup/helpers | not checked: Safari, a real touchscreen, the generated dist bundle, the full e2e suite. LanePicker and TickPicker were not tapped through in Firefox touch over a live button; they are listed because they carry the same attribute
+- **2026-12-22 18:50 · Kinan** — bughunt: done at 311b9b4f - 1 findings (1 change, 0 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
+- **2026-12-22 18:51 · Kinan** — closedby="any" is out: Firefox hands the tap on to the button under it (Mozilla bug 2022750). src/shared/lib/beside.ts closes on click, the last event of a tap; works in every browser.

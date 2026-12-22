@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { closeBeside } from '@/shared/lib/beside';
   import { tick } from 'svelte';
   import { request } from '@/shared/api';
   import { byRepo, dialogKey, newest, type Answer, type Hit } from '../model/search';
@@ -62,7 +63,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" closedby="any" use:open onclose={onclose} onkeydown={key} aria-label="Search all repositories">
+<dialog class="modal" use:closeBeside use:open onclose={onclose} onkeydown={key} aria-label="Search all repositories">
   <input bind:value={text} oninput={typed} placeholder="Search all repositories" aria-label="Search all repositories" />
   <div class="results" bind:this={list} role="listbox" aria-label="Results">
     {#each groups as g (g.hits[0].repo)}
