@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:13:35Z
+updated-at: 2026-12-22T08:13:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-832528
 claimed-at: 2026-12-22T08:08:18Z
@@ -50,7 +50,7 @@ back-count: 1
 - [x] A fresh ticket's panel shows no template placeholder, no empty section and no bare heading, also with CRLF line endings and after steps were added under the placeholder
   proof: TestStripChecklistSectionsKeepsProse (fresh, fresh CRLF, placeholder above items, empty sections, section names in any case/dash/underscore); TestStripNotesKeepsProse (empty section, CRLF); TestWebPanelKeepsTypedProse (fresh ticket)
 - [x] Acceptance rule: showing a stray line is better than losing body text; only parsed items, their shown proof, notes and the exact template line are left out
-  proof: core/ticket/bodyview.go: only parseCheckbox lines, the kept proof, planPlaceholder and notes are left out; TestStripChecklistSectionsKeepsProse (second proof, orphan proof, angle brackets)
+  proof: core/ticket/bodyview.go: a heading goes only when empty and exactly a section name; TestStripChecklistSectionsKeepsProse (headings with their own text stay, second proof, orphan proof, angle brackets)
 - [-] seen by a person: 'jaira' in a terminal, detail view of a ticket with prose under Plan: the prose stands readable below the checklists
   proof: not needed: the Go test over the rendered terminal detail view (plan item 7) proves it; the teamlead allows a person's item only where nothing else can
 - **2026-12-22 07:25 · Kinan** — parent session: orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); branch feat/tq4yrm carries TQ4YRM, G3FG8F, 17AV52 in this order, base origin/feat/web-board 9c6cc3f4
