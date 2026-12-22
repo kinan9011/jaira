@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T11:00:51Z
+updated-at: 2026-12-22T11:00:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
@@ -34,6 +34,7 @@ back-by: lane
 back-count: 1
 review-gaps: "none left. Commit 84e39066 uses the existing ticketFiles helper instead of a second counter and merges the two sync-tasks tests that started with the same failing run. The cursor fix in closeFollowUp is one line through selectByID, with a test. Left alone: blockTags returns a path nobody reads, because it shares its type in the test table with blockOutbox; the small failingWrite recorder exists in core/edit and internal/tui, because test helpers of two packages cannot be shared without a package of their own."
 test-verdict: "pass: Head 84e39066: build, gofmt, go vet, go test -race of all packages, npm test 470/470, e2e Chromium and Firefox 78/78 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-8 verified by the named tests. Tried with the built binary: a create whose record fails exits 1 with empty output and one file; after a failed sync-tasks the second run creates nothing and the board shows one ticket. Terminal board behaviour checked through its tests only."
+hunt-verdict: "pass: bughunt done at 84e39066, 0 change, 1 pre-existing (filed as FYW1R9); older findings from the round at a5d131d8 are 203HNH and 0FBH6V"
 ---
 
 # A create that fails after writing the file makes a second ticket on retry
