@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:43:52Z
+updated-at: 2026-12-22T15:43:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:21Z
@@ -80,3 +80,4 @@ Why the value is not shown: the variable name is enough to find it, and an addre
 - **2026-12-22 15:30 · Kinan** — dispatcher: correction, override_warning_test.go:41 is a URL path (r.URL.Path), not a file path. filepath.Join would be wrong on Windows; the scan's exemption '//wintrap:ok <reason>' or package path is the fix.
 - **2026-12-22 15:32 · Kinan** — critique at 598bdd40 (test only): no finding. path.Base on the request path is right for a URL and needs no exemption mark; it matches the same requests as before. Run with golang:1.27 on a copy of 56b8a2f7: internal/wintrap green, the override and stay-quiet tests of internal/cli green, vet and gofmt clean.
 - **2026-12-22 15:43 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go (Latest: apiBase()+"/releases/latest", DownloadURL: downloadBase()+"/"+tag) - class: an override carrying a query or fragment is accepted as usable, then the path is appended after it, so the wrong address is asked and nothing says why; the warning hides the query; example: JAIRA_RELEASE_API=https://host/api?token=x asks /api?token=x/releases/latest; core/market/market.go apiBase handles this with url.Parse; read
+- **2026-12-22 15:43 · Kinan** — hunt report: 1 finding (0 change), note on 635M0M | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: a real GitHub request, the query override against a server (read only)
