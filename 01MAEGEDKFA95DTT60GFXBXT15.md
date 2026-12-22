@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T16:03:57Z
+updated-at: 2026-12-22T16:03:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -30,6 +30,9 @@ review-summary: "On the web Settings page, every key press in the logbook-days f
 review-gaps: "note: limit: a server refusal of an older number that arrives after a valid new one was typed stands under the new one until the next key press; hiding it would hide a failed save"
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-3 verified by 'a valid number of days ends the error under it' in both browsers; browser-only change, exercised through the e2e suites on the head binary, no separate manual run"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 findings"
+review-verdict: "accept: all three definition-of-done items hold; the browser test ran green again on a fresh build of adf71c7e; no defect found"
+review-round: 1
+review-verdict-gaps: "note: limit: a server refusal of an older number that arrives after a valid new one was typed stands under the new one until the next key press; hiding it would hide a failed save"
 ---
 
 # Web Settings: the logbook-days error stays although the value is valid again
