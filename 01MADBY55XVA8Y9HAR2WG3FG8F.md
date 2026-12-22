@@ -21,14 +21,14 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T09:14:46Z
+updated-at: 2026-12-22T09:14:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-2652354
 claimed-at: 2026-12-22T09:14:46Z
 outcome-what: "Only '#' signs followed by a space are a heading in the terminal detail view and in the checklist strip; a heading with its own text and nothing below keeps its label; bare section names still go when empty. The web panel strips the notes before the checklists."
 outcome-why: "Lines like '#79 is the cause' never reached the terminal, and text after an emptied checklist section below Progress never reached the web panel."
 outcome-resolves: "DoD 7: TestBodySectionsKeepHashLines. Round 4: TestWebPanelKeepsTypedProse shows '### Details' and its prose after an emptied '## After done' once, note and item once; StripNotes has no other caller beside StripChecklistSections."
-review-summary: "internal/cli/web_panel.go:79 strips the checklists before the notes, so body text after an emptied checklist section below Progress is in no place in the web panel; call StripNotes first: DropLeadingTitle(StripChecklistSections(StripNotes(t.Body)))"
+review-summary: "none"
 round: 4
 back-from: critique
 back-by: lane
