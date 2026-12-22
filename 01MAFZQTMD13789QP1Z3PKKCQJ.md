@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:21:48Z
+updated-at: 2026-12-22T23:21:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-22T23:00:27Z
   proof: TestWebHubPicksUpARemoteAddedAndRemovedWhileRunning asserts 'jaira share'
 - [x] jaira-teamlead SKILL.md lists epics when reading the board and describes proposing and creating tickets for an epic with none
   proof: core/role/builtin/jaira-teamlead/SKILL.md 'An epic without tickets is yours to split'
-- [ ] Release note, docs/COMMANDS.md and the web board spec say the same; go test ./... (except a failure that already happens on feat/web-board), npm test and npm run e2e pass
+- [x] Release note, docs/COMMANDS.md and the web board spec say the same; go test ./... (except a failure that already happens on feat/web-board), npm test and npm run e2e pass
+  proof: go test ./... green after shipped.sha256 line, npm test 318 pass, npm run e2e 144/144, core/release/notes/PKKCQJ.md
 - [ ] seen by a person: the web board header, lanes and Epics view in a browser, New epic opened with n
 
 ## Options
