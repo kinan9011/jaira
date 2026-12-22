@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:53:58Z
+updated-at: 2026-12-22T09:54:26Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -29,12 +29,7 @@ outcome-what: "lane.Remove deletes the file whose id is the lane, not <id>.md. T
 outcome-why: "A lane in a differently named file came back on the next load, and a <id>.md holding another lane was deleted."
 outcome-resolves: "Tests cover another file name, two files with one id and an <id>.md holding another lane. Each failed on the old code. The full test run is still to tick."
 review-summary: none
-review-gaps: |-
-  1. Open item: the web lane editor must answer 409 with both files named when two files hold the lane. In internal/cli/web_config.go, RemoveLane, add errors.Is(err, lane.ErrManyLaneFiles) to the condition that already wraps web.ErrConflict, not a second block. One test.
-  2. core/lane/remove_test.go: delete hasID. Every case in the table holds a human lane, so its check is always true; test only that human is still on the board.
-  3. core/lane/remove_test.go: delete writeFile and use writeLane from lane_test.go in the same package; it also creates the lane directory. Write the order file with SaveOrder or writeLane.
-  4. core/lane/order.go, comment on Remove: re-wrap the line that grew too long.
-  Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see.
+review-gaps: "none left. Commit d978406f answers all four findings: the web lane editor answers 409 through the existing condition, with a test; hasID and writeFile are gone from core/lane/remove_test.go; the comment on Remove is wrapped again. Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see."
 round: 2
 back-from: optimize
 back-by: lane
