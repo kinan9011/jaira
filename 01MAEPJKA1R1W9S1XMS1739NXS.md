@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:07:41Z
+updated-at: 2026-12-22T16:07:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -99,3 +99,8 @@ Fix, tried in a copy: if (!answer) { told[k] = Math.max(told[k] ?? 0, n); return
 Add the example as a browser test in core/web/ui/e2e/move.e2e.ts, after 'a refusal is told after the same row was answered in another repository'. Then rebuild dist.
 Weight: nothing wrong is saved, only the text is wrong, and it is rare.
 - **2026-12-22 16:07 · Kinan** — hunt report: round 2, no new findings (round 1 pre-existing 'Saved' note stands) | read as a diff: pages/settings/ui/SettingsPage.svelte (write(): an answer for a repo left behind advances told[k], success and refusal alike, shown.write answers null for both), e2e/move.e2e.ts new test | not run: tests (tester's); built ui/dist not compared with source
+- **2026-12-22 16:07 · Kinan** — bughunt: done at ece19097 - 0 findings in the diff since adf71c7e, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/739NXS.md core/web/ui/dist/assets/index-B9a8_kL8.js core/web/ui/dist/assets/index-ByUR-HLi.js core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/assets/index-DyHqxUQZ.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
+- **2026-12-22 16:07 · Kinan** — critique round 3, ece19097: the review's blocker is closed. An answer that arrives while another repository is shown now counts as told, landed or refused alike (shown.write gives null for both).
+Replayed with the real shown.ts, 12 orders: the save answered away landed or refused, then the older one landed or refused, then no newer save, one that lands, one that is refused. The older one never speaks, a newer save always does, the other repository sees nothing. Without the line the older refusal appears.
+Days and default-board row go through the same code; a switch has already emptied days and ticks, so the early return leaves nothing behind there. Math.max is needed: an older answer may arrive after a newer one.
+Left: a newest save refused while another repository is shown is told nowhere, the accepted limit in the planning note of 7SM3HX.
