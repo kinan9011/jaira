@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:04:42Z
+updated-at: 2026-12-22T11:22:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -133,3 +133,4 @@ FOR SIGNOFF: name this hold beside the known limit of the unsent copy.
 Not for this ticket: an empty lease puts a ticket deleted on the remote back. Older than this branch, filed as QW6F9B. This branch widens it to a file whose updated-by alone differs, and to a history that cannot be read.
 Checked, let stand: the new history lookup runs only for a write to a hand-edited file (2 more git processes); 'jaira list' and 'next' run 30 git processes before and after, 31 tickets, 10 hand-edited. Mutants killed: newest instead of oldest, no updated-by check, no match leasing the current ref, merge comparing the fraction, both merge stamps, Touch not moving forward.
 - **2026-12-22 11:04 · Kinan** — Dispatcher, for this round, beside the critique's findings: QW6F9B says J4GSJ9 made one old defect wider. On 6517b0ef a write was refused when only updated-by differs, or when reading the ref's history fails; since 0f328a2e it queues an empty lease and can put a ticket deleted on the remote back. A regression of this branch is fixed on this branch: both cases must again end in 'not sent' (merge or hold while the ref exists), with a test that fails on 0f328a2e. The older part (updated-at itself changed or removed) stays in QW6F9B unless the very same line settles it; then say so on QW6F9B.
+- **2026-12-22 11:22 · Kinan** — Round 2: an unknown base on an existing ref is now the lease gitref.NoBase (refused without a push; merged while the ref exists, 'gone' once removed, also for a delete that inherits it). This one line also covers QW6F9B's changed and removed updated-at (core/refsync/goneref_test.go). An older binary reading a queued no-base entry fails to send it and keeps it queued. dist rebuilt from source in a scratch copy: unchanged.
