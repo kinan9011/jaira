@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:29:58Z
+updated-at: 2026-12-22T07:30:00Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -34,6 +34,7 @@ claimed-at: 2026-12-22T07:25:48Z
 - [ ] #/?board=<name> without a repository keeps the board choice or shows a notice, never drops it silently; live.test.ts updated
 - [ ] z/c/b do nothing while focus is inside the ticket panel, with a test
 - [ ] an ambiguous or unknown ?ticket= highlights no card; j and k step from the ticket a lowercase handle or id prefix opened
+- [ ] z and c still work with the panel open while focus is on the board, and m still moves the open ticket with focus inside the panel
 
 ## Options
 
