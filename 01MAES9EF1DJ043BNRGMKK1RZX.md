@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:49:25Z
+updated-at: 2026-12-22T14:49:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -53,3 +53,8 @@ claimed-at: 2026-12-22T14:42:29Z
 
 ## Progress
 - **2026-12-22 14:48 · Kinan** — Scope freeze by Kinan (2026-12-22, via the teamlead): no new change in internal/tui on this branch; a test there that breaks through a shared function may be adapted. If the terminal roadmap needs its own change to name every milestone, stop and ask.
+- **2026-12-22 14:49 · Kinan** — Planned. What I found: the web page already names every one. lateRecorder.RecordMilestone (internal/cli/web_late.go) notes each milestone as it is recorded, before saveAll drops the rest. The ticket context is wrong there. It gets a test, no change.
+Wrong today: the command (warnIfRecordOnly) and the terminal roadmap (recordOnly). Both take the first *RecordError.
+Why errors.Join and not a list field on RecordError: every errors.As in the code keeps working, and RecordErrors is the one new thing to read.
+Same pattern elsewhere, not part of a removal, left: core/milestone/migrate.go Migrate and core/refsync publishUnsent keep the first failure only (a fetch, which tries again); refsync is not ours. If a file save fails half way (disk full), that error is shown alone and the milestones not queued before it are not named; mixing them would let a real failure pass as a warning.
+JSON on stderr: one line per milestone, as reportTwins and reportConflicts do, so a reader of today's shape still works.
