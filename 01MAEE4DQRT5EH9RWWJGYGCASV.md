@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T11:05:56Z
+updated-at: 2026-12-22T11:05:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -49,7 +49,7 @@ claimed-at: 2026-12-22T10:07:50Z
 - [x] RoadmapPage.svelte, submit(): replace write() by dialogWrite() with what = `Create ${f.name}` or `Edit ${labelOf(id)}`; `if (!w) return;`, then select and close() as now. Drop its own `mine`. MilestoneForm.svelte does not change: it still shows what submit() throws.
 - [x] RoadmapPage.svelte, pick(id) and remove(): use dialogWrite() with what = `Connect ${label}` and `Remove ${labelOf(id)}`; act (select, close()) only when it returned an answer; catch sets dialogError without a turn check. For pick take the label from plus.choices.find((c) => c.id === id)?.label ?? labelOf(id). Drop their own `mine`. Compute what before the await, because a label can change.
 - [x] RoadmapPage.svelte, markup between loadError and notice: {#each Object.entries(refused) as [what, why] (what)} <div class="mark error" role="alert">{what} failed: {why} <button class="dismiss" onclick={() => delete refused[what]}>Dismiss</button></div> {/each}. Style .dismiss like .more in TicketPanel.svelte (font: inherit, no background, 1px var(--line) border, small padding). Use a div, not p.mark: existing tests read p.mark for the notice line.
-- [ ] core/web/ui/e2e/move.e2e.ts, untouched(): read `.mark` instead of `p.mark`, so the repo switch tests also prove that no refusal shows on the other repo. Add a helper `const refusals = () => page.locator(".mark.error")`.
+- [x] core/web/ui/e2e/move.e2e.ts, untouched(): read `.mark` instead of `p.mark`, so the repo switch tests also prove that no refusal shows on the other repo. Add a helper `const refusals = () => page.locator(".mark.error")`.
 - [ ] e2e, loop over WRITES: test `a ${name} refused after its dialog was closed is told on the page`: roadmaps(), holdBack(method, path, true), send(m), press Escape, wait until modal().count() is 0, release(); refusals() has one entry that contains "failed: refused" and the name of the milestone (new-<a> for create, b for connect, a for edit and remove). Then Dismiss removes it.
 - [ ] e2e, loop over WRITES: test `a ${name} refused with its dialog open is told in the dialog only`: the same without Escape; modal().getByRole("alert") reads "refused" and refusals() is empty.
 - [ ] e2e, test "a refusal on the page outlives another write and goes when the change is sent again": remove refused after Escape as above; press Next colour in the drawer and wait for its answer: the refusal is still there. page.unrouteAll(), then Remove again and confirm: the refusal is gone and the dialog is closed.
