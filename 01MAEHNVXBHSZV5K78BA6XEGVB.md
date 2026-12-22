@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:42:18Z
+updated-at: 2026-12-22T15:42:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3130981
 claimed-at: 2026-12-22T15:42:10Z
@@ -36,6 +36,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "none; every new helper (closingFence, startsWithGateName, listMarker) has a use, gateNames is gone, no second fence reader in the repository"
 ---
 
 # A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate
