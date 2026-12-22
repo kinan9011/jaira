@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:38:15Z
+updated-at: 2026-12-22T07:38:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-3808961
 claimed-at: 2026-12-22T07:31:05Z
@@ -51,7 +51,7 @@ claimed-at: 2026-12-22T07:31:05Z
 - [x] core/web tests with the fakes: NotQueuedError alone, together with a failing Push (both texts), and a refusal, on a ticket route and a roadmap route
 - [x] Definition-of-done item 2 as a Go test: after the failed add repair the queue, fetch on ada (change gone), add again, fetch on grace (she has it); a new milestone reaches grace after ada's fetch without another write
 - [x] Panel: no UI code change and no dist rebuild. The answer goes post() -> landed() -> notePush() -> noticeOf() -> TicketPanel.svelte:171 ('Saved here, not pushed yet: ...'); the roadmap shows it as notice (RoadmapPage.svelte:92). Prove it with an e2e case in core/web/ui/e2e/move.e2e.ts: stub POST **/milestones with the ticket plus push_error, pick a milestone in the panel, expect the text
-- [ ] Write core/release/notes/TQ4YRM.md (one line, as an instruction) and one sentence at push_error in docs/superpowers/specs/2026-12-19-web-board-design.md; run go vet and go test for core/web, core/milestone, internal/cli
+- [x] Write core/release/notes/TQ4YRM.md (one line, as an instruction) and one sentence at push_error in docs/superpowers/specs/2026-12-19-web-board-design.md; run go vet and go test for core/web, core/milestone, internal/cli
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); branch feat/tq4yrm carries TQ4YRM, G3FG8F, 17AV52 in this order, base origin/feat/web-board 9c6cc3f4
