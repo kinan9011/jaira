@@ -20,7 +20,8 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T11:00:53Z
+updated-at: 2026-12-22T14:41:31Z
+updated-by: Kinan
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
