@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:49:18Z
+updated-at: 2026-12-22T15:49:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:21Z
@@ -31,6 +31,7 @@ back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; each refused-address kind warns once on stderr with its reason in self upgrade --check --json and lanes market --json, blank/empty silent, no part of the address shown; writes nothing"
+hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 1 pre-existing (query override gets the path appended, note for the person)"
 ---
 
 # A refused release or market address is dropped without a word
