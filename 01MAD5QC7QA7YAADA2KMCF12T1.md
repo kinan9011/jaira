@@ -21,11 +21,11 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:56:45Z
+updated-at: 2026-12-22T08:57:44Z
 assignee: Kinan
 updated-by: Kinan
-claimed-by: DZQ75T-941437
-claimed-at: 2026-12-22T08:12:39Z
+claimed-by: DZQ75T-2184057
+claimed-at: 2026-12-22T08:57:44Z
 outcome-what: "shared/lib/shown.ts reads the shown repo again after every write, also one of a repo left behind, and throws a refusal without waiting for that read. SettingsPage.svelte calls onwrite for a left repo too and, through settle() in features/edit-settings/model/settings.ts, counts a value put back to the server's as not unsaved unless that row's save is out. Unit tests, two browser tests, rebuilt dist."
 outcome-why: "A save answer was put straight into the page state: it could show another repo's settings, go back to an older state, or drop unsaved input. Round 2: most settings are per person, so dropping a left repo's answer without reading again kept old values and could undo the save."
 outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped, the shown repo is read again (shown.test.ts, settings.test.ts). DoD 3 and 6: typed days and ticks survive landed and refused saves (e2e). DoD 5: a repo switch empties the page at once (e2e). DoD 4: npm test 468, go vet, e2e Chromium and Firefox 74/74, dist rebuilt with no diff; go test -race is testing's. Categories checked: concurrency (late, out-of-order, switched answers; put-back during a save), errors (refusal not held back by a slow read), input (days text compared exactly, ticks of unlisted lanes), permissions unchanged."
