@@ -61,7 +61,7 @@ func TestWebMovesATicket(t *testing.T) {
 // A person's pull claims an unassigned ticket, as the terminal board does.
 func TestWebMoveClaimsAnUnassignedTicket(t *testing.T) {
 	b := newWriteBoard(t)
-	id := b.want(200, "POST", "", `{"title":"Nobody's","goal":"g","context":"c","dod":["x"]}`)["id"].(string)
+	id := b.want(200, "POST", "", `{`+b.follows()+`,"title":"Nobody's","goal":"g","context":"c","dod":["x"]}`)["id"].(string)
 	b.want(200, "POST", "/"+id+"/move", `{"to":"todo"}`)
 	if got := b.load(id).Assignee; got != "ada" {
 		t.Errorf("assignee = %q; want the person who moved it", got)

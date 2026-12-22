@@ -107,7 +107,8 @@ func TestWebAnswersWhatTheWriteLeftNotWhatCameAfter(t *testing.T) {
 	})
 	t.Run("create", func(t *testing.T) {
 		var made string
-		ans := held(t, "POST", "", `{"title":"New one","goal":"mine","context":"c","dod":["d"],"assignee":"ada"}`, func() {
+		src := b.follows()
+		ans := held(t, "POST", "", `{`+src+`,"title":"New one","goal":"mine","context":"c","dod":["d"],"assignee":"ada"}`, func() {
 			all, err := agent.List()
 			if err != nil {
 				t.Error(err)

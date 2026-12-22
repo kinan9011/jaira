@@ -62,19 +62,18 @@ test('b goes to the next board, wraps, and the default is spelled empty', () => 
   assert.equal(nextBoard([], 'x'), 'x');
 });
 
-test('the filter and needs-me hide cards only; a question shows anywhere and the draft always', () => {
+test('the filter and needs-me hide cards only; a question shows anywhere', () => {
   const t = (id: string, over: object = {}) => ({ id, handle: id, title: id, status: 'x', ...over });
   const hidden = { card: { hidden: true } };
   const d = {
     lanes: [{ id: 'todo', name: 'todo', kind: 'work' }, { id: 'human', name: 'human', kind: 'human' }],
-    tickets: { todo: [t('a'), t('b', hidden), t('c', { question: 'why?' }), t('new', hidden)], human: [t('d'), t('e', hidden)] },
+    tickets: { todo: [t('a'), t('b', hidden), t('c', { question: 'why?' })], human: [t('d'), t('e', hidden)] },
     logbook: [],
   } as never;
   const ids = (show: object) => columns(d, false, show).map((c) => c.cards.map((x) => x.ticket.id));
   assert.deepEqual(ids({}), [['a', 'c'], ['d']]);
   assert.deepEqual(ids({ needsMe: true }), [['c'], ['d']]);
-  assert.deepEqual(ids({ needsMe: true, draft: 'new' }), [['c', 'new'], ['d']]);
-  assert.deepEqual(ids({ needsMe: true, draft: 'new', open: 'a' }), [['a', 'c', 'new'], ['d']]);
+  assert.deepEqual(ids({ needsMe: true, open: 'a' }), [['a', 'c'], ['d']]);
   assert.equal(columns(d)[0].count, 2);
 });
 

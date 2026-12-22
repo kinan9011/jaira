@@ -91,8 +91,8 @@
   <button class="toggle" onclick={onsearch} title="Search all repositories (Ctrl/Cmd-K)" aria-label="Search all repositories">
     <Icon name="search" size={16} />
   </button>
-  <button class="new" onclick={onnew} title="New ticket (n)" aria-label="New ticket">
-    <Icon name="plus" size={16} /><span>New ticket</span>
+  <button class="new" onclick={onnew} title="New epic (n)" aria-label="New epic">
+    <Icon name="plus" size={16} /><span>New epic</span>
   </button>
 </header>
 

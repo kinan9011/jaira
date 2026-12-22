@@ -358,6 +358,9 @@ func (w *webSource) CreateEpic(raw, title, description string) error {
 	if errors.Is(err, epic.ErrExists) {
 		return fmt.Errorf("epic %s: %w", name, web.ErrExists)
 	}
+	if errors.Is(err, epic.ErrNoRefs) {
+		return fmt.Errorf("%w: %v — 'jaira share' sets one up", web.ErrInvalid, err)
+	}
 	return err
 }
 

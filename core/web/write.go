@@ -311,6 +311,11 @@ func (h *Hub) writeRoutes(mux *http.ServeMux) {
 		if err := need(w, r, &in, `{"title": ..., "goal": ..., "context": ..., "dod": [...], "tags": [...], "assignee": ..., "board": ..., "lane": ..., "follows": ...}`); err != nil {
 			return "", MoveNotes{}, err
 		}
+		// A person creates epics on this board; only a follow-up of a ticket is
+		// theirs to add. This also stops a page still open from before.
+		if strings.TrimSpace(in.Follows) == "" {
+			return "", MoveNotes{}, fmt.Errorf("the web board creates epics, not tickets; a new ticket here must follow another one (follows): %w", ErrInvalid)
+		}
 		id, wrote, err := hd.Writer.CreateTicket(in)
 		return id, MoveNotes{Wrote: wrote}, err
 	}))

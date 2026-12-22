@@ -958,197 +958,6 @@ test('a delete that could not be queued leaves the panel open with the warning',
   assert.equal(onBoard(id), false);
 });
 
-test('the new ticket form and the panel after Save show a write that was not queued', async () => {
-  await unqueue('form', /\/tickets\/[^/]+$/, '', 'PATCH');
-  await lane('backlog').getByRole('button', { name: /^New ticket in/ }).click();
-  await page.getByLabel('Title of the new ticket').fill('held form');
-  await page.keyboard.press('Enter');
-  await panel().getByLabel('Goal').fill('kept');
-  await panel().getByRole('button', { name: 'Save', exact: true }).click();
-  await panel().getByRole('article', { name: 'held form' }).waitFor();
-  assert.equal(await unqueued().count(), 1);
-});
-
-test('a new ticket that could not be queued is made once, and its form says so', async () => {
-  await unqueue('create', /\/tickets$/, '', 'POST');
-  await lane('backlog').getByRole('button', { name: /^New ticket in/ }).click();
-  await page.getByLabel('Title of the new ticket').fill('held create');
-  await page.keyboard.press('Enter');
-  await panel().getByRole('button', { name: 'Save', exact: true }).waitFor();
-  await unqueued().waitFor();
-  await page.waitForTimeout(500);
-  assert.equal(await page.getByLabel('Title of the new ticket').count(), 0);
-  assert.equal(titled('held create'), 1);
-});
-
-// The + of a lane, a title, Enter: the new ticket's form is open. Answers its id.
-async function newTicket(title: string): Promise<string> {
-  await lane('todo').getByRole('button', { name: /^New ticket in/ }).click();
-  await page.getByLabel('Title of the new ticket').fill(title);
-  const made = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/tickets'));
-  await page.keyboard.press('Enter');
-  const { id } = await (await made).json();
-  await panel().getByLabel('Goal').waitFor();
-  return id;
-}
-const formButton = (name: string) => panel().getByRole('button', { name, exact: true });
-
-test('a deleted new ticket: the form says so and keeps the text, Discard frees the next one', async (t) => {
-  const id = await newTicket('deleted elsewhere');
-  const goal = panel().getByLabel('Goal');
-  await goal.fill('mine');
-  jaira('set', id, 'goal=theirs');
-  await formButton('Save').click();
-  await panel().getByText('changed elsewhere').waitFor();
-  assert.equal(await formButton('Discard').count(), 0);
-  jaira('delete', id, '--force');
-  await page.waitForTimeout(1100); // a press sooner than the conflict can be read is ignored
-  await formButton('Save').click();
-  await panel().getByText('the ticket was deleted elsewhere').waitFor();
-  assert.equal(await goal.inputValue(), 'mine');
-
-  await lane('todo').getByRole('button', { name: /^New ticket in/ }).click();
-  const box = page.getByLabel('Title of the new ticket');
-  await box.fill('the next one');
-  await box.press('Enter');
-  await page.getByRole('alert').filter({ hasText: 'The ticket before this one is not saved yet' }).filter({ hasText: 'deleted elsewhere' }).first().waitFor();
-
-  const after: string[] = [];
-  const note = (r: { url(): string }) => void (r.url().includes(id) && after.push(r.url()));
-  t.after(() => void page.off('request', note));
-  page.on('request', note);
-  await formButton('Discard').click();
-  await panel().waitFor({ state: 'detached' });
-  await box.press('Enter');
-  await panel().getByRole('heading', { name: 'the next one' }).waitFor();
-  assert.equal(titled('the next one'), 1);
-  await card(id).waitFor({ state: 'detached' });
-  assert.equal(await page.getByRole('button', { name: 'Undo' }).count(), 0);
-  assert.deepEqual(after, []);
-});
-
-const offBoard: [string, (id: string) => void][] = [
-  ['archived', (id) => jaira('archive', id)],
-  ['filed in the logbook', (id) => (jaira('move', id, '--to', 'done', '--force'), jaira('logbook', id))],
-  ['rejected', (id) => jaira('reject', id, '--why', 'no', '--force')],
-];
-for (const [how, off] of offBoard)
-  test(`a new ticket ${how} elsewhere: off the board, Discard; restored, Save saves`, async () => {
-    for (const restored of [true, false]) {
-      const id = await newTicket(`${how} ${restored}`);
-      await panel().getByLabel('Goal').fill('mine');
-      off(id);
-      await formButton('Save').click();
-      await panel().getByText('the ticket is off the board').waitFor();
-      assert.equal(await panel().getByText('deleted elsewhere').count(), 0);
-      assert.equal(await panel().getByLabel('Goal').inputValue(), 'mine');
-      if (restored) {
-        jaira('restore', show(id).filed_away);
-        await formButton('Save').click();
-        await panel().getByRole('article').waitFor();
-        assert.equal(show(id).goal, 'mine');
-      } else {
-        await formButton('Discard').click();
-        await panel().waitFor({ state: 'detached' });
-        await newTicket(`after ${how}`);
-      }
-    }
-  });
-
-// The rejection lands on the ticket's ref: the file here stays where it is, and
-// the read says filed_away "" and names the rejection.
-test('a new ticket a teammate rejected in another clone: off the board, nothing is written', async (t) => {
-  const bare = join(root, 'team.git');
-  const clone = join(root, 'teammate');
-  run('git', 'init', '-q', '--bare', bare);
-  run('git', 'remote', 'add', 'origin', bare);
-  t.after(() => run('git', 'remote', 'remove', 'origin'));
-  run('git', 'push', '-q', 'origin', 'HEAD');
-  run('git', 'clone', '-q', bare, clone);
-  // Their own HOME: a shared one would put the clone on the page's project list.
-  const home = join(root, 'teammate-home');
-  mkdirSync(home);
-  const theirs = { ...env, HOME: home, JAIRA_HOME: join(home, '.jaira') };
-  const there = (cmd: string, ...args: string[]) => execFileSync(cmd, args, { cwd: clone, env: theirs, stdio: ['ignore', 'pipe', 'pipe'] });
-  there('git', 'config', 'user.name', 'mate');
-  there('git', 'config', 'user.email', 'mate@example.invalid');
-  there(bin, 'init');
-  // A server of its own: it has the remote from the start.
-  const [own, at] = await serve();
-  t.after(() => own.kill());
-  await page.goto(at);
-  const id = await newTicket('rejected by a teammate');
-  t.after(() => rmSync(file(id), { force: true }));
-  await panel().getByLabel('Goal').fill('mine');
-  there(bin, 'reject', id, '--why', 'no', '--force');
-  jaira('fetch');
-  const written: string[] = [];
-  const note = (r: { url(): string; method(): string }) => void (r.url().includes(id) && r.method() !== 'GET' && written.push(r.url()));
-  t.after(() => void page.off('request', note));
-  page.on('request', note);
-  for (const pulled of [false, true]) {
-    if (pulled) jaira('pull', id);
-    await formButton('Save').click();
-    await panel().getByText('the ticket is off the board').waitFor();
-    assert.equal(await panel().getByLabel('Goal').inputValue(), 'mine');
-  }
-  assert.deepEqual(written, []);
-  await formButton('Discard').click();
-  await panel().waitFor({ state: 'detached' });
-  await newTicket('after the rejection');
-});
-
-// The file is there and cannot be read: the server answers 404 for it too.
-test('a new ticket whose file cannot be read: not deleted, no Discard, saves once repaired', async () => {
-  for (const [how, broken] of [
-    ['conflict markers', (text: string) => text.replace(/^---\n/, '---\n<<<<<<< HEAD\nstatus: todo\n=======\nstatus: done\n>>>>>>> theirs\n')],
-    ['emptied', () => ''],
-  ] as const) {
-    const id = await newTicket(`unreadable ${how}`);
-    await panel().getByLabel('Goal').fill('mine');
-    const path = file(id);
-    const text = readFileSync(path, 'utf8');
-    writeFileSync(path, broken(text));
-    await formButton('Save').click();
-    await panel().getByRole('alert').filter({ hasText: `${id}-` }).waitFor();
-    assert.equal(await panel().getByText('deleted elsewhere').count(), 0, how);
-    assert.equal(await formButton('Discard').count(), 0, how);
-    assert.equal(await panel().getByLabel('Goal').inputValue(), 'mine', how);
-    writeFileSync(path, text);
-    await formButton('Save').click();
-    await panel().getByRole('article').waitFor();
-    assert.equal(show(id).goal, 'mine', how);
-  }
-});
-
-test('a 500, a lost connection or an unknown repository: no Discard, the text stays and saves later', async () => {
-  const id = await newTicket('flaky server');
-  const goal = panel().getByLabel('Goal');
-  await goal.fill('mine');
-  const reads = (answer: (r: Route) => Promise<void>) =>
-    page.route(/\/tickets\/[^/]+$/, (r) => (r.request().method() === 'GET' ? answer(r) : r.fallback()));
-  const fails: [string, () => Promise<unknown>][] = [
-    ['boom', () => reads((r) => r.fulfill({ status: 500, json: { error: 'boom' } }))],
-    ['Failed to fetch|NetworkError', () => reads((r) => r.abort())],
-    ['no repository here', async () => {
-      await reads((r) => r.fulfill({ status: 404, json: { error: 'no repository here' } }));
-      await page.route(/\/api\/repos\/[^/]+\/board/, (r) => r.fulfill({ status: 404, json: { error: 'no repository here' } }));
-    }],
-  ];
-  for (const [says, fail] of fails) {
-    await page.unrouteAll();
-    await fail();
-    await formButton('Save').click();
-    await panel().getByText(new RegExp(says)).waitFor();
-    assert.equal(await goal.inputValue(), 'mine', says);
-    assert.equal(await formButton('Discard').count(), 0, says);
-  }
-  await page.unrouteAll();
-  await formButton('Save').click();
-  await panel().getByRole('article').waitFor();
-  assert.equal(show(id).goal, 'mine');
-});
-
 test('a follow-up that could not be queued is made once and opens with the warning', async () => {
   const id = ticket('held source', 'signoff');
   await open(id);
@@ -1433,38 +1242,30 @@ test('Esc takes the picker, then the selection, then the filter; a card the filt
   assert.equal(show(hidden).status, 'todo');
 });
 
-test('the + and the title box of a lane take a drop, and a card just created drags', async () => {
-  const id = ticket('onto the box');
-  await inLane(id, 'todo');
-  const add = (l: string) => lane(l).getByRole('button', { name: /^New ticket in/ });
-  const box = page.getByLabel('Title of the new ticket');
-  const onto = async (over: ReturnType<typeof add>, to: string) => {
-    await card(id).hover();
-    await page.mouse.down();
-    await over.hover();
-    await over.hover();
-    await page.mouse.up();
-    await onDisk(id, to);
-    await inLane(id, to);
+test('a person creates an epic, not a ticket: n and the header open the form', async (t) => {
+  assert.equal(await page.getByRole('button', { name: /New ticket/ }).count(), 0);
+  const name = page.getByLabel('Name', { exact: true });
+  const fill = async (epic: string) => {
+    await name.fill(epic);
+    await page.getByRole('button', { name: 'Create', exact: true }).click();
   };
-  await onto(add('backlog'), 'backlog');
-  await add('in-progress').click();
-  await onto(box, 'in-progress');
-  await add('backlog').click();
-  await box.fill('born just now');
-  await page.keyboard.press('Enter');
-  await panel().waitFor();
-  const born = lane('backlog').locator('li[data-card]:not([inert])', { hasText: 'born just now' });
-  const made = (await born.getAttribute('data-card'))!;
-  await drag(made, 'todo'); // nothing but a title: the gate says so, force moves it
-  await button('Force (f)').click();
-  await button('Yes, force').click();
-  await onDisk(made, 'todo');
-  await inLane(made, 'todo');
-  await panel().getByRole('button', { name: 'Close panel' }).click(); // leaves the form: a moved ticket is kept
-  await panel().waitFor({ state: 'detached' });
-  await page.waitForTimeout(500);
-  assert.equal(show(made).status, 'todo');
+  await page.keyboard.press('n');
+  await fill('no-remote');
+  await page.getByRole('alert').filter({ hasText: 'jaira share' }).waitFor();
+
+  const bare = join(root, 'epics.git');
+  run('git', 'init', '-q', '--bare', bare);
+  run('git', 'remote', 'add', 'origin', bare);
+  t.after(() => run('git', 'remote', 'remove', 'origin'));
+  run('git', 'push', '-q', 'origin', 'HEAD');
+  const [own, at] = await serve(); // the remote is there from its start
+  t.after(() => own.kill());
+  await page.goto(at);
+  await page.locator('section.lane').first().waitFor();
+  await page.getByRole('button', { name: 'New epic' }).click();
+  await fill('pay-later');
+  await page.getByRole('heading', { name: 'pay-later' }).waitFor();
+  assert.ok(jaira('epic', 'ls').includes('pay-later'));
 });
 
 const selected = (id: string) => card(id).locator('.card.selected').waitFor();

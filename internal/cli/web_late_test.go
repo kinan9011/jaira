@@ -324,7 +324,7 @@ func TestWebCreateThatCouldNotBeQueuedMakesOneTicket(t *testing.T) {
 	src := b.create("Source")
 	repair := breakQueue(t, ada, "tickets")
 	var ids []string
-	for _, body := range []string{`{"title":"Plain"}`, `{"title":"Follow-up: Source","follows":` + quote(ticket.Handle(src)) + `}`} {
+	for _, body := range []string{`{"title":"Plain","follows":` + quote(ticket.Handle(src)) + `}`, `{"title":"Follow-up: Source","follows":` + quote(ticket.Handle(src)) + `}`} {
 		ans := b.want(200, "POST", "", body)
 		id, _ := ans["id"].(string)
 		checkUnqueued(t, body, id, ans)

@@ -627,7 +627,7 @@ func TestWebHubPicksUpARemoteAddedAndRemovedWhileRunning(t *testing.T) {
 		return s.LastFetch
 	}
 
-	if w := create("before"); w.Code != 500 || !strings.Contains(w.Body.String(), "epics live on git refs") {
+	if w := create("before"); w.Code != 400 || !strings.Contains(w.Body.String(), "epics live on git refs") || !strings.Contains(w.Body.String(), "jaira share") {
 		t.Fatalf("no remote yet: %d %s", w.Code, w.Body)
 	}
 	if !lastFetch().IsZero() {
@@ -651,7 +651,7 @@ func TestWebHubPicksUpARemoteAddedAndRemovedWhileRunning(t *testing.T) {
 
 	gitRun(t, dir, "remote", "remove", "origin")
 	hub.Reconcile()
-	if w := create("again"); w.Code != 500 || !strings.Contains(w.Body.String(), "epics live on git refs") {
+	if w := create("again"); w.Code != 400 || !strings.Contains(w.Body.String(), "epics live on git refs") {
 		t.Fatalf("after git remote remove and one rescan: %d %s", w.Code, w.Body)
 	}
 	if !lastFetch().IsZero() {

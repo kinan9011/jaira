@@ -24,6 +24,9 @@ func blockOutbox(t *testing.T, s *ticket.Store) string {
 	if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	if err := os.RemoveAll(p); err != nil { // an earlier write may have made it a folder
+		t.Fatal(err)
+	}
 	if err := os.WriteFile(p, nil, 0o644); err != nil {
 		t.Fatal(err)
 	}
@@ -85,16 +88,17 @@ func TestCreateThatFailsLateIsNoSuccess(t *testing.T) {
 		t.Run("web/"+tc.name, func(t *testing.T) {
 			dir, s := lateBoard(t)
 			wb := hubOver(t, dir)
+			src := wb.follows()
 			tc.block(t, s)
-			ans := wb.want(200, "POST", "", tc.body)
+			ans := wb.want(200, "POST", "", `{`+src+`,`+tc.body[1:])
 			id, _ := ans["id"].(string)
 			text, _ := ans["not_queued"].(string)
 			said, _ := ans["push_error"].(string)
 			if id == "" || !strings.Contains(text, ticket.Handle(id)) || !strings.Contains(text, tc.late) || !strings.HasPrefix(said, text) {
 				t.Errorf("id %q, not_queued %q, push_error %q; want %q", id, text, said, tc.late)
 			}
-			if n := len(ticketFiles(t, dir)); n != 1 {
-				t.Errorf("%d tickets, want the written one", n)
+			if n := len(ticketFiles(t, dir)); n != 2 {
+				t.Errorf("%d tickets, want the source and the written one", n)
 			}
 		})
 	}

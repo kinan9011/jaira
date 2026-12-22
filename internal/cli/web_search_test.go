@@ -107,8 +107,9 @@ func TestWebDeleteWithAVersionKeepsWhatHoldsAnything(t *testing.T) {
 		code, _ := b.call("DELETE", "/"+id, `{"confirm":`+quote(id[len(id)-6:])+`,"version":`+quote(version)+`}`)
 		return code
 	}
+	src := b.follows()
 	create := func() (string, string) {
-		got := b.want(200, "POST", "", `{"title":"draft"}`)
+		got := b.want(200, "POST", "", `{`+src+`,"title":"draft"}`)
 		return got["id"].(string), got["version"].(string)
 	}
 
