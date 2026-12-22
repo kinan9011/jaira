@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:50:32Z
+updated-at: 2026-12-22T15:40:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -44,7 +44,7 @@ claimed-at: 2026-12-22T14:42:29Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] core/milestone/write.go: one *RecordError tells of every milestone, so no reader changes. New method func (e *RecordError) also(o *RecordError) { e.Err = fmt.Errorf("%w; nor could milestone %q: %w", e.Err, o.Name, o.Err) }. Name stays the first milestone. Say in the comment at RecordError: Err also holds the later milestones of the same write, by name, because every reader prints Name and Err.
+- [x] core/milestone/write.go: one *RecordError tells of every milestone, so no reader changes. New method func (e *RecordError) also(o *RecordError) { e.Err = fmt.Errorf("%w; nor could milestone %q: %w", e.Err, o.Name, o.Err) }. Name stays the first milestone. Say in the comment at RecordError: Err also holds the later milestones of the same write, by name, because every reader prints Name and Err.
 - [ ] core/milestone/write.go saveAll(): the second and later *RecordError go into the first with also() instead of being dropped. EditAll(): the same; take the *RecordError that errors.As found (re). Hold the first in a var of type *RecordError and return a plain nil when there is none, never the typed nil pointer as error. A failed save still stops both and is returned alone. Correct both comments ('the first ref failure comes back').
 - [ ] Check by reading that nothing else needs a change: warnIfRecordOnly (internal/cli/milestones.go) prints Warning() and, with --json, Name and Err; recordOnly (internal/tui/layer.go) prints Name and Err; msDone (internal/cli/web_late.go) drops the error, because lateRecorder has noted each milestone itself. No edit under internal/tui.
 - [ ] Core test, core/milestone/write_test.go beside TestEditTakingAMilestoneOutClosesTheChain: a, then b and c after a, fakeRec{err: ...}. Edit a with Unplace: Warning() names a, b and c; so does fmt.Sprintf("%q %v", re.Name, re.Err), which is what the terminal prints; all three files are saved; errors.Is finds the recorder's error. EditAll over two milestones with the failing recorder: both named. With no recorder error both return an error that == nil. One milestone alone: Warning() reads as before.
