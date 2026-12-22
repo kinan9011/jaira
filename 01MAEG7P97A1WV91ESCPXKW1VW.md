@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:46:42Z
+updated-at: 2026-12-22T10:47:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
@@ -96,3 +96,4 @@ How to see it: open a ticket, n, type a title, ctrl+s, esc, then m and a lane. T
 Test to add: after ctrl+s and esc the ticket on screen is also the one m moves.
 Checked and fine: the only callers of edit.Create are 'jaira create', the web and three places in the terminal board, and of the store create edit.Create and sync-tasks. The command and the web return on the error before they touch the ticket; web_write.go is unchanged. The change in core/ticket/store.go only checks before it writes, and a failing write leaves no file. A trial merge with feat/j4gsj9 (0c5e89cd) and with feat/0z7v07, written to no branch, has no conflict. In the copy the tests of core/ticket, core/edit and internal/tui and the create and sync tests of internal/cli pass.
 - **2026-12-22 10:45 · Kinan** — blockTags keeps its unread return value: it shares the table type with blockOutbox, whose path the sync test needs.
+- **2026-12-22 10:47 · Kinan** — bughunt: pre-existing: internal/tui/model.go:2272 - The two-pane follow-up view is not cleared when another key leaves the detail view. Class: every exit from the detail view that sets the board mode without clearing m.follow. Deleting with X is the confirmed example; reject (model.go:2352 and 2377) and accept (signoff.go:203) look the same by reading. Example: save a follow-up, delete it with X, open an unrelated ticket. It is drawn beside the old source ticket, and esc shows the old source instead of the board. Since this branch esc also moves the cursor there (followup.go:127). openDetail (model.go:1859) never resets the split. Blame: the exits are older than these tickets. Ran: a temporary test in internal/tui with the X key, the split stayed set and esc showed the old source.
