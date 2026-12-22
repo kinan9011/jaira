@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:51:09Z
+updated-at: 2026-12-22T15:51:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -57,7 +57,7 @@ review-gaps: "Nothing removed. Remark, not worth a round: core/milestone/write.g
 - [x] Check by reading that nothing else needs a change: warnIfRecordOnly (internal/cli/milestones.go) prints Warning() and, with --json, Name and Err; recordOnly (internal/tui/layer.go) prints Name and Err; msDone (internal/cli/web_late.go) drops the error, because lateRecorder has noted each milestone itself. No edit under internal/tui.
 - [x] Core test, core/milestone/write_test.go beside TestEditTakingAMilestoneOutClosesTheChain: a, then b and c after a, fakeRec{err: ...}. Edit a with Unplace: Warning() names a, b and c; so does fmt.Sprintf("%q %v", re.Name, re.Err), which is what the terminal prints; all three files are saved; errors.Is finds the recorder's error. EditAll over two milestones with the failing recorder: both named. With no recorder error both return an error that == nil. One milestone alone: Warning() reads as before.
 - [x] Command test, internal/cli/milestones_test.go beside the --no-roadmap test: twoBoards, create a, b --after a, c --after a. First a removal that is queued: stderrOf(...) (flusherr_test.go) holds no 'could not be queued'. Place it again (set b --after a, set c --after a, set a --after ''), breakQueue(t, dir, "milestone-ids") (web_write_test.go), 'milestone set a --no-roadmap': exit 0 and stderr names a, b and c; with --json the one line has milestone a and an error that names b and c. Web test, web_write_test.go, at the end of TestWebMilestoneAnswerNamesWhatWasQueued or beside it: a removal with the whole folder broken by breakQueue: unqueued has all three IDs, not_queued each name once.
-- [ ] core/release/notes/KK1RZX.md, one line: when taking a milestone off the roadmap warns that it could not be queued, fix the cause and look at every milestone the message names, not only the one removed. Then go vet and go test ./... -race.
+- [x] core/release/notes/KK1RZX.md, one line: when taking a milestone off the roadmap warns that it could not be queued, fix the cause and look at every milestone the message names, not only the one removed. Then go vet and go test ./... -race.
 
 ## Progress
 - **2026-12-22 14:48 · Kinan** — Scope freeze by Kinan (2026-12-22, via the teamlead): no new change in internal/tui on this branch; a test there that breaks through a shared function may be adapted. If the terminal roadmap needs its own change to name every milestone, stop and ask.
