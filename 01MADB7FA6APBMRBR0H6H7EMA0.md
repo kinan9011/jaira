@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:13:12Z
+updated-at: 2026-12-22T10:13:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -96,3 +96,4 @@ Nothing else to remove. Left alone: createFrom and setExtras are gone with no ca
 - **2026-12-22 10:11 · Kinan** — hunt report: 2 findings, both change, on H7EMA0 as notes | read as a diff: internal/tui/followup.go internal/tui/followup_retry_test.go, with edit.Set, Store.Mutate and reload as far as writeRest leans on them | not checked: how often a real second session lands inside a failing write; other files of the ticket's commits were not read, the task limited this round to the fix since the last hunt
 - **2026-12-22 10:11 · Kinan** — bughunt: done at 26ee752b - 2 findings (2 change, 0 pre-existing) in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/signoff.go
 - **2026-12-22 10:13 · Kinan** — Question to the teamlead, 2026-12-22, after the second hunt: 1. write a follow-up in one write (question, mode and waiting-on go into edit.Spec) and fix XKW1VW with it (recommended); 2. one write only, XKW1VW stays a follow-up; 3. keep the retry merge and fix the two cases found. Reason: the merge cannot know whose value it finds on the ticket.
+- **2026-12-22 10:13 · Kinan** — Teamlead decision, 2026-12-22: a follow-up is written in one write. question, mode and waiting-on go into edit.Spec, the second write, its retry and the remembering of values (writeRest, noteLeft, base, left) go away. Reason: two hunt rounds found that a retry must guess whether a value on the ticket came from the failed write or from another session, and it guesses wrong. With one write there is nothing to guess. XKW1VW (create fails after the file is written) is fixed beside it as its own ticket on this branch, with its own commit and release note. Items 4, 5 and 6 described the retry and are replaced.
