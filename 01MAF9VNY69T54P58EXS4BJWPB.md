@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:46:24Z
+updated-at: 2026-12-22T17:46:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-2000989
 claimed-at: 2026-12-22T17:46:16Z
@@ -64,6 +64,7 @@ review-verdict-gaps: |-
   note: limit: a broken ticket file that was also renamed by hand, so that its name no longer starts with the ticket id, is still called deleted; the text stays until Discard is pressed
   note: elsewhere: core/web/ui/e2e/move.e2e.ts:522 'Ctrl-clicked cards move together' failed once in Chromium under load and passed alone; this branch does not touch it
   note: elsewhere: 'jaira fetch' can stop with 'cannot lock ref' when a running 'jaira web' updates the same ticket ref; a second run works (seen by the testing lane; no Go code changed here)
+review-check: "Use a jaira binary built from this branch, or from feat/web-board after the merge; below it is called 'jaira'.\n1. In terminal 1: cd $(mktemp -d) && git init && jaira init && pwd\n   You see the path of an empty test board.\n2. In terminal 1: jaira web --port 4748\n   The browser opens the empty board.\n3. In the page press n, type 'one', press Enter. In the form type 'my text' into Goal. Do not press Save.\n4. In terminal 2: cd to the path from step 1, then run: jaira list\n   You see the six-character id of 'one'.\n5. In terminal 2: jaira set <id> goal=theirs\n6. In the page press Save.\n   The form says 'changed elsewhere, now \"theirs\"'. There is no Discard button.\n7. In terminal 2: jaira delete <id> --force\n8. Wait two seconds, then press Save in the page.\n   The form says 'the ticket was deleted elsewhere'. 'my text' is still in Goal. A Discard button is next to Save.\n9. Press Discard.\n   The form closes and no Undo is offered.\n10. Press n, type 'two', press Enter, without a reload.\n   The form of 'two' opens, and only 'two' is on the board.\n11. Type 'more text' into Goal. In terminal 2 run: jaira list, then: jaira archive <id of two>\n12. Press Save in the page.\n   The form says 'the ticket is off the board (filed away, archived or rejected)', keeps 'more text' and shows Discard. Discard closes it."
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
