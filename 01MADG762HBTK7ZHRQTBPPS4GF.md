@@ -22,14 +22,14 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T14:59:06Z
+updated-at: 2026-12-22T15:04:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:04Z
 outcome-what: "A typed 'jaira fetch' now sends what waits (Syncer.SendWaiting, one flush after the command), reports merged and held tickets, and says on stderr when the remote was not reached; texts that tell a person to send name 'jaira fetch'."
 outcome-why: "fetch never flushed because flushRefs only runs when the process queued something, although the reject refusal told people to run it."
 outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before (queued note not sent, reject refused again, no lines), green after; background fetch unchanged; exit code unchanged. Checked: concurrency (same single flush as any writing command), error paths (flush error returns before the unreached line; offline covered), input (milestone entries count in N, as webPush), permissions (none new). gofmt, go vet, go test -race ./... green."
-review-summary: none
+review-summary: "A 'jaira fetch' typed by a person now also sends what is waiting, in the one send that follows every command, so a merged or held ticket is reported once and in the usual words. If the remote cannot be reached while something waits, it says so on stderr with the number of waiting changes; the exit code stays 0. The automatic background fetch still sends no ticket and says nothing. The texts that tell a person to send something now name 'jaira fetch'. Run by me with the built program: offline note, typed fetch, background fetch, back online."
 review-gaps: "refs.go: the comments above flushRefs and afterCommand name the typed fetch (critique's note). fetchsend_test.go: helper refSHA dropped, the background test asks the existing remoteTicket for the note. Left: dirty and sendAsked stay two flags, a writing command is silent offline; the milestonesOnly check in fetch.go stays beside the one in flushRefs, without it a background fetch with waiting milestones would report offline."
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; built binary: offline note queued, typed fetch reports not reached, background sends nothing, typed fetch sends, merged and held reported, reject refusal names 'jaira fetch'; missing remote exit 1"
 hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
