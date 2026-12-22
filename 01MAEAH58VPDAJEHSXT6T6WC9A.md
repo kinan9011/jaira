@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T14:18:49Z
+updated-at: 2026-12-22T14:26:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -151,3 +151,4 @@ Considered and left: Recorded.add in core/web/write.go beside note in web_late.g
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt of the test-only diff since 14c52ae4; files: core/web/write.go core/web/roadmap.go internal/cli/web_late.go internal/cli/web_move.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/app/App.svelte core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/create-ticket/index.ts core/web/ui/src/features/create-ticket/model/draft.svelte.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Actions.svelte core/web/ui/src/features/edit-ticket/ui/Unqueued.svelte core/web/ui/src/features/move-ticket/api/move.ts core/web/ui/src/features/move-ticket/model/move.svelte.ts core/web/ui/src/features/move-ticket/model/moves.ts core/web/ui/src/features/move-ticket/ui/MoveDialog.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/shared/lib/push.ts core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte internal/cli/web_late_test.go
 - **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
 - **2026-12-22 14:18 · Kinan** — report: a ticket write that is saved but not queued answers 200 with queued, unqueued and not_queued; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing for a person; follow-ups EDH4T7, 8YD0P2, 6ZEWGE, R0FRJ0
+- **2026-12-22 14:26 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
