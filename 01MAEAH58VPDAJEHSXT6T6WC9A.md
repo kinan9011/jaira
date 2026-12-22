@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T12:05:29Z
+updated-at: 2026-12-22T12:05:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-22T10:08:01Z
   proof: TestWebReportsATicketWriteThatCouldNotBeQueued (archive, logbook, reject, delete on disk); TestWebBulkMoveReportsWhatCouldNotBeQueued (full lane files the oldest)
 - [x] The page shows the warning beside the saved result in the ticket panel, the new-ticket form and the move dialog, and a second press cannot write twice: the text box is empty and the ticket holds one note; browser tests cover each place
   proof: e2e/move.e2e.ts: 'a note that was saved but not queued is written once...', 'a delete that could not be queued...', 'the new ticket form and the panel after Save...', 'a new ticket that could not be queued is made once...', 'a follow-up that could not be queued...', 'a move that could not be queued...'
-- [ ] on the head that holds feat/2x6dmr: a web create whose queueing fails answers 200 with not_queued and leaves one ticket; a create that fails late for another reason does not answer as a plain success; pressing the button again makes no second ticket; Go test
+- [x] on the head that holds feat/2x6dmr: a web create whose queueing fails answers 200 with not_queued and leaves one ticket; a create that fails late for another reason does not answer as a plain success; pressing the button again makes no second ticket; Go test
+  proof: TestWebCreateThatCouldNotBeQueuedMakesOneTicket; TestCreateThatFailsLateIsNoSuccess/web; e2e 'a new ticket that could not be queued is made once, and its form says so'
 
 ## Options
 
