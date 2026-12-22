@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:42:39Z
+updated-at: 2026-12-22T08:50:06Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -118,3 +118,4 @@ settle() and the count of saves out: needed. Without the count, days 28, type 5,
 Known edge, accepted, not a defect to fix now: a save of repo one is still out, the person switches to repo two and turns a box off and on again. That box stays marked as unsaved after the answer. It happens for a landed save too, not only for a refused one as the 08:41 note says. Why accepted: it shows and sends exactly what the person last set; it only hides a change made elsewhere later; the next typing or tick on the page clears it. Calling putBack() after a landed save of a left repo would be wrong: it compares with values read before that save and would drop a real change.
 Left: the comment in features/edit-milestone/ui/MilestoneForm.svelte lines 8-9 says the page has re-read the roadmap when a refusal shows. It now reads at that moment. Change 'has re-read the roadmap by then' to 're-reads the roadmap' with the next code commit; no round of its own.
 Not run here: tests, build, e2e, and the hunt's two examples in a browser. Testing should repeat example 1 (untick a lane, Save held, switch, release): no browser test covers it.
+- **2026-12-22 08:50 · Kinan** — bughunt: change: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:70 (putBack in the catch, with settle in core/web/ui/src/features/edit-settings/model/settings.ts:57) - class: a failed save is taken as 'nothing was written' and what was typed or ticked is compared with the server value from before the save; when the write landed and only its answer was lost, the value put back meanwhile is thrown away and the row jumps to the saved one. Example: days 28, type 5, Save; the PATCH is written but its answer breaks off; type 28 before that: the page shows 5 with Save inactive and 'Failed to fetch', the typed 28 is gone. Same for a box unticked, saved and ticked again (Save default board). New in e5108044; the build before the ticket kept 28 and the tick. Not a blocker: it needs a landed write whose answer is lost, and the page then shows what is on disk, with the error. ran: scratch playwright script (fetch the PATCH through, then abort it), both builds
