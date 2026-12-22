@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:30:02Z
+updated-at: 2026-12-22T15:30:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-2797326
 claimed-at: 2026-12-22T15:29:55Z
@@ -30,6 +30,7 @@ outcome-what: "A note's dated line ends the checklist item above it in checklist
 outcome-why: "A 'proof:' line inside a progress note was taken as the last item's proof, and the real proof vanished from the web panel."
 outcome-resolves: "The reported body parses with proof 'real' and both texts show once (TestProofInANoteIsNotTheItemsProof, TestWebPanelShowsAProofAndANotesProofOnce). Checked: CRLF, two notes, hand-written note shape; no concurrency, error-path or permission change."
 review-summary: none
+review-gaps: "none; the condition walk[i].heading || noteStart stands in two readers, left as it is"
 ---
 
 # A 'proof:' line inside a progress note replaces the proof of a checklist item above it
