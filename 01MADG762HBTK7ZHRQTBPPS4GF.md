@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T14:49:04Z
+updated-at: 2026-12-22T14:58:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:08Z
@@ -31,7 +31,7 @@ outcome-why: "fetch never flushed because flushRefs only runs when the process q
 outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before (queued note not sent, reject refused again, no lines), green after; background fetch unchanged; exit code unchanged. Checked: concurrency (same single flush as any writing command), error paths (flush error returns before the unreached line; offline covered), input (milestone entries count in N, as webPush), permissions (none new). gofmt, go vet, go test -race ./... green."
 review-summary: none
 review-gaps: "refs.go: the comments above flushRefs and afterCommand name the typed fetch (critique's note). fetchsend_test.go: helper refSHA dropped, the background test asks the existing remoteTicket for the note. Left: dirty and sendAsked stay two flags, a writing command is silent offline; the milestonesOnly check in fetch.go stays beside the one in flushRefs, without it a background fetch with waiting milestones would report offline."
-test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: at 927015b7: core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); change since 9c041827 is help and docs text only; DoD 1-6 and built-binary paths verified at 9c041827; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
+test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; built binary: offline note queued, typed fetch reports not reached, background sends nothing, typed fetch sends, merged and held reported, reject refusal names 'jaira fetch'; missing remote exit 1"
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
