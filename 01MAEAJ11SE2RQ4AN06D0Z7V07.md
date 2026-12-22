@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:55:38Z
+updated-at: 2026-12-22T10:55:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T10:07:43Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] Do this after AD3K6D. core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte: replace load(), reading and its $effect by const shown = createShown(fetchLaneEditor, (x) => { data = x.data; loadError = x.error; }) from @/shared/lib/shown, as SettingsPage does. Do not change shown.ts and do not wrap the editor in {#key repo}.
-- [ ] core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte: add let visit = 0 ('moves when the repo changes or the editor is closed: a late answer then leaves the screen alone') and one $effect: const r = repo; untrack(() => { edit = null; editError = ''; stale = false; removing = ''; adopting = ''; msg = null; busy = false; void shown.load(r); }); return () => { visit++; }. The cleanup runs on a repo switch and when the page is left.
+- [x] core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte: add let visit = 0 ('moves when the repo changes or the editor is closed: a late answer then leaves the screen alone') and one $effect: const r = repo; untrack(() => { edit = null; editError = ''; stale = false; removing = ''; adopting = ''; msg = null; busy = false; void shown.load(r); }); return () => { visit++; }. The cleanup runs on a repo switch and when the page is left.
 - [ ] core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte act(): const mine = visit; busy = true; msg = null; try { const d = await shown.write(fn); onwrite(); if (!d || mine !== visit) return; if (d.message) msg = ... } catch (e) { if (mine === visit) msg = the error } finally { if (mine === visit) { busy = false; removing = ''; adopting = ''; } }. Drop its own load() and reading++ (shown.write reads again by itself) and return nothing: no caller uses the value. onwrite() stays before the check, as in SettingsPage.
 - [ ] core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte save(): const mine = visit beside const cur = edit; await shown.write(() => cur.mode === 'new' ? newLane(...) : saveLaneFile(...)); onwrite(); if (!d || mine !== visit) return; then msg and edit as now. In catch return first when mine !== visit; in finally clear busy only when mine === visit.
 - [ ] core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte openEdit(): const mine = visit; after the await return when mine !== visit, before edit is set and reveal() is called (reveal looks up #lane-file in the whole page and would scroll and focus the other repo's file); same check in catch and for busy in finally. reloadFile(): const cur = edit; after the await and in catch return when edit !== cur, which covers a switch, Close and another file opened meanwhile; build the new edit from cur.
