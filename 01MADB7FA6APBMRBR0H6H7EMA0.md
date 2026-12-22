@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T11:00:41Z
+updated-at: 2026-12-22T11:00:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-508338
 claimed-at: 2026-12-22T11:00:41Z
@@ -33,7 +33,7 @@ round: 5
 back-from: optimize
 back-by: lane
 back-count: 1
-test-verdict: "fail: a retry save erases a question, mode or waiting-on value somebody else wrote meanwhile (DoD 4 not met)"
+test-verdict: "pass: Head 84e39066: build, gofmt, go vet, go test -race of all packages, npm test 470/470, e2e Chromium and Firefox 78/78 pass; check-ticket-commits is red on 6e724f62 only. DoD 1, 2, 7, 8, 9 verified by the named tests in internal/tui and core/edit, all green; items 3 to 6 are dropped by the teamlead's one-write decision. Terminal board behaviour checked through its tests only. A follow-up is one write, so no second writer can be overwritten."
 hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/followup.go:236), 3 pre-existing (HKV7KM, XDKS0M, A38VPF)"
 ---
 
