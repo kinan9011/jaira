@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:04:53Z
+updated-at: 2026-12-22T16:05:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -143,3 +143,4 @@ body.go ReadsAsStructure: a note line such as '#plan ...' or '#79 blocks the pla
 Optimize: TestOpenStepUnderAnUnusualPlanHeadingBlocks is covered by the new gate test; delete it and name the new one in the proofs of criteria 4 and 7. Nothing else to cut.
 Measured with the patch: 400000 bodies in two seeds, no refusal lost except boxes in a subheading below After done; 354 ticket files parse as before 1e2f8b84; readers and writers agree on 60000 bodies; core/ticket, core/gate, core/edit and the focused cli and tui tests green; 200000 unclosed fences 0.03 s. No change in internal/tui, release note fits.
 Remaining, the smaller mistake each time: two stray fence signs below Definition of Done count the Plan and Options boxes between them there, one refusal too many instead of one missed; '#79 blocks the plan' below Notes or After done opens Plan, as before the ticket; '### Migration plan' below After done stays there, so the logbook waits for it and not the move to done (ticket rule).
+- **2026-12-22 16:05 · Kinan** — dispatcher: question sent to the teamlead about the round 3 patch. 1. take it: where no Plan or Definition of Done is open, any '#' line naming one opens it (Recommended). 2. stay strictly with HeadingText as in 304455b1 and say so in the release note. The patch is prepared in the worktree, not committed before the answer.
