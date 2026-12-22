@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T16:05:03Z
+updated-at: 2026-12-22T16:08:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -71,3 +71,4 @@ core/web/ui/src/shared/lib/shown.ts is not involved: it orders the data of the p
 - **2026-12-22 15:46 · Kinan** — hunt report: no findings | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/XBXT15.md core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
+- **2026-12-22 16:08 · Kinan** — bughunt: done at ece19097 - nothing of this ticket changed since adf71c7e (SettingsPage.svelte differs only in write(), a 739NXS hunk; typeDays is as before); files: core/release/notes/XBXT15.md core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
