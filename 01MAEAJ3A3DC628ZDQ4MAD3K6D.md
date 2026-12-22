@@ -20,7 +20,8 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T07:30:54Z
+updated-at: 2026-12-22T10:07:35Z
+updated-by: Kinan
 ---
 
 # Web Settings page: a refused choice stays selected although it was not saved
