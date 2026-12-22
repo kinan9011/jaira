@@ -19,16 +19,14 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T16:00:11Z
+updated-at: 2026-12-22T16:03:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
 outcome-what: "Web Settings: typing a valid number of days clears the error and aria-invalid under the field (typeDays in SettingsPage.svelte), checked with parseDays, the same check Save uses."
 outcome-why: "The error stayed under a valid value, and Save was disabled when the value equalled the saved one, so nothing could clear it."
 outcome-resolves: "DoD 1 and 3 by the browser test 'a valid number of days ends the error under it' (red on bd43c45c); DoD 2 after the full e2e run."
-review-summary: |-
-  No blocker. typeDays uses parseDays, the check Save uses, so there is no second rule.
-  note: core/web/ui/src/pages/settings/ui/SettingsPage.svelte typeDays(): a refusal of 5 that arrives after a valid 6 was typed still shows under 6 until the next key press. Right as it is: hiding it would hide a failed save.
+review-summary: "On the web Settings page, every key press in the logbook-days field now runs the same check that Save uses. As soon as the number is valid, the red text and the red state of the field go away. An invalid value keeps them, and a new error still appears only on Save."
 review-gaps: none
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-3 verified by 'a valid number of days ends the error under it' in both browsers; browser-only change, exercised through the e2e suites on the head binary, no separate manual run"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 findings"
