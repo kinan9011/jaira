@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:09:47Z
+updated-at: 2026-12-22T08:09:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:49Z
@@ -49,7 +49,7 @@ claimed-at: 2026-12-22T07:25:49Z
 - [x] RoadmapPage.svelte: an effect on repo alone, placed before the reading one, resets sel to { kind: 'bubble', id: '' }, detail, notice and calls close(), so no dialog, drawer or notice of the previous repo stays
 - [x] RoadmapPage.svelte: one counter 'turn', raised by close(), openEdit(), askRemove() and the start of activatePlus(). activatePlus() returns after its await, in both the answer and the error path, when turn moved. submit(), pick() and remove() take turn before the write and set sel, dialogError or close() only when it is unchanged. The n key needs no change: it opens the form only at stage 'choose'
 - [x] Release note core/release/notes/7JB5TH.md, one line: on the web roadmap a late answer no longer shows the previous repository's milestones, opens its dialog or leaves its message after a repository switch
-- [ ] Rebuild dist from source (npm run build in core/web/ui), then npm test, a fresh binary, npm run e2e and go test ./... -race; one commit fix(7JB5TH) with sources, dist, note and ticket file
+- [x] Rebuild dist from source (npm run build in core/web/ui), then npm test, a fresh binary, npm run e2e and go test ./... -race; one commit fix(7JB5TH) with sources, dist, note and ticket file
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (orca orchestration send --to term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50)
