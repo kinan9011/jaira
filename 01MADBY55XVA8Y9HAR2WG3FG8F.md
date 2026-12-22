@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T10:05:36Z
+updated-at: 2026-12-22T10:05:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:36Z
@@ -139,3 +139,4 @@ Let stand: a hand-edited note that holds a line such as '#plan' and then a check
 - **2026-12-22 09:35 · Kinan** — testing: note: edge: hunter's release-note finding stays for review (core/release/notes/G3FG8F.md:2 says a '#79' line is text; true for the views, not for the checklist parser). The pre-existing parser finding is filed as 6XEGVB, with the '### Plan B' heading inside Definition of Done that is read as a Plan section (seen: dodone listed under plan, DoD items empty).
 - **2026-12-22 10:04 · Kinan** — review: done at 027e7524
 - **2026-12-22 10:05 · Kinan** — hunt report: 0 findings | follow-up hunt, diff 87684229..027e7524: only core/release/notes/G3FG8F.md:2 changed, checked against checklistUnder (core/ticket/schema.go:610) and StripChecklistSections; the other 7 files are unchanged since the last hunt | no tests run (no code changed); this hunter saw the whole ticket through jaira show, not only the closing line, so the read was not blind
+- **2026-12-22 10:05 · Kinan** — bughunt: done at 027e7524 - 0 findings (0 change, 0 pre-existing) in 8 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/G3FG8F.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go internal/cli/web_panel.go internal/cli/web_panel_test.go internal/tui/checklist_test.go internal/tui/view.go
