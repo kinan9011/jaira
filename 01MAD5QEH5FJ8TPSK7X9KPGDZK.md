@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:06:09Z
+updated-at: 2026-12-22T10:06:11Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -35,6 +35,7 @@ back-from: optimize
 back-by: lane
 back-count: 1
 test-verdict: "fail: in a folder like x[1], 'lanes remove' deletes the lane file of the folder x1 and keeps its own (DoD 6 not met)"
+hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: core/lane/order.go:383 searches with the folder path as a pattern), 0 pre-existing"
 ---
 
 # lane remove leaves a lane file not named <id>.md
