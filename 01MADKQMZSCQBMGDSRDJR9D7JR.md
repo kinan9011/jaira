@@ -1,7 +1,7 @@
 ---
 id: 01MADKQMZSCQBMGDSRDJR9D7JR
 title: A write that restores an earlier state in the same second is refused although it landed
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,10 +19,13 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T10:27:24Z
+updated-at: 2026-12-22T10:27:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-1385882
 claimed-at: 2026-12-22T10:12:07Z
+outcome-what: "refTicket returns the commit it read; isStale and hadBefore search only that commit's history (gitref.HadAt), so CheckFresh, pull, detached and Ahead judge a file against the ref state they read."
+outcome-why: "Another process sending the queued write between the read and the history search made the file look old: exit 3 although it landed, and pull put the earlier state back."
+outcome-resolves: "DoD 1: CLI test, three writes in one second. DoD 2: two race tests with a held git call, red before, green after. Checked concurrency (send between read and search), error paths (unreadable ref leases nothing, as before), CRLF lookup kept."
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
