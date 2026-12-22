@@ -1,7 +1,7 @@
 ---
 id: 01MADCS4JCQQG3SES03NTQ4YRM
 title: "Web: a milestone change that cannot be queued for the remote is reported as saved"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,13 +19,13 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:54:59Z
+updated-at: 2026-12-22T08:55:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-2040320
 claimed-at: 2026-12-22T08:49:05Z
-outcome-what: "Milestone writes of the web board that cannot be queued now answer 200 with push_error (milestone, cause, what to do): web.NotQueuedError from msDone, joined with a push failure in writesWith and roadmapWrite."
-outcome-why: They answered 200 silently; no push sends an unqueued change and the next fetch overwrites it.
-outcome-resolves: "DoD 1-4 proven by Go tests in internal/cli and core/web and one e2e case. Checked: concurrency (error stays local to the request, -race), error paths (refusals keep status, both texts), unusual input (create returns the id beside the error), permissions (nothing new trusted)."
+outcome-what: "Answers carry not_queued; the ticket panel keeps that warning per ticket and milestone with a Dismiss button, apart from the failed-push notice; dist rebuilt, spec and release note updated."
+outcome-why: "A warning that a change was not queued vanished at the next write that went through, though nothing resends the first one."
+outcome-resolves: "DoD 5: notices.test.ts and the e2e case in move.e2e.ts; Go tables check not_queued. Checked: concurrency (warnings keyed per repo, ticket and milestone, writes of a ticket run in line), error paths (refused write leaves warnings alone), input (not_queued absent, alone, joined), permissions unchanged."
 review-summary: "A milestone change made on the web page is saved in a file and then queued for the remote. When the queueing failed, the page used to answer as if all was well, and the next fetch silently undid the change. Now the answer stays 200 but carries push_error: which milestone, the cause, and \"wait for the next fetch, make it again if it is gone\". This holds for putting a ticket in or out of a milestone and for create, edit, connect, colour and unplace on the roadmap. The error travels with its own request, so two requests cannot swap texts, and it is joined to a failed push by \"; \". Refusals keep 400, 404 and 409. The change itself is not sent later; the text says so."
 review-gaps: |-
   note: edge: the warning does not last until the person can act on it: notices.ts:3-6 drops it on the next clean write of any ticket in the repository, and replaces it when a second pick on the same ticket fails too; run on a scratch board, two failed picks, both gone after the fetch, only the last one named. Needs a rule for when it ends (keep it apart from push failures, collect per milestone); accepted as a known limit before the work, and best done once for both pages
