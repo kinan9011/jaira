@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:50:26Z
+updated-at: 2026-12-22T07:50:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-4123504
 claimed-at: 2026-12-22T07:42:00Z
@@ -67,7 +67,7 @@ Class of fault: a view cuts more than the other view shows. Input classes for th
 - [x] core/ticket/bodyview.go StripChecklistSections: inside a checklist section leave out only parseCheckbox lines (put an empty line there), the proof line the parser keeps for an item, and the placeholder; write the heading only when a non-blank line is left; correct the comment
 - [x] core/ticket/bodyview.go StripNotes: cut from the first noteStart match to the end of the section instead of the whole section; drop the heading only when nothing but blanks stands before it; correct the comment
 - [x] internal/cli/web_panel_test.go: panel 'rest' of a ticket with prose in all four sections holds each prose line once and no item or note; 'notes' and the item lists still hold theirs once; a fresh ticket's 'rest' is Options only
-- [ ] internal/tui/checklist_test.go: the detail view shows prose of the three checklist sections once and each item once, no placeholder
+- [x] internal/tui/checklist_test.go: the detail view shows prose of the three checklist sections once and each item once, no placeholder
 - [ ] core/release/notes/G3FG8F.md: one line, web panel and terminal detail view now show text typed under Progress or between checklist items
 - [ ] run go vet and go test ./... in docker, commit with the ticket file, push; no change to core/web/ui, no dist rebuild
 
