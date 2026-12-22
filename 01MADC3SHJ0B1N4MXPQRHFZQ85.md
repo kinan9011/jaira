@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:45:42Z
+updated-at: 2026-12-22T09:45:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-3112741
 claimed-at: 2026-12-22T09:32:14Z
@@ -44,7 +44,8 @@ claimed-at: 2026-12-22T09:32:14Z
   proof: oneline_test.go TestCommandsStoreOneLine and TestSyncTasksStoresTitleAndOwnerAsOneLine
 - [x] a second 'jaira sync-tasks' with the same broken subject and a changed description reports 0 updated: the stored one-line title counts as the same title; test
   proof: TestSyncTasksStoresTitleAndOwnerAsOneLine: second run reports 0 updated
-- [ ] acceptance rule: a synced task is never dropped and never stops the sync because of a control character in its subject; the character is removed
+- [x] acceptance rule: a synced task is never dropped and never stops the sync because of a control character in its subject; the character is removed
+  proof: TestSyncTasksStoresTitleAndOwnerAsOneLine/control_character; TestSyncTasksSkipsASubjectOfControlCharacters
 
 ## Options
 
