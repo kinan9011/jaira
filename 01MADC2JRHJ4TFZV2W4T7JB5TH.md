@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:22:18Z
+updated-at: 2026-12-22T08:22:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -31,6 +31,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: none. The fix removed the only duplicate (hand-made gates in the settings browser test) and the only cast; no caller or helper is left unused.
 ---
 
 # Web roadmap page shows the previous repo's milestones after a late write answer
