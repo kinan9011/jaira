@@ -19,13 +19,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:07:50Z
+updated-at: 2026-12-22T20:07:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
 outcome-what: "core/service builds the launchd plist and the Windows task XML from Go data through encoding/xml; index.html states the theme rule of theme.ts in its own words, with a test that holds the two together; sw.js has no listeners; dist rebuilt"
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
+review-summary: none
 ---
 
 # Web board: write the service files and the first-paint theme script independently of Kanzo
