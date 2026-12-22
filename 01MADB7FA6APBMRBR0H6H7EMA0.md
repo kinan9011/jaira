@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:27:57Z
+updated-at: 2026-12-22T10:27:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -55,7 +55,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: teamlead decision 2026-12-22: one write, no retry merge
 - [x] Title, goal, context, body, assignee, tier, question, mode and waiting-on of a follow-up are on the ticket after one single write; test that counts the writes that carry them
   proof: TestFollowUpIsSavedInOneWrite: two records, the ticket with every value and its readiness
-- [ ] A question, mode or waiting-on value that is refused leaves no ticket behind and the draft open with the message; test
+- [x] A question, mode or waiting-on value that is refused leaves no ticket behind and the draft open with the message; test
+  proof: TestFollowUpWithARefusedModeWritesNoTicket; core/edit/edit_test.go TestCreateWritesQuestionModeAndWaitingOn
 - [ ] Once the ticket is written the draft is closed for good: when only reading the board again fails, the new ticket is open with the message, and no further save can make a second one; test
 
 ## Options
