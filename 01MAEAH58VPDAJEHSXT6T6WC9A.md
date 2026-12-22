@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T14:00:34Z
+updated-at: 2026-12-22T14:00:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -48,6 +48,18 @@ review-verdict-gaps: |-
   note: limit: reloading the page forgets the warnings, as for milestones
   note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
   note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; new ticket
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. In repository one press n, type a title, Enter, fill in the goal and save. Keep the ticket open.
+  5. In a second terminal: chmod -R a-w ~/jaira-try/home/state/one-*/outbox   (nothing can be queued for the remote)
+  6. Write a note in the ticket panel and save it -> the text box is empty, the note stands once in the ticket, and a red text says it is saved here but could not be queued, what to do, with Dismiss.
+  7. Close the panel and drag the ticket to the lane todo. If a dialog refuses the move, press Force and confirm -> the dialog says "moved" with the same kind of text, and the card is in todo. Close it.
+  8. Press n and create one more ticket -> its form opens with the warning, and the board holds that ticket once.
+  9. chmod -R u+w ~/jaira-try/home/state/one-*/outbox   then write one more note in the first ticket -> the red text goes. A line that says "held, not sent" may come: run in ~/jaira-try/one: ../jaira resolve <ticket> --take-ours
 ---
 
 # Web: a ticket write that was saved answers 500 when its ref cannot be queued
