@@ -1,7 +1,7 @@
 ---
 id: 01MADB7FA6APBMRBR0H6H7EMA0
 title: "TUI follow-up: saving again after a failed save drops the edits made in between"
-status: optimize
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:50:57Z
+updated-at: 2026-12-22T09:51:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:37Z
@@ -31,6 +31,10 @@ review-summary: none
 review-gaps: |-
   1. internal/tui/followup_retry_test.go: delete ctrlS and call m.key(save()). save in edit_test.go of the same package is already the ctrl+s key press.
   Nothing else to remove. Left alone: createFrom and setExtras are gone with no caller left; the older tests in followup_test.go that spell out the ctrl+s key are not part of this change.
+round: 2
+back-from: optimize
+back-by: lane
+back-count: 1
 ---
 
 # TUI follow-up: saving again after a failed save drops the edits made in between
