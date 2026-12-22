@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:45:32Z
+updated-at: 2026-12-22T09:45:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-3112741
 claimed-at: 2026-12-22T09:32:14Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-22T09:32:14Z
   proof: internal/cli/oneline_test.go TestSyncTasksStoresTitleAndOwnerAsOneLine
 - [x] 'jaira move --executed-by' with a line break stores one line, with a test
   proof: oneline_test.go TestCommandsStoreOneLine/executed-by_flag and executed_by_from_lane_output
-- [ ] Any other CLI writer of a one-line field that bypasses core/edit is found and fixed or named in a note; release note added
+- [x] Any other CLI writer of a one-line field that bypasses core/edit is found and fixed or named in a note; release note added
+  proof: note of 09:11 lists every writer; checkpoint --session added and fixed in session.go; core/release/notes/HFZQ85.md
 - [ ] 'jaira dod <id> --option' with a line break adds one unticked item and cannot add a second, ticked one; test
 - [ ] commits, the session id of 'jaira claim --session', the owner of a synced task and 'jaira checkpoint --focus' are stored as one line; one table test or one test each
 - [ ] a second 'jaira sync-tasks' with the same broken subject and a changed description reports 0 updated: the stored one-line title counts as the same title; test
