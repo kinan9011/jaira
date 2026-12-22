@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:04:43Z
+updated-at: 2026-12-22T15:04:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:13Z
@@ -48,6 +48,12 @@ review-verdict-gaps: |-
   note: limit: the message cannot know how a ticket was filed, so it names all three ways and the person picks
   note: limit: the message for a filed ticket is long, one line of about 500 characters
   note: elsewhere: SBS7R9 - a long line at the bottom of the terminal board can run two characters past the edge
+review-check: |-
+  1. Use two clones and a throwaway ticket that both have as a file.
+  2. Clone A, network off: jaira set <id> goal=A. Clone B: jaira set <id> goal=B.
+  3. Clone A, network on: jaira fetch. You see "<id> is held, not sent: goal changed on both sides" and three commands.
+  4. Type the first one: it shows both goals. Type the one with --take-ours: no error.
+  5. Clone B: jaira fetch, jaira pull <id>, jaira show <id>. The goal is A.
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
