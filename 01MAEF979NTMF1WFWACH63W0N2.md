@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:00Z
+updated-at: 2026-12-22T11:22:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -52,7 +52,7 @@ claimed-at: 2026-12-22T10:07:56Z
 - [x] store.svelte.ts, sent(): when milestone is set and t.not_queued is empty, also call noteUnqueued(repo, milestone): a queued write from the ticket panel sends the whole milestone file, so it ends the roadmap warning too. An unqueued panel write leaves the roadmap warning alone.
 - [x] features/edit-ticket/index.ts: export noteUnqueued from the store and pushFailure from ./model/notices. The page imports noteUnqueued, unqueuedOf, dismissUnqueued and pushFailure from @/features/edit-ticket; pages may import features, so nothing moves to shared.
 - [x] RoadmapPage.svelte, write(): take `const r = repo; const n = ++sends.asked;` first. Wrap fn: shown.write(async () => { const a = await fn(); if (a.id && n > (sends.answered[a.id] ?? 0)) { sends.answered[a.id] = n; noteUnqueued(r, a.id, a.not_queued); } return a; }). Declare `const sends = { asked: 0, answered: {} as Record<string, number> }` in a `<script lang="ts" module>` block, not as $state: like the store it must outlive the page, or a late answer from before a visit to the board counts as new. The wrap notes the warning for repo r even when shown.write() answers null because another repo is shown.
-- [ ] RoadmapPage.svelte, write(), after the await: `if (w) { const failed = pushFailure(w); notice = failed ? `Saved here, but not pushed: ${failed}` : ""; }`. The text for a failed push stays word for word.
+- [x] RoadmapPage.svelte, write(), after the await: `if (w) { const failed = pushFailure(w); notice = failed ? `Saved here, but not pushed: ${failed}` : ""; }`. The text for a failed push stays word for word.
 - [ ] RoadmapPage.svelte, markup after the refused list of YGCASV and before notice: {#each unqueuedOf(repo, "") as [milestone, text] (milestone)} <div class="mark" role="status">{text} <button class="dismiss" onclick={() => dismissUnqueued(repo, "", milestone)}>Dismiss</button></div> {/each}. The repo effect must not clear these; they are keyed by repo. Reuse the .dismiss style.
 - [ ] features/edit-ticket/model/notices.test.ts: test "a roadmap warning, under the empty id, stays apart from the tickets of its repo": noteQueue with id "" for m1 and m2 and with id "T1" for m1; queuedOf(q, "r", "") lists m1 and m2 only, queuedOf(q, "r", "T1") lists its own only, clearing "" / m1 leaves m2 and T1.
 - [ ] e2e/move.e2e.ts, beside the roadmap tests: helper `unqueue(name, path, push = "")` that routes the writes on path, fetches the real answer and fulfils it with not_queued: `${name} could not be queued` and push_error: that text, plus `; ${push}` when push is given (see the test "a milestone write that was not queued stays in the panel until dismissed"). Helper `const warnings = () => page.locator("div.mark[role=status]")`.
