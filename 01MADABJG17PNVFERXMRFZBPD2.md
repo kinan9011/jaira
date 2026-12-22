@@ -1,7 +1,7 @@
 ---
 id: 01MADABJG17PNVFERXMRFZBPD2
 title: TUI delete removes a ticket that others still reference
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 goal: "Deleting in the TUI refuses a referenced ticket, as CLI and web do"
@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:53:18Z
+updated-at: 2026-12-22T09:53:31Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -29,8 +29,8 @@ review-summary: none
 review-gaps: |-
   1. core/edit/file.go: ConfirmHandle is called only by Delete in the same file since the terminal board stopped calling it. Rename it to confirmHandle, so no other package can check the handle and skip the reference check again. Behaviour stays the same.
   Nothing else to remove. Left alone: the command adds the --force hint by looking at the refusal's reason, because only the command has that flag.
-round: 2
-back-from: optimize
+round: 3
+back-from: critique
 back-by: lane
 back-count: 1
 ---
