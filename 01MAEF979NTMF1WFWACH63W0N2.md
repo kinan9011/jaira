@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T12:40:37Z
+updated-at: 2026-12-22T12:42:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -34,6 +34,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "none to cut on its own (read at ab54c23f). Its recorder (web_late.go msRecorder, msDone) and the numbering in write() of RoadmapPage.svelte are folded together with those of T6WC9A; the finding stands there, so test this ticket again on the head that holds it. Left: the loop over unqueuedOf in RoadmapPage.svelte beside Unqueued.svelte, which looks different."
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
