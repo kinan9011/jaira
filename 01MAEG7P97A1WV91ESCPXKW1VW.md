@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:35:28Z
+updated-at: 2026-12-22T10:35:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:54Z
@@ -55,7 +55,7 @@ claimed-at: 2026-12-22T10:20:54Z
 - [x] internal/tui: createOnly hands the ticket on beside the error. One helper for the three callers (saveFollowUp, followUp in signoff.go, createTicket in model.go) opens a written ticket: detail first, then reload and load, then one message with the ticket's id, that it is written, and what failed. The follow-up lands in the detail view, the other two in the field editor as today. No ticket returned: the refusal as today
 - [x] internal/cli/sync.go, new ticket: when Store.Create returns a ticket beside the error, remember it in the task map and save the map, then return the same error. The digest is not stored, so the next run goes over the list again
 - [x] tests in internal/tui with a fake that fails the first Record, then the second Record, then the second write's CheckFresh: ctrl+s, one ticket with everything typed on it, message names it, esc leads to that ticket, ctrl+s or n makes no copy of the draft. The same first failure for the prompt and the sign-off follow-up
-- [ ] leave tickets.go and web_write.go alone: both return on the error before they look at the ticket. Release note core/release/notes/XKW1VW.md, one line. gofmt, vet, go test -race ./core/ticket/ ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
+- [x] leave tickets.go and web_write.go alone: both return on the error before they look at the ticket. Release note core/release/notes/XKW1VW.md, one line. gofmt, vet, go test -race ./core/ticket/ ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
 - **2026-12-22 10:14 · Kinan** — Teamlead decision, 2026-12-22: worked on feat/2x6dmr beside H7EMA0, own commit, own release note. Conditions: a ticket returned beside an error must never be read as success by another caller of edit.Create or the store create (CLI, web, sync-tasks): exit codes and answers stay as today, each with a test or an existing one named. internal/cli/web_write.go is not touched (feat/0z7v07 works on it for T6WC9A). core/ticket/store.go is also changed by feat/j4gsj9: keep the change in the store create small.
