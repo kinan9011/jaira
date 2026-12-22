@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:30:51Z
+updated-at: 2026-12-22T15:31:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798707
 claimed-at: 2026-12-22T15:29:58Z
@@ -265,3 +265,4 @@ To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
 - **2026-12-22 15:05 · Kinan** — review: fix-now: core/release/notes/J4GSJ9.md line 1 says 'merged with their change or held'. With both sides on this build the teammate's same-second write is .001 later; once fetched, the write here is refused (exit 3) and the 'jaira pull' it names drops the hand edit. Say: merged, held or refused, never put over it; copy your edit before the 'jaira pull' a refusal names. One line. The loss through pull itself is older: 0Q8VWN, not this branch. My runs: ~/.cache/jaira-go/review.dIsuYs, one.sh with J=src/jaira-new and J=base/jaira-base.
 - **2026-12-22 15:13 · Kinan** — bughunt: done at fa0d8548 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 49807f82 (fa0d8548 is texts only); concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go internal/cli/web_late.go internal/cli/web_write.go internal/cli/web_move.go core/web/write.go
 - **2026-12-22 15:21 · Kinan** — critique and optimize: done at 1f0a513c, one release note line. It is true and can be followed: pull does replace the file (0Q8VWN). The limits in review-gaps stay as the reviewer wrote them.
+- **2026-12-22 15:31 · Kinan** — review: done at fa0d8548
