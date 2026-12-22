@@ -19,13 +19,14 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:03:48Z
+updated-at: 2026-12-22T08:03:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-605472
 claimed-at: 2026-12-22T08:03:41Z
 outcome-what: "Milestone writes of the web board that cannot be queued now answer 200 with push_error (milestone, cause, what to do): web.NotQueuedError from msDone, joined with a push failure in writesWith and roadmapWrite."
 outcome-why: They answered 200 silently; no push sends an unqueued change and the next fetch overwrites it.
 outcome-resolves: "DoD 1-4 proven by Go tests in internal/cli and core/web and one e2e case. Checked: concurrency (error stays local to the request, -race), error paths (refusals keep status, both texts), unusual input (create returns the id beside the error), permissions (nothing new trusted)."
+review-summary: none
 ---
 
 # Web: a milestone change that cannot be queued for the remote is reported as saved
