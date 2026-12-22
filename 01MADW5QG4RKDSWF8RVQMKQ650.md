@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:02:53Z
+updated-at: 2026-12-22T11:02:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -51,7 +51,7 @@ claimed-at: 2026-12-22T09:26:47Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Failing test, new file core/ticket/offboard_race_test.go, TestAWriteBeforeLeavingTheBoard for archive, logbook, reject, delete: a real Mutate holds the lock inside its fn, starts the operation there and waits until it returned or 1 s passed, then writes. Expect: no file on the board, one filed (none after delete). Red today for archive, logbook, delete: the operation ignores the lock, Mutate then creates the file again. Reject is green here, its own Mutate waits
+- [x] Failing test, new file core/ticket/offboard_race_test.go, TestAWriteBeforeLeavingTheBoard for archive, logbook, reject, delete: a real Mutate holds the lock inside its fn, starts the operation there and waits until it returned or 1 s passed, then writes. Expect: no file on the board, one filed (none after delete). Red today for archive, logbook, delete: the operation ignores the lock, Mutate then creates the file again. Reject is green here, its own Mutate waits
 - [ ] Failing test, same file, TestAWriteWhileLeavingTheBoard for archive, logbook, reject: a test Recorder with CheckFresh starts a parallel Mutate at the moment the operation has checked and not yet moved (for reject: once the ticket carries the rejection), fails if that moment never came. Expect: one place, writer refused with ErrNotFound. Red today for all three: file on the board and filed away
 - [ ] Failing test, core/ticket/trim_test.go: FileLane whose prepare moves the ticket to todo, and TrimLane over two tickets where RecordFiled of the first moves the second. Expect: the moved ticket stays, no error. Red today: it is filed with status todo
 - [ ] Failing test, core/edit/logbook_race_test.go: a test Recorder puts status todo into the file when StampCommits records, so after edit.Logbook's own check. Expect: refusal not_terminal, ticket on the board. Red today: filed with status todo
