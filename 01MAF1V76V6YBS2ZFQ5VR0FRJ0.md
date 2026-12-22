@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:30:54Z
+updated-at: 2026-12-22T15:30:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798707
 claimed-at: 2026-12-22T15:30:03Z
@@ -35,11 +35,10 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: a ticket rejected as obsolete or as a duplicate comes back as plain wontfix, without the link to the original, when a person types the printed commands: restore takes the rejection off and the text asks to note only the reason. The dispatcher decided that this is fixed as soon as the review sends anything back, which J4GSJ9 does. Fix: "note the reason and kind first" in core/refsync/ticketmerge.go TicketLine and in core/release/notes/R0FRJ0.md, same commit
   note: limit: the message cannot know how a ticket was filed, so it names all three ways and the person picks
-  note: limit: the message for a filed ticket is long, one line of about 500 characters
+  note: limit: restoring a rejected ticket takes the rejection off. Who does not note reason, kind and original first has to look them up in git or on the remote
+  note: limit: the message for a filed ticket is long, one line of roughly 600 characters
   note: elsewhere: SBS7R9 - a long line at the bottom of the terminal board can run two characters past the edge
-  note: done: the fix-now line above is settled by fa0d8548: the text and the release note say to note reason and kind, and name --kind obsolete and --duplicate-of <id>. Checked by critique and optimize; nothing to cut
 test-verdict: "pass: at fa0d8548: core/refsync, internal/cli, internal/tui -race green (go vet and full race suite reported green by the worker), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; by hand: held tickets rejected as duplicate and as obsolete, ours and theirs, commands as printed exit 0; second clone has the chosen goal, the kind, the duplicate target and related"
 hunt-verdict: "pass: bughunt done at fa0d8548, 0 findings; the edge of 49807f82 (rejection kind and duplicate target) is fixed"
 review-verdict: "accept: all three definition-of-done items are met; one half sentence goes back once as fix-now together with J4GSJ9"
