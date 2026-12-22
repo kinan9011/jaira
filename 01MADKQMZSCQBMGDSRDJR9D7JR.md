@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T14:49:01Z
+updated-at: 2026-12-22T14:58:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:06Z
@@ -32,7 +32,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Tests only. flushrace_test.go: git wrapper setup split out (wrapGit) so J4GSJ9's failGit uses it too, setGoal widened to setting(key,val) for three equal closures; restoredstate_test.go uses the existing remoteTicket and onlyRefID, history taken out of its comment. Left: the race tests for write, pull and hand edit look alike but each goes red for another fix (mutants run); hadBefore keeps the ref bytes beside the commit, they save git calls for a CRLF file; the Set-up of a second syncer stands twice, one with and one without a recorder."
-test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: gates green at 9c041827; DoD 1-2 tests exist and ran; three sets in one second restoring a value exit 0 0 0, ref and file hold it, pull keeps it (3 of 3); parallel writers both land; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
+test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD tests ran in the full suite; hand passes from earlier heads"
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
