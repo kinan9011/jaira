@@ -19,13 +19,14 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T15:28:31Z
+updated-at: 2026-12-22T15:31:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
 outcome-what: draft.svelte.ts imports the type Draft from ./draft.
 outcome-why: tsc reported TS2304 for the unknown name.
 outcome-resolves: "tsc names draft.svelte.ts no more, npm test 478/478, dist unchanged. No release note: nothing a user can see. The vite.config.ts TS2307 (node:url, no @types/node) stays, as planned."
+review-summary: none
 ---
 
 # Web: draft.svelte.ts uses the type Draft without importing it
