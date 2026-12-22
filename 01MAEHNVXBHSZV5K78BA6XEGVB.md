@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T14:51:04Z
+updated-at: 2026-12-22T14:52:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -79,3 +79,4 @@ Why a glued '#Definition of Done' counts and '#plan' does not: '#plan' is a plau
 Counted in the three boards on this machine: more than 350 tickets, all with the bare names, no glued heading.
 internal/tui: view.go calls HeadingText, BareSectionName and StripChecklistSections with unchanged signatures; it needs no change, one expected text in a test does.
 Seen and left alone, older, outside this ticket: '# comment' inside a code fence under Definition of Done still ends the section (HeadingText knows no fences; tried with 0.6.13: dod_complete true with an open box below it). progressNotes in internal/cli/resume.go and trimNotes in internal/cli/tickets.go have their own '#' rule: a '#79' line in a note hides the later notes from jaira resume.
+- **2026-12-22 14:52 · Kinan** — decision (teamlead 2026-12-22): fix the code fence here too. A line starting with '#' inside a code fence must not end the section, because the goal says every checkbox is counted and dod_complete=true with an open box lets unfinished work through. Limits: whether a checkbox INSIDE the fence counts stays as it is today; no internal/tui change. If it needs more than the one walk over the headings, stop and leave it out as a line in the review notes. This replaces the last paragraph of the planner's note ('seen and left alone') for fences only.
