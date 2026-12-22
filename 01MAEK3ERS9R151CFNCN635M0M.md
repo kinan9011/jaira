@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:00:44Z
+updated-at: 2026-12-22T15:00:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-832865
 claimed-at: 2026-12-22T14:57:04Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-22T14:57:04Z
   proof: TestSkippedOverrideSaysWhy, wantNamedOnce in internal/cli/override_warning_test.go
 - [x] The line shows once per command, on stderr, for each skipped variable; with --json stdout is still one JSON object; tested for self upgrade, self upgrade --check, lanes market and lanes market adopt
   proof: TestSelfUpgradeNamesASkippedOverride, TestLanesMarketNamesASkippedOverride
-- [ ] next, resume, claim, move, the board and the hourly background check print nothing new
+- [x] next, resume, claim, move, the board and the hourly background check print nothing new
+  proof: TestOtherCommandsStayQuietAboutASkippedOverride (next, resume); only self.go and market.go call Skipped; hourly check child has stderr on the null device (core/selfupdate/cache.go)
 
 ## Options
 
