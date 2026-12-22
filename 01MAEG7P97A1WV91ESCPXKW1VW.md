@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:14:41Z
+updated-at: 2026-12-22T10:18:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-1625907
 claimed-at: 2026-12-22T10:14:27Z
@@ -33,6 +33,11 @@ claimed-at: 2026-12-22T10:14:27Z
 - [ ] a create that fails after the file was written, followed by a second save of the same draft, leaves exactly one new ticket; test with a recorder that fails once
 - [ ] After a create that failed after writing the file, text the person typed is on the ticket or still on screen; test
 - [ ] CLI create, web create and sync-tasks answer a create that failed after writing the file as they do today: same exit code, same answer; a test each, or the existing one named in the proof
+- [ ] edit.Create returns a ticket exactly when its file is on the disk, beside the error when a later step failed; one table test over the three late failures (recording, readiness, tag list) and one refusal with no file and no ticket
+- [ ] the store create leaves no file behind when the new ticket cannot be read back; test
+- [ ] the plain 'new ticket' prompt and the follow-up from the sign-off open the written ticket with the warning as well; a test each
+- [ ] a second sync-tasks run after a late failure finds the ticket of the first run instead of making another; test
+- [ ] acceptance rule: showing a ticket that exists with a warning is better than an error that hides it; the CLI and the web never call it a success
 
 ## Options
 
