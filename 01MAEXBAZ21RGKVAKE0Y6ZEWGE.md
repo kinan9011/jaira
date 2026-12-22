@@ -19,7 +19,8 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T12:59:15Z
+updated-at: 2026-12-22T14:41:33Z
+updated-by: Kinan
 ---
 
 # Web: draft.svelte.ts uses the type Draft without importing it
