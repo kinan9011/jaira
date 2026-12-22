@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:16:51Z
+updated-at: 2026-12-22T14:21:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -206,3 +206,13 @@ Everything else on df045519 is green: race runs, npm test 470 of 470, e2e 78 of 
 - **2026-12-22 13:36 · Kinan** — TEAMLEAD DECISION 2026-12-22 (second): add the condition !old.Merged; the numbers decide it (chains that lose text: 6517b0ef 96, 9c041827 24, df045519 1, with the condition 0 of 1584). Same commit: the missing table rows, an assertion in each of the 84 silent rows, a check that a row without an assertion fails the test, and the critic's chain generator as a test if it runs in a few seconds, else a note how to run it. Critique then runs only the 1584 chains, the 594 second-worktree chains and the committed table. A chain that still loses text is no further repair: known limit for signoff, unless it is worse than on 6517b0ef, then the numbers go to the teamlead.
 - **2026-12-22 13:50 · Kinan** — Critic's chain generator, not committed: about 1600 rows take 4 shards and minutes, and its helpers use t.Setenv, so no t.Parallel. Idea: chains of 1 to 3 queued commands (write, delete, logbook, archive, reject, held, merged) then a last one, x updated-by, x teammate stamp or removal, x fetched or not, x second worktree; a row is BAD on lost teammate text, lost own text, a ref back or gone, or a stuck entry. To run: copy ~/.cache/jaira-go/crit.x8sd/zz5_test.go into core/refsync, then 'go test -c -o /tmp/t ./core/refsync' and, inside core/refsync, 'SHARD=<0..3> /tmp/t -test.run ZZChains -test.timeout 40m'; count the ROW lines with BAD. That file is in a cache and can be lost; the committed table holds the two-step pairs.
 - **2026-12-22 14:16 · Kinan** — critique of 83bbc94a, as decided only the chains and the table. 1584 chains: none loses the teammate's text (6517b0ef: 96). 594 chains ending in a second worktree: none. Committed table green. No known limit to name for signoff from this. In 126 and 76 of them a removed ticket is back, no more than on 6517b0ef: QW6F9B and BP933M.
+- **2026-12-22 14:21 · Kinan** — How to run the chain generator (replaces the note of 13:50). Copy ~/.cache/jaira-go/crit.x8sd/zz5_test.go (TestZZChains, 1584 rows) and zz6_test.go (TestZZWT, 594 rows) into core/refsync; do not commit them. 'go test -c -o /tmp/t ./core/refsync', then inside core/refsync, for each i of 0..3 at the same time: 'SHARD=$i /tmp/t -test.run "ZZChains|ZZWT" -test.timeout 60m'. Every row prints 'ROW <name>: <verdict>'; count the BAD ones. About 5 minutes.
+To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
+1. Setup per row: bothHold. For a chain starting with 'merged' or 'held' grace writes size (merged) or goal (held) on the ref, ada sets goal and flushes once; the entry must wait, with or without held fields.
+2. ada's file gets the line '- MINE' by hand, and for 'other by' another updated-by.
+3. First part of the chain, 22: write, delete, logbook, archive, reject; write followed by delete, logbook, archive, reject or write; held and merged, each alone, with delete, with logbook; delete write, delete logbook, logbook write, logbook delete, write delete write, delete write delete.
+4. Last command, 5: write, delete, logbook, archive, reject (archive and reject only with 'other by'). A write is a note.
+5. The teammate changes the context on the ref, updated-by grace, with the file's updated-at cut to the second (same) or 2 s more (later), or the ref is deleted on the remote (removed). This happens before the chain and fetched, or before the last command, fetched or not.
+6. After a command that takes the file off the board the filed copy is removed and the file put back as it was, like 'git checkout'.
+7. Second worktree: the last command runs there on a copy of ada's file; the first worktree keeps its own queue, so its unsent text is not lost (32 rows say BAD-OWNLOST for that reason alone).
+8. Flush up to 5 times. BAD: the ref lacks TEAM although no successful last delete had fetched it; the ref is gone for the same reason; MINE is missing on the ref after a successful write that is not held; the removed ref is back; the entry still waits and is not held.
