@@ -23,11 +23,11 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:24:20Z
+updated-at: 2026-12-22T12:24:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
-question: ""
+question: "Third send-back by critique in all: one more round for the delete-then-write lease (recommended), or accept it as a known limit?"
 outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by; an unknown base is refused without a push, and a delete over such an entry keeps its own lease; the merge compares which copy is newer by whole second."
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
 outcome-resolves: "DoD 1-10, proofs on each item. Delete after a write of unknown base: core/refsync/nobase_test.go. gofmt, go vet, go test -race ./... green on 927015b7."
