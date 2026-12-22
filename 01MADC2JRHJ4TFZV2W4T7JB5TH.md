@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T07:30:26Z
+updated-at: 2026-12-22T07:30:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:49Z
@@ -53,3 +53,14 @@ claimed-at: 2026-12-22T07:25:49Z
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (orca orchestration send --to term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50)
+- **2026-12-22 07:30 · Kinan** — pre-process: each place on RoadmapPage where something can arrive late, using createShown from CF12T1 (its note has the sketch).
+Colour, create, edit, connect, remove answer after a switch: write() returns null; no data, sel, notice or close, and the new repo's own read is not cancelled.
+Refusal after a switch, or a switch during the read after a refusal: write() returns null instead of throwing; no notice, no dialogError.
+Read on open or on a live change: dropped by load(). New: the graph is emptied at the switch, so repo one's milestones never stand under repo two's address.
+activatePlus answer or error: not a write, so 'turn' guards it. That also stops a late answer from replacing a form opened meanwhile, or an older [+] from replacing a newer one.
+Dialogs across a switch: the modal blocks clicks but not browser back/forward. The switch closes them; a form sent to repo two with repo one's milestone id would be wrong.
+Why 'turn' beside the repo check: repo one, two, one. The answer then belongs to the shown repo and is applied, but its dialog is gone and close() would take away another one. Same with Escape and a new dialog in one repo.
+Two quick colour steps: the older answer after the newer is dropped, then the page reads again.
+Board: the page has no board prop and /api/repos/<repo>/roadmap takes none; every board of a repo shows the same roadmap, so a board switch leaves nothing stale. Say this as the proof for 'or board'.
+Input classes: an empty roadmap (sel settles on nothing, as today), a write refused halfway (a rename landed: read again, as today), two writers (live read). Encoding, Windows, permissions: untouched, the server does not change.
+Browser tests go into e2e/move.e2e.ts: npm run e2e names that one file and its server and page setup is not exported. Place them last before 'no page error', because the second repo stays in the running server.
