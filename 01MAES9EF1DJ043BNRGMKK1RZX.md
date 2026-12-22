@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:41:57Z
+updated-at: 2026-12-22T15:42:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -29,6 +29,7 @@ outcome-what: "A second and later unqueued milestone of one write is added to th
 outcome-why: Only the first of several milestones that could not be queued was reported.
 outcome-resolves: "DoD 1 and 3 by the three new tests; DoD 2 open until the full suite runs on the merged state. Focused -race on core/edit, move, milestone, web, internal/cli is green."
 review-summary: none
+review-gaps: "Nothing removed. Remark, not worth a round: core/milestone/write.go saveAll() and EditAll() hold the same 'first one, else also()' branch; an also() that accepts a nil receiver and returns the error would save about 6 lines. The command, web and core tests each guard a different reader and stay."
 ---
 
 # Removing a milestone names only the first milestone that could not be queued
