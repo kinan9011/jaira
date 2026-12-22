@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T13:59:33Z
+updated-at: 2026-12-22T13:59:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
@@ -40,6 +40,16 @@ review-verdict-gaps: |-
   note: limit: the terminal and a text editor do not take the lock, so a change they make in the milliseconds between check and write is not seen (planning note).
   note: limit: a save that names a lane whose file has left the catalogue answers 400 and not 409; it writes nothing, and the page reads the boxes again.
   note: elsewhere: internal/tui/defaultboard.go save() - the terminal's default board screen still overwrites a change made elsewhere; filed as 3MK5JX
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose Settings in the sidebar (or press S). Scroll to Default board. Open the same page in a second browser tab.
+  5. In tab 2 untick the first lane and press Save default board -> "Saved".
+  6. In tab 1, without reloading, untick the second lane and press Save default board -> a red line says the default board changed since this page read it. The first lane is now unticked too, your tick on the second lane is still there.
+  7. Press Save default board again in tab 1 -> "Saved". Reload tab 2 -> both lanes are unticked.
 ---
 
 # Web Settings: saving the default board undoes a change made elsewhere since the page was read
