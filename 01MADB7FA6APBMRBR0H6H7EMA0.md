@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:17:39Z
+updated-at: 2026-12-22T10:17:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -70,7 +70,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
 - [-] second failing case: the fake's Record fails on its third call. The extra fields are then in the file although an error came back. Empty the question before the retry and expect it empty
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
 - [x] internal/tui/model.go, notify: add modeEdit to the modes a message returns to, and a case modeEdit in underlying in modal.go so the editor stays visible behind the message. Today the message leads to the board and the draft cannot be reached
-- [x] internal/tui/followup.go: the draft remembers the field values the create wrote. The second write goes over editableFields: skip a field whose remembered value equals the draft; for a field without a remembered value skip it when the ticket on disk already holds the draft's value; write all others in one edit.Set. Forget the remembered value of every field in that write before it starts, so a failed write leaves them in doubt
+- [-] internal/tui/followup.go: the draft remembers the field values the create wrote. The second write goes over editableFields: skip a field whose remembered value equals the draft; for a field without a remembered value skip it when the ticket on disk already holds the draft's value; write all others in one edit.Set. Forget the remembered value of every field in that write before it starts, so a failed write leaves them in doubt
+  proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
 - [x] this one write replaces setExtras on the first save and on every retry. createFrom is then only used by the sign-off follow-up, whose fields never hold question, mode or waiting-on: let it call createOnly and delete createFrom and setExtras
 - [x] message of a failed second write: the new ticket's id, that its last changes are not written, the reason, and ctrl+s to try again
 - [x] tests for the remaining edges: another process changes the goal between the two saves while the draft changes only the title; the new ticket is gone from the board at the retry (draft stays open, no second ticket); an emptied title is refused and the draft stays open
