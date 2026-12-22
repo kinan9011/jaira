@@ -21,10 +21,10 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:29:56Z
+updated-at: 2026-12-22T15:30:03Z
 updated-by: Kinan
-claimed-by: DZQ75T-858943
-claimed-at: 2026-12-22T14:59:13Z
+claimed-by: DZQ75T-2798707
+claimed-at: 2026-12-22T15:30:03Z
 question: ""
 outcome-what: "Both 'held, not sent' texts now say that 'jaira resolve <id>' shows both sides and name --take-ours and --take-theirs; the filed-away one lists restore first and ends with logbook if finished, else archive. README sentence and release note added."
 outcome-why: "The old texts named a bare 'jaira resolve', which only shows the sides, so the change stayed held; for an archived ticket they also named 'jaira logbook', which refuses it."
