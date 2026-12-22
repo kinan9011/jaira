@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:10:14Z
+updated-at: 2026-12-22T15:10:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:14Z
@@ -28,6 +28,7 @@ outcome-what: "Overridden in core/selfupdate and core/market shows the address t
 outcome-why: "The override warning printed the whole address, password included, into CI logs."
 outcome-resolves: "Warnings, --json override key and errors show host and path only, the mirror still gets user and password. Checked: error paths (401, refused connection, unparsable version), unusual input (every user-info form), permissions (server-sent addresses only in the 'url' key, unchanged); no shared state."
 review-summary: "none. Smaller, no send-back: a token in the path of a mirror address is still shown, and the 'url' key of lanes market --json still carries the listing's address with its query; both are accepted in the note of 14:49."
+review-gaps: "No send-back. Left: internal/cli/override_warning_test.go:128 repeats the lane text of line 32, marketGizmo in internal/cli/market_test.go:14 would do for both (test only). The user-info tables in core/market and core/selfupdate overlap, kept: each proves its own Overridden. URL.Redacted is no substitute, it shows a user name that is a token. No dead code."
 ---
 
 # Release override warning prints the password in the address
