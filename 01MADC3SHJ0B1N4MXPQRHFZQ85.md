@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:59:25Z
+updated-at: 2026-12-22T10:05:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
@@ -35,6 +35,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none to remove. Considered and left: all commands clean through edit.CleanLine, no second folding rule was added. storedLine in internal/cli/sync.go is not a plain forward: it drops control characters where CleanLine refuses them, and it has three callers. The four cleaning blocks in internal/cli/session.go repeat a pattern, but each names its own field in the refusal. The test helper load in internal/cli/oneline_test.go is close to mustLoad in reject_test.go; load takes an open store and mustLoad a directory, so swapping them saves nothing."
+test-verdict: "pass: Head 30ff8d05: build, gofmt, go vet, go test -race of all packages, npm test 468/468, e2e Chromium and Firefox 77/77 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-7 verified. Tried with the built binary: line breaks in sync-tasks, move --executed-by, dod --option, claim and checkpoint are stored as one line; a control character in --focus or --executed-by exits 2 and writes nothing; broken JSON exits 2. 'dod --option' ticks its one item by design and leaves it unticked with --todo. Two parallel dod --option both land; two parallel sync-tasks make a duplicate, older than this branch (GWWYJT)."
 ---
 
 # sync-tasks and move --executed-by still store line breaks that split a row in jaira list
