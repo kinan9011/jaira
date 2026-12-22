@@ -21,9 +21,11 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:25:32Z
+updated-at: 2026-12-22T07:25:42Z
 assignee: Kinan
 updated-by: Kinan
+claimed-by: DZQ75T-3771844
+claimed-at: 2026-12-22T07:25:42Z
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
