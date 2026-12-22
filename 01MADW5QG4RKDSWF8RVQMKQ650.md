@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:32:41Z
+updated-at: 2026-12-22T11:32:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1884202
 claimed-at: 2026-12-22T11:32:41Z
@@ -99,3 +99,4 @@ Checked, let stand:
 - Mutants red: archive, logbook, reject giving the lock back early, no lane check in the sweeps, no second check in logbook, no version check in delete, no second lookup. Pull giving the lock back early stays green; the race test R9D7JR owes covers that.
 - A sweep that stamps commits on a ticket that left the lane: not this ticket's. The goal is about where the file ends up, your note of 11:03 names it, and the stamp adds only true commits and a new updated-at.
 - Syncer.restore is 83CTAD.
+- **2026-12-22 11:32 · Kinan** — Round 2: hold remembers the id the file declares and looks exactly that up after waiting. refsync's refresh uses localPath, an exact file-name id match, so it cannot take another ticket. The delete row of TestAWriteWhileLeavingTheBoard is red when Delete gives the lock back early. Seen, not changed, older: for a hand-named file hold's callers still record the file-name fragment as the ref id.
