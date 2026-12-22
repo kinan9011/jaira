@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:15:07Z
+updated-at: 2026-12-22T10:25:14Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -47,7 +47,7 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: core/lane/orde
 - [x] after remove, the lane does not appear in 'jaira lanes' or on the board; test
   proof: internal/cli/lanes_test.go TestLanesRemoveDropsALaneHeldByAnotherFileName; remove_test.go loads the board again
 - [x] go test ./... -race green; release note line in core/release/notes/<ID>.md if the behaviour visible to users changes
-  proof: head 31e3fd61: go vet ./... and go test -race ./... ok, except core/role TestReapTearsDownWhatTheSetupBuilt/hangs timed out under load and passed 3 of 3 alone; core/release/notes/KPGDZK.md
+  proof: head 26ee752b: go vet ./... and go test -race ./... (all packages, -count=1) green, no flake; core/release/notes/KPGDZK.md
 - [x] two files with the same lane id: remove is refused, both files are named, nothing is deleted and the order file is unchanged; test
   proof: remove_test.go TestRemoveDeletesTheFileThatHoldsTheLane/two_files,_one_id
 - [x] a file named <id>.md that holds another lane is never deleted, and that other lane is still on the board afterwards; test
