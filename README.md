@@ -1341,3 +1341,10 @@ there too.
 Layering is enforced by the module graph: `core/` imports nothing from `cmd/` or
 `internal/`. The CLI and the TUI are peers over the same core, which is the only
 reason "both interfaces enforce the same rules" is true rather than aspirational.
+
+## Licence
+
+jaira is [MIT licensed](LICENSE). The libraries inside the binary and the web
+board keep their own licences; [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES) has
+their texts and is part of every release archive. After changing a dependency,
+run `npm ci` in `core/web/ui`, then `node scripts/third-party-notices.mjs --write`.

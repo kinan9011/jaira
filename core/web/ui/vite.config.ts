@@ -11,7 +11,9 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  build: { outDir: 'dist', emptyOutDir: true },
+  // No modulepreload polyfill: the page is one chunk with nothing to preload,
+  // and it would put Vite's own code, and so its licence, into the binary.
+  build: { outDir: 'dist', emptyOutDir: true, modulePreload: { polyfill: false } },
   server: {
     // 'npm run dev' against a running 'jaira web --port 7420'.
     proxy: { '/api': 'http://127.0.0.1:7420' },

@@ -162,7 +162,8 @@ data: {"paths":null}
 Modelled on the structure of the Kanzo screenshots in `docs/img` of the Kanzo
 repository (dark and light): a sidebar, a header with the board's title and
 filter, a row of rounded lane columns. Only the structure and proportions are
-taken from them; no Kanzo code or CSS (see the licence rule).
+taken from them; no Kanzo code or CSS is copied (see the licence rule, also for
+what was read).
 
 - **Sidebar** (collapsible): the repo list from `/api/repos` with the open count
   and a dot for an error; board switcher for the repo; links to Board, Epics,
@@ -321,6 +322,14 @@ Kanzo (`~/projects/kanzo`) is AGPL-3.0. jaira is MIT. Therefore:
 - Do not open Kanzo's `src` while writing the page. If a screenshot cannot
   answer a question, decide it here and write it into this spec.
 - A change that adds anything from Kanzo's tree is reverted, however small.
+
+What happened, so nobody calls this a clean-room build: it is not one. While the
+board was being built, agents did open Kanzo's `src` (`app.js`, `index.html`,
+`service.rs`, `web.rs`) to see how it behaves. A comparison of both trees on
+2026-12-22 found no shared icons, SVG paths or UI texts, and no code match
+beyond prescribed file formats and common idioms. The parts that read closest,
+the service files, the first-paint theme script and `sw.js`, were rewritten in
+JMDM7T.
 
 ## Build and compatibility notes
 
