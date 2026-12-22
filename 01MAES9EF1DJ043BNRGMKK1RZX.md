@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:49:59Z
+updated-at: 2026-12-22T14:50:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T14:42:29Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [ ] core/milestone/write.go: one *RecordError tells of every milestone, so no reader changes. New method func (e *RecordError) also(o *RecordError) { e.Err = fmt.Errorf("%w; nor could milestone %q: %w", e.Err, o.Name, o.Err) }. Name stays the first milestone. Say in the comment at RecordError: Err also holds the later milestones of the same write, by name, because every reader prints Name and Err.
-- [ ] core/milestone/write.go, beside RecordError: func RecordErrors(err error) []*RecordError, every one an error holds, in order: err itself when it is one, else walk Unwrap() []error, else Unwrap() error, recursively (EditAll nests a join in a join).
+- [ ] core/milestone/write.go saveAll(): the second and later *RecordError go into the first with also() instead of being dropped. EditAll(): the same; take the *RecordError that errors.As found (re). Hold the first in a var of type *RecordError and return a plain nil when there is none, never the typed nil pointer as error. A failed save still stops both and is returned alone. Correct both comments ('the first ref failure comes back').
 - [ ] The two readers that name only one. internal/cli/milestones.go warnIfRecordOnly(): lost := milestone.RecordErrors(err); none: return err; else one warnRef per entry with the payload and text of today, return nil. internal/tui/layer.go recordOnly(): the same list, one line per entry in the text of today, joined with newlines into one m.notify (renderMessage wraps and splits on newlines). internal/cli/web_late.go needs no change: lateRecorder notes each milestone as it is recorded.
 - [ ] Core test, core/milestone/write_test.go beside TestEditTakingAMilestoneOutClosesTheChain: a, b and c after a, fakeRec{err: ...}: Edit a with Unplace: RecordErrors names a, b, c in this order, all three files are saved, errors.As still finds one. With no err: Edit returns nil. EditAll over two milestones with a failing recorder: both named. RecordErrors(nil) and of a foreign error: empty.
 - [ ] Command test, internal/cli/milestones_test.go beside the --no-roadmap test: twoBoards, create a, b --after a, c --after a; first a removal that is queued: stderrOf(...) (flusherr_test.go) holds no 'could not be queued'; place it again, breakQueue(t, dir, "milestone-ids") (web_write_test.go), 'milestone set a --no-roadmap': exit 0 and stderr names a, b and c; with --json three lines, each with its milestone. Web test, web_write_test.go in TestWebMilestoneAnswerNamesWhatWasQueued: a removal with the whole folder broken by breakQueue: unqueued has all three IDs, not_queued all three names. Terminal test, internal/tui/recorderror_test.go: recordOnly(errors.Join(two RecordErrors)) returns nil and m.message holds both names.
