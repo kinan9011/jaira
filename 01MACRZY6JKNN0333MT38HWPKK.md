@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:58:20Z
+updated-at: 2026-12-22T14:23:47Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-515273
@@ -102,3 +102,4 @@ Merge: feat/cf12t1 also changes the UI, so core/web/ui/dist will conflict; rebui
 - **2026-12-22 07:53 · Kinan** — testing: note: the hunter's pre-existing finding (route.ts:79, q and me cleared on an address without a repo) is already filed as 9Z37Y5; nothing new filed. Seen on the page too: #/?board=two&q=one ends as #/<repo>/board?board=two.
 - **2026-12-22 07:57 · Kinan** — review: done at ec8db063
 - **2026-12-22 07:58 · Kinan** — report: lowercase handle and id prefix highlight the card, a board without a repo is kept, z and c are quiet with focus in the panel, m stays | signoff, context 134k of 1000k, cache warm 60 min after the last answer | nothing open; lost filter on an address without a repo is older, filed as 9Z37Y5
+- **2026-12-22 14:23 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
