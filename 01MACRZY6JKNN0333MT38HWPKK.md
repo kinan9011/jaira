@@ -19,11 +19,11 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:53:46Z
+updated-at: 2026-12-22T07:57:21Z
 assignee: Kinan
 updated-by: Kinan
-claimed-by: DZQ75T-3770686
-claimed-at: 2026-12-22T07:25:48Z
+claimed-by: DZQ75T-515273
+claimed-at: 2026-12-22T07:57:21Z
 outcome-what: "isOpen() highlights the card the panel's answer names; an address with a board but no repository keeps the board; boardKey() leaves all but m to the ticket panel (data-ticket-panel); unit and browser tests, release note, dist rebuilt"
 outcome-why: Three web board edges left by review on 2T196J
 outcome-resolves: "DoD 1-5 covered by unit and e2e tests. Checked: unusual input (lowercase, prefix, ambiguous, unknown, stale panel answer), errors (unknown board falls to the existing 404 notice), no new concurrency or permissions. npm test 448/448, e2e Chromium 55/55 and Firefox 55/55, go vet and go test ./core/web/... ok"
