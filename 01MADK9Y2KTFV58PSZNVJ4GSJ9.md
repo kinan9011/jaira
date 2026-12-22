@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T10:05:39Z
+updated-at: 2026-12-22T10:11:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -34,7 +34,8 @@ question: ""
 
 ## Definition of Done
 
-- [ ] Two-clone test: hand-edited sent file, teammate's change with the same updated-at fetched, then a set: the teammate's field stays on the remote
+- [x] Two-clone test: hand-edited sent file, teammate's change with the same updated-at fetched, then a set: the teammate's field stays on the remote
+  proof: core/refsync/samestamp_test.go TestAnEqualStampNeverPutsAnOldFileOverTheRef/hand-edit/*/fetched
 - [ ] Same test with the old file in a second worktree of the clone
 - [ ] A plain hand edit followed by 'jaira set' with no teammate change is still sent without being held; the only exception is the one in item 8
 - [ ] Every jaira write moves updated-at forward, also several in one second (by a fraction of a second, whole seconds otherwise) and behind a clock up to one hour ahead; no other time in the file gets a fraction
