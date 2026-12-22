@@ -19,13 +19,16 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T15:28:20Z
+updated-at: 2026-12-22T15:31:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
 outcome-what: "Web Settings: typing a valid number of days clears the error and aria-invalid under the field (typeDays in SettingsPage.svelte), checked with parseDays, the same check Save uses."
 outcome-why: "The error stayed under a valid value, and Save was disabled when the value equalled the saved one, so nothing could clear it."
 outcome-resolves: "DoD 1 and 3 by the browser test 'a valid number of days ends the error under it' (red on bd43c45c); DoD 2 after the full e2e run."
+review-summary: |-
+  No blocker. typeDays uses parseDays, the check Save uses, so there is no second rule.
+  note: core/web/ui/src/pages/settings/ui/SettingsPage.svelte typeDays(): a refusal of 5 that arrives after a valid 6 was typed still shows under 6 until the next key press. Right as it is: hiding it would hide a failed save.
 ---
 
 # Web Settings: the logbook-days error stays although the value is valid again
