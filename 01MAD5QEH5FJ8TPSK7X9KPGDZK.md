@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:23:15Z
+updated-at: 2026-12-22T09:23:18Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2625439
@@ -36,7 +36,8 @@ claimed-at: 2026-12-22T09:13:50Z
 - [x] after remove, the lane does not appear in 'jaira lanes' or on the board; test
   proof: internal/cli/lanes_test.go TestLanesRemoveDropsALaneHeldByAnotherFileName; remove_test.go loads the board again
 - [ ] go test ./... -race green; release note line in core/release/notes/<ID>.md if the behaviour visible to users changes
-- [ ] two files with the same lane id: remove is refused, both files are named, nothing is deleted and the order file is unchanged; test
+- [x] two files with the same lane id: remove is refused, both files are named, nothing is deleted and the order file is unchanged; test
+  proof: remove_test.go TestRemoveDeletesTheFileThatHoldsTheLane/two_files,_one_id
 - [ ] a file named <id>.md that holds another lane is never deleted, and that other lane is still on the board afterwards; test
 - [ ] acceptance rule: refusing a remove is better than deleting a file that holds something else
 
