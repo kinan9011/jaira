@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:28:31Z
+updated-at: 2026-12-22T17:28:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -52,6 +52,7 @@ review-gaps: |-
   Left on purpose: the unit case 'rejected and filed away' takes the same path as 'filed away'; it is one table row and is the answer a local 'jaira reject' gives. The {} case of the empty-rejection test is what every other save test reads; it costs nothing. tickets() in draft.svelte.ts:15 still builds its address by hand; it is older than this branch.
   The two-clone browser test beside the local 'rejected' one is no duplicate: only there does the file stay in tickets/.
   Checked: npm test 495/0. Browser tests not run in this lane.
+  The bare remote plus a server of its own is set up inline at e2e/move.e2e.ts:324 and again at :986. Two places, a few lines each: a helper is not worth it before a third.
 test-verdict: "fail: DoD 7 unmet - a ticket a teammate rejects on its ref shows no Discard and after 'jaira pull' Save writes onto it; gates green at e905a300 (vet; go test -race 42 pkgs ok; npm 494/0; random 400000 176/0; e2e Chromium 143/0, Firefox 143/0; dist equal)"
 hunt-verdict: "fail: bughunt done at e905a300, 1 change (blocker: rejection judged by folder only, reproduced), 0 pre-existing"
 ---
