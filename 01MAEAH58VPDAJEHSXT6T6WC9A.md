@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:43Z
+updated-at: 2026-12-22T10:25:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -62,6 +62,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] features/edit-ticket/ui/Actions.svelte, remove(): after a delete that could not be queued do not close the panel: call onclose() only when unqueuedOf(at, src) has no entry with the empty milestone. The ticket is still on its ref, so the panel reloads it from there and shows the warning.
 - [ ] features/create-ticket/model/draft.svelte.ts: add a hook like watchTyped: watchAnswers(f) with f(repo, id, answer); patch, setDod, addDod, tags and remove call it with their answer. Export it in index.ts. edit-ticket exports noteAnswer (what sent() does, without a milestone). App.svelte: watchAnswers(noteAnswer) beside watchTyped, and <Unqueued repo={live.repo} id={create.draft!.id} /> above DraftForm. When Save closes the form, the ticket panel shows the same warning.
 - [ ] features/move-ticket: MoveResult gets not_queued?: string; postMove's answer gets not_queued?: string. move.svelte.ts: d.pushError = pushFailure(answer) || d.pushError. worthTelling is true for a result with not_queued. MoveDialog.svelte: under each result, whatever its outcome, {#if r.not_queued}<p class="error" role="status">{r.not_queued}</p>{/if}. moves.test.ts: worthTelling with only not_queued.
+- [ ] core/web/ui/e2e/move.e2e.ts, beside "a milestone write that was not queued stays in the panel until dismissed", answers changed on the way back in the same manner: (1) a note: the box is empty, "Add note" pressed twice quickly makes one note in the file, the warning shows once, an epic change and a restore leave it, the next clean note removes it, Dismiss removes it; (2) delete: the panel stays open with the warning, a clean delete closes it; (3) the new-ticket form: a PATCH not queued shows the warning in the form and in the panel after Save; (4) a drag with not_queued in the result: the dialog says moved and the warning, and no "Not pushed yet".
 
 ## Progress
 
