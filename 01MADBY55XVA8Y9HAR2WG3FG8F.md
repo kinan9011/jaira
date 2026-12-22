@@ -1,7 +1,7 @@
 ---
 id: 01MADBY55XVA8Y9HAR2WG3FG8F
 title: Web panel hides body text typed under Progress or inside a checklist section
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,10 +21,13 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:50:47Z
+updated-at: 2026-12-22T07:50:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-4123504
 claimed-at: 2026-12-22T07:42:00Z
+outcome-what: "StripChecklistSections leaves out only parsed items, the proof kept per item and the Plan placeholder; a section with nothing left drops its heading. StripNotes cuts from the first note to the section end. Placeholder is now the constant planPlaceholder. No UI or dist change."
+outcome-why: "Both functions cut whole sections, so typed prose was saved in the file but shown in neither the web panel nor the terminal detail view (Progress prose: web only)."
+outcome-resolves: "DoD 1-5 proven by the tests named on each item; DoD 6 stays superseded, replaced by TestDetailKeepsChecklistProse. Checked: concurrency, permissions, failure halfway do not apply (pure read-only functions); unusual input: empty, CRLF, indented lines, code block, duplicate section names, double proof."
 ---
 
 # Web panel hides body text typed under Progress or inside a checklist section
