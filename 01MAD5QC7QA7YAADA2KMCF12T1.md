@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:53:16Z
+updated-at: 2026-12-22T08:53:41Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -124,3 +124,4 @@ Not run here: tests, build, e2e, and the hunt's two examples in a browser. Testi
 - **2026-12-22 08:50 · Kinan** — hunt report: 3 findings, all change, none a blocker, notes on CF12T1; the three change findings of the last round reran in chromium and no longer happen in their own examples (default board and dispatch saved in a repo left behind, value put back, refusal while the reread hangs) | read as a diff since 4e9f25c5: shown.ts, settings.ts, SettingsPage.svelte, their tests, e2e, with the functions around them | not checked: Firefox; the built dist bundle was run, not read; the test suite was left to the agent running it
 - **2026-12-22 08:50 · Kinan** — bughunt: done at e5108044 - 3 findings (3 change, 0 pre-existing) in 10 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/CF12T1.md core/web/ui/dist/assets/index-2YDn6Sm-.js core/web/ui/dist/assets/index-DpC0UXIZ.js core/web/ui/dist/assets/index-DzlIBrVf.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/edit-settings/index.ts core/web/ui/src/features/edit-settings/model/settings.test.ts core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte core/web/ui/src/shared/lib/shown.test.ts core/web/ui/src/shared/lib/shown.ts
 - **2026-12-22 08:53 · Kinan** — testing: note: edge: held in testing on the caller's condition 'nothing of this change left to fix'; by blocker_rule none of the three e5108044 bughunt change notes starts a round, so 'jaira move CF12T1 --to review' is right if they are accepted as they are.
+- **2026-12-22 08:53 · Kinan** — dispatcher: moved to review with the three non-blocking hunt notes at e5108044 open, as blocker_rule says. The reviewer weighs them: fix now, follow-up ticket, or let stand.
