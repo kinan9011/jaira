@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:33:03Z
+updated-at: 2026-12-22T15:33:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-2876363
 claimed-at: 2026-12-22T15:32:56Z
@@ -28,7 +28,7 @@ outcome-what: "New core/selfupdate/address.go (trusted, ShownAddress, CheckStep,
 outcome-why: "net/http follows a redirect from https to plain http, and its errors print passwords and user names."
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
 review-summary: "none. Every request of the market client (listing, download_url, Fetch) passes CheckStep in core/market/market.go fetch, a loopback override included. At 56b8a2f7 TestListSkipsAPlainHTTPDownloadAddress proves the check: it asks for two refusals by text and fails without CheckStep. Smaller, no send-back: 'lanes market adopt' drops List's warnings (older), so a lane refused for a plain http download_url reads as 'no lane'; scripts/install.sh uses curl -L without --proto-redir, GitHub only, outside this ticket."
-review-gaps: "none for 16c90ccd: download is gone with no caller or comment left, fetch parses the address once, gofmt clean, no dead code. Left: the two fetch functions of core/market and core/selfupdate (headers, size limit and status text differ, older than this ticket); apiBase is parsed again for each file, no cost beside a network request."
+review-gaps: "none for 56b8a2f7, no edit. Still left: the two fetch functions of core/market and core/selfupdate (headers, size limit and status text differ, older than this ticket); apiBase is parsed again for each file, no cost beside a network request."
 round: 3
 back-from: testing
 back-by: lane
