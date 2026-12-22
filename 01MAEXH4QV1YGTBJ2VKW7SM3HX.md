@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:12:06Z
+updated-at: 2026-12-22T15:12:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -34,7 +34,8 @@ claimed-at: 2026-12-22T14:41:54Z
   proof: core/web/ui/e2e/move.e2e.ts:1734 'Reload from disk stands only beside a file that changed on disk', core/web/ui/e2e/move.e2e.ts:1755 'a new lane with an id the board has keeps its text'; internal/cli/web_config_test.go TestWebLaneFileSaveRefusalsLeaveTheFileAlone, TestWebNewLaneRules
 - [x] Close while a save is out keeps the file closed, and a refusal that arrives after it is shown on the page; browser test
   proof: core/web/ui/e2e/move.e2e.ts:1767 'Close while a save is out keeps the file closed' (landed and refused)
-- [ ] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+- [x] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+  proof: npm test 478/478; npm run e2e 129/129 Chromium and Firefox; dist rebuilt; core/release/notes/7SM3HX.md
 - [ ] a lane action or a lane file save that is refused after a switch to another repository and back is named on the page; while the other repository is shown nothing appears there; browser test
 - [ ] the text of a save refused after Close is not lost: its line has 'Open again', which shows the file with the typed text and the reason; browser test
 
