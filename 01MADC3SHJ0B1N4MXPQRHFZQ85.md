@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:58:42Z
+updated-at: 2026-12-22T09:58:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
@@ -91,3 +91,4 @@ Why StripControl for a synced task: CleanLine refuses a control character. A ref
 - **2026-12-22 09:48 · Kinan** — critique: 'jaira checkpoint --model' was missed. internal/cli/session.go:67 stores 'checkpoint --model' without cleaning it, and the note with the list of writers does not name it, so definition-of-done item 3 is not met. The terminal board puts the model, and the text of --why, in the session's one row (internal/tui/view.go:415-419), and a line break in either splits that row. Clean both with edit.CleanLine next to session and focus. Tried on 2026-12-22 with a throwaway test: a model of 'opus, line break, BROKEN' puts BROKEN on a row of its own on the board, and so does --why. The earlier note let --why stand as text of several lines; that does not hold, because the board shows it in the same row as the focus. To do: add model and why to the cleaning in internal/cli/session.go, extend the checkpoint case in internal/cli/oneline_test.go to both, correct the list of writers in a note, and name 'checkpoint --model' and '--why' in the line of core/release/notes/HFZQ85.md. Everything else in this diff stands.
 - **2026-12-22 09:50 · Kinan** — Writers list corrected: 'checkpoint --why' and 'checkpoint --model' are one-row fields and are now cleaned in internal/cli/session.go; the earlier line that let 'session --why' stand as several lines was wrong, because the board shows it in the focus row. Swept again: the other parts of a session row are the id and focus (cleaned), the host name read from the system and the ticket handle.
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: internal/cli/sync.go:176 - Longer texts from some commands are stored with control characters that 'jaira set' refuses, and are later printed to the terminal as they are. Places: the task description that sync-tasks writes as the goal (also line 355), and --question, --reason, --what, --why and --resolves on 'move' (core/edit/stage.go:21). Example: a description holding an escape code and a zero byte was stored and shown by 'jaira show'; 'move --question' with an escape code exit 0, the same text with 'set' exit 2. Ran both with the built binary.
+- **2026-12-22 09:58 · Kinan** — hunt report: 1 finding, older than this branch, noted above; no defect found that the branch brought in | read whole: internal/cli/sync.go, internal/cli/session.go, internal/cli/claim.go; flow.go and checklist.go read around the changed commands | not checked: flow.go and checklist.go were not read whole
