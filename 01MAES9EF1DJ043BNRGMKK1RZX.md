@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:50:11Z
+updated-at: 2026-12-22T14:50:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -58,3 +58,7 @@ Wrong today: the command (warnIfRecordOnly) and the terminal roadmap (recordOnly
 Why errors.Join and not a list field on RecordError: every errors.As in the code keeps working, and RecordErrors is the one new thing to read.
 Same pattern elsewhere, not part of a removal, left: core/milestone/migrate.go Migrate and core/refsync publishUnsent keep the first failure only (a fetch, which tries again); refsync is not ours. If a file save fails half way (disk full), that error is shown alone and the milestones not queued before it are not named; mixing them would let a real failure pass as a warning.
 JSON on stderr: one line per milestone, as reportTwins and reportConflicts do, so a reader of today's shape still works.
+- **2026-12-22 14:50 · Kinan** — Plan rewritten; the first note's choice of errors.Join and RecordErrors no longer holds. Kinan froze internal/tui on this branch, so the terminal roadmap has to name every milestone without a change of its own.
+It can: recordOnly prints Name and Err of the one *RecordError it finds. If Err also tells of the later milestones, all readers name them at once, the command too. It reads: milestone "a" was written here but could not be queued for the remote: <cause>; nor could milestone "b": <cause>.
+Cost: --json on stderr stays one line whose milestone is the removed one; the others stand in error as text. A small terminal window may cut a very long message at its end.
+Still true from the first note: the web page already names every one and gets only a test; Migrate and publishUnsent keep the first failure and are left.
