@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T10:11:26Z
+updated-at: 2026-12-22T10:11:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -42,7 +42,8 @@ question: ""
   proof: core/refsync/samestamp_test.go TestAHandEditOnTheCurrentStateIsSent
 - [x] Every jaira write moves updated-at forward, also several in one second (by a fraction of a second, whole seconds otherwise) and behind a clock up to one hour ahead; no other time in the file gets a fraction
   proof: core/ticket/touch_test.go TestEveryWriteMovesUpdatedAtForward; core/ticket/schema.go Touch, FormatStamp
-- [ ] Missing or unreadable updated-at, CRLF files, a fresh clone and a second worktree need no stored state and lose no teammate's text (nostamp, ticketstates and ticketmerge tests stay green unchanged)
+- [x] Missing or unreadable updated-at, CRLF files, a fresh clone and a second worktree need no stored state and lose no teammate's text (nostamp, ticketstates and ticketmerge tests stay green unchanged)
+  proof: nostamp, ticketstates, ticketmerge tests green unchanged under go test -race ./...; no stored state added
 - [ ] Acceptance rule: holding or refusing a write that was fine is better than putting a file over a ref state it was not built on
 - [ ] After a burst of writes in one second a teammate with a correct clock writes the same field a moment later, once on the fetched state and once on an unfetched one: their write is neither dropped nor taken for the older one; shown by a test
 - [ ] On a history written by jaira 0.6.13 a plain hand edit without a teammate change is sent, except an edit of the same prose field that differs between two states 0.6.13 wrote in one second: that is held with a message naming 'jaira resolve'; a test for the sent case and one for the exception
