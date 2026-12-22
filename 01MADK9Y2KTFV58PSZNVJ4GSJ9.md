@@ -23,10 +23,11 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:55:10Z
+updated-at: 2026-12-22T09:55:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
+question: "Both new proofs fail: run-ahead stamps make a later unfetched write lose (A), and a prose hand edit on a 0.6.13 history is held (B, unavoidable). Take millisecond stamps for A and accept B?"
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
