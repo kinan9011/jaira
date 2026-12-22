@@ -20,10 +20,10 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:31:21Z
+updated-at: 2026-12-22T16:32:23Z
 updated-by: Kinan
-claimed-by: DZQ75T-4105443
-claimed-at: 2026-12-22T16:01:46Z
+claimed-by: DZQ75T-1146149
+claimed-at: 2026-12-22T16:32:23Z
 outcome-what: "New core/selfupdate/address.go (trusted, ShownAddress, CheckStep, NewHTTPClient, CleanError), used by both the release and the market client; market download_url checked too; release note."
 outcome-why: "net/http follows a redirect from https to plain http, and its errors print passwords and user names."
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
