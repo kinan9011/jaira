@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:51:47Z
+updated-at: 2026-12-22T13:52:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -124,3 +124,4 @@ Considered and left: Recorded.add in core/web/write.go beside note in web_late.g
 - **2026-12-22 13:39 · Kinan** — testing: note: flaky test: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised/reject fails now and then under -race (1 full run; 2/40 and 2/100 alone at 14c52ae4, 4/100 at 65265fbc). The second reject is answered 'your change was merged into theirs and goes out with the next send', so grace does not have it yet; one more write delivered it in 6 of 6. Not a product fault, but it can turn CI red. Fix: in the test, when push_error says next send, make one more write before grace fetches, as the edit subtest handles 'held'.
 - **2026-12-22 13:50 · Kinan** — Flaky reject subtest fixed in the test: where the final write of edit, reject, archive or delete is answered 'merged into theirs and goes out with the next send', one more write (a new ticket) sends it; any other push_error fails the test (edit still resolves 'held'). 120 runs of the whole test with -race, two processes of 60, all passed; the extra-write branch is not logged, so no count of how often it was taken.
 - **2026-12-22 13:51 · Kinan** — critique of the test-only change ebb050a7: it hides no real failure. The extra write is made only for the exact answer 'your change was merged into theirs and goes out with the next send'; core/refsync/ticketmerge.go keeps that write in the queue, so one more send is what the answer promises. Each subtest still checks what arrived at the other clone, and any other push_error now fails, a refused delete and a merge with notes included. By reading, not run here.
+- **2026-12-22 13:52 · Kinan** — hunt report: 0 new findings | read as a diff since 14c52ae4: internal/cli/web_late_test.go (test only) | ran: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised -count=8 (ok); no full suite
