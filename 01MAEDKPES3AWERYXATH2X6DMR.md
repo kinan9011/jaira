@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:13:33Z
+updated-at: 2026-12-22T09:13:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-2556931
 claimed-at: 2026-12-22T09:12:27Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-22T09:12:27Z
   proof: TestReleaseHostOverrideRefusesCleartextAndOddSchemes lists every refused form
 - [x] https stays accepted, also with user:password for a private mirror; https without a host is refused; an upper-case scheme counts as the same scheme
   proof: TestReleaseHostOverrideHonoursHTTPSAndLoopback (user:pw, HTTPS) and TestReleaseHostOverrideRefusesCleartextAndOddSchemes (https:///dl, https:example.com)
-- [ ] acceptance rule: refusing a strange but harmless loopback address is better than accepting one remote host over plain http
+- [x] acceptance rule: refusing a strange but harmless loopback address is better than accepting one remote host over plain http
+  proof: core/selfupdate/selfupdate.go OverrideOf: plain http only for three exact host names without user part
 
 ## Options
 
