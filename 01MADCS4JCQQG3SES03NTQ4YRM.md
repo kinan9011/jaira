@@ -19,17 +19,39 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:37:46Z
+updated-at: 2026-12-22T08:37:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:46Z
 outcome-what: "Milestone writes of the web board that cannot be queued now answer 200 with push_error (milestone, cause, what to do): web.NotQueuedError from msDone, joined with a push failure in writesWith and roadmapWrite."
 outcome-why: They answered 200 silently; no push sends an unqueued change and the next fetch overwrites it.
 outcome-resolves: "DoD 1-4 proven by Go tests in internal/cli and core/web and one e2e case. Checked: concurrency (error stays local to the request, -race), error paths (refusals keep status, both texts), unusual input (create returns the id beside the error), permissions (nothing new trusted)."
-review-summary: none
-review-gaps: "Removed: the second RecordError check in CreateMilestone (a nil milestone already says nothing was written), a one-use variable in SetMilestones, a separate PushError assignment in roadmapWrite; rewrapped its comment. Left: msErr beside webErr (webErr also serves tickets, where these milestone errors do not occur), RecordError.Warning reused as it is. No dead code, no hot path."
+review-summary: "A milestone change made on the web page is saved in a file and then queued for the remote. When the queueing failed, the page used to answer as if all was well, and the next fetch silently undid the change. Now the answer stays 200 but carries push_error: which milestone, the cause, and \"wait for the next fetch, make it again if it is gone\". This holds for putting a ticket in or out of a milestone and for create, edit, connect, colour and unplace on the roadmap. The error travels with its own request, so two requests cannot swap texts, and it is joined to a failed push by \"; \". Refusals keep 400, 404 and 409. The change itself is not sent later; the text says so."
+review-gaps: |-
+  note: edge: the warning does not last until the person can act on it: notices.ts:3-6 drops it on the next clean write of any ticket in the repository, and replaces it when a second pick on the same ticket fails too; run on a scratch board, two failed picks, both gone after the fetch, only the last one named. Needs a rule for when it ends (keep it apart from push failures, collect per milestone); accepted as a known limit before the work, and best done once for both pages
+  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:92 (file of feat/cf12t1) replaces its notice on every write in the same way; same fix, new ticket
+  note: edge: one write of several milestone files names only the first that was not queued (core/milestone/write.go:183 EditAll, :447 saveAll). The page reaches it by unplacing a milestone with successors; repeating the whole action restores all when all failed. Fix: carry every name in the RecordError, which also changes the CLI and terminal text
+  note: elsewhere: core/milestone/roadmap.go:173 a rename that was not queued goes unmentioned when the rest of the same edit is refused; there before this change, new ticket
+  note: elsewhere: core/milestone/write.go lockAndMigrate: a later write can undo an unqueued one before any fetch, when the file equals an older state of its ref; there before this change, new ticket
 test-verdict: "pass: at 84beab9c go vet and go test -race -count=1 RC=0 (42 ok), npm test 449/449, dist rebuilt identical, e2e 56/56 Chromium and Firefox; DoD 1-4 checked; real jaira web with queue broken: add, remove, create, edit, connect, colour, unplace answer 200 + push_error, 404/409 unchanged, after repair + fetch the change is gone and making it again reaches the second clone, a new milestone arrives without repeat; parallel healthy writes both land; parallel unqueued removes can undo one (older catch-up, noted)"
 hunt-verdict: "pass: bughunt done at 84beab9c, 2 marked change (accepted limit; API-only under-report; both noted, neither a blocker), 1 pre-existing (note for the person)"
+review-verdict: "accept: all four criteria hold in the code, in go test -race and on a running jaira web; no blocker. The warning can disappear before the person acts on it, that is the note to read first"
+review-round: 1
+review-check: |-
+  1. In this repository: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /w/.ai/jaira-try ./cmd/jaira ; J=$PWD/.ai/jaira-try
+  2. Make a throwaway board: export JAIRA_HOME=$(mktemp -d) JAIRA_NO_UPDATE_CHECK=1; cd $(mktemp -d); git init -q --bare r.git; git init -q -b master w; cd w; git remote add origin ../r.git; git commit -q --allow-empty -m i; git push -q -u origin master; $J init; $J share; git add -A; git commit -qm board; git push -q
+  3. $J create Demo --goal g --context c --dod one ; $J milestone create a ; $J milestone create b ; $J fetch
+  4. Break the milestone queue: Q=$(find $JAIRA_HOME -name milestone-ids); rmdir $Q; touch $Q
+  5. $J web --port 4811 . Open the ticket Demo, click Change milestones, tick a. You should see a red line: Saved here, not pushed yet: milestone "a" was written here but could not be queued for the remote, then the cause and what to do.
+  6. Tick b. The line now names b only; a is no longer mentioned. That is the first open note: decide whether you accept it.
+  7. On the Roadmap page create a milestone. A notice with the same advice names it.
+  8. In a second terminal with the same JAIRA_HOME: rm $Q; $J fetch. Reload the page: a and b are unticked again, as the text warned. Tick a: no red line, and it stays after the next fetch.
+review-verdict-gaps: |-
+  note: edge: the warning does not last until the person can act on it: notices.ts:3-6 drops it on the next clean write of any ticket in the repository, and replaces it when a second pick on the same ticket fails too; run on a scratch board, two failed picks, both gone after the fetch, only the last one named. Needs a rule for when it ends (keep it apart from push failures, collect per milestone); accepted as a known limit before the work, and best done once for both pages
+  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:92 (file of feat/cf12t1) replaces its notice on every write in the same way; same fix, new ticket
+  note: edge: one write of several milestone files names only the first that was not queued (core/milestone/write.go:183 EditAll, :447 saveAll). The page reaches it by unplacing a milestone with successors; repeating the whole action restores all when all failed. Fix: carry every name in the RecordError, which also changes the CLI and terminal text
+  note: elsewhere: core/milestone/roadmap.go:173 a rename that was not queued goes unmentioned when the rest of the same edit is refused; there before this change, new ticket
+  note: elsewhere: core/milestone/write.go lockAndMigrate: a later write can undo an unqueued one before any fetch, when the file equals an older state of its ref; there before this change, new ticket
 ---
 
 # Web: a milestone change that cannot be queued for the remote is reported as saved
