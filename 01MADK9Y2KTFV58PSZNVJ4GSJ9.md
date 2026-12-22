@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:48:31Z
+updated-at: 2026-12-22T09:48:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -36,6 +36,7 @@ claimed-at: 2026-12-22T09:26:40Z
 - [ ] Two-clone test: hand-edited sent file, teammate's change with the same updated-at fetched, then a set: the teammate's field stays on the remote
 - [ ] Same test with the old file in a second worktree of the clone
 - [ ] A plain hand edit followed by 'jaira set' with no teammate change is still sent without being held
+- [ ] Every jaira write moves updated-at forward, also several in one second and behind a clock up to one hour ahead
 
 ## Options
 
