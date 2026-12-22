@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:44:50Z
+updated-at: 2026-12-22T15:45:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -125,3 +125,7 @@ Limits as in round 1.
 - **2026-12-22 15:44 · Kinan** — hunt report: 3 findings (2 change, 1 pre-existing), notes on 6XEGVB | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: TUI rendering; go test of core/ticket passed
 - **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 3 findings (2 change, 1 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/6XEGVB.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go core/ticket/checklist.go core/ticket/schema.go core/ticket/sections.go core/ticket/sections_test.go internal/tui/checklist_test.go
 - **2026-12-22 15:44 · Kinan** — testing: class: a section heading found before is no longer a heading (glued name, or swallowed by two paired fence signs), so its open boxes leave the gate; example at 70c52da2 on a scratch board: "## Notes / ##Plan / - [ ] HIDDEN step / ## Definition of Done / - [x] a" moves to done (rc 0), the origin/feat/web-board binary refuses (step 1 still open); same with "## Notes / ``` / ## Plan / - [ ] x / ``` / ## Definition of Done". This widens the hunter blockers: not only miscounted into DoD, under a non-checklist heading the Plan is lost (breaks DoD 4 and 7). fix: at the cause in scanSections/HeadingText, every heading that names a checklist section (all four, not only gates) still counts when glued or inside a fence; gate test over each section x {glued, fenced} x {preceding heading is checklist, is not}: no box lost and none moved to another list
+- **2026-12-22 15:45 · Kinan** — dispatcher, decision on the two change findings of the hunt at 70c52da2, for the next in-progress round:
+1. Fix. A glued heading with TWO or more signs counts when the whole rest is a section name (BareSectionName: '##Options', '##Plan', '##Steps', '##Progress'), one sign stays text ('#plan' is a tag line). Inside HeadingText, no second rule. '##Open questions' names no section: its boxes count in the section above, which the acceptance rule accepts.
+2. Partly. '- [ ] ```' is no fence in markdown, the text behind a checkbox is a plain paragraph: take the checkbox part out of listMarker in core/ticket/sections.go, then the example with jaira dod --add no longer opens a fence. A list marker without a checkbox stays. What is left, two stray fence signs that pair over other sections, counts boxes too many and hides none: the acceptance rule prefers that, so do not let more headings count inside a fence.
+Tests: rows for '##Options', '##Plan', '##Progress', '#plan' and the checkbox line with a fence sign, with a note below that holds one.
