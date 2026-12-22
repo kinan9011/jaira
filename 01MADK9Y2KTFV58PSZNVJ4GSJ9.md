@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:42:06Z
+updated-at: 2026-12-22T12:57:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
@@ -179,3 +179,4 @@ Yes or no:
 - **2026-12-22 12:41 · Kinan** — hunt report: 1 new change edge, as a note on J4GSJ9; held as expected or better: file back equal to the ref sends, filed over delete sends, a removed ref is not brought back, a teammate's later note is kept (held), a delete over a held write deletes | diff 927015b7..df045519 and CheckFresh, Record, queueKind read; milestone and epic entries untouched by the kind guard and older-build entries by the legacy path, both by reading only | not run: an outbox written by an older binary, tests, parallel load
 - **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - 1 finding (1 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go
 - **2026-12-22 12:42 · Kinan** — Decision (dispatcher) on the hunt's change edge at df045519: accepted, no send-back. Offline note, delete, the file put back with that note in it, another note: held with 'changed on both sides' although nobody else wrote; 'jaira resolve' settles it, nothing is lost. The restored file holds a state no ref ever had, so what it was built on cannot be known; item 6 says holding is better there. FOR SIGNOFF, same family as the hold after a hand edit of updated-by.
+- **2026-12-22 12:57 · Kinan** — testing: note: edge (test): in TestNoPairOfQueuedAndNewEntryLosesTheTeammate 84 of the 260 run rows reach no assertion (the 'knowingly' rows with a ref not removed by someone else); a delete that is never sent would pass there. Fix: in those rows assert the outcome: a delete or filing that goes out leaves what it should (ref gone, or filed state), a refused one keeps TEAM.
