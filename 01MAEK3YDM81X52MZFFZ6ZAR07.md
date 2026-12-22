@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:44:21Z
+updated-at: 2026-12-22T15:49:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:28Z
@@ -30,6 +30,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none for f433c8c2, no edit; the two outdated comments are corrected. Left: the terminal lane screen shows shared warnings only when a shared lane was read (internal/tui/lanes.go:815, older, internal/tui frozen); an unreadable folder of one person inside .jaira/shared is skipped silently, as before; TestWebLaneEditorOpensWhenSharedLanesCannotBeListed checks the 200 only, the warning text is checked in core/lane; sort.Strings in Shared stays, folder names and full paths sort differently."
+test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-4 verified, named tests run; x[1], x*, x? beside matching neighbours: head sees no foreign lane (old binary does), own lane files unchanged, two parallel opens rc 0; .jaira/shared as a file: warning on stderr and in --json, rc 0"
 ---
 
 # A project folder with [ ] * or ? in its name loads the lanes of another folder
