@@ -1,7 +1,7 @@
 ---
 id: 01MAEG7P97A1WV91ESCPXKW1VW
 title: A create that fails after writing the file makes a second ticket on retry
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:40:13Z
+updated-at: 2026-12-22T10:40:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:54Z
@@ -28,6 +28,10 @@ outcome-what: edit.Create hands back the written ticket beside the error. The te
 outcome-why: "A create that failed after writing the file returned no ticket, so saving or syncing again made a second one."
 outcome-resolves: "Command and web answer as before, pinned by tests green before and after. Late failures in the board open one ticket, and a second sync run finds the first."
 review-summary: "internal/tui/followup.go:99 openWritten now puts the board cursor on the new follow-up, also when it is saved in the two-pane view. esc then leads back to the ticket it was written for, but closeFollowUp leaves the cursor on the follow-up, and the key m moves the card under the cursor: the wrong ticket is moved. Before this commit the cursor stayed on the source. In closeFollowUp add m.selectByID(f.src.ID) after m.detail = f.src, with a test."
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # A create that fails after writing the file makes a second ticket on retry
