@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:15:52Z
+updated-at: 2026-12-22T15:15:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -55,3 +55,4 @@ claimed-at: 2026-12-22T14:42:08Z
 An older refusal is still shown while the newer save is out, and goes when that one lands. An existing browser test wants it, and it is true at that moment.
 Not changed: 'Saved' is one line for the whole page. If one save lands and the next one of the same row is refused, both texts stand, and both are true.
 Work after XBXT15; see its note.
+- **2026-12-22 15:15 · Kinan** — Beyond the plan: an older success answered late also sets no 'Saved' (tell returns whether it spoke), else 'Saved' stood beside the newest refusal. The 5 new tests are red on a binary built from bd43c45c.
