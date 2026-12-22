@@ -22,8 +22,10 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T14:41:41Z
+updated-at: 2026-12-22T14:42:32Z
 updated-by: Kinan
+claimed-by: DZQ75T-199472
+claimed-at: 2026-12-22T14:42:32Z
 ---
 
 # A 'proof:' line inside a progress note replaces the proof of a checklist item above it
