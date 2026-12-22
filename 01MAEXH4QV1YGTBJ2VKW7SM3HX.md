@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:42:39Z
+updated-at: 2026-12-22T15:46:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -85,3 +85,4 @@ Left alone, standing on the planning note of 14:48 and the plan's 'same limit as
 Checked by reading: Open again while busy, with another file open, after a switch and back, text typed after Save was pressed, the changed-on-disk flag on reopen. No text lost in these.
 - **2026-12-22 15:31 · Kinan** — Accepted limit, for the person at signoff: a lane file save that is refused while another repository is shown is told nowhere and its text is gone, and switching the repository clears a line that still offers 'Open again'. Same limit as YGCASV; switching with an open editor drops its text on master too. Not fixed here.
 - **2026-12-22 15:32 · Kinan** — Correction to the note before: not master (the web lane editor does not exist there) but bd43c45c, the base of this branch, already closes an open editor and drops its text on a repository switch (LaneEditor.svelte:42 there).
+- **2026-12-22 15:46 · Kinan** — bughunt: change: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:52 (refusals.clear in the repo effect), also shared/lib/shown.ts:48 - edge, not a blocker. class: the typed text kept for a refused save lives only while its repo stays shown; example: close the file while Save is out, the red line with 'Open again' appears, switch to another repo and back: line and text are gone. Second case, as the release note words it ('and come back'): answered while another repo is shown and never switched back, nothing is said (shown.write answers null). ran: read
