@@ -23,10 +23,10 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:52:44Z
+updated-at: 2026-12-22T11:54:03Z
 updated-by: Kinan
-claimed-by: DZQ75T-1884202
-claimed-at: 2026-12-22T11:32:34Z
+claimed-by: DZQ75T-3148863
+claimed-at: 2026-12-22T11:54:03Z
 question: ""
 outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by (gitref.States, refsync.builtOn); the merge compares recency by whole second; every writer and hand-on of updated-at keeps the fraction."
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
