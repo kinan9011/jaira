@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:56:30Z
+updated-at: 2026-12-22T14:56:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-622387
 claimed-at: 2026-12-22T14:50:18Z
@@ -54,7 +54,7 @@ claimed-at: 2026-12-22T14:50:18Z
 - [x] core/market/market.go List: a download_url is no redirect, so CheckRedirect never sees it. Parse it and run selfupdate.CheckStep(parsed apiBase(), parsed download_url) before the fetch; a refusal or a parse failure becomes the existing 'could not fetch' warning for that file and the rest is still listed
 - [x] New file core/selfupdate/address_test.go: TestRedirectSteps (table, httptest.NewTLSServer and NewServer, client := New() with client.HTTP.Transport = tls.Client().Transport), TestRedirectLimitIsTen, TestShownAddressHidesSecrets, TestCleanErrorHidesSecrets. For a remote http target use http://mirror.invalid/x: it must be refused before any lookup. Count hits on the http server and want 0 on a refusal
 - [x] core/market/market_test.go: TestListRefusesARedirectToPlainHTTP and TestListSkipsAPlainHTTPDownloadAddress (a https listing with one http and one https download_url: one warning, one lane)
-- [ ] core/release/notes/BGP5QW.md, in the same commit: '- Let a release mirror or lane host redirect to https addresses only: jaira self upgrade and jaira lanes market now refuse a redirect from https to plain http, and skip a lane whose download address is plain http.'
+- [x] core/release/notes/BGP5QW.md, in the same commit: '- Let a release mirror or lane host redirect to https addresses only: jaira self upgrade and jaira lanes market now refuse a redirect from https to plain http, and skip a lane whose download address is plain http.'
 - [ ] gofmt the changed files, go vet and go test ./core/selfupdate ./core/market ./internal/cli in the golang:1.27 container
 
 ## Progress
