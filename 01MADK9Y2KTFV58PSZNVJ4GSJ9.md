@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T13:36:10Z
+updated-at: 2026-12-22T13:36:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
@@ -202,3 +202,4 @@ Numbers from the critic's own wider table (1584 chains of two to four entries, w
 3. Leave df045519 as it is, accept this loss as a known limit and name it at signoff.
 
 Everything else on df045519 is green: race runs, npm test 470 of 470, e2e 78 of 78 on Chromium and Firefox, hunt without a blocker. The other three tickets wait for the review.
+- **2026-12-22 13:36 · Kinan** — TEAMLEAD DECISION 2026-12-22 (second): add the condition !old.Merged; the numbers decide it (chains that lose text: 6517b0ef 96, 9c041827 24, df045519 1, with the condition 0 of 1584). Same commit: the missing table rows, an assertion in each of the 84 silent rows, a check that a row without an assertion fails the test, and the critic's chain generator as a test if it runs in a few seconds, else a note how to run it. Critique then runs only the 1584 chains, the 594 second-worktree chains and the committed table. A chain that still loses text is no further repair: known limit for signoff, unless it is worse than on 6517b0ef, then the numbers go to the teamlead.
