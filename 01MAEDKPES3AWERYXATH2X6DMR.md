@@ -19,17 +19,35 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T10:25:23Z
+updated-at: 2026-12-22T10:28:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
 outcome-what: "OverrideOf in core/selfupdate reads the address with url.Parse. Plain http is accepted only for localhost, 127.0.0.1 or ::1 without a user part."
 outcome-why: "http://localhost:80@evil.example.com was accepted and the upgrade went in cleartext to the remote host."
 outcome-resolves: "Every refused form of the definition of done is in one table test, https stays accepted, and the market address goes through the same function."
-review-summary: none
-review-gaps: "none to remove. Considered and left: core/web/web.go has a loopback check of its own (about line 364), but it accepts every loopback address and OverrideOf accepts three exact names on purpose, so they stay two checks. The small test for JAIRA_MARKET_API repeats one table row, but the plan asked for it."
+review-summary: "The three addresses a person can set by environment variable (JAIRA_RELEASE_API, JAIRA_RELEASE_DOWNLOADS, JAIRA_MARKET_API) are now read with Go's own address parser instead of being cut apart by hand. It is the parser the download itself uses, so the host that is checked is the host that is contacted. Any https address with a host is accepted. Plain http is accepted only when the host is exactly localhost, 127.0.0.1 or ::1 and no user name stands in front of it. Everything else is ignored and jaira uses GitHub. That closes the hole: http://localhost:80@evil.example.com looked local but went to evil.example.com. http://[::1]:8080, wrongly refused before, works now. The review tried about 85 disguised addresses by hand and 400,000 generated ones, and recorded which machine each accepted one would contact: no plain-http address left this machine, and a proxy setting does not change that."
+review-gaps: |-
+  note: limit: harmless local forms such as http://LOCALHOST, http://127.0.0.2 and http://localhost. (with a dot at the end) are refused too; the ticket decides that on purpose
+  note: elsewhere: core/selfupdate/selfupdate.go:131 - an accepted https address can still redirect the download to plain http; older, filed as BGP5QW
+  note: elsewhere: core/selfupdate/selfupdate.go:81 - a refused address is dropped without a message; older, filed as 635M0M
+  note: elsewhere: internal/cli/self.go:181 and :239, core/market/market.go:88 - the "overridden by" warning prints the whole address, so the password of https://user:password@mirror appears in the terminal or a CI log; older than this change, new ticket
 test-verdict: "pass: Head 30ff8d05: build, gofmt, go vet, go test -race of all packages, npm test 468/468, e2e Chromium and Firefox 77/77 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-4 covered by override_test.go. Tried with the built binary and all outside traffic sent to a local proxy: self upgrade --check and lanes market ignore disguised hosts and use the default address, 127.0.0.1 is used. The change writes nothing."
 hunt-verdict: "pass: bughunt done at 30ff8d05, 0 change, 2 pre-existing (redirect to plain http is BGP5QW; silent refusal filed as 635M0M)"
+review-verdict: "accept: all four criteria hold in code and tests; no disguised host got past the check"
+review-round: 1
+review-check: |-
+  1. Use the jaira built from this branch, in any folder with a jaira board, with network access.
+  2. Run: JAIRA_MARKET_API='http://localhost:80@127.0.0.1:9/x' jaira lanes market
+  3. You should see the normal list of lanes from GitHub and no line saying the address was overridden: the disguised address was ignored. An old jaira says "connection refused" here.
+  4. Run: JAIRA_MARKET_API='http://127.0.0.1:9' jaira lanes market
+  5. You should see an error that names 127.0.0.1:9 and "connection refused": a plain local address is still used.
+  6. The other forms are covered by: go test ./core/selfupdate/ -run TestReleaseHostOverride
+review-verdict-gaps: |-
+  note: limit: harmless local forms such as http://LOCALHOST, http://127.0.0.2 and http://localhost. (with a dot at the end) are refused too; the ticket decides that on purpose
+  note: elsewhere: core/selfupdate/selfupdate.go:131 - an accepted https address can still redirect the download to plain http; older, filed as BGP5QW
+  note: elsewhere: core/selfupdate/selfupdate.go:81 - a refused address is dropped without a message; older, filed as 635M0M
+  note: elsewhere: internal/cli/self.go:181 and :239, core/market/market.go:88 - the "overridden by" warning prints the whole address, so the password of https://user:password@mirror appears in the terminal or a CI log; older than this change, new ticket
 ---
 
 # Release override accepts a remote host disguised as loopback
