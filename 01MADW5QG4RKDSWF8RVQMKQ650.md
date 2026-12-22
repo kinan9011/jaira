@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T15:04:34Z
+updated-at: 2026-12-22T15:04:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:08Z
@@ -51,6 +51,12 @@ review-verdict-gaps: |-
   note: elsewhere: A5N81Q - commits written onto a ticket in the moment before it is filed can be missing in the archive
   note: elsewhere: XB6RBA - a ticket file renamed by hand sends its changes to a wrong place
   note: elsewhere: E041AR - note and delete of one ticket at the same time: delete can say the ticket stays, and a later fetch removes it after all
+review-check: |-
+  1. Take a throwaway ticket.
+  2. Run in one line: jaira note <id> x & jaira archive <id>; wait
+  3. Run: find .jaira -name "*<id>*.md". Exactly one file, under .jaira/archive.
+  4. If the note printed "not found", that is right: it came second.
+  5. Run: jaira logbook <id of a ticket not in done>. It is refused and the ticket stays on the board.
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
