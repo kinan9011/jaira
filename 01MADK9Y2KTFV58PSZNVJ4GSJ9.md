@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:56:55Z
+updated-at: 2026-12-22T09:56:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -37,7 +37,7 @@ question: "Both new proofs fail: run-ahead stamps make a later unfetched write l
 - [ ] Two-clone test: hand-edited sent file, teammate's change with the same updated-at fetched, then a set: the teammate's field stays on the remote
 - [ ] Same test with the old file in a second worktree of the clone
 - [ ] A plain hand edit followed by 'jaira set' with no teammate change is still sent without being held; the only exception is the one in item 8
-- [ ] Every jaira write moves updated-at forward, also several in one second and behind a clock up to one hour ahead
+- [ ] Every jaira write moves updated-at forward, also several in one second (by a fraction of a second, whole seconds otherwise) and behind a clock up to one hour ahead; no other time in the file gets a fraction
 - [ ] Missing or unreadable updated-at, CRLF files, a fresh clone and a second worktree need no stored state and lose no teammate's text (nostamp, ticketstates and ticketmerge tests stay green unchanged)
 - [ ] Acceptance rule: holding or refusing a write that was fine is better than putting a file over a ref state it was not built on
 - [ ] Updated-at runs ahead of the clock after a burst, then a teammate with a correct clock writes, once on the fetched state and once on an unfetched one: their write is neither dropped nor taken for the older one; shown by a test
