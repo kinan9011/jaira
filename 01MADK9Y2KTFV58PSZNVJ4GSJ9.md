@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T13:36:34Z
+updated-at: 2026-12-22T13:36:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-582957
 claimed-at: 2026-12-22T13:36:34Z
@@ -32,10 +32,10 @@ outcome-what: "A ticket write that replaces a queued delete is leased on the sta
 outcome-why: "A restored file written after a delete could be put over a teammate's fetched change."
 outcome-resolves: "DoD 6: TestNoPairOfQueuedAndNewEntryLosesTheTeammate, 270 rows, 260 pass, 10 skipped (QW6F9B, older). gofmt, go vet, go test -race ./... green."
 review-summary: "df045519: one more loss at the same spot, new with this commit, so the ticket stays in critique for the teamlead. A merged write that waits, then a delete, the file comes back, a write: the teammate's change of that second is overwritten. core/outbox/outbox.go queueKind; one-condition fix tried and green, in the note."
-round: 5
+round: 6
 back-from: critique
 back-by: lane
-back-count: 1
+back-count: 2
 review-gaps: "refsync.go: refTicket and CheckFresh read and parsed a ticket at a commit each on their own, both now call ticketAt; the single look for existence and content stays. Tests: failGit uses the shared git wrapper, fm sets updated-at too and replaces three hand-written copies. Left: 'ref == nil' clearing the lease in CheckFresh matters only when a queued write is sent between check and record, a guard; the second SHA read before builtOn; gitref.batch and States have one caller each beside ReadMany but no equal elsewhere. No behaviour change; mutants for NoBase, the single read, builtOn and the merge by whole second go red."
 test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); by hand: hand edit, note, teammate's same-second change, delete --force, git checkout, set keeps the teammate's text on the remote (927015b7 loses it); both round-2 delete cases hold; DoD 11: table has 270 rows, 10 skips named (QW6F9B); edge noted: 84 rows assert nothing; 0.6.13 same-second exit 3 (earlier note)"
 hunt-verdict: "fail: bughunt done at 9c041827, 1 change blocker (a delete inherits a no-base lease and is never sent)"
