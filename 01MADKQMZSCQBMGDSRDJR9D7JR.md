@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T15:05:05Z
+updated-at: 2026-12-22T15:13:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:59Z
@@ -94,3 +94,4 @@ Other callers looked at, left alone: mergeBase and 'later' in ticketmerge.go ask
 - **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - no finding, follow-up hunt: no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
 - **2026-12-22 14:49 · Kinan** — bughunt: done at 49807f82 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 5e76db70 (49807f82 is R0FRJ0's texts only); 5e76db70's findings were pre-existing; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
 - **2026-12-22 15:04 · Kinan** — review: done at 49807f82
+- **2026-12-22 15:13 · Kinan** — bughunt: done at fa0d8548 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 49807f82 (fa0d8548 is texts only); concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
