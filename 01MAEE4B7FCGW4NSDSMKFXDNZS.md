@@ -20,7 +20,8 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T08:33:18Z
+updated-at: 2026-12-22T10:07:28Z
+updated-by: Kinan
 ---
 
 # Web Settings: saving the default board undoes a change made elsewhere since the page was read
