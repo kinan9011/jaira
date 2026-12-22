@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T14:51:53Z
+updated-at: 2026-12-22T14:52:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T14:41:54Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [~] Server says which 409 means 'changed on disk'. core/web/web.go: beside ErrConflict add ErrStale = fmt.Errorf("%w", ErrConflict) (same text, still ErrConflict, so the status stays 409); writeError builds a map[string]any and adds "stale": true when errors.Is(err, ErrStale). internal/cli/web_config.go SaveLaneFile: only the 'the lane file changed since you opened it' refusal wraps web.ErrStale instead of web.ErrConflict. Say 'refused 409 with stale: true' in the comments at LaneFile in core/web/config.go. Touch no other 409.
+- [x] Server says which 409 means 'changed on disk'. core/web/web.go: beside ErrConflict add ErrStale = fmt.Errorf("%w", ErrConflict) (same text, still ErrConflict, so the status stays 409); writeError builds a map[string]any and adds "stale": true when errors.Is(err, ErrStale). internal/cli/web_config.go SaveLaneFile: only the 'the lane file changed since you opened it' refusal wraps web.ErrStale instead of web.ErrConflict. Say 'refused 409 with stale: true' in the comments at LaneFile in core/web/config.go. Touch no other 409.
 - [ ] Go test in internal/cli/web_config_test.go, TestWebLaneFileSaveRefusalsLeaveTheFileAlone: ans["stale"] is true for the old version (both places) and absent for the two moved ids; and for POST /lane-editor/new with the id of a lane on the board (409) it is absent.
 - [ ] core/web/ui/src/shared/api/http.ts: HttpError gets a third field stale (constructor parameter, default false), request() passes body.stale === true. One test in http.test.ts: a 409 with stale:true rejects with { status: 409, stale: true }, one without it with stale false.
 - [ ] Move the refusal lines of YGCASV out of core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte into the new file core/web/ui/src/shared/lib/refusals.svelte.ts, export createRefusals(). State: lines = $state<Record<string, { what: string; why: string; again?: () => void }>>({}) and asked, a plain Record<string, number>. It returns: a getter lines; clear() empties lines and leaves asked; dismiss(key) deletes the line; send(key) raises asked[key], deletes lines[key] and returns tell(what, why, again?), which sets lines[key] only while its number is still asked[key]. Move the comment that explains the rule along with it. RoadmapPage uses it: dialogWrite calls const tell = refusals.send(`${repo}/${key}`) where it raised the counter and deleted the line, and tell(what, message(e)) where it set refused[key]; the switch effect calls refusals.clear(); the each block reads refusals.lines and dismiss(key). Nothing on the roadmap may behave differently: its e2e tests stay unedited and green.
