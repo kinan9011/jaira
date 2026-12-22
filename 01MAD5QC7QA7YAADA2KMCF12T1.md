@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:26:20Z
+updated-at: 2026-12-22T08:26:23Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -100,3 +100,4 @@ Not run here: tests and e2e, that is testing's part.
 - **2026-12-22 08:26 · Kinan** — bughunt: change: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:108 (days, shownDays line 32) - class: a value typed and then put back to what was saved still counts as unsaved, so it hides every later server value. Example: days 28, type 5, type 28 again; the terminal or another tab sets 99; save any other row: the page still shows 28 with an active Save button, the build before the ticket showed 99. Same pattern: a box ticked and unticked again stays in ticks (toggle, line 79) and hides a change made elsewhere; that half behaved the same before the ticket. ran: scratch playwright script, both builds
 - **2026-12-22 08:26 · Kinan** — bughunt: change: core/web/ui/src/shared/lib/shown.ts:50 - class: a refusal is only handed on after the read that follows it has ended, so a slow or hanging read hides the refusal. Example: PATCH dispatch answered 400 while the GET settings after it is held: no message under the row until the GET ends; the build before the ticket showed it at once. The roadmap page waits the same way, and did so before. ran: scratch playwright script, both builds
 - **2026-12-22 08:26 · Kinan** — bughunt: pre-existing: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:117 - class: a select whose save is refused keeps showing the refused choice, because the saved value it is bound to did not change; also :126 (chat model) and :135 (language), those two by reading. Example: disk has dispatch worker, choose lanes, PATCH answered 400: the message shows and the select still says lanes. blame: 8f934035b (before the ticket). ran: scratch playwright script, same result in the build before the ticket
+- **2026-12-22 08:26 · Kinan** — bughunt: pre-existing: core/web/ui/src/features/edit-settings/model/settings.ts:22 (sent from SettingsPage.svelte:163) - class: the default board is saved as a whole selection with no version check, so a save from a page read earlier undoes what was saved elsewhere since. Example: page open; another tab or the terminal turns lane backlog off; change only another box and Save default board: backlog is on again on disk, nothing is said. blame: 8f934035b (before the ticket). ran: scratch playwright script, same result in the build before the ticket
