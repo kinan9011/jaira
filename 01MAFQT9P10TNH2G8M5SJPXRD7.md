@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:53:40Z
+updated-at: 2026-12-22T20:55:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -71,3 +71,4 @@ test-verdict: "pass: DoD 1-7 verified in the tree at a752f308. Go suite in three
 - **2026-12-22 20:52 · Kinan** — The page's library list comes from Vite's build.license, not from package.json: that is how clsx, which svelte pulls in, was found. Apache-2.0 texts name no holder, so the script takes the copyright line from the source headers (cobra, ulid, dompurify).
 - **2026-12-22 20:53 · Kinan** — Pre-existing, not from this ticket: TestWebScanSeesTheClock (internal/cli/web_card_test.go:247) fails when go test runs inside a Claude Code session and passes with a clean environment (env -i); it fails the same on feat/web-board. README.md 'What this deliberately is not' still lists a web UI as not built, although jaira web exists.
 - **2026-12-22 20:53 · Kinan** — scripts/install.sh unpacks only the binary from the archive, so the notices are in the download but not installed beside jaira. Embedding them in the binary was left out: the licences ask for the text with the distributed copy, and the archive is that.
+- **2026-12-22 20:55 · Kinan** — bughunt: change: blocker: scripts/third-party-notices.mjs:67-68 - class: library code the bundler injects as a virtual module is in the page but not in the list, because Vite's build.license reports only modules that come from a package folder; example: Vite's own modulepreload polyfill ("\0vite/modulepreload-polyfill.js", 1205 bytes rendered, MIT) is in core/web/ui/dist/assets/index-Dxl5R_ls.js, yet THIRD_PARTY_NOTICES has no Vite entry and --check exits 0, so every release archive ships Vite code without its licence text. It is the only such module today. Either add an entry for vite from its LICENSE.md, or set build.modulePreload.polyfill to false and rebuild dist; a check that fails on any other rendered virtual module covers the class. ran: a vite build of the page listing every rendered module of the chunk (svelte, marked, dompurify, clsx and this one); grep -ci vite THIRD_PARTY_NOTICES (0); node scripts/third-party-notices.mjs --check (exit 0)
