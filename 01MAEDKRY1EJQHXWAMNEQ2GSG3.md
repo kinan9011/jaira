@@ -18,13 +18,14 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T12:39:49Z
+updated-at: 2026-12-22T12:40:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
 outcome-what: Stale compares the absolute age with MaxAge.
 outcome-why: "A checked_at written while the clock was ahead counted as fresh until that date, so no release check ran."
 outcome-resolves: A stamp more than an hour ahead is stale and replaced; go vet and go test -race ./... pass (42 packages).
+review-summary: none
 ---
 
 # Update check never refreshes after a cache timestamp from the future
