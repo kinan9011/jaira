@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:03:05Z
+updated-at: 2026-12-22T19:04:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -58,7 +58,7 @@ review-check: |-
 - [x] An outside click on a picker leaves the filter as it was, like Esc
   proof: same test: a tag ticked, then a click beside; the address holds no tag: filter
 - [x] The move dialog and the roadmap dialog still stay open on an outside click
-  proof: roadmap: e2e "a click beside the roadmap form keeps it and what was typed"; MoveDialog.svelte does not use closeBeside
+  proof: e2e "a click beside the roadmap form keeps it and what was typed" and "a retried note the server rejects keeps its field and text" (move dialog)
 - [x] A tap beside a popup closes it and presses nothing under it, in Firefox and Chromium
   proof: e2e "a tap beside a popup closes it and presses nothing under it"; fails in Firefox with closedby="any"
 
