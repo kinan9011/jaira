@@ -1,7 +1,7 @@
 ---
 id: 01MADCS4JCQQG3SES03NTQ4YRM
 title: "Web: a milestone change that cannot be queued for the remote is reported as saved"
-status: signoff
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:40:05Z
+updated-at: 2026-12-22T08:40:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:46Z
@@ -52,6 +52,10 @@ review-verdict-gaps: |-
   note: edge: one write of several milestone files names only the first that was not queued (core/milestone/write.go:183 EditAll, :447 saveAll). The page reaches it by unplacing a milestone with successors; repeating the whole action restores all when all failed. Fix: carry every name in the RecordError, which also changes the CLI and terminal text
   note: elsewhere: core/milestone/roadmap.go:173 a rename that was not queued goes unmentioned when the rest of the same edit is refused; there before this change, new ticket
   note: elsewhere: core/milestone/write.go lockAndMigrate: a later write can undo an unqueued one before any fetch, when the file equals an older state of its ref; there before this change, new ticket
+round: 2
+back-from: signoff
+back-by: person
+back-count: 1
 ---
 
 # Web: a milestone change that cannot be queued for the remote is reported as saved
