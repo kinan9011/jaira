@@ -1,7 +1,7 @@
 ---
 id: 01MAEHNVXBHSZV5K78BA6XEGVB
 title: "A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:49:48Z
+updated-at: 2026-12-22T15:49:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -32,8 +32,8 @@ outcome-what: "One walk over the headings (core/ticket/sections.go) used by all 
 outcome-why: "A hand-typed '#79' line, a subheading or a code-block comment ended a section, so open checkboxes were not counted and the gate passed."
 outcome-resolves: "Items below such lines are counted again (TestSectionsOfHeadings); readers and writers agree for every body (TestCheckboxReadersAndWritersAgree); 349 existing ticket files parse identically. Checked: unusual input (CRLF, indent, stray and unclosed fences); no concurrency, error-path or permission change, the parser is pure."
 review-summary: "none"
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "none; every new helper (closingFence, startsWithGateName, listMarker) has a use, gateNames is gone, no second fence reader in the repository"
