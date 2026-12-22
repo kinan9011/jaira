@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:03:57Z
+updated-at: 2026-12-22T11:04:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -35,6 +35,10 @@ review-summary: |-
   core/release/notes/J4GSJ9.md:3 leaves out the body, which is held too - say 'a goal, a context or the body'
   internal/cli/web_board.go:278 and internal/cli/tickets.go nonZero: dropping the fraction there fails no test - add one assertion each
   core/refsync/refsync.go isStale and core/web/ui/src/features/move-ticket/model/moves.ts:68: comments still say whole seconds - correct them
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
