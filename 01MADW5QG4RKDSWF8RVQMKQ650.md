@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:03:06Z
+updated-at: 2026-12-22T11:03:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -56,7 +56,7 @@ claimed-at: 2026-12-22T09:26:47Z
 - [x] Failing test, core/ticket/trim_test.go: FileLane whose prepare moves the ticket to todo, and TrimLane over two tickets where RecordFiled of the first moves the second. Expect: the moved ticket stays, no error. Red today: it is filed with status todo
 - [x] Failing test, core/edit/logbook_race_test.go: a test Recorder puts status todo into the file when StampCommits records, so after edit.Logbook's own check. Expect: refusal not_terminal, ticket on the board. Red today: filed with status todo
 - [x] Failing test, core/refsync/behind_test.go: the test holds the ticket lock, starts Pull of a stale file, moves the file into the archive, releases. Expect: Pull refused, no file on the board. Red today: Pull writes without waiting
-- [ ] core/ticket/store.go: split Mutate into hold (resolve, lock, read again; a file gone by then is ErrNotFound) and write (CheckFresh, fn, touch, write, record). Behaviour of Mutate stays, except the clearer refusal
+- [x] core/ticket/store.go: split Mutate into hold (resolve, lock, read again; a file gone by then is ErrNotFound) and write (CheckFresh, fn, touch, write, record). Behaviour of Mutate stays, except the clearer refusal
 - [ ] core/ticket/store.go: Archive, Logbook, Delete and Reject start with hold and keep the lock until the move is recorded. Reject stamps and archives under one lock through an unexported archive(t); it must not call Mutate or Archive. onlyOnRef goes: hold refuses a ref-only ticket with the same error
 - [ ] Logbook and Delete take a check func(*Ticket) error that runs under the lock (nil: none). core/ticket/trim.go passes 'still in this lane' and skips a ticket that left; tests that call Store.Logbook or Store.Delete pass nil
 - [ ] core/edit/file.go: move Logbook's terminal-lane and after-done checks into one function, called before the stamp and again as the check of Store.Logbook. Delete passes its version comparison as the check and drops its own s.Lock: kept, it would wait for itself until the 5 s timeout
