@@ -63,6 +63,7 @@
 
   const byId = $derived(Object.fromEntries((data?.milestones ?? []).map((m) => [m.id, m])));
   const open = $derived<Milestone | undefined>(byId[detail]);
+  const unplaced = $derived((data?.milestones ?? []).filter((m) => !m.placed));
   const selected = $derived<Milestone | undefined>(sel.kind === 'bubble' ? byId[sel.id] : undefined);
 
   function take(d: Roadmap) {
@@ -162,6 +163,9 @@
     stage = 'form';
   }
 
+  // The [+] that opened the dialog can be gone by now, and the focus with it.
+  const focusNew = () => void tick().then(() => graph?.focusTarget(sel));
+
   async function submit(f: MilestoneFields) {
     const { mode, id, initial } = form;
     const sent = mode === 'create' ? { ...f, after: plus.after } : f;
@@ -178,8 +182,9 @@
     const w = await dialogWrite(key, what, () => (mode === 'create' ? createMilestone(repo, sent) : editMilestone(repo, id, sent)));
     if (!w) return;
     const made = mode === 'create' ? w.id : id;
-    if (made) sel = { kind: 'bubble', id: made };
+    if (byId[made]?.placed) sel = { kind: 'bubble', id: made };
     close();
+    if (mode === 'create') focusNew();
   }
 
   async function pick(id: string) {
@@ -188,6 +193,7 @@
       if (!(await dialogWrite(`connect/${id}/${JSON.stringify(plus.after)}`, what, () => connectMilestone(repo, id, plus.after)))) return;
       sel = { kind: 'bubble', id };
       close();
+      focusNew();
     } catch (e) {
       dialogError = message(e);
     }
@@ -221,6 +227,17 @@
     stage = 'remove';
   };
 
+  // What e, c and x act on: the row with the focus, the open milestone from its
+  // drawer, else the selected bubble. With the focus nowhere an open milestone
+  // the graph cannot highlight goes before the bubble.
+  function acted(e: KeyboardEvent): Milestone | undefined {
+    const at = e.target instanceof Element ? e.target : null;
+    const row = at?.closest('[data-unplaced]')?.getAttribute('data-unplaced');
+    if (row) return byId[row];
+    if (at?.closest('aside.detail')) return open;
+    return open && !open.placed && !at?.closest('svg') ? open : selected;
+  }
+
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
 
   // The terminal layer's keys, local to this page: arrows steer, enter opens a
@@ -230,6 +247,7 @@
   function key(e: KeyboardEvent) {
     if (!data || stage !== 'none' || keyTaken(e) || controlOwns(e)) return;
     const dir = DIRS[e.key];
+    const on = acted(e);
     if (dir) {
       const list = targets(data.grid, picture(data.grid), sel);
       sel = step(list, sel, dir);
@@ -237,9 +255,9 @@
     } else if (e.key === 'Enter') {
       if (sel.kind === 'bubble') detail = sel.id;
       else void activatePlus(sel);
-    } else if (e.key === 'e' && selected) openEdit(selected);
-    else if (e.key === 'c' && selected) void recolour(selected);
-    else if (e.key === 'x' && selected) askRemove(selected);
+    } else if (e.key === 'e' && on) openEdit(on);
+    else if (e.key === 'c' && on) void recolour(on);
+    else if (e.key === 'x' && on?.placed) askRemove(on);
     else if (e.key === 'n' && sel.kind !== 'bubble') {
       void activatePlus(sel).then((opened) => opened && openCreate());
     } else if (e.key === 'b' && open) onshow(open.label);
@@ -276,6 +294,22 @@
         />
         {#if data.grid.bubbles.length === 0}
           <p class="empty">Nothing is on the roadmap yet. The + places the first milestone.</p>
+        {/if}
+        {#if unplaced.length}
+          <section class="unplaced" aria-label="Not on the roadmap">
+            <h2>Not on the roadmap</h2>
+            <p class="muted">A + connects one of these.</p>
+            <ul class="members">
+              {#each unplaced as m (m.id)}
+                <li>
+                  <button data-unplaced={m.id} aria-current={detail === m.id ? 'true' : undefined} onclick={() => (detail = m.id)}>
+                    <span class="title">{m.label}</span>
+                    <span class="where">{m.done} of {m.total} done</span>
+                  </button>
+                </li>
+              {/each}
+            </ul>
+          </section>
         {/if}
       </div>
 
@@ -343,6 +377,10 @@
   .body { flex: 1; min-height: 0; display: flex; }
   .graph { flex: 1; min-width: 0; overflow: auto; padding: 0.5rem 0.75rem; }
   .empty { color: var(--muted); margin: 0.5rem 1.25rem; }
+  .unplaced { max-width: 30rem; margin: 1rem 1.25rem; }
+  .unplaced h2 { margin: 0; font-size: 0.9rem; }
+  .unplaced .muted { margin: 0.15rem 0 0.5rem; font-size: 0.8rem; }
+  .unplaced .title, .unplaced .where { grid-column: 1 / -1; }
   .muted { color: var(--muted); }
   .pad { padding: 0 1.25rem; }
 
@@ -361,7 +399,7 @@
     width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem; color: inherit; font: inherit; cursor: pointer;
   }
-  .members button:hover { border-color: var(--accent); }
+  .members button:hover, .unplaced button:focus, .members button[aria-current] { border-color: var(--accent); }
   .handle { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
   .title { overflow-wrap: anywhere; }
   .where { grid-column: 2; font-size: 0.78rem; color: var(--muted); }

@@ -2724,4 +2724,140 @@ test('a click beside the roadmap form keeps it and what was typed', async () => 
   assert.equal(await page.getByLabel('Goal').inputValue(), 'half typed');
 });
 
+test('the roadmap lists the milestones not placed on it, and opens one', async () => {
+  const m = await roadmaps();
+  const list = page.getByRole('region', { name: 'Not on the roadmap' });
+  const row = (name: string) => list.getByRole('button', { name: new RegExp(`^${name} `) });
+  const place = (placed: boolean) => page.evaluate(async ([name, placed]) => {
+    const base = `/api/repos/${location.hash.split('/')[1]}`;
+    const { milestones } = (await (await fetch(`${base}/roadmap`)).json()) as { milestones: { id: string; name: string }[] };
+    const id = milestones.find((x) => x.name === name)!.id;
+    const res = await fetch(`${base}/milestones/${id}/${placed ? 'connect' : 'unplace'}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: placed ? '{"after":[]}' : undefined,
+    });
+    if (!res.ok) throw new Error(await res.text());
+  }, [m.a, placed] as const);
+  assert.equal(await row(m.a).count(), 0, 'a placed milestone is listed');
+  await place(false);
+  await row(m.a).waitFor();
+  assert.match(await row(m.a).innerText(), /0 of 0 done/);
+  assert.equal(await m.bubble(m.a).count(), 0);
+  await row(m.a).click();
+  await page.locator('aside.detail').getByText('Not on the roadmap').waitFor();
+  await place(true);
+  await m.bubble(m.a).waitFor();
+  assert.equal(await row(m.a).count(), 0, 'still listed once placed');
+  // Every milestone placed: no list.
+  const all = await page.request.get(`${url}api/repos/${page.url().split('#/')[1].split('/')[0]}/roadmap`);
+  const data = await all.json();
+  data.milestones = data.milestones.filter((x: { placed: boolean }) => x.placed);
+  await page.route(/\/roadmap$/, (r) => r.fulfill({ json: data }));
+  await page.reload();
+  await m.bubble(m.a).waitFor();
+  assert.equal(await list.count(), 0);
+});
+
+test('c, e and x act on the unplaced milestone picked in the list, not on the one selected in the graph', async () => {
+  const m = await roadmaps();
+  const loose = `loose${round}`;
+  jaira('milestone', 'create', loose);
+  const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
+  const row = page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${loose} `) });
+  const goalForm = page.getByLabel('Name', { exact: true });
+  await m.bubble(m.a).focus();
+  await row.click();
+  await page.locator('aside.detail').getByRole('heading', { name: loose }).waitFor();
+  const before = colours();
+  assert.ok(before[loose] !== undefined, JSON.stringify(before));
+  await page.keyboard.press('c');
+  await until(() => colours()[loose] !== before[loose], 'c left the open milestone alone');
+  assert.equal(colours()[m.a], before[m.a], 'c recoloured the one in the graph');
+  await page.keyboard.press('x'); // not on the roadmap: nothing to remove
+  await page.waitForTimeout(200);
+  assert.equal(await modal().count(), 0);
+  await page.keyboard.press('e');
+  await goalForm.waitFor();
+  assert.equal(await goalForm.inputValue(), loose);
+  await page.keyboard.press('Escape');
+  // A second row lies between the first and its drawer: passing it changes nothing.
+  const late = `zlate${round}`; // sorts behind
+  jaira('milestone', 'create', late);
+  const lateRow = page.getByRole('button', { name: new RegExp(`^${late} `) });
+  await lateRow.waitFor();
+  const changes = async (name: string, press: () => Promise<void>) => {
+    const was = colours();
+    await press();
+    await until(() => colours()[name] !== was[name], `c left ${name} alone`);
+    assert.deepEqual({ ...colours(), [name]: 0 }, { ...was, [name]: 0 }, `c changed more than ${name}`);
+  };
+  await row.press('Enter');
+  await lateRow.focus();
+  await page.locator('aside.detail').getByRole('button', { name: 'Edit' }).focus();
+  await changes(loose, () => page.keyboard.press('c'));
+  await m.bubble(m.a).press('Enter');
+  await lateRow.focus();
+  await page.locator('aside.detail').getByRole('button', { name: 'Edit' }).focus();
+  await changes(m.a, () => page.keyboard.press('c'));
+  // Placed elsewhere while its row is open: gone from the list, and once closed no key reaches it.
+  await lateRow.click();
+  jaira('milestone', 'set', late, '--after', '');
+  await lateRow.waitFor({ state: 'detached' });
+  await page.locator('aside.detail').getByText('A swimlane of its own').waitFor();
+  await changes(m.a, () => page.keyboard.press('c')); // the one highlighted in the graph
+  await page.keyboard.press('Escape');
+  const was = colours();
+  await page.keyboard.press('c');
+  await page.waitForTimeout(500);
+  assert.equal(colours()[late], was[late], 'c reached a milestone nothing shows as picked');
+  // Back in the graph, on the bubble that was selected all along.
+  await m.bubble(m.a).focus();
+  await page.keyboard.press('e');
+  await goalForm.waitFor();
+  assert.equal(await goalForm.inputValue(), m.a);
+  await page.keyboard.press('Escape');
+});
+
+for (const start of ['a placed', 'an unplaced']) {
+  test(`with ${start} milestone open, c after a [+] acts on the milestone just made`, async () => {
+    const m = await roadmaps();
+    const [loose, fresh] = [`open${round}`, `fresh${round}`];
+    jaira('milestone', 'create', loose);
+    const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
+    if (start === 'a placed') await m.bubble(m.a).press('Enter');
+    else await page.getByRole('button', { name: new RegExp(`^${loose} `) }).click();
+    await page.locator('aside.detail').waitFor();
+    await m.bubble(m.a).focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('n');
+    await page.getByLabel('Name', { exact: true }).fill(fresh);
+    await press('Create');
+    await m.bubble(fresh).waitFor();
+    await until(async () => (await modal().count()) === 0, 'the form stayed');
+    const was = colours();
+    await page.keyboard.press('c');
+    await until(() => colours()[fresh] !== was[fresh], 'c left the new milestone alone');
+    assert.deepEqual({ ...colours(), [fresh]: 0 }, { ...was, [fresh]: 0 });
+  });
+}
+
+test('with a milestone open, c after connecting another through a [+] acts on the connected one', async () => {
+  const m = await roadmaps();
+  const loose = `joined${round}`;
+  jaira('milestone', 'create', loose);
+  await page.getByRole('button', { name: new RegExp(`^${loose} `) }).waitFor();
+  const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
+  await m.bubble(m.a).press('Enter');
+  await page.locator('aside.detail').waitFor();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await modal().getByRole('button', { name: /^Connect/ }).click();
+  await modal().getByRole('button', { name: loose }).click();
+  await m.bubble(loose).waitFor();
+  await until(async () => (await modal().count()) === 0, 'the picker stayed');
+  const was = colours();
+  await page.keyboard.press('c');
+  await until(() => colours()[loose] !== was[loose], 'c left the connected milestone alone');
+  assert.deepEqual({ ...colours(), [loose]: 0 }, { ...was, [loose]: 0 });
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));
