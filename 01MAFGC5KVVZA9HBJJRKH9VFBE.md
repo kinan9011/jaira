@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:09:38Z
+updated-at: 2026-12-22T19:09:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -81,3 +81,4 @@ review-check: |-
 - **2026-12-22 18:58 · Kinan** — bughunt: done at 30c85665 - 0 findings (0 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/shared/lib/beside.ts core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
 - **2026-12-22 19:03 · Kinan** — review: done at 30c85665
 - **2026-12-22 19:03 · Kinan** — review: fix-now: core/web/ui/e2e/move.e2e.ts - no test that the move dialog stays open on a click beside it (DoD 3). Behaviour is right in Chromium and Firefox. In 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert the note still holds the text.
+- **2026-12-22 19:09 · Kinan** — review: done at 0e23c208
