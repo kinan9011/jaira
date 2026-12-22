@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T14:43:09Z
+updated-at: 2026-12-22T14:48:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -33,6 +33,8 @@ claimed-at: 2026-12-22T14:41:54Z
 - [ ] 'Reload from disk' is offered only when the file did change on disk; another refusal shows its reason and keeps the typed text; browser test for an edit and for a new lane
 - [ ] Close while a save is out keeps the file closed, and a refusal that arrives after it is shown on the page; browser test
 - [ ] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+- [ ] a lane action or a lane file save that is refused after a switch to another repository and back is named on the page; while the other repository is shown nothing appears there; browser test
+- [ ] the text of a save refused after Close is not lost: its line has 'Open again', which shows the file with the typed text and the reason; browser test
 
 ## Options
 
