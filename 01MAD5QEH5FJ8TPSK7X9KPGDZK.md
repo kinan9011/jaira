@@ -1,7 +1,7 @@
 ---
 id: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 title: "lane remove leaves a lane file not named <id>.md"
-status: optimize
+status: in-progress
 ready: true
 creator: Kinan
 goal: "Removing a lane removes its file whatever the file is named, so the lane does not come back on the next load."
@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:50:40Z
+updated-at: 2026-12-22T09:50:43Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-226508
@@ -35,6 +35,10 @@ review-gaps: |-
   3. core/lane/remove_test.go: delete writeFile and use writeLane from lane_test.go in the same package; it also creates the lane directory. Write the order file with SaveOrder or writeLane.
   4. core/lane/order.go, comment on Remove: re-wrap the line that grew too long.
   Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see.
+round: 2
+back-from: optimize
+back-by: lane
+back-count: 1
 ---
 
 # lane remove leaves a lane file not named <id>.md
