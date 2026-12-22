@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:29:35Z
+updated-at: 2026-12-22T15:29:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:54Z
@@ -53,7 +53,7 @@ review-gaps: |-
   note: elsewhere: core/outbox/outbox.go settle - a delete and a write of a put-back old file, both queued while an earlier write is just being sent, are pushed on top of that write without a merge. By reading only, not run; the base does the same; belongs to YWVG42
   note: done: the fix-now line above is settled by 1f0a513c: line 1 of the release note now says merged, held or refused, and to copy a hand edit before the jaira pull a refusal names. Checked by critique and optimize; nothing to cut
 test-verdict: "pass: at fa0d8548: core/refsync, internal/cli, internal/tui -race green (go vet and full race suite reported green by the worker), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; the change since 49807f82 is the release note text; DoD and hand passes from earlier heads"
-hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
+hunt-verdict: "pass: bughunt done at fa0d8548, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 review-verdict: "accept: no blocker; every definition-of-done item is met by the code, and in my two-clone runs the teammate's change survived each time. One release note line is untrue and goes back once as fix-now"
 review-round: 6
 review-verdict-gaps: |-
