@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:01Z
+updated-at: 2026-12-22T10:25:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -43,6 +43,8 @@ claimed-at: 2026-12-22T10:08:01Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Start after 63W0N2 is committed: it changes the same store.svelte.ts and notices.ts. Do not touch core/edit, core/refsync, core/ticket or core/move: core/move and core/edit stop at the first error, and the recorder below makes sure they never see this one.
 
 ## Progress
 
