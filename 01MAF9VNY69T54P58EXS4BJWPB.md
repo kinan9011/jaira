@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:46:16Z
+updated-at: 2026-12-22T17:46:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-2000989
 claimed-at: 2026-12-22T17:46:16Z
@@ -36,11 +36,12 @@ outcome-what: "The web board's new-ticket form offers a Discard button when its 
 outcome-why: "The form could never be saved or left, so no further new ticket could be created without a reload that threw the typed text away."
 outcome-resolves: "Items 1-7 ticked with tests: npm test 495/0, random test 400000 runs, npm run e2e 144/0 in Chromium and Firefox. Limit (note): a teammate's archive, logbook or delete in another clone leaves this clone's read saying 'on the board'."
 review-summary: |-
-  none. Question of the limit note answered, played in Chromium with two clones at 6dc44dbb, 12 cases: the form is not stuck in any of them.
-  - Teammate archives or files in the logbook (after jaira pull there), ticket file uncommitted here: after jaira fetch, and after git pull, Save is refused (file here is older than its ref), the text stays, no Discard, and the message names the way out: jaira pull <id>. Pressing Save again after that pull saves and closes the form. With jaira pull done first, Save goes through at once.
-  - Teammate deletes: Save goes through after fetch, after jaira pull and after git pull.
-  - Ticket file committed here before the teammate acts, then git pull: archive and logbook say off the board, delete says deleted elsewhere, each with Discard.
-  For the person: in the first two groups the text is saved onto a ticket the teammate took off their board, and the page does not say so; the read and the board answer give no sign of it after a fetch. After git pull of an archive or logbook only the board warning about a ticket that is on the board and also filed away says it.
+  Before every write the new-ticket form of the web board reads its ticket, and that read now decides whether the ticket is gone.
+  - The read answers 404: the page also asks for the board. If the board answers and names no unreadable file of this ticket, the form says 'the ticket was deleted elsewhere'. If the repository is unknown or the file is only broken, the form shows that reason and no Discard.
+  - The read answers a ticket that is filed away, archived or rejected: the form says 'the ticket is off the board' and writes nothing to it.
+  - In both cases the typed text stays and a Discard button appears next to Save. Discard drops the draft after any running save, sends nothing to the old ticket and offers no Undo, so the next new ticket can be created without a reload.
+  - Any other failure behaves as before. A write that answers 404 is followed by a new read, which decides. If the ticket is restored, Save works again.
+  Only the page changed (draft.ts, draft.svelte.ts, DraftForm.svelte, the built dist), with tests and a release note. No Go code.
 round: 3
 back-from: testing
 back-by: lane
