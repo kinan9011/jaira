@@ -1,7 +1,7 @@
 ---
 id: 01MAF9VNY69T54P58EXS4BJWPB
 title: "Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,9 +26,13 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 1760516d0e42351aaf3a713206432b2d6e0daecf
+  - e905a30037de53f4512dc35973ab183731de2741
+  - 6dc44dbb0a46bc4d77380389a44b3f5da19c5e6d
+  - 6b480778d5eec006af8e7b1c41ba38f086bc5950
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:47:12Z
+updated-at: 2026-12-22T17:47:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2000989
 claimed-at: 2026-12-22T17:46:16Z
