@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:21:35Z
+updated-at: 2026-12-22T13:22:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -97,3 +97,4 @@ Fix: put the predecessors into the key, connect/<id>/<plus.after joined>, and th
 Checked and fine: a refusal of the newest send is always shown, on the page or in its open dialog; the counter is kept per repository, so a switch and back neither drops the newest refusal nor mixes two checkouts; create, edit and remove keys name one change each (an edit sends all its fields). No suite was run, the failure is by reading.
 - **2026-12-22 13:21 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:120-131 - class: 'a newer send under the same key' is taken to replace the older one, though it may carry a different change; example: rename a milestone, close the dialog, reopen it (the old name is in the form) and save only a new goal before the first answer: the refusal of the rename is now dropped and nothing says the rename did not happen (same for connect/<id> with another predecessor). Needs two sends within one request's time. Not a blocker. read.
 - **2026-12-22 13:21 · Kinan** — hunt report: 1 finding (1 change, not a blocker), note on YGCASV; the first-round finding is fixed for every key (edit, connect, remove, create of the same name) | read as a diff since 65265fbc: RoadmapPage.svelte, core/web/roadmap.go | not checked: no browser run, the added e2e test was not run
+- **2026-12-22 13:22 · Kinan** — bughunt: done at 14c52ae4 - 1 finding (1 change, 0 pre-existing), follow-up hunt of the diff since 65265fbc; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go
