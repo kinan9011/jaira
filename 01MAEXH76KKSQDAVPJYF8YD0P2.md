@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T16:04:28Z
+updated-at: 2026-12-22T16:04:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -41,6 +41,11 @@ review-verdict-gaps: |-
   note: limit: jaira tag still ends with an error when only the tag list failed, although the tag is on the ticket; the goal is about the page and the notes leave the command as it is
   note: elsewhere: internal/cli/sync.go:370 - the ready flag is judged on the ticket as it was before the empty goal was filled in, so it can stay false until the next edit; there before this change
   note: elsewhere: internal/cli/web_config.go - a lane write whose later reload fails is answered as failed although the file is written; lane files, not tickets, there before this change
+review-check: |-
+  1. In a scratch board, move .jaira/tags away if it is there, then run: mkdir .jaira/tags
+  2. Run jaira web, open a ticket and add the tag ui. The tag is on the ticket, and a warning says it has its tags but a later step failed.
+  3. Run: rmdir .jaira/tags, and put the old file back.
+  4. Take the tag off and add it again. No warning this time, and .jaira/tags names ui.
 ---
 
 # Web: a ticket write whose later step fails is answered as failed although it is saved
