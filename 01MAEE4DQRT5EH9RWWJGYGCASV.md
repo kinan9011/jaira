@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T11:06:09Z
+updated-at: 2026-12-22T11:06:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -55,7 +55,7 @@ claimed-at: 2026-12-22T10:07:50Z
 - [x] e2e, test "a refusal on the page outlives another write and goes when the change is sent again": remove refused after Escape as above; press Next colour in the drawer and wait for its answer: the refusal is still there. page.unrouteAll(), then Remove again and confirm: the refusal is gone and the dialog is closed.
 - [x] e2e, existing test "a late refusal leaves the dialog opened after coming back as it is": also assert that the page then shows the refusal once, for the refuse case; the modal still has no alert.
 - [x] Write core/release/notes/YGCASV.md, one line: - On the web roadmap, read the red line above the graph after you close a dialog while its change is still being saved: a change the server refuses is now named there until you dismiss it or make it again.
-- [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox (JAIRA_E2E_BROWSER=firefox). Commit sources, dist, test, note and ticket file together as fix(YGCASV).
+- [x] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox (JAIRA_E2E_BROWSER=firefox). Commit sources, dist, test, note and ticket file together as fix(YGCASV).
 
 ## Progress
 - **2026-12-22 10:13 · Kinan** — Planning, shared by YGCASV and 63W0N2 (YGCASV first).
