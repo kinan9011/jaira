@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -23,14 +23,14 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:14:44Z
+updated-at: 2026-12-22T12:14:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
 question: ""
-outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by (gitref.States, refsync.builtOn); the merge compares recency by whole second; every writer and hand-on of updated-at keeps the fraction."
+outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by; an unknown base is refused without a push, and a delete over such an entry keeps its own lease; the merge compares which copy is newer by whole second."
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
-outcome-resolves: "DoD 1-10, proofs on each item. Checked concurrency (equal stamps, second worktree, burst, mixed 0.6.13), error paths (States failing leases no ref), unusual input (missing, unreadable, far-future stamp, CRLF). Known limit: unsent copy from another worktree with the same updated-by. Accepted hold on a 0.6.13 history."
+outcome-resolves: "DoD 1-10, proofs on each item. Delete after a write of unknown base: core/refsync/nobase_test.go. gofmt, go vet, go test -race ./... green on 927015b7."
 review-summary: "none"
 round: 4
 back-from: testing
