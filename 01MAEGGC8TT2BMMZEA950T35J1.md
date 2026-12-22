@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:49:32Z
+updated-at: 2026-12-22T15:49:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:25Z
@@ -32,6 +32,7 @@ outcome-resolves: "The reported body parses with proof 'real' and both texts sho
 review-summary: none
 review-gaps: "none; the condition walk[i].heading || noteStart stands in two readers, left as it is"
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; live web panel shows proof real and each text once for the ticket shape; dod --proof replaces the item line, note intact; bad index rc 3 file unchanged; 20x two parallel dod writes: 0 lost. Edge: a line without \"- \" or without time is not a note by the board rule, its proof: line still counts for the item"
+hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
 ---
 
 # A 'proof:' line inside a progress note replaces the proof of a checklist item above it
