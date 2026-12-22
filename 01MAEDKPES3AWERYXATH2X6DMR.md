@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:50:36Z
+updated-at: 2026-12-22T09:57:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
@@ -66,3 +66,4 @@ Decided: https with user:password stays accepted. A private mirror with a login 
 Edges that do not apply: file paths, CRLF, two writers, a failure halfway (the function reads one environment value). Very long values need no rule.
 Not part of this ticket: a redirect from https to plain http is followed by http.Client. It is older and sits behind OverrideOf; filed as a follow-up.
 - **2026-12-22 09:13 · Kinan** — Checked four kinds of fault: two writers and failure halfway do not apply (one environment value is read); unusual input is the table test; trust from outside is the change itself. No second remote-address override parses by hand. Release note is marked as needing action.
+- **2026-12-22 09:57 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go:131 - The download client follows redirects without checking where they lead. An https address, the default one included, can send the download on to a plain http address on another machine, so the rule 'https or this machine only' holds for the first address alone. Example: an override server answers with a redirect to http. Confirmed by reading: no redirect check is set anywhere on the client.
