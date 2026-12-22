@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:30:49Z
+updated-at: 2026-12-22T08:30:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1066765
 claimed-at: 2026-12-22T08:19:09Z
@@ -97,3 +97,4 @@ Let stand, not blocking: (1) saving the same change again before the next fetch 
 - **2026-12-22 08:22 · Kinan** — hunt report: 3 findings (2 change, both blocker; 1 pre-existing), notes on TQ4YRM | read whole: core/web/write.go, core/web/roadmap.go, internal/cli/web_write.go, internal/cli/web_roadmap.go (plus core/milestone write.go and roadmap.go they call); read as diff only: roadmap_test.go, web_write_test.go, move.e2e.ts, spec doc, release note | not checked: browser behaviour of the two notices (read only, no e2e run); core/milestone rest of package not read.
 - **2026-12-22 08:22 · Kinan** — bughunt: done at 84beab9c - 3 findings (2 change, 1 pre-existing) in 8 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/TQ4YRM.md core/web/roadmap.go core/web/roadmap_test.go core/web/ui/e2e/move.e2e.ts core/web/write.go docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web_roadmap.go internal/cli/web_write.go internal/cli/web_write_test.go
 - **2026-12-22 08:30 · Kinan** — testing: note: pre-existing, same subject, for the person (run on this head, scratch board): a later milestone write can undo an unqueued one before any fetch. Queue broken, remove A2 then remove A1: the file lists A2 again. Cause: the catch-up in core/milestone/write.go lockAndMigrate takes bytes equal to an older ref version for a stale copy (untouched by this branch). Both answers carried push_error, and the advised check after the next fetch still finds it. Seen too: two parallel healthy writes, one answered 'the remote was not reached; 1 change(s) wait to be sent'; both reached the second clone.
+- **2026-12-22 08:30 · Kinan** — testing: note: edge: hunter's two 'change: blocker' notes counted as not blocking. (1) notices.ts clearing the warning on a later clean write is the known limit accepted in pre-process (07:30) and by critique; the answer to the write itself shows it. (2) Several milestones in one write naming only the first: the page sends one name per click; 'make it again' redoes the whole request, so following it recovers all. Fix if wanted: join the names in EditAll/saveAll. The pre-existing EditFields note stays for the person.
