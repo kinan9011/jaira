@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:16:57Z
+updated-at: 2026-12-22T15:17:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1716008
 claimed-at: 2026-12-22T15:16:53Z
@@ -90,3 +90,5 @@ The parameter 'url' of fetch hides the package net/url: rename it to address, li
 Why: Fetch (line 203) calls c.fetch with an address nobody checked there; it relies on List. With the check in fetch no request of this client can skip it. The catalogue address itself passes, OverrideOf only returns trusted ones.
 Add one test: New().Fetch with Entry URL http://us3r:s3cr@mirror.invalid/x.md is refused and shows no secret.
 Tried in a copy of 5963c6c7 with golang:1.27: vet, core/market, core/selfupdate and the market, override and self upgrade tests of internal/cli are green, and that test passes.
+- **2026-12-22 15:17 · Kinan** — critique round 2 at 16c90ccd: no finding. The check sits in fetch, which List and Fetch both use; the listing request compares apiBase with itself, so a trusted override passes, plain http on loopback too (the tests built on serve run that way). The rename url to address ends the shadowing of net/url; errors still go through CleanError or ShownAddress.
+Run with golang:1.27 on a copy: vet of core/market and core/selfupdate, tests of core/market, core/selfupdate and internal/cli green. With the CheckStep call removed TestFetchRefusesAPlainHTTPAddress fails. TestListSkipsAPlainHTTPDownloadAddress does not: it counts warnings, and a failed lookup is a warning as well. Left alone: List goes through the same fetch.
