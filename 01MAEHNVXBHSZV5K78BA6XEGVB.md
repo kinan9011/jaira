@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:14:37Z
+updated-at: 2026-12-22T16:16:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
@@ -158,3 +158,4 @@ Gate table: 10 of 13 rows fail on 304455b1, the other three guard what worked th
 limit: a glued plan name below After done ('## After done', '#Plan') has no row of its own in the table; the generated comparison covers it, 'below after done' tests the same branch with Definition of Done.
 limit: '#79 blocks the plan' between two After done boxes moves the second one to Plan, as before the ticket; it then holds the move to done and not the logbook.
 limit: two stray fence signs below Definition of Done count the Plan and Options boxes between them there.
+- **2026-12-22 16:16 · Kinan** — bughunt: change: blocker: core/ticket/sections.go:91-92 - class: a '#' line naming the plan (not Definition of Done) that is a subheading below After done does not open Plan, so its open boxes no longer hold the move to done; example: '## Definition of Done / - [x] a / ## After done / ### Migration plan / - [ ] x' was refused on 265ff936 (box counted in Plan) and passes now; same with '###Plan', and '#after done' then '##Plan:'. Deliberate as far as the code shows (pinned by sections_test.go 'plan subheading below after done' and by TestLogbookWaitsForABoxInASubheadingBelowAfterDone; the logbook still holds the box) but it meets the blocker rule word for word; if that exception is already accepted, this is no work. ran: fuzz of 3M bodies against the 265ff936 walk in a scratch copy - this is the only class of lost box; ParsePlanItems on the three examples gives 0 (subheading forms)
