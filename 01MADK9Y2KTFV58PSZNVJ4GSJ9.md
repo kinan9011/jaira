@@ -23,7 +23,8 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T00:44:29Z
+updated-at: 2026-12-22T03:10:12Z
+updated-by: Kinan
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
