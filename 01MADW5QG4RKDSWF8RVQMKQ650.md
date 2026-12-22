@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T09:27:45Z
+updated-at: 2026-12-22T09:41:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -32,6 +32,10 @@ claimed-at: 2026-12-22T09:26:47Z
 ## Definition of Done
 
 - [ ] Archive, logbook, reject and delete check and move the ticket under the ticket lock; logbook checks the terminal lane inside it; a test runs a parallel write against each and finds the ticket in one place only
+- [ ] A write that waited for the lock finds the ticket gone, is refused as not found (ticket.ErrNotFound, exit code of not_found) and does not write the file again; shown for archive, logbook and reject, and for a write that comes before delete
+- [ ] 'jaira logbook --all', a lane that files on entry and a lane cap leave a ticket on the board that left the lane after the list was read; shown by a test
+- [ ] 'jaira pull' of a file older than its ref does not write the ticket back beside an archive; shown by a test
+- [ ] No path takes the lock of one ticket twice: the full suites of core and internal pass without 'timed out waiting for lock'
 
 ## Options
 
