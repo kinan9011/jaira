@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:17:51Z
+updated-at: 2026-12-22T10:17:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -78,7 +78,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
 - [-] tests for the remaining edges: another process changes the goal between the two saves while the draft changes only the title; the new ticket is gone from the board at the retry (draft stays open, no second ticket); an emptied title is refused and the draft stays open
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
-- [x] release note core/release/notes/H7EMA0.md, one line; gofmt, vet, go test -race ./internal/tui/; commit code, note and ticket file together
+- [-] release note core/release/notes/H7EMA0.md, one line; gofmt, vet, go test -race ./internal/tui/; commit code, note and ticket file together
+  proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
 
 ## Progress
 - **2026-12-22 09:11 · Kinan** — Reproduced with a throwaway test on 2026-12-22 (deleted again): the extra-field write fails, title and goal are changed, ctrl+s again. The draft closes, one new ticket, the old title and an empty goal are on it.
