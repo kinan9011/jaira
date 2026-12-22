@@ -20,8 +20,10 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T10:07:47Z
+updated-at: 2026-12-22T10:07:50Z
 updated-by: Kinan
+claimed-by: DZQ75T-1165988
+claimed-at: 2026-12-22T10:07:50Z
 ---
 
 # Web roadmap: a write refused after its dialog was closed is reported nowhere
