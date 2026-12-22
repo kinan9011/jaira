@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T10:12:11Z
+updated-at: 2026-12-22T10:27:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1385882
 claimed-at: 2026-12-22T10:12:07Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T10:12:07Z
 
 ## Definition of Done
 
-- [ ] A test with three writes in one second whose last restores an earlier state: exit 0 and the ref holds it
+- [x] A test with three writes in one second whose last restores an earlier state: exit 0 and the ref holds it
+  proof: internal/cli/restoredstate_test.go TestAWriteThatRestoresAnEarlierStateInTheSameSecondLands
 - [ ] A write or pull that meets another process's send of the same ticket is neither refused as stale nor put back to the earlier state
 
 ## Options
