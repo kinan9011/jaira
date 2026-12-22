@@ -1,7 +1,7 @@
 ---
 id: 01MAEG7KVYBX3R375KJWBGP5QW
 title: Self upgrade follows a redirect from https to plain http
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:25:14Z
+updated-at: 2026-12-22T15:30:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1716008
 claimed-at: 2026-12-22T15:16:53Z
@@ -29,8 +29,8 @@ outcome-why: "net/http follows a redirect from https to plain http, and its erro
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
 review-summary: "none. Round 2 at 16c90ccd: the optimize finding is answered, every request of the market client (listing, download_url, Fetch) passes CheckStep in core/market/market.go fetch, a loopback override included. Smaller, no send-back: TestListSkipsAPlainHTTPDownloadAddress stays green without the check, because its bad addresses fail to connect anyway and it only counts warnings; TestFetchRefusesAPlainHTTPAddress guards the shared check. 'lanes market adopt' drops List's warnings (older), so a lane refused for a plain http download_url reads as 'no lane'; scripts/install.sh uses curl -L without --proto-redir, GitHub only, outside this ticket."
 review-gaps: "none for 16c90ccd: download is gone with no caller or comment left, fetch parses the address once, gofmt clean, no dead code. Left: the two fetch functions of core/market and core/selfupdate (headers, size limit and status text differ, older than this ticket); apiBase is parsed again for each file, no cost beside a network request."
-round: 2
-back-from: optimize
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 ---
