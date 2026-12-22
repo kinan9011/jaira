@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:30Z
+updated-at: 2026-12-22T10:25:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -56,6 +56,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] Same file: TestWebQueuedAgainClearsTheTicketWarning: broken, note, repaired, note again: the second answer has no not_queued. A refused write while the queue is broken keeps its status: an empty note 400, an unknown id 404, a stale version 409.
 - [ ] internal/cli/web_move_test.go: TestWebBulkMoveReportsWhatCouldNotBeQueued: two tickets moved with the queue broken: 200, both moved, each result has its own not_queued with its own handle, the answer has both in not_queued and push_error. A bulk move refused by a gate with a typed note keeps moved false and its refusal, and has not_queued. With holdsFixture (it has no remote, so give the board one, as twoBoards does) or by hand: a move into a full lane with the queue broken files the oldest ticket, has no trim_error, and not_queued names both tickets.
 - [ ] internal/cli/web_write_test.go: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised, one subtest each, following the text of the answer step by step. Edit: goal unqueued, repair, fetch on ada: grace does not have it; sleep 1.1 s (the stamp has second resolution and equal stamps hide the held case); add a note: push_error says held; jaira resolve <id> --take-ours; grace fetches and has goal and note. Resolve only when push_error says held, since feat/j4gsj9 may change that. Reject: restore, jaira pull, reject again; grace sees the reason. Archive: restore, pull, archive again, one more write of another ticket; the ref equals the archived file. Delete: pull, delete again; grace no longer finds it. Use runAndSend, as TestWebUnqueuedMilestoneWriteReachesTheOtherCloneAsAdvised does.
+- [ ] core/web/ui/src/shared/lib/push.ts: move pushFailure there from features/edit-ticket/model/notices.ts, unchanged; notices.ts re-exports it by the relative path with .ts, as create-ticket/model/draft.ts imports message, so its test and the import of the roadmap page stay. Reason: the move dialog needs it too, and one feature does not import another.
 
 ## Progress
 
