@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:22Z
+updated-at: 2026-12-22T15:13:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -65,7 +65,7 @@ A subheading that only contains the word plan does not move Definition of Done i
 - [x] One-off check, not committed: parse every ticket under .jaira/tickets, .jaira/logbook and .jaira/archive with the old and the new code in the container and compare items and proofs of all four checklists. Expected: no difference. Put the numbers in a note
 - [x] core/release/notes/6XEGVB.md, in the same commit: '- ! Look at your open tickets once: checkboxes below a line such as #79 is the cause, or below a subheading inside Plan, Definition of Done or After done, are counted now, so a ticket that went through before can be refused until they are ticked.'
 - [x] gofmt, go vet, go test ./core/... ./internal/... in the container
-- [ ] Fence rule inside sectionScan, not a second walk: a '#' line between an opening and its closing fence (backticks or tildes, reuse a fence recogniser if core/ticket has one) is no heading. An opening fence that is never closed counts as plain text, or every section below it would be lost. Tests: both fence signs, a fence with a language name, an unclosed fence followed by '## Definition of Done', readers and writers agree
+- [x] Fence rule inside sectionScan, not a second walk: a '#' line between an opening and its closing fence (backticks or tildes, reuse a fence recogniser if core/ticket has one) is no heading. An opening fence that is never closed counts as plain text, or every section below it would be lost. Tests: both fence signs, a fence with a language name, an unclosed fence followed by '## Definition of Done', readers and writers agree
 
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
