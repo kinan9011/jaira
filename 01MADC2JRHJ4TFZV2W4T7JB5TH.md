@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T07:44:12Z
+updated-at: 2026-12-22T08:09:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:49Z
@@ -64,3 +64,4 @@ Two quick colour steps: the older answer after the newer is dropped, then the pa
 Board: the page has no board prop and /api/repos/<repo>/roadmap takes none; every board of a repo shows the same roadmap, so a board switch leaves nothing stale. Say this as the proof for 'or board'.
 Input classes: an empty roadmap (sel settles on nothing, as today), a write refused halfway (a rename landed: read again, as today), two writers (live read). Encoding, Windows, permissions: untouched, the server does not change.
 Browser tests go into e2e/move.e2e.ts: npm run e2e names that one file and its server and page setup is not exported. Place them last before 'no page error', because the second repo stays in the running server.
+- **2026-12-22 08:09 · Kinan** — Deviations from the plan: activatePlus() now returns whether it opened its dialog and the n key uses that (a returned-early n would otherwise open the form on a newer [+]). repoTwo() in e2e/move.e2e.ts now takes repo one's key from /api/repos: read off the address it was repo two after an earlier test, so a switch switched nothing. roadmaps() unplaces earlier rounds' milestones: Firefox cannot scroll to targets in a wide SVG. Concurrency, error path (refusal, late refusal), empty roadmap checked; server and permissions untouched.
