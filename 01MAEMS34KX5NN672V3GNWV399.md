@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:04:25Z
+updated-at: 2026-12-22T15:04:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-918677
 claimed-at: 2026-12-22T15:00:58Z
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T15:00:58Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] Needs ShownAddress and CleanError from BGP5QW (core/selfupdate/address.go); do that ticket first
-- [ ] core/selfupdate/selfupdate.go Overridden and core/market/market.go Overridden: print name + '=' + ShownAddress(v) instead of the raw value. That covers both warnings in internal/cli/self.go, both notes in internal/cli/market.go and the 'override' key of lanes market --json and adopt --json
+- [x] core/selfupdate/selfupdate.go Overridden and core/market/market.go Overridden: print name + '=' + ShownAddress(v) instead of the raw value. That covers both warnings in internal/cli/self.go, both notes in internal/cli/market.go and the 'override' key of lanes market --json and adopt --json
 - [ ] core/market/market.go fetch: the line '%s: HTTP %d' prints the raw address on every status but 200 and 404, so a wrong password (401) shows the password. Use selfupdate.ShownAddress(url)
 - [ ] Grep core/selfupdate, core/market, internal/cli/self.go and internal/cli/market.go for every other place that formats an address or the environment value; each goes through ShownAddress or CleanError
 - [ ] core/selfupdate/override_test.go: TestReleaseHostOverrideHonoursHTTPSAndLoopback gets a second column with the shown address (HTTPS:// is shown as https://, user:pw@ is gone); downloadBase() must still return the value unchanged, password included
