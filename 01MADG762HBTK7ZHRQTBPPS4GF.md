@@ -1,7 +1,7 @@
 ---
 id: 01MADG762HBTK7ZHRQTBPPS4GF
 title: "jaira fetch does not send queued writes, although a refusal says it does"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -20,9 +20,14 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
-commits: []
+commits:
+  - 0c5e89cd8b7db26745992062bc58d427d60523b6
+  - b8daf92e9e737d71205c923855dc03ea37bb8be4
+  - 927015b75e54960e35013afaa26b1f9df60b2900
+  - 265ff93605dc5cf5dee7a0fca406c57645bbc93d
+  - adf71c7e9098de64f88d1c42b3b7228cf1d97b85
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T16:34:36Z
+updated-at: 2026-12-22T16:34:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:04Z
