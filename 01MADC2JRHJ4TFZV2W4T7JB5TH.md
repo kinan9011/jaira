@@ -19,10 +19,10 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:09:59Z
+updated-at: 2026-12-22T08:12:41Z
 updated-by: Kinan
-claimed-by: DZQ75T-3771844
-claimed-at: 2026-12-22T07:25:49Z
+claimed-by: DZQ75T-941437
+claimed-at: 2026-12-22T08:12:41Z
 outcome-what: "RoadmapPage.svelte reads and writes through createShown; a repo switch resets selection, drawer, notice and dialog; a 'turn' counter keeps a late answer or refusal away from a dialog asked for since. 15 browser tests, dist, release note."
 outcome-why: "A write or [+] answer arriving after a repo switch showed the previous repository's milestones, dialog or message."
 outcome-resolves: "Late answers for a repo no longer shown change nothing; dialogs and drawer close on a switch; every write and activatePlus covered by browser tests that failed on the old page. npm test, e2e on both browsers, go vet and go test -race pass."
