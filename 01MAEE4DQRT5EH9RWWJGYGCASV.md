@@ -20,14 +20,14 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:21:29Z
+updated-at: 2026-12-22T13:21:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
 outcome-what: "Refusals are keyed by action and milestone ID instead of the shown label."
 outcome-why: "After a rename the same change sent again had another key, so its old refusal stayed."
 outcome-resolves: "Browser test with a rename in between passes in Chromium and Firefox; full run 116/116 other tests in both, npm test 476/476."
-review-summary: "none"
+review-summary: "must fix: RoadmapPage.svelte pick() keys a refusal connect/<id> without the predecessor, so a refused connect after a is dropped when the same milestone is connected after c; put plus.after into the key and plus.where into the text, with a browser test"
 round: 3
 back-from: testing
 back-by: lane
@@ -95,3 +95,4 @@ createShown.write is used by its present contract only: null after a repo switch
 Failure: at the [+] after a pick b, press Escape while it is saved, at the [+] after c pick b. The first is refused after the second was sent: since 14c52ae4 that refusal is dropped, the second one lands, and nobody is told that the arrow from a is missing. If the first refusal came earlier, the second send already deleted its line; that part is older and came from the key this lane proposed in round 1.
 Fix: put the predecessors into the key, connect/<id>/<plus.after joined>, and the place into the text (plus.where), so that two such lines can be told apart. Browser test: two connects of one milestone at two [+], the first refused after the second was sent, its line shows and stays when the second lands.
 Checked and fine: a refusal of the newest send is always shown, on the page or in its open dialog; the counter is kept per repository, so a switch and back neither drops the newest refusal nor mixes two checkouts; create, edit and remove keys name one change each (an edit sends all its fields). No suite was run, the failure is by reading.
+- **2026-12-22 13:21 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:120-131 - class: 'a newer send under the same key' is taken to replace the older one, though it may carry a different change; example: rename a milestone, close the dialog, reopen it (the old name is in the form) and save only a new goal before the first answer: the refusal of the rename is now dropped and nothing says the rename did not happen (same for connect/<id> with another predecessor). Needs two sends within one request's time. Not a blocker. read.
