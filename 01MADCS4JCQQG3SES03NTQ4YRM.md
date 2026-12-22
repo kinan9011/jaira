@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:37:59Z
+updated-at: 2026-12-22T07:38:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-3808961
 claimed-at: 2026-12-22T07:31:05Z
@@ -44,7 +44,7 @@ claimed-at: 2026-12-22T07:31:05Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] Go test first, red: internal/cli/web_write_test.go, two boards, the queue broken as the note describes. SetMilestones add and remove, and a table over POST /milestones, PATCH, /connect, /colour, /unplace: 200, the change in the file, push_error with the milestone's name and the advice, id set on create
-- [ ] core/web/write.go: add a NotQueuedError{Err error} type (the write stands, only its ref could not be queued) beside Writer, and one small helper that takes it out of a write's error and joins it with pushNow's error by '; '. No interface signature changes. Not through webSource.push or a field on webSource: pushes run outside w.mu, so another request could take the error
+- [x] core/web/write.go: add a NotQueuedError{Err error} type (the write stands, only its ref could not be queued) beside Writer, and one small helper that takes it out of a write's error and joins it with pushNow's error by '; '. No interface signature changes. Not through webSource.push or a field on webSource: pushes run outside w.mu, so another request could take the error
 - [ ] Use the helper in both answer paths: Hub.writesWith (core/web/write.go, take it out BEFORE written() reads the ticket, which returns nothing on an error) and Hub.roadmapWrite (core/web/roadmap.go). moveMany writes no milestone and stays. The sync record stays as it is: its text says 'queued, retried', which is false here
 - [ ] internal/cli/web_roadmap.go: msDone returns web.NotQueuedError instead of nil, text = RecordError.Warning() plus 'Fix that and wait for the next fetch: if the change is gone then, make it again.' Its callers EditMilestone, ConnectMilestone, NextColour, Unplace need nothing more; CreateMilestone must return ms.ID beside this error. RecordError.Warning() itself stays, the CLI and TUI print it
 - [ ] internal/cli/web_write.go: SetMilestones returns msDone(err) for a RecordError instead of nil. Correct the two comments that say the push reports it (SetMilestones, msDone) and say in the Writer and Roadmap interface comments that NotQueuedError means written
