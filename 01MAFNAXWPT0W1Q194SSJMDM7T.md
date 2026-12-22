@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:18:57Z
+updated-at: 2026-12-22T20:18:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -91,3 +91,4 @@ back-count: 1
 - **2026-12-22 20:16 · Kinan** — round 2, tests only: service_test.go now asserts every plist and task XML key that sets a start, restart, limit or right; theme.test.ts records the value only under data-theme. Nine broken variants of service.go and one of index.html each fail the tests now. dist and the shipped code are unchanged since b46daddc.
 - **2026-12-22 20:17 · Kinan** — hunt report: 0 findings, 0 of them change | read as a diff since b46daddc: core/service/service_test.go, core/web/ui/src/shared/lib/theme.test.ts (tests only; no shipped file changed, no new file); go test ./core/service passes, the theme test passes under node --test, and on a scratch copy five broken variants of service.go and one of index.html each fail them | not checked: real launchd and Task Scheduler (no macOS or Windows here); the full test suites and the e2e were not run in this round; the hunter saw the ticket text by accident through jaira show, so this round was not blind to its story
 - **2026-12-22 20:17 · Kinan** — bughunt: done at 9198cd00 - 0 findings (0 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/service/service.go core/service/service_test.go core/web/ui/dist/index.html core/web/ui/dist/sw.js core/web/ui/index.html core/web/ui/public/sw.js core/web/ui/src/shared/lib/theme.test.ts
+- **2026-12-22 20:18 · Kinan** — review: done at 9198cd00
