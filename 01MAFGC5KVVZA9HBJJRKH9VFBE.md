@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:03:00Z
+updated-at: 2026-12-22T19:03:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -80,3 +80,4 @@ review-check: |-
 - **2026-12-22 18:58 · Kinan** — hunt report: round 2, 0 findings; the round 1 blocker is gone at 30c85665: a tap beside search and lane picker over Claim writes nothing to disk, a tap beside all five popups over the theme button switches nothing, in Playwright Firefox and Chromium | read whole: shared/lib/beside.ts; read as a diff since 311b9b4f: the four dialog components, e2e/move.e2e.ts, the release note. Also ran, both browsers: padding clicks, drags in and out, right and middle click, Space and Enter in the dialogs, Esc | not checked: Safari, a real touchscreen, the generated dist bundle, the full e2e suite. The new tap test guards the Firefox fault only when run with JAIRA_E2E_BROWSER=firefox, since Chromium never had it. Scripts: /tmp/claude-1000/s/677358430457/scratchpad/hunt/r2.mjs and r2claim.mjs
 - **2026-12-22 18:58 · Kinan** — bughunt: done at 30c85665 - 0 findings (0 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/shared/lib/beside.ts core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
 - **2026-12-22 19:03 · Kinan** — review: done at 30c85665
+- **2026-12-22 19:03 · Kinan** — review: fix-now: core/web/ui/e2e/move.e2e.ts - no test that the move dialog stays open on a click beside it (DoD 3). Behaviour is right in Chromium and Firefox. In 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert the note still holds the text.
