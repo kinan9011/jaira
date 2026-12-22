@@ -20,7 +20,8 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T13:02:26Z
+updated-at: 2026-12-22T14:41:26Z
+updated-by: Kinan
 ---
 
 # Web lane editor: a refused or closed save loses text or is told nowhere
