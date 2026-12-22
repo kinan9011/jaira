@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T12:06:48Z
+updated-at: 2026-12-22T12:16:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:06Z
@@ -76,3 +76,4 @@ Other callers looked at, left alone: mergeBase and 'later' in ticketmerge.go ask
 - **2026-12-22 11:28 · Kinan** — critique round 2 of 0d825d58: no findings. Searching from the ref as it is by then also holds when a teammate writes on top of the send before the search: nothing held, the remote has both texts, fetched here or not (2f7672f0 holds the unfetched case). Oldest state with the same updated-at and updated-by, so J4GSJ9's rule is unchanged. The pull race test is red without the lock, the cache test red without the commit in the key. The blocker in the same function belongs to J4GSJ9 (663c4423).
 - **2026-12-22 11:57 · Kinan** — hunt report: no finding; one joint hunt with J4GSJ9, PPS4GF, MKQ650 | read whole: core/refsync/refsync.go and ticketmerge.go, core/gitref/gitref.go, core/merge/merge.go, core/edit/set.go and file.go, core/ticket/trim.go, internal/cli/fetch.go, refs.go and web_board.go, moves.ts; in part: core/ticket/store.go (write, lock, off-board and lookup paths), schema.go and internal/cli/tickets.go (changed hunks only), core/outbox/outbox.go and core/refsync/schedule.go (callees) | not read: test files of the change, README.md and docs/COMMANDS.md beyond the PPS4GF hunks, core/refsync/epic.go; no race run under parallel load; concurrency, error paths, input, permissions checked for what was read
 - **2026-12-22 11:57 · Kinan** — bughunt: done at 9c041827 - 0 findings (0 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
