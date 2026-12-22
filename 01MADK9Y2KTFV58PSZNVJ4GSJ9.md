@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:50:03Z
+updated-at: 2026-12-22T09:50:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -40,6 +40,7 @@ claimed-at: 2026-12-22T09:26:40Z
 - [ ] Missing or unreadable updated-at, CRLF files, a fresh clone and a second worktree need no stored state and lose no teammate's text (nostamp, ticketstates and ticketmerge tests stay green unchanged)
 - [ ] Acceptance rule: holding or refusing a write that was fine is better than putting a file over a ref state it was not built on
 - [ ] Updated-at runs ahead of the clock after a burst, then a teammate with a correct clock writes, once on the fetched state and once on an unfetched one: their write is neither dropped nor taken for the older one; shown by a test
+- [ ] On a history written by jaira 0.6.13, where several ref states share updated-at and updated-by, a write on an old state ends in a merge or a hold, and a plain hand edit on the current state is still sent and not held each time; shown by a test
 
 ## Options
 
