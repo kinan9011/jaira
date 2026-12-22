@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T16:07:48Z
+updated-at: 2026-12-22T16:35:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -104,3 +104,4 @@ Left, on the planning note of 14:49: 'jaira tag' still exits with an error when 
 - **2026-12-22 15:59 · Kinan** — testing: note: edge: class: the command reports failure for a write that landed; example: with .jaira/tags a directory, 'jaira tag <id> cli' exits 1 ('read .../.jaira/tags: is a directory') and the ticket carries 'cli'; fix, if wanted: print the tags-are-on warning and exit 0, as the web does. Planned that way (note 15:37), not this goal (the page). Not a blocker.
 - **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
 - **2026-12-22 16:07 · Kinan** — bughunt: done at ece19097 - nothing of this ticket changed since adf71c7e; files: core/edit/checklist.go core/edit/oncewrite_test.go core/edit/set.go core/edit/tags.go core/release/notes/8YD0P2.md internal/cli/web_late_test.go internal/cli/web_write.go
+- **2026-12-22 16:35 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all signoff tickets once the three branches are merged"); moved to done with --force on that word
