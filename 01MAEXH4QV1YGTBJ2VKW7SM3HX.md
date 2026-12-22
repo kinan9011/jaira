@@ -1,7 +1,7 @@
 ---
 id: 01MAEXH4QV1YGTBJ2VKW7SM3HX
 title: "Web lane editor: a refused or closed save loses text or is told nowhere"
-status: testing
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:59:53Z
+updated-at: 2026-12-22T16:00:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
