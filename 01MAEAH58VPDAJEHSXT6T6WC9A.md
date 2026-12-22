@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:57Z
+updated-at: 2026-12-22T10:25:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -70,3 +70,4 @@ claimed-at: 2026-12-22T10:08:01Z
 
 ## Progress
 - **2026-12-22 10:25 · Kinan** — What each web write does today when queueing fails, and what it must do. Read in the code; note, goal, move, add item, create, archive and delete were also run on 3f4b63a9 and answer 500. Must answer 200 with not_queued: PATCH ticket, note, add items, set item, tags, claim, release, single move, archive, reject, logbook, delete, create (follow-up included). Bulk move: 200 today, but the ticket reads moved false with an error and status 500 although it moved. Half done today: set item, add items and create skip the readiness write; tags skips the colour in .jaira/tags; logbook stops after stamping the commits and leaves the ticket on the board; a move skips the lane trim, the hook and the claim result; a trim stops at the first ticket it could not queue. Never ends in this error: restore (records nothing), reject of a ticket that is only on its ref (writes the remote directly), milestones (msDone), epics (own queue, own error). Pressed again today: note, add items and create write twice; patch, tick, tags, claim, move repeat the same value; archive answers 404 and delete 409.
+- **2026-12-22 10:25 · Kinan** — Why a recorder that remembers instead of a case in webErr: core/edit and core/move stop at the first error, so a new case would answer 200 for a logbook that never filed the ticket. Making every step of core/edit, core/move and core/ticket go on is a change in three packages, two of them owned by other branches. The recorder is one new file, and only the page uses it. Tried in a throwaway clone: all writes above answer 200 and complete, and the web, move and roadmap tests of internal/cli and core/web pass.
