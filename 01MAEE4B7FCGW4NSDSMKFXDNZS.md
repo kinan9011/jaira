@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T13:59:31Z
+updated-at: 2026-12-22T13:59:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
@@ -34,6 +34,12 @@ review-gaps: |-
   note: elsewhere: internal/tui/defaultboard.go save() - the terminal's default board screen still overwrites a change made elsewhere; filed as 3MK5JX
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (TestWebDefaultBoard*, e2e default-board tests). Real servers: stale or missing version 409 and nothing written, logbook_days in the same request included; two servers saving at once, 30 rounds, always one 200 and one 409."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 1 pre-existing already filed as 3MK5JX"
+review-verdict: "accept: all four definition-of-done items hold in the code; the version, lock and refusal tests pass at ebb050a7; no blocker"
+review-round: 1
+review-verdict-gaps: |-
+  note: limit: the terminal and a text editor do not take the lock, so a change they make in the milliseconds between check and write is not seen (planning note).
+  note: limit: a save that names a lane whose file has left the catalogue answers 400 and not 409; it writes nothing, and the page reads the boxes again.
+  note: elsewhere: internal/tui/defaultboard.go save() - the terminal's default board screen still overwrites a change made elsewhere; filed as 3MK5JX
 ---
 
 # Web Settings: saving the default board undoes a change made elsewhere since the page was read
