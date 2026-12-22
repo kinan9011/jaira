@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:37:57Z
+updated-at: 2026-12-22T08:38:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
@@ -41,7 +41,7 @@ hunt-verdict: "pass: bughunt done at 84beab9c, 1 marked change (older terminal '
 review-verdict: "accept: criteria 1 to 5 hold, no text is lost in the web panel; no blocker. Criterion 6 is struck, not seen"
 review-round: 2
 review-check: |-
-  1. In this repository: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /w/.ai/jaira-try ./cmd/jaira ; J=$PWD/.ai/jaira-try
+  1. In this repository: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -v /tmp:/out -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /out/jaira-try ./cmd/jaira ; J=/tmp/jaira-try
   2. In a throwaway board (steps 2 and 3 of the check on TQ4YRM) run $J pull <id of Demo> and open the file in .jaira/tickets/ in an editor. Type: Prose under plan. below ## Plan ; Prose between. below the item in ## Definition of Done ; Prose under progress. below ## Progress . Save. Then $J note <id> a note
   3. $J web --port 4811 , open the ticket Demo. The Body part shows each of the three sentences once, under Plan, Definition of Done and Progress. The item and the note each show once, in their own lists. The line <Steps, in order ...> is nowhere.
   4. Stop the web board, run $J in the terminal, open Demo. The three sentences stand readable below the checklists, none runs past the edge; make the window narrow and look again.
