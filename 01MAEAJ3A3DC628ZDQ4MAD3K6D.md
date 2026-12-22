@@ -20,13 +20,14 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T10:58:46Z
+updated-at: 2026-12-22T10:58:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:37Z
 outcome-what: "The three server selects keep the pick in state while its save is out, so after a refusal Svelte sets the select back to the saved value."
 outcome-why: "value={s.x} was the same string before and after a refusal, so the refused value stayed selected."
 outcome-resolves: "Refused picks go back with the error under the row; a newer pick survives an older refusal; a lost answer shows what was saved. Checked: concurrency (two picks of one row), error paths (refusal, lost answer), unusual input (repo switch clears picks), permissions (no change)."
+review-summary: none
 ---
 
 # Web Settings page: a refused choice stays selected although it was not saved
