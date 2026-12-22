@@ -1,7 +1,7 @@
 ---
 id: 01MAEF979NTMF1WFWACH63W0N2
 title: "Web roadmap: a 'could not be queued' warning disappears at the next write"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,10 +22,13 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:33Z
+updated-at: 2026-12-22T11:22:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
+outcome-what: "Roadmap page keeps not-queued warnings per milestone in the edit-ticket store (empty ticket id), shown until Dismiss or a queued write of that milestone; the send order decides between overlapping writes."
+outcome-why: "Every later write replaced the notice line, so the only word of a change that will never reach teammates disappeared."
+outcome-resolves: "Warning survives other writes, board and repo switches, and late answers; push failure text unchanged and not doubled; a queued milestone change from the ticket panel ends it. npm test 472/472, e2e 109/109 Chromium and Firefox. Checked: overlapping writes, refused writes (no change), repo switch, text rendered as text."
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
