@@ -17,11 +17,11 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:50:51Z
+updated-at: 2026-12-22T09:51:30Z
 assignee: Kinan
 updated-by: Kinan
-claimed-by: DZQ75T-2939201
-claimed-at: 2026-12-22T09:23:32Z
+claimed-by: DZQ75T-288929
+claimed-at: 2026-12-22T09:51:30Z
 outcome-what: The board delete calls edit.Delete unforced and hands it the typed handle. The shared refusal no longer mentions --force; the delete command adds that itself.
 outcome-why: "The board deleted a ticket others pointed at, leaving a blocker that never clears."
 outcome-resolves: "Referenced tickets are refused and named, for blocked-by and follows; an unreferenced one is still deleted after one typed handle."
