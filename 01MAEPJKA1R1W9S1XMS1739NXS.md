@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:04:09Z
+updated-at: 2026-12-22T16:04:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -42,6 +42,10 @@ review-round: 2
 review-verdict-gaps: |-
   blocker: DoD 1 and 3 - an older refusal still appears after the newest save went through, when that newest answer arrived while another repository was shown (SettingsPage.svelte write(), the early return on !answer leaves told[k] behind); reproduced in a browser at adf71c7e
   note: elsewhere: SettingsPage.svelte - Saved is one line for the whole page and is not taken back when a newer save is refused, so both can stand together; there before this change
+review-check: |-
+  1. Run jaira web and open Settings.
+  2. Change Notes language twice, quickly. The second choice stays, Saved is shown at the top, and no red text stands under the row.
+  The order of late answers cannot be produced by hand; the browser tests 'the newest answered save speaks for its row' cover it.
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
