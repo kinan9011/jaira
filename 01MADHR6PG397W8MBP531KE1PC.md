@@ -1,7 +1,7 @@
 ---
 id: 01MADHR6PG397W8MBP531KE1PC
 title: Web board misses a change that lands before the live stream opens
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,9 +19,13 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
-commits: []
+commits:
+  - 116b72c40068981bb38d5252af70656f7cece34d
+  - ec8db0638cf9a78097854048f26cc17f9b77fa09
+  - 760c800691d7eb9a84d33bc7b0699ff7485f0a6a
+  - 84beab9ca9334f38802cfe3ebeaac3bf44ea31d7
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T14:23:32Z
+updated-at: 2026-12-22T14:23:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-515273
 claimed-at: 2026-12-22T07:57:17Z
