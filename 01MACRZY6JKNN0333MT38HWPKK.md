@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:53:36Z
+updated-at: 2026-12-22T07:53:38Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -81,3 +81,4 @@ Merge: feat/cf12t1 also changes the UI, so core/web/ui/dist will conflict; rebui
 - **2026-12-22 07:48 · Kinan** — bughunt: pre-existing: core/web/ui/src/shared/lib/route.ts:79 - class: the automatic address correction goes through step(), which treats filling in a missing repo like switching repos and clears q and me; example: #/?board=ops&q=tag%3Aui&me=1 is rewritten to #/first/board?board=ops, filter and needs-me gone (same for #/?q=... alone); path: App.svelte correction effect, go(fix, true), route.svelte.ts, step(); blame: 22b6ccdf (does not name 8HWPKK; before the change the address lost q too, and the board as well); ran: node step.ts calling step(parse(hash), {repo:'first', board:'ops'})
 - **2026-12-22 07:48 · Kinan** — hunt report: 1 finding (0 change, 1 pre-existing), note on 8HWPKK | modules read whole: live.ts and its test, plus what each change touches; not read as a diff. Not run: unit, Go and e2e suites (asked not to); no browser. A vite build into a scratch dir matches the committed dist; minified bundles not read by eye; deleted old bundle names are listed but no longer exist. Also read whole: App.svelte, keys.ts, handle.ts, index.ts, PanelSlot.svelte and tests, move.e2e.ts.
 - **2026-12-22 07:48 · Kinan** — bughunt: done at ec8db063 - 1 finding (0 change, 1 pre-existing) in 13 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/8HWPKK.md core/web/ui/dist/assets/index-BBqb2_Cu.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/entities/ticket/index.ts core/web/ui/src/entities/ticket/model/handle.test.ts core/web/ui/src/entities/ticket/model/handle.ts core/web/ui/src/shared/lib/keys.test.ts core/web/ui/src/shared/lib/keys.ts core/web/ui/src/shared/lib/live.test.ts core/web/ui/src/shared/lib/live.ts core/web/ui/src/widgets/panel-slot/ui/PanelSlot.svelte
+- **2026-12-22 07:53 · Kinan** — testing: note: the hunter's pre-existing finding (route.ts:79, q and me cleared on an address without a repo) is already filed as 9Z37Y5; nothing new filed. Seen on the page too: #/?board=two&q=one ends as #/<repo>/board?board=two.
