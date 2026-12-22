@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:32:24Z
+updated-at: 2026-12-22T07:32:26Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T07:25:43Z
   proof: live.test.ts 'a repaired repo shows its board again, seen through a repos event'; live.ts loadRepos recheck
 - [x] the same holds when the repair is seen through r, a reconnect or a change event, and for a repo that broke while its board was on screen (node tests)
   proof: live.test.ts 'a repaired repo shows its board again, seen through r / a reconnect / a change event / a garbled event', 'a repo that breaks while shown says so...'
-- [ ] no endless reload: a board answered with 404 while /api/repos still lists the repo is read once per event, not in a loop (node test)
+- [x] no endless reload: a board answered with 404 while /api/repos still lists the repo is read once per event, not in a loop (node test)
+  proof: live.test.ts 'a 404 for a repo still listed reads the board once per event, not in a loop'
 - [ ] a repos event that arrives while the failing board read, or an older /api/repos answer, is still in flight leads to one more board read (node tests)
 
 ## Options
