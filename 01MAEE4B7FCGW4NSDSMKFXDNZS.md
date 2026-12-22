@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T10:14:21Z
+updated-at: 2026-12-22T10:14:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:31Z
@@ -43,6 +43,18 @@ claimed-at: 2026-12-22T10:07:31Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/web/config.go: add Version string json:"version" to DefaultBoardData and to DefaultBoardPatch. Comment: hash of what is on plus the warnings; a save names the version it read and is refused 409 when it is no longer current. Extend the PATCH usage text in configRoutes with "version": "<from GET settings>" inside default_board.
+- [ ] internal/cli/web_config.go: move the default-board half of settingsNow into func defaultBoardNow(set *lane.Set) (*lane.DefaultBoard, web.DefaultBoardData, error): one lane.LoadDefaultBoard, Selected, the rows, Warnings from lane.Validate, and Version = sha(json.Marshal of []any{ids of lanes that are on, names of options that are on, Warnings}) with the existing sha(). settingsNow calls it. Hash only what is on: a new lane that is off must not change the version. Do not hash the raw file.
+- [ ] internal/cli/web_config.go defaultBoardFrom: call defaultBoardNow(set) in place of lane.LoadDefaultBoard; keep the two name checks first (400), then if p.Version != data.Version return fmt.Errorf("the default board changed since this page read it; check the boxes and save again: %w", web.ErrConflict). No special case for an empty version.
+- [ ] internal/cli/web_config.go PatchSettings: inside 'if b := p.DefaultBoard; b != nil', before lane.Load, os.MkdirAll(filepath.Dir(lane.DefaultBoardPath()), 0o755), then unlock, err := ticket.LockFile(lane.DefaultBoardPath() + ".lock") and defer unlock(), so check and write are one step for two repositories of one server and for two servers (w.mu is per repository). Keep the write order as it is. Do not touch RemoveLane, core/lane, core/ticket or internal/tui.
+- [ ] internal/cli/web_config_test.go: TestWebDefaultBoardSettingRoundTrip sends the version from its GET. Add lane.DefaultBoardPath() to the roots of snapshot(). New TestWebDefaultBoardSaveRefusedWhenChangedElsewhere: GET v0; subtests, each 409 with snapshot() unchanged: lane.SaveDefaultBoard with one lane fewer, one option more, a lane id nobody has; a request with no version; a request that also carries logbook_days. Then GET again and save with the new version: 200, prose body of the file kept, and the version in the answer is good for a further save.
+- [ ] same test file: TestWebDefaultBoardVersionIgnoresOtherWrites (PATCH logbook_days, and b.newLane(deployLane) which is off, leave the version as it was) and TestWebDefaultBoardSaveWaitsForTheLock (test holds ticket.LockFile on the .lock path, PATCH with v0 runs in a goroutine through b.do, wait 50 ms, change the file with lane.SaveDefaultBoard, unlock: the PATCH answers 409).
+- [ ] core/web/ui/src/features/edit-settings/model/types.ts: version: string in Settings.default_board and in SettingsPatch.default_board. model/settings.ts selection(): return version: db.version too (withTicks already carries it through its spread). model/settings.test.ts: version in the fixtures; 'the default board selection is what is on' expects it; new test 'a selection with ticks over it names the version that was read'.
+- [ ] core/web/ui/src/pages/settings/ui/SettingsPage.svelte: make saving a $state<Record<string, number>>({}) and set disabled={!!saving.board} on Save default board, so a second press cannot send the version the first press is about to replace. Nothing else: write() already keeps the ticks on a refusal, shows it under the row, and shown.write reads the settings again, which brings the new version.
+- [ ] core/web/ui/e2e/move.e2e.ts: patchElsewhere first reads GET settings and puts that default_board.version into p.default_board when p has one (all present callers keep working). New test 'a default board changed elsewhere is not undone by a save here': reload; click box 2; patchElsewhere flips lane 1; press Save default board: alert under the row, server still has lane 1 flipped and lane 2 as before; box 1 comes to show the new value, box 2 keeps the tick; press again: Saved, server has both. New test 'Save default board waits for its own answer': hold the PATCH with holdBack, button is disabled, release, change another box, press: Saved, no alert. Restore the board at the end of both.
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md, row GET/PATCH settings: default_board is {lanes, options, version}; a missing or stale version is 409 and nothing is written. Release note core/release/notes/FXDNZS.md, one line: when Save default board says the board changed elsewhere, check the boxes and press it again; the save no longer undoes that change.
+- [ ] npm test; npm run build (dist); go vet and go test ./... -race; npm run e2e in Chromium and Firefox; commit fix(FXDNZS).
 
 ## Progress
 
