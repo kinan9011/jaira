@@ -1,7 +1,7 @@
 ---
 id: 01MADBY55XVA8Y9HAR2WG3FG8F
 title: Web panel hides body text typed under Progress or inside a checklist section
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:40:01Z
+updated-at: 2026-12-22T08:40:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
@@ -29,8 +29,8 @@ outcome-what: "StripChecklistSections leaves out only parsed items, the proof ke
 outcome-why: "Both functions cut whole sections, so typed prose was saved in the file but shown in neither the web panel nor the terminal detail view (Progress prose: web only)."
 outcome-resolves: "DoD 1-5 proven by the tests named on each item; DoD 6 stays superseded by TestDetailKeepsChecklistProse. go vet ./... and go test ./... pass. Checked: concurrency, permissions, failure halfway do not apply (read-only functions); unusual input: empty, CRLF, indented lines, code block, duplicate section names, double proof, own-text headings, long heading."
 review-summary: "The web panel and the terminal detail view used to cut the whole Plan, Definition of Done and After done sections out of the ticket text because they draw those lists themselves, and the web panel cut all of Progress. Anything typed there was saved but invisible. Now only what is drawn elsewhere is left out: the list items, the proof shown for each, the notes, and the untouched placeholder line of a new ticket. Everything else stays under its own heading, below the lists. A section with nothing left disappears together with its plain name, so a new ticket shows no empty headings. In the terminal a long section name gets a line of its own, so the text beside it fits."
-round: 2
-back-from: critique
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
