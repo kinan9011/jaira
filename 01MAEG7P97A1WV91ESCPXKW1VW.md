@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:18:09Z
+updated-at: 2026-12-22T10:18:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1625907
 claimed-at: 2026-12-22T10:14:27Z
@@ -59,3 +59,14 @@ claimed-at: 2026-12-22T10:14:27Z
 
 ## Progress
 - **2026-12-22 10:14 · Kinan** — Teamlead decision, 2026-12-22: worked on feat/2x6dmr beside H7EMA0, own commit, own release note. Conditions: a ticket returned beside an error must never be read as success by another caller of edit.Create or the store create (CLI, web, sync-tasks): exit codes and answers stay as today, each with a test or an existing one named. internal/cli/web_write.go is not touched (feat/0z7v07 works on it for T6WC9A). core/ticket/store.go is also changed by feat/j4gsj9: keep the change in the store create small.
+- **2026-12-22 10:18 · Kinan** — All callers, looked at on 26ee752b:
+edit.Create: 'jaira create' (internal/cli/tickets.go), the web (web_write.go CreateTicket), the terminal board's follow-up, sign-off follow-up and new-ticket prompt. The first two return on the error before touching the result, so a ticket beside the error changes nothing for them.
+Store.Create: edit.Create and sync-tasks. No other caller outside tests. It already returns the ticket beside a recording error; edit.Create throws it away.
+Run in a copy outside the worktree on 2026-12-22: with the outbox blocked, create and sync-tasks print nothing on stdout and return an uncoded error, the web answers 500, and each leaves one ticket file behind. The same for create and web when the tag list cannot be read.
+A second sync-tasks run with the same task then leaves a second ticket. That is this ticket's fault in another place, so it is fixed here with the task map; the answer stays the same.
+The store create writes the file before it checks that it can be read. Run: with a broken field it returned no ticket and left an unreadable file. Checking first removes that case.
+A failing WriteAtomic leaves no new file: the rename is its last step.
+Why not go on after a failed recording: the answer has to stay an error anyway. The next change to the ticket records the whole file again. Until then its readiness flag can read false.
+New-ticket prompt: decided to treat it the same, since the typed title is on the ticket. A refusal that wrote nothing still loses the typed title there; that is older and not part of this.
+A retried 'jaira create' or a second press in the web still makes a second ticket, because their answers must stay. T6WC9A changes the web answer; a ticket beside the error is what it needs.
+HKV7KM in the backlog describes the same fault as this ticket. It can be rejected as a duplicate by a person.
