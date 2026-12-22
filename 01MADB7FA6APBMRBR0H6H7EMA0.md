@@ -1,7 +1,7 @@
 ---
 id: 01MADB7FA6APBMRBR0H6H7EMA0
 title: "TUI follow-up: saving again after a failed save drops the edits made in between"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:14:01Z
+updated-at: 2026-12-22T10:14:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -29,8 +29,8 @@ outcome-why: "A second save after a failed write wrote only three fields, closed
 outcome-resolves: "Tests make the second write fail, change fields and save again; another writer's field survives and an emptied field ends up empty."
 review-summary: "1. internal/tui/followup.go:251 records what a write left only when it failed. When the write works but the reload after it fails, the draft stays open and a field emptied again is not written: the old text stays and the draft closes as saved (definition-of-done item 5). 2. internal/tui/followup.go:268 noteLeft takes any difference as its own, so text another session writes during a failing save is later overwritten (item 4). Instead: drop left and noteLeft and keep only base. After every edit.Set, worked or failed, read the ticket back and set base to the draft value for each field that now holds it. Write a field when it differs from the ticket and from base."
 review-gaps: "none left. Commit 3a88aaa8 removes ctrlS and uses the existing save helper. Left alone: the older tests in followup_test.go that spell out the ctrl+s key are not part of this change."
-round: 3
-back-from: testing
+round: 4
+back-from: critique
 back-by: lane
 back-count: 1
 test-verdict: "fail: a retry save erases a question, mode or waiting-on value somebody else wrote meanwhile (DoD 4 not met)"
@@ -45,8 +45,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: internal/tui/followup_retry_test.go TestFollowUpRetryWritesWhatTheDraftHoldsNow
 - [ ] after a failed save, closing the message leads back to the draft in the editor, with everything typed still there; driven by real key presses in the test
   proof: followup_retry_test.go failedSave presses esc and lands in the editor with the typed goal
-- [x] the message after a failed second write names the ticket that already exists and says that its last changes are not written yet
-  proof: failedSave checks the message for the handle and 'not written'; followup.go saveFollowUp
+- [-] the message after a failed second write names the ticket that already exists and says that its last changes are not written yet
+  proof: there is no second write any more; XKW1VW covers a create that fails after the file exists
 - [x] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
   proof: followup_retry_test.go TestFollowUpRetryOfFieldsCreateDoesNotWrite and TestFollowUpRetryKeepsAnotherWritersField; followup.go writeRest
 - [x] a field emptied again before the retry is empty on the ticket, also when the failed write had in fact reached the file; test
