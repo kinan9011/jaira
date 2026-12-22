@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:11:15Z
+updated-at: 2026-12-22T09:11:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-2325999
 claimed-at: 2026-12-22T09:05:14Z
@@ -58,4 +58,16 @@ claimed-at: 2026-12-22T09:05:14Z
 - [ ] release note core/release/notes/HFZQ85.md, one line; gofmt, vet, go test -race ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
-
+- **2026-12-22 09:11 · Kinan** — All writers in internal/cli, without web_*.go. 7VBM68 is in this branch, edit.CleanLine is there.
+To fix here:
+sync.go new ticket and update: title. sync.go new ticket: assignee from the task's owner.
+flow.go move: executed-by, from the flag and from --from-lane. commits from --from-lane can hold a line break too; 'jaira show' prints them in one row.
+checklist.go dod --option: run on 2026-12-22, the name 'x, line break, - [x] forged' added a second item that is already ticked. This is the worst of them.
+claim.go --session: the default is cleaned, a typed value is not. session.go --focus: it splits its row in 'jaira sessions'.
+Fine, with the reason:
+create, set, dod --add, --text: go through core/edit and are folded there. note, --proof, goal, context, question, reason, outcome, session --why: prose, may have several lines.
+sync.go goal: prose. sync.go blocked-by: ids of existing tickets only. sync.go source-task-id: never shown in a row.
+flow.go assignee: the name of the person acting, from git or JAIRA_USER, not a text given to the command; the same holds for creator and updated-by.
+release.go: writes an empty assignee. mergedriver.go: puts back a value that another clone already stored.
+reject --why: folded in core/edit. tags: only letters, digits and dashes survive. epic title and description, milestone goal: folded in their own packages. milestone and epic names: kebab form. people names: a line break is refused.
+Why StripControl for a synced task: CleanLine refuses a control character. A refusal in the middle of a list would stop the sync before the task map is saved, and the next run would create the first tickets again.
