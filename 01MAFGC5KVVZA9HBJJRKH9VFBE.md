@@ -20,10 +20,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:01:09.001Z
+updated-at: 2026-12-22T19:02:48Z
 updated-by: Kinan
-claimed-by: DZQ75T-2552611
-claimed-at: 2026-12-22T18:32:10Z
+claimed-by: DZQ75T-3105454
+claimed-at: 2026-12-22T19:02:48Z
 outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; four browser tests; release note"
 outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
 outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them"
