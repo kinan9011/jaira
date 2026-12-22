@@ -4,7 +4,7 @@ title: A write that restores an earlier state in the same second is refused alth
 status: testing
 ready: true
 creator: Kinan
-assignee: ""
+assignee: "Kinan"
 goal: "A CLI write that lands exits 0, also when it brings the ticket back to a state it had earlier in the same second"
 context: |-
   jaira set exits 3 'the ticket file here is older than its ref', but the change IS written to the file and the ref. A caller that believes the exit code retries or reports a failure that did not happen.
@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T12:06:34Z
+updated-at: 2026-12-22T12:06:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:06Z
