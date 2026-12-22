@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:06:12Z
+updated-at: 2026-12-22T12:06:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:03Z
@@ -145,3 +145,4 @@ Other places that ask for the ref twice, let stand: Record reads the commit befo
 - **2026-12-22 11:57 · Kinan** — bughunt: done at 9c041827 - 1 finding (1 change, 0 pre-existing) in 6 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md
 - **2026-12-22 12:01 · Kinan** — FOR SIGNOFF: after an edit jaira cannot place in the ticket's history (e.g. updated-by changed by hand) with an unsent note, a following archive, logbook or reject is held with 'body changed on both sides' although nobody else wrote; 'jaira resolve' settles it, nothing is lost.
 - **2026-12-22 12:06 · Kinan** — testing: note: edge (from this change, outside DoD 10's 'a second or more later'): jaira 0.6.13 'set' in the same second as a write of this build exits 3 'older than its ref' although its text IS on the ref and in its file; a second later exit 0, old-after-old exit 0. Nothing lost. Reproduce: new build 'set goal', old build 'pull' then 'set context' in that second.
+- **2026-12-22 12:06 · Kinan** — testing: note: older behaviour, not a finding of this change: after the stale refusal (exit 3) of a hand-edited file, the suggested 'jaira pull' replaces the file and drops the unsent hand edit.
