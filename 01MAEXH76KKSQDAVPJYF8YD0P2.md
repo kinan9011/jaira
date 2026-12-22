@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T16:04:23Z
+updated-at: 2026-12-22T16:04:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -29,7 +29,10 @@ outcome-what: "Patch, SetBody, Checklist and AddItems set ready inside their one
 outcome-why: "A later step that failed after the ticket was written was answered as a failure, and pressing again added items twice."
 outcome-resolves: "DoD 1-4: tag is warned, items/tick/patch have no later step left; tests in core/edit/oncewrite_test.go and internal/cli/web_late_test.go. Checked: go vet, gofmt, -race on core/edit, move, milestone, web, internal/cli; full suite not run yet."
 review-summary: "Patching a ticket, replacing its body, editing a checklist item and adding items now write the file once, with the ready flag in the same write. No second write is left that could fail after the text was saved, so an error means nothing was written and pressing again is safe. Tagging still writes two files, the ticket and the tag list. When only the tag list fails, the web board now answers that the tags are saved and adds a warning that says what to fix; before, it answered with an error."
-review-gaps: "Nothing removed. The change itself deletes refreshOwn and four second writes (Patch, SetBody, Checklist, AddItems); refreshReady keeps one caller, Create. TestEditsWriteTheTicketOnce and TestWebItemAndPatchWritesAreOneStep overlap, but the definition of done asks for both layers. staleAt in web_late_test.go is no copy of failingWrite: it wraps the page's own lateRecorder."
+review-gaps: |-
+  note: limit: jaira tag still ends with an error when only the tag list failed, although the tag is on the ticket; the goal is about the page and the notes leave the command as it is
+  note: elsewhere: internal/cli/sync.go:370 - the ready flag is judged on the ticket as it was before the empty goal was filled in, so it can stay false until the next edit; there before this change
+  note: elsewhere: internal/cli/web_config.go - a lane write whose later reload fails is answered as failed although the file is written; lane files, not tickets, there before this change
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-4 verified (named Go tests run green); scratch board over HTTP: tags dir gives 200 with not_queued, tag once, clean after repair; 20 rounds of two parallel item adds, all 40 present once; read-only tickets dir 500 and file unchanged; 'jaira tag' still exits 1 on a written tag (note)"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 change, 1 pre-existing (note)"
 ---
