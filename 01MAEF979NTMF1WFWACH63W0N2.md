@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:31Z
+updated-at: 2026-12-22T11:22:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -76,3 +76,4 @@ Why nothing moves to shared: a page may import a feature, and one store lets a q
 Why the wrap inside shown.write(): it answers null when another repo is shown by then, and the warning would be lost although nothing sends that change later.
 Why the send number: two quick presses on Next colour overlap, and the slow push of the first can answer after the second. The rule is the one shown.ts has for data.
 Not covered: a page reload empties the store, as in the ticket panel. A queued roadmap write does not clear a warning in a ticket panel; there Dismiss does.
+- **2026-12-22 11:22 · Kinan** — In e2e, holdBack() lets a request through with r.continue(), which skips every other page.route on it. To hold an answer that another route rewrites, write the route with r.fallback().
