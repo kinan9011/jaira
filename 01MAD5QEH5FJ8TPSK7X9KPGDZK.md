@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:25:21Z
+updated-at: 2026-12-22T10:28:45Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -28,14 +28,31 @@ claimed-at: 2026-12-22T10:07:18Z
 outcome-what: "lane.Remove deletes the file whose id is the lane, not <id>.md. Two files with the same id are refused, both named. 'jaira lanes remove' exits with the validation code for that."
 outcome-why: "A lane in a differently named file came back on the next load, and a <id>.md holding another lane was deleted."
 outcome-resolves: "Tests cover another file name, two files with one id and an <id>.md holding another lane. Each failed on the old code. The full test run is still to tick."
-review-summary: none
-review-gaps: "none left. Commit 256406b2 lists the lane folder with os.ReadDir, the way core/ticket and core/lane/boards.go already do. Left alone: the older pattern searches in core/lane/lane.go are filed as 6ZAR07; when they are fixed, one shared helper that lists the .md files of a folder can serve them and laneFiles. The check that skips folders in laneFiles is not strictly needed, because reading a folder fails and is skipped anyway, but it is the usual form in this repository."
+review-summary: "Removing a lane now looks inside the files of this board's lane folder and deletes the one that holds the lane, whatever the file is called. Before, it always deleted <id>.md: a lane kept in another file came back, and a file of that name holding a different lane was lost. When two files hold the same lane, nothing is deleted and the message names both; the command ends with exit code 3 and the web lane editor answers 409. The folder is listed directly, so brackets or a star in a project folder's name can no longer lead to another project's files. Run in a scratch board: renamed file, two files with one lane, and a linked file all behaved as described."
+review-gaps: |-
+  note: limit: a lane file that is a link is unlinked; the file it points to stays
+  note: elsewhere: core/lane/lane.go:570 and :751 - loading the lanes still treats the folder name as a search pattern; older, filed as 6ZAR07
 round: 3
 back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "pass: head 26ee752b: build, gofmt, go vet, go test -race of all packages, npm test 470/470, e2e Chromium and Firefox 78/78 and the dist rebuild pass; check-ticket-commits is red on 6e724f62 only. DoD 1-7 verified. Tried with the built binary: in x[1], a*, a? and [q] 'lanes remove' deletes its own lane file and the sibling keeps its file. Two files, another file name and parallel removes were tried at 30ff8d05; since then only the folder listing in core/lane/order.go changed."
 hunt-verdict: "pass: bughunt done at 26ee752b, 0 change, 0 pre-existing in the fix; the older pattern search in core/lane/lane.go is 6ZAR07"
+review-verdict: "accept: all seven criteria hold; no defect found in the removal path"
+review-round: 3
+review-check: |-
+  1. Make a scratch board: mkdir /tmp/lanetest && cd /tmp/lanetest && git init && jaira init
+  2. Run: mv .jaira/lanes/blocked.md .jaira/lanes/my.md
+  3. Run: jaira lanes remove blocked
+  4. You should see "removed blocked from this project". Run: ls .jaira/lanes - my.md is gone. Run: jaira lanes - blocked is not in the list.
+  5. Run: cp .jaira/lanes/review.md .jaira/lanes/copy.md
+  6. Run: jaira lanes remove review
+  7. You should see a refusal that names copy.md and review.md. Both files are still there.
+  8. In the web board, open the lane editor and remove review. You should see the same refusal, and review stays.
+  9. Run: rm .jaira/lanes/copy.md, then jaira lanes remove review. Now it is removed.
+review-verdict-gaps: |-
+  note: limit: a lane file that is a link is unlinked; the file it points to stays
+  note: elsewhere: core/lane/lane.go:570 and :751 - loading the lanes still treats the folder name as a search pattern; older, filed as 6ZAR07
 ---
 
 # lane remove leaves a lane file not named <id>.md
