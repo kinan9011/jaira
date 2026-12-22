@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:48:52Z
+updated-at: 2026-12-22T14:48:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -73,3 +73,4 @@ Holds: every other printed command does what the text says, for board, logbook a
 Note, no finding: the printed 'jaira reject' always writes kind wontfix. A ticket rejected as obsolete or as a duplicate comes back as wontfix, and the link to the original is gone, unless the person adds --kind or --duplicate-of. The text only says to note the reason. '(note the reason and kind first)' would cover it.
 - **2026-12-22 14:48 · Kinan** — bughunt: change: (not a blocker) filed-away held text: following it for a ticket rejected with --kind obsolete or --duplicate-of leaves it rejected as wontfix with no duplicate target: restore takes the rejection off and the printed 'jaira reject <id> --why "reason" --force' names no --kind/--duplicate-of. Reproduced on 49807f82, both sides. The text asks to note only the reason; it should say kind and duplicate target too.
 - **2026-12-22 14:48 · Kinan** — hunt report: 1 change (non-blocker) | diff 5e76db70..49807f82, TicketLine whole, heldtext_test.go; printed commands typed through the CLI after a held fetch, ours and theirs: on board, archived, logbooked, rejected obsolete, rejected duplicate, both rejected, archived while teammate moved, logbooked while teammate moved, both archived - all reach the ref with the chosen goal, nothing left queued | not checked: TUI/web drawing of the line (footer width is SBS7R9), ticket filed twice, hand-named files (XB6RBA)
+- **2026-12-22 14:48 · Kinan** — bughunt: done at 49807f82 - 1 finding (1 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/ticketmerge.go internal/cli/heldtext_test.go README.md docs/COMMANDS.md core/release/notes/R0FRJ0.md core/release/notes/J4GSJ9.md core/release/notes/WTHAEG.md
