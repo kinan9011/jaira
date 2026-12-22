@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:21:36Z
+updated-at: 2026-12-22T08:22:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -85,3 +85,7 @@ Browser tests go into e2e/move.e2e.ts: npm run e2e names that one file and its s
 3. core/release/notes/7JB5TH.md: 'no longer shows ..., opens its dialog or leaves its message' can be read as if it now opens the dialog. Replace the line with: - Switch repositories on the web roadmap while a change is still being saved: the page now shows only the new repository, closes an open dialog and drawer, and drops the late answer.
 Judged and let stand, do not change: the turn counter in RoadmapPage.svelte. It is needed beside the repo check (repo one, two, one; Escape and then another dialog; a late [+] over an open form), and one number is its simplest form. The two effects stay two: one runs on a repo switch only, the other on every live change. The browser table of four writes, each answered and refused, is what definition of done 1 and 3 ask for.
 After the fix: npm test, npm run check if there is one, npm run build (types only, dist should not change), npm run e2e.
+- **2026-12-22 08:22 · Kinan** — critique and optimize, round 2, on 4e9f25c5: all three findings of round 1 are fixed as written, nothing new.
+shown.write returns the type it was given and the cast in RoadmapPage.svelte is gone. The settings browser test uses holdBack() twice with every assertion kept; the GET gate lets the PATCH fall through to its own gate. The release note is the agreed line.
+Merge 2ac30444: RoadmapPage, SettingsPage and shown.ts are untouched by it. live.ts now reads again on every open of the event stream, so the roadmap may read once more; an older read is dropped by shown.load, so nothing changes on screen.
+Not run here: tests, build and e2e, that is testing's part.
