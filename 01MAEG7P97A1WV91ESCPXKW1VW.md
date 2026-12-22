@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:14:36Z
+updated-at: 2026-12-22T10:14:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1625907
 claimed-at: 2026-12-22T10:14:27Z
@@ -42,4 +42,4 @@ claimed-at: 2026-12-22T10:14:27Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 10:14 · Kinan** — Teamlead decision, 2026-12-22: worked on feat/2x6dmr beside H7EMA0, own commit, own release note. Conditions: a ticket returned beside an error must never be read as success by another caller of edit.Create or the store create (CLI, web, sync-tasks): exit codes and answers stay as today, each with a test or an existing one named. internal/cli/web_write.go is not touched (feat/0z7v07 works on it for T6WC9A). core/ticket/store.go is also changed by feat/j4gsj9: keep the change in the store create small.
