@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:02:51Z
+updated-at: 2026-12-22T11:02:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-22T09:26:47Z
   proof: core/ticket/trim_test.go TestASweepLeavesATicketThatLeftTheLane (FileLane serves logbook --all and lane on entry, TrimLane the cap)
 - [x] 'jaira pull' of a file older than its ref does not write the ticket back beside an archive; shown by a test
   proof: core/refsync/behind_test.go TestAPullDoesNotWriteBackAFiledTicket
-- [ ] No path takes the lock of one ticket twice: the full suites of core and internal pass without 'timed out waiting for lock'
+- [x] No path takes the lock of one ticket twice: the full suites of core and internal pass without 'timed out waiting for lock'
+  proof: go test -race ./... (core group and the rest) green, no 'timed out waiting for lock' in the output
 
 ## Options
 
