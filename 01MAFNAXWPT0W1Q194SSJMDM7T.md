@@ -1,7 +1,7 @@
 ---
 id: 01MAFNAXWPT0W1Q194SSJMDM7T
 title: "Web board: write the service files and the first-paint theme script independently of Kanzo"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,9 +17,12 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - b46daddc05dd3500ea8c6c96f5acb0543774cc96
+  - 9198cd003f6b46ed3af52e304fd0a846e7393288
+  - 19d0f04811001daee21f91fb7a6d1a461d93645d
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:32:49Z
+updated-at: 2026-12-22T20:32:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
