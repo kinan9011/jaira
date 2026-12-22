@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T14:58:18Z
+updated-at: 2026-12-22T14:58:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:08Z
@@ -32,6 +32,7 @@ outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before 
 review-summary: none
 review-gaps: "refs.go: the comments above flushRefs and afterCommand name the typed fetch (critique's note). fetchsend_test.go: helper refSHA dropped, the background test asks the existing remoteTicket for the note. Left: dirty and sendAsked stay two flags, a writing command is silent offline; the milestonesOnly check in fetch.go stays beside the one in flushRefs, without it a background fetch with waiting milestones would report offline."
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; built binary: offline note queued, typed fetch reports not reached, background sends nothing, typed fetch sends, merged and held reported, reject refusal names 'jaira fetch'; missing remote exit 1"
+hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
