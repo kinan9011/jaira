@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:38:52Z
+updated-at: 2026-12-22T08:38:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
@@ -112,3 +112,4 @@ Older tickets, checked over all 337 files: notes outside Progress (this ticket h
 - **2026-12-22 08:22 · Kinan** — bughunt: done at 84beab9c - 1 finding (1 change, 0 pre-existing) in 6 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/G3FG8F.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go internal/cli/web_panel_test.go internal/tui/checklist_test.go internal/tui/view.go
 - **2026-12-22 08:30 · Kinan** — testing: note: edge: hunter's 'change: blocker' view.go:1034 counted as not blocking. The terminal treats every '#' line as a section label and drops one with nothing under it; that renderer rule predates this ticket (same at 9c6cc3f4), critique round 1 said leave it, and the goal is the web panel, which shows all such lines. Release note says 'shows in the web panel and the terminal detail view': true except for lines starting '#' with no text below. Fix if wanted: treat only '#' followed by space as a heading and keep an empty label.
 - **2026-12-22 08:38 · Kinan** — review: terminal drops lines starting with # that have nothing under them: follow-up, not this ticket. The rule in view.go:1034 is older, the goal is the web panel, which shows them. A fix must decide which empty headings show. No ticket filed: the lane prompt leaves that to the person.
+- **2026-12-22 08:38 · Kinan** — review: done at 84beab9c
