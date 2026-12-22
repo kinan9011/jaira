@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:17:37Z
+updated-at: 2026-12-22T14:17:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -37,6 +37,11 @@ review-gaps: |-
   note: limit: after a refused change and a corrected one that lands, the first line stays until it is dismissed; that is the rule of the note of 13:42
 test-verdict: "pass: ebb050a7, own clone: go vet ok, go test -race core/web and internal/cli ok, npm test 477/477, build leaves dist unchanged, e2e 123/123 Chromium and Firefox. By hand in both browsers with real server refusals: a refused rename stays through an edit with another name and an edit of only the goal; the same change sent again ends its own line only; a refused connect stays through a connect at another place and ends when sent again; Dismiss removes a line; two refused changes of one milestone stand as two lines; a repo switch clears them and a refusal arriving after the switch is not shown."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (2 found, fixed in 14c52ae4 and 8d110e52)"
+review-verdict: "accept: on the roadmap page all four definition-of-done items hold, and the key is built from the same object that is sent; unsure only about leaving the page for another view, which the planning note accepts and which is written down as a gap"
+review-round: 4
+review-verdict-gaps: |-
+  note: edge: the lines live in the page, so going from the roadmap to the board or Settings loses them, and a refusal that arrives while the person is there is told nowhere, although the same repository is still shown. The planning note accepts the late case; definition of done 3 names only dismiss, sending again and another repository as ends. Fix: keep them in a store per repository, as the not-queued warnings of 63W0N2 are (core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte refused, dialogWrite()). By reading, not run
+  note: limit: after a refused change and a corrected one that lands, the first line stays until it is dismissed; that is the rule of the note of 13:42
 ---
 
 # Web roadmap: a write refused after its dialog was closed is reported nowhere
