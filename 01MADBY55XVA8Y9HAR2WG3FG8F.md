@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T09:35:30Z
+updated-at: 2026-12-22T09:35:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3394099
 claimed-at: 2026-12-22T09:35:30Z
@@ -138,3 +138,4 @@ Let stand: a hand-edited note that holds a line such as '#plan' and then a check
 - **2026-12-22 09:26 · Kinan** — bughunt: done at 87684229 - 2 findings (1 change, 1 pre-existing) in 8 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/G3FG8F.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go internal/cli/web_panel.go internal/cli/web_panel_test.go internal/tui/checklist_test.go internal/tui/view.go
 - **2026-12-22 09:28 · Kinan** — hunt correction: both findings above name core/ticket/checklist.go:616-619; the file is core/ticket/schema.go:616-619 (checklistUnder at 610). git blame: 0bcb3e803 and 1ac96d71f, neither names G3FG8F, so the pre-existing mark holds
 - **2026-12-22 09:28 · Kinan** — bughunt: done at 87684229 - 2 findings (1 change, 1 pre-existing) in 8 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/G3FG8F.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go internal/cli/web_panel.go internal/cli/web_panel_test.go internal/tui/checklist_test.go internal/tui/view.go
+- **2026-12-22 09:35 · Kinan** — testing: note: edge: hunter's release-note finding stays for review (core/release/notes/G3FG8F.md:2 says a '#79' line is text; true for the views, not for the checklist parser). The pre-existing parser finding is filed as 6XEGVB, with the '### Plan B' heading inside Definition of Done that is read as a Plan section (seen: dodone listed under plan, DoD items empty).
