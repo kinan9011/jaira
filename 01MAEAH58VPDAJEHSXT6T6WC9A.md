@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:18Z
+updated-at: 2026-12-22T10:25:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -51,6 +51,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] internal/cli/web_late.go: func (w *webSource) saved(err error) error returns err when it is not nil, else a *web.NotQueuedError with warning() when that is not empty, else nil. In web_write.go AddNote, AddItems, SetTags, Claim, Release, Reject, Archive, Logbook and Delete return w.saved(webErr(err)) at their end; PatchTicket and SetItem return w.written(...), w.saved(nil). Restore records nothing and SetMilestones has msDone: both stay as they are. Do not add a case to webErr: the error no longer reaches it.
 - [ ] web_write.go, CreateTicket, until the last step of this plan: directly after begin(), w.s.Recorder = w.y with a defer that puts w.late back. A create then answers exactly as today, instead of losing the failure without a word. Comment: until XKW1VW is in.
 - [ ] core/web/write.go: MoveNotes gets NotQueued string `json:"not_queued,omitempty"` with a comment, so it is in the single answer and in each bulk result. internal/cli/web_move.go, moveOne: at the start empty w.late.lost and defer func() { res.NotQueued = w.late.warning() }(): it is set on a refused move too, because a refusal keeps the typed text. It also names tickets the lane filed away meanwhile.
+- [ ] core/web/write.go, writesWith: after takeNotQueued, queued = cmp.Or(queued, notes.NotQueued). moveMany: join the NotQueued of the results with a space into queued; answer not_queued when it is not empty and push_error = pushError(queued, pushErr) when that is not empty. A refused single move keeps its 409 as it is: the page sends typed text through the bulk address only. Extend the comments of MoveNotes, NotQueuedError and writes().
 
 ## Progress
 
