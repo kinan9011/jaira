@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:35:10Z
+updated-at: 2026-12-22T15:35:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-22T14:42:22Z
 
 - [x] tag, add items, tick item and patch answer 200 with the warning when the ticket was written and a later step failed, and an error when nothing was written; Go test for each
   proof: TestWebTagWithABrokenTagListIsSavedWithAWarning, TestWebItemAndPatchWritesAreOneStep (internal/cli/web_late_test.go)
-- [ ] pressing again after such an answer adds no item twice; Go test
+- [x] pressing again after such an answer adds no item twice; Go test
+  proof: TestWebTagWithABrokenTagListIsSavedWithAWarning (tag once), TestWebItemAndPatchWritesAreOneStep (n=1, AddItems again holds it once)
 - [ ] release note line in core/release/notes/<ID>.md
 - [ ] add items, tick item, patch and replacing the body write the file once: the ready flag is in the same write, so no step is left that can fail after it; Go test counts one recorded write each, checks that ready flips both ways, and that a failed write leaves the file as it was byte for byte
 
