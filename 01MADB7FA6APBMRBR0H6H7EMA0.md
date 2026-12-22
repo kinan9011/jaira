@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:32:02Z
+updated-at: 2026-12-22T09:32:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-2324415
 claimed-at: 2026-12-22T09:05:07Z
@@ -40,7 +40,8 @@ claimed-at: 2026-12-22T09:05:07Z
   proof: TestFollowUpRetryKeepsAnotherWritersField
 - [x] a field emptied again before the retry is empty on the ticket, also when the failed write had in fact reached the file; test
   proof: TestFollowUpRetryEmptiesAFieldTheFailedWriteReached
-- [ ] acceptance rule: when both sides changed the same field, the text the person just saved wins, as in the normal field editor
+- [x] acceptance rule: when both sides changed the same field, the text the person just saved wins, as in the normal field editor
+  proof: TestFollowUpRetryKeepsAnotherWritersField: the retyped title wins
 
 ## Options
 
