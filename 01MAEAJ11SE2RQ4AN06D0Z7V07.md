@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:56:04Z
+updated-at: 2026-12-22T10:56:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-22T10:07:43Z
   proof: e2e 'a late move/Edit/Save/Reload answer or refusal of a repo left behind changes nothing in the lane editor' (7 tests, core/web/ui/e2e/move.e2e.ts)
 - [x] a repo switch closes an open lane file and its remove and adopt questions, so nothing typed for repo one can be saved into repo two; test
   proof: e2e 'a repo switch closes the lane file and its questions'
-- [ ] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+- [x] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+  proof: npm test 471/471; e2e 94/94 Chromium and Firefox; core/web/ui/dist rebuilt; core/release/notes/0Z7V07.md
 - [ ] while an action of repo one is still out, repo two's buttons work at once; coming back to repo one shows what that action saved, not the order from before it; browser test
 
 ## Options
