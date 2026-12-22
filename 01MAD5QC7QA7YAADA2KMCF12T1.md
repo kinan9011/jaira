@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:13:07Z
+updated-at: 2026-12-22T09:13:09Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -154,3 +154,4 @@ Repo two's read while a save of repo one is out: that row is skipped until the r
 Small weakness in e2e/move.e2e.ts, test 'a save whose answer is lost ...', no round of its own: the days error is still on the page in the second lose(), so getByRole('alert').waitFor() returns at once and could fail on two alerts. It passes because 500 ms follow. With the next code commit, wait for the row's own error text. If testing sees that test fail with 'strict mode violation', this is why.
 Not run here: tests, build, e2e.
 - **2026-12-22 09:13 · Kinan** — bughunt: change: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:36 - class: settle compares a typed value or a tick with a server value older than the last write that landed, takes it for put back and forgets it; the next read then shows the other value. Two ways in. (a) line 117 and toggle at line 87, after a save whose answer was lost and before a re-read has succeeded; example: server 28, save 5 (written, answer lost), type 28 back once 'Failed to fetch' shows and while the re-read is still out or has failed too: the field turns to 5. (b) line 41, when the answer of another row's save, computed before this row's write, arrives after this row's save is over; example: save 5, type 28 back, change 'Agents per ticket', whose older answer still says 28 and lands last: the field turns to 5. The default board boxes do the same in both cases. Not a blocker: the save stored what was sent, the page ends on what the server holds, only the unsaved put-back is lost, and it takes a lost answer or two reordered answers. ran: a Playwright script against a binary built from e11249cf, answers held back or aborted (days and box, a and b: 4 of 4 lose the put-back)
+- **2026-12-22 09:13 · Kinan** — bughunt: pre-existing: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:78 - class: a days error is cleared only by the next days save or a repo switch, not when the value becomes valid again; example: type abc, press Enter, type the saved 28 back: 'A number of days, 0 to 9999' and aria-invalid stay under a valid 28, and Save is disabled, so saving 28 cannot clear it. blame: 8f934035b (feat 095710, before the ticket), where Save was disabled by the same comparison; ran: Playwright script against a binary built from e11249cf (error still there after another row's save)
