@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:43:14Z
+updated-at: 2026-12-22T07:43:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -29,6 +29,7 @@ outcome-what: "live.ts: every open of /api/events rereads repos and board, the f
 outcome-why: "A change landing between the first board read and the stream opening was never sent again, so the page stayed stale until another change"
 outcome-resolves: "DoD 1: the first open rereads, covered by a node test. DoD 2: one board read when the stream opens before the repo list answer, nothing while paused until resume, reconnect rereads; all in live.test.ts. Checked: concurrency (coalesced loads queue at most one), errors (reload failures go the existing path); no new input or permissions. npm test 432/432, npm run build ok"
 review-summary: none
+review-gaps: none
 ---
 
 # Web board misses a change that lands before the live stream opens
