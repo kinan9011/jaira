@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:35:45Z
+updated-at: 2026-12-22T10:35:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-2364014
 claimed-at: 2026-12-22T10:29:11Z
@@ -56,7 +56,7 @@ claimed-at: 2026-12-22T10:29:11Z
 - [x] internal/cli/fetch.go: after refs.Incoming() succeeded, call refs.SendWaiting() unless g.milestonesOnly. flushRefs, SpawnFetch, FetchTask and web.go fetchInChild stay as they are: both background callers already pass --send-milestones-only
 - [x] Texts: say in the 'jaira fetch' help, docs/COMMANDS.md (fetch row) and README.md (offline writing) that a typed fetch sends and the background one does not; refs.go 'goes out with your next command' (ticket and epic) becomes 'goes out with the next command that writes, or with jaira fetch'; Release's 'send or resolve it first' names 'jaira fetch'; Reject's text stays, it is true now
 - [x] core/release/notes/PPS4GF.md, one line starting '- ': run 'jaira fetch' to send a write that is still waiting; what was merged or held is reported on stderr; the automatic background fetch still sends no ticket
-- [ ] gofmt the changed files, go vet, tests of internal/cli and core/refsync, then one commit 'fix(PPS4GF): ...' with code, note and ticket file
+- [x] gofmt the changed files, go vet, tests of internal/cli and core/refsync, then one commit 'fix(PPS4GF): ...' with code, note and ticket file
 
 ## Progress
 - **2026-12-22 09:27 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One worktree (feat/j4gsj9, base origin/feat/web-board 6517b0ef) carries J4GSJ9, R9D7JR, PPS4GF, MKQ650 in this order; at least one commit per ticket. Workers are subagents of the dispatcher.
