@@ -1,0 +1,43 @@
+---
+id: 01MADHR6PG397W8MBP531KE1PC
+title: Web board misses a change that lands before the live stream opens
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: A change made while the web page is starting shows up without waiting for another change.
+context: |-
+  The web board can keep a ticket in its old lane right after the page loads.
+  It stays wrong until some other change arrives.
+  Where: core/web/ui/src/shared/lib/live.ts, start(): the first board read and the event stream '/api/events' start at the same time.
+  onopen rereads only after a dropped stream, and core/web/events.go subscribe() replays nothing to a new subscriber.
+  Found by the bug hunt of 78F7CD (finding 'bughunt: pre-existing', live.ts:229). Older than that ticket.
+  Shown with createLive and a stream opened 20 ms after the first answers: 0 reads after onopen.
+definition-of-done: A change that lands between the first board read and the stream opening is shown on the page; a node test in core/web/ui covers it
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MADB0SCJM17M61711Q78F7CD
+commits: []
+created-at: 2026-12-22T00:17:20Z
+updated-at: 2026-12-22T00:17:20Z
+---
+
+# Web board misses a change that lands before the live stream opens
+
+## Definition of Done
+
+- [ ] A change that lands between the first board read and the stream opening is shown on the page; a node test in core/web/ui covers it
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
