@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T10:09:47Z
+updated-at: 2026-12-22T10:12:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -32,6 +32,8 @@ claimed-at: 2026-12-22T10:07:50Z
 
 - [ ] a refusal of create, edit, connect or remove whose dialog was closed shows its text on the page while the same repo is shown; browser test
 - [ ] npm test and npm run e2e green; dist rebuilt; release note line added
+- [ ] the refusal on the page stays when another write succeeds meanwhile, until it is dismissed, the same change is sent again or another repo is shown; it never appears in a dialog opened since; browser test
+- [ ] a refusal whose dialog is still open shows in that dialog only, as before; browser test
 
 ## Options
 
