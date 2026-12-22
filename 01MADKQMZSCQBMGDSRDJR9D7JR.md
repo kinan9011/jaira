@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T10:27:22Z
+updated-at: 2026-12-22T10:27:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1385882
 claimed-at: 2026-12-22T10:12:07Z
@@ -56,3 +56,4 @@ claimed-at: 2026-12-22T10:12:07Z
 What is still open, reproduced here with a held git call: CheckFresh reads the ref, another process (web server, second CLI) sends the queued write, CheckFresh then finds the queue empty and hadBefore searches the ref as it is NOW. The file is in it, as its tip, so the file counts as old: exit 3 although it landed. It needs no restored state, any write can meet it.
 Same cause in Syncer.refresh: 'jaira pull' then overwrites the file with the state it read before the send. The remote keeps the right one.
 Fix: search the history of the commit that was read. The restored-state half (Box.Past knows the bytes) goes away with J4GSJ9, where no two writes share a stamp; that commit comes first.
+- **2026-12-22 10:27 · Kinan** — CatchUpMilestones also asks the live ref (MilestoneHad) but checks the queue first under the milestone lock, so no send can put the file's bytes there meanwhile: left alone. The git wrapper in flushrace_test.go holds the first 'git show' after arming, which is refTicket in CheckFresh and in refresh.
