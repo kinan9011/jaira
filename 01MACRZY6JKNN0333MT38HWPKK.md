@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:57:21Z
+updated-at: 2026-12-22T07:57:28Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-515273
@@ -27,10 +27,28 @@ claimed-at: 2026-12-22T07:57:21Z
 outcome-what: "isOpen() highlights the card the panel's answer names; an address with a board but no repository keeps the board; boardKey() leaves all but m to the ticket panel (data-ticket-panel); unit and browser tests, release note, dist rebuilt"
 outcome-why: Three web board edges left by review on 2T196J
 outcome-resolves: "DoD 1-5 covered by unit and e2e tests. Checked: unusual input (lowercase, prefix, ambiguous, unknown, stale panel answer), errors (unknown board falls to the existing 404 notice), no new concurrency or permissions. npm test 448/448, e2e Chromium 55/55 and Firefox 55/55, go vet and go test ./core/web/... ok"
-review-summary: none
-review-gaps: "left, not worth a round of its own: core/web/ui/src/shared/lib/neighbour.ts:10 '|| t.handle === open' and core/web/ui/src/app/App.svelte:101 '?? route.ticket' no longer have an effect, because step() now passes the found ticket's id; when no ticket is found, no list holds it either. If App.svelte is opened again: call neighbour() only with ticket.id, drop the handle match and its test at neighbour.test.ts:18"
+review-summary: "Three small changes. First, a card counts as open when the address names its exact id or handle, or when the server's answer for that very address is this ticket; so a lowercase handle or a unique id prefix highlights the card, and j and k step on from it. An ambiguous or unknown address gets no ticket from the server and highlights nothing. Second, an address with a board but no repository opens that board of the first repository; if it has no such board, the page shows the default board and says so. Third, with the focus inside the ticket panel the board keeps only the m key; z, c and b no longer reach it. Checked on ec8db063: npm test 449/449, a fresh build equals the committed core/web/ui/dist. In Chromium #/?board=ops opened ops, #/?board=nope showed the notice, and a lowercase handle selected its card, with no page error."
+review-gaps: |-
+  note: limit: core/web/ui/src/shared/lib/keys.ts:86 goes by keyboard focus; a click on plain text in the ticket panel leaves the focus on the page, and z and c then still change the board; the ticket says focus is meant literally
+  note: limit: core/web/ui/src/shared/lib/neighbour.ts:10 "|| t.handle === open" and core/web/ui/src/app/App.svelte:101 "?? route.ticket" no longer have an effect; the optimize lane left them on purpose, they do no harm
+  note: elsewhere: core/web/ui/src/shared/lib/route.ts:79 an address without a repository still loses its filter (q) and needs-me, there before this change; filed as 9Z37Y5
 test-verdict: "pass: gates at ec8db063: go vet and go test -race -count=1 ./... RC=0, npm test 449/449, build ok with dist unchanged, e2e Chromium 55/55 and Firefox 55/55; DoD 1-5 verified in handle.test.ts, keys.test.ts, live.test.ts, move.e2e.ts; scratch page in both browsers: lowercase handle and id prefix highlight and j/k step, ambiguous and unknown highlight nothing, #/?board=two kept, unknown board noticed, z/c/b quiet in the panel, m moves, z/c work from the board; change writes nothing, so no two-writer run"
 hunt-verdict: "pass: bughunt done at ec8db063, 0 change, 1 pre-existing (filter lost on an address without a repo, already filed as 9Z37Y5)"
+review-verdict: "accept: all five definition-of-done items hold in the code, no defect found in the change; the lost filter is older and filed as 9Z37Y5"
+review-round: 1
+review-check: |-
+  1. Open the web board and click a card. Its address ends in ?ticket=<long id>. Replace that id with the six-character handle in lowercase, for example ?ticket=2t196j, and press Enter: the panel opens and the card on the board is highlighted
+  2. Press j: the next card of the same lane is highlighted and opens
+  3. Change the address to ?ticket=01 and press Enter: no card is highlighted
+  4. Change everything after the port to /#/?board=nope and press Enter: the default board opens with the line: The board "nope" does not exist; showing the default board.
+  5. If your first repository has a second board, use its name instead of nope: that board opens, without such a line
+  6. Open a card, press Tab until the focus ring is on a button inside the panel, press z and then c: nothing changes on the board
+  7. Press m: the "Move to lane" dialog opens for this ticket. Press Esc
+  8. Click the open card on the board and press z: the empty lanes get wide; z again makes them narrow
+review-verdict-gaps: |-
+  note: limit: core/web/ui/src/shared/lib/keys.ts:86 goes by keyboard focus; a click on plain text in the ticket panel leaves the focus on the page, and z and c then still change the board; the ticket says focus is meant literally
+  note: limit: core/web/ui/src/shared/lib/neighbour.ts:10 "|| t.handle === open" and core/web/ui/src/app/App.svelte:101 "?? route.ticket" no longer have an effect; the optimize lane left them on purpose, they do no harm
+  note: elsewhere: core/web/ui/src/shared/lib/route.ts:79 an address without a repository still loses its filter (q) and needs-me, there before this change; filed as 9Z37Y5
 ---
 
 # Web board: ticket address match, board without repo, keys while panel focused
