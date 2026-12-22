@@ -1,0 +1,42 @@
+---
+id: 01MAEGEDKFA95DTT60GFXBXT15
+title: "Web Settings: the logbook-days error stays although the value is valid again"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: The error under the logbook-days field on the web Settings page disappears as soon as the value in it is valid again.
+context: |-
+  What is wrong: type abc into Logbook on the board, press Enter, then type the saved number back. The message 'A number of days, 0 to 9999' and the red state stay under a valid value.
+  Save is disabled then, because the value equals the saved one, so the message cannot be cleared by saving. Only another days value or a repo switch clears it.
+  Where: core/web/ui/src/pages/settings/ui/SettingsPage.svelte saveDays() sets errors.days; typing never clears it.
+  Older than CF12T1 (blame 8f934035b), found by its bug hunt and reproduced in a browser.
+definition-of-done: typing a valid value into logbook days clears its error and aria-invalid; browser test
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MAD5QC7QA7YAADA2KMCF12T1
+commits: []
+created-at: 2026-12-22T09:13:45Z
+updated-at: 2026-12-22T09:13:45Z
+---
+
+# Web Settings: the logbook-days error stays although the value is valid again
+
+## Definition of Done
+
+- [ ] typing a valid value into logbook days clears its error and aria-invalid; browser test
+- [ ] npm test and npm run e2e green; dist rebuilt; release note line added
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
