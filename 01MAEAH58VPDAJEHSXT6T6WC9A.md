@@ -1,7 +1,7 @@
 ---
 id: 01MAEAH58VPDAJEHSXT6T6WC9A
 title: "Web: a ticket write that was saved answers 500 when its ref cannot be queued"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T12:40:00Z
+updated-at: 2026-12-22T12:40:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
