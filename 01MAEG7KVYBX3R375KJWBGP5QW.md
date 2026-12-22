@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:56:41Z
+updated-at: 2026-12-22T14:56:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-622387
 claimed-at: 2026-12-22T14:50:18Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-22T14:50:18Z
   proof: TestRedirectSteps, TestRedirectLimitIsTen
 - [x] The lane market follows the same rule for redirects and for every download_url in the listing; a test for each
   proof: TestListRefusesARedirectToPlainHTTP, TestListSkipsAPlainHTTPDownloadAddress
-- [ ] No error of either client prints a password or user name: refused redirect target, failed connection, address that does not parse, Location that does not parse; tested with user only, user:password, percent-encoded, @ / # ? : and a space in the password
+- [x] No error of either client prints a password or user name: refused redirect target, failed connection, address that does not parse, Location that does not parse; tested with user only, user:password, percent-encoded, @ / # ? : and a space in the password
+  proof: TestShownAddressHidesSecrets, TestCleanErrorHidesSecrets, TestListStatusErrorHidesSecrets
 - [ ] A plain http override on localhost, 127.0.0.1 and ::1 works as before; the existing override tests pass unchanged
 - [ ] Acceptance rule: refusing a harmless redirect is better than fetching over plain http, and hiding a harmless address is better than showing a secret
 
