@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:53:29Z
+updated-at: 2026-12-22T07:53:36Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -30,6 +30,7 @@ outcome-resolves: "DoD 1-5 covered by unit and e2e tests. Checked: unusual input
 review-summary: none
 review-gaps: "left, not worth a round of its own: core/web/ui/src/shared/lib/neighbour.ts:10 '|| t.handle === open' and core/web/ui/src/app/App.svelte:101 '?? route.ticket' no longer have an effect, because step() now passes the found ticket's id; when no ticket is found, no list holds it either. If App.svelte is opened again: call neighbour() only with ticket.id, drop the handle match and its test at neighbour.test.ts:18"
 test-verdict: "pass: gates at ec8db063: go vet and go test -race -count=1 ./... RC=0, npm test 449/449, build ok with dist unchanged, e2e Chromium 55/55 and Firefox 55/55; DoD 1-5 verified in handle.test.ts, keys.test.ts, live.test.ts, move.e2e.ts; scratch page in both browsers: lowercase handle and id prefix highlight and j/k step, ambiguous and unknown highlight nothing, #/?board=two kept, unknown board noticed, z/c/b quiet in the panel, m moves, z/c work from the board; change writes nothing, so no two-writer run"
+hunt-verdict: "pass: bughunt done at ec8db063, 0 change, 1 pre-existing (filter lost on an address without a repo, already filed as 9Z37Y5)"
 ---
 
 # Web board: ticket address match, board without repo, keys while panel focused
