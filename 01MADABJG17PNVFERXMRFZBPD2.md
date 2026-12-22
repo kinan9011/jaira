@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:50:45Z
+updated-at: 2026-12-22T09:50:47Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2939201
@@ -68,3 +68,5 @@ Checked: one unreadable ticket file does not block the delete, Referencing skips
 There is no way to force the delete from the terminal board any more. 'jaira delete --force' is that way.
 Edge left as it is: another process may add a reference between the check and the removal. CLI and web have the same gap.
 - **2026-12-22 09:31 · Kinan** — Checked: the reference look and the removal are not under one lock, so a link written in between still dangles; same as CLI and web, older than this change.
+- **2026-12-22 09:50 · Kinan** — optimize: sent back. 1. core/edit/file.go: ConfirmHandle is called only by Delete in the same file since the terminal board stopped calling it. Rename it to confirmHandle, so no other package can check the handle and skip the reference check again. Behaviour stays the same.
+Nothing else to remove. Left alone: the command adds the --force hint by looking at the refusal's reason, because only the command has that flag.
