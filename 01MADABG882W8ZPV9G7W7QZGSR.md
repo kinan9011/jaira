@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:57:19Z
+updated-at: 2026-12-22T07:57:25Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-515273
@@ -25,7 +25,7 @@ claimed-at: 2026-12-22T07:57:19Z
 outcome-what: "live.ts: flag 'recheck' set by repos events, changes of the shown repo, r, every stream open and a broken list entry of the shown repo; loadRepos and a failed loadBoard read the board once more when it is set; tests, release note, dist rebuilt"
 outcome-why: "The board read decided on a repo list older than the event, so a repaired repo stayed on Loading with the old error"
 outcome-resolves: "DoD 1-5 each covered by node tests in live.test.ts. Checked: concurrency (events and repo selection during an in-flight board or list read), errors (500, 404 loop bounded: 404's own list reread does not set the flag; the info.error branch sends no request), no new input or permissions. npm test 449/449, npm run build ok"
-review-summary: "none"
+review-summary: "A repository that could not be opened now shows its board again by itself once it is fixed. The store in live.ts remembers in one flag (recheck) that it was asked to look again: by a repos event, a change of the shown repository, the r key, an open of the event stream, or because the repository list alone called the repository broken. When the next list answer or a failed board read arrives and the flag is set, the board is read once more. Starting a board read clears the flag, and the list reread that follows a 404 does not set it, so nothing loops. Checked on ec8db063: npm test 449/449, a fresh build equals the committed core/web/ui/dist. 20000 random sequences with named boards, missing boards and failing board reads, which the hunt had left out, all ended on the right board (the base code ends wrong in 8155), with at most 3 requests after the last event. In Chromium a repository made unreadable and readable again came back without a key press, both when it broke on screen and when it was broken at page load."
 round: 2
 back-from: critique
 back-by: lane
@@ -33,6 +33,16 @@ back-count: 1
 review-gaps: none
 test-verdict: "pass: gates at ec8db063: go vet and go test -race -count=1 ./... RC=0, npm test 449/449, build ok with dist unchanged, e2e Chromium 55/55 and Firefox 55/55; DoD 1-5 verified in live.test.ts; scratch page in both browsers: a repo broken (chmod 000 .jaira/tickets) on screen, on selection and at server start shows the error, and its board returns without a key once repaired; change writes nothing, so no two-writer run"
 hunt-verdict: "pass: bughunt done at ec8db063, 0 change, 0 pre-existing"
+review-verdict: "accept: all five definition-of-done items hold in the code, the new tests fail on the base code and pass here; no defect found"
+review-round: 2
+review-check: |-
+  1. Make a throwaway board: mkdir /tmp/fixme && cd /tmp/fixme && git init && jaira init
+  2. Start the web board there on its own port: jaira web --port 4799 - the browser opens and shows the lanes
+  3. In a second terminal break it: chmod 000 /tmp/fixme/.jaira - within about 3 seconds the page says "This repository cannot be opened."
+  4. Repair it: chmod 755 /tmp/fixme/.jaira - do not press anything on the page
+  5. Within about 3 seconds the lanes are back. If the page stays on "Loading…", it failed
+  6. Break it again, reload the page while it is broken, repair it: the lanes come back by themselves here too
+review-verdict-gaps: none
 ---
 
 # Web board stays on Loading after a broken repo is fixed
