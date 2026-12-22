@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:38:55Z
+updated-at: 2026-12-22T07:38:57Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -41,7 +41,8 @@ claimed-at: 2026-12-22T07:25:42Z
 - [ ] npm test and go test ./... -race green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
 - [x] switching repo empties the page at once: no row, typed value, tick, error or 'Saved' of the previous repo is shown while the new one loads; test
   proof: e2e 'a settings answer of a repo left behind is dropped, and the switch empties the page' (core/web/ui/e2e/move.e2e.ts), Chromium and Firefox; red on the old page
-- [ ] a refused save resets nothing the person typed or ticked, in its own row or another; test
+- [x] a refused save resets nothing the person typed or ticked, in its own row or another; test
+  proof: e2e 'a save, landed or refused, keeps typed days and unsaved ticks' (core/web/ui/e2e/move.e2e.ts), Chromium and Firefox; red on the old page
 
 ## Options
 
