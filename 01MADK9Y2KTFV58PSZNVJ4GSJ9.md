@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:48:58Z
+updated-at: 2026-12-22T09:49:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -73,3 +73,4 @@ Why not the remembered ref commit per ticket (the idea above): a second worktree
 Why a limit of one hour: a clock or typo far in the future (2999) would otherwise stay on the ticket forever. Beyond it the write takes the real time, as today.
 Checked with a prototype in a scratch copy, not in this branch: all existing core and internal tests stay green; hand edit and second worktree merge clean.
 KNOWN LIMIT: a file copied from another worktree while that write is still unsent, and a write by the SAME person (or both without updated-by) with the very same stamp from a third place: still overwrites. Nothing in the file tells the two apart. By a different person it is held.
+- **2026-12-22 09:49 · Kinan** — Decision (dispatcher): updated-at may run some seconds ahead of the clock after a burst of writes; it is no new field and the release note says so. The known limit (copy of another worktree's unsent write, same updated-by, same second) is accepted for this ticket. No stored state.
