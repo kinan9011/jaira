@@ -1,7 +1,7 @@
 ---
 id: 01MAEHNVXBHSZV5K78BA6XEGVB
 title: "A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:29:50Z
+updated-at: 2026-12-22T15:29:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-2797326
 claimed-at: 2026-12-22T15:29:46Z
@@ -32,6 +32,10 @@ outcome-what: "One walk over the headings (core/ticket/sections.go) used by all 
 outcome-why: "A hand-typed '#79' line, a subheading or a code-block comment ended a section, so open checkboxes were not counted and the gate passed."
 outcome-resolves: "Items below such lines are counted again (TestSectionsOfHeadings); readers and writers agree for every body (TestCheckboxReadersAndWritersAgree); 349 existing ticket files parse identically. Checked: unusual input (CRLF, indent, stray and unclosed fences); no concurrency, error-path or permission change, the parser is pure."
 review-summary: "6 findings, exact edits in the note 'critique round 1' and in /tmp/claude-1000/s/979885652024/scratchpad/6XEGVB-round1.patch: bodyview.go:34 glued '##Definition of Done:' is lost, use a prefix match; sections.go:60 '### Notes'/'### Steps' inside Definition of Done hide boxes, bare names open only at level one or two there; sections.go:95 a gate name in a fence cancels the fence, let only that heading count; sections.go:80 fence in a list item not seen, cut the marker; sections.go:66 only the first heading is the title; sections.go:90 quadratic, remember unclosed fences"
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate
