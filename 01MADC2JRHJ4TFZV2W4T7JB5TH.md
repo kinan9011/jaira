@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T07:30:24Z
+updated-at: 2026-12-22T07:30:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:49Z
@@ -31,6 +31,7 @@ claimed-at: 2026-12-22T07:25:49Z
 
 - [ ] A write answer for a repo or board no longer shown changes nothing on screen, for every write of the roadmap page; a node or browser check covers the colour write and activatePlus
 - [ ] npm test and npm run e2e green; dist rebuilt and a release note line added
+- [ ] a repo switch closes an open roadmap dialog and drawer and clears the notice; the late answer or refusal of a dialog that is gone never closes, fills or opens another one; browser test
 
 ## Options
 
