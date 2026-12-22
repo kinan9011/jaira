@@ -40,7 +40,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" use:open onclose={onclose} onkeydown={key} aria-label={title}>
+<dialog class="modal" closedby="any" use:open onclose={onclose} onkeydown={key} aria-label={title}>
   <h2>{title}</h2>
   <ul bind:this={list}>
     {#each rows as r (r.value)}

@@ -62,7 +62,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" use:open onclose={onclose} onkeydown={key} aria-label="Search all repositories">
+<dialog class="modal" closedby="any" use:open onclose={onclose} onkeydown={key} aria-label="Search all repositories">
   <input bind:value={text} oninput={typed} placeholder="Search all repositories" aria-label="Search all repositories" />
   <div class="results" bind:this={list} role="listbox" aria-label="Results">
     {#each groups as g (g.hits[0].repo)}

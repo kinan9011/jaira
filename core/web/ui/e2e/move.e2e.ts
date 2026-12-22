@@ -578,6 +578,44 @@ test('m opens the lane picker and moves the focused card', async () => {
   await picker().waitFor({ state: 'detached' });
 });
 
+// A click in the dimmed page beside a dialog, and one on its own padding.
+const beside = () => page.mouse.click(5, 500);
+async function inside(dlg: Locator) {
+  const b = (await dlg.boundingBox())!;
+  await page.mouse.click(b.x + 4, b.y + 4);
+}
+
+test('a click beside a popup that holds nothing typed closes it, a click inside does not', async () => {
+  const id = ticket('light dismiss');
+  jaira('tag', id, 'beside');
+  await page.reload();
+  await inLane(id, 'todo');
+  const opened: [string, () => Promise<void>][] = [
+    ['Search all repositories', () => page.getByRole('button', { name: 'Search all repositories' }).click()],
+    ['Milestones', () => page.getByRole('button', { name: 'Milestones', exact: true }).click()],
+    ['Tags', () => page.getByRole('button', { name: 'Tags', exact: true }).click()],
+    ['People', () => page.keyboard.press('u')],
+    ['Key map', () => page.keyboard.press('?')],
+    ['Move to lane', async () => {
+      await card(id).getByRole('button').focus();
+      await page.keyboard.press('m');
+    }],
+  ];
+  for (const [name, open] of opened) {
+    const dlg = page.getByRole('dialog', { name, exact: true });
+    await open();
+    await dlg.waitFor();
+    await inside(dlg);
+    await page.waitForTimeout(100);
+    assert.equal(await dlg.count(), 1, `a click inside closed ${name}`);
+    if (name === 'Tags') await dlg.getByRole('checkbox', { name: 'beside' }).click();
+    await beside();
+    await until(async () => (await dlg.count()) === 0, `a click beside left ${name} open`);
+  }
+  assert.doesNotMatch(decodeURIComponent(page.url()), /tag:/, 'the tick was applied');
+  assert.equal(show(id).status, 'todo');
+});
+
 test('a link with a filter and no repository opens the first one with that filter', async () => {
   const [tagged, plain] = [ticket('linked tag'), ticket('linked plain')];
   jaira('tag', tagged, 'linked');
@@ -2636,6 +2674,15 @@ test('a late [+] answer does not replace a form opened meanwhile', async () => {
   await page.getByLabel('Goal').fill('typed since');
   await release();
   assert.equal(await page.getByLabel('Goal').inputValue(), 'typed since');
+});
+
+test('a click beside the roadmap form keeps it and what was typed', async () => {
+  const m = await roadmaps();
+  await edit(m);
+  await page.getByLabel('Goal').fill('half typed');
+  await beside();
+  await page.waitForTimeout(300);
+  assert.equal(await page.getByLabel('Goal').inputValue(), 'half typed');
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));
