@@ -28,14 +28,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:25:21Z
+updated-at: 2026-12-22T17:27:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
 outcome-what: "The web board's new-ticket form offers a Discard button when its ticket was deleted or is off the board: the read answers filed_away (archived, logbook) or rejected.kind (rejected, also by a teammate after a fetch, with the file still in place), and then nothing is written. A 404 counts as deleted only when the repository's board reads and names no unreadable file of that ticket. Page only, no Go change."
 outcome-why: "The form could never be saved or left, so no further new ticket could be created without a reload that threw the typed text away."
 outcome-resolves: "Items 1-7 ticked with tests: npm test 495/0, random test 400000 runs, npm run e2e 144/0 in Chromium and Firefox. Limit (note): a teammate's archive, logbook or delete in another clone leaves this clone's read saying 'on the board'."
-review-summary: none
+review-summary: |-
+  none. Question of the limit note answered, played in Chromium with two clones at 6dc44dbb, 12 cases: the form is not stuck in any of them.
+  - Teammate archives or files in the logbook (after jaira pull there), ticket file uncommitted here: after jaira fetch, and after git pull, Save is refused (file here is older than its ref), the text stays, no Discard, and the message names the way out: jaira pull <id>. Pressing Save again after that pull saves and closes the form. With jaira pull done first, Save goes through at once.
+  - Teammate deletes: Save goes through after fetch, after jaira pull and after git pull.
+  - Ticket file committed here before the teammate acts, then git pull: archive and logbook say off the board, delete says deleted elsewhere, each with Discard.
+  For the person: in the first two groups the text is saved onto a ticket the teammate took off their board, and the page does not say so; the read and the board answer give no sign of it after a fetch. After git pull of an archive or logbook only the board warning about a ticket that is on the board and also filed away says it.
 round: 3
 back-from: testing
 back-by: lane
