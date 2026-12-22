@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:06:54Z
+updated-at: 2026-12-22T16:07:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -98,3 +98,4 @@ Where: core/web/ui/src/pages/settings/ui/SettingsPage.svelte, write(): 'if (!ans
 Fix, tried in a copy: if (!answer) { told[k] = Math.max(told[k] ?? 0, n); return; } - errors stays untouched, for another repository is shown. With it the example and the eight existing tests of these rows are green.
 Add the example as a browser test in core/web/ui/e2e/move.e2e.ts, after 'a refusal is told after the same row was answered in another repository'. Then rebuild dist.
 Weight: nothing wrong is saved, only the text is wrong, and it is rare.
+- **2026-12-22 16:07 · Kinan** — hunt report: round 2, no new findings (round 1 pre-existing 'Saved' note stands) | read as a diff: pages/settings/ui/SettingsPage.svelte (write(): an answer for a repo left behind advances told[k], success and refusal alike, shown.write answers null for both), e2e/move.e2e.ts new test | not run: tests (tester's); built ui/dist not compared with source
