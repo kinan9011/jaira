@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T14:43:01Z
+updated-at: 2026-12-22T14:49:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -39,6 +39,9 @@ claimed-at: 2026-12-22T14:42:15Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/web/ui/src/features/create-ticket/model/draft.svelte.ts, the import from './draft': add type Draft to the list (it is exported there, line 17). Nothing else.
+- [ ] Check in core/web/ui: 'npx tsc --noEmit -p .' names draft.svelte.ts no more (before: TS2304 at 15,17 and 18,19); npm test green; npm run build leaves dist unchanged (types are stripped). No release note: a user cannot see this. No new check in CI: not asked.
 
 ## Progress
 
