@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:17:55Z
+updated-at: 2026-12-22T15:25:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1716008
 claimed-at: 2026-12-22T15:16:53Z
@@ -94,3 +94,4 @@ Tried in a copy of 5963c6c7 with golang:1.27: vet, core/market, core/selfupdate 
 Run with golang:1.27 on a copy: vet of core/market and core/selfupdate, tests of core/market, core/selfupdate and internal/cli green. With the CheckStep call removed TestFetchRefusesAPlainHTTPAddress fails. TestListSkipsAPlainHTTPDownloadAddress does not: it counts warnings, and a failed lookup is a warning as well. Left alone: List goes through the same fetch.
 - **2026-12-22 15:17 · Kinan** — optimize round 2 at 16c90ccd: nothing to do, no edit. Its own finding of 15:10 is carried out as written.
 - **2026-12-22 15:17 · Kinan** — dispatcher: open small point for the next code round: TestListSkipsAPlainHTTPDownloadAddress in core/market/market_test.go stays green without the address check, so it proves nothing for definition-of-done item 3. Make it fail without CheckStep (a server that would answer, and a look at the warning text).
+- **2026-12-22 15:25 · Kinan** — teamlead 2026-12-22, load rule until further notice: one heavy job per branch at a time (full Go suite, -race, or a full e2e run in one browser), full Go suites with -p 2. Focused tests may run beside it. No test is dropped. A timeout or red test from this period counts only after it was repeated alone; no raised timeout, no code change because of it.
