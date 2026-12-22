@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T14:51:27Z
+updated-at: 2026-12-22T15:25:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:43Z
@@ -55,3 +55,4 @@ claimed-at: 2026-12-22T14:42:43Z
 - **2026-12-22 14:51 · Kinan** — What is worse than the wrong lanes: when no neighbour folder matches, ProjectLanesActive finds nothing and Load sets the board up anew on every start, over the lanes already there. The second item of the added definition of done covers that.
 An empty home folder path made Installable search the current folder; with ReadDir it finds nothing.
 The same fault outside core/lane, not touched here: core/session/session.go:45 and internal/cli/web_board.go:317 (session files), core/selfupdate/replace_windows.go:50 (left-over .old files beside the binary), core/release/cut.go:31 (release notes, only run by the release workflow).
+- **2026-12-22 15:25 · Kinan** — teamlead 2026-12-22, load rule until further notice: one heavy job per branch at a time (full Go suite, -race, or a full e2e run in one browser), full Go suites with -p 2. Focused tests may run beside it. No test is dropped. A timeout or red test from this period counts only after it was repeated alone; no raised timeout, no code change because of it.
