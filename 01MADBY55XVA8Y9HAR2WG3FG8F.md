@@ -21,14 +21,14 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T10:01:36Z
+updated-at: 2026-12-22T10:01:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:36Z
 outcome-what: "Only '#' signs followed by a space are a heading in the terminal detail view and in the checklist strip; a heading with its own text and nothing below keeps its label; bare section names still go when empty. The web panel strips the notes before the checklists."
 outcome-why: "Lines like '#79 is the cause' never reached the terminal, and text after an emptied checklist section below Progress never reached the web panel."
 outcome-resolves: "DoD 7: TestBodySectionsKeepHashLines. Round 4: TestWebPanelKeepsTypedProse shows '### Details' and its prose after an emptied '## After done' once, note and item once; StripNotes has no other caller beside StripChecklistSections."
-review-summary: "none"
+review-summary: "Text a person types into a ticket body is no longer lost in the web panel or the terminal detail view. Before, both cut the whole Plan, Definition of Done and After done sections, and the web panel cut all of Progress. Now only what is drawn elsewhere is left out: the checklist items, the proof shown for each, the notes and the template line under Plan. Everything else stays under its heading, and a heading goes only when it is empty and is just a section's name. In both views only '#' signs followed by a space are a heading, so '#79 is the cause' shows as text; in the terminal a heading with its own text keeps its label with nothing below it. The web panel takes the notes out before the checklists, so text after an emptied section below Progress stays. Full review of the change against origin/feat/web-board at 027e7524."
 round: 4
 back-from: critique
 back-by: lane
