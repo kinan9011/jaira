@@ -17,14 +17,14 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:35:36Z
+updated-at: 2026-12-22T15:35:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2931212
 claimed-at: 2026-12-22T15:35:36Z
 outcome-what: "core/lane lists lane files with os.ReadDir (laneFilePaths) instead of filepath.Glob: active check, board load, named boards, shared lanes, catalogue."
 outcome-why: "The folder path was used as a pattern, so in x[1] the board showed the lanes of x1 or was set up again."
 outcome-resolves: "Only the folder's own files are read (TestLanesAreReadFromTheirOwnFolderWhateverItsNameIs, fails on the old code); links, x.md folder and missing folder covered (TestLaneFolderLinksFoldersAndAbsence). Checked: error paths (Shared now returns an unreadable shared folder instead of showing nothing, as planned), unusual names; no concurrency change."
-review-summary: "core/lane/share.go:202-204 Shared fails on an unreadable .jaira/shared, or a file in its place; make it a warning like every other unreadable shared file. The web lane editor is lost with it, and a lane removed there answers 500 although it is gone. core/release/notes/6ZAR07.md does not say it. Everything else holds: one listing helper, reused from KPGDZK, same order and same files as before."
+review-summary: "none. Round 2 at f433c8c2: the finding is answered, an unlistable .jaira/shared is a warning that names the path and no longer an error. One listing helper (laneFilePaths) serves every place in core/lane, reused from KPGDZK."
 round: 2
 back-from: critique
 back-by: lane
