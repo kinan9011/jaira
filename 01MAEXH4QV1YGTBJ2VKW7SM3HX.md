@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:12:14Z
+updated-at: 2026-12-22T15:12:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -70,3 +70,4 @@ claimed-at: 2026-12-22T14:41:54Z
 Left as it is, same limit as YGCASV: a refusal that arrives while another repo is shown, or after the Settings page was left, is told nowhere.
 Seen, not touched: Edit or New lane pressed while another file is open replaces its unsaved text without asking.
 Edges: two saves at once cannot happen (busy), except after a switch and back; empty and over-large text are 400 and keep the text; CRLF is untouched; permissions do not apply (loopback page).
+- **2026-12-22 15:12 · Kinan** — New browser tests: 6/6 green on the new binary, 6/6 red on a binary built from bd43c45c. Scope presses to the lane editor in e2e: the settings above have a Save of their own. Not fixed, seen by reading: leaving the Settings page unmounts the editor, so a refusal arriving after that is still not told (older than the branch); Reload pressed and then Save before it answers ends with the save told as a line with Open again.
