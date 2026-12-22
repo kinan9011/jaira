@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:12:26Z
+updated-at: 2026-12-22T16:12:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -59,7 +59,7 @@ blocker-rule: "a body whose move to done was refused on 265ff936 passes now, or 
 - [x] The tickets of this repository give the same items and proofs before and after the change
   proof: one-off parse compare of .jaira tickets, logbook, archive, 1e2f8b84^ and 265ff936 against this change: 354 files, 3871 items, identical
 - [x] Acceptance rule: counting one checkbox too many is better than missing one, and a Definition of Done or After done section is never lost
-  proof: TestSectionsOfHeadings 'glued plan below the notes', 'stray fences over the plan', 'stray fences over the options', 'checkbox before a fence sign', 'unclosed fence', 'fence naming a gate'; TestOpenStepUnderAnUnusualPlanHeadingBlocks; limits in the round 3 note
+  proof: TestAnOpenBoxBelowAPlanOrDoneLineAlwaysBlocks (core/gate/plan_test.go); TestSectionsOfHeadings 'glued plan below the notes', 'stray fences over the plan', 'stray fences over the options', 'stray fences over a longer plan name', 'plan below the options', 'checkbox before a fence sign', 'unclosed fence', 'fence naming a gate'
 - [x] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
   proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows, 'fenced comments that only hold plan', 'fenced level-one plan comment'; TestManyUnclosedFencesStayLinear
 - [ ] No body the move to done refused before this ticket passes now, except boxes in a subheading below After done, which jaira logbook still refuses; both tested (decision teamlead 2026-12-22)
