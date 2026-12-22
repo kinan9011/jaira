@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:07:18Z
+updated-at: 2026-12-22T10:09:32Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -52,8 +52,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: core/lane/orde
   proof: remove_test.go TestRemoveDeletesTheFileThatHoldsTheLane/two_files,_one_id
 - [x] a file named <id>.md that holds another lane is never deleted, and that other lane is still on the board afterwards; test
   proof: remove_test.go TestRemoveDeletesTheFileThatHoldsTheLane/id.md_holds_another_lane
-- [ ] acceptance rule: refusing a remove is better than deleting a file that holds something else
-  proof: core/lane/order.go Remove: two or more files refuse before anything is written
+- [x] acceptance rule: refusing a remove is better than deleting a file that holds something else
+  proof: core/lane/order.go Remove refuses two files before writing, and laneFiles lists only its own folder: remove_test.go TestRemoveReadsItsOwnFolderWhateverItsNameIs
 - [x] The web lane editor answers 409, with the files named, when two files hold the lane to remove; test
   proof: internal/cli/web_config_test.go TestWebLaneRemoveRefusesALaneHeldByTwoFiles
 
