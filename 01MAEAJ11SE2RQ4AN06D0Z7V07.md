@@ -1,7 +1,7 @@
 ---
 id: 01MAEAJ11SE2RQ4AN06D0Z7V07
 title: "Web lane editor shows and saves the previous repo's lanes after a repo switch"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:59:00Z
+updated-at: 2026-12-22T10:59:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
