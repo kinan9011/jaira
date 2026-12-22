@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:44:01Z
+updated-at: 2026-12-22T15:44:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -123,3 +123,4 @@ Limits as in round 1.
 - **2026-12-22 15:43 · Kinan** — bughunt: change: blocker: core/ticket/sections.go:44-60 (closingFence use) - class: a stray fence sign pairs with any later fence, and every non-gate heading between them (Options, Plan, Progress) stops existing, so its boxes count in the section above; options and plan read empty; trigger is narrow (needs two fence signs) but needs no hand edit; example: jaira dod <id> --add "```" then jaira note <id> with a second line holding one ``` ; blame: 1e2f8b84/1b0a1a37; ran: those two commands on a scratch board (exit 0 both), new binary reads dod = a, ```, brainstorm, planning; binary from origin/feat/web-board reads dod = a, ```. Note: ReadsAsStructure (core/ticket/body.go:154) lets a lone fence sign into a note
 - **2026-12-22 15:43 · Kinan** — bughunt: pre-existing: core/ticket/checklist.go:282 (sectionHeadingLine) with core/ticket/sections.go:35 - class: a ticket title that merely contains a section word (plan, steps, options, done when, after done) is taken as that section, so AddItem into an empty section writes under the title, not under the real heading; example: title "Fix the explanation" then jaira dod <id> --plan --add STEP; blame: be1a330f (before the ticket); ran: same commands with the new binary and the origin/feat/web-board binary, both put "- [ ] STEP" directly under "# Fix the explanation"
 - **2026-12-22 15:44 · Kinan** — hunt report: 3 findings (2 change, 1 pre-existing), notes on 6XEGVB | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: TUI rendering; go test of core/ticket passed
+- **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 3 findings (2 change, 1 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/6XEGVB.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go core/ticket/checklist.go core/ticket/schema.go core/ticket/sections.go core/ticket/sections_test.go internal/tui/checklist_test.go
