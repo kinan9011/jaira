@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:27:27Z
+updated-at: 2026-12-22T09:48:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -45,6 +45,8 @@ claimed-at: 2026-12-22T09:26:40Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Failing test first, core/refsync/samestamp_test.go TestAnEqualStampNeverPutsAnOldFileOverTheRef: table hand edit / second worktree (worktreeOf, needs one git commit first) / unsent copy from another worktree, times teammate's updated-by same or 'grace', times fetched or not; the teammate's write goes through onRef with the stamp unchanged. Expect TEAM on the remote, own edit there too unless held. Today the fetched rows report 'sent' and TEAM is gone. Leave out the row unsent copy + same updated-by (known limit, see note).
 
 ## Progress
 - **2026-12-22 03:10 · Kinan** — From WTHAEG (teamlead decision 2026-12-22: stays a ticket of its own). The bug hunter of WTHAEG rated this a blocker at b5ddfd56: silent data loss, core/refsync/refsync.go CheckFresh leases the current ref for a file with the ref's exact stamp. Reproduced by them: hand edit in ada's file, grace writes context=TEAM in the same second, ada fetches, ada sets external=ADA: reported sent, TEAM gone from the remote. Without the fetch the same case merges correctly.
