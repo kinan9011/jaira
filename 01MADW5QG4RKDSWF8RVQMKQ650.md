@@ -1,7 +1,7 @@
 ---
 id: 01MADW5QG4RKDSWF8RVQMKQ650
 title: "Archive, File away and Reject move a ticket off the board without the ticket lock"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -19,9 +19,16 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
-commits: []
+commits:
+  - 1534b81d191ea9d2da2dbc2cd732fa5e35d0997f
+  - 52e91f047ffcb9c628d8e341221ea186cbed5aa8
+  - 2f7672f044304b89148bc79e1d05f8c5acd372af
+  - aded576a65471f688b318bcd12999c42336b3969
+  - 9c0418271c088b3145207735af6bef7bfcb25a23
+  - 265ff93605dc5cf5dee7a0fca406c57645bbc93d
+  - adf71c7e9098de64f88d1c42b3b7228cf1d97b85
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T16:34:43Z
+updated-at: 2026-12-22T16:34:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:08Z
