@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T13:52:08Z
+updated-at: 2026-12-22T13:52:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
@@ -30,6 +30,7 @@ outcome-resolves: "A stale or missing version writes nothing and shows a message
 review-summary: none
 review-gaps: "none to cut (read at 076ea98a). Considered and left: the lanes and options lists in defaultBoardNow, because Selected also returns what is off and hashing its maps would refuse a save after a new lane that is off; LockFile, sha and ErrConflict are the existing helpers; MkdirAll before the lock is the pattern of settings.Update."
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (TestWebDefaultBoard*, e2e default-board tests). Real servers: stale or missing version 409 and nothing written, logbook_days in the same request included; two servers saving at once, 30 rounds, always one 200 and one 409."
+hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 1 pre-existing already filed as 3MK5JX"
 ---
 
 # Web Settings: saving the default board undoes a change made elsewhere since the page was read
