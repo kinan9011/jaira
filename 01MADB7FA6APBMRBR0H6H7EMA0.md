@@ -20,13 +20,13 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:28:04Z
+updated-at: 2026-12-22T10:28:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
-outcome-what: "The draft remembers what the create wrote; every save then writes the fields that differ, in one write. A message raised in the editor closes back to the editor. createFrom and setExtras are gone."
-outcome-why: "A second save after a failed write wrote only three fields, closed the draft and kept the old title without a word."
-outcome-resolves: "Tests make the second write fail, change fields and save again; another writer's field survives and an emptied field ends up empty."
+outcome-what: "A follow-up in the terminal board is saved in one write: edit.Create takes question, mode and waiting-on. The second write and its retry code are gone, and the draft closes before the board is read again."
+outcome-why: "A retry had to guess whether a value on the new ticket came from the failed write or from another session, and it guessed wrong."
+outcome-resolves: "A failed save writes nothing and keeps the draft; a refused mode leaves no ticket; a failed reload after the write leaves one ticket open. A create that fails after writing the file is XKW1VW."
 review-summary: "1. internal/tui/followup.go:251 records what a write left only when it failed. When the write works but the reload after it fails, the draft stays open and a field emptied again is not written: the old text stays and the draft closes as saved (definition-of-done item 5). 2. internal/tui/followup.go:268 noteLeft takes any difference as its own, so text another session writes during a failing save is later overwritten (item 4). Instead: drop left and noteLeft and keep only base. After every edit.Set, worked or failed, read the ticket back and set base to the draft value for each field that now holds it. Write a field when it differs from the ticket and from base."
 review-gaps: "none left. Commit 3a88aaa8 removes ctrlS and uses the existing save helper. Left alone: the older tests in followup_test.go that spell out the ctrl+s key are not part of this change."
 round: 4
