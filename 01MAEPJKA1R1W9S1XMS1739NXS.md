@@ -20,30 +20,37 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:19:28Z
+updated-at: 2026-12-22T16:21:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
 outcome-what: "Web Settings: saves are numbered per repository and row, and only an answer newer than the last one counted sets the row's error or 'Saved' (tell() in SettingsPage.svelte). An answer that lands while another repository is shown is said nowhere but counts; a days value the page refuses counts as an attempt."
 outcome-why: "A late refusal of an older save stayed under the row after the newest save had gone through, so nobody could tell whether the choice was saved."
 outcome-resolves: "DoD 1 and 3 by browser tests for the four answer orders, the typed-value case, the two repository-switch cases, each red without the change; DoD 2 by npm test, rebuilt dist and the release note (focused settings tests in both browsers, full e2e in the testing lane)."
-review-summary: "none"
+review-summary: "Every save of a settings row gets a number, counted per repository and row. Only an answer newer than the last one counted may set the red text under the row or the word Saved, so a late answer to an older save says nothing. A days value the page itself refuses counts as an attempt too. New since the last review: an answer that arrives while another repository is shown is still told nowhere, but it now counts, so an older answer cannot speak after it. Whole ticket judged at ece19097, not only the delta."
 round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: "none to remove in ece19097. Left: told is raised in write() beside tell(), because tell() would also clear the error of the repository shown; the answer helper of the new browser test repeats four lines of the test above it, too little to share."
+review-gaps: |-
+  note: limit: an answer that arrives while another repository is shown is told nowhere, a refusal included; back on the row, the select shows what is saved
+  note: elsewhere: SettingsPage.svelte:78,89 - Saved is one line for the whole page and a newer refusal does not take it back, so both can stand together; there before this change
+  note: elsewhere: SettingsPage.svelte:112 - picks are kept per row, not per repository: a pick answered after a switch can drop the same value still being saved in the other repository, so that select shows the old value until its own answer; by reading, not run; there before this change
 test-verdict: "pass: at ece19097: npm test 478/478; npm run build leaves dist unchanged; go vet clean; go test -race core/web, core/release, internal/cli ok; e2e 137/137 Chromium and 137/137 Firefox, 0 skipped; ticket-commits red on 6e724f62 only. DoD 1-3 verified; 'a save answered while another repository is shown keeps an older refusal out' is red on an adf71c7e build and green here; neighbour (newest refused while the other repo is shown, older save then lands: no 'Saved', no alert), run as a throwaway copy of that test, same: red before, green here. Page only, writes nothing new"
 hunt-verdict: "pass: bughunt done at ece19097, 0 change in round 2, 1 pre-existing from round 1 (note)"
-review-verdict: "send-back: DoD 1 and 3 - the refusal of an older save appears although the newest save went through, when the newest was answered while another repository was shown"
-review-round: 2
+review-verdict: "accept: all three definition-of-done items hold, the blocker of the last review is closed, no new defect found"
+review-round: 3
 review-verdict-gaps: |-
-  blocker: DoD 1 and 3 - an older refusal still appears after the newest save went through, when that newest answer arrived while another repository was shown (SettingsPage.svelte write(), the early return on !answer leaves told[k] behind); reproduced in a browser at adf71c7e
-  note: elsewhere: SettingsPage.svelte - Saved is one line for the whole page and is not taken back when a newer save is refused, so both can stand together; there before this change
+  note: limit: an answer that arrives while another repository is shown is told nowhere, a refusal included; back on the row, the select shows what is saved
+  note: elsewhere: SettingsPage.svelte:78,89 - Saved is one line for the whole page and a newer refusal does not take it back, so both can stand together; there before this change
+  note: elsewhere: SettingsPage.svelte:112 - picks are kept per row, not per repository: a pick answered after a switch can drop the same value still being saved in the other repository, so that select shows the old value until its own answer; by reading, not run; there before this change
 review-check: |-
   1. Run jaira web and open Settings.
-  2. Change Notes language twice, quickly. The second choice stays, Saved is shown at the top, and no red text stands under the row.
-  The order of late answers cannot be produced by hand; the browser tests 'the newest answered save speaks for its row' cover it.
+  2. Under Notes language, pick one value and at once another. The second one stays, Saved stands at the top, no red text stands under the row.
+  3. In Logbook on the board, type abc and press Enter. Red text appears under the row: A number of days, 0 to 9999.
+  4. Type a valid number, for example 14, and press Save. The red text is gone and Saved stands at the top.
+  5. Put both values back as they were.
+  Late answers in the wrong order, also with a change of repository in between, cannot be produced by hand. The browser tests cover them: "the newest answered save speaks for its row" and "a save answered while another repository is shown keeps an older refusal out" in core/web/ui/e2e/move.e2e.ts.
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
