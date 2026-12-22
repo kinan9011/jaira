@@ -22,10 +22,10 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:55:59Z
+updated-at: 2026-12-22T11:52:46Z
 updated-by: Kinan
-claimed-by: DZQ75T-2364014
-claimed-at: 2026-12-22T10:29:11Z
+claimed-by: DZQ75T-3102500
+claimed-at: 2026-12-22T11:52:46Z
 outcome-what: "A typed 'jaira fetch' now sends what waits (Syncer.SendWaiting, one flush after the command), reports merged and held tickets, and says on stderr when the remote was not reached; texts that tell a person to send name 'jaira fetch'."
 outcome-why: "fetch never flushed because flushRefs only runs when the process queued something, although the reject refusal told people to run it."
 outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before (queued note not sent, reject refused again, no lines), green after; background fetch unchanged; exit code unchanged. Checked: concurrency (same single flush as any writing command), error paths (flush error returns before the unreached line; offline covered), input (milestone entries count in N, as webPush), permissions (none new). gofmt, go vet, go test -race ./... green."
