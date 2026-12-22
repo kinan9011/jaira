@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T16:30:59Z
+updated-at: 2026-12-22T16:31:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:02:03Z
@@ -37,7 +37,7 @@ review-gaps: |-
   note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
   note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
 test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); DoD 1-5 tests run in that suite; 120 release-build runs (15 secret forms with @ and typed %40, market/--json/self upgrade --check, three variables): no user name or password in stdout or stderr; a mirror with a query is shown without it and fetched with ref=; two parallel dod writers 30/30 both land, read-only ticket folder exits 1 with the file unchanged"
-hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
+hunt-verdict: "pass: bughunt done at b2cd356e, 0 findings of its own (market.go ref= edge noted on BGP5QW)"
 review-verdict: "send-back: DoD 2 and 3 - a failed connection of jaira lanes market in a released build shows the user name and part of the password when the user part holds a ?"
 review-round: 1
 review-check: "1. In an empty terminal run: JAIRA_MARKET_API='https://us3r:s3cr@127.0.0.1:1/lanes' jaira lanes market  2. An error names https://127.0.0.1:1/lanes; neither us3r nor s3cr is in it.  3. After the fix, with a released build, run: JAIRA_MARKET_API='https://us3r:12?s3cr@127.0.0.1:1/lanes' jaira lanes market  4. The error says (address not shown); neither us3r nor s3cr is in it. Use this branch's build for all steps."
