@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T10:27:15Z
+updated-at: 2026-12-22T10:27:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1385882
 claimed-at: 2026-12-22T10:12:07Z
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T10:12:07Z
 - [x] After the J4GSJ9 commit. Failing test first, core/refsync/flushrace_test.go TestAWriteMeetingAnotherFlushIsNotStale: three writes in one second, the last restoring the first's value; a git wrapper on PATH holds the third's next CheckFresh right after it read the ref, a second Syncer flushes, then it goes on. Expect no error and the ref holding the restored value. Fails today with 'older than its ref', and still fails with only the J4GSJ9 commit.
 - [x] Failing test, same file, TestAPullMeetingAFlushKeepsTheSentWrite: the same hold inside Syncer.Pull. Expect the file unchanged. Today pull overwrites the just sent write with the state it read before.
 - [x] Test in internal/cli: set goal=g, tags=ui, tags= in one second, flushRefs after each as in production, last one exit 0 and the ref with empty tags. Green on this base (WTHAEG fixed that form); it pins the definition of done. Retry the round if the second turned.
-- [ ] core/gitref/gitref.go: HadAt(sha, content), sharing had(). core/refsync/refsync.go: refTicket also returns the commit it read; isStale and hadBefore take that commit and search its history only, not the ref as it is by now; cache key is id, file digest, commit. Callers: CheckFresh (drop the separate SHA read as lease source, keep its error), refresh, detached, Ahead (the cached hash).
+- [x] core/gitref/gitref.go: HadAt(sha, content), sharing had(). core/refsync/refsync.go: refTicket also returns the commit it read; isStale and hadBefore take that commit and search its history only, not the ref as it is by now; cache key is id, file digest, commit. Callers: CheckFresh (drop the separate SHA read as lease source, keep its error), refresh, detached, Ahead (the cached hash).
 - [ ] Write core/release/notes/R9D7JR.md, one line: '- Trust the exit code of a ticket write made while another jaira process is sending: it no longer exits 3 as older than its ref although it landed, and jaira pull no longer puts the earlier state back into the file.'
 - [ ] go vet and go test ./... in the container, gofmt on the changed files, then commit 2: fix(R9D7JR): code, tests, note and this ticket file
 
