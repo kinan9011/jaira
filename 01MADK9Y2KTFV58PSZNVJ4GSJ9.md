@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:23:53Z
+updated-at: 2026-12-22T12:24:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -163,3 +163,12 @@ Smallest fix, tried: (1) in CheckFresh, !(queued && e.Op == outbox.OpWrite) in p
 Holds: the delete never removes a change this clone has not fetched (refused, 'someone else wrote it first', dropped, the ticket stays). A change already fetched goes with it, as with any delete that has nothing queued. The waiting note goes with the deleted ticket, as with any delete after a note. A delete after a merge leases the merged state. A flush already under way with the old note leaves the newer delete alone.
 For optimize: in core/refsync/nobase_test.go the three 'unchanged' rows of TestFilingAfterAWriteOfUnknownBaseKeepsTheTeammate assert nothing about the outcome, and the whole test is green without 968fdc49. Drop those rows, or assert 'held'.
 E041AR is older: two overlapping Box.Flush calls leave the delete queued on 6517b0ef as well.
+- **2026-12-22 12:24 · Kinan** — J4GSJ9: critique has sent it back for the third time in all (not in a row: round 3 passed). My stop rule says I ask before another round. Nothing else is open: R9D7JR, PPS4GF and MKQ650 wait for the review, and testing, hunt and browser tests are green at 927015b7.
+
+Finding, verbatim: "a write queued after that delete can now overwrite a teammate's change": a file hand-edited with another updated-by, then a note; a teammate's change of the same second is fetched; the ticket is deleted and its file comes back by git checkout; then set and send: the teammate's text is gone from the remote. New since 968fdc49; without the note the same loss is there on 6517b0ef too.
+
+Which kind of loop: it converges. The findings get rarer in use and smaller (one line, one line, two conditions), but each came from the repair before it, all at one spot: which lease a queued entry takes over from the one it replaces.
+
+Yes or no:
+1. (Recommended) Yes, one more round: two conditions (CheckFresh treats a queued delete as 'no write waiting'; a ticket write that replaces a delete keeps its own lease). Already tried: 12 variants, the 57-case sweep, core/refsync, core/outbox and core/edit green. With it a table test over every pair of queued entry and new entry, so the spot is closed as a whole. If critique finds something there again, I stop for good.
+2. No: accept it as a known limit, note it for signoff, go on to the review.
