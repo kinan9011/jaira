@@ -1,7 +1,7 @@
 ---
 id: 01MADABG882W8ZPV9G7W7QZGSR
 title: Web board stays on Loading after a broken repo is fixed
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 goal: "The selected repo shows its board again once it can be opened, without pressing r"
@@ -17,14 +17,14 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:44:38Z
+updated-at: 2026-12-22T07:44:40Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:43Z
-outcome-what: "live.ts: flag 'recheck' set by repos events, changes of the shown repo, r and every stream open; loadRepos and a failed loadBoard read the board once more when it is set; tests, release note, dist rebuilt"
+outcome-what: "live.ts: flag 'recheck' set by repos events, changes of the shown repo, r, every stream open and a broken list entry of the shown repo; loadRepos and a failed loadBoard read the board once more when it is set; tests, release note, dist rebuilt"
 outcome-why: "The board read decided on a repo list older than the event, so a repaired repo stayed on Loading with the old error"
-outcome-resolves: "DoD 1-4 each covered by node tests in live.test.ts. Checked: concurrency (events during an in-flight board or list read), errors (500, 404 loop bounded: 404's own list reread does not set the flag), no new input or permissions. npm test 442/442, npm run build ok"
+outcome-resolves: "DoD 1-5 each covered by node tests in live.test.ts. Checked: concurrency (events and repo selection during an in-flight board or list read), errors (500, 404 loop bounded: 404's own list reread does not set the flag; the info.error branch sends no request), no new input or permissions. npm test 449/449, npm run build ok"
 review-summary: "core/web/ui/src/shared/lib/live.ts:165 loadBoard returns early on info.error without setting recheck, and live.ts:170 clears recheck for a read of the repo shown before; so a broken repo selected while a newer /api/repos answer is in flight stays on Loading with the old error once that answer says it is repaired. Set 'recheck = true' in the info.error branch: nothing was read, the decision rests on the list alone"
 round: 2
 back-from: critique
