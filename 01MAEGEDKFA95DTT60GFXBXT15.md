@@ -1,7 +1,7 @@
 ---
 id: 01MAEGEDKFA95DTT60GFXBXT15
 title: "Web Settings: the logbook-days error stays although the value is valid again"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,10 +19,13 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T15:13:38Z
+updated-at: 2026-12-22T15:13:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
+outcome-what: "Web Settings: typing a valid number of days clears the error and aria-invalid under the field (typeDays in SettingsPage.svelte), checked with parseDays, the same check Save uses."
+outcome-why: "The error stayed under a valid value, and Save was disabled when the value equalled the saved one, so nothing could clear it."
+outcome-resolves: "DoD 1 and 3 by the browser test 'a valid number of days ends the error under it' (red on bd43c45c); DoD 2 after the full e2e run."
 ---
 
 # Web Settings: the logbook-days error stays although the value is valid again
