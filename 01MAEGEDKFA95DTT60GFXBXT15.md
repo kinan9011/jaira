@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T15:46:36Z
+updated-at: 2026-12-22T15:59:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -30,6 +30,7 @@ review-summary: |-
   No blocker. typeDays uses parseDays, the check Save uses, so there is no second rule.
   note: core/web/ui/src/pages/settings/ui/SettingsPage.svelte typeDays(): a refusal of 5 that arrives after a valid 6 was typed still shows under 6 until the next key press. Right as it is: hiding it would hide a failed save.
 review-gaps: none
+test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-3 verified by 'a valid number of days ends the error under it' in both browsers; browser-only change, exercised through the e2e suites on the head binary, no separate manual run"
 ---
 
 # Web Settings: the logbook-days error stays although the value is valid again
