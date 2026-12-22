@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:22:15Z
+updated-at: 2026-12-22T08:22:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1066765
 claimed-at: 2026-12-22T08:19:09Z
@@ -92,3 +92,4 @@ Unknown milestone: 404 on every route (add, remove, a mixed add which writes not
 Rename and goal in one edit with a broken queue: both stay in the file, push_error is there.
 Let stand, not blocking: (1) saving the same change again before the next fetch writes nothing and answers 200 without push_error; the message tells the person to wait for the fetch. (2) core/web/ui/src/features/edit-ticket/model/notices.ts:5 clears every notice of the repository after any clean write, on the reasoning that a push sends everything; that is not true for an unqueued milestone, so its message can go while the change is still unsent. The person has been shown it once.
 - **2026-12-22 08:22 · Kinan** — bughunt: change: blocker: core/web/ui/src/features/edit-ticket/model/notices.ts:7 - class: the 'could not be queued' warning is treated like a failed push and cleared by any later success, although nothing sends that write later; example: a milestone add on ticket A cannot be queued, the next successful write of any ticket in the repo (no push_error) deletes A's notice before the person has redone the add. Second place: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:92 (file of feat/cf12t1) replaces its notice on the next roadmap write, e.g. Next colour. notices.ts is older code (cleared by design for push failures); the input reaching it is new with this ticket; read.
+- **2026-12-22 08:22 · Kinan** — bughunt: change: blocker: core/milestone/write.go:183 - class: a write of several milestone files reports only the first one that could not be queued; also saveAll (write.go:447, unplace with successors); example: POST tickets/{id}/milestones {"add":["renamed","other"]} with a broken queue answers push_error naming only "renamed"; after fixing the queue and one fetch both adds are gone, and the message never named "other". Unclear mark: the first-error rule (56b37844) and the loss are older, the message that under-reports is new (internal/cli/web_roadmap.go:48). Reach is narrow: the page sends one name per click, only an API caller sends several. ran: scratch test on a copy, go test ./internal/cli -run TestHuntUnqueued
