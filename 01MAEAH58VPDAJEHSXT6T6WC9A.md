@@ -1,0 +1,43 @@
+---
+id: 01MAEAH58VPDAJEHSXT6T6WC9A
+title: "Web: a ticket write that was saved answers 500 when its ref cannot be queued"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The page says a ticket write is saved when it is saved, and says beside it that teammates do not have it."
+context: |-
+  A ticket write in the web board can look refused although it is saved.
+  The ticket file is written, then queueing it for the remote fails, and the answer is 500 'ticket: the write was not recorded for the remote'. Pressing the button again adds the note a second time.
+  Where: webErr in internal/cli/web_write.go has no case for ticket.ErrNotRecorded, so it falls through to 500. The comment at ErrNotRecorded (core/ticket/store.go) says the write must be reported as done.
+  Reproduced on 2026-12-22 on 9c6cc3f4 while working TQ4YRM: a directory at <outbox>/tickets/<id>.json makes the queueing fail, then POST /tickets/{id}/notes answers 500. That the note is in the file follows from reading Store.Mutate (it records after the write); the file was not read in that run.
+  Older than TQ4YRM. TQ4YRM fixes the same moment for milestones by answering 200 with push_error; use its helper.
+definition-of-done: "A ticket write that is saved but not queued answers 200 with the ticket and push_error, for every write in internal/cli/web_write.go and for single and bulk moves; a Go test makes the queueing fail"
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MADCS4JCQQG3SES03NTQ4YRM
+commits: []
+created-at: 2026-12-22T07:30:23Z
+updated-at: 2026-12-22T07:30:23Z
+---
+
+# Web: a ticket write that was saved answers 500 when its ref cannot be queued
+
+## Definition of Done
+
+- [ ] A ticket write that is saved but not queued answers 200 with the ticket and push_error, for every write in internal/cli/web_write.go and for single and bulk moves; a Go test makes the queueing fail
+- [ ] It is checked by a run whether the change reaches a second clone later, and the message says what to do if it does not
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
