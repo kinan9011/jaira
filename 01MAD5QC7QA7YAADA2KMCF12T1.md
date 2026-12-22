@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:33:38Z
+updated-at: 2026-12-22T07:38:48Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T07:25:42Z
 
 ## Definition of Done
 
-- [ ] a PATCH answer for a repo other than the one shown is dropped; test in core/web/ui settings model
+- [x] a PATCH answer for a repo other than the one shown is dropped; test in core/web/ui settings model
+  proof: test 'a PATCH answer for a repo other than the one shown is dropped' (core/web/ui/src/features/edit-settings/model/settings.test.ts); e2e 'a settings answer of a repo left behind is dropped'
 - [ ] an older PATCH answer arriving after a newer one is dropped; test
 - [ ] saving one row keeps unsaved values of other rows (logbook days, default-board ticks); test
 - [ ] npm test and go test ./... -race green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
