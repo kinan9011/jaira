@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T09:35:33Z
+updated-at: 2026-12-22T09:35:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3394099
 claimed-at: 2026-12-22T09:35:28Z
@@ -28,8 +28,8 @@ outcome-why: "A warning that a change was not queued vanished at the next write 
 outcome-resolves: "DoD 5: notices.test.ts and the e2e case in move.e2e.ts; Go tables check not_queued. Checked: concurrency (warnings keyed per repo, ticket and milestone, writes of a ticket run in line), error paths (refused write leaves warnings alone), input (not_queued absent, alone, joined), permissions unchanged."
 review-summary: "none"
 review-gaps: "Pickers.svelte milestone() repeated what post already does: folded into post, which now takes the milestone. Left: pushFailure (tied to the '; ' join in core/web/write.go, but keeps each text shown once), and the pushError join, both needed. No dead code. dist rebuilt."
-test-verdict: "pass: at 84beab9c go vet and go test -race -count=1 RC=0 (42 ok), npm test 449/449, dist rebuilt identical, e2e 56/56 Chromium and Firefox; DoD 1-4 checked; real jaira web with queue broken: add, remove, create, edit, connect, colour, unplace answer 200 + push_error, 404/409 unchanged, after repair + fetch the change is gone and making it again reaches the second clone, a new milestone arrives without repeat; parallel healthy writes both land; parallel unqueued removes can undo one (older catch-up, noted)"
-hunt-verdict: "pass: bughunt done at 84beab9c, 2 marked change (accepted limit; API-only under-report; both noted, neither a blocker), 1 pre-existing (note for the person)"
+test-verdict: "pass: 87684229: vet, go test -race all packages RC=0, npm test 451/451, dist identical, e2e 56/56 Chromium and Firefox; DoD 1-5 verified; real browser on a broken queue: two warnings name both milestones, survive writes elsewhere, Dismiss removes them, a redo after repair and fetch ends one, push-only notice as before, no text twice; parallel writes: each answer keeps its own warning"
+hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (no-op milestone write clears the warning; note for review), 0 pre-existing"
 review-verdict: "accept: all four criteria hold in the code, in go test -race and on a running jaira web; no blocker. The warning can disappear before the person acts on it, that is the note to read first"
 review-round: 1
 review-check: |-
