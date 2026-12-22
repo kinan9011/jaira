@@ -20,14 +20,14 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T13:53:26Z
+updated-at: 2026-12-22T13:59:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:58Z
 outcome-what: "The three server selects keep the pick in state while its save is out, so after a refusal Svelte sets the select back to the saved value."
 outcome-why: "value={s.x} was the same string before and after a refusal, so the refused value stayed selected."
 outcome-resolves: "Refused picks go back with the error under the row; a newer pick survives an older refusal; a lost answer shows what was saved. Checked: concurrency (two picks of one row), error paths (refusal, lost answer), unusual input (repo switch clears picks), permissions (no change)."
-review-summary: none
+review-summary: "The page now keeps the value picked in a select only while its save is out, and drops it when the answer comes. The select then shows what the server holds: the new value after a save, the old one after a refusal, with the message under the row. This covers Agents per ticket, Chat model and Notes language. When two picks of one row overlap, the refusal of the older one does not take the newer pick away. When the answer is lost, the page reads the settings again and shows what was really saved."
 review-gaps: "none to cut (read at 076ea98a). Considered and left: picks beside days and ticks, because a pick ends with its own save while those stay until saved; the event cast in pick() in SettingsPage.svelte, which could take the value instead, is not worth a round."
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-3 verified (e2e refused-row and older-refusal tests). Real refusal (unwritable home) puts the select back and shows the error; two servers saving different settings at once, 30 rounds, no write lost. The change writes nothing itself."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
