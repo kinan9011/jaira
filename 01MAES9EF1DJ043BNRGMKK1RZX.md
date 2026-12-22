@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:40:33Z
+updated-at: 2026-12-22T15:40:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -64,3 +64,4 @@ JSON on stderr: one line per milestone, as reportTwins and reportConflicts do, s
 It can: recordOnly prints Name and Err of the one *RecordError it finds. If Err also tells of the later milestones, all readers name them at once, the command too. It reads: milestone "a" was written here but could not be queued for the remote: <cause>; nor could milestone "b": <cause>.
 Cost: --json on stderr stays one line whose milestone is the removed one; the others stand in error as text. A small terminal window may cut a very long message at its end.
 Still true from the first note: the web page already names every one and gets only a test; Migrate and publishUnsent keep the first failure and are left.
+- **2026-12-22 15:40 · Kinan** — Old code fails the core and command tests (only the first name); the web test passes there too, the page already named all three. DoD 2 and plan step 6 wait for the full suite, run after the coordinator merges the base. Migrate and refsync's milestone catch-up still report only the first of several: older, not this ticket, loses no data beyond what the next fetch already warns of here.
