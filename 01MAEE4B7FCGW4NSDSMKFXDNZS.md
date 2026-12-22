@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T13:59:35Z
+updated-at: 2026-12-22T13:59:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
@@ -99,3 +99,4 @@ The other settings rows send one value each and undo nothing, so they get no ver
 - **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 1 finding (0 change, 1 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/web/config.go internal/cli/web_config.go core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/features/edit-settings/model/types.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: core/web/config.go internal/cli/web_config.go core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/features/edit-settings/model/types.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/web/config.go internal/cli/web_config.go core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/features/edit-settings/model/types.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
+- **2026-12-22 13:59 · Kinan** — review: done at ebb050a7
