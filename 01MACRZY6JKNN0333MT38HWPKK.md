@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:39:10Z
+updated-at: 2026-12-22T07:39:13Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -30,7 +30,8 @@ claimed-at: 2026-12-22T07:25:48Z
 
 ## Definition of Done
 
-- [ ] ?ticket= with a lowercase handle or a unique id prefix highlights the card, matched as the server resolves it, with a test
+- [x] ?ticket= with a lowercase handle or a unique id prefix highlights the card, matched as the server resolves it, with a test
+  proof: handle.test.ts 'a lowercase handle or an id prefix opens the card the panel was answered with'; e2e 'a lowercase handle or an id prefix in the address highlights the card...'
 - [ ] #/?board=<name> without a repository keeps the board choice or shows a notice, never drops it silently; live.test.ts updated
 - [ ] z/c/b do nothing while focus is inside the ticket panel, with a test
 - [ ] an ambiguous or unknown ?ticket= highlights no card; j and k step from the ticket a lowercase handle or id prefix opened
