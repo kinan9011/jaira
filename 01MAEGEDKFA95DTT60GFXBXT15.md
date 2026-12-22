@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T15:13:33Z
+updated-at: 2026-12-22T15:13:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T14:42:01Z
 
 ## Definition of Done
 
-- [ ] typing a valid value into logbook days clears its error and aria-invalid; browser test
+- [x] typing a valid value into logbook days clears its error and aria-invalid; browser test
+  proof: core/web/ui/e2e/move.e2e.ts 'a valid number of days ends the error under it'; SettingsPage.svelte typeDays()
 - [ ] npm test and npm run e2e green; dist rebuilt; release note line added
 - [ ] an invalid value typed after the error keeps it (0 to 9999, whole days: empty, abc, -1, 1.5, 10000 stay invalid; 0, 9999 and ' 7 ' are valid)
 
