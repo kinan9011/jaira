@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:57:37Z
+updated-at: 2026-12-22T07:58:18Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-515273
@@ -92,3 +92,4 @@ Let stand: the flag itself. Reading the list first and then always the board wou
 - **2026-12-22 07:48 · Kinan** — hunt report: 0 findings (0 change) | modules read whole: live.ts and its test, plus what each change touches; not read as a diff. Not run: unit, Go and e2e suites (asked not to); no browser. A vite build into a scratch dir matches the committed dist; minified bundles not read by eye; deleted old bundle names are listed but no longer exist. A 20000-seed fuzz of createLive (break, repair, stream drop, pause, repo switch) converged every time; it did not cover named boards or board reads failing on a healthy repo.
 - **2026-12-22 07:48 · Kinan** — bughunt: done at ec8db063 - 0 findings in 6 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7QZGSR.md core/web/ui/dist/assets/index-BT_yyeZe.js core/web/ui/dist/assets/index-By5GPfan.js core/web/ui/dist/index.html core/web/ui/src/shared/lib/live.test.ts core/web/ui/src/shared/lib/live.ts
 - **2026-12-22 07:57 · Kinan** — review: done at ec8db063
+- **2026-12-22 07:58 · Kinan** — report: a repaired repo shows its board again by itself; one round back from critique (broken repo selected while a newer list was in flight), fixed in ec8db063 | signoff, context 134k of 1000k, cache warm 60 min after the last answer | nothing open
