@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:58:34Z
+updated-at: 2026-12-22T09:58:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -84,3 +84,4 @@ Nothing else to remove. Left alone: createFrom and setExtras are gone with no ca
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: internal/tui/followup.go:86 - If the new ticket file is written but the step after it fails (recording it for the remote, or working out whether it is ready), the draft does not learn that the ticket exists. ctrl+s then creates a second copy. Ran a temporary test with the first record failing: 1 ticket after the failed save, 2 after the retry.
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: internal/tui/followup.go:264 - In the two-pane view after a follow-up is saved, pressing e starts editing but the editor is not drawn: the right pane still shows the ticket, so the person types and saves without seeing anything. Affects terminals wide and tall enough for two panes. Ran a temporary test at 140x40: editing was on, no editor and no typed text on screen.
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: internal/tui/edit.go:90 - When ctrl+s on an existing ticket is refused, no message appears and the typed value is lost: the view switches straight back to the ticket and covers the message. Example: mode set to 'conversatonal', or a title emptied. With tab instead of ctrl+s the message shows but the typed value is still gone. Ran a temporary test: message held but not shown.
+- **2026-12-22 09:58 · Kinan** — hunt report: 4 findings, 1 brought in by this branch, noted above | read whole: internal/tui/followup.go, internal/tui/signoff.go; edit.go, modal.go, model.go and view.go read around the save, message and drawing paths | not checked: model.go, view.go and modal.go were not read whole
