@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:35:56Z
+updated-at: 2026-12-22T10:35:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-2364014
 claimed-at: 2026-12-22T10:29:11Z
@@ -40,7 +40,8 @@ claimed-at: 2026-12-22T10:29:11Z
   proof: TestBackgroundFetchSendsNoTicket (internal/cli/fetchsend_test.go)
 - [x] A typed fetch reports a merged and a held ticket on stderr in the words every other command uses (Report.TicketLine), once per run; shown by a test
   proof: TestTypedFetchReportsAMergeAndAHeldTicket (internal/cli/fetchsend_test.go)
-- [ ] Every text that tells a person to send a waiting write names a command that sends it: Syncer.Reject, Syncer.Release, the unsent and epic lines in internal/cli/refs.go, README.md, docs/COMMANDS.md and the help of 'jaira fetch'
+- [x] Every text that tells a person to send a waiting write names a command that sends it: Syncer.Reject, Syncer.Release, the unsent and epic lines in internal/cli/refs.go, README.md, docs/COMMANDS.md and the help of 'jaira fetch'
+  proof: refsync.go Release, refs.go unsent/epic lines, README.md, docs/COMMANDS.md, fetch help; Reject unchanged and true
 - [ ] A typed fetch that cannot reach the remote while a write waits says on stderr that the remote was not reached and how many changes wait; shown by a test
 
 ## Options
