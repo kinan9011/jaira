@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:30:09Z
+updated-at: 2026-12-22T15:30:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:12Z
@@ -77,3 +77,4 @@ Why the value is not shown: the variable name is enough to find it, and an addre
 - **2026-12-22 15:07 · Kinan** — critique at 5963c6c7: no finding. One rule (trusted) decides both use and refusal, the reasons are fixed texts, only self.go and market.go print them.
 - **2026-12-22 15:10 · Kinan** — dispatcher: waits in testing on purpose. The BGP5QW fix changes the market client these tests use, so testing and the hunt run once, for the whole branch, after all six tickets are built.
 - **2026-12-22 15:30 · Kinan** — dispatcher: back to in-progress, TestRepositoryIsClean in internal/wintrap is red: internal/cli/override_warning_test.go:41 joins a path with a literal '/'. Use filepath.Join. Check the rest of that file (NWV399 added to it) the same way.
+- **2026-12-22 15:30 · Kinan** — dispatcher: correction, override_warning_test.go:41 is a URL path (r.URL.Path), not a file path. filepath.Join would be wrong on Windows; the scan's exemption '//wintrap:ok <reason>' or package path is the fix.
