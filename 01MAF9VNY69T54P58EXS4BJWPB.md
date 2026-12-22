@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:55:10Z
+updated-at: 2026-12-22T16:55:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-22T16:42:09Z
 
 ## Definition of Done
 
-- [ ] When the server answers that the form's ticket no longer exists (404), the form says that the ticket was deleted elsewhere, keeps the typed text visible and offers a Discard button
+- [x] When the server answers that the form's ticket no longer exists (404), the form says that the ticket was deleted elsewhere, keeps the typed text visible and offers a Discard button
+  proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'a deleted ticket: the form says so, keeps the text, and Discard frees the next one'; core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...' (Chromium 142/0, Firefox 142/0)
 - [ ] Discard drops the form, and the next new ticket is created without a reload; nothing brings the deleted ticket back
 - [ ] Any other failure (no connection, 409, 500) behaves as before: no Discard button, the typed text stays and a retry saves it
 - [ ] Unit tests cover the 404, the Discard and the other failures; a browser test plays the whole case (conflict, deletion elsewhere, Discard, new ticket) in Chromium and Firefox
