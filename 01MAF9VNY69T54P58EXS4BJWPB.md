@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:42:11Z
+updated-at: 2026-12-22T16:42:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -72,3 +72,4 @@ claimed-at: 2026-12-22T16:42:09Z
 - **2026-12-22 16:41 · Kinan** — Checked against a running 'jaira web' (67d65bde), what answers 404: a deleted ticket: read and every write 404. A ticket filed away elsewhere: read 200, every write 404 (reads look in the archive and logbook, writes do not). A repository the server does not know: read 404, 'no repository ...'. A missing definition-of-done line: 409, not 404. So only the read's 404 decides, and an unknown repository is told apart by GET /api/repos, not by the English error text. No Go change needed.
 Rejected: carrying the status on the errors save() and part() throw; left() and saveDraft() would both have to judge it, and could not tell a write's 404 from a read's. Rejected: awaiting discard before closing the panel; it could close a ticket opened meanwhile.
 Left out on purpose, for the teamlead: a ticket filed away elsewhere while its form holds unsaved text still blocks the next new ticket until 'jaira restore'. The ticket is not deleted, so this ticket's Discard does not apply. Derived from the answers above, not played in a browser.
+- **2026-12-22 16:42 · Kinan** — decision (teamlead 2026-12-22): take the filed-away case in. A ticket filed away, archived or rejected elsewhere while its form holds unsaved text is the same dead end. Same Discard button; the message says that the ticket is off the board (filed away, archived or rejected), not deleted. First play it in a browser to see which answer the page gets. Condition: the page can tell this case from the existing server answers, without a Go change, and a conflict, a 500 or a lost connection still shows no Discard. If it cannot be told apart, stop there and leave it as a note: limit, with the answer seen.
