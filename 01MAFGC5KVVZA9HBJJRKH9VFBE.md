@@ -1,7 +1,7 @@
 ---
 id: 01MAFGC5KVVZA9HBJJRKH9VFBE
 title: "Web board: a click outside a picker or search popup does not close it"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,16 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 311b9b4f26d08301d15af64aab8dfc6343e253bb
+  - e8bb4ea179e95f47c92fdff3d802315dc2a3d0d8
+  - 30c85665bdfd7f53b9a8f2e7101507177c59fa9c
+  - d9641a9794b4a48abb4fa0a1c55006719f13bc5b
+  - 0e23c208e99a7cb4932a067f696c0496298f4cf8
+  - cd78f524b710c8a4ef2ef48f3f42e6f030e41ab7
+  - d83f00bb4d1e6e7aec5b19addeb649fd7743afd7
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T20:32:34Z
+updated-at: 2026-12-22T20:32:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
