@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:13:55Z
+updated-at: 2026-12-22T10:13:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -41,7 +41,7 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
 
 ## Definition of Done
 
-- [ ] After a failed second write, a changed title, goal, context or body is on the ticket after the next save, or the draft stays open and says what was not written; test that makes setExtras fail once
+- [ ] After a failed save of a follow-up nothing the person typed is lost without a word: every field is on the ticket after the next save, or the draft stays open and says what was not written; test that makes the save fail once
   proof: internal/tui/followup_retry_test.go TestFollowUpRetryWritesWhatTheDraftHoldsNow
 - [x] after a failed save, closing the message leads back to the draft in the editor, with everything typed still there; driven by real key presses in the test
   proof: followup_retry_test.go failedSave presses esc and lands in the editor with the typed goal
@@ -97,3 +97,9 @@ Nothing else to remove. Left alone: createFrom and setExtras are gone with no ca
 - **2026-12-22 10:11 · Kinan** — bughunt: done at 26ee752b - 2 findings (2 change, 0 pre-existing) in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/signoff.go
 - **2026-12-22 10:13 · Kinan** — Question to the teamlead, 2026-12-22, after the second hunt: 1. write a follow-up in one write (question, mode and waiting-on go into edit.Spec) and fix XKW1VW with it (recommended); 2. one write only, XKW1VW stays a follow-up; 3. keep the retry merge and fix the two cases found. Reason: the merge cannot know whose value it finds on the ticket.
 - **2026-12-22 10:13 · Kinan** — Teamlead decision, 2026-12-22: a follow-up is written in one write. question, mode and waiting-on go into edit.Spec, the second write, its retry and the remembering of values (writeRest, noteLeft, base, left) go away. Reason: two hunt rounds found that a retry must guess whether a value on the ticket came from the failed write or from another session, and it guesses wrong. With one write there is nothing to guess. XKW1VW (create fails after the file is written) is fixed beside it as its own ticket on this branch, with its own commit and release note. Items 4, 5 and 6 described the retry and are replaced.
+- **2026-12-22 10:13 · Kinan** — critique: two findings, the same two the bug hunt noted at 10:11. 1. internal/tui/followup.go:251 records what a write left only when it failed. When the write works but the reload after it fails, the draft stays open and a field emptied again is not written: the old text stays and the draft closes as saved (definition-of-done item 5). 2. internal/tui/followup.go:268 noteLeft takes any difference as its own, so text another session writes during a failing save is later overwritten (item 4). Instead: drop left and noteLeft and keep only base. After every edit.Set, worked or failed, read the ticket back and set base to the draft value for each field that now holds it. Write a field when it differs from the ticket and from base.
+Why this shape: base is then the last state both sides knew, so 'the person changed it' always means changed since the last text that reached the ticket. One remembered value per field is enough.
+Details: compare the read-back text in the form edit.Set stores it (an assignee under the jaira name, a line break in title, assignee and tier as a space), but keep the draft's own text in base. When the ticket cannot be read back, leave base alone, so nothing typed counts as saved.
+What it means where another session writes after our text had reached the file: a field the person did not touch since keeps the other text; a field the person changed or emptied since takes the person's text (item 6).
+Tried on 2026-12-22 in a copy outside the worktree: 88 combinations over all eight fields (reached the file or not, another session wrote or not, draft unchanged, changed or put back), both failing cases above and all existing follow-up tests pass with it. With the code of 26ee752b both cases fail.
+Tests to add: write works and the reload fails (.jaira/tags is a folder for one save), then the question is emptied; another session writes during the failing save, then the field is put back; our text reached the file, another session changes it, ctrl+s without a further change.
