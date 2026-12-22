@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T12:26:18Z
+updated-at: 2026-12-22T12:26:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -43,7 +43,7 @@ back-count: 1
 - [x] npm test and npm run e2e green; dist rebuilt; release note line added
   proof: npm test 471/471, e2e 103/103 Chromium and Firefox; dist rebuilt; core/release/notes/YGCASV.md
 - [x] the refusal on the page stays when another write succeeds meanwhile, until it is dismissed, the same change is sent again or another repo is shown; it never appears in a dialog opened since; browser test
-  proof: core/web/ui/e2e/move.e2e.ts: 'a refusal on the page outlives another write and goes when the change is sent again', 'a late refusal leaves the dialog opened after coming back as it is'; repo switch: untouched() reads .mark
+  proof: e2e: 'a refusal on the page outlives another write ...', 'a refused change sent again after a rename ends its line'
 - [x] a refusal whose dialog is still open shows in that dialog only, as before; browser test
   proof: core/web/ui/e2e/move.e2e.ts: 'a create|edit|connect|remove refused with its dialog open is told in the dialog only'
 
