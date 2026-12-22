@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:21:39Z
+updated-at: 2026-12-22T23:21:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T23:00:27Z
 
 ## Definition of Done
 
-- [ ] The web board has no New ticket control (header, lane +, title box, draft form); n and the header button open the New epic form; features/create-ticket is deleted and core/web/ui/dist rebuilt
+- [x] The web board has no New ticket control (header, lane +, title box, draft form); n and the header button open the New epic form; features/create-ticket is deleted and core/web/ui/dist rebuilt
+  proof: core/web/ui/e2e/move.e2e.ts 'a person creates an epic, not a ticket'; features/create-ticket deleted, dist rebuilt
 - [ ] POST /api/repos/{repo}/tickets without follows answers 400 and writes no file; with follows it still creates the ticket (Go test)
 - [ ] Creating an epic on a board without a remote shows a message that names jaira share (Go test)
 - [ ] jaira-teamlead SKILL.md lists epics when reading the board and describes proposing and creating tickets for an epic with none
