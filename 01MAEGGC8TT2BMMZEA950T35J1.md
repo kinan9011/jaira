@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T14:51:10Z
+updated-at: 2026-12-22T14:51:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:32Z
@@ -58,3 +58,8 @@ claimed-at: 2026-12-22T14:42:32Z
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
 - **2026-12-22 14:48 · Kinan** — teamlead 2026-12-22: scope frozen. No change in internal/tui (a test there broken by a shared function may be adapted); a ticket that needs one stops with a question to the teamlead. Defects older than this branch: file only data loss or a security fault. Any other: one line in the review notes.
+- **2026-12-22 14:51 · Kinan** — The fix is in core/ticket only. web_panel.go is right as it is: StripNotes takes the note out, and what is left, 'proof: real', is then the proof the parser found too. The two only disagreed because the parser took the note's line.
+noteStart and not noteHead: Notes() splits with noteStart, so a hand-written dated entry counts as a note there and has to here.
+The line is matched untrimmed: an indented dated line is no note for Notes() either.
+No change in internal/tui: view.go gets both through StripChecklistSections.
+Seen and left alone, older: SetItemProof looks only at the line right below the item, the parser takes the last proof line. With text between item and proof, jaira dod --proof writes a line that the older one below it then hides.
