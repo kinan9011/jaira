@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:29:37Z
+updated-at: 2026-12-22T15:29:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:13Z
@@ -43,7 +43,7 @@ review-gaps: |-
   note: elsewhere: SBS7R9 - a long line at the bottom of the terminal board can run two characters past the edge
   note: done: the fix-now line above is settled by fa0d8548: the text and the release note say to note reason and kind, and name --kind obsolete and --duplicate-of <id>. Checked by critique and optimize; nothing to cut
 test-verdict: "pass: at fa0d8548: core/refsync, internal/cli, internal/tui -race green (go vet and full race suite reported green by the worker), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; by hand: held tickets rejected as duplicate and as obsolete, ours and theirs, commands as printed exit 0; second clone has the chosen goal, the kind, the duplicate target and related"
-hunt-verdict: "pass: bughunt done at 49807f82, 1 change edge accepted (a rejection's kind and duplicate target are lost by the printed commands), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at fa0d8548, 0 findings; the edge of 49807f82 (rejection kind and duplicate target) is fixed"
 review-verdict: "accept: all three definition-of-done items are met; one half sentence goes back once as fix-now together with J4GSJ9"
 review-round: 2
 review-verdict-gaps: |-
