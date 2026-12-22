@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:20:51Z
+updated-at: 2026-12-22T10:27:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -81,7 +81,7 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
 - [-] release note core/release/notes/H7EMA0.md, one line; gofmt, vet, go test -race ./internal/tui/; commit code, note and ticket file together
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
-- [ ] ORDER: one worker does both tickets, H7EMA0 first with its own commit, then XKW1VW with its own commit. Each commit is green by itself
+- [x] ORDER: one worker does both tickets, H7EMA0 first with its own commit, then XKW1VW with its own commit. Each commit is green by itself
 - [ ] failing tests first. core/edit: a Spec with question, mode and waiting-on puts all three on the ticket; a control character in question or waiting-on, or an unknown mode, is refused and no file exists (one table); a Spec without them writes no new line into the file. internal/tui: all nine values are in the bytes of the first Record call and there are exactly two writes, the ticket and its readiness
 - [ ] core/edit/create.go: Spec gets Question, Mode and BlockedReason. Create checks them beside the other texts, before anything is written: CleanText for question and waiting-on (they keep their line breaks), CheckMode for mode, whose returned form is stored. Put them into fields; empty ones are left out of the file as today
 - [ ] internal/tui/followup.go: createOnly passes the three through Spec and loses its own checks. Delete writeRest, noteLeft and the draft's created, base and left
