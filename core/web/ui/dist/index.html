@@ -11,12 +11,12 @@
     <!-- Sets the theme before the first paint: no light flash on a dark reload.
          Same rule as shared/lib/theme.ts; storage may throw (private mode). -->
     <script>
-      (function () {
-        var m = 'system';
-        try { m = localStorage.getItem('jaira-theme') || 'system'; } catch (e) {}
-        var dark = m === 'dark' || (m !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-      })();
+      {
+        const os = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        let saved;
+        try { saved = localStorage['jaira-theme']; } catch {}
+        document.documentElement.setAttribute('data-theme', ['dark', 'light'].includes(saved) ? saved : os);
+      }
     </script>
     <script type="module" crossorigin src="./assets/index-Bwx-OzQU.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CmSKvFS4.css">
