@@ -19,14 +19,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:16:41.001Z
+updated-at: 2026-12-22T20:16:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
 outcome-what: "core/service builds the launchd plist and the Windows task XML from Go data through encoding/xml; index.html states the theme rule of theme.ts in its own words, with a test that holds the two together; sw.js has no listeners; dist rebuilt"
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
-review-summary: "The macOS launchd file and the Windows task file are now filled from Go values and written by Go's XML encoder; before, they were text templates with values pasted in. Content is the same as before: command, port, environment, restart rule, log path. The web, --no-open and --port arguments now stand in one place for all three systems. The script in index.html that sets the theme before the first paint is written anew with the same rule as theme.ts, and a new test runs it against theme.ts. The service worker sw.js lost its two listeners and is now only a comment; the browser still registers and activates it. The built files in dist match the sources."
+review-summary: "none"
 review-gaps: |-
   note: edge: fix-now: no test pins what the rewritten plist and task XML carry beyond command, log path and user: with KeepAlive removed, RunAtLoad or the logon trigger set to false, RestartOnFailure at 0 or ExecutionTimeLimit removed, go test ./core/service still passes; fix: assert these keys in TestPlistRoundTripsHostileStrings and TestTaskXMLQuotesTheCommandLine (core/service/service_test.go)
   note: edge: fix-now: the first-paint test ignores the attribute name (setAttribute: (_, v)), so writing data-thme instead of data-theme in core/web/ui/index.html passes all 496 tests and the light flash comes back; fix: record a value only when the name is data-theme (core/web/ui/src/shared/lib/theme.test.ts)
