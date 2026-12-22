@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:29:36Z
+updated-at: 2026-12-22T15:29:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:43Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-22T14:42:43Z
   proof: same test: Load, LoadBoard, Shared, Installable over x[1], x*, x?; laneFilePaths in core/lane/order.go; no filepath.Glob left outside tests
 - [x] Opening a board in such a folder does not set it up again: its own lane and order files are unchanged after Load; tested
   proof: same test, lane file and order file unchanged after Load, with and without a matching neighbour
-- [ ] Unchanged and tested: a linked lane file and a linked shared folder are read, a folder named x.md is no lane file, a missing folder is no error
+- [x] Unchanged and tested: a linked lane file and a linked shared folder are read, a folder named x.md is no lane file, a missing folder is no error
+  proof: TestLaneFolderLinksFoldersAndAbsence
 
 ## Options
 
