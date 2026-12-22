@@ -20,14 +20,14 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:53:42Z
+updated-at: 2026-12-22T14:00:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
 outcome-what: "The web's ticket writes queue through internal/cli/web_late.go: a queueing failure no longer fails a saved write. Answers name queued IDs, unqueued IDs with their text, and not_queued; the page shows each warning on its ticket, in the new-ticket form and the move dialog, and clears it only for a queued ID, ordered by send."
 outcome-why: "A saved write was answered 500, so pressing again wrote it twice and multi-step writes stopped half way."
 outcome-resolves: "Every ticket write, create included, answers 200 when saved and unqueued; two-clone tests prove the advice; npm test 475/475, e2e 115/115 Chromium and Firefox, go vet and go test -race ./... green. Checked: overlapping writes, refused writes keep their status, no-change writes, a late create failure."
-review-summary: none
+review-summary: "A ticket write from the web board that is saved but cannot be queued for the remote now answers 200 with the ticket, where it answered 500. A recorder used only by the web remembers what each request queued and what it could not, and lets a write of several steps finish: archive, logbook, reject, delete and a lane that files its oldest ticket all complete. The answer carries queued, unqueued and not_queued. The page shows the text beside the saved result in the ticket panel, the new-ticket form and the move dialog until it is dismissed or that ticket is queued. A create that fails in a later step answers 200 with the text too, so nobody makes the ticket twice. The text says what to do, and tests with two clones follow it."
 round: 3
 back-from: testing
 back-by: lane
