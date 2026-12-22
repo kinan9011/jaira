@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T15:46:21Z
+updated-at: 2026-12-22T15:46:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -61,3 +61,4 @@ review-gaps: none
 Order: work this before 739NXS. This ticket touches only the typing side (oninput). 739NXS then changes saveDays() and write(). The two do not touch the same lines.
 core/web/ui/src/shared/lib/shown.ts is not involved: it orders the data of the page, not the messages under the rows.
 - **2026-12-22 15:46 · Kinan** — hunt report: no findings | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
+- **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/XBXT15.md core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
