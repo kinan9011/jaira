@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:05:47Z
+updated-at: 2026-12-22T17:06:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -40,6 +40,14 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: |-
+  Nothing removed, no code changed. No dead code: part() went with its last caller, every new branch in look(), save(), discard() and the 404 path of api.read is reached by a test.
+  Left, too small for a new dist and two browser runs; take them along if this code is opened again:
+  1. draft.svelte.ts:29 spells out /api/repos/<repo>/board by hand; repoApi (shared/api/repo.ts:3) builds the same address. tickets() at line 15 of that file did so before this change.
+  2. draft.test.ts, 'Discard pressed on A does not drop B': the closing mend() has no effect.
+  3. draft.test.ts: 500 and 503 take the same path in the failure loop; one would do. It costs under a millisecond.
+  Looked like duplicates, are not: filed_away on Ticket beside FullTicket (entities/ticket/model/full.ts:81), because the draft model declares only the fields it reads; the 404 re-read in save(), because without it a ticket deleted between read and write needs a second press; the unit and browser tests of the same cases, because only the browser runs api.read in draft.svelte.ts.
+  Checked: draft.test.ts 176/0. Browser tests not run in this lane.
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
