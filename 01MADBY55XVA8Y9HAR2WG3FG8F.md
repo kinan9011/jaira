@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:40:36Z
+updated-at: 2026-12-22T07:40:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956308
 claimed-at: 2026-12-22T07:38:46Z
@@ -34,6 +34,7 @@ claimed-at: 2026-12-22T07:38:46Z
 - [ ] Prose under '## Progress' before the first note, and with no note at all, shows in the web panel
 - [ ] Prose lines inside Plan, Definition of Done and After done show in the web panel beside their items
 - [ ] Notes and checklist items still show once each; a Go test covers each case; the terminal detail view is checked for the same loss
+- [ ] A fresh ticket's panel shows no template placeholder, no empty section and no bare heading, also with CRLF line endings and after steps were added under the placeholder
 - **2026-12-22 07:25 · Kinan** — parent session: orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); branch feat/tq4yrm carries TQ4YRM, G3FG8F, 17AV52 in this order, base origin/feat/web-board 9c6cc3f4
 - **2026-12-22 07:40 · Kinan** — Found by a run (throwaway Go tests over NewBody tickets and the terminal detail view, deleted again).
 Web panel: lost are prose and indented lines under an item in Plan, Definition of Done and After done, and prose under '## Progress' with no note and before the first note. 'rest' held only the Options section each time. Notes and items showed once.
