@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T10:09:52Z
+updated-at: 2026-12-22T10:13:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -34,6 +34,9 @@ claimed-at: 2026-12-22T10:07:56Z
 
 - [ ] A not-queued warning on the roadmap page stays through other successful writes and a second unqueued write of another milestone, until dismissed or that milestone is written and queued; tested
 - [ ] A failed-push notice behaves as before and the not-queued text shows once
+- [ ] the warning belongs to its repo: it is still there after going to the board and back or to another repo and back, also when the answer came after the switch, and never shows on another repo; browser test
+- [ ] of two overlapping writes of one milestone the one sent last decides: a late answer of the older one neither clears nor restores the warning; browser test
+- [ ] npm test and npm run e2e green; dist rebuilt; release note line added
 
 ## Options
 
