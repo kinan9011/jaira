@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:21:44Z
+updated-at: 2026-12-22T23:21:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-22T23:00:27Z
   proof: core/web/ui/e2e/move.e2e.ts 'a person creates an epic, not a ticket'; features/create-ticket deleted, dist rebuilt
 - [x] POST /api/repos/{repo}/tickets without follows answers 400 and writes no file; with follows it still creates the ticket (Go test)
   proof: TestWebCreateNeedsATicketToFollow
-- [ ] Creating an epic on a board without a remote shows a message that names jaira share (Go test)
+- [x] Creating an epic on a board without a remote shows a message that names jaira share (Go test)
+  proof: TestWebHubPicksUpARemoteAddedAndRemovedWhileRunning asserts 'jaira share'
 - [ ] jaira-teamlead SKILL.md lists epics when reading the board and describes proposing and creating tickets for an epic with none
 - [ ] Release note, docs/COMMANDS.md and the web board spec say the same; go test ./... (except a failure that already happens on feat/web-board), npm test and npm run e2e pass
 - [ ] seen by a person: the web board header, lanes and Epics view in a browser, New epic opened with n
