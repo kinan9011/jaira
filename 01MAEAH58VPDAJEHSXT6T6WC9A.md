@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T11:55:09Z
+updated-at: 2026-12-22T12:04:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T10:08:01Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Start after 63W0N2 is committed: it changes the same store.svelte.ts and notices.ts. Do not touch core/edit, core/refsync, core/ticket or core/move: core/move and core/edit stop at the first error, and the recorder below makes sure they never see this one.
+- [x] Start after 63W0N2 is committed: it changes the same store.svelte.ts and notices.ts. Do not touch core/edit, core/refsync, core/ticket or core/move: core/move and core/edit stop at the first error, and the recorder below makes sure they never see this one.
 - [ ] New file internal/cli/web_late.go: type lateRecorder struct { *refsync.Syncer; lost []lostWrite }, lostWrite { id, text }. Record, RecordFiled and RecordDelete call the Syncer, always return nil, and keep the last outcome per ticket id: an error adds a text, a later success for the same id removes it. The embedded Syncer keeps CheckFresh working. Method warning() joins the texts with a space. Guarded by w.mu; say so in the comment.
 - [ ] The three texts in web_late.go, <H> the handle, <why> the error. Record: "<H> is saved here but could not be queued for the remote: <why>. Fix that, then change the ticket once more: that sends all of it. If it is held then, 'jaira resolve <H>' settles it." RecordFiled: "<H> is filed away here but that could not be queued for the remote: <why>. Fix that, restore the ticket, run 'jaira pull <H>', then file it away or reject it again." RecordDelete: "<H> is deleted here but that could not be queued for the remote: <why>. Fix that, then run 'jaira pull <H>' and delete it again."
 - [ ] internal/cli/web_source.go: field late *lateRecorder in webSource; newWebSource sets w.late = &lateRecorder{Syncer: w.y} and s.Recorder = w.late after newRefSyncer. Milestone and epic writes keep passing w.y and do not change. internal/cli/web_write.go: begin() empties w.late.lost after actAsNow().
