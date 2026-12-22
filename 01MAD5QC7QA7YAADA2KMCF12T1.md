@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:30:22Z
+updated-at: 2026-12-22T07:30:45Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -61,3 +61,9 @@ claimed-at: 2026-12-22T07:25:42Z
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (orca orchestration send --to term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50)
+- **2026-12-22 07:30 · Kinan** — pre-process: why the plan looks like this.
+Class: a page applies an async answer without asking whether it still belongs to what is shown. createLoader (entities/ticket/model/loader.ts, 7VBM68 commits 8d8be12c, d796a33c) already has the rules: clear on another repo, drop late answers, show a write's answer and then read again. It is typed to a ticket (id, updated_at, 404), and settings and roadmap have neither id nor stamp, so its rules are reused, not its code.
+Sketch of shared/lib/shown.ts: state repo, reading, sent, landed. load(r): if r differs from repo, set repo and emit {data:null, error:''}; mine = ++reading; emit only while mine is the newest, a failure emits the error and keeps the data. write(fn): r = repo, n = ++sent; await fn; if r is no longer repo return null; if n > landed, landed = n and emit the answer; then void load(repo) and return the answer. On a refusal: if r is no longer repo return null; await load(repo); check r again; throw.
+Older/newer: by the order sent, counted over the whole page, because each answer is the whole settings. Only an answered write counts as newer; a refused one does not, so an older success after a newer refusal is shown.
+Different rows out of order: the older answer is dropped too. It can hold a row the newer one lacks, because the server may take them in another order than they were sent. That is why every write reads again: the last answer's read starts after all answered writes, so it has every row.
+Ticks: today they live inside s.default_board, the server's own object (toggle() mutates it), so any answer replaces them. They move to a state of their own; then every answer and every read may replace s. That also covers ticks made while the board save is in flight.
