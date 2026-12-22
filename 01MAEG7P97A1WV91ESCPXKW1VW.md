@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:35:23Z
+updated-at: 2026-12-22T10:35:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:54Z
@@ -53,7 +53,7 @@ claimed-at: 2026-12-22T10:20:54Z
 - [x] core/ticket/store.go, Create: decode the new document before WriteAtomic instead of after it, and say in the comment that a returned ticket means the file is written, also beside an error. Nothing else in that file; feat/j4gsj9 works on it too
 - [x] core/edit/create.go: once Store.Create returned a ticket, every later return hands back the Created with it. Recording failed: return at once, as today. Readiness failed: keep the newest ticket there is, since refreshReady gives none when the lock fails. Tag list failed: return with the error. Comment on Create: an error always means not a success, a Created beside it means the file exists
 - [x] internal/tui: createOnly hands the ticket on beside the error. One helper for the three callers (saveFollowUp, followUp in signoff.go, createTicket in model.go) opens a written ticket: detail first, then reload and load, then one message with the ticket's id, that it is written, and what failed. The follow-up lands in the detail view, the other two in the field editor as today. No ticket returned: the refusal as today
-- [ ] internal/cli/sync.go, new ticket: when Store.Create returns a ticket beside the error, remember it in the task map and save the map, then return the same error. The digest is not stored, so the next run goes over the list again
+- [x] internal/cli/sync.go, new ticket: when Store.Create returns a ticket beside the error, remember it in the task map and save the map, then return the same error. The digest is not stored, so the next run goes over the list again
 - [ ] tests in internal/tui with a fake that fails the first Record, then the second Record, then the second write's CheckFresh: ctrl+s, one ticket with everything typed on it, message names it, esc leads to that ticket, ctrl+s or n makes no copy of the draft. The same first failure for the prompt and the sign-off follow-up
 - [ ] leave tickets.go and web_write.go alone: both return on the error before they look at the ticket. Release note core/release/notes/XKW1VW.md, one line. gofmt, vet, go test -race ./core/ticket/ ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
 
