@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:43:34Z
+updated-at: 2026-12-22T07:48:44Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -76,3 +76,4 @@ Focus is meant literally: a click on plain text in the panel leaves focus on the
 Merge: feat/cf12t1 also changes the UI, so core/web/ui/dist will conflict; rebuild it with npm run build, do not merge it by hand. No file of cf12t1 or tq4yrm is touched otherwise.
 - **2026-12-22 07:43 · Kinan** — critique: no finding. The address match reuses the panel's answer instead of a second match rule, the board without a repository falls into the existing 404 notice. The filter lost by such an address is older and already filed as 9Z37Y5.
 - **2026-12-22 07:43 · Kinan** — optimize: no code changed. left, not worth a round of its own: core/web/ui/src/shared/lib/neighbour.ts:10 '|| t.handle === open' and core/web/ui/src/app/App.svelte:101 '?? route.ticket' no longer have an effect, because step() now passes the found ticket's id; when no ticket is found, no list holds it either. If App.svelte is opened again: call neighbour() only with ticket.id, drop the handle match and its test at neighbour.test.ts:18
+- **2026-12-22 07:48 · Kinan** — bughunt: pre-existing: core/web/ui/src/shared/lib/route.ts:79 - class: the automatic address correction goes through step(), which treats filling in a missing repo like switching repos and clears q and me; example: #/?board=ops&q=tag%3Aui&me=1 is rewritten to #/first/board?board=ops, filter and needs-me gone (same for #/?q=... alone); path: App.svelte correction effect, go(fix, true), route.svelte.ts, step(); blame: 22b6ccdf (does not name 8HWPKK; before the change the address lost q too, and the board as well); ran: node step.ts calling step(parse(hash), {repo:'first', board:'ops'})
