@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T10:02:06Z
+updated-at: 2026-12-22T10:04:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:33Z
@@ -34,8 +34,8 @@ review-gaps: |-
   note: elsewhere: core/milestone/write.go lockAndMigrate: a later write can undo an unqueued one before any fetch, when the file equals an older state of its ref; there before this change, new ticket
 test-verdict: "pass: 87684229: vet, go test -race all packages RC=0, npm test 451/451, dist identical, e2e 56/56 Chromium and Firefox; DoD 1-5 verified; real browser on a broken queue: two warnings name both milestones, survive writes elsewhere, Dismiss removes them, a redo after repair and fetch ends one, push-only notice as before, no text twice; parallel writes: each answer keeps its own warning"
 hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (no-op milestone write clears the warning; note for review), 0 pre-existing"
-review-verdict: "accept: all four criteria hold in the code, in go test -race and on a running jaira web; no blocker. The warning can disappear before the person acts on it, that is the note to read first"
-review-round: 1
+review-verdict: "accept: all five criteria hold at 027e7524, in the code, in the tests (Go with -race, UI 470, browser 78 each in Chromium and Firefox) and on a running jaira web; no blocker"
+review-round: 2
 review-check: |-
   1. In this repository, build the program: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -v /tmp:/out -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /out/jaira-try ./cmd/jaira ; J=/tmp/jaira-try
   2. Make a throwaway board: export JAIRA_HOME=$(mktemp -d) JAIRA_NO_UPDATE_CHECK=1; cd $(mktemp -d); git init -q --bare r.git; git init -q -b master w; cd w; git remote add origin ../r.git; git commit -q --allow-empty -m i; git push -q -u origin master; $J init; $J share; git add -A; git commit -qm board; git push -q
@@ -49,9 +49,8 @@ review-check: |-
   10. In the same terminal run: rm $Q; $J fetch. Do not reload the page. After a moment a and b are unticked, as the text warned.
   11. Tick a. Its red line goes, and a stays ticked after another $J fetch.
 review-verdict-gaps: |-
-  note: edge: the warning does not last until the person can act on it: notices.ts:3-6 drops it on the next clean write of any ticket in the repository, and replaces it when a second pick on the same ticket fails too; run on a scratch board, two failed picks, both gone after the fetch, only the last one named. Needs a rule for when it ends (keep it apart from push failures, collect per milestone); accepted as a known limit before the work, and best done once for both pages
-  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:92 (file of feat/cf12t1) replaces its notice on every write in the same way; same fix, new ticket
-  note: edge: one write of several milestone files names only the first that was not queued (core/milestone/write.go:183 EditAll, :447 saveAll). The page reaches it by unplacing a milestone with successors; repeating the whole action restores all when all failed. Fix: carry every name in the RecordError, which also changes the CLI and terminal text
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:27 clears the warning after a write that changed nothing (add a ticket the file already lists): the server queues nothing and answers without not_queued. Repeated here with the API; in the browser it needs a page that is out of date. Fix: the server has to say that nothing was written, a new rule
+  note: limit: a warning can outlast its cause when another ticket's write of the same milestone is queued and sends the whole file; Dismiss ends it
   note: elsewhere: core/milestone/roadmap.go:173 a rename that was not queued goes unmentioned when the rest of the same edit is refused; there before this change, new ticket
   note: elsewhere: core/milestone/write.go lockAndMigrate: a later write can undo an unqueued one before any fetch, when the file equals an older state of its ref; there before this change, new ticket
 round: 2
