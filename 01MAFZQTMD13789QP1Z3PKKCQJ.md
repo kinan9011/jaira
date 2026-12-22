@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:23:12Z
+updated-at: 2026-12-22T23:23:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -32,6 +32,10 @@ review-summary: |-
   core/web/ui/src/app/App.svelte:127 filterBy now only forwards to go. Delete it and call go at its four callers
   docs/COMMANDS.md:57 says n opens the epic form "from anywhere", but n is a board-scope key (keys.ts:50). Write: `n` on the board, or "New epic" in the header of any view
   core/web/ui/e2e/move.e2e.ts:1169 the comment still names the title box. Drop it
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: people create epics, the teamlead creates the tickets
