@@ -1,7 +1,7 @@
 ---
 id: 01MAEE4DQRT5EH9RWWJGYGCASV
 title: "Web roadmap: a write refused after its dialog was closed is reported nowhere"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,15 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
-commits: []
+commits:
+  - 05d52336069e2f9da1843591454cb1e2d094087f
+  - 7abe68afa2e13f97fc67be14f222bc08aa0c767b
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - 14c52ae4f6d7c71c6e0670afa3fe379af757a80a
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:25:52Z
+updated-at: 2026-12-22T14:25:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
