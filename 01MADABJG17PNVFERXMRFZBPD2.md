@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:54:33Z
+updated-at: 2026-12-22T09:54:52Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
@@ -26,9 +26,7 @@ outcome-what: The board delete calls edit.Delete unforced and hands it the typed
 outcome-why: "The board deleted a ticket others pointed at, leaving a blocker that never clears."
 outcome-resolves: "Referenced tickets are refused and named, for blocked-by and follows; an unreferenced one is still deleted after one typed handle."
 review-summary: none
-review-gaps: |-
-  1. core/edit/file.go: ConfirmHandle is called only by Delete in the same file since the terminal board stopped calling it. Rename it to confirmHandle, so no other package can check the handle and skip the reference check again. Behaviour stays the same.
-  Nothing else to remove. Left alone: the command adds the --force hint by looking at the refusal's reason, because only the command has that flag.
+review-gaps: "none left. Commit 30ff8d05 makes the handle check private to core/edit, and nothing outside that package uses it. Left alone: the command adds the --force hint by looking at the refusal's reason, because only the command has that flag."
 round: 3
 back-from: critique
 back-by: lane
