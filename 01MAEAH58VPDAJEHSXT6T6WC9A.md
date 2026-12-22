@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T14:00:41Z
+updated-at: 2026-12-22T14:16:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -38,7 +38,7 @@ review-gaps: |-
   note: limit: reloading the page forgets the warnings, as for milestones
   note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
   note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; new ticket
-test-verdict: "pass: 14c52ae4, own clone: go vet ok, core/web ok, internal/cli ok on the second -race run (first run red in one timing subtest, see note), npm test 477/477, build leaves dist unchanged, e2e 120/120 Chromium and Firefox. By hand with a second clone: after an unqueued note, title and tag the new message followed word for word delivers all three; a refused single move with typed text and a broken queue answers 409 with not_queued, keeps text and lane, claims nothing when nothing was typed."
+test-verdict: "pass: ebb050a7 changed test code only (internal/cli/web_late_test.go) and the reject test is stable: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised 200 of 200 under -race, internal/cli whole package ok. The product code is the one passed at 14c52ae4: npm test 477/477, e2e 123/123 Chromium and Firefox at ebb050a7, by hand with a second clone the new message delivers note, title and tag, and a refused single move reports not_queued."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (1 found at 65265fbc, fixed in fd20f159), 1 pre-existing filed as 8YD0P2"
 review-verdict: "accept: all five definition-of-done items hold; every ticket write answers its record, restore records nothing; confirmed with a queue that really cannot be written; the gaps are rare and lose no data"
 review-round: 3
