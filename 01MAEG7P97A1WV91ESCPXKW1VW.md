@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:35:39Z
+updated-at: 2026-12-22T10:35:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:54Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-22T10:20:54Z
   proof: internal/cli/latecreate_test.go TestCreateThatFailsLateIsNoSuccess (command, web) and TestSyncTasksThatFailsLateIsNoSuccess, green before and after the change
 - [x] edit.Create returns a ticket exactly when its file is on the disk, beside the error when a later step failed; one table test over the three late failures (recording, readiness, tag list) and one refusal with no file and no ticket
   proof: core/edit/latecreate_test.go TestCreateReturnsTheTicketItWroteBesideTheError
-- [ ] the store create leaves no file behind when the new ticket cannot be read back; test
+- [x] the store create leaves no file behind when the new ticket cannot be read back; test
+  proof: core/edit/latecreate_test.go TestStoreCreateLeavesNoUnreadableFile
 - [ ] the plain 'new ticket' prompt and the follow-up from the sign-off open the written ticket with the warning as well; a test each
 - [ ] a second sync-tasks run after a late failure finds the ticket of the first run instead of making another; test
 - [ ] acceptance rule: showing a ticket that exists with a warning is better than an error that hides it; the CLI and the web never call it a success
