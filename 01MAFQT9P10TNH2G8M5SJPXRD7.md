@@ -1,6 +1,6 @@
 ---
 id: 01MAFQT9P10TNH2G8M5SJPXRD7
-title: "Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README"
+title: "Ship third-party licence notices and correct the Kanzo rule in the web board spec"
 status: in-progress
 ready: true
 creator: Kinan
@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T21:04:16Z
+updated-at: 2026-12-22T21:04:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -42,6 +42,7 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 2
+stop-after-fix: "true"
 ---
 
 # Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README
