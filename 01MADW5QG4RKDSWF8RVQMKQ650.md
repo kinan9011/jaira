@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:58:04Z
+updated-at: 2026-12-22T12:06:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
@@ -107,3 +107,4 @@ The ref named after the file name's fragment is real on 6517b0ef and filed as it
 - **2026-12-22 11:57 · Kinan** — bughunt: pre-existing: core/ticket/store.go:1740 (write) - class: the id a write is queued under is cut from the file name, not read from the ticket, so a hand-named file sends to the wrong ref; example: a pulled ticket renamed to my-ticket.md, then 'jaira note' exits 0 and creates refs/jaira/tickets/my on the remote while the ticket's real ref stays unchanged; ran: the CLI in a scratch clone, same result on the build before 0f328a2e.
 - **2026-12-22 11:57 · Kinan** — hunt report: 2 findings, both pre-existing, as notes on MKQ650; one joint hunt with J4GSJ9, R9D7JR, PPS4GF | read whole: core/refsync/refsync.go and ticketmerge.go, core/gitref/gitref.go, core/merge/merge.go, core/edit/set.go and file.go, core/ticket/trim.go, internal/cli/fetch.go, refs.go and web_board.go, moves.ts; in part: core/ticket/store.go (write, lock, off-board and lookup paths), schema.go and internal/cli/tickets.go (changed hunks only), core/outbox/outbox.go and core/refsync/schedule.go (callees) | not read: test files of the change, README.md and docs/COMMANDS.md beyond the PPS4GF hunks, core/refsync/epic.go; no race run under parallel load; concurrency, error paths, input, permissions checked for what was read
 - **2026-12-22 11:58 · Kinan** — bughunt: done at 9c041827 - 2 findings (0 change, 2 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/release/notes/MKQ650.md
+- **2026-12-22 12:06 · Kinan** — testing: note: pre-existing: 'note' and 'delete' of one ticket in parallel in one clone: delete exits 0 and often says 'was not taken off the board ... it stays with their change'. On this head the delete can stay queued and the next typed 'fetch' or write removes the ticket after all, so the line is then wrong (base 6517b0ef prints the same line while the ref is already gone, and there a surviving ref is never deleted: 18 of 60 runs, silent).
