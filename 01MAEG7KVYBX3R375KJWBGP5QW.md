@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:56:37Z
+updated-at: 2026-12-22T14:56:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-622387
 claimed-at: 2026-12-22T14:50:18Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T14:50:18Z
 
 - [x] a redirect from https to plain http is refused with a message that names the target; a redirect from https to https still works; a test for each
   proof: TestRedirectSteps (https to https, https to http), core/selfupdate/address.go CheckStep
-- [ ] TestRedirectSteps covers: https to https; https to http; https to https to http; https to http to https; https to http on loopback (refused); loopback http to loopback http; loopback http to https; loopback http to remote http (refused); http with a user name on loopback (refused); an endless https loop stops at ten
+- [x] TestRedirectSteps covers: https to https; https to http; https to https to http; https to http to https; https to http on loopback (refused); loopback http to loopback http; loopback http to https; loopback http to remote http (refused); http with a user name on loopback (refused); an endless https loop stops at ten
+  proof: TestRedirectSteps, TestRedirectLimitIsTen
 - [ ] The lane market follows the same rule for redirects and for every download_url in the listing; a test for each
 - [ ] No error of either client prints a password or user name: refused redirect target, failed connection, address that does not parse, Location that does not parse; tested with user only, user:password, percent-encoded, @ / # ? : and a space in the password
 - [ ] A plain http override on localhost, 127.0.0.1 and ::1 works as before; the existing override tests pass unchanged
