@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T15:04:22Z
+updated-at: 2026-12-22T15:04:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:04Z
@@ -42,6 +42,11 @@ review-verdict-gaps: |-
   note: limit: the background fetch never sends a ticket. A change made offline goes out with your next writing command, a typed jaira fetch, or an open board
   note: limit: while any ticket or epic waits, or a ticket is held, the background fetch also keeps back milestones it would otherwise send. The help says so; a typed fetch sends them
   note: limit: offline, jaira fetch exits 0 and prints "no tickets on refs yet" on a clone without refs, beside the new line that the remote was not reached. A script has to read stderr
+review-check: |-
+  1. Turn the network off. Run: jaira note <id> "offline test" on a throwaway ticket.
+  2. Run: jaira fetch. You see "the remote was not reached; 1 change(s) wait to be sent" (more if more was waiting).
+  3. Turn the network on. Run: jaira fetch. No such line now.
+  4. In a second clone run jaira fetch and jaira show <id>: the note is there.
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
