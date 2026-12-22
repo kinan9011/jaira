@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T10:05:57Z
+updated-at: 2026-12-22T10:06:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:36Z
@@ -141,3 +141,4 @@ Let stand: a hand-edited note that holds a line such as '#plan' and then a check
 - **2026-12-22 10:05 · Kinan** — hunt report: 0 findings | follow-up hunt, diff 87684229..027e7524: only core/release/notes/G3FG8F.md:2 changed, checked against checklistUnder (core/ticket/schema.go:610) and StripChecklistSections; the other 7 files are unchanged since the last hunt | no tests run (no code changed); this hunter saw the whole ticket through jaira show, not only the closing line, so the read was not blind
 - **2026-12-22 10:05 · Kinan** — bughunt: done at 027e7524 - 0 findings (0 change, 0 pre-existing) in 8 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/G3FG8F.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go internal/cli/web_panel.go internal/cli/web_panel_test.go internal/tui/checklist_test.go internal/tui/view.go
 - **2026-12-22 10:05 · Kinan** — review -> signoff is made with a build of this branch, without --force (teamlead 2026-12-22). Why: the installed jaira 0.6.13 finds '## Progress' inside a criterion and does not see the hunt note. The hunt's closing line names the head 027e7524 and the dry run passed.
+- **2026-12-22 10:06 · Kinan** — report: text typed under Progress or between checklist items shows in the web panel and the terminal detail view | signoff, context unknown | open: follow-ups 0T35J1, 6XEGVB (parser reads '#79' as a heading); merge is the teamlead's
