@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:39:00Z
+updated-at: 2026-12-22T08:40:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:46Z
@@ -124,3 +124,4 @@ Let stand, not blocking: (1) saving the same change again before the next fetch 
 - **2026-12-22 08:30 · Kinan** — testing: note: edge: hunter's two 'change: blocker' notes counted as not blocking. (1) notices.ts clearing the warning on a later clean write is the known limit accepted in pre-process (07:30) and by critique; the answer to the write itself shows it. (2) Several milestones in one write naming only the first: the page sends one name per click; 'make it again' redoes the whole request, so following it recovers all. Fix if wanted: join the names in EditAll/saveAll. The pre-existing EditFields note stays for the person.
 - **2026-12-22 08:38 · Kinan** — review: judged the two contested hunt findings. (1) Notice cleared by a later write: not a blocker, criterion 1 (answer carries push_error, panel shows it) holds; but it is wider than the hunt said, a second pick on the same ticket is enough. Follow-up for both pages: needs a rule for when the warning ends, and RoadmapPage.svelte belongs to feat/cf12t1. (2) Several milestones in one write, first named only: note. Repeating the whole action restores all; also reachable from the page by unplacing a milestone with successors. No ticket filed: the lane prompt leaves that to the person.
 - **2026-12-22 08:38 · Kinan** — review: done at 84beab9c
+- **2026-12-22 08:40 · Kinan** — decision (teamlead 2026-12-22): (1) the hunt finding on core/web/ui/src/features/edit-ticket/model/notices.ts:7 is fixed in this ticket, in one more round. A 'could not be queued' warning is not cured by another write that goes through, because nothing resends the first one and the next fetch removes the change. It stays until the person dismisses it or the same write succeeds. A failed-push notice keeps today's rule. Test in notices.test.ts. RoadmapPage.svelte:92 belongs to feat/cf12t1: same fix here if that branch is in the umbrella by then, else a follow-up ticket. (2) limit: several milestones in one write name only the first not queued (core/milestone/write.go:183): left as it is.
