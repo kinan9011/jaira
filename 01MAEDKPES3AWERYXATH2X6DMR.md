@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:13:36Z
+updated-at: 2026-12-22T09:13:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2556931
 claimed-at: 2026-12-22T09:12:27Z
@@ -60,3 +60,4 @@ Decided: compare against three exact names instead of net.IP.IsLoopback. That ac
 Decided: https with user:password stays accepted. A private mirror with a login is a real use, it works today, and TLS still proves the host. https without a host never worked and is refused, so jaira falls back to GitHub.
 Edges that do not apply: file paths, CRLF, two writers, a failure halfway (the function reads one environment value). Very long values need no rule.
 Not part of this ticket: a redirect from https to plain http is followed by http.Client. It is older and sits behind OverrideOf; filed as a follow-up.
+- **2026-12-22 09:13 · Kinan** — Checked four kinds of fault: two writers and failure halfway do not apply (one environment value is read); unusual input is the table test; trust from outside is the change itself. No second remote-address override parses by hand. Release note is marked as needing action.
