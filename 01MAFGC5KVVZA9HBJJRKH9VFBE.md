@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:50:26Z
+updated-at: 2026-12-22T18:50:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -30,6 +30,7 @@ outcome-resolves: "A click beside those popups closes them through the same oncl
 review-summary: none
 review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
 test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 unit tests, go vet and go test ./...; the new popup test fails on the build before the change"
+hunt-verdict: "fail: in Firefox a tap beside a popup also presses the button under it"
 ---
 
 # Web board: a click outside a picker or search popup does not close it
