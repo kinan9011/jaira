@@ -1,7 +1,7 @@
 ---
 id: 01MADC3SHJ0B1N4MXPQRHFZQ85
 title: sync-tasks and move --executed-by still store line breaks that split a row in jaira list
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:50:46Z
+updated-at: 2026-12-22T09:50:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
-outcome-what: "sync-tasks, move's executed-by and commits, dod --option, claim --session and checkpoint --focus and --session now store one line."
+outcome-what: "sync-tasks, move's executed-by and commits, dod --option, claim --session and checkpoint --focus, --why, --model and --session now store one line."
 outcome-why: "A line break split one row in two, and in dod --option it added a second item that was already ticked."
-outcome-resolves: "Tests with LF, CRLF, a lone CR, a trailing break and control characters; each failed before the change."
+outcome-resolves: "Tests with LF, CRLF, a lone CR, a trailing break and control characters; the checkpoint case covers focus, why, model and session and failed before the change."
 review-summary: "internal/cli/session.go:67 stores 'checkpoint --model' without cleaning it, and the note with the list of writers does not name it, so definition-of-done item 3 is not met. The terminal board puts the model, and the text of --why, in the session's one row (internal/tui/view.go:415-419), and a line break in either splits that row. Clean both with edit.CleanLine next to session and focus."
 round: 2
 back-from: critique
