@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:38:27Z
+updated-at: 2026-12-22T07:38:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3808961
 claimed-at: 2026-12-22T07:31:05Z
@@ -80,3 +80,4 @@ Why: to send it later, the fetch would have to tell an unqueued change from an o
 The advice has to be 'after the next fetch, make it again if it is gone': repeating it before the fetch does nothing (see the reproduction), and a new milestone needs no repeat.
 Known limit, accepted: a later write whose push goes through clears the panel's notice (notePush), as it does for every push_error. The answer to the write itself always shows it.
 Not the same fault: a ticket write whose queueing fails answers 500, loud, although the ticket was saved. An epic write answers its error and has written nothing.
+- **2026-12-22 07:38 · Kinan** — Differs from plan: (1) a directory at <id>.json cannot break create (ID unknown before), so the test puts a dangling symlink at outbox/milestone-ids: fails every milestone queueing, push stays silent. (2) SetMilestones has no own ErrNotExist case any more, just msDone(err): a queue failure with ENOENT would have read as 404; msErr already maps ErrNotExist to 404. (3) Seen, unchanged: EditFields drops a rename's RecordError when the rest of the form is then refused (the refusal keeps its status, DoD 4).
