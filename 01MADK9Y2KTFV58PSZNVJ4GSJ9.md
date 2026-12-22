@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:30:46Z
+updated-at: 2026-12-22T15:30:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798707
 claimed-at: 2026-12-22T15:29:58Z
@@ -37,19 +37,18 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/release/notes/J4GSJ9.md line 1 is not true for the usual case. It promises "merged or held", but when the teammate's change is already fetched the write is refused (exit 3, older than its ref), and the 'jaira pull' it names replaces the file and drops the hand edit. Run with two clones. Fix: say "merged, held or refused, never put over it; copy your edit before the jaira pull a refusal names"
-  note: limit: you copy a ticket file from another worktree whose write is not sent yet, and the same person writes that ticket from a third place in the very same second: that third write is still overwritten. By another person it is held
+  note: limit: you edited the file by hand and a teammate's change is already fetched: your next write is refused with exit 3. The jaira pull it names replaces the file, so copy your edit first; the release note says so (the loss itself is 0Q8VWN)
+  note: limit: you copy a ticket file from another worktree whose write is not sent yet, and the same person (or nobody, no updated-by) writes that ticket from a third place in the very same second: that third write is still overwritten. By another person it is held
   note: limit: a ticket that jaira 0.6.13 wrote twice in one second: a hand edit of the goal, context or body that differs between those two writes is held although nobody else wrote. It ends with the first write by the new version
-  note: limit: you change updated-by by hand and then write, archive, file or reject: held with "changed on both sides" although nobody else wrote. jaira resolve settles it, nothing is lost
-  note: limit: offline you add a note, delete the ticket, put the file back and add another note: held the same way although nobody else wrote. jaira resolve settles it, nothing is lost
+  note: limit: you change updated-by by hand and then write, archive, file or reject: held with "changed on both sides" although nobody else wrote. jaira resolve with --take-ours or --take-theirs settles it, nothing is lost
+  note: limit: offline you add a note, delete the ticket, put the file back and add another note: held the same way although nobody else wrote. Settled the same way, nothing is lost
   note: limit: a colleague still on 0.6.13 who writes in the same second as the new version gets exit 3 although the change did land. Nothing is lost
-  note: limit: deleting a ticket also deletes a teammate's change that was already fetched here, without a word. A change not fetched yet stops the delete, except after your own change was merged or, with updated-by edited by hand, as named by the tester
+  note: limit: deleting a ticket also removes a teammate's change that was already fetched here, without a word. This can happen even after you put an old file back and a write on it was refused, if updated-by had been edited by hand: the waiting delete still goes out
   note: limit: the refusal shows both times only to the minute, so for two writes in one minute both sides look the same
   note: elsewhere: YWVG42 - jaira merges your waiting change, then offline you delete the ticket, put an old copy back, change it by hand and add a note: the teammate's change is overwritten. As old as the base
-  note: elsewhere: 0Q8VWN (filed by this review) - jaira pull after "older than its ref" throws away a hand edit without a copy. Same on the base
+  note: elsewhere: 0Q8VWN - jaira pull after "older than its ref" throws away a hand edit without a copy. Same on the base
   note: elsewhere: QW6F9B, BP933M, E041AR, K5M5X2 - a removed ticket coming back in rare orders, a deleted never-sent ticket coming back, a refused delete that runs later, a wrong 409 on the web board. All older; the table skips 6 rows for QW6F9B
   note: elsewhere: core/outbox/outbox.go settle - a delete and a write of a put-back old file, both queued while an earlier write is just being sent, are pushed on top of that write without a merge. By reading only, not run; the base does the same; belongs to YWVG42
-  note: done: the fix-now line above is settled by 1f0a513c: line 1 of the release note now says merged, held or refused, and to copy a hand edit before the jaira pull a refusal names. Checked by critique and optimize; nothing to cut
 test-verdict: "pass: at fa0d8548: core/refsync, internal/cli, internal/tui -race green (go vet and full race suite reported green by the worker), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; the change since 49807f82 is the release note text; DoD and hand passes from earlier heads"
 hunt-verdict: "pass: bughunt done at fa0d8548, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 review-verdict: "accept: no blocker; every definition-of-done item is met by the code, and in my two-clone runs the teammate's change survived each time. One release note line is untrue and goes back once as fix-now"
