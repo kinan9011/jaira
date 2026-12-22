@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T15:04:02Z
+updated-at: 2026-12-22T15:04:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:59Z
@@ -36,6 +36,11 @@ review-gaps: |-
   note: elsewhere: 0Q8VWN (filed by this review) - jaira pull still throws away an edit made by hand in a file that really is older than the shared state. Same on the base
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD tests ran in the full suite; hand passes from earlier heads"
 hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
+review-verdict: "accept: both definition-of-done items are met; file, commit and history now come from one look, and pull replaces the file only under the lock"
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: the original three-writes case was already fixed before this branch by WTHAEG; what this ticket fixes is a write or a pull that meets another jaira process while it is sending
+  note: elsewhere: 0Q8VWN (filed by this review) - jaira pull still throws away an edit made by hand in a file that really is older than the shared state. Same on the base
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
