@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:21:16Z
+updated-at: 2026-12-22T14:24:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -217,3 +217,4 @@ To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
 7. Second worktree: the last command runs there on a copy of ada's file; the first worktree keeps its own queue, so its unsent text is not lost (32 rows say BAD-OWNLOST for that reason alone).
 8. Flush up to 5 times. BAD: the ref lacks TEAM although no successful last delete had fetched it; the ref is gone for the same reason; MINE is missing on the ref after a successful write that is not held; the removed ref is back; the entry still waits and is not held.
 - **2026-12-22 14:21 · Kinan** — optimize: seven mutants, each turns the pair table red: without !old.Merged 4 rows, without the own lease for a write over a delete 5, without lease != "" 6, a delete inheriting no-base again 2, the current ref in place of builtOn 14, !queued in CheckFresh 12, an early return before the assertion 48 ('the row asserted nothing'). core/refsync alone: 60 s at 927015b7, 173 s for the old table by itself on 83bbc94a, 71 s now; with -race 66 s and 71 s. Gates: gofmt, vet, 42 packages -race green.
+- **2026-12-22 14:24 · Kinan** — bughunt: change: blocker: core/outbox/outbox.go:237-239 ('!old.Merged') - class: a write over a queued delete that came from a merged or held entry is leased on the delete's ref state, so any file CheckFresh lets through replaces the teammate's text there; example: teammate sets goal, then offline 'jaira set context=mine' (keep a copy of the file), 'jaira fetch' merges (queued, not sent), offline 'jaira delete --force', put the copy back with context changed by hand, 'jaira note': online the ref gets goal 'g', the teammate's goal is gone without a word. df045519 holds it ('body, context, goal changed'). detached() asks a merged entry's writes for the exact stamp, but is not run over a delete. Confirmed by running both builds' CLI in a scratch clone; 927015b7 had the same lease and I did not see it then.
