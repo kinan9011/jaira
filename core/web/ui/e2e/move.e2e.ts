@@ -234,6 +234,8 @@ test('a retried note the server rejects keeps its field and text', async () => {
   const note = dialog().getByLabel('What is still open');
   for (const bad of ['still open:\n- [ ] the empty case', 'still open:\n# the empty case']) {
     await note.fill(bad);
+    await beside();
+    assert.equal(await note.inputValue(), bad, 'a click beside the move dialog lost the text');
     await button('Retry').click();
     await dialog().getByText('rephrase it').waitFor();
     assert.equal(await note.inputValue(), bad);
