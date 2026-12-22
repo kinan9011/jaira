@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T10:09:33Z
+updated-at: 2026-12-22T10:14:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:31Z
@@ -32,6 +32,8 @@ claimed-at: 2026-12-22T10:07:31Z
 
 - [ ] a default-board save changes only what the person changed on this page, or is refused with a message when the board changed elsewhere; test
 - [ ] npm test, npm run e2e and go test ./... -race green; dist rebuilt; release note line added
+- [ ] the version is required and covers every way the board can change: a save without it, or with an old one, is refused 409 and writes nothing (also no other field of the same request), whether the change came from another tab, another repository's page, the terminal or an edit of the file; Go test
+- [ ] after the refusal the person's own ticks stay, every other box shows what is on disk now, and pressing Save default board again saves both changes; the page's own earlier save never causes a refusal; browser test
 
 ## Options
 
