@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T12:16:33Z
+updated-at: 2026-12-22T12:20:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
@@ -34,7 +34,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Tests only. behind_test.go: the two pull tests share pullWhileHeld; offboard_race_test.go: one-shot hook as an atomic flag, filed as a bool, the extra write operation without copying a row. Left: the three small recorders in ticket and edit tests, each does another thing in another package; the after-done check in both edit.Logbook and Store.Logbook, sweeps reach only the second; the lookup by id after the wait in hold. Mutants for early unlock, prefix lookup, no second lookup and pull without lock go red."
-test-verdict: "pass: gates green at 9c041827, no lock timeout in the suite; DoD 1-5 tests exist and ran; 60 parallel rounds each of note&archive, move&logbook (both orders), note&reject, note&delete: ticket never in two places on disk, losers exit 5 or 3, 0 lock timeouts; web archive beside CLI note: one place; edge noted: pre-existing delete race message"
+test-verdict: "pass: gates green at 9c041827, no lock timeout in the suite; DoD 1-5 tests exist and ran; 60 parallel rounds each of note&archive, move&logbook (both orders), note&reject, note&delete: ticket never in two places on disk, losers exit 5 or 3, 0 lock timeouts; web archive beside CLI note: one place; edge noted: pre-existing delete race message; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
