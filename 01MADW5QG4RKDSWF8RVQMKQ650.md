@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:42:13Z
+updated-at: 2026-12-22T11:42:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1884202
 claimed-at: 2026-12-22T11:32:41Z
@@ -98,3 +98,7 @@ Checked, let stand:
 - A sweep that stamps commits on a ticket that left the lane: not this ticket's. The goal is about where the file ends up, your note of 11:03 names it, and the stamp adds only true commits and a new updated-at.
 - Syncer.restore is 83CTAD.
 - **2026-12-22 11:32 · Kinan** — Round 2: hold remembers the id the file declares and looks exactly that up after waiting. refsync's refresh uses localPath, an exact file-name id match, so it cannot take another ticket. The delete row of TestAWriteWhileLeavingTheBoard is red when Delete gives the lock back early. Seen, not changed, older: for a hand-named file hold's callers still record the file-name fragment as the ref id.
+- **2026-12-22 11:42 · Kinan** — critique round 2 of aded576a: no findings. The lookup after the wait is exact and takes the declared id, so the name part can no longer match another ticket; the three cases of round 1 answer 'not found'. Delete is now in the test with the check as its moment.
+Odd files, run: a file left without a readable id is refused with 'missing required field "id"'. Two files declaring one id: when the first leaves, the second is used, as any later command would. A file renamed by hand to its full name meanwhile is found.
+Not a finding, older than this branch: if a person puts another ticket under the very same hand-given file name while a command waits, the command acts on that one. Names jaira gives carry the full id, so it needs two renames by hand within the wait. Comparing t.ID with the declared id after LoadFile would refuse it.
+The ref named after the file name's fragment is real on 6517b0ef and filed as its own ticket following this one.
