@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T14:00:44Z
+updated-at: 2026-12-22T14:00:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -26,7 +26,7 @@ outcome-what: Stale compares the absolute age with MaxAge.
 outcome-why: "A checked_at written while the clock was ahead counted as fresh until that date, so no release check ran."
 outcome-resolves: A stamp more than an hour ahead is stale and replaced; go vet and go test -race ./... pass (42 packages).
 review-summary: "The release check counts its last run as outdated when that time is more than one hour in the past or, new, more than one hour in the future. A stamp written while the computer clock was ahead no longer stops the check until that date comes. Up to one hour ahead still counts as fresh. The test of the dev build line now uses an old stamp and proves that a dev build does not ask for a release."
-review-gaps: "none (read at ab54c23f): one call to Duration.Abs. The threshold rows and the PollCache test prove different things and both stay."
+review-gaps: "none"
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1 verified (TestStaleAtThresholds, TestPollCacheReplacesAFutureTimestamp). Release build: stamp 48 h ahead or 2 h old replaced, 30 min ahead kept; two runs at once leave one valid file and no temp file; unwritable home exits 0 and writes nothing."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
 ---
