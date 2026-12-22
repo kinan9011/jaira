@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:26:51Z
+updated-at: 2026-12-22T11:55:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -75,3 +75,10 @@ claimed-at: 2026-12-22T10:08:01Z
 - **2026-12-22 10:26 · Kinan** — Does the change reach a second clone later? Run with two clones. Not by itself: after the queue is repaired neither the fetch nor the push of another ticket sends it. The next write of the same ticket queues the whole file, but it comes back "held, not sent: goal changed on both sides" although nobody else wrote, because the unqueued state was never on the ref and there is no common base. jaira resolve --take-ours then sends all of it. Without a second between the two writes the stamps are equal and it goes straight out, which hides this in a fast test. A new ticket has no ref yet, so its next write sends it with no hold. Reject again after restore is refused as older than its ref until jaira pull; then it arrives. Archive and logbook: restore and file again is merged and goes out with the next send. Delete: the ticket comes back as ref-only; pull and delete again removes it for everybody.
 - **2026-12-22 10:26 · Kinan** — Reference code of that trial, if the session's scratchpad still exists: /tmp/claude-1000/s/298348550974/scratchpad/T6WC9A-web_late.go.txt and /tmp/claude-1000/s/298348550974/scratchpad/T6WC9A-server.patch. The patch already contains the final CreateTicket line; the plan holds that back. Known limits, on purpose: a page reload loses the warning, as for milestones; a write whose later step fails for another reason (for example .jaira/tags not writable while tagging) still answers an error; jaira pull after a reject drops an earlier edit that was not queued either, because the file then counts as an old state.
 - **2026-12-22 10:26 · Kinan** — Decision by the teamlead, 2026-12-22: do the queueing part of web create now, in step with the other writes; do not wait for XKW1VW. core/edit/create.go stays untouched. This replaces the plan step that holds create back until feat/2x6dmr is in the umbrella. Before signoff feat/2x6dmr is taken in through origin/feat/web-board; if XKW1VW returns the not-queued error in a way the recorder already covers, keep one of the two rules, not both.
+- **2026-12-22 11:55 · Kinan** — Departures from the plan, on the teamlead's order after the critique of 63W0N2, and from what was found while building:
+- One answer shape (core/web Recorded): queued (IDs this write queued), unqueued (ID to text), not_queued (texts joined). The page clears only queued IDs and files each text under its ID (features/edit-ticket noteRecorded), ordered by send number per repo and ID. NotQueuedError is now RecordedError; lateRecorder.warning() is recorded().
+- Every successful ticket write reaches Record, also with an unchanged file (same goal, same tag, same tick, claim twice); a move to the lane the ticket is in does not, and then nothing is queued (TestWebQueuedAgainClearsTheTicketWarning).
+- Web create was done on the merged head (XKW1VW), not held back. A late failure answers 200 with the text in unqueued, so latecreate_test's web half changed from 500 to 200: a 500 keeps the form open and a second press would make a second ticket.
+- Restore, epic writes and milestone writes name no ticket ID, so no special case for them. The milestone half of the shape comes with 63W0N2.
+- Plan's archive check 'ref equals the file' holds except for updated-at, which the send may restamp. Grace still lists an archived ticket: filing keeps the ref (RecordFiled).
+- The browser board has no remote and epics need one, so queued ids and the epic answers are faked there; the Go tests cover the real remote.
