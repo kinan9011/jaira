@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:55:59Z
+updated-at: 2026-12-22T10:56:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-22T10:07:43Z
 
 ## Definition of Done
 
-- [ ] an answer or refusal of act(), save(), openEdit() or reloadFile() for a repo no longer shown changes nothing on screen; test
+- [x] an answer or refusal of act(), save(), openEdit() or reloadFile() for a repo no longer shown changes nothing on screen; test
+  proof: e2e 'a late move/Edit/Save/Reload answer or refusal of a repo left behind changes nothing in the lane editor' (7 tests, core/web/ui/e2e/move.e2e.ts)
 - [ ] a repo switch closes an open lane file and its remove and adopt questions, so nothing typed for repo one can be saved into repo two; test
 - [ ] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
 - [ ] while an action of repo one is still out, repo two's buttons work at once; coming back to repo one shows what that action saved, not the order from before it; browser test
