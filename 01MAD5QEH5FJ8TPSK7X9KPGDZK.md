@@ -20,11 +20,11 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:45:59Z
+updated-at: 2026-12-22T09:48:35Z
 assignee: Kinan
 updated-by: Kinan
-claimed-by: DZQ75T-2625439
-claimed-at: 2026-12-22T09:13:50Z
+claimed-by: DZQ75T-226508
+claimed-at: 2026-12-22T09:48:35Z
 outcome-what: "lane.Remove deletes the file whose id is the lane, not <id>.md. Two files with the same id are refused, both named. 'jaira lanes remove' exits with the validation code for that."
 outcome-why: "A lane in a differently named file came back on the next load, and a <id>.md holding another lane was deleted."
 outcome-resolves: "Tests cover another file name, two files with one id and an <id>.md holding another lane. Each failed on the old code. The full test run is still to tick."
