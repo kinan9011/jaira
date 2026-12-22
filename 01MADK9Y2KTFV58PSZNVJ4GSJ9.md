@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:55:13Z
+updated-at: 2026-12-22T09:56:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -82,3 +82,18 @@ KNOWN LIMIT: a file copied from another worktree while that write is still unsen
 A) TestAWriteAfterABurst.../unfetched: ada's 10 writes push updated-at about 9s ahead; grace writes assignee later, unfetched; the merge takes ada's value as newer, grace's is dropped with only a note. Caused by the new Touch.
 B) TestAHandEditOnASharedStampHistory/changed-field: two states with one stamp differ in goal only, hand edit of goal on the newest: held. Such a file is byte-identical to the same edit on the older state, so no stateless rule can send it without breaking DoD 6.
 Options: 1 (recommended) A: Touch writes milliseconds and bumps by 1ms instead of 1s (prototype: A green, all other refsync tests green, reverted; merge.go and ticketmerge.go FormatTime would still drop the fraction, to be handled). B: accept one hold for a prose field on a 0.6.13 history and reword DoD 8. 2: keep whole seconds and accept A as a second known limit.
+- **2026-12-22 09:56 · Kinan** — J4GSJ9: both proofs you asked for fail with the accepted plan. Two decisions; nothing is committed, R9D7JR waits behind this one.
+
+DECISION 1: how updated-at moves forward when one second sees several writes.
+Whole seconds run ahead of the clock: after 10 quick writes by Ada, Grace's later unfetched change of the same field (assignee) is taken for the older one and dropped, with a note. The old code does not do that.
+1. (Recommended) Add a fraction only when it is needed: the first write in a second stays 09:55:47Z, the next is 09:55:47.001Z. Stamps never run ahead by a noticeable amount and files look as today outside bursts. A person can see the fraction in a ticket file after a burst. Checked: installed 0.6.13 reads such a stamp and writes whole seconds again.
+2. Always write milliseconds. Same safety, but every ticket file changes its look at its next write.
+3. Keep whole seconds running ahead and accept the dropped field as a second known limit.
+4. Do not touch updated-at. Then a hand edit of a field that two of your own writes changed in the same second is held, also in the future, and R9D7JR needs its own answer for a restored state.
+
+DECISION 2: histories written by 0.6.13, two ref states with the same stamp and person.
+A plain hand edit is sent, except in one case: it edits the very prose field (goal, context) that differs between those two states. That one is held and needs 'jaira resolve'. The file is byte for byte the same as an edit made on the older state, so nothing in it can tell the two apart.
+1. (Recommended) Accept that hold, reword the definition-of-done item, and name it at signoff. New writes get distinct stamps, so it ends with the first write by the new build.
+2. Remember per worktree, inside the git directory, which ref commit a file was last in step with. Covers most of these cases, but a second worktree has no record, and a checkout can make the record wrong; more code on the write path.
+
+Please answer with two numbers.
