@@ -21,21 +21,34 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:37:49Z
+updated-at: 2026-12-22T08:37:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
 outcome-what: "StripChecklistSections leaves out only parsed items, the proof kept per item and the Plan placeholder; an empty section drops its heading only when the heading is exactly a section name. StripNotes cuts from the first note to the section end. Terminal detail view puts a label wider than 12 columns on its own wrapped line. No UI or dist change."
 outcome-why: "Both functions cut whole sections, so typed prose was saved in the file but shown in neither the web panel nor the terminal detail view (Progress prose: web only)."
 outcome-resolves: "DoD 1-5 proven by the tests named on each item; DoD 6 stays superseded by TestDetailKeepsChecklistProse. go vet ./... and go test ./... pass. Checked: concurrency, permissions, failure halfway do not apply (read-only functions); unusual input: empty, CRLF, indented lines, code block, duplicate section names, double proof, own-text headings, long heading."
-review-summary: none
+review-summary: "The web panel and the terminal detail view used to cut the whole Plan, Definition of Done and After done sections out of the ticket text because they draw those lists themselves, and the web panel cut all of Progress. Anything typed there was saved but invisible. Now only what is drawn elsewhere is left out: the list items, the proof shown for each, the notes, and the untouched placeholder line of a new ticket. Everything else stays under its own heading, below the lists. A section with nothing left disappears together with its plain name, so a new ticket shows no empty headings. In the terminal a long section name gets a line of its own, so the text beside it fits."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none removed. Considered: StripChecklistSections repeats the section scan of checklistUnder (core/ticket/schema.go:610), but it needs line positions and the parser returns items only, so they differ; nothing added is uncalled; the cost is one pass over a body per render."
+review-gaps: |-
+  note: elsewhere: internal/tui/view.go:1034 the terminal takes every line starting with # for a section label and drops it when nothing stands under it, so "#79 is the cause" alone under Progress shows on the web and not in the terminal, and the release note is too wide by that case; rule older than this ticket (6b77a3b5), goal and criteria 1, 2, 4 are about the web panel. New ticket: decide what counts as a heading and which empty ones show
+  note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test, nobody has looked at it; step 4 of the check covers it
 test-verdict: "pass: at 84beab9c gates green (go vet, go test -race -count=1 RC=0, npm 449/449, dist identical, e2e 56/56 x2); DoD 1-5 checked: running jaira web puts each prose line once in panel.rest, notes and items once, fresh ticket (also CRLF) rest is Options only, unknown ticket 404; TUI at 60/80/120 shows prose once, fits, no placeholder; read-only change, no writers. DoD 6 'seen by a person' is marked [-] not needed by the teamlead's rule, left as is for the person"
 hunt-verdict: "pass: bughunt done at 84beab9c, 1 marked change (older terminal '#' rule, noted, not a blocker), 0 pre-existing"
+review-verdict: "accept: criteria 1 to 5 hold, no text is lost in the web panel; no blocker. Criterion 6 is struck, not seen"
+review-round: 2
+review-check: |-
+  1. In this repository: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /w/.ai/jaira-try ./cmd/jaira ; J=$PWD/.ai/jaira-try
+  2. In a throwaway board (steps 2 and 3 of the check on TQ4YRM) run $J pull <id of Demo> and open the file in .jaira/tickets/ in an editor. Type: Prose under plan. below ## Plan ; Prose between. below the item in ## Definition of Done ; Prose under progress. below ## Progress . Save. Then $J note <id> a note
+  3. $J web --port 4811 , open the ticket Demo. The Body part shows each of the three sentences once, under Plan, Definition of Done and Progress. The item and the note each show once, in their own lists. The line <Steps, in order ...> is nowhere.
+  4. Stop the web board, run $J in the terminal, open Demo. The three sentences stand readable below the checklists, none runs past the edge; make the window narrow and look again.
+  5. Create a second ticket and open it on the web: no empty Plan or Progress heading.
+review-verdict-gaps: |-
+  note: elsewhere: internal/tui/view.go:1034 the terminal takes every line starting with # for a section label and drops it when nothing stands under it, so "#79 is the cause" alone under Progress shows on the web and not in the terminal, and the release note is too wide by that case; rule older than this ticket (6b77a3b5), goal and criteria 1, 2, 4 are about the web panel. New ticket: decide what counts as a heading and which empty ones show
+  note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test, nobody has looked at it; step 4 of the check covers it
 ---
 
 # Web panel hides body text typed under Progress or inside a checklist section
