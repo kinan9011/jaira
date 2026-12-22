@@ -19,10 +19,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T09:28:21Z
+updated-at: 2026-12-22T09:35:28Z
 updated-by: Kinan
-claimed-by: DZQ75T-2187518
-claimed-at: 2026-12-22T08:58:11Z
+claimed-by: DZQ75T-3394099
+claimed-at: 2026-12-22T09:35:28Z
 outcome-what: "Answers carry not_queued; the ticket panel keeps that warning per ticket and milestone with a Dismiss button, apart from the failed-push notice; dist rebuilt, spec and release note updated."
 outcome-why: "A warning that a change was not queued vanished at the next write that went through, though nothing resends the first one."
 outcome-resolves: "DoD 5: notices.test.ts and the e2e case in move.e2e.ts; Go tables check not_queued. Checked: concurrency (warnings keyed per repo, ticket and milestone, writes of a ticket run in line), error paths (refused write leaves warnings alone), input (not_queued absent, alone, joined), permissions unchanged."
