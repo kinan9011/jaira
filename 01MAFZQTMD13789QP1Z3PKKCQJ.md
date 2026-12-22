@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:00:39Z
+updated-at: 2026-12-22T23:00:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -47,6 +47,7 @@ claimed-at: 2026-12-22T23:00:27Z
 - [ ] web: delete features/create-ticket, New epic button and n open the epic form, remove lane + and title box
 - [ ] server: POST tickets needs follows; CreateEpic names jaira share when there is no remote
 - [ ] teamlead role: list epics, propose tickets for an empty epic, create after yes
+- [ ] tests: Go (follows, no remote, changed create helpers), node tests, e2e
 
 ## Progress
 
