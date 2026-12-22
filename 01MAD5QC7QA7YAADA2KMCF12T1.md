@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:32:48Z
+updated-at: 2026-12-22T07:32:50Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -50,7 +50,7 @@ claimed-at: 2026-12-22T07:25:42Z
 
 - [x] Write core/web/ui/src/shared/lib/shown.test.ts first (red), promises answered by hand as in entities/ticket/model/loader.test.ts: another repo clears the data at once; a write answer, a refusal, and a refusal whose follow-up read crosses the switch all change nothing and return null once another repo is shown, and the new repo's own read still lands; an older write answer after a newer one is dropped; every write answer drops the reads already out and reads again; a failed read keeps the last good data; repo A, B, A again: A's answer is shown
 - [x] Write core/web/ui/src/shared/lib/shown.ts: createShown<T>(get, onState) with load(repo) and write(fn), the rules of entities/ticket/model/loader.ts without its ticket parts (sketch in the note). This is the one shared answer; 7JB5TH uses it unchanged. loader.ts stays as it is
-- [ ] Tests in core/web/ui/src/features/edit-settings/model/settings.test.ts (red), through createShown with a fake patchSettings: DoD 1 answer for another repo dropped; DoD 2 older answer after a newer one dropped, for the same row and for two different rows, and after the read both rows show their saved value; DoD 3 ticks survive another row's save, ticks changed during 'Save default board' survive its answer, ticks sent unchanged are let go
+- [x] Tests in core/web/ui/src/features/edit-settings/model/settings.test.ts (red), through createShown with a fake patchSettings: DoD 1 answer for another repo dropped; DoD 2 older answer after a newer one dropped, for the same row and for two different rows, and after the read both rows show their saved value; DoD 3 ticks survive another row's save, ticks changed during 'Save default board' survive its answer, ticks sent unchanged are let go
 - [ ] features/edit-settings/model/settings.ts: add withTicks(db, ticks) (server rows with the unsaved ticks laid over) and unsent(ticks, sent) (drops what was sent and not changed since); delete afterWrite and its test, export the new two in index.ts instead
 - [ ] SettingsPage.svelte, state: s holds only what the server said, set by createShown; ticks (Record 'lanes:<id>' / 'options:<name>' -> boolean) and days (string or null, null shows s.logbook_days) hold what is not saved. toggle() writes ticks, never s; the boxes and selection() read withTicks(s.default_board, ticks); the days box and its Save button read days ?? s.logbook_days
 - [ ] SettingsPage.svelte, write(): go through shown.write(() => patchSettings(repo, p)); null (another repo is shown) returns without saved, errors, days, ticks or onwrite. On success set saved, call onwrite, let days go only for the days row and only if the text is still the one sent, and ticks through unsent only for the board row. A refusal sets errors[row] and resets nothing typed or ticked
