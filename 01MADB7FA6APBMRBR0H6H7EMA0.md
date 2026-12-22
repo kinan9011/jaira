@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:46:07Z
+updated-at: 2026-12-22T10:46:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -28,9 +28,7 @@ outcome-what: "A follow-up in the terminal board is saved in one write: edit.Cre
 outcome-why: "A retry had to guess whether a value on the new ticket came from the failed write or from another session, and it guessed wrong."
 outcome-resolves: "A failed save writes nothing and keeps the draft; a refused mode leaves no ticket; a failed reload after the write leaves one ticket open. A create that fails after writing the file is XKW1VW."
 review-summary: "none"
-review-gaps: |-
-  1. core/edit/create.go, Create: delete the loop that copies question, mode and waiting-on into fields only when they are not empty. Put the three straight into the fields map beside the tier, as goal, context and tier already are. ticket.NewDoc leaves out empty fields, and a board template still fills an empty one, so the files stay the same. TestCreateWritesQuestionModeAndWaitingOn already checks that an empty one writes no line.
-  Nothing else to remove. Checked: writeRest, noteLeft, created, base and left are gone with no reference in the code. The message case for the editor in model.go and modal.go is still needed. Items marked as superseded match the teamlead decision.
+review-gaps: "none left. Commit 6e5c07e4 puts question, mode and waiting-on into the fields map with the others and deletes the extra loop. The other changed lines in that map are only realigned by gofmt."
 round: 5
 back-from: optimize
 back-by: lane
