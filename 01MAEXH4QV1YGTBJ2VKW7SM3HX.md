@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:59:17Z
+updated-at: 2026-12-22T15:59:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -34,6 +34,7 @@ review-summary: |-
   note: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte: Open again is disabled without a reason while another file is open; a title "Close the open file first" would say it.
 review-gaps: "Nothing removed. Checked: refusals.svelte.ts replaces the roadmap's own code and has two users; move.svelte.ts and edit-ticket/store.svelte.ts keep other kinds of refusals (batch results, per button), no second copy; every method and every field is used. Remark, not worth a round: LaneEditor.svelte:7 imports HttpError from '@/shared/api/http', the other 19 imports use '@/shared/api'."
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-5 verified (named browser and Go tests run green); HTTP on a scratch board: stale lane save 409 with stale true, id change, taken id and existing id 409 without it, file unchanged by refusals, 20 rounds of two same-version saves each gave one 200 and one 409 stale; proof line numbers stale (note)"
+hunt-verdict: "pass: bughunt done at adf71c7e, 1 change (edge, no blocker: a repo switch drops the 'Open again' line), 2 pre-existing (notes, one a millisecond window between two repos saving the same per-user lane file)"
 ---
 
 # Web lane editor: a refused or closed save loses text or is told nowhere
