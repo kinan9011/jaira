@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:14:38Z
+updated-at: 2026-12-22T10:14:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1625907
 claimed-at: 2026-12-22T10:14:27Z
@@ -31,6 +31,8 @@ claimed-at: 2026-12-22T10:14:27Z
 ## Definition of Done
 
 - [ ] a create that fails after the file was written, followed by a second save of the same draft, leaves exactly one new ticket; test with a recorder that fails once
+- [ ] After a create that failed after writing the file, text the person typed is on the ticket or still on screen; test
+- [ ] CLI create, web create and sync-tasks answer a create that failed after writing the file as they do today: same exit code, same answer; a test each, or the existing one named in the proof
 
 ## Options
 
