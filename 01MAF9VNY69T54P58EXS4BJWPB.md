@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:04:55Z
+updated-at: 2026-12-22T17:04:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -57,7 +57,7 @@ back-count: 1
 - [x] Any other failure (no connection, 409, 500) behaves as before: no Discard button, the typed text stays and a retry saves it
   proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'a read|write failing with <status>: no Discard, the text stays, a retry saves it'; core/web/ui/e2e/move.e2e.ts 'a 500, a lost connection or an unknown repository: ...' (Chromium 143/0, Firefox 143/0)
 - [x] Unit tests cover the 404, the Discard and the other failures; a browser test plays the whole case (conflict, deletion elsewhere, Discard, new ticket) in Chromium and Firefox
-  proof: npm test 494/0; DRAFT_RUNS=400000 random test pass; npm run e2e Chromium 142/0 and Firefox 142/0; core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...'
+  proof: npm test 494/0; DRAFT_RUNS=400000 random test pass; npm run e2e Chromium 143/0 and Firefox 143/0; core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...'
 - [x] A 404 that does not mean the ticket was deleted never says 'deleted elsewhere', and the typed text stays: a repository the server does not know shows no Discard; a write to a ticket that was filed away elsewhere is covered by the item on tickets off the board
   proof: core/web/ui/e2e/move.e2e.ts 'a 500, a lost connection or an unknown repository: ...'; core/web/ui/src/features/create-ticket/model/draft.test.ts 'a write failing with 404: no Discard...' and 'a ticket filed away between the read and the write is off the board'
 - [x] Discard drops only the draft it was pressed on, and only if the last read still said that the ticket is deleted or off the board; a save that is running ends first, and no request goes to that ticket afterwards
