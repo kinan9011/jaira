@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:26:01Z
+updated-at: 2026-12-22T16:30:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:01:46Z
@@ -39,7 +39,7 @@ round: 5
 back-from: critique
 back-by: lane
 back-count: 1
-test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-6 verified, named tests run; real binary against local TLS/HTTP servers: https->https works, down/hop-down/down-up/remote/bad Location/loop refused with 0 hits on the http server, loopback override works, http download_url skipped, refused upgrade leaves the binary untouched; browser tests not run; writes nothing concurrently"
+test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 tests run in that suite; 120 release-build runs (15 secret forms with @ and typed %40, market/--json/self upgrade --check, three variables): no user name or password in stdout or stderr; a mirror with a query is shown without it and fetched with ref=; plain http with a user name skipped with a warning; two parallel dod writers 30/30 both land, read-only ticket folder exits 1 with the file unchanged"
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
 review-verdict: "send-back: DoD 4 - in a released build an error of jaira lanes market shows the user name and part of the password when the user part of JAIRA_MARKET_API holds a ?"
 review-round: 3
