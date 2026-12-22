@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T11:05:52Z
+updated-at: 2026-12-22T11:05:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -47,7 +47,7 @@ claimed-at: 2026-12-22T10:07:50Z
 - [x] RoadmapPage.svelte, state: add `let refused = $state<Record<string, string>>({})` below `notice`, comment "refusals whose dialog was closed, by the change they are about". Reset it with `refused = {}` in the effect that runs on another repo, beside `notice = ""`. Leave `notice` for push failures, colour refusals and [+] refusals as it is. Import `message` from @/shared/lib/message.
 - [x] RoadmapPage.svelte, add `dialogWrite(what: string, fn: () => Promise<Written>): Promise<Written | null>` right after close() and labelOf(): keep `const mine = turn`, `delete refused[what]`, then try { const w = await write(fn); return mine === turn ? w : null } catch (e) { if (mine === turn) throw e; refused[what] = message(e); return null }. Comment: null means there is no dialog left to act on; a refusal is thrown only while its dialog is open. When another repo is shown, shown.write() already answers null, so nothing is noted then.
 - [x] RoadmapPage.svelte, submit(): replace write() by dialogWrite() with what = `Create ${f.name}` or `Edit ${labelOf(id)}`; `if (!w) return;`, then select and close() as now. Drop its own `mine`. MilestoneForm.svelte does not change: it still shows what submit() throws.
-- [ ] RoadmapPage.svelte, pick(id) and remove(): use dialogWrite() with what = `Connect ${label}` and `Remove ${labelOf(id)}`; act (select, close()) only when it returned an answer; catch sets dialogError without a turn check. For pick take the label from plus.choices.find((c) => c.id === id)?.label ?? labelOf(id). Drop their own `mine`. Compute what before the await, because a label can change.
+- [x] RoadmapPage.svelte, pick(id) and remove(): use dialogWrite() with what = `Connect ${label}` and `Remove ${labelOf(id)}`; act (select, close()) only when it returned an answer; catch sets dialogError without a turn check. For pick take the label from plus.choices.find((c) => c.id === id)?.label ?? labelOf(id). Drop their own `mine`. Compute what before the await, because a label can change.
 - [ ] RoadmapPage.svelte, markup between loadError and notice: {#each Object.entries(refused) as [what, why] (what)} <div class="mark error" role="alert">{what} failed: {why} <button class="dismiss" onclick={() => delete refused[what]}>Dismiss</button></div> {/each}. Style .dismiss like .more in TicketPanel.svelte (font: inherit, no background, 1px var(--line) border, small padding). Use a div, not p.mark: existing tests read p.mark for the notice line.
 - [ ] core/web/ui/e2e/move.e2e.ts, untouched(): read `.mark` instead of `p.mark`, so the repo switch tests also prove that no refusal shows on the other repo. Add a helper `const refusals = () => page.locator(".mark.error")`.
 - [ ] e2e, loop over WRITES: test `a ${name} refused after its dialog was closed is told on the page`: roadmaps(), holdBack(method, path, true), send(m), press Escape, wait until modal().count() is 0, release(); refusals() has one entry that contains "failed: refused" and the name of the milestone (new-<a> for create, b for connect, a for edit and remove). Then Dismiss removes it.
