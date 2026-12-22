@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:43:07Z
+updated-at: 2026-12-22T07:43:12Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -73,3 +73,4 @@ Address match: the panel's read already goes through store.go resolve(), and its
 Board without a repo: keep the choice rather than only show a notice; an unknown board falls into the existing 404 fallback, which has its notice.
 Focus is meant literally: a click on plain text in the panel leaves focus on the page body, and z and c work then.
 Merge: feat/cf12t1 also changes the UI, so core/web/ui/dist will conflict; rebuild it with npm run build, do not merge it by hand. No file of cf12t1 or tq4yrm is touched otherwise.
+- **2026-12-22 07:43 · Kinan** — critique: no finding. The address match reuses the panel's answer instead of a second match rule, the board without a repository falls into the existing 404 notice. The filter lost by such an address is older and already filed as 9Z37Y5.
