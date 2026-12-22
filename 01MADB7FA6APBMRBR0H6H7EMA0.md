@@ -20,10 +20,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:47:27Z
+updated-at: 2026-12-22T11:00:41Z
 updated-by: Kinan
-claimed-by: DZQ75T-2050530
-claimed-at: 2026-12-22T10:20:51Z
+claimed-by: DZQ75T-508338
+claimed-at: 2026-12-22T11:00:41Z
 outcome-what: "A follow-up in the terminal board is saved in one write: edit.Create takes question, mode and waiting-on. The second write and its retry code are gone, and the draft closes before the board is read again."
 outcome-why: "A retry had to guess whether a value on the new ticket came from the failed write or from another session, and it guessed wrong."
 outcome-resolves: "A failed save writes nothing and keeps the draft; a refused mode leaves no ticket; a failed reload after the write leaves one ticket open. A create that fails after writing the file is XKW1VW."
