@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:41:15Z
+updated-at: 2026-12-22T18:41:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T18:32:10Z
 
 - [x] A click outside the search, people, tags, milestones, lane and key map popups closes them, and a click inside does not
   proof: e2e/move.e2e.ts "a click beside a popup that holds nothing typed closes it, a click inside does not", Chromium and Firefox
-- [ ] An outside click on a picker leaves the filter as it was, like Esc
+- [x] An outside click on a picker leaves the filter as it was, like Esc
+  proof: same test: a tag ticked, then a click beside; the address holds no tag: filter
 - [ ] The move dialog and the roadmap dialog still stay open on an outside click
 
 ## Options
