@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:42:57Z
+updated-at: 2026-12-22T07:43:00Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -64,3 +64,8 @@ Why a flag and not 'boardError is set, so refetch after every list answer': load
 The server adds no loop: hub.go publishes 'repos' only when the list or an error text changed, not on a failed board read.
 A repo that breaks while shown now drops its old board from memory (data null, as when it was broken from the start). The page already shows 'This repository cannot be opened' then; without it the old board came back stale after the repair.
 Tried on a scratch copy of live.ts: all cases above pass, no existing test breaks through this change.
+- **2026-12-22 07:43 · Kinan** — critique: core/web/ui/src/shared/lib/live.ts:165 loadBoard returns early on info.error without setting recheck, and live.ts:170 clears recheck for a read of the repo shown before; so a broken repo selected while a newer /api/repos answer is in flight stays on Loading with the old error once that answer says it is repaired. Set 'recheck = true' in the info.error branch: nothing was read, the decision rests on the list alone
+Steps, reproduced with createLive: repo a is shown, b is listed as broken; r (or a stream open, or a repos plus a change event for a) starts a list read and a board read of a; the board of a answers first; b is selected and its old list entry says broken; the list answers with b repaired. Result: boardError 'cannot open', data null, no request for the board of b until the next event or r.
+The window is as short as one /api/repos answer, and the base commit has the same fault, but it is this ticket's own class (board decision on a list older than the event) and breaks the rule in the header of live.ts.
+Tried on a scratch copy: with that one line the 44 tests of live.test.ts pass, and a random run of 20000 sequences (break, repair, repo gone, select, pause, reconnect, r, answers out of order) ends wrong 0 times instead of 8. No loop: that branch sends no request. Please add the steps above as a node test and rebuild core/web/ui/dist.
+Let stand: the flag itself. Reading the list first and then always the board would be simpler, but reads the board twice at start, which definition-of-done item 2 of 1KE1PC forbids.
