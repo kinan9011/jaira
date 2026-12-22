@@ -1,7 +1,7 @@
 ---
 id: 01MAFQT9P10TNH2G8M5SJPXRD7
 title: "Ship third-party licence notices and correct the Kanzo rule in the web board spec"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,13 +26,13 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T21:04:20Z
+updated-at: 2026-12-22T21:04:23.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
-outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-notices.mjs, packed it into every release archive, checked it in CI; switched off Vite's modulepreload polyfill and rebuilt dist; corrected the Kanzo rule in the web board spec; credited Kanzo in the README"
+outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-notices.mjs, packed it into every release archive, checked it in CI; switched off Vite's modulepreload polyfill and rebuilt dist; corrected the Kanzo rule in the web board spec; README has a Licence section, without naming Kanzo"
 outcome-why: "Release downloads carried 28 libraries without the licence texts MIT, BSD and Apache-2.0 require, plus Vite's polyfill, which Vite's own list does not report; the spec suggested a clean-room build that did not happen"
-outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; spec and README say what the definition of done asks"
+outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; the spec says what the definition of done asks; the README credit was dropped by Kinan's decision"
 executed-by: opus
 review-summary: none
 review-gaps: "none: round 2 adds one build option and one ten-line guard, both needed. Left alone: the platform list typed beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
