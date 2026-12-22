@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T10:13:06Z
+updated-at: 2026-12-22T10:13:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -46,6 +46,23 @@ claimed-at: 2026-12-22T10:07:56Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Start after YGCASV is committed: both change the notice area of core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte. entities/milestone/model/types.ts, Written: add `not_queued?: string` and extend the comment: push_error holds that text too, in front of a push failure.
+- [ ] features/edit-ticket/model/store.svelte.ts: add `export const noteUnqueued = (repo: string, milestone: string, message?: string) => noteQueue(queued, repo, "", milestone, message)` with the comment "a write of the milestone itself (roadmap page) has no ticket: it stands under the empty id". notices.ts keeps its code; say in the comments of noteQueue and queuedOf that the id is empty for the roadmap page.
+- [ ] store.svelte.ts, sent(): when milestone is set and t.not_queued is empty, also call noteUnqueued(repo, milestone): a queued write from the ticket panel sends the whole milestone file, so it ends the roadmap warning too. An unqueued panel write leaves the roadmap warning alone.
+- [ ] features/edit-ticket/index.ts: export noteUnqueued from the store and pushFailure from ./model/notices. The page imports noteUnqueued, unqueuedOf, dismissUnqueued and pushFailure from @/features/edit-ticket; pages may import features, so nothing moves to shared.
+- [ ] RoadmapPage.svelte, write(): take `const r = repo; const n = ++asked;` first. Wrap fn: shown.write(async () => { const a = await fn(); if (a.id && n > (answered[a.id] ?? 0)) { answered[a.id] = n; noteUnqueued(r, a.id, a.not_queued); } return a; }). `let asked = 0` and `const answered: Record<string, number> = {}` are plain variables, not $state. The wrap notes the warning for repo r even when shown.write() answers null because another repo is shown.
+- [ ] RoadmapPage.svelte, write(), after the await: `if (w) { const failed = pushFailure(w); notice = failed ? `Saved here, but not pushed: ${failed}` : ""; }`. The text for a failed push stays word for word.
+- [ ] RoadmapPage.svelte, markup after the refused list of YGCASV and before notice: {#each unqueuedOf(repo, "") as [milestone, text] (milestone)} <div class="mark" role="status">{text} <button class="dismiss" onclick={() => dismissUnqueued(repo, "", milestone)}>Dismiss</button></div> {/each}. The repo effect must not clear these; they are keyed by repo. Reuse the .dismiss style.
+- [ ] features/edit-ticket/model/notices.test.ts: test "a roadmap warning, under the empty id, stays apart from the tickets of its repo": noteQueue with id "" for m1 and m2 and with id "T1" for m1; queuedOf(q, "r", "") lists m1 and m2 only, queuedOf(q, "r", "T1") lists its own only, clearing "" / m1 leaves m2 and T1.
+- [ ] e2e/move.e2e.ts, beside the roadmap tests: helper `unqueue(name, path, push = "")` that routes the writes on path, fetches the real answer and fulfils it with not_queued: `${name} could not be queued` and push_error: that text, plus `; ${push}` when push is given (see the test "a milestone write that was not queued stays in the panel until dismissed"). Helper `const warnings = () => page.locator("div.mark[role=status]")`.
+- [ ] e2e test "a roadmap warning of a change not queued stays until dismissed or its milestone is queued": Next colour on a with unqueue: one warning. The same on b with its own text: two warnings. unrouteAll, Next colour on b: only the one of a is left. Edit b and Save: still there. Next colour on a: gone. Then unqueue a once more and press Dismiss: gone.
+- [ ] e2e test "a push failure beside a change not queued is told once each": unqueue with push "remote is away": p.mark reads exactly "Saved here, but not pushed: remote is away" and the not-queued text is on the page once. A clean write of b empties p.mark and leaves the warning. A further case with push_error only and no not_queued gives the p.mark line and no warning.
+- [ ] e2e test "a roadmap warning belongs to its repo": hold the unqueued colour answer of a back, m.toTwo(), let it through, m.untouched(); m.forward() or the address of repo one shows the warning. Go to #/<one>/board and back to the roadmap: still there. Go by the address inside the page, never page.reload(), which empties the store.
+- [ ] e2e test "a late answer of an older write does not clear a newer warning": two Next colour on a; the route holds the clean answer of the first and answers the second with not_queued; then let the first through: the warning is still there. The other way round (first unqueued and late, second clean): no warning.
+- [ ] e2e test "a milestone queued from the ticket panel ends its roadmap warning": create a ticket, unqueue a, open the ticket over the roadmap by the address (?ticket=<id>), tick milestone a under Change milestones: the roadmap warning is gone.
+- [ ] Write core/release/notes/63W0N2.md, one line: - When the web roadmap says that a milestone change "could not be queued for the remote", fix the cause it names and make the change again if it is gone after the next fetch; the warning now stays through other changes until you dismiss it or that milestone is saved and queued.
+- [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox. Commit sources, dist, tests, note and ticket file together as fix(63W0N2).
 
 ## Progress
 
