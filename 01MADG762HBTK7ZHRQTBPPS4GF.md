@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:35:36Z
+updated-at: 2026-12-22T10:35:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2364014
 claimed-at: 2026-12-22T10:29:11Z
@@ -52,7 +52,7 @@ claimed-at: 2026-12-22T10:29:11Z
 - [x] Failing test, same file, TestRejectRefusalNamesACommandThatSends: a pulled ticket with an unsent note and its file removed; 'reject' is refused and names 'jaira fetch'; run that; the same reject then succeeds. Red today: the second reject is refused with the same words
 - [x] Failing test, same file, TestTypedFetchReportsAMergeAndAHeldTicket: a second clone writes the ref first, once another field, once the same field; the typed fetch prints TicketLine for each on stderr, each once. Red today: nothing is sent and nothing printed
 - [x] Guard test, same file, TestBackgroundFetchSendsNoTicket: the args of refsync.FetchTask against the same waiting note; the ref is unchanged, the entry still queued, stderr empty. Green today and has to stay green: it pins the decision that only a typed fetch sends
-- [ ] core/refsync/refsync.go, beside Dirty: a one-line method SendWaiting that sets y.dirty, so the one flush after the command runs. Not a direct Flush inside fetch: together with afterCommand that would flush twice and report a held ticket twice
+- [x] core/refsync/refsync.go, beside Dirty: a one-line method SendWaiting that sets y.dirty, so the one flush after the command runs. Not a direct Flush inside fetch: together with afterCommand that would flush twice and report a held ticket twice
 - [ ] internal/cli/fetch.go: after refs.Incoming() succeeded, call refs.SendWaiting() unless g.milestonesOnly. flushRefs, SpawnFetch, FetchTask and web.go fetchInChild stay as they are: both background callers already pass --send-milestones-only
 - [ ] Texts: say in the 'jaira fetch' help, docs/COMMANDS.md (fetch row) and README.md (offline writing) that a typed fetch sends and the background one does not; refs.go 'goes out with your next command' (ticket and epic) becomes 'goes out with the next command that writes, or with jaira fetch'; Release's 'send or resolve it first' names 'jaira fetch'; Reject's text stays, it is true now
 - [ ] core/release/notes/PPS4GF.md, one line starting '- ': run 'jaira fetch' to send a write that is still waiting; what was merged or held is reported on stderr; the automatic background fetch still sends no ticket
