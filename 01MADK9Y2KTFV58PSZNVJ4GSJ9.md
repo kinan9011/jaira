@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:24:38Z
+updated-at: 2026-12-22T12:24:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -65,6 +65,7 @@ hunt-verdict: "fail: bughunt done at 9c041827, 1 change blocker (a delete inheri
   proof: core/ticket/touch_test.go TestAStampWithAFractionIsLaterThanTheWholeSecond; UI and cockpit use Date.parse, collect.py takes the date prefix
 - [x] Mixed builds: this build writes a fraction, 0.6.13 writes the same ticket a second or more later, then this build again: nothing is dropped; shown by a test
   proof: core/refsync/samestamp_test.go TestAWriteAfterAnOlderBuildDropsNothing; run by hand with installed jaira 0.6.13
+- [ ] Which lease a queued entry takes over from the one it replaces is one rule, stated in one comment, and a table test covers every pair of queued and new entry (write, delete, move off the board; same and different updated-by; same second and later): no row loses a teammate's text
 
 ## Options
 
