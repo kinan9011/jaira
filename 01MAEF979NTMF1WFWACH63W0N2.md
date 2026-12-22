@@ -1,7 +1,7 @@
 ---
 id: 01MAEF979NTMF1WFWACH63W0N2
 title: "Web roadmap: a 'could not be queued' warning disappears at the next write"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T12:19:17Z
+updated-at: 2026-12-22T12:19:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
-outcome-what: "Roadmap page keeps not-queued warnings per milestone in the edit-ticket store (empty ticket id), shown until Dismiss or a queued write of that milestone; the send order decides between overlapping writes."
-outcome-why: "Every later write replaced the notice line, so the only word of a change that will never reach teammates disappeared."
-outcome-resolves: "Warning survives other writes, board and repo switches, and late answers; push failure text unchanged and not doubled; a queued milestone change from the ticket panel ends it. npm test 472/472, e2e 109/109 Chromium and Firefox. Checked: overlapping writes, refused writes (no change), repo switch, text rendered as text."
+outcome-what: "Both warning findings and the ordering finding fixed: answers of milestone writes name queued and unqueued IDs (msRecorder), and the edit-ticket store orders tickets', panel's and roadmap's answers by send number per repo and ID."
+outcome-why: "A write that changed nothing cleared the warning, a successor's failure was filed under the removed milestone, and panel and roadmap writes overtook each other."
+outcome-resolves: "Unchanged Save keeps the warning; a successor's failure stands under the successor; an older panel answer clears nothing newer. npm test 476/476, e2e 116/116 Chromium and Firefox, go test -race internal/cli core/web."
 review-summary: |-
   (1) core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:111-113 and core/web/ui/src/features/edit-ticket/model/store.svelte.ts:30 take every answer without not_queued as 'this milestone was queued'. That is not so when the write changed nothing: core/milestone/write.go:206 (editLocked) returns before saveAll and queues nothing. Goal of a not queued, warning shows, Edit a, Save with the same values: 200 without not_queued, the warning goes, the change is still only here and the next fetch overwrites it. The same with Connect or Remove sent twice.
   (2) core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:113 files the warning under the milestone of the request, but Remove also saves the milestones behind it (write.go saveAll with succ). If only the one behind could not be queued, its warning stands under the removed one: a later write of the removed one clears it, a queued write of the right one does not. Fix for the first two: let the answer name the milestones it did queue and the one it could not. internal/cli/web_roadmap.go and the ticket milestones write can pass a recorder around w.y that notes the IDs of RecordMilestone calls (embed the Syncer, so CatchUpMilestones still runs). The store clears exactly the queued IDs and files the warning under the failed one. No change to core/refsync; core/milestone keeps recording nothing for an unchanged file (write_test.go asserts it).
