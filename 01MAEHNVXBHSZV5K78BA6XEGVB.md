@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:58:34Z
+updated-at: 2026-12-22T15:59:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -133,3 +133,4 @@ Limits as in round 1.
 Tests: rows for '##Options', '##Plan', '##Progress', '#plan' and the checkbox line with a fence sign, with a note below that holds one.
 - **2026-12-22 15:50 · Kinan** — dispatcher, correction to my decision above, point 2: testing showed that a pair of fence signs can also HIDE work: under '## Notes' a swallowed '## Plan' drops its open step and the move to done succeeds. So: inside a fence a heading counts when it names a gate section (as now) or is a bare Plan name at level one or two. Boxes below a '## Plan' comment in a fence then land in Plan, whose open steps the gate refuses too, so nothing gets past. '## Options' inside a fence stays text: opening it would take boxes out of the gate. Point 1 and the checkbox part of point 2 stand. Test over the class on the gate itself: with '##Plan' and with a fenced-over '## Plan' below '## Notes' the move to done is refused.
 - **2026-12-22 15:56 · Kinan** — Round 3: dispatcher decisions built (glued names at 2+ signs in HeadingText, listMarker without checkbox, bare Plan counts inside a fence at level 1-2). Corpus 370 files identical to 1e2f8b84^. 200000 generated bodies vs 1e2f8b84^: some Plan items found then are gone or moved now, three classes, all inside the decision's limits: (1) '#Plan' and '##Plan:' are text; (2) a Plan heading that is not bare level 1-2 ('## Implementation plan', '## Plan (revised)', '### Plan') swallowed by two fence signs loses its steps; (3) a Plan-named subheading stays in the section above (ticket rule), so under After done its steps are no longer checked by the move to done. Same compare vs 70c52da2: moves only from the now recognised headings; '##Progress' now ends a section like '## Progress'. DoD items themselves never go missing vs 1e2f8b84^.
+- **2026-12-22 15:59 · Kinan** — dispatcher, the measure from here on: an open box that refused the move to done before this ticket still refuses it now. It may move between Plan and Definition of Done; to After done only where the heading names it or the box stands in a subheading below After done. More refusals than before are allowed, fewer are not. Critique checks 304455b1 against this on the gate's own decision.
