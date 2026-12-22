@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:16:02.001Z
+updated-at: 2026-12-22T20:16:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -90,3 +90,4 @@ back-count: 1
 - **2026-12-22 20:09 · Kinan** — bughunt: done at b46daddc - 2 findings (0 change, 2 pre-existing) in 4 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/service/service.go core/web/ui/dist/index.html core/web/ui/dist/sw.js core/web/ui/index.html core/web/ui/public/sw.js core/web/ui/src/shared/lib/theme.test.ts
 - **2026-12-22 20:15 · Kinan** — review: done at b46daddc
 - **2026-12-22 20:15 · Kinan** — review: fix-now: 1. no test pins what the rewritten plist and task XML carry beyond command, log path and user: with KeepAlive removed, RunAtLoad or the logon trigger set to false, RestartOnFailure at 0 or ExecutionTimeLimit removed, go test ./core/service still passes; fix: assert these keys in TestPlistRoundTripsHostileStrings and TestTaskXMLQuotesTheCommandLine (core/service/service_test.go) 2. the first-paint test ignores the attribute name (setAttribute: (_, v)), so writing data-thme instead of data-theme in core/web/ui/index.html passes all 496 tests and the light flash comes back; fix: record a value only when the name is data-theme (core/web/ui/src/shared/lib/theme.test.ts)
+- **2026-12-22 20:16 · Kinan** — round 2, tests only: service_test.go now asserts every plist and task XML key that sets a start, restart, limit or right; theme.test.ts records the value only under data-theme. Nine broken variants of service.go and one of index.html each fail the tests now. dist and the shipped code are unchanged since b46daddc.
