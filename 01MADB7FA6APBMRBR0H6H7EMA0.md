@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:54:37Z
+updated-at: 2026-12-22T09:58:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -80,3 +80,4 @@ Follow-up filed as XKW1VW, not part of this ticket: when the create itself fails
 - **2026-12-22 09:32 · Kinan** — The draft body cannot be edited, so only the fields can change between saves. A side effect of letting a message return to the editor: a field write refused on tab in an existing ticket now returns to the editor, not the board. A create that fails after writing the file is a separate, older fault and has its own follow-up ticket.
 - **2026-12-22 09:50 · Kinan** — optimize: sent back. 1. internal/tui/followup_retry_test.go: delete ctrlS and call m.key(save()). save in edit_test.go of the same package is already the ctrl+s key press.
 Nothing else to remove. Left alone: createFrom and setExtras are gone with no caller left; the older tests in followup_test.go that spell out the ctrl+s key are not part of this change.
+- **2026-12-22 09:58 · Kinan** — bughunt: change: blocker: internal/tui/followup.go:236 - A second save after a failed one can erase what somebody else wrote. It happens to the question, mode and waiting-on fields when the person left them empty: the draft has no record of them, sees a difference to the ticket and writes the empty value. Example: the first save fails, another session sets a question on the new ticket, ctrl+s again: the question is gone. Ran a temporary terminal board test (removed afterwards): question on disk after the retry was empty.
