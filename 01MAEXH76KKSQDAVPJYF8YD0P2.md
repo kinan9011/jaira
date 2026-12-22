@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:35:14Z
+updated-at: 2026-12-22T15:35:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-22T14:42:22Z
   proof: TestWebTagWithABrokenTagListIsSavedWithAWarning (tag once), TestWebItemAndPatchWritesAreOneStep (n=1, AddItems again holds it once)
 - [x] release note line in core/release/notes/<ID>.md
   proof: core/release/notes/8YD0P2.md:1
-- [ ] add items, tick item, patch and replacing the body write the file once: the ready flag is in the same write, so no step is left that can fail after it; Go test counts one recorded write each, checks that ready flips both ways, and that a failed write leaves the file as it was byte for byte
+- [x] add items, tick item, patch and replacing the body write the file once: the ready flag is in the same write, so no step is left that can fail after it; Go test counts one recorded write each, checks that ready flips both ways, and that a failed write leaves the file as it was byte for byte
+  proof: TestEditsWriteTheTicketOnce, TestOneWriteFlipsReadyBothWays (core/edit/oncewrite_test.go)
 
 ## Options
 
