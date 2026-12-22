@@ -25,8 +25,10 @@ related: []
 follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits: []
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:45:33Z
+updated-at: 2026-12-22T20:45:34Z
 updated-by: Kinan
+claimed-by: DZQ75T-490521
+claimed-at: 2026-12-22T20:45:34Z
 ---
 
 # Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README
