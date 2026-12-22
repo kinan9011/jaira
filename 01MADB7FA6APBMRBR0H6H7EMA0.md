@@ -20,10 +20,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:32:09Z
+updated-at: 2026-12-22T09:48:37Z
 updated-by: Kinan
-claimed-by: DZQ75T-2324415
-claimed-at: 2026-12-22T09:05:07Z
+claimed-by: DZQ75T-226508
+claimed-at: 2026-12-22T09:48:37Z
 outcome-what: "The draft remembers what the create wrote; every save then writes the fields that differ, in one write. A message raised in the editor closes back to the editor. createFrom and setExtras are gone."
 outcome-why: "A second save after a failed write wrote only three fields, closed the draft and kept the old title without a word."
 outcome-resolves: "Tests make the second write fail, change fields and save again; another writer's field survives and an emptied field ends up empty."
