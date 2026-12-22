@@ -1,0 +1,53 @@
+---
+id: 01MAFQT9P10TNH2G8M5SJPXRD7
+title: "Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Every jaira download carries the licence texts of the libraries inside it, and the repository says truthfully how the web board relates to Kanzo."
+context: |-
+  jaira ships other people's libraries without their licence texts, which MIT, BSD and Apache-2.0 require in binary downloads.
+  Releases: the archives hold only README.md and LICENSE* (files: in .goreleaser.yaml). The Go libraries in the binary (bubbletea, cobra, fsnotify, go-yaml, ulid and their indirect dependencies) are named nowhere. Versions already released have this gap too.
+  Web board: core/web/ui/dist bundles svelte, marked (MIT) and dompurify (MPL-2.0 OR Apache-2.0). The Vite build strips even DOMPurify's @license comment.
+  Spec: docs/superpowers/specs/2026-12-19-web-board-design.md says not to open Kanzo's src while writing the page. Earlier session logs show that agents did read it, so the board is not a clean-room build and the spec must not suggest it is. The closest parts were rewritten in JMDM7T.
+  README: the web board's layout is modelled on Kanzo (https://github.com/emanuele-em/kanzo, AGPL-3.0; jaira is MIT) and nothing says so. The credit is courtesy, not a duty.
+  What triggered it: a licence check of feat/web-board against Kanzo on 2026-12-22, asked for by Kinan. It found no shared icons, SVG paths or UI texts, and no code match beyond prescribed file formats and common idioms.
+  Where to work: the web board and its spec are on feat/web-board, not on master, so branch from there.
+  Not checked yet: the licence of every indirect Go dependency.
+definition-of-done: "THIRD_PARTY_NOTICES in the repository root holds the copyright line and licence text of every Go module linked into the binary on any released platform, and of svelte, marked and dompurify"
+tags:
+  - release
+  - web
+  - docs
+blocked-by: []
+related: []
+follows: 01MAFNAXWPT0W1Q194SSJMDM7T
+commits: []
+created-at: 2026-12-22T20:41:48Z
+updated-at: 2026-12-22T20:41:49Z
+updated-by: Kinan
+---
+
+# Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README
+
+## Definition of Done
+
+- [ ] THIRD_PARTY_NOTICES in the repository root holds the copyright line and licence text of every Go module linked into the binary on any released platform, and of svelte, marked and dompurify
+- [ ] Every release archive contains THIRD_PARTY_NOTICES: it is listed under files: in .goreleaser.yaml and a snapshot build shows it in the tar.gz and the zip
+- [ ] CI fails when a shipped Go module or a library bundled into core/web/ui/dist is missing from THIRD_PARTY_NOTICES, shown by a run with one entry removed
+- [ ] The licence of every shipped dependency is checked, and any that does not fit an MIT release is reported on this ticket
+- [ ] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
+- [ ] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
