@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:41:19Z
+updated-at: 2026-12-22T18:41:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -47,4 +47,4 @@ claimed-at: 2026-12-22T18:32:10Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 18:41 · Kinan** — closedby="any" instead of an own click handler: a click on the dialog's padding also has the dialog as target, so a handler needs geometry and drag cases the browser already covers. The e2e popup test must stand before the roadmap tests, which leave the page on another repo.
