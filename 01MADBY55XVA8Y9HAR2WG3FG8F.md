@@ -21,10 +21,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:31:16Z
+updated-at: 2026-12-22T08:37:49Z
 updated-by: Kinan
-claimed-by: DZQ75T-1066765
-claimed-at: 2026-12-22T08:19:12Z
+claimed-by: DZQ75T-1592902
+claimed-at: 2026-12-22T08:37:49Z
 outcome-what: "StripChecklistSections leaves out only parsed items, the proof kept per item and the Plan placeholder; an empty section drops its heading only when the heading is exactly a section name. StripNotes cuts from the first note to the section end. Terminal detail view puts a label wider than 12 columns on its own wrapped line. No UI or dist change."
 outcome-why: "Both functions cut whole sections, so typed prose was saved in the file but shown in neither the web panel nor the terminal detail view (Progress prose: web only)."
 outcome-resolves: "DoD 1-5 proven by the tests named on each item; DoD 6 stays superseded by TestDetailKeepsChecklistProse. go vet ./... and go test ./... pass. Checked: concurrency, permissions, failure halfway do not apply (read-only functions); unusual input: empty, CRLF, indented lines, code block, duplicate section names, double proof, own-text headings, long heading."
