@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:46:19Z
+updated-at: 2026-12-22T17:46:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-2000989
 claimed-at: 2026-12-22T17:46:16Z
@@ -47,13 +47,12 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Head 6dc44dbb. Nothing removed in this round, no code changed, nothing left over that is worth a new dist and two browser runs.
-  The three small points of the earlier round are done: the board address goes through repoApi, the closing mend() without effect and the repeated 503 case are gone.
-  No dead code: both halves of the off-board check in look() (filed_away, rejected.kind) are reached by a unit test and a browser test. filed_away cannot be dropped in favour of rejected.kind, nor the reverse: an archived ticket has no rejection, and a ticket rejected by a teammate has filed_away empty.
-  Left on purpose: the unit case 'rejected and filed away' takes the same path as 'filed away'; it is one table row and is the answer a local 'jaira reject' gives. The {} case of the empty-rejection test is what every other save test reads; it costs nothing. tickets() in draft.svelte.ts:15 still builds its address by hand; it is older than this branch.
-  The two-clone browser test beside the local 'rejected' one is no duplicate: only there does the file stay in tickets/.
-  Checked: npm test 495/0. Browser tests not run in this lane.
-  The bare remote plus a server of its own is set up inline at e2e/move.e2e.ts:324 and again at :986. Two places, a few lines each: a helper is not worth it before a third.
+  note: limit: a teammate archives the ticket or files it in the logbook in another clone, and the file here is not committed: this page cannot see it. After 'jaira fetch' Save is refused without Discard, and the message names 'jaira pull <id>'; after that pull Save puts the text onto a ticket the teammate took off their board, and the page does not say so (played by the critique lane, not repeated here)
+  note: limit: a teammate deletes the ticket in another clone and the file here is not committed: Save goes through and the ticket stays on this board; the page does not say that it was deleted there (played by the critique lane, not repeated here)
+  note: limit: a ticket file that is there but cannot be read (conflict markers, emptied) offers no Discard on purpose: the form keeps the text and blocks the next new ticket until the file is repaired
+  note: limit: a broken ticket file that was also renamed by hand, so that its name no longer starts with the ticket id, is still called deleted; the text stays until Discard is pressed
+  note: elsewhere: core/web/ui/e2e/move.e2e.ts:522 'Ctrl-clicked cards move together' failed once in Chromium under load and passed alone; this branch does not touch it
+  note: elsewhere: 'jaira fetch' can stop with 'cannot lock ref' when a running 'jaira web' updates the same ticket ref; a second run works (seen by the testing lane; no Go code changed here)
 test-verdict: "pass at 6dc44dbb: go vet ok; go test -race 42 pkgs ok, 0 cached; npm 495/0; random 400000 177/0; e2e Chromium 144/0 (rerun alone; first run 143/1 on an untouched multi-select test under load), Firefox 144/0; dist equal; teammate reject after fetch and after pull in both browsers: off the board, Discard, next ticket saves, rejected ticket and ref unchanged; DoD 1-7 hold"
 hunt-verdict: "pass: bughunt done at 6dc44dbb, 0 change, 0 pre-existing"
 ---
