@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:50:31Z
+updated-at: 2026-12-22T07:50:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-4123504
 claimed-at: 2026-12-22T07:42:00Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-22T07:42:00Z
 
 ## Definition of Done
 
-- [ ] Prose under '## Progress' before the first note, and with no note at all, shows in the web panel
+- [x] Prose under '## Progress' before the first note, and with no note at all, shows in the web panel
+  proof: TestStripNotesKeepsProse (prose with no note, before the first note); TestWebPanelKeepsTypedProse
 - [ ] Prose lines inside Plan, Definition of Done and After done show in the web panel beside their items
 - [ ] Notes and checklist items still show once each; a Go test covers each case; the terminal detail view is checked for the same loss
 - [ ] A fresh ticket's panel shows no template placeholder, no empty section and no bare heading, also with CRLF line endings and after steps were added under the placeholder
