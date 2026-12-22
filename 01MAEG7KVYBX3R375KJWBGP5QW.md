@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:30:56Z
+updated-at: 2026-12-22T16:31:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:01:46Z
@@ -40,7 +40,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 tests run in that suite; 120 release-build runs (15 secret forms with @ and typed %40, market/--json/self upgrade --check, three variables): no user name or password in stdout or stderr; a mirror with a query is shown without it and fetched with ref=; plain http with a user name skipped with a warning; two parallel dod writers 30/30 both land, read-only ticket folder exits 1 with the file unchanged"
-hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
+hunt-verdict: "pass: bughunt done at b2cd356e, 0 blocker; 1 change note (market.go:70-73, a ref= already in a query with @ or %40 stays first), known, no blocker"
 review-verdict: "send-back: DoD 4 - in a released build an error of jaira lanes market shows the user name and part of the password when the user part of JAIRA_MARKET_API holds a ?"
 review-round: 3
 review-check: "Nothing needs a person. The refusals need a test server with its own certificate: go test ./core/selfupdate ./core/market -run 'TestRedirectSteps|TestRedirectLimitIsTen|TestList|TestFetch|TestCleanError' covers them. After the fix, the new test for a released build covers the open point."
