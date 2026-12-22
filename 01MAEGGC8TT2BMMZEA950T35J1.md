@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T16:31:15Z
+updated-at: 2026-12-22T16:33:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1102504
 claimed-at: 2026-12-22T16:29:23Z
@@ -96,3 +96,4 @@ The condition heading-or-noteStart stands twice (schema.go:618, bodyview.go:78);
 - **2026-12-22 16:26 · Kinan** — hunt report: 0 findings | seam diff 0794b3cd..b2cd356e only: core/edit set.go and checklist.go (setReady against this branch's core/ticket and core/gate), core/edit/tags.go, core/milestone/write.go, core/web web.go and config.go, internal/cli web_write.go, web_config.go, web_config_test.go; no module read whole; merge had no conflicts, merged code adds no new call into core/lane, core/market or core/selfupdate; go vet clean, focused tests of ticket, lane, market, selfupdate, edit, gate, milestone, web and internal/cli TestWeb* pass; scratch probe of 15 odd bodies through edit.SetBody: answered, stored and re-read ready agree | not checked: the umbrella's own code (hunted on its branch), web UI and e2e, full suite, -race
 - **2026-12-22 16:26 · Kinan** — bughunt: done at b2cd356e - 0 findings, 0 modules read whole, follow-up hunt of the merge seam since 0794b3cd; concurrency, error paths, input, permissions checked; files: core/release/notes/0T35J1.md core/ticket/bodyview.go core/ticket/proof_test.go core/ticket/schema.go internal/cli/web_note_proof_test.go
 - **2026-12-22 16:29 · Kinan** — review: done at b2cd356e
+- **2026-12-22 16:33 · Kinan** — report: a note's dated line ends the checklist item above it, so its proof line stays with the note | lane signoff, dispatcher context 269k of 1000k, cache warm 60 min after its last answer | head b2cd356e, contains feat/web-board 1b018ff3: race suite, vet, npm test 478, browser tests 137/137 in Chromium and Firefox green; ticket-commit check red on 6e724f62 only; last ticket state left uncommitted in the worktree | open: nothing for a person
