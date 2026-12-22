@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T09:48:36Z
+updated-at: 2026-12-22T09:48:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:42Z
@@ -42,6 +42,7 @@ claimed-at: 2026-12-22T09:26:42Z
 
 - [ ] After the J4GSJ9 commit. Failing test first, core/refsync/flushrace_test.go TestAWriteMeetingAnotherFlushIsNotStale: three writes in one second, the last restoring the first's value; a git wrapper on PATH holds the third's next CheckFresh right after it read the ref, a second Syncer flushes, then it goes on. Expect no error and the ref holding the restored value. Fails today with 'older than its ref', and still fails with only the J4GSJ9 commit.
 - [ ] Failing test, same file, TestAPullMeetingAFlushKeepsTheSentWrite: the same hold inside Syncer.Pull. Expect the file unchanged. Today pull overwrites the just sent write with the state it read before.
+- [ ] Test in internal/cli: set goal=g, tags=ui, tags= in one second, flushRefs after each as in production, last one exit 0 and the ref with empty tags. Green on this base (WTHAEG fixed that form); it pins the definition of done. Retry the round if the second turned.
 
 ## Progress
 - **2026-12-22 09:27 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One worktree (feat/j4gsj9, base origin/feat/web-board 6517b0ef) carries J4GSJ9, R9D7JR, PPS4GF, MKQ650 in this order; at least one commit per ticket. Workers are subagents of the dispatcher.
