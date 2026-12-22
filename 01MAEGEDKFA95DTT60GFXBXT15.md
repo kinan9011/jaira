@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T16:03:59Z
+updated-at: 2026-12-22T16:04:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -33,6 +33,11 @@ hunt-verdict: "pass: bughunt done at adf71c7e, 0 findings"
 review-verdict: "accept: all three definition-of-done items hold; the browser test ran green again on a fresh build of adf71c7e; no defect found"
 review-round: 1
 review-verdict-gaps: "note: limit: a server refusal of an older number that arrives after a valid new one was typed stands under the new one until the next key press; hiding it would hide a failed save"
+review-check: |-
+  1. Run jaira web and open Settings.
+  2. Type abc into Logbook on the board and press Enter. A red text appears below the field.
+  3. Type 10000. The red text stays.
+  4. Type the number that was there before. The red text and the red border are gone, and Save is greyed out.
 ---
 
 # Web Settings: the logbook-days error stays although the value is valid again
