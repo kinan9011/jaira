@@ -22,7 +22,8 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T10:46:30Z
-updated-at: 2026-12-22T10:46:30Z
+updated-at: 2026-12-22T11:29:15Z
+updated-by: Kinan
 ---
 
 # A write of a hand-edited file puts a deleted ticket back on the remote
