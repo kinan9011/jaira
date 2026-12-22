@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:18:17Z
+updated-at: 2026-12-22T08:18:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1052699
 claimed-at: 2026-12-22T08:18:04Z
@@ -33,6 +33,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "none removed. Considered: StripChecklistSections repeats the section scan of checklistUnder (core/ticket/schema.go:610), but it needs line positions and the parser returns items only, so they differ; nothing added is uncalled; the cost is one pass over a body per render."
 ---
 
 # Web panel hides body text typed under Progress or inside a checklist section
