@@ -1,7 +1,7 @@
 ---
 id: 01MADBY55XVA8Y9HAR2WG3FG8F
 title: Web panel hides body text typed under Progress or inside a checklist section
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:58:15Z
+updated-at: 2026-12-22T08:58:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-2187518
 claimed-at: 2026-12-22T08:58:08Z
@@ -29,8 +29,8 @@ outcome-what: "Only '#' signs followed by a space are a heading in the terminal 
 outcome-why: "Lines like '#79 is the cause' or '#42 blocks this' are ordinary text and never reached the terminal."
 outcome-resolves: "DoD 7: TestBodySectionsKeepHashLines renders the hunt's four examples through renderBodySections at widths 80 and 24, and fresh tickets (LF and CRLF) render nothing. Checked: concurrency and permissions not touched (pure rendering); error paths none; input: empty, CRLF, bare '##', glued '#word', long labels."
 review-summary: "internal/cli/web_panel.go:79 strips the checklists before the notes, so body text after an emptied checklist section below Progress is in no place in the web panel; call StripNotes first: DropLeadingTitle(StripChecklistSections(StripNotes(t.Body)))"
-round: 3
-back-from: review
+round: 4
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
