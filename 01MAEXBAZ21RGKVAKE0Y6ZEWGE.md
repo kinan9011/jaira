@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T16:04:14Z
+updated-at: 2026-12-22T16:04:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -27,7 +27,7 @@ outcome-what: draft.svelte.ts imports the type Draft from ./draft.
 outcome-why: tsc reported TS2304 for the unknown name.
 outcome-resolves: "tsc names draft.svelte.ts no more, npm test 478/478, dist unchanged. No release note: nothing a user can see. The vite.config.ts TS2307 (node:url, no @types/node) stays, as planned."
 review-summary: "One import line: draft.svelte.ts now imports the type Draft from the file beside it that defines it. Types are removed when the page is built, so the page itself is unchanged."
-review-gaps: none
+review-gaps: "note: elsewhere: core/web/ui/vite.config.ts:1 - tsc still reports TS2307 for node:url because @types/node is not installed; there before this change and not the TS2304 of this ticket"
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1: tsc names draft.svelte.ts no more (only the known vite.config.ts TS2307), type Draft imported; writes nothing at run time"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 findings"
 ---
