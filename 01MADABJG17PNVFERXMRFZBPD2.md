@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:59:15Z
+updated-at: 2026-12-22T10:05:48Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
@@ -31,6 +31,7 @@ round: 3
 back-from: critique
 back-by: lane
 back-count: 1
+test-verdict: "pass: Head 30ff8d05: build, gofmt, go vet, go test -race of all packages, npm test 468/468, e2e Chromium and Firefox 77/77 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-4 covered by the tests in internal/tui, core/edit and internal/cli, all green. Terminal board behaviour checked through those tests only; jaira delete of a referenced ticket tried: exit 3, names the other ticket, offers --force, both files stay."
 ---
 
 # TUI delete removes a ticket that others still reference
