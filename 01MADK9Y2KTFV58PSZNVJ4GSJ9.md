@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:04:48Z
+updated-at: 2026-12-22T15:05:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:54Z
@@ -262,3 +262,4 @@ To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
 - **2026-12-22 14:44 · Kinan** — Hunt at 5e76db70 settled: its three findings are all there on 01e4b021 without this branch, 0 change. FOR SIGNOFF, known limit, as old as 6517b0ef (5 of 5 runs each): fetch merges your waiting write, then offline you delete, put an old copy of the file back, change it by hand and add a note: the teammate's change is overwritten. No further repair here (teamlead decision 2026-12-22); it is YWVG42. The 409 instead of not_queued on a merged or held ticket and the 'sends all of it' text are K5M5X2.
 - **2026-12-22 14:48 · Kinan** — bughunt: done at 49807f82 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 5e76db70 (49807f82 is R0FRJ0's texts only); 5e76db70's findings were pre-existing; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go internal/cli/web_late.go internal/cli/web_write.go internal/cli/web_move.go core/web/write.go
 - **2026-12-22 15:04 · Kinan** — review: done at 49807f82
+- **2026-12-22 15:05 · Kinan** — review: fix-now: core/release/notes/J4GSJ9.md line 1 says 'merged with their change or held'. With both sides on this build the teammate's same-second write is .001 later; once fetched, the write here is refused (exit 3) and the 'jaira pull' it names drops the hand edit. Say: merged, held or refused, never put over it; copy your edit before the 'jaira pull' a refusal names. One line. The loss through pull itself is older: 0Q8VWN, not this branch. My runs: ~/.cache/jaira-go/review.dIsuYs, one.sh with J=src/jaira-new and J=base/jaira-base.
