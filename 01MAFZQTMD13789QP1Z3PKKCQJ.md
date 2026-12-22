@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:00:42Z
+updated-at: 2026-12-22T23:00:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -48,6 +48,7 @@ claimed-at: 2026-12-22T23:00:27Z
 - [ ] server: POST tickets needs follows; CreateEpic names jaira share when there is no remote
 - [ ] teamlead role: list epics, propose tickets for an empty epic, create after yes
 - [ ] tests: Go (follows, no remote, changed create helpers), node tests, e2e
+- [ ] docs, release note, drop YWGZM3 create line, rebuild dist
 
 ## Progress
 
