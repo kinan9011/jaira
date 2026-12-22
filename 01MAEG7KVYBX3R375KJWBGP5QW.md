@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:44:09Z
+updated-at: 2026-12-22T15:49:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:18Z
@@ -33,6 +33,7 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 1
+test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-6 verified, named tests run; real binary against local TLS/HTTP servers: https->https works, down/hop-down/down-up/remote/bad Location/loop refused with 0 hits on the http server, loopback override works, http download_url skipped, refused upgrade leaves the binary untouched; browser tests not run; writes nothing concurrently"
 ---
 
 # Self upgrade follows a redirect from https to plain http
