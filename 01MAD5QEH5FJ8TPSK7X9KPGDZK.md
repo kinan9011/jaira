@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:48:35Z
+updated-at: 2026-12-22T09:48:47Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-226508
@@ -74,3 +74,4 @@ Checked and fine: Export refuses to overwrite an existing <id>.md, and refresh a
 Not a defect: removing the very last lane sets the board up again with the default lanes on the next load. Load documents that.
 Edges: a symlink is only unlinked, not followed. Named boards (.jaira/boards) are not reached by Remove, as today.
 - **2026-12-22 09:23 · Kinan** — Checked: a second file or an order write failing halfway leaves at worst the file gone and the order line kept, which Load ignores; unreadable files hold no lane, as in Load; two writers unchanged from before. Full go test -race (item 3) is ticked only after the run over the head.
+- **2026-12-22 09:48 · Kinan** — critique: nothing to change in this diff. Left open: when two files hold the lane, the web board's remove answers with status 500 instead of 409, because RemoveLane in internal/cli/web_config.go:305 knows only the refusal for a lane that holds tickets. The text naming both files is still sent. That file is off limits on this branch, so it is reported and not sent back.
