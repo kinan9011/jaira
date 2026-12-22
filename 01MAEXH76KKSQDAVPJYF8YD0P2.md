@@ -1,7 +1,7 @@
 ---
 id: 01MAEXH76KKSQDAVPJYF8YD0P2
 title: "Web: a ticket write whose later step fails is answered as failed although it is saved"
-status: pre-process
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T14:49:20Z
+updated-at: 2026-12-22T14:50:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
