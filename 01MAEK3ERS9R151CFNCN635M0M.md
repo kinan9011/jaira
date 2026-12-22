@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:00:41Z
+updated-at: 2026-12-22T15:00:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-832865
 claimed-at: 2026-12-22T14:57:04Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-22T14:57:04Z
   proof: TestSkippedOverrideSaysWhy
 - [x] The message never holds any part of the address; tested with a password in it, also in an address that does not parse
   proof: TestSkippedOverrideSaysWhy, wantNamedOnce in internal/cli/override_warning_test.go
-- [ ] The line shows once per command, on stderr, for each skipped variable; with --json stdout is still one JSON object; tested for self upgrade, self upgrade --check, lanes market and lanes market adopt
+- [x] The line shows once per command, on stderr, for each skipped variable; with --json stdout is still one JSON object; tested for self upgrade, self upgrade --check, lanes market and lanes market adopt
+  proof: TestSelfUpgradeNamesASkippedOverride, TestLanesMarketNamesASkippedOverride
 - [ ] next, resume, claim, move, the board and the hourly background check print nothing new
 
 ## Options
