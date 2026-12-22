@@ -1,7 +1,7 @@
 ---
 id: 01MAFGC5KVVZA9HBJJRKH9VFBE
 title: "Web board: a click outside a picker or search popup does not close it"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,16 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 311b9b4f26d08301d15af64aab8dfc6343e253bb
+  - e8bb4ea179e95f47c92fdff3d802315dc2a3d0d8
+  - 30c85665bdfd7f53b9a8f2e7101507177c59fa9c
+  - d9641a9794b4a48abb4fa0a1c55006719f13bc5b
+  - 0e23c208e99a7cb4932a067f696c0496298f4cf8
+  - cd78f524b710c8a4ef2ef48f3f42e6f030e41ab7
+  - d83f00bb4d1e6e7aec5b19addeb649fd7743afd7
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:11:51Z
+updated-at: 2026-12-22T21:09:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -84,3 +91,4 @@ review-check: |-
 - **2026-12-22 19:09 · Kinan** — review: done at 0e23c208
 - **2026-12-22 19:11 · Kinan** — hunt report: round 3, 0 findings | read as a diff since e8bb4ea1: core/web/ui/e2e/move.e2e.ts, the only file changed outside .jaira, with beside() and the Retry loop it relies on (MoveDialog, model/move.svelte.ts) | the test 'a retried note the server rejects keeps its field and text' passes in Chromium and Firefox; a scratch copy that makes the move dialog close on a click beside it fails in both, so the new lines do guard this. Not checked: the full e2e suite, Safari, a real touchscreen
 - **2026-12-22 19:11 · Kinan** — bughunt: done at 0e23c208 - 0 findings (0 change, 0 pre-existing) in 1 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/shared/lib/beside.ts core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
+- **2026-12-22 20:32 · Kinan** — accepted by Kinan on 2026-12-22 in the session ('move them to done'); the agent carried out the move with --force on that instruction

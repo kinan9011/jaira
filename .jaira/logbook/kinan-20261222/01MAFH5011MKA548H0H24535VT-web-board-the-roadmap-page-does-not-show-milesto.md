@@ -1,7 +1,7 @@
 ---
 id: 01MAFH5011MKA548H0H24535VT
 title: "Web board: the roadmap page does not show milestones that are not placed on it"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,17 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAFGC5KVVZA9HBJJRKH9VFBE
-commits: []
+commits:
+  - 24f201e3a4139740f09e934a07c220454e3b3531
+  - d9641a9794b4a48abb4fa0a1c55006719f13bc5b
+  - c2b18298648730419467aa4a34921a2ec4887092
+  - cd78f524b710c8a4ef2ef48f3f42e6f030e41ab7
+  - 34e1705d2eb89982efcb607e7630983ce018d9b3
+  - 379f56b131d5857e6d5cfe8dc19afb4b83dff23c
+  - 67215fc21aa727f4df38fe41bf8d3171c59be8c3
+  - 62030a5a876e69ae14764c98e7a7f915ddb14f67
 created-at: 2026-12-22T18:45:19Z
-updated-at: 2026-12-22T19:18:00.001Z
+updated-at: 2026-12-22T21:09:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-2871505
 claimed-at: 2026-12-22T18:45:48Z
@@ -92,3 +100,4 @@ review-verdict-gaps: "note: limit: with an unplaced milestone open and the focus
 - **2026-12-22 19:17 · Kinan** — hunt report: no findings | read as a diff: move.e2e.ts, the only file outside .jaira that changed | the new connect test passes in Chromium and Firefox on the current build, and fails in Chromium on the build of cd78f524, so it does guard the fix. The rest of the browser suite was not run
 - **2026-12-22 19:17 · Kinan** — bughunt: done at 67215fc2 - 0 findings (0 change, 0 pre-existing) in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/4535VT.md core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte
 - **2026-12-22 19:17 · Kinan** — review: done at 67215fc2
+- **2026-12-22 20:32 · Kinan** — accepted by Kinan on 2026-12-22 in the session ('move them to done'); the agent carried out the move with --force on that instruction
