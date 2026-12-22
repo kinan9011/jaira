@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:39:17Z
+updated-at: 2026-12-22T07:39:19Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -36,7 +36,8 @@ claimed-at: 2026-12-22T07:25:48Z
   proof: live.test.ts 'a board without a repository opens that board of the first repo', '...that the first repo lacks is named in the notice'
 - [x] z/c/b do nothing while focus is inside the ticket panel, with a test
   proof: keys.test.ts 'z, c and b are quiet with focus inside the ticket panel...'; e2e 'z and c are quiet with focus in the panel...'
-- [ ] an ambiguous or unknown ?ticket= highlights no card; j and k step from the ticket a lowercase handle or id prefix opened
+- [x] an ambiguous or unknown ?ticket= highlights no card; j and k step from the ticket a lowercase handle or id prefix opened
+  proof: handle.test.ts 'an ambiguous or unknown address... opens no card'; e2e 'a lowercase handle or an id prefix...' (j steps on, '01' highlights none)
 - [ ] z and c still work with the panel open while focus is on the board, and m still moves the open ticket with focus inside the panel
 
 ## Options
