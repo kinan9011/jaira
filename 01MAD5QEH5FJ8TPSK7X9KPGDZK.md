@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:58:12Z
+updated-at: 2026-12-22T10:06:09Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -34,6 +34,7 @@ round: 2
 back-from: optimize
 back-by: lane
 back-count: 1
+test-verdict: "fail: in a folder like x[1], 'lanes remove' deletes the lane file of the folder x1 and keeps its own (DoD 6 not met)"
 ---
 
 # lane remove leaves a lane file not named <id>.md
