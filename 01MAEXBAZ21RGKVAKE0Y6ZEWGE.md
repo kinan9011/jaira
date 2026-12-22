@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T15:28:25Z
+updated-at: 2026-12-22T15:28:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -41,7 +41,7 @@ claimed-at: 2026-12-22T14:42:15Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] core/web/ui/src/features/create-ticket/model/draft.svelte.ts, the import from './draft': add type Draft to the list (it is exported there, line 17). Nothing else.
-- [ ] Check in core/web/ui: 'npx tsc --noEmit -p .' names draft.svelte.ts no more (before: TS2304 at 15,17 and 18,19); npm test green; npm run build leaves dist unchanged (types are stripped). No release note: a user cannot see this. No new check in CI: not asked.
+- [x] Check in core/web/ui: 'npx tsc --noEmit -p .' names draft.svelte.ts no more (before: TS2304 at 15,17 and 18,19); npm test green; npm run build leaves dist unchanged (types are stripped). No release note: a user cannot see this. No new check in CI: not asked.
 
 ## Progress
 - **2026-12-22 14:49 · Kinan** — Planned. Ran 'npx tsc --noEmit -p .' in core/web/ui on bd43c45c: three errors. Two are this ticket. The third is vite.config.ts(1,36) TS2307, node:url, because @types/node is not installed; it is not a TS2304 and stays, a new dependency for it was not asked.
