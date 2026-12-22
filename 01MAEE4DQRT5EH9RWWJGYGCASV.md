@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T10:12:57Z
+updated-at: 2026-12-22T10:13:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -43,6 +43,19 @@ claimed-at: 2026-12-22T10:07:50Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] RoadmapPage.svelte, state: add `let refused = $state<Record<string, string>>({})` below `notice`, comment "refusals whose dialog was closed, by the change they are about". Reset it with `refused = {}` in the effect that runs on another repo, beside `notice = ""`. Leave `notice` for push failures, colour refusals and [+] refusals as it is. Import `message` from @/shared/lib/message.
+- [ ] RoadmapPage.svelte, add `dialogWrite(what: string, fn: () => Promise<Written>): Promise<Written | null>` right after close() and labelOf(): keep `const mine = turn`, `delete refused[what]`, then try { const w = await write(fn); return mine === turn ? w : null } catch (e) { if (mine === turn) throw e; refused[what] = message(e); return null }. Comment: null means there is no dialog left to act on; a refusal is thrown only while its dialog is open. When another repo is shown, shown.write() already answers null, so nothing is noted then.
+- [ ] RoadmapPage.svelte, submit(): replace write() by dialogWrite() with what = `Create ${f.name}` or `Edit ${labelOf(id)}`; `if (!w) return;`, then select and close() as now. Drop its own `mine`. MilestoneForm.svelte does not change: it still shows what submit() throws.
+- [ ] RoadmapPage.svelte, pick(id) and remove(): use dialogWrite() with what = `Connect ${label}` and `Remove ${labelOf(id)}`; act (select, close()) only when it returned an answer; catch sets dialogError without a turn check. For pick take the label from plus.choices.find((c) => c.id === id)?.label ?? labelOf(id). Drop their own `mine`. Compute what before the await, because a label can change.
+- [ ] RoadmapPage.svelte, markup between loadError and notice: {#each Object.entries(refused) as [what, why] (what)} <div class="mark error" role="alert">{what} failed: {why} <button class="dismiss" onclick={() => delete refused[what]}>Dismiss</button></div> {/each}. Style .dismiss like .more in TicketPanel.svelte (font: inherit, no background, 1px var(--line) border, small padding). Use a div, not p.mark: existing tests read p.mark for the notice line.
+- [ ] core/web/ui/e2e/move.e2e.ts, untouched(): read `.mark` instead of `p.mark`, so the repo switch tests also prove that no refusal shows on the other repo. Add a helper `const refusals = () => page.locator(".mark.error")`.
+- [ ] e2e, loop over WRITES: test `a ${name} refused after its dialog was closed is told on the page`: roadmaps(), holdBack(method, path, true), send(m), press Escape, wait until modal().count() is 0, release(); refusals() has one entry that contains "failed: refused" and the name of the milestone (new-<a> for create, b for connect, a for edit and remove). Then Dismiss removes it.
+- [ ] e2e, loop over WRITES: test `a ${name} refused with its dialog open is told in the dialog only`: the same without Escape; modal().getByRole("alert") reads "refused" and refusals() is empty.
+- [ ] e2e, test "a refusal on the page outlives another write and goes when the change is sent again": remove refused after Escape as above; press Next colour in the drawer and wait for its answer: the refusal is still there. page.unrouteAll(), then Remove again and confirm: the refusal is gone and the dialog is closed.
+- [ ] e2e, existing test "a late refusal leaves the dialog opened after coming back as it is": also assert that the page then shows the refusal once, for the refuse case; the modal still has no alert.
+- [ ] Write core/release/notes/YGCASV.md, one line: - On the web roadmap, read the red line above the graph after you close a dialog while its change is still being saved: a change the server refuses is now named there until you dismiss it or make it again.
+- [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox (JAIRA_E2E_BROWSER=firefox). Commit sources, dist, test, note and ticket file together as fix(YGCASV).
 
 ## Progress
 
