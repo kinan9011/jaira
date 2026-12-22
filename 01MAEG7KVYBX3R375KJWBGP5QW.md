@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:56:46Z
+updated-at: 2026-12-22T14:56:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-622387
 claimed-at: 2026-12-22T14:50:18Z
@@ -40,7 +40,8 @@ claimed-at: 2026-12-22T14:50:18Z
   proof: TestShownAddressHidesSecrets, TestCleanErrorHidesSecrets, TestListStatusErrorHidesSecrets
 - [x] A plain http override on localhost, 127.0.0.1 and ::1 works as before; the existing override tests pass unchanged
   proof: TestReleaseHostOverride* unchanged and green; TestRedirectSteps loopback cases
-- [ ] Acceptance rule: refusing a harmless redirect is better than fetching over plain http, and hiding a harmless address is better than showing a secret
+- [x] Acceptance rule: refusing a harmless redirect is better than fetching over plain http, and hiding a harmless address is better than showing a secret
+  proof: core/selfupdate/address.go: ShownAddress hides on any doubt; CheckStep refuses https to http on loopback too
 
 ## Options
 
