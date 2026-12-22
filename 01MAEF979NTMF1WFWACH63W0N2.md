@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T13:01:23Z
+updated-at: 2026-12-22T13:07:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -35,6 +35,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none to cut on its own (read at ab54c23f). Its recorder (web_late.go msRecorder, msDone) and the numbering in write() of RoadmapPage.svelte are folded together with those of T6WC9A; the finding stands there, so test this ticket again on the head that holds it. Left: the loop over unqueuedOf in RoadmapPage.svelte beside Unqueued.svelte, which looks different."
+test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-5 verified (e2e roadmap warning tests, notices.test.ts). Browser probe with a really broken milestone queue: warning survives another milestone's write and a repo and board switch, goes when that milestone is queued; real queued/unqueued use the milestone id as the fakes do."
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
