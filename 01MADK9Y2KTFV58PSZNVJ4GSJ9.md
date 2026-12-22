@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:06:18Z
+updated-at: 2026-12-22T12:06:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:03Z
@@ -37,6 +37,7 @@ back-from: critique
 back-by: lane
 back-count: 2
 review-gaps: "refsync.go: refTicket and CheckFresh read and parsed a ticket at a commit each on their own, both now call ticketAt; the single look for existence and content stays. Tests: failGit uses the shared git wrapper, fm sets updated-at too and replaces three hand-written copies. Left: 'ref == nil' clearing the lease in CheckFresh matters only when a queued write is sent between check and record, a guard; the second SHA read before builtOn; gitref.batch and States have one caller each beside ReadMany but no equal elsewhere. No behaviour change; mutants for NoBase, the single read, builtOn and the merge by whole second go red."
+test-verdict: "pass: gates green at 9c041827 (gofmt, vet, go test -race all packages, npm 470/470); DoD 1-10 checked, named tests exist and ran; scratch boards: teammate text never overwritten, plain hand edit sent, stamps move forward, mixed 0.6.13 a second apart drops nothing; unknown id exit 5, read-only dir exit 1 unchanged; 12x2 parallel sets both land; edge noted: 0.6.13 write in the same second exits 3 though it landed"
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
