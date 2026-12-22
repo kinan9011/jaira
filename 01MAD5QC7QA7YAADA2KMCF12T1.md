@@ -1,7 +1,7 @@
 ---
 id: 01MAD5QC7QA7YAADA2KMCF12T1
 title: "web Settings page: stale save answers overwrite unsaved rows"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 goal: "A save on the web Settings page never overwrites what the person has typed or ticked but not saved, and never shows another repo's settings."
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:10:51Z
+updated-at: 2026-12-22T09:10:54Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
