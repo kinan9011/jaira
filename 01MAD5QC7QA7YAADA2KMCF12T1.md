@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:24:35Z
+updated-at: 2026-12-22T09:24:37Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -30,7 +30,11 @@ outcome-what: "shared/lib/shown.ts reads the shown repo again after every write,
 outcome-why: "A save answer was put straight into the page state: it could show another repo's settings, go back to an older state, or drop unsaved input. Round 2: most settings are per person, so a left repo's write must reread the shown one. Round 3: comparing in the catch used the value from before the save and lost a put-back value when only the answer was lost."
 outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped, the shown repo is read again (shown.test.ts, settings.test.ts). DoD 3 and 6: typed days and ticks survive landed, refused and unanswered saves (e2e). DoD 5: a repo switch empties the page at once (e2e). DoD 4: npm test 468, go vet, e2e Chromium and Firefox 77/77, dist rebuilt with no diff; go test -race is testing's."
 review-summary: "Full review at e11249cf (the diff since e5108044 is over 50 lines). The page now keeps what the server said and what the person typed or ticked apart, so no save answer can overwrite unsaved input. shared/lib/shown.ts drops an answer for a repository no longer shown and an older save answer that arrives after a newer one, then reads the shown repository again after every save. Switching the repository empties the page at once. New since the last review: typed days and ticks are compared with each fresh server value, no longer with the old one after a failed save. That closes both fix-now points: a value typed back is kept when the save's answer is lost, and a value the server comes to hold no longer hides later changes. The three requested browser cases are there, one with a tick, and the comment in MilestoneForm.svelte is corrected."
-review-gaps: "none to cut. The moved line adds no code, the three browser cases share patchElsewhere, boardOf and flipDispatch with the older one. Still standing from the review at e5108044: a save refused after a repo switch is said nowhere (let stand, definition of done 5); older than this change: AD3K6D, FXDNZS, 0Z7V07."
+review-gaps: |-
+  note: edge: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:36 - let stand: a value put back to the old one is lost in two rare cases. Either the answer of its own save got lost and no new read has succeeded yet, or the older answer of another row's save arrives last (28, save 5, type 28 back: the field turns to 5). Nothing wrong is saved, the page ends on what is on disk, and typing 28 again works. A fix needs a new rule that remembers which server value the typing was based on
+  note: edge: core/web/ui/e2e/move.e2e.ts:1251 - let stand until the next commit there: in 'a save whose answer is lost ...' the second getByRole('alert').waitFor() already finds the days error of the first half, and would fail if both errors were up in time. The 500 ms after it carry the test. Fix: wait for #err-days in the first half and for the alert in the default-board section in the second
+  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repository is said nowhere. Definition of done 5 wants no error of the previous repository on the new page, and the page shows what is on disk
+  note: elsewhere: older than this change, all filed: the days error stays under a valid value (XBXT15), a refused choice stays selected (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor keeps the left repository's lanes (0Z7V07)
 test-verdict: "pass: at e11249cf: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 77/77 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
 hunt-verdict: "pass: bughunt done at e11249cf, both fixed notes confirmed in Chromium, 1 change (typed-back value lost after a lost or out-of-order answer, no blocker), 1 pre-existing (days error stays under a valid value); notes for the person"
 round: 3
