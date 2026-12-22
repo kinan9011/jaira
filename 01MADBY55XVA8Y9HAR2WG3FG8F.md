@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T09:26:42Z
+updated-at: 2026-12-22T09:26:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-2652354
 claimed-at: 2026-12-22T09:14:46Z
@@ -133,3 +133,4 @@ Add this body to the Go test of the web panel (internal/cli/web_panel_test.go).
 Checked: 200000 random bodies with '#79', '#plan x', '# x', CRLF, items, proofs. Every line shows exactly once in the terminal; in the web panel too when the order is swapped.
 Let stand: a hand-edited note that holds a line such as '#plan' and then a checkbox shows that item in the note and in the checklist. The parser reads it so, it is older, and 'jaira note' guards against it (ReadsAsStructure). Twice is better than lost.
 - **2026-12-22 09:26 · Kinan** — bughunt: change: core/release/notes/G3FG8F.md:2 - class: the note says a '#79 ...' line is text now, not a heading, which holds for the views only; the checklist parser (core/ticket/checklist.go:616-619, older than the ticket) still ends the section on any '#' line, or starts one if it names a section; example: DoD '- [x] one / #79 is the cause / - [ ] two' parses as 1 item, so the unticked 'two' is not read by the gate; ran: scratch go test on checklistUnder (1 [{one done}]). not a blocker: the note line is what this change wrote wrong; fix by narrowing the line
+- **2026-12-22 09:26 · Kinan** — bughunt: pre-existing: core/ticket/checklist.go:616-619 - class: any line starting '#' ends or starts a checklist section, unlike HeadingText; also the first pass of StripChecklistSections (core/ticket/bodyview.go:74-77) follows the same rule; example: an unticked Done-when item below a hand-typed '#79 ...' line is not counted, so the terminal gate can pass with it open; blame: older than the ticket's commits; ran: scratch go test (2 boxes, 1 parsed)
