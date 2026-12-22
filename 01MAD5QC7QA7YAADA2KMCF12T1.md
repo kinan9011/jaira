@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:33:36Z
+updated-at: 2026-12-22T07:33:38Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -57,7 +57,7 @@ claimed-at: 2026-12-22T07:25:42Z
 - [x] SettingsPage.svelte, repo switch: the effect on repo empties days, ticks, errors and saved and calls shown.load(repo), which empties s and loadError. The board prop only feeds LaneEditor's hint, so a board switch drops nothing
 - [x] Browser test in core/web/ui/e2e/move.e2e.ts, before the last test ('no page error in any of it'): a helper repoTwo() makes a second repo under root and adds it with POST /api/repos {root}; stall PATCH **/settings in repo one, switch by the address, let it through: repo two's chat model stays and no 'Saved' shows; then typed days and a tick survive a save of the dispatch row, and a refused one
 - [x] Release note core/release/notes/CF12T1.md, one line: on the web Settings page a typed logbook window and unsaved default-board ticks stay while another row saves, and a late save answer no longer shows another repository's settings
-- [ ] Rebuild dist from source: npm ci && npm run build in core/web/ui; run npm test, build the binary after the dist build, npm run e2e with JAIRA_BIN, go test ./... -race (docker golang:1.27, no Go on this machine); one commit fix(CF12T1) with sources, dist, note and ticket file, before 7JB5TH starts
+- [~] Rebuild dist from source: npm ci && npm run build in core/web/ui; run npm test, build the binary after the dist build, npm run e2e with JAIRA_BIN, go test ./... -race (docker golang:1.27, no Go on this machine); one commit fix(CF12T1) with sources, dist, note and ticket file, before 7JB5TH starts
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (orca orchestration send --to term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50)
