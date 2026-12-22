@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T14:00:09Z
+updated-at: 2026-12-22T14:18:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
@@ -103,3 +103,4 @@ Left as it is, not part of this ticket: Close pressed while a save is out opens 
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
 - **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: the lane editor shows and writes only the repository in the address; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | decision for later: a save refused after switching away and back is told nowhere; older faults in 7SM3HX
