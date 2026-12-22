@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:23:00Z
+updated-at: 2026-12-22T09:24:35Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -29,7 +29,7 @@ claimed-at: 2026-12-22T08:57:44Z
 outcome-what: "shared/lib/shown.ts reads the shown repo again after every write, also one of a repo left behind, and throws a refusal without waiting for that read. SettingsPage.svelte calls onwrite for a left repo too and, through settle() in features/edit-settings/model/settings.ts, counts a value equal to the server's as not unsaved unless that row's save is out; it compares on every fresh server value. Unit tests, browser tests, rebuilt dist."
 outcome-why: "A save answer was put straight into the page state: it could show another repo's settings, go back to an older state, or drop unsaved input. Round 2: most settings are per person, so a left repo's write must reread the shown one. Round 3: comparing in the catch used the value from before the save and lost a put-back value when only the answer was lost."
 outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped, the shown repo is read again (shown.test.ts, settings.test.ts). DoD 3 and 6: typed days and ticks survive landed, refused and unanswered saves (e2e). DoD 5: a repo switch empties the page at once (e2e). DoD 4: npm test 468, go vet, e2e Chromium and Firefox 77/77, dist rebuilt with no diff; go test -race is testing's."
-review-summary: "none"
+review-summary: "Full review at e11249cf (the diff since e5108044 is over 50 lines). The page now keeps what the server said and what the person typed or ticked apart, so no save answer can overwrite unsaved input. shared/lib/shown.ts drops an answer for a repository no longer shown and an older save answer that arrives after a newer one, then reads the shown repository again after every save. Switching the repository empties the page at once. New since the last review: typed days and ticks are compared with each fresh server value, no longer with the old one after a failed save. That closes both fix-now points: a value typed back is kept when the save's answer is lost, and a value the server comes to hold no longer hides later changes. The three requested browser cases are there, one with a tick, and the comment in MilestoneForm.svelte is corrected."
 review-gaps: "none to cut. The moved line adds no code, the three browser cases share patchElsewhere, boardOf and flipDispatch with the older one. Still standing from the review at e5108044: a save refused after a repo switch is said nowhere (let stand, definition of done 5); older than this change: AD3K6D, FXDNZS, 0Z7V07."
 test-verdict: "pass: at e11249cf: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 77/77 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
 hunt-verdict: "pass: bughunt done at e11249cf, both fixed notes confirmed in Chromium, 1 change (typed-back value lost after a lost or out-of-order answer, no blocker), 1 pre-existing (days error stays under a valid value); notes for the person"
