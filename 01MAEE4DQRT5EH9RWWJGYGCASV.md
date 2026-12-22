@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:07:43Z
+updated-at: 2026-12-22T13:08:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -88,3 +88,4 @@ createShown.write is used by its present contract only: null after a repo switch
 - **2026-12-22 13:00 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:119-129 - class: a refusal line is cleared only when the same ask is sent, not when a later send of it succeeds; example: save milestone edit (slow push), close the dialog, save it again with a corrected name before the first answer: the first refusal arrives after the second send, and 'Edit X failed' stays on the page although the second one landed. Narrow timing, not a blocker. read.
 - **2026-12-22 13:00 · Kinan** — hunt report: 1 finding (1 change, not a blocker), note on YGCASV | read whole: RoadmapPage.svelte | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
 - **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 1 finding (1 change, 0 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
+- **2026-12-22 13:08 · Kinan** — Dispatcher: the bughunt change note is fixed in the round T6WC9A needs anyway. The newest send of a change decides: a refusal of an older send of the same key is dropped when a newer send of it has started. Browser test: edit, close, edit again with another name, answer the first with a refusal after the second was sent; no 'Edit X failed' stays once the second landed, and a refusal of the second still shows.
