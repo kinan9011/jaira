@@ -25,7 +25,7 @@ related: []
 follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits: []
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:53:02Z
+updated-at: 2026-12-22T20:53:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -62,3 +62,4 @@ claimed-at: 2026-12-22T20:45:34Z
 ## Progress
 - **2026-12-22 20:52 · Kinan** — The page's library list comes from Vite's build.license, not from package.json: that is how clsx, which svelte pulls in, was found. Apache-2.0 texts name no holder, so the script takes the copyright line from the source headers (cobra, ulid, dompurify).
 - **2026-12-22 20:53 · Kinan** — Pre-existing, not from this ticket: TestWebScanSeesTheClock (internal/cli/web_card_test.go:247) fails when go test runs inside a Claude Code session and passes with a clean environment (env -i); it fails the same on feat/web-board. README.md 'What this deliberately is not' still lists a web UI as not built, although jaira web exists.
+- **2026-12-22 20:53 · Kinan** — scripts/install.sh unpacks only the binary from the archive, so the notices are in the download but not installed beside jaira. Embedding them in the binary was left out: the licences ask for the text with the distributed copy, and the archive is that.
