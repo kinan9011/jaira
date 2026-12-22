@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:22:09Z
+updated-at: 2026-12-22T11:28:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -31,10 +31,7 @@ question: ""
 outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by (gitref.States, refsync.builtOn); the merge compares recency by whole second; every writer and hand-on of updated-at keeps the fraction."
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
 outcome-resolves: "DoD 1-10, proofs on each item. Checked concurrency (equal stamps, second worktree, burst, mixed 0.6.13), error paths (States failing leases no ref), unusual input (missing, unreadable, far-future stamp, CRLF). Known limit: unsent copy from another worktree with the same updated-by. Accepted hold on a 0.6.13 history."
-review-summary: |-
-  core/release/notes/J4GSJ9.md:3 leaves out the body, which is held too - say 'a goal, a context or the body'
-  internal/cli/web_board.go:278 and internal/cli/tickets.go nonZero: dropping the fraction there fails no test - add one assertion each
-  core/refsync/refsync.go isStale and core/web/ui/src/features/move-ticket/model/moves.ts:68: comments still say whole seconds - correct them
+review-summary: "round 2 (663c4423): the unknown base no longer brings a removed ticket back; all three edges of round 1 are repaired. One blocker, brought in by this repair: CheckFresh (core/refsync/refsync.go) asks whether the ref exists before it reads the ref; a ref that arrives in between is leased as it is now, and the teammate's text is overwritten. One-line fix in the note."
 round: 2
 back-from: critique
 back-by: lane
