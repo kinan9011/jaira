@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T15:46:41Z
+updated-at: 2026-12-22T15:59:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -28,6 +28,7 @@ outcome-why: tsc reported TS2304 for the unknown name.
 outcome-resolves: "tsc names draft.svelte.ts no more, npm test 478/478, dist unchanged. No release note: nothing a user can see. The vite.config.ts TS2307 (node:url, no @types/node) stays, as planned."
 review-summary: none
 review-gaps: none
+test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1: tsc names draft.svelte.ts no more (only the known vite.config.ts TS2307), type Draft imported; writes nothing at run time"
 ---
 
 # Web: draft.svelte.ts uses the type Draft without importing it
