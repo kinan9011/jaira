@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:38:40Z
+updated-at: 2026-12-22T15:38:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-2831865
 claimed-at: 2026-12-22T15:30:53Z
@@ -111,3 +111,4 @@ Checked with the patch: 200000 generated bodies old against new, no gate item lo
 Let stand: a plain '# comment' in an indented code block or an unclosed fence still ends the section (older); '# after done' as a comment in a fence moves the boxes below it to After done, where the logbook still waits for them; '# Definition of Done (extended)' as the very first heading counts as the title.
 Optimize: gateNames goes with 1. StripChecklistSections, sectionsNamed and ReadsAsStructure: nothing to cut, no second fence recogniser in the repository.
 - **2026-12-22 15:32 · Kinan** — teamlead 2026-12-22: umbrella moved to 265ff936 (feat/j4gsj9 merged). Dispatcher merges origin/feat/web-board into this branch once no worker writes, before the joint testing run, the hunt and the review.
+- **2026-12-22 15:38 · Kinan** — Round 2: patch from critique round 1 applied unchanged plus one comment fix. 9 new rows and the fence cost test failed before (walk 5m47s), pass after. Old (1e2f8b84^) vs new dump: 349 files, 3805 items, identical. Checked: unusual input (glued names, list-item fences, 200000 unclosed fences); no I/O, concurrency or permission change. Release note unchanged.
