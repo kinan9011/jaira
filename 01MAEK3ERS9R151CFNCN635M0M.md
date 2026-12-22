@@ -1,7 +1,7 @@
 ---
 id: 01MAEK3ERS9R151CFNCN635M0M
 title: A refused release or market address is dropped without a word
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:30:05Z
+updated-at: 2026-12-22T15:30:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:12Z
@@ -26,6 +26,10 @@ outcome-why: A refused override was dropped silently and jaira used GitHub inste
 outcome-resolves: "Each skipped variable is named with its reason before the first request; no part of the address is quoted. Checked: error paths (request fails after the warning), unusual input (blank, unparsable, disguised hosts), permissions (env only); no shared state."
 review-summary: none
 review-gaps: "No send-back. Left: internal/cli/override_warning_test.go:32 holds its own lane text, marketGizmo in internal/cli/market_test.go:14 would do (test only). TestSkippedOverrideSaysWhy repeats the addresses of the older refusal test on purpose: that one had to stay unchanged. warnSkippedMarket has two callers; market.Skipped keeps the variable name in core/market like Overridden. No dead code."
+round: 2
+back-from: testing
+back-by: lane
+back-count: 1
 ---
 
 # A refused release or market address is dropped without a word
