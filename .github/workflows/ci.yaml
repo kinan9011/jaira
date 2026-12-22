@@ -103,6 +103,10 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: '1.26'
+      # Every release archive carries the licence texts of what the binary and
+      # the page contain. This needs both Go and node_modules, so it runs here.
+      - name: THIRD_PARTY_NOTICES names every shipped library
+        run: node scripts/third-party-notices.mjs --check
       - name: Configure git for fixture repositories
         run: |
           git config --global user.name jaira-ci
