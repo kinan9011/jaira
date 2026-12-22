@@ -1,7 +1,7 @@
 ---
 id: 01MAEHNVXBHSZV5K78BA6XEGVB
 title: "A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,9 +22,14 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
-commits: []
+commits:
+  - 1e2f8b84f2c87f47fa474dfeaeb726f4812520b0
+  - 1b0a1a376dbb078dc114839134090ea7f01a6f26
+  - 304455b15c9182dcb5e085043537b0640de27834
+  - a14313e1ba5fa868ff0ce27c95cadcd72b2434c1
+  - 3a5d58368a3c09b0d2190d054c5ed92f45fa4fab
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:36:03Z
+updated-at: 2026-12-22T16:36:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
