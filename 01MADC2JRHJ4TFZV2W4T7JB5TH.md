@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:09:45Z
+updated-at: 2026-12-22T08:09:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:49Z
@@ -48,7 +48,7 @@ claimed-at: 2026-12-22T07:25:49Z
 - [x] RoadmapPage.svelte: replace reading, reload() and the body of write() by createShown(fetchRoadmap, ...). Its state callback calls take(d) for data, sets data to null for none, and sets loadError. The effect on refresh and repo calls shown.load(repo). write() sets notice from push_error only when the answer is not null
 - [x] RoadmapPage.svelte: an effect on repo alone, placed before the reading one, resets sel to { kind: 'bubble', id: '' }, detail, notice and calls close(), so no dialog, drawer or notice of the previous repo stays
 - [x] RoadmapPage.svelte: one counter 'turn', raised by close(), openEdit(), askRemove() and the start of activatePlus(). activatePlus() returns after its await, in both the answer and the error path, when turn moved. submit(), pick() and remove() take turn before the write and set sel, dialogError or close() only when it is unchanged. The n key needs no change: it opens the form only at stage 'choose'
-- [ ] Release note core/release/notes/7JB5TH.md, one line: on the web roadmap a late answer no longer shows the previous repository's milestones, opens its dialog or leaves its message after a repository switch
+- [x] Release note core/release/notes/7JB5TH.md, one line: on the web roadmap a late answer no longer shows the previous repository's milestones, opens its dialog or leaves its message after a repository switch
 - [ ] Rebuild dist from source (npm run build in core/web/ui), then npm test, a fresh binary, npm run e2e and go test ./... -race; one commit fix(7JB5TH) with sources, dist, note and ticket file
 
 ## Progress
