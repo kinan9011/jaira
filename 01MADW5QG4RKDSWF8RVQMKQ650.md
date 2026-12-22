@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:03:12Z
+updated-at: 2026-12-22T11:03:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -59,7 +59,7 @@ claimed-at: 2026-12-22T09:26:47Z
 - [x] core/ticket/store.go: split Mutate into hold (resolve, lock, read again; a file gone by then is ErrNotFound) and write (CheckFresh, fn, touch, write, record). Behaviour of Mutate stays, except the clearer refusal
 - [x] core/ticket/store.go: Archive, Logbook, Delete and Reject start with hold and keep the lock until the move is recorded. Reject stamps and archives under one lock through an unexported archive(t); it must not call Mutate or Archive. onlyOnRef goes: hold refuses a ref-only ticket with the same error
 - [x] Logbook and Delete take a check func(*Ticket) error that runs under the lock (nil: none). core/ticket/trim.go passes 'still in this lane' and skips a ticket that left; tests that call Store.Logbook or Store.Delete pass nil
-- [ ] core/edit/file.go: move Logbook's terminal-lane and after-done checks into one function, called before the stamp and again as the check of Store.Logbook. Delete passes its version comparison as the check and drops its own s.Lock: kept, it would wait for itself until the 5 s timeout
+- [x] core/edit/file.go: move Logbook's terminal-lane and after-done checks into one function, called before the stamp and again as the check of Store.Logbook. Delete passes its version comparison as the check and drops its own s.Lock: kept, it would wait for itself until the 5 s timeout
 - [ ] core/refsync/refsync.go refresh: after the fetch take Store.Lock(id), then read the file by its path, not through Store.Load, which falls back to the ref; a missing file is ErrNotFound
 - [ ] core/release/notes/MKQ650.md, one line starting '- ': run the command again on the filed ticket after 'jaira restore' when a write is refused as not found because another session archived, filed, rejected or deleted the ticket meanwhile; 'jaira logbook' refuses a ticket that left the terminal lane meanwhile
 - [ ] gofmt the changed files, go vet ./..., tests of core and internal, the new race tests also with -race -count=20, then one commit 'fix(MKQ650): ...' with code, note and ticket file
