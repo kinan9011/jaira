@@ -1,0 +1,51 @@
+---
+id: 01MAEDKRY1EJQHXWAMNEQ2GSG3
+title: Update check never refreshes after a cache timestamp from the future
+status: in-progress
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: A cache timestamp in the future does not stop the release check.
+context: |-
+  update-check.json written while the clock was ahead counts as fresh until that date, so no release check runs.
+  Cause: Stale in core/selfupdate/cache.go tests only time.Since(checked_at) > MaxAge, which is negative here.
+  Found by the bug hunt of 17AV52 (read, not run); older than that branch.
+definition-of-done: Stale reports a checked_at more than MaxAge in the future as stale; a test covers it
+tags:
+  - release
+blocked-by: []
+related: []
+follows: 01MACS596QTPXG0PV45817AV52
+commits: []
+created-at: 2026-12-22T08:24:15Z
+updated-at: 2026-12-22T10:26:53Z
+updated-by: Kinan
+claimed-by: DZQ75T-1165988
+claimed-at: 2026-12-22T10:08:12Z
+---
+
+# Update check never refreshes after a cache timestamp from the future
+
+## Definition of Done
+
+- [ ] Stale reports a checked_at more than MaxAge in the future as stale; a test covers it
+
+## Options
+
+- [ ] brainstorm
+- [x] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/selfupdate/cache_test.go: extend the table of TestStaleAtThresholds with "61 minutes ahead is stale" (age -61m, want true) and "59 minutes ahead is not stale" (age -59m, want false). Run it: the first new row fails.
+- [ ] core/selfupdate/cache.go, Stale: return time.Since(c.CheckedAt).Abs() > MaxAge. Extend its comment: more than MaxAge old, or more than MaxAge ahead of this clock. Nothing else changes: up to an hour ahead stays fresh, so a small clock difference causes no extra check. Duration.Abs saturates, so year 9999 is stale too.
+- [ ] cache_test.go: add TestPollCacheReplacesAFutureTimestamp: Write a Check 48h ahead with Latest "1.3.0"; PollCache returns "1.3.0", true; Read then gives a CheckedAt that is not Stale and at most a minute from now. SpawnRefresh does nothing in a test binary, so no network is used.
+- [ ] internal/tui/devbuild_test.go, TestVersionLineNamesADevBuildWithoutAnUpgradeClaim: it dates its cache 100 years ahead to keep it fresh, which is no longer true. Write time.Now().UTC() instead and shorten the comment to "A fresh cache that holds a published release, which must not leak into a dev build's line."
+- [ ] Write core/release/notes/Q2GSG3.md, one line: - If jaira never told you about a newer release after your computer clock had been wrong, just run it again: a check dated in the future no longer counts as done.
+- [ ] Run go vet and go test ./core/selfupdate ./internal/tui ./internal/cli; commit code, tests, note and ticket file as fix(Q2GSG3).
+
+## Progress
+- **2026-12-22 10:23 · Kinan** — Planned as one line, Duration.Abs. The change was tried in a throwaway clone: core/selfupdate and the version line tests of internal/tui pass. One place relied on the old behaviour: internal/tui/devbuild_test.go dates its cache 100 years ahead. Edges: a zero checked_at is still stale; an unparseable date is no cache at all; several processes at once behave as before, the first one rewrites the stamp. PollCache is the only caller of Stale outside tests.
+- **2026-12-22 10:26 · Kinan** — Teamlead, 2026-12-22: changing internal/tui/devbuild_test.go is fine; keep what the test proves, that a dev build does not ask for a release.

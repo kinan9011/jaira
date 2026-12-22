@@ -1,0 +1,42 @@
+---
+id: 01MAEMS34KX5NN672V3GNWV399
+title: Release override warning prints the password in the address
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: A warning about an overridden release or market address never shows a password.
+context: |-
+  The warning 'release host overridden by ...' prints the whole address, with the password in it.
+  Example: JAIRA_RELEASE_DOWNLOADS=https://user:password@mirror.example/dl and 'jaira self upgrade'. In CI the password then stands in the log.
+  Places: internal/cli/self.go lines 181 and 239, through Overridden in core/selfupdate/selfupdate.go; and Overridden in core/market/market.go for JAIRA_MARKET_API.
+  An https address with a user and a password is allowed on purpose, for private mirrors.
+  Fix direction: net/url has URL.Redacted(). Found by the review of 2X6DMR by reading; older than that branch.
+definition-of-done: "The override warnings of self upgrade, self upgrade --check and the market show the host but not the password; a test for each of the three variables"
+tags:
+  - release
+blocked-by: []
+related: []
+follows: 01MAEDKPES3AWERYXATH2X6DMR
+commits: []
+created-at: 2026-12-22T10:29:29Z
+updated-at: 2026-12-22T10:29:29Z
+---
+
+# Release override warning prints the password in the address
+
+## Definition of Done
+
+- [ ] The override warnings of self upgrade, self upgrade --check and the market show the host but not the password; a test for each of the three variables
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+

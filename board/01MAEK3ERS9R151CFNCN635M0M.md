@@ -1,0 +1,39 @@
+---
+id: 01MAEK3ERS9R151CFNCN635M0M
+title: A refused release or market address is dropped without a word
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: jaira says so when it does not use an address the person set.
+context: |-
+  A refused address in JAIRA_RELEASE_DOWNLOADS, JAIRA_RELEASE_API or JAIRA_MARKET_API is ignored silently and jaira uses GitHub instead.
+  Example: JAIRA_RELEASE_DOWNLOADS=http://mirror.example, or a typing mistake.
+  Where: core/selfupdate/selfupdate.go, OverrideOf and its callers. Older than branch feat/2x6dmr; found by the bug hunt at 30ff8d05.
+definition-of-done: A command that skips a set address prints which variable it skipped and why; a test covers it
+tags: []
+blocked-by: []
+related: []
+follows: 01MAEDKPES3AWERYXATH2X6DMR
+commits: []
+created-at: 2026-12-22T10:00:11Z
+updated-at: 2026-12-22T10:00:11Z
+---
+
+# A refused release or market address is dropped without a word
+
+## Definition of Done
+
+- [ ] A command that skips a set address prints which variable it skipped and why; a test covers it
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
