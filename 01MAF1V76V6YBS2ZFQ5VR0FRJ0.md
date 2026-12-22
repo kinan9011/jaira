@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:34:01Z
+updated-at: 2026-12-22T14:37:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -32,7 +32,8 @@ question: ""
 
 ## Definition of Done
 
-- [ ] both 'held, not sent' texts say that 'jaira resolve <id>' shows both sides and name --take-ours and --take-theirs as what settles it; Go test on the text of each
+- [x] both 'held, not sent' texts say that 'jaira resolve <id>' shows both sides and name --take-ours and --take-theirs as what settles it; Go test on the text of each
+  proof: core/refsync/ticketmerge.go TicketLine; internal/cli/heldtext_test.go TestHeldTextNamesWhatSettlesIt
 - [ ] following the new text word for word sends the held change to a second clone, for a ticket on the board and for one filed away; Go test
 - [ ] release note line in core/release/notes/<ID>.md
 
