@@ -1,0 +1,40 @@
+---
+id: 01MAEDKRY1EJQHXWAMNEQ2GSG3
+title: Update check never refreshes after a cache timestamp from the future
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: A cache timestamp in the future does not stop the release check.
+context: |-
+  update-check.json written while the clock was ahead counts as fresh until that date, so no release check runs.
+  Cause: Stale in core/selfupdate/cache.go tests only time.Since(checked_at) > MaxAge, which is negative here.
+  Found by the bug hunt of 17AV52 (read, not run); older than that branch.
+definition-of-done: Stale reports a checked_at more than MaxAge in the future as stale; a test covers it
+tags:
+  - release
+blocked-by: []
+related: []
+follows: 01MACS596QTPXG0PV45817AV52
+commits: []
+created-at: 2026-12-22T08:24:15Z
+updated-at: 2026-12-22T08:24:15Z
+---
+
+# Update check never refreshes after a cache timestamp from the future
+
+## Definition of Done
+
+- [ ] Stale reports a checked_at more than MaxAge in the future as stale; a test covers it
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
