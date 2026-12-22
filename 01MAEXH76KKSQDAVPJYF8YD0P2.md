@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:35:16Z
+updated-at: 2026-12-22T15:35:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -69,3 +69,4 @@ Every other web write, read for this:
 - milestones of a ticket: the second file can fail after the first was written; add and remove twice change nothing.
 - restore: reads the ticket after moving it. Only a file that vanishes in between hits it. file.go, not ours.
 - all of them: core/web/write.go answers 500 when the ticket cannot be read back for the answer (readErr). That needs the ticket or the lanes to vanish between write and read; pressing again then fails too, so nothing is doubled. Left.
+- **2026-12-22 15:35 · Kinan** — Old code fails: TestEditsWriteTheTicketOnce (2 records, 2 checks), both web tests (500 on tag, 'err = late' on items/patch). TestOneWriteFlipsReadyBothWays passes on old code too, it guards behaviour; it needs an explicit Body because the template's placeholder DoD box already counts as filled. Plan step 6 stays open: full suite runs once after the coordinator merges the base.
