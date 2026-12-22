@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:29Z
+updated-at: 2026-12-22T11:22:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -40,7 +40,8 @@ claimed-at: 2026-12-22T10:07:56Z
   proof: core/web/ui/e2e/move.e2e.ts: 'a roadmap warning belongs to its repo'
 - [x] of two overlapping writes of one milestone the one sent last decides: a late answer of the older one neither clears nor restores the warning; browser test
   proof: core/web/ui/e2e/move.e2e.ts: 'a late answer of an older write does not clear a newer warning', '... does not restore a newer warning' (both fail without the send number)
-- [ ] npm test and npm run e2e green; dist rebuilt; release note line added
+- [x] npm test and npm run e2e green; dist rebuilt; release note line added
+  proof: npm test 472/472, e2e 109/109 Chromium and Firefox; dist rebuilt; core/release/notes/63W0N2.md
 
 ## Options
 
