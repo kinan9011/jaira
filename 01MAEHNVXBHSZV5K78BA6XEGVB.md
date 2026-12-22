@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:12:31Z
+updated-at: 2026-12-22T16:12:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -150,3 +150,4 @@ Remaining, the smaller mistake each time: two stray fence signs below Definition
 - **2026-12-22 16:05 · Kinan** — decision (teamlead 2026-12-22): take the round 3 patch. The gate must not let through what it refused before the ticket: a box counted too often is visible and fixable, an open box that passes is not. HeadingText stays the only rule for what a heading is and what ends a section; the extra opening by a '#' line applies only where neither Plan nor Definition of Done is open.
 Conditions: a test proves that jaira logbook refuses the excepted boxes in a subheading below After done; a small fixed table of the odd spellings is the test, the generated comparison stays out of the repository; the release note says that a '#' line naming the plan, such as '#79 blocks the plan', can open Plan, as before.
 Stop rule: this is the last design round. A later finding goes back only if a body refused on 265ff936 passes now, or if a normal heading ('## Plan', '## Definition of Done') is read wrongly. Everything else is a note that starts with 'limit:'.
+- **2026-12-22 16:12 · Kinan** — Round 4: round 3 patch taken (teamlead). Gate test is a fixed table of 13 odd spellings; the full combination (3456 bodies) ran once in the scratchpad only: green, 1078 fail on 954bdd99. TestOpenStepUnderAnUnusualPlanHeadingBlocks deleted, the table covers it. CheckAdvance compare against 265ff936 and 1e2f8b84^, 400000 bodies each: no refusal lost except 1279 with the box in After done, held by jaira logbook. ./internal/cli, tui, core green.
