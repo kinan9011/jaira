@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:44:14Z
+updated-at: 2026-12-22T15:49:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:23Z
@@ -29,6 +29,7 @@ outcome-why: "The override warning printed the whole address, password included,
 outcome-resolves: "Warnings, --json override key and errors show host and path only, the mirror still gets user and password. Checked: error paths (401, refused connection, unparsable version), unusual input (every user-info form), permissions (server-sent addresses only in the 'url' key, unchanged); no shared state."
 review-summary: "none. Smaller, no send-back: a token in the path of a mirror address is still shown, and the 'url' key of lanes market --json still carries the listing's address with its query; both are accepted in the note of 14:49."
 review-gaps: "No send-back. Left: internal/cli/override_warning_test.go:128 repeats the lane text of line 32, marketGizmo in internal/cli/market_test.go:14 would do for both (test only). The user-info tables in core/market and core/selfupdate overlap, kept: each proves its own Overridden. URL.Redacted is no substitute, it shows a user name that is a token. No dead code."
+test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; 486 runs over all user-info forms x three variables x 401/refused/scheme, text and --json: 0 leaks; 401 and --version 1%zz clean; mirror receives user:password and the upgrade succeeds; writes nothing concurrently"
 ---
 
 # Release override warning prints the password in the address
