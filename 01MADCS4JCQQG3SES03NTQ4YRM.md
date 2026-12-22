@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:26:16Z
+updated-at: 2026-12-22T07:30:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-3773596
 claimed-at: 2026-12-22T07:25:59Z
@@ -43,3 +43,11 @@ claimed-at: 2026-12-22T07:25:59Z
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); branch feat/tq4yrm carries TQ4YRM, G3FG8F, 17AV52 in this order, base origin/feat/web-board 9c6cc3f4
+- **2026-12-22 07:30 · Kinan** — Reproduced on 9c6cc3f4 (after WTHAEG): the finding stands, and it is worse than the context says.
+Run: a throwaway Go test in internal/cli (deleted), twoBoards + hubOver, a milestone that already has its ref, the queue made unwritable.
+1. POST /tickets/{id}/milestones {"add":["round"]} answers 200 without push_error. The ticket is in ada's milestone file.
+2. The change never reaches the second clone. Neither a repaired queue plus another ticket's write nor repeating the same add sends it: the add changes no byte, so nothing is queued.
+3. ada's own next fetch (the page runs one every minute) writes the ref's version over the file: the change is gone on ada's disk too, without a word. Making it again after that fetch works and reaches grace.
+4. Same silence, 200 without push_error, on every roadmap write: create, PATCH, connect, colour, unplace (all through msDone, internal/cli/web_roadmap.go).
+5. A new milestone, which has no ref yet, is the one good case: publishUnsent queues it on the next fetch and grace gets it.
+WTHAEG changed what happens to a rejected push; this write never gets into the queue, so it does not help here.
