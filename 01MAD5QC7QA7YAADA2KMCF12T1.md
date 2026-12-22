@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:30:45Z
+updated-at: 2026-12-22T07:30:47Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -67,3 +67,13 @@ Sketch of shared/lib/shown.ts: state repo, reading, sent, landed. load(r): if r 
 Older/newer: by the order sent, counted over the whole page, because each answer is the whole settings. Only an answered write counts as newer; a refused one does not, so an older success after a newer refusal is shown.
 Different rows out of order: the older answer is dropped too. It can hold a row the newer one lacks, because the server may take them in another order than they were sent. That is why every write reads again: the last answer's read starts after all answered writes, so it has every row.
 Ticks: today they live inside s.default_board, the server's own object (toggle() mutates it), so any answer replaces them. They move to a state of their own; then every answer and every read may replace s. That also covers ticks made while the board save is in flight.
+- **2026-12-22 07:30 · Kinan** — pre-process: each place on SettingsPage where something can arrive late.
+Read answer or read error after a switch: dropped by load(), as today. New: s is emptied at the switch, today repo A's rows stay until B's read is in.
+Save answer after a switch: dropped, no Saved, no onwrite, and B's own read is not cancelled. Back on A before the answer: it is shown, it is A's.
+Refusal after a switch: dropped with its text. The read after a refusal that crosses a switch: dropped as well.
+Refusal on the same repo: only errors[row] and a fresh read of s; typed days and ticks stay, in the days row too (today it resets them on any row's refusal). A refusal is shown even when a newer save of that row landed: it is true, and the row's next save clears it.
+Board prop: settings do not depend on it, nothing is dropped on a board switch.
+Input classes: empty or invalid days stay typed under the message (parseDays, unchanged); a tick for a lane the server no longer lists is ignored; a value changed elsewhere shows with the read after a save; failure halfway is the refusal path; encoding, CRLF, Windows, permissions do not apply, the server is untouched.
+Ruled out: {#key live.repo} in App.svelte as EpicsPage has it. App.svelte belongs to another session now, and it would not cover order or unsaved input. Ruled out: taking only the saved row from an answer; it needs a second rule for the same row and still shows a wrong value when the server took two saves in another order.
+Outside this ticket, seen in a browser on today's build: LaneEditor.svelte on the same page has the same gap, and a refused select keeps showing the refused value. Both are follow-up tickets.
+dist: parallel branches rebuild it too; on a merge conflict rebuild, never merge it by hand.
