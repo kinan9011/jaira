@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:07:54Z
+updated-at: 2026-12-22T16:19:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -33,7 +33,7 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: "none to remove in ece19097. Left: told is raised in write() beside tell(), because tell() would also clear the error of the repository shown; the answer helper of the new browser test repeats four lines of the test above it, too little to share."
-test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-3 verified by the 'newest answered save speaks for its row' tests and the typed-days test in both browsers; browser-only change, exercised through the e2e suites, no separate manual run"
+test-verdict: "pass: at ece19097: npm test 478/478; npm run build leaves dist unchanged; go vet clean; go test -race core/web, core/release, internal/cli ok; e2e 137/137 Chromium and 137/137 Firefox, 0 skipped; ticket-commits red on 6e724f62 only. DoD 1-3 verified; 'a save answered while another repository is shown keeps an older refusal out' is red on an adf71c7e build and green here; neighbour (newest refused while the other repo is shown, older save then lands: no 'Saved', no alert), run as a throwaway copy of that test, same: red before, green here. Page only, writes nothing new"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 change, 1 pre-existing (note)"
 review-verdict: "send-back: DoD 1 and 3 - the refusal of an older save appears although the newest save went through, when the newest was answered while another repository was shown"
 review-round: 2
