@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:49:39Z
+updated-at: 2026-12-22T09:50:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
@@ -88,3 +88,4 @@ reject --why: folded in core/edit. tags: only letters, digits and dashes survive
 Why StripControl for a synced task: CleanLine refuses a control character. A refusal in the middle of a list would stop the sync before the task map is saved, and the next run would create the first tickets again.
 - **2026-12-22 09:45 · Kinan** — Added to the list of writers: 'checkpoint --session' is printed in the same row as the focus by 'jaira sessions', so it is cleaned too. Task descriptions stay as they came: the goal is prose.
 - **2026-12-22 09:48 · Kinan** — critique: 'jaira checkpoint --model' was missed. internal/cli/session.go:67 stores 'checkpoint --model' without cleaning it, and the note with the list of writers does not name it, so definition-of-done item 3 is not met. The terminal board puts the model, and the text of --why, in the session's one row (internal/tui/view.go:415-419), and a line break in either splits that row. Clean both with edit.CleanLine next to session and focus. Tried on 2026-12-22 with a throwaway test: a model of 'opus, line break, BROKEN' puts BROKEN on a row of its own on the board, and so does --why. The earlier note let --why stand as text of several lines; that does not hold, because the board shows it in the same row as the focus. To do: add model and why to the cleaning in internal/cli/session.go, extend the checkpoint case in internal/cli/oneline_test.go to both, correct the list of writers in a note, and name 'checkpoint --model' and '--why' in the line of core/release/notes/HFZQ85.md. Everything else in this diff stands.
+- **2026-12-22 09:50 · Kinan** — Writers list corrected: 'checkpoint --why' and 'checkpoint --model' are one-row fields and are now cleaned in internal/cli/session.go; the earlier line that let 'session --why' stand as several lines was wrong, because the board shows it in the focus row. Swept again: the other parts of a session row are the id and focus (cleaned), the host name read from the system and the ticket handle.
