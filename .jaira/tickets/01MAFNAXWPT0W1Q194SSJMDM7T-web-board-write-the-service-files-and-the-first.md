@@ -19,15 +19,39 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:08:01.001Z
+updated-at: 2026-12-22T20:16:50.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
 outcome-what: "core/service builds the launchd plist and the Windows task XML from Go data through encoding/xml; index.html states the theme rule of theme.ts in its own words, with a test that holds the two together; sw.js has no listeners; dist rebuilt"
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
-review-summary: none
-review-gaps: "none: the command arguments now live once in Spec.args (were written three times); writeFileAtomic, sdQuote and the Runner calls left alone"
+review-summary: "none"
+review-gaps: "none: round 2 adds assertions only"
+test-verdict: "pass: go test ./... green, with -race in three shards (RC=0); npm test 496 and e2e 144 in Chromium and Firefox green; DoD 1-5 verified in the tree; the built binary serves the new sw.js and theme script; systemd-analyze verify accepts the unit (run with a stand-in for the binary); --install-service --port 0 exits 2; a failing step on install is covered by TestFailedInstallLeavesNoFile; no new writes, so no two-writer case; not installed on a real macOS or Windows machine"
+hunt-verdict: "pass: no finding in this change; two older faults in core/service filed as 77RRBS and CJ74SP"
+review-verdict: "accept: all five definition-of-done items hold and no blocker was found; two missing test assertions go back once as fix-now"
+review-round: 1
+review-verdict-gaps: |-
+  note: edge: fix-now: no test pins what the rewritten plist and task XML carry beyond command, log path and user: with KeepAlive removed, RunAtLoad or the logon trigger set to false, RestartOnFailure at 0 or ExecutionTimeLimit removed, go test ./core/service still passes; fix: assert these keys in TestPlistRoundTripsHostileStrings and TestTaskXMLQuotesTheCommandLine (core/service/service_test.go)
+  note: edge: fix-now: the first-paint test ignores the attribute name (setAttribute: (_, v)), so writing data-thme instead of data-theme in core/web/ui/index.html passes all 496 tests and the light flash comes back; fix: record a value only when the name is data-theme (core/web/ui/src/shared/lib/theme.test.ts)
+  note: limit: the plist and the task XML were compared as XML with the old output and are equal in content, but were not loaded by a real launchd or Task Scheduler; there is no macOS or Windows machine here
+  note: elsewhere: core/service/service.go sdQuote - a $ or a quote in the path of the binary gives a unit systemd cannot start, there before this change, ticket 77RRBS
+  note: elsewhere: core/service/service.go Uninstall - drops the error of the stop command and reports success, there before this change, ticket CJ74SP
+review-check: |-
+  1. cd /home/rukawa/orca/workspaces/jaira/jmdm7t
+  2. Build the binary (Go runs in a container): mkdir -p /tmp/jmdm7t-check && docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -e CGO_ENABLED=0 -v "$PWD":/s -v /tmp/jmdm7t-check:/out -v $HOME/go/pkg/mod:/go/pkg/mod -w /s golang:1.27 go build -buildvcs=false -o /out/jaira ./cmd/jaira - it ends without an error.
+  3. Run /tmp/jmdm7t-check/jaira web --no-open --port 4799 - it prints http://127.0.0.1:4799/ and keeps running.
+  4. Open http://127.0.0.1:4799/ in Chrome, open Settings and pick the dark theme - the page turns dark.
+  5. Press F5 several times - the page stays dark, with no white flash.
+  6. Pick the light theme and press F5 - the page stays light, with no dark flash.
+  7. Open http://127.0.0.1:4799/sw.js - you see four comment lines and no addEventListener.
+  8. Press Ctrl-C in the terminal - the board stops.
+  9. The service files have no safe check by hand: installing would replace the service on this machine. go test ./core/service covers them. A real install on macOS or Windows is untested.
+round: 2
+back-from: review
+back-by: lane
+back-count: 1
 ---
 
 # Web board: write the service files and the first-paint theme script independently of Kanzo
@@ -55,4 +79,10 @@ review-gaps: "none: the command arguments now live once in Spec.args (were writt
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 20:09 · Kinan** — bughunt: pre-existing: core/service/service.go:349 - class: characters systemd does not accept or unescape in the executable path of ExecStart are escaped as if they were in an argument, and Validate (line 80) does not refuse them, so the unit written cannot start; examples: "$" becomes "$$", which systemd does not collapse in the program path, so it looks for a directory literally named "a$$b"; a double or single quote gives "Executable path contains special characters" and a unit that is not loaded. TestUnitQuotesExecutableAndEnvironment pins the "$$" and the quote output as right. blame: f3cc304e (before the ticket); line 358, which calls it, was rewritten by this ticket, but its output is byte-identical to the old code (compared both versions). ran: systemd-analyze --user verify on a scratch unit, systemd 257 ("Command .../a$$b/jaira is not executable", while a single "$" passes)
+- **2026-12-22 20:09 · Kinan** — bughunt: pre-existing: core/service/service.go:295 - class: Uninstall drops the error of the command that stops the service and then reports success, also at 297 (launchctl bootout); example: "systemctl --user disable --now" fails because the shell has no user bus (XDG_RUNTIME_DIR unset, as under su or cron): the unit file is deleted, the command prints "service stopped and removed", the board keeps running and the enable symlink stays, and a second --uninstall-service says "no service is installed", so it cannot be repaired by running it again. blame: f3cc304e (before the ticket). ran: scratch go test with a Runner that always fails: Uninstall returned (true, nil) with the file gone, the second call (false, nil); "systemctl --user is-active" without XDG_RUNTIME_DIR exits 1 with "Failed to connect to user scope bus"
+- **2026-12-22 20:09 · Kinan** — hunt report: 2 findings, 0 of them change, both as notes on JMDM7T | read whole: core/service (service.go, service_test.go), core/web/ui index.html, sw.js, theme.test.ts, both dist copies; also their neighbours theme.ts, install.svelte.ts and the callers in internal/cli/web_service.go; old and new Unit, Plist and TaskXML compared over 24 inputs, no difference in content found | not checked: real launchd and Task Scheduler (no macOS or Windows here) - whether launchd takes <true></true> as it took <true/> (Python plistlib does), and whether launchctl bootstrap right after bootout can fail while the old process is still ending; the page and service worker were not run in a browser
+- **2026-12-22 20:09 · Kinan** — bughunt: done at b46daddc - 2 findings (0 change, 2 pre-existing) in 4 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/service/service.go core/web/ui/dist/index.html core/web/ui/dist/sw.js core/web/ui/index.html core/web/ui/public/sw.js core/web/ui/src/shared/lib/theme.test.ts
+- **2026-12-22 20:15 · Kinan** — review: done at b46daddc
+- **2026-12-22 20:15 · Kinan** — review: fix-now: 1. no test pins what the rewritten plist and task XML carry beyond command, log path and user: with KeepAlive removed, RunAtLoad or the logon trigger set to false, RestartOnFailure at 0 or ExecutionTimeLimit removed, go test ./core/service still passes; fix: assert these keys in TestPlistRoundTripsHostileStrings and TestTaskXMLQuotesTheCommandLine (core/service/service_test.go) 2. the first-paint test ignores the attribute name (setAttribute: (_, v)), so writing data-thme instead of data-theme in core/web/ui/index.html passes all 496 tests and the light flash comes back; fix: record a value only when the name is data-theme (core/web/ui/src/shared/lib/theme.test.ts)
+- **2026-12-22 20:16 · Kinan** — round 2, tests only: service_test.go now asserts every plist and task XML key that sets a start, restart, limit or right; theme.test.ts records the value only under data-theme. Nine broken variants of service.go and one of index.html each fail the tests now. dist and the shipped code are unchanged since b46daddc.

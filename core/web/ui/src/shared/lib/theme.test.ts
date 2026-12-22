@@ -41,7 +41,7 @@ test('the first-paint script of index.html picks the theme theme.ts picks', () =
   const script = /<script>([\s\S]*?)<\/script>/.exec(html)![1];
   const paint = (storage: object, prefersDark: boolean) => {
     let theme = '';
-    const document = { documentElement: { setAttribute: (_: string, v: string) => void (theme = v) } };
+    const document = { documentElement: { setAttribute: (name: string, v: string) => void (name === 'data-theme' && (theme = v)) } };
     new Function('localStorage', 'matchMedia', 'document', script)(storage, () => ({ matches: prefersDark }), document);
     return theme;
   };
