@@ -25,7 +25,7 @@ related: []
 follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits: []
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:45:53.001Z
+updated-at: 2026-12-22T20:46:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -41,6 +41,7 @@ claimed-at: 2026-12-22T20:45:34Z
 - [ ] The licence of every shipped dependency is checked, and any that does not fit an MIT release is reported on this ticket
 - [ ] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
 - [ ] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
+- [ ] The notices cover the Go standard library and runtime too, and every licence file between a used package and its module root; a dependency without a licence text or a copyright line stops the generator instead of being skipped
 
 ## Options
 
