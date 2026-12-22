@@ -20,8 +20,10 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:41:30Z
+updated-at: 2026-12-22T14:41:56Z
 updated-by: Kinan
+claimed-by: DZQ75T-199472
+claimed-at: 2026-12-22T14:41:56Z
 ---
 
 # Self upgrade follows a redirect from https to plain http
