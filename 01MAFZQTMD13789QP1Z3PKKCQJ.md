@@ -1,0 +1,46 @@
+---
+id: 01MAFZQTMD13789QP1Z3PKKCQJ
+title: "Web board: people create epics, the teamlead creates the tickets"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A person describes features only: the web board offers New epic instead of New ticket, and the teamlead splits an epic into tickets after a yes."
+context: |-
+  Today a person can create tickets in the web board: header button, key n, the + of a lane (features/create-ticket).
+  Kinan wants people to create only epics; the AI teamlead creates the tickets.
+  The teamlead role (core/role/builtin/jaira-teamlead/SKILL.md) does not mention epics, so an empty epic would sit unnoticed.
+  Decided by Kinan (2026-12-23): web board only, terminal n and jaira create stay; Raise follow-up stays; a repo without a remote gets no fallback, the epic form says to run jaira share; teamlead proposes the ticket list, creates after a yes.
+  Plan: /home/rukawa/.claude/plans/i-want-to-disable-valiant-umbrella.md
+definition-of-done: "The web board has no New ticket control (header, lane +, title box, draft form); n and the header button open the New epic form; features/create-ticket is deleted and core/web/ui/dist rebuilt"
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-22T23:00:16Z
+updated-at: 2026-12-22T23:00:16.001Z
+updated-by: Kinan
+---
+
+# Web board: people create epics, the teamlead creates the tickets
+
+## Definition of Done
+
+- [ ] The web board has no New ticket control (header, lane +, title box, draft form); n and the header button open the New epic form; features/create-ticket is deleted and core/web/ui/dist rebuilt
+- [ ] POST /api/repos/{repo}/tickets without follows answers 400 and writes no file; with follows it still creates the ticket (Go test)
+- [ ] Creating an epic on a board without a remote shows a message that names jaira share (Go test)
+- [ ] jaira-teamlead SKILL.md lists epics when reading the board and describes proposing and creating tickets for an epic with none
+- [ ] Release note, docs/COMMANDS.md and the web board spec say the same; go test ./... (except a failure that already happens on feat/web-board), npm test and npm run e2e pass
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
