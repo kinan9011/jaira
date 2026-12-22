@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:59:29Z
+updated-at: 2026-12-22T10:05:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
@@ -28,6 +28,7 @@ outcome-why: "http://localhost:80@evil.example.com was accepted and the upgrade 
 outcome-resolves: "Every refused form of the definition of done is in one table test, https stays accepted, and the market address goes through the same function."
 review-summary: none
 review-gaps: "none to remove. Considered and left: core/web/web.go has a loopback check of its own (about line 364), but it accepts every loopback address and OverrideOf accepts three exact names on purpose, so they stay two checks. The small test for JAIRA_MARKET_API repeats one table row, but the plan asked for it."
+test-verdict: "pass: Head 30ff8d05: build, gofmt, go vet, go test -race of all packages, npm test 468/468, e2e Chromium and Firefox 77/77 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-4 covered by override_test.go. Tried with the built binary and all outside traffic sent to a local proxy: self upgrade --check and lanes market ignore disguised hosts and use the default address, 127.0.0.1 is used. The change writes nothing."
 ---
 
 # Release override accepts a remote host disguised as loopback
