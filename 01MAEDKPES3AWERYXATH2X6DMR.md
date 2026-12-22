@@ -1,7 +1,7 @@
 ---
 id: 01MAEDKPES3AWERYXATH2X6DMR
 title: Release override accepts a remote host disguised as loopback
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:50:33Z
+updated-at: 2026-12-22T09:50:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
