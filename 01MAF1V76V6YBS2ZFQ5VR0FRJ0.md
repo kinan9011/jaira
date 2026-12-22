@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:04:58Z
+updated-at: 2026-12-22T15:05:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:13Z
@@ -95,3 +95,4 @@ Note, no finding: the printed 'jaira reject' always writes kind wontfix. A ticke
 - **2026-12-22 14:48 · Kinan** — bughunt: done at 49807f82 - 1 finding (1 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/ticketmerge.go internal/cli/heldtext_test.go README.md docs/COMMANDS.md core/release/notes/R0FRJ0.md core/release/notes/J4GSJ9.md core/release/notes/WTHAEG.md
 - **2026-12-22 14:49 · Kinan** — Decision (dispatcher) on the hunt's change finding at 49807f82: accepted as an edge, no send-back on its own. Reason and rejection stay; the kind (obsolete, duplicate) and the duplicate's target are lost unless the person adds --kind or --duplicate-of. It needs a held change on an already rejected ticket. If the review sends anything back, the hint becomes 'note the reason and kind first' in the same commit. FOR SIGNOFF otherwise.
 - **2026-12-22 15:04 · Kinan** — review: done at 49807f82
+- **2026-12-22 15:05 · Kinan** — review: fix-now: 'note the reason and kind first' in TicketLine (core/refsync/ticketmerge.go) and in core/release/notes/R0FRJ0.md, as the dispatcher decided on 2026-12-22 14:49 for the case that the review sends something back. Same commit as J4GSJ9's release note line; run internal/cli heldtext_test.go and the footer tests of internal/tui.
