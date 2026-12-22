@@ -24,22 +24,42 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:31:25Z
+updated-at: 2026-12-22T16:32:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
 outcome-what: "Where neither Plan nor Definition of Done is open, any # line naming one opens it, glued or fenced; a Plan subheading below Options no longer stays in Options. Gate and logbook tests, release note line."
 outcome-why: "304455b1 let open boxes through the move to done that it refused before the ticket."
 outcome-resolves: "Criterion 9: no body refused before passes, except After done subheadings, which jaira logbook refuses. Criteria 1-8 hold. Checked unusual input (generated bodies, fences, odd spellings); no new I/O, concurrency or permission path."
-review-summary: "none"
+review-summary: "One walk over the headings (core/ticket/sections.go scanSections) now decides for every reader and writer which checklist a line stands in. A line such as '#79 is the cause' is text and no longer ends the section. A subheading stays in the section above it unless it names Definition of Done or After done. A # line in a code block ends nothing. Where neither Plan nor Definition of Done is open, any # line naming one of them opens it, however it is typed, so the move to done still refuses what it refused before."
 round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none; no dead code, every helper has a use, the redundant gate test is gone"
+review-gaps: |-
+  note: limit: an open box in a subheading below After done that names the plan ('### Migration plan') no longer refuses the move to done; jaira logbook refuses it (definition-of-done item 9)
+  note: limit: '#79 blocks the plan' below Notes or After done opens Plan, as before; the release note says so
+  note: limit: two stray code fence signs below Definition of Done count the Plan and Options boxes between them there; one refusal too many, none missed
+  note: limit: '# Definition of Done (extended)' as the very first heading of a body counts as the title, so boxes below a further subheading are not counted, as before
+  note: limit: core/ticket/checklist.go:282 (sectionHeadingLine), as before: with no item in the section yet, jaira dod --plan --add can write below a title, a note line or a fenced comment that holds the word plan
 test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); dev and release binaries: open step under ##Plan, ##Plan:, fenced ## Plan below Notes, ### Implementation plan below Options refuses done (exit 3), ticked is allowed; ### Migration plan below After done passes done (DoD 9 exception) and jaira logbook refuses (exit 3); two parallel dod writers 30/30 both land; DoD 6 (repository tickets compare) not rerun here"
 hunt-verdict: "pass: bughunt done at b2cd356e, 0 blocker; 2 limit (plan subheading below After done = DoD 9 exception; older: plan --add can write inside a note or code block below a '#... plan' line)"
 blocker-rule: "a body whose move to done was refused on 265ff936 passes now, or a normal heading ('## Plan', '## Definition of Done') is read wrongly; everything else is a note: limit"
+review-verdict: "accept: over 250000 generated bodies no open box refused on 265ff936 passes now, except 2133 that all stand in After done; normal headings are read correctly"
+review-round: 4
+review-check: |-
+  Nothing here needs a person before the milestone test. To try it, use a build of this branch on a test board:
+  1. Create a ticket with one criterion: jaira create T --goal g --context c --dod a
+  2. Open its file under .jaira/tickets/. Under Definition of Done tick a, then add two lines below it: '#79 is the cause' and '- [ ] b'. Save.
+  3. Run: jaira show <id>
+  4. Under 'done when' both a and b are listed, b still open.
+  Tests: go test ./core/ticket ./core/gate
+review-verdict-gaps: |-
+  note: limit: an open box in a subheading below After done that names the plan ('### Migration plan') no longer refuses the move to done; jaira logbook refuses it (definition-of-done item 9)
+  note: limit: '#79 blocks the plan' below Notes or After done opens Plan, as before; the release note says so
+  note: limit: two stray code fence signs below Definition of Done count the Plan and Options boxes between them there; one refusal too many, none missed
+  note: limit: '# Definition of Done (extended)' as the very first heading of a body counts as the title, so boxes below a further subheading are not counted, as before
+  note: limit: core/ticket/checklist.go:282 (sectionHeadingLine), as before: with no item in the section yet, jaira dod --plan --add can write below a title, a note line or a fenced comment that holds the word plan
 ---
 
 # A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate
