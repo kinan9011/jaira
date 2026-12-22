@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:44:43Z
+updated-at: 2026-12-22T23:44:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -75,3 +75,4 @@ docs/COMMANDS.md:57 says n opens the epic form "from anywhere", but n is a board
 core/web/ui/e2e/move.e2e.ts:1169 the comment still names the title box. Drop it
 - **2026-12-22 23:35 · Kinan** — critique round 2: all five round 1 findings are addressed in b296a7b3; nothing new
 - **2026-12-22 23:44 · Kinan** — bughunt: change: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:22 - class: a form instance that is already gone writes the open flag all instances now share (form.svelte.ts:2; it was local to the form before); example: press Create while the server is still pushing, go to Board, press "New epic" again and type: the answer to the first create closes the second form under the cursor, and the next keys land on the page shortcuts (S, L, r). Not a blocker: the first epic is written; the half-typed text is only hidden, "+ New epic" shows it again. ran: playwright against jaira web with the POST /epics answer held back: form open before the answer 1, after it 0
+- **2026-12-22 23:44 · Kinan** — bughunt: change: internal/cli/web_source.go:362 - class: the no-remote refusal names a command that does not cure it, also in internal/cli/epics.go:67 (older, the text was copied from there) and asserted in web_hub_test.go and e2e/move.e2e.ts; example: a board in a repository without a remote: the New epic form says "jaira share sets one up", but share adds no git remote, it stops ignoring .jaira/, so a private board becomes committable and creating the epic is refused again with the same text. What helps is git remote add. Not a blocker: the refusal itself is right and nothing is lost. ran: jaira epic create e1 (exit 3); jaira share; git remote (empty); jaira epic create e1 (exit 3, same message)
