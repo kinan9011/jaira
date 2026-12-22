@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:18:06Z
+updated-at: 2026-12-22T08:18:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1052699
 claimed-at: 2026-12-22T08:18:04Z
@@ -68,6 +68,7 @@ Class of fault: a view cuts more than the other view shows. Input classes for th
 1. core/ticket/bodyview.go:67 closeSection drops a checklist heading that has no prose under it even when the heading itself says something: '### Plan B: after the freeze' above items, or '#plan the rollout with ops' typed under Progress, vanish from the panel. Definition-of-done item 5 lists what may be left out and headings with own text are not on it. Drop the heading only when its text is exactly a section name (compare with the names in kinds, dash and underscore as space, case ignored); otherwise count it as kept. The earlier note accepts this loss; item 5 does not, and item 4 asks for no bare heading only on a fresh ticket. None of the 337 ticket files here has such a heading today. Add a case each to TestStripChecklistSectionsKeepsProse. The terminal hides headings with nothing under them by its own older rule; leave that.
 2. internal/tui/view.go:1013 renderBodySections pads the label to 12 columns but 'definition of done' has 18, so the first prose line now shown under it runs 2 columns past the width and the follow-up split pane cuts a word (reproduced at widths 60, 80, 100). Wrap the first line by the real label width, or put a label longer than 12 on its own line. Add a test with a long prose line under Definition of Done.
 Older tickets, checked over all 337 files: notes outside Progress (this ticket has 3 under Definition of Done) show as text under that heading in both views; before, neither showed them. Notes in the older form '- **date** — text' without an author are not parsed as notes; the panel hid them, now it shows them under Progress. Both are better than before, nothing to change. They are not counted as notes and stand as raw markdown.
+- **2026-12-22 08:18 · Kinan** — critique round 2: none. Both round-1 findings are fixed: headings with their own text stay (core/ticket/bodyview.go:86), a label over 12 columns gets its own line (internal/tui/view.go:1015). Callers checked: the web panel and the terminal detail body, which the split pane shares. A throwaway test over 318 ticket and logbook files found no body line lost and no checklist item doubled. Left alone per the round-1 note: the terminal still hides a heading with nothing under it.
 
 ## Options
 
