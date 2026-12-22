@@ -1,7 +1,7 @@
 ---
 id: 01MAEK3ERS9R151CFNCN635M0M
 title: A refused release or market address is dropped without a word
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:10:22Z
+updated-at: 2026-12-22T15:10:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:12Z
