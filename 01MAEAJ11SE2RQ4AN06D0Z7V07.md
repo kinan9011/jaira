@@ -21,14 +21,14 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T13:53:29Z
+updated-at: 2026-12-22T13:59:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
 outcome-what: The lane editor reads and writes through createShown; a repo switch closes the open file and its questions and frees the buttons; openEdit and Reload ignore answers that are no longer theirs.
 outcome-why: "Late answers of the repo left behind were shown in the next one, and an open file could be saved into it."
 outcome-resolves: "Late answers and refusals change nothing in the other repo, nothing typed carries over, coming back shows the saved order. Checked: concurrency (late answers, switch while out), error paths (refusals after switch), unusual input (Close or another file during Reload), permissions (no change)."
-review-summary: none
+review-summary: "The lane editor now reads and writes its lanes through the same rule as the Settings page: an answer for a repository that is no longer shown is not drawn. A repository switch closes the open lane file, the Remove and Adopt questions and the message, and frees the buttons, so a slow request of one repository does not lock the other. A counter marks each visit, so an answer from before a switch away and back does not close what was opened since. After such an action the lane list is read again, so coming back shows what it saved."
 review-gaps: "none to cut (read at 076ea98a). Considered and left: visit beside createShown, because only visit tells one-two-one apart; the resets of editError and stale on a repo switch in LaneEditor.svelte repeat what openEdit and openNew do, two harmless lines not worth a round."
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (e2e late-answer and repo-switch tests). Browser probe, both browsers, repo one-two-one with an answer out: screen matches disk, repo two's buttons free, a late save does not touch a newly opened file, a second move lands. Page change only, no new write. One edge in a note."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 2 pre-existing filed as 7SM3HX"
