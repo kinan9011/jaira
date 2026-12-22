@@ -31,7 +31,6 @@
   // which can change in between.
   const refusals = createRefusals();
   let sel = $state<Target>({ kind: 'bubble', id: '' }); // settles on the first bubble once there is a roadmap
-  let listed = $state(''); // the row last picked in the list of unplaced ones; the keys act on it until the graph is picked again
   let detail = $state(''); // the milestone whose tickets are listed
   let removing = $state(''); // the milestone x or the drawer asked to remove; the dialog and remove() both read this, never open or selected
   let stage = $state<'none' | 'choose' | 'form' | 'pick' | 'remove'>('none');
@@ -65,11 +64,7 @@
   const byId = $derived(Object.fromEntries((data?.milestones ?? []).map((m) => [m.id, m])));
   const open = $derived<Milestone | undefined>(byId[detail]);
   const unplaced = $derived((data?.milestones ?? []).filter((m) => !m.placed));
-  const selected = $derived<Milestone | undefined>(byId[listed] ?? (sel.kind === 'bubble' ? byId[sel.id] : undefined));
-  const select = (t: Target) => {
-    sel = t;
-    listed = '';
-  };
+  const selected = $derived<Milestone | undefined>(sel.kind === 'bubble' ? byId[sel.id] : undefined);
 
   function take(d: Roadmap) {
     data = { grid: d.grid, milestones: d.milestones };
@@ -87,7 +82,7 @@
   $effect(() => {
     void repo;
     untrack(() => {
-      select({ kind: 'bubble', id: '' });
+      sel = { kind: 'bubble', id: '' };
       detail = '';
       notice = '';
       refusals.clear();
@@ -184,7 +179,7 @@
     const w = await dialogWrite(key, what, () => (mode === 'create' ? createMilestone(repo, sent) : editMilestone(repo, id, sent)));
     if (!w) return;
     const made = mode === 'create' ? w.id : id;
-    if (byId[made]?.placed) select({ kind: 'bubble', id: made });
+    if (byId[made]?.placed) sel = { kind: 'bubble', id: made };
     close();
   }
 
@@ -192,7 +187,7 @@
     const what = `Connect ${plus.choices.find((c) => c.id === id)?.label ?? labelOf(id)} ${whereText(plus.after)}`;
     try {
       if (!(await dialogWrite(`connect/${id}/${JSON.stringify(plus.after)}`, what, () => connectMilestone(repo, id, plus.after)))) return;
-      select({ kind: 'bubble', id });
+      sel = { kind: 'bubble', id };
       close();
     } catch (e) {
       dialogError = message(e);
@@ -221,11 +216,20 @@
   const askRemove = (m: Milestone | undefined) => {
     if (!m) return;
     turn++;
-    select({ kind: 'bubble', id: m.id });
+    sel = { kind: 'bubble', id: m.id };
     removing = m.id;
     dialogError = '';
     stage = 'remove';
   };
+
+  // What e, c and x act on: the row or the bubble with the focus, else (focus in
+  // the drawer, or nowhere) the open milestone, else the selected bubble.
+  function acted(e: KeyboardEvent): Milestone | undefined {
+    const at = e.target instanceof Element ? e.target : null;
+    const row = at?.closest('[data-unplaced]')?.getAttribute('data-unplaced');
+    if (row) return byId[row];
+    return at?.closest('svg') ? selected : (open ?? selected);
+  }
 
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
 
@@ -236,16 +240,17 @@
   function key(e: KeyboardEvent) {
     if (!data || stage !== 'none' || keyTaken(e) || controlOwns(e)) return;
     const dir = DIRS[e.key];
+    const on = acted(e);
     if (dir) {
       const list = targets(data.grid, picture(data.grid), sel);
-      select(step(list, sel, dir));
+      sel = step(list, sel, dir);
       void tick().then(() => graph?.focusTarget(sel)); // a [+] exists once the selection is on its bubble
     } else if (e.key === 'Enter') {
       if (sel.kind === 'bubble') detail = sel.id;
       else void activatePlus(sel);
-    } else if (e.key === 'e' && selected) openEdit(selected);
-    else if (e.key === 'c' && selected) void recolour(selected);
-    else if (e.key === 'x' && selected?.placed) askRemove(selected);
+    } else if (e.key === 'e' && on) openEdit(on);
+    else if (e.key === 'c' && on) void recolour(on);
+    else if (e.key === 'x' && on?.placed) askRemove(on);
     else if (e.key === 'n' && sel.kind !== 'bubble') {
       void activatePlus(sel).then((opened) => opened && openCreate());
     } else if (e.key === 'b' && open) onshow(open.label);
@@ -276,7 +281,7 @@
       <div class="graph">
         <RoadmapGraph
           bind:this={graph} {data} {sel}
-          onselect={(t) => { if (!closing) select(t); }}
+          onselect={(t) => { if (!closing) sel = t; }}
           onopen={(id) => (detail = id)}
           onplus={(t) => void activatePlus(t)}
         />
@@ -290,7 +295,7 @@
             <ul class="members">
               {#each unplaced as m (m.id)}
                 <li>
-                  <button aria-current={listed === m.id ? 'true' : undefined} onfocus={() => (listed = m.id)} onclick={() => (listed = detail = m.id)}>
+                  <button data-unplaced={m.id} aria-current={detail === m.id ? 'true' : undefined} onclick={() => (detail = m.id)}>
                     <span class="title">{m.label}</span>
                     <span class="where">{m.done} of {m.total} done</span>
                   </button>
@@ -387,7 +392,7 @@
     width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; text-align: left;
     background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem; color: inherit; font: inherit; cursor: pointer;
   }
-  .members button:hover, .members button[aria-current] { border-color: var(--accent); }
+  .members button:hover, .unplaced button:focus, .members button[aria-current] { border-color: var(--accent); }
   .handle { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
   .title { overflow-wrap: anywhere; }
   .where { grid-column: 2; font-size: 0.78rem; color: var(--muted); }

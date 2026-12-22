@@ -28,7 +28,9 @@
     if (keep && !frame.contains(document.activeElement)) return;
     frame.querySelector<SVGElement>(`[data-target="${CSS.escape(targetKey(t))}"]`)?.focus();
   }
-  const focused = (t: Target) => onselect(t); // also when it is sel already: the page may have picked a row of its list since
+  const focused = (t: Target) => {
+    if (!same(sel, t)) onselect(t);
+  };
 
   const p = $derived(picture(data.grid));
   const byId = $derived(Object.fromEntries(data.milestones.map((m) => [m.id, m])));

@@ -2777,6 +2777,36 @@ test('c, e and x act on the unplaced milestone picked in the list, not on the on
   await goalForm.waitFor();
   assert.equal(await goalForm.inputValue(), loose);
   await page.keyboard.press('Escape');
+  // A second row lies between the first and its drawer: passing it changes nothing.
+  const late = `zlate${round}`; // sorts behind
+  jaira('milestone', 'create', late);
+  const lateRow = page.getByRole('button', { name: new RegExp(`^${late} `) });
+  await lateRow.waitFor();
+  const changes = async (name: string, press: () => Promise<void>) => {
+    const was = colours();
+    await press();
+    await until(() => colours()[name] !== was[name], `c left ${name} alone`);
+    assert.deepEqual({ ...colours(), [name]: 0 }, { ...was, [name]: 0 }, `c changed more than ${name}`);
+  };
+  await row.press('Enter');
+  await lateRow.focus();
+  await page.locator('aside.detail').getByRole('button', { name: 'Edit' }).focus();
+  await changes(loose, () => page.keyboard.press('c'));
+  await m.bubble(m.a).press('Enter');
+  await lateRow.focus();
+  await page.locator('aside.detail').getByRole('button', { name: 'Edit' }).focus();
+  await changes(m.a, () => page.keyboard.press('c'));
+  // Placed elsewhere while its row is open: gone from the list, and once closed no key reaches it.
+  await lateRow.click();
+  jaira('milestone', 'set', late, '--after', '');
+  await lateRow.waitFor({ state: 'detached' });
+  await page.locator('aside.detail').getByText('A swimlane of its own').waitFor();
+  await changes(late, () => page.keyboard.press('c')); // still the open one
+  await page.keyboard.press('Escape');
+  const was = colours();
+  await page.keyboard.press('c');
+  await page.waitForTimeout(500);
+  assert.equal(colours()[late], was[late], 'c reached a milestone nothing shows as picked');
   // Back in the graph, on the bubble that was selected all along.
   await m.bubble(m.a).focus();
   await page.keyboard.press('e');
