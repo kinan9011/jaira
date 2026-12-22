@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T14:00:49Z
+updated-at: 2026-12-22T14:00:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -32,6 +32,10 @@ hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
 review-verdict: "accept: definition of done 1 holds; Duration.Abs also covers extreme dates; the only caller is PollCache"
 review-round: 1
 review-verdict-gaps: none
+review-check: |-
+  There is no short way to do this by hand: a build from a branch is a dev build, and a dev build never asks for a release. The tests cover it. In a checkout of this branch run:
+  docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go test ./core/selfupdate -run 'TestStaleAtThresholds|TestPollCacheReplacesAFutureTimestamp' -v
+  You should see PASS for "61 minutes ahead is stale", "59 minutes ahead is not stale" and TestPollCacheReplacesAFutureTimestamp.
 ---
 
 # Update check never refreshes after a cache timestamp from the future
