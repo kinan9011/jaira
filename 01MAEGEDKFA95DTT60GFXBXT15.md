@@ -1,7 +1,7 @@
 ---
 id: 01MAEGEDKFA95DTT60GFXBXT15
 title: "Web Settings: the logbook-days error stays although the value is valid again"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T16:04:46Z
+updated-at: 2026-12-22T16:05:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
