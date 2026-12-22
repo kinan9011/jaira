@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:14:15Z
+updated-at: 2026-12-22T10:14:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -51,8 +51,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: teamlead decision 2026-12-22: one write, no retry merge
 - [-] a field emptied again before the retry is empty on the ticket, also when the failed write had in fact reached the file; test
   proof: teamlead decision 2026-12-22: one write, no retry merge
-- [x] acceptance rule: when both sides changed the same field, the text the person just saved wins, as in the normal field editor
-  proof: TestFollowUpRetryKeepsAnotherWritersField: the retyped title wins
+- [-] acceptance rule: when both sides changed the same field, the text the person just saved wins, as in the normal field editor
+  proof: teamlead decision 2026-12-22: one write, no retry merge
 
 ## Options
 
