@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T10:05:12Z
+updated-at: 2026-12-22T10:05:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -104,3 +104,4 @@ Please answer with two numbers.
 2. The one hold on a 0.6.13 history is accepted. Reason: the file is byte for byte what the same edit on the older state would give, so nothing in it tells the two apart; it ends with the first write by the new build.
 FOR SIGNOFF: name this hold beside the known limit of the unsent copy.
 - **2026-12-22 10:05 · Kinan** — STOPPED before commit 1, decided rule implemented, uncommitted. One row fails: TestAWriteAfterABurst.../unfetched/same-second. Grace's stamp comes from her older file, so it lands below Ada's .00N in the same second, and merge.go takes Ada's assignee as newer (0.6.13 behaviour: tie, ours wins). Candidate fix, tried and reverted: core/merge/merge.go theirsIsNewer := theirTime.Truncate(time.Second).After(ourTime.Truncate(time.Second)) -- then refsync, ticket, merge, edit, web, internal/... all green. It compares recency by whole second, which DoD item 9 words against. Manual mixed run with installed 0.6.13 done on a scratch board: fraction, 0.6.13 whole second, fraction again, nothing dropped.
+- **2026-12-22 10:05 · Kinan** — Decision (dispatcher, follows from item 7 and today's behaviour): the merge compares which side is newer by whole second, a tie goes to the sender as in 0.6.13. Reason: the fraction counts writes on one copy, it is no clock time, so between two copies it says nothing about who wrote later. The stamp the merge writes keeps the fraction. Item 9 names this one exception.
