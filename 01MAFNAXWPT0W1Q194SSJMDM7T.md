@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:18:50Z
+updated-at: 2026-12-22T20:18:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -27,7 +27,11 @@ outcome-what: "core/service builds the launchd plist and the Windows task XML fr
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
 review-summary: "The macOS launchd file and the Windows task file are now filled from Go values and written by Go's XML encoder; before, they were text templates with values pasted in. Content is the same as before: command, port, environment, restart rule, log path. The web, --no-open and --port arguments now stand in one place for all three systems. The script in index.html that sets the theme before the first paint is written anew with the same rule as theme.ts, and a test runs it against theme.ts. The service worker sw.js lost its two listeners and is now only a comment; the browser still registers and activates it. The built files in dist match the sources. This was a delta review from b46daddc: since then only two test files changed. They now check the start, restart, time limit and battery settings of the service files and the name of the theme attribute, which closes both findings of the first review."
-review-gaps: "none: round 2 adds assertions only"
+review-gaps: |-
+  note: edge: the plist test checks the values but not the names of the keys ProgramArguments, EnvironmentVariables and StandardErrorPath, and no test checks RestartSec=5 in the systemd unit: misspelling one of those names or dropping that line still passes go test ./core/service; the shipped names and the line are right today; fix: assert them in core/service/service_test.go
+  note: limit: the plist and the task XML were compared as XML with the old output and are equal in content, but were not loaded by a real launchd or Task Scheduler; there is no macOS or Windows machine here
+  note: elsewhere: core/service/service.go sdQuote - a $ or a quote in the path of the binary gives a unit systemd cannot start, there before this change, ticket 77RRBS
+  note: elsewhere: core/service/service.go Uninstall - drops the error of the stop command and reports success, there before this change, ticket CJ74SP
 test-verdict: "pass: round 2 changes tests only; go test ./core/service and npm test (496) green; nine broken variants of service.go and one of index.html each fail them; full suite, -race and e2e were green at b46daddc, shipped code unchanged since; not installed on a real macOS or Windows machine"
 hunt-verdict: "pass: 0 findings at 9198cd00; two older faults in core/service are 77RRBS and CJ74SP"
 review-verdict: "accept: all five definition-of-done items hold and no blocker was found; two missing test assertions go back once as fix-now"
