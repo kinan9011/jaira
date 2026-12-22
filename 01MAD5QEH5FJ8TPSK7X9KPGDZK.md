@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:09:37Z
+updated-at: 2026-12-22T10:12:00Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -95,3 +95,4 @@ Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneD
 - **2026-12-22 09:58 · Kinan** — hunt report: 1 finding, brought in by this branch, noted above | read whole: core/lane/order.go; lane.go, boards.go, web_config.go, lanes.go and the terminal lane screen read only around the lane loading and removal paths | not checked: those files were not read whole
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 1 finding (1 change, 0 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/lane/order.go
 - **2026-12-22 10:06 · Kinan** — testing: class: the lane folder path is used as a search pattern, so [ ] * ? in a folder name change which folder is searched; example: folders x1 and x[1] side by side, 'jaira lanes remove blocked' inside x[1] exits 0, deletes x1/.jaira/lanes/blocked.md and keeps its own; fix: in laneFiles list the folder itself (os.ReadDir, keep names ending .md) instead of filepath.Glob, with a test over folder names holding [ ] * ?. The same pattern search in core/lane/lane.go is older and filed as 6ZAR07. The rest of the check passed: full suite green, another file name, two files with one id (exit 3, nothing changed) and two parallel removes work.
+- **2026-12-22 10:12 · Kinan** — hunt report: 0 findings | read as a diff: core/lane/order.go core/lane/remove_test.go, with the three callers of lane.Remove | not checked: other files of the ticket's commits, the task limited this round to the fix since the last hunt; the pattern search in core/lane/lane.go is already filed as 6ZAR07
