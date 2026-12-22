@@ -1,7 +1,7 @@
 ---
 id: 01MACRZY6JKNN0333MT38HWPKK
 title: "Web board: ticket address match, board without repo, keys while panel focused"
-status: backlog
+status: todo
 ready: true
 creator: Kinan
 goal: "Fix the three small web board edges review left on 2T196J, each with a test"
@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:25:55Z
+updated-at: 2026-12-22T07:26:10Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
