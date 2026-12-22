@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:14Z
+updated-at: 2026-12-22T10:25:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -49,6 +49,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] The three texts in web_late.go, <H> the handle, <why> the error. Record: "<H> is saved here but could not be queued for the remote: <why>. Fix that, then change the ticket once more: that sends all of it. If it is held then, 'jaira resolve <H>' settles it." RecordFiled: "<H> is filed away here but that could not be queued for the remote: <why>. Fix that, restore the ticket, run 'jaira pull <H>', then file it away or reject it again." RecordDelete: "<H> is deleted here but that could not be queued for the remote: <why>. Fix that, then run 'jaira pull <H>' and delete it again."
 - [ ] internal/cli/web_source.go: field late *lateRecorder in webSource; newWebSource sets w.late = &lateRecorder{Syncer: w.y} and s.Recorder = w.late after newRefSyncer. Milestone and epic writes keep passing w.y and do not change. internal/cli/web_write.go: begin() empties w.late.lost after actAsNow().
 - [ ] internal/cli/web_late.go: func (w *webSource) saved(err error) error returns err when it is not nil, else a *web.NotQueuedError with warning() when that is not empty, else nil. In web_write.go AddNote, AddItems, SetTags, Claim, Release, Reject, Archive, Logbook and Delete return w.saved(webErr(err)) at their end; PatchTicket and SetItem return w.written(...), w.saved(nil). Restore records nothing and SetMilestones has msDone: both stay as they are. Do not add a case to webErr: the error no longer reaches it.
+- [ ] web_write.go, CreateTicket, until the last step of this plan: directly after begin(), w.s.Recorder = w.y with a defer that puts w.late back. A create then answers exactly as today, instead of losing the failure without a word. Comment: until XKW1VW is in.
 
 ## Progress
 
