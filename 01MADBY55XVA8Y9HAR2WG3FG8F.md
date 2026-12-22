@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:13:41Z
+updated-at: 2026-12-22T08:13:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-832528
 claimed-at: 2026-12-22T08:08:18Z
@@ -91,4 +91,4 @@ Older tickets, checked over all 337 files: notes outside Progress (this ticket h
 - [x] run go vet and go test ./... in docker, commit with the ticket file, push; no change to core/web/ui, no dist rebuild
 
 ## Progress
-
+- **2026-12-22 08:13 · Kinan** — Critique round 1 fixed. An empty checklist heading goes only when its text is exactly a section name (any case, dash/underscore as space); '##Plan ##' or 'Plan:' therefore stays, on purpose. Terminal: a label wider than 12 columns takes its own wrapped line, so prose keeps the normal column.
