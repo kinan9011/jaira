@@ -4,7 +4,7 @@ title: "A ticket write in the same second as a teammate's change can still overw
 status: testing
 ready: true
 creator: Kinan
-assignee: Kinan
+assignee: ""
 goal: "A write whose file never contained the ref's current state is merged or refused, also when both carry the same updated-at second"
 context: |-
   A teammate's field can vanish from the remote without a word, but only when three things meet.
@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:06:22Z
+updated-at: 2026-12-22T12:06:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:03Z
