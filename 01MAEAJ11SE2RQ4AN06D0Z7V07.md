@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:55:56Z
+updated-at: 2026-12-22T10:55:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -53,7 +53,7 @@ claimed-at: 2026-12-22T10:07:43Z
 - [x] core/web/ui/e2e/move.e2e.ts, after the settings tests, on repoTwo() and holdBack(): one loop of tests 'a late <what> of a repo left behind changes nothing in the lane editor' for: move answered (POST .../move), move refused, Edit answered (GET .../file), Edit refused, Save answered (PUT .../file), Save refused, Reload from disk answered. Put repo one's key into the holdBack pattern, or it also holds repo two's requests. Each: start it in repo one, toTwo, wait for model-of-two and the lane list, remember the innerText of section[aria-label=Lanes], check a Move right and an Edit button are enabled there, release, then the text is the same and #lane-file is absent. For Reload first answer one PUT with 409 so the button shows. For the Edit answer open a file in repo two before the release and check instead that its textarea content and the focus stay.
 - [x] same file: test 'a repo switch closes the lane file and its questions': in repo one press Remove on a lane (question open), New lane... with text typed; toTwo: no #lane-file, no 'Keep' button. Same for Adopt...: before opening the page write one lane file under .jaira/shared/mate/ of both repos and under home/.jaira/lanes, press Adopt... in repo one, toTwo: no Overwrite button; delete exactly those three files at the end. Test 'a move still out when the repo is left is shown on coming back': hold the move, toTwo, toOne, release: the list has the new order. Put moved lanes back at the end.
 - [x] Release note core/release/notes/0Z7V07.md, one line: save an open lane file on the web Settings page before you switch repositories; the switch now closes it, and the lane editor shows and writes only the repository in the address.
-- [ ] npm test; npm run build (dist); npm run e2e in Chromium and Firefox; commit fix(0Z7V07).
+- [x] npm test; npm run build (dist); npm run e2e in Chromium and Firefox; commit fix(0Z7V07).
 
 ## Progress
 - **2026-12-22 10:14 · Kinan** — Planned. Two parts: the lanes come from createShown (the rule CF12T1 and 7JB5TH use), the rest of the screen is reset on a switch and guarded by a counter, visit.
