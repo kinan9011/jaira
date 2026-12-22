@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:59:20Z
+updated-at: 2026-12-22T10:06:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -33,6 +33,7 @@ round: 2
 back-from: optimize
 back-by: lane
 back-count: 1
+test-verdict: "fail: a retry save erases a question, mode or waiting-on value somebody else wrote meanwhile (DoD 4 not met)"
 ---
 
 # TUI follow-up: saving again after a failed save drops the edits made in between
