@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:32:47Z
+updated-at: 2026-12-22T15:32:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-2876363
 claimed-at: 2026-12-22T15:32:36Z
@@ -25,7 +25,7 @@ outcome-what: "readOverride gives a fixed reason per refused address; SkippedOve
 outcome-why: A refused override was dropped silently and jaira used GitHub instead.
 outcome-resolves: "Each skipped variable is named with its reason before the first request; no part of the address is quoted. Checked: error paths (request fails after the warning), unusual input (blank, unparsable, disguised hosts), permissions (env only); no shared state."
 review-summary: none
-review-gaps: "No send-back. Left: internal/cli/override_warning_test.go:32 holds its own lane text, marketGizmo in internal/cli/market_test.go:14 would do (test only). TestSkippedOverrideSaysWhy repeats the addresses of the older refusal test on purpose: that one had to stay unchanged. warnSkippedMarket has two callers; market.Skipped keeps the variable name in core/market like Overridden. No dead code."
+review-gaps: "none for 598bdd40. Still left: internal/cli/override_warning_test.go holds its own lane text in fakeGitHub, marketGizmo in internal/cli/market_test.go would do (test only). TestSkippedOverrideSaysWhy repeats the addresses of the older refusal test on purpose: that one had to stay unchanged. warnSkippedMarket has two callers; market.Skipped keeps the variable name in core/market like Overridden. No dead code."
 round: 2
 back-from: testing
 back-by: lane
