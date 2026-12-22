@@ -19,14 +19,14 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T10:01:33Z
+updated-at: 2026-12-22T10:01:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:33Z
 outcome-what: "Answers carry not_queued; the ticket panel keeps that warning per ticket and milestone with a Dismiss button, apart from the failed-push notice; dist rebuilt, spec and release note updated."
 outcome-why: "A warning that a change was not queued vanished at the next write that went through, though nothing resends the first one."
 outcome-resolves: "DoD 5: notices.test.ts and the e2e case in move.e2e.ts; Go tables check not_queued. Checked: concurrency (warnings keyed per repo, ticket and milestone, writes of a ticket run in line), error paths (refused write leaves warnings alone), input (not_queued absent, alone, joined), permissions unchanged."
-review-summary: "none"
+review-summary: "When a milestone change made on the web board is saved but cannot be queued for the remote, the server still answers 200, and now adds push_error with the milestone's name, the cause and what to do. This covers all six milestone writes: a ticket's milestones, and create, edit, connect, colour and unplace on the roadmap. The same text also stands alone in not_queued, because the next push does not cure it. The ticket panel keeps one warning per ticket and milestone, each with a Dismiss button. It goes only on Dismiss or when a write of that milestone on that ticket is answered without the warning. A failed push has its own notice, cleared as before. Full review of the change against origin/feat/web-board at 027e7524; the umbrella merge after the last hunt touches only the built page files, and a fresh build gives the same files."
 review-gaps: "Pickers.svelte milestone() repeated what post already does: folded into post, which now takes the milestone. Left: pushFailure (tied to the '; ' join in core/web/write.go, but keeps each text shown once), and the pushError join, both needed. No dead code. dist rebuilt."
 test-verdict: "pass: 87684229: vet, go test -race all packages RC=0, npm test 451/451, dist identical, e2e 56/56 Chromium and Firefox; DoD 1-5 verified; real browser on a broken queue: two warnings name both milestones, survive writes elsewhere, Dismiss removes them, a redo after repair and fetch ends one, push-only notice as before, no text twice; parallel writes: each answer keeps its own warning"
 hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (no-op milestone write clears the warning; note for review), 0 pre-existing"
