@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:15:44Z
+updated-at: 2026-12-22T15:15:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T14:42:08Z
 - [x] core/web/ui/src/pages/settings/ui/SettingsPage.svelte: replace the bare errors[row] writes by one rule, the one shown.ts uses for data (sent and landed), per row. const sent: Record<string, number> = {} and told: Record<string, number> = {} (plain, not $state). const next = (row) => (sent[row] = (sent[row] ?? 0) + 1). const tell = (row, n, error) => { if (n > (told[row] ?? 0)) { told[row] = n; errors[row] = error; } }. Comment: of the saves answered, the newest speaks for the row.
 - [x] core/web/ui/src/pages/settings/ui/SettingsPage.svelte write(): const n = next(row) first; keep errors[row] = '' and saved = ''; after 'if (!answer) return' call tell(row, n, ''); in catch tell(row, n, (e as Error).message). saveDays(): a value the page refuses is an attempt too: tell('days', next('days'), r.error) instead of errors.days = r.error. Keep the line of XBXT15 (typing a valid value sets errors.days = '') as it is. The repo effect sets errors = {} and leaves both counters running, so an answer from before a switch and back stays older. Do not change shown.ts, picks or saved.
 - [x] core/web/ui/e2e/move.e2e.ts, after 'an older refusal does not take away a newer pick', with its held-routes pattern on #set-lang (two picks, both PATCHes held): test 'the newest answered save speaks for its row': (a) first refused, then second lands: no alert, 'Saved' shown; (b) second lands, then first refused: no alert; (c) second refused, then first lands: the alert stays; (d) both refused, second first, with two different texts: the text of the second stays. And for #set-days: save 5 is held, 'abc' + Enter, 5 lands: #err-days stays. Put the language and the days back with patchElsewhere. The test at 'an older refusal ...' stays unedited: it wants the first refusal shown while the second save is out.
-- [ ] core/release/notes/739NXS.md, one line; npm test, npm run build, go build, npm run e2e in both browsers.
+- [x] core/release/notes/739NXS.md, one line; npm test, npm run build, go build, npm run e2e in both browsers.
 
 ## Progress
 - **2026-12-22 14:49 · Kinan** — Planned. Clearing errors[row] on every success is not enough: an older success would then erase the newest refusal, and an older refusal that arrives last would still stand beside 'Saved'. Hence a number per row, and only an answer newer than the last one told may speak.
