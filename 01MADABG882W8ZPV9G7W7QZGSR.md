@@ -1,7 +1,7 @@
 ---
 id: 01MADABG882W8ZPV9G7W7QZGSR
 title: Web board stays on Loading after a broken repo is fixed
-status: signoff
+status: done
 ready: true
 creator: Kinan
 goal: "The selected repo shows its board again once it can be opened, without pressing r"
@@ -15,9 +15,13 @@ tags:
 blocked-by: []
 related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
-commits: []
+commits:
+  - 4713fdd323b06a2526459f3f3586db85a8ac4ec2
+  - ec8db0638cf9a78097854048f26cc17f9b77fa09
+  - 760c800691d7eb9a84d33bc7b0699ff7485f0a6a
+  - 84beab9ca9334f38802cfe3ebeaac3bf44ea31d7
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T14:23:39Z
+updated-at: 2026-12-22T14:23:42Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-515273
