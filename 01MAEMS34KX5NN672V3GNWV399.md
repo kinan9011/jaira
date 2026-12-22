@@ -1,7 +1,7 @@
 ---
 id: 01MAEMS34KX5NN672V3GNWV399
 title: Release override warning prints the password in the address
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
