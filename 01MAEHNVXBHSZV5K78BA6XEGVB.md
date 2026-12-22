@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:29Z
+updated-at: 2026-12-22T15:13:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-22T14:42:23Z
   proof: TestSectionsOfHeadings 'hash reference between items' (core/ticket/sections_test.go)
 - [x] A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
   proof: TestSectionsOfHeadings 'subheading with the word plan'
-- [ ] Items below a subheading inside a section are counted in that section, also when the subheading names nothing ('### Backend'); a subheading that names Definition of Done or After done opens that section; tested
+- [x] Items below a subheading inside a section are counted in that section, also when the subheading names nothing ('### Backend'); a subheading that names Definition of Done or After done opens that section; tested
+  proof: TestSectionsOfHeadings 'subheading naming nothing', 'subheading opens definition of done', 'subheading opens after done'
 - [ ] No section that is found today is lost: '(extended)' and ', as agreed with ...' behind the name, dash and underscore, any case, indented, CRLF, the German names, '## Implementation plan' beside the other sections, a glued '#Definition of Done'; tested. A ticket title that contains plan, steps or nach der Abnahme swallows no section below it; tested
 - [ ] Every reader and writer uses the same walk: ParseX, SetItemState, SetItemProof, SetItemText, AddItem, StripChecklistSections; the test that compares them covers every body of the table
 - [ ] The tickets of this repository give the same items and proofs before and after the change
