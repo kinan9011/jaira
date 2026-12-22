@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T10:13:44Z
+updated-at: 2026-12-22T11:05:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -44,7 +44,7 @@ claimed-at: 2026-12-22T10:07:50Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] RoadmapPage.svelte, state: add `let refused = $state<Record<string, string>>({})` below `notice`, comment "refusals whose dialog was closed, by the change they are about". Reset it with `refused = {}` in the effect that runs on another repo, beside `notice = ""`. Leave `notice` for push failures, colour refusals and [+] refusals as it is. Import `message` from @/shared/lib/message.
+- [x] RoadmapPage.svelte, state: add `let refused = $state<Record<string, string>>({})` below `notice`, comment "refusals whose dialog was closed, by the change they are about". Reset it with `refused = {}` in the effect that runs on another repo, beside `notice = ""`. Leave `notice` for push failures, colour refusals and [+] refusals as it is. Import `message` from @/shared/lib/message.
 - [ ] RoadmapPage.svelte, add `dialogWrite(what: string, fn: () => Promise<Written>): Promise<Written | null>` right after close() and labelOf(): keep `const mine = turn`, `delete refused[what]`, then try { const w = await write(fn); return mine === turn ? w : null } catch (e) { if (mine === turn) throw e; refused[what] = message(e); return null }. Comment: null means there is no dialog left to act on; a refusal is thrown only while its dialog is open. When another repo is shown, shown.write() already answers null, so nothing is noted then.
 - [ ] RoadmapPage.svelte, submit(): replace write() by dialogWrite() with what = `Create ${f.name}` or `Edit ${labelOf(id)}`; `if (!w) return;`, then select and close() as now. Drop its own `mine`. MilestoneForm.svelte does not change: it still shows what submit() throws.
 - [ ] RoadmapPage.svelte, pick(id) and remove(): use dialogWrite() with what = `Connect ${label}` and `Remove ${labelOf(id)}`; act (select, close()) only when it returned an answer; catch sets dialogError without a turn check. For pick take the label from plus.choices.find((c) => c.id === id)?.label ?? labelOf(id). Drop their own `mine`. Compute what before the await, because a label can change.
