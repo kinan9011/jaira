@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:09:50Z
+updated-at: 2026-12-22T09:09:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-2320391
 claimed-at: 2026-12-22T09:04:42Z
@@ -51,4 +51,8 @@ claimed-at: 2026-12-22T09:04:42Z
 - [ ] gofmt and vet; go test -race ./core/selfupdate/ ./core/market/ and the self and market tests in ./internal/cli/; commit code, note and ticket file together. cache.go stays untouched
 
 ## Progress
-
+- **2026-12-22 09:09 · Kinan** — Checked by running net/url on Go 1.27: http://localhost:80@evil.example.com gives Hostname evil.example.com with a user part. Backslash before @, %2e, %00 and a tab in the host are parse errors. localhost. (trailing dot), LOCALHOST and ::1%lo keep their own Hostname, so an exact comparison refuses them. '#@evil.com' and '?@evil.com' after a loopback host stay on the loopback host, for the check and for the request alike: http.Client uses the same parser, and the path added behind the address cannot change the host.
+Decided: compare against three exact names instead of net.IP.IsLoopback. That accepts nothing new; 127.0.0.2 stays refused as today.
+Decided: https with user:password stays accepted. A private mirror with a login is a real use, it works today, and TLS still proves the host. https without a host never worked and is refused, so jaira falls back to GitHub.
+Edges that do not apply: file paths, CRLF, two writers, a failure halfway (the function reads one environment value). Very long values need no rule.
+Not part of this ticket: a redirect from https to plain http is followed by http.Client. It is older and sits behind OverrideOf; filed as a follow-up.
