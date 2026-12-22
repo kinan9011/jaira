@@ -4,7 +4,7 @@ title: "Archive, File away and Reject move a ticket off the board without the ti
 status: testing
 ready: true
 creator: Kinan
-assignee: Kinan
+assignee: ""
 goal: "A write that runs beside archive, logbook, reject or delete is either kept or refused: a ticket never ends up both on the board and in the archive, and only a ticket still in the terminal lane is filed"
 context: |-
   Archiving or filing a ticket while another session writes it can leave it in two places or file unfinished work.
@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T12:06:29Z
+updated-at: 2026-12-22T12:06:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
