@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:48:54Z
+updated-at: 2026-12-22T07:53:26Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -31,6 +31,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: none
+test-verdict: "pass: gates at ec8db063: go vet and go test -race -count=1 ./... RC=0, npm test 449/449, build ok with dist unchanged, e2e Chromium 55/55 and Firefox 55/55; DoD 1-5 verified in live.test.ts; scratch page in both browsers: a repo broken (chmod 000 .jaira/tickets) on screen, on selection and at server start shows the error, and its board returns without a key once repaired; change writes nothing, so no two-writer run"
 ---
 
 # Web board stays on Loading after a broken repo is fixed
