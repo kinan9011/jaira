@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:04:06Z
+updated-at: 2026-12-22T16:04:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -37,6 +37,11 @@ review-gaps: |-
   note: elsewhere: SettingsPage.svelte - Saved is one line for the whole page and is not taken back when a newer save is refused, so both can stand together; there before this change
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-3 verified by the 'newest answered save speaks for its row' tests and the typed-days test in both browsers; browser-only change, exercised through the e2e suites, no separate manual run"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 change, 1 pre-existing (note)"
+review-verdict: "send-back: DoD 1 and 3 - the refusal of an older save appears although the newest save went through, when the newest was answered while another repository was shown"
+review-round: 2
+review-verdict-gaps: |-
+  blocker: DoD 1 and 3 - an older refusal still appears after the newest save went through, when that newest answer arrived while another repository was shown (SettingsPage.svelte write(), the early return on !answer leaves told[k] behind); reproduced in a browser at adf71c7e
+  note: elsewhere: SettingsPage.svelte - Saved is one line for the whole page and is not taken back when a newer save is refused, so both can stand together; there before this change
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
