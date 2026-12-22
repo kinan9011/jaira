@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:15:52Z
+updated-at: 2026-12-22T20:15:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -43,6 +43,16 @@ review-verdict-gaps: |-
   note: limit: the plist and the task XML were compared as XML with the old output and are equal in content, but were not loaded by a real launchd or Task Scheduler; there is no macOS or Windows machine here
   note: elsewhere: core/service/service.go sdQuote - a $ or a quote in the path of the binary gives a unit systemd cannot start, there before this change, ticket 77RRBS
   note: elsewhere: core/service/service.go Uninstall - drops the error of the stop command and reports success, there before this change, ticket CJ74SP
+review-check: |-
+  1. cd /home/rukawa/orca/workspaces/jaira/jmdm7t
+  2. Build the binary (Go runs in a container): mkdir -p /tmp/jmdm7t-check && docker run --rm -u $(id -u):$(id -g) -e HOME=/tmp -e CGO_ENABLED=0 -v "$PWD":/s -v /tmp/jmdm7t-check:/out -v $HOME/go/pkg/mod:/go/pkg/mod -w /s golang:1.27 go build -buildvcs=false -o /out/jaira ./cmd/jaira - it ends without an error.
+  3. Run /tmp/jmdm7t-check/jaira web --no-open --port 4799 - it prints http://127.0.0.1:4799/ and keeps running.
+  4. Open http://127.0.0.1:4799/ in Chrome, open Settings and pick the dark theme - the page turns dark.
+  5. Press F5 several times - the page stays dark, with no white flash.
+  6. Pick the light theme and press F5 - the page stays light, with no dark flash.
+  7. Open http://127.0.0.1:4799/sw.js - you see four comment lines and no addEventListener.
+  8. Press Ctrl-C in the terminal - the board stops.
+  9. The service files have no safe check by hand: installing would replace the service on this machine. go test ./core/service covers them. A real install on macOS or Windows is untested.
 ---
 
 # Web board: write the service files and the first-paint theme script independently of Kanzo
