@@ -2755,4 +2755,34 @@ test('the roadmap lists the milestones not placed on it, and opens one', async (
   assert.equal(await list.count(), 0);
 });
 
+test('c, e and x act on the unplaced milestone picked in the list, not on the one selected in the graph', async () => {
+  const m = await roadmaps();
+  const loose = `loose${round}`;
+  jaira('milestone', 'create', loose);
+  const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
+  const row = page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${loose} `) });
+  const goalForm = page.getByLabel('Name', { exact: true });
+  await m.bubble(m.a).focus();
+  await row.click();
+  await page.locator('aside.detail').getByRole('heading', { name: loose }).waitFor();
+  const before = colours();
+  assert.ok(before[loose] !== undefined, JSON.stringify(before));
+  await page.keyboard.press('c');
+  await until(() => colours()[loose] !== before[loose], 'c left the open milestone alone');
+  assert.equal(colours()[m.a], before[m.a], 'c recoloured the one in the graph');
+  await page.keyboard.press('x'); // not on the roadmap: nothing to remove
+  await page.waitForTimeout(200);
+  assert.equal(await modal().count(), 0);
+  await page.keyboard.press('e');
+  await goalForm.waitFor();
+  assert.equal(await goalForm.inputValue(), loose);
+  await page.keyboard.press('Escape');
+  // Back in the graph, on the bubble that was selected all along.
+  await m.bubble(m.a).focus();
+  await page.keyboard.press('e');
+  await goalForm.waitFor();
+  assert.equal(await goalForm.inputValue(), m.a);
+  await page.keyboard.press('Escape');
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));
