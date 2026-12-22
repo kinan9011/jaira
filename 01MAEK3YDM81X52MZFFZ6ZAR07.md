@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T16:17:05Z
+updated-at: 2026-12-22T16:17:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:47Z
@@ -101,3 +101,4 @@ Correction to my round 1 note: the terminal board does not show this warning. in
 - **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 2 findings (0 change, 2 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/lane/boards.go core/lane/corrections.go core/lane/folder_name_test.go core/lane/lane.go core/lane/order.go core/lane/share.go core/release/notes/6ZAR07.md internal/cli/web_config_test.go
 - **2026-12-22 15:53 · Kinan** — review: done at 70c52da2
 - **2026-12-22 16:17 · Kinan** — hunt report: 0 findings | read as diff since 70c52da2: none, no file of the ticket changed since 70c52da2; read whole: none | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
+- **2026-12-22 16:17 · Kinan** — bughunt: done at 0794b3cd - 0 findings, 0 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/lane/boards.go core/lane/corrections.go core/lane/folder_name_test.go core/lane/lane.go core/lane/order.go core/lane/share.go core/release/notes/6ZAR07.md internal/cli/web_config_test.go
