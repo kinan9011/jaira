@@ -24,10 +24,10 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:12:35Z
+updated-at: 2026-12-22T16:14:25Z
 updated-by: Kinan
-claimed-by: DZQ75T-4127973
-claimed-at: 2026-12-22T16:04:46Z
+claimed-by: DZQ75T-156634
+claimed-at: 2026-12-22T16:14:25Z
 outcome-what: "Where neither Plan nor Definition of Done is open, any # line naming one opens it, glued or fenced; a Plan subheading below Options no longer stays in Options. Gate and logbook tests, release note line."
 outcome-why: "304455b1 let open boxes through the move to done that it refused before the ticket."
 outcome-resolves: "Criterion 9: no body refused before passes, except After done subheadings, which jaira logbook refuses. Criteria 1-8 hold. Checked unusual input (generated bodies, fences, odd spellings); no new I/O, concurrency or permission path."
