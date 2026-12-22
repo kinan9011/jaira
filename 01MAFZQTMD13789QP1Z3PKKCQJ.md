@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:45:00Z
+updated-at: 2026-12-22T23:46:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -32,6 +32,8 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "No edits made: the session working this lane was told not to change source files. Two one-line leftovers remain, neither changes behaviour: internal/cli/web_board.go:140 wl is used once since Lane.Default went, inline webLane(l); internal/cli/web_late_test.go:327 the 'Plain' case now also follows Source and repeats the follow-up case, drop one case and lower the expected ticket count from 3 to 2. Left on purpose: the 'jaira share' hint in web_source.go:362 beside epics.go:67 (exit-code error and HTTP error differ); the check parameter of ticket.Store.Delete, nil in production, used by offboard_race_test.go. No unused exports, e2e helpers or CSS found from the deleted form."
+test-verdict: "fail: no-remote hint names only jaira share, which adds no remote"
+hunt-verdict: "fail: bughunt done at 79af4c4a, 2 change (form flag, share hint), 1 pre-existing note for the person"
 ---
 
 # Web board: people create epics, the teamlead creates the tickets
