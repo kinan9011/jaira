@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T13:01:02Z
+updated-at: 2026-12-22T13:01:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -90,3 +90,4 @@ Not covered: a page reload empties the store, as in the ticket panel. A queued r
 - **2026-12-22 12:18 · Kinan** — Critique round 1 fixed. Departures from the plan, on the teamlead's order: the page's send counter (RoadmapPage module script) is gone; the edit-ticket store orders every writer's answer by send number per repo and ID (noteRecorded). A warning is cleared only for an ID the answer names as queued. internal/cli/web_late.go: msRecorder around w.y notes each RecordMilestone, so a Remove whose successor alone fails files the warning under the successor. core/refsync, core/ticket, core/milestone unchanged. Still so: a queued roadmap write does not end a panel's warning (planning note).
 - **2026-12-22 12:39 · Kinan** — critique at ab54c23f, round 2: all three findings of round 1 are fixed. The answer names the milestones queued and not queued (msRecorder), only a named one clears its warning, a successor's failure stands under the successor, and one send order per repository and ID covers panel and roadmap. No new finding. Two plan items (release note, test runs and commit) are still open although both were done; tick them before the last lane.
 - **2026-12-22 13:01 · Kinan** — hunt report: 0 findings | read whole: web_late.go, web_roadmap.go, web_write.go, push.ts, notices.ts, store.svelte.ts, write.ts, Pickers.svelte, RoadmapPage.svelte | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
+- **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
