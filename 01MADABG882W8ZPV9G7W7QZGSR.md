@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:29:53Z
+updated-at: 2026-12-22T07:29:56Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -51,3 +51,8 @@ claimed-at: 2026-12-22T07:25:43Z
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); one worktree feat/1ke1pc for 1KE1PC, 7QZGSR, 8HWPKK
+- **2026-12-22 07:29 · Kinan** — Class of fault: the board read decides on a repo list that is older than the event. reloadAll() and a change event start loadRepos and loadBoard together; loadBoard sees the old list entry with its error and returns without fetching, and the good list that follows does not trigger it again. So one press of r does not help either, only the second does.
+Why a flag and not 'boardError is set, so refetch after every list answer': loadBoard answers a 404 by calling loadRepos; with the repo still listed that would fetch, 404, list, fetch without end. The flag is cleared when a fetch starts and only an event, r or an open sets it, so each of those buys at most one more read.
+The server adds no loop: hub.go publishes 'repos' only when the list or an error text changed, not on a failed board read.
+A repo that breaks while shown now drops its old board from memory (data null, as when it was broken from the start). The page already shows 'This repository cannot be opened' then; without it the old board came back stale after the repair.
+Tried on a scratch copy of live.ts: all cases above pass, no existing test breaks through this change.
