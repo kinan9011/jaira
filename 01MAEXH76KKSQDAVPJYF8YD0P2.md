@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T16:04:26Z
+updated-at: 2026-12-22T16:04:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -35,6 +35,12 @@ review-gaps: |-
   note: elsewhere: internal/cli/web_config.go - a lane write whose later reload fails is answered as failed although the file is written; lane files, not tickets, there before this change
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-4 verified (named Go tests run green); scratch board over HTTP: tags dir gives 200 with not_queued, tag once, clean after repair; 20 rounds of two parallel item adds, all 40 present once; read-only tickets dir 500 and file unchanged; 'jaira tag' still exits 1 on a written tag (note)"
 hunt-verdict: "pass: bughunt done at adf71c7e, 0 change, 1 pre-existing (note)"
+review-verdict: "accept: all four definition-of-done items hold, also with the store.go of the merged base; the focused Go tests ran green again at adf71c7e; no defect found"
+review-round: 1
+review-verdict-gaps: |-
+  note: limit: jaira tag still ends with an error when only the tag list failed, although the tag is on the ticket; the goal is about the page and the notes leave the command as it is
+  note: elsewhere: internal/cli/sync.go:370 - the ready flag is judged on the ticket as it was before the empty goal was filled in, so it can stay false until the next edit; there before this change
+  note: elsewhere: internal/cli/web_config.go - a lane write whose later reload fails is answered as failed although the file is written; lane files, not tickets, there before this change
 ---
 
 # Web: a ticket write whose later step fails is answered as failed although it is saved
