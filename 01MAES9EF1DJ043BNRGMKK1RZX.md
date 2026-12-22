@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:43:09Z
+updated-at: 2026-12-22T14:48:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -44,4 +44,4 @@ claimed-at: 2026-12-22T14:42:29Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 14:48 · Kinan** — Scope freeze by Kinan (2026-12-22, via the teamlead): no new change in internal/tui on this branch; a test there that breaks through a shared function may be adapted. If the terminal roadmap needs its own change to name every milestone, stop and ask.
