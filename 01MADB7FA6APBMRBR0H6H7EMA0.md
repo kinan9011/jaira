@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:58:26Z
+updated-at: 2026-12-22T09:58:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -81,3 +81,4 @@ Follow-up filed as XKW1VW, not part of this ticket: when the create itself fails
 - **2026-12-22 09:50 · Kinan** — optimize: sent back. 1. internal/tui/followup_retry_test.go: delete ctrlS and call m.key(save()). save in edit_test.go of the same package is already the ctrl+s key press.
 Nothing else to remove. Left alone: createFrom and setExtras are gone with no caller left; the older tests in followup_test.go that spell out the ctrl+s key are not part of this change.
 - **2026-12-22 09:58 · Kinan** — bughunt: change: blocker: internal/tui/followup.go:236 - A second save after a failed one can erase what somebody else wrote. It happens to the question, mode and waiting-on fields when the person left them empty: the draft has no record of them, sees a difference to the ticket and writes the empty value. Example: the first save fails, another session sets a question on the new ticket, ctrl+s again: the question is gone. Ran a temporary terminal board test (removed afterwards): question on disk after the retry was empty.
+- **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: internal/tui/followup.go:86 - If the new ticket file is written but the step after it fails (recording it for the remote, or working out whether it is ready), the draft does not learn that the ticket exists. ctrl+s then creates a second copy. Ran a temporary test with the first record failing: 1 ticket after the failed save, 2 after the retry.
