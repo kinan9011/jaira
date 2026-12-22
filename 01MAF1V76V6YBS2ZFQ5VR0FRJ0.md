@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:39:22Z
+updated-at: 2026-12-22T14:46:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -67,3 +67,4 @@ Fix: name it, for example: then 'jaira logbook X' if finished, 'jaira reject X -
 EDGE 1: 'shows both, ... sends this one, ... takes the other': the word 'sides' is gone, so 'this one' refers to nothing, least of all on the web page. 'keeps yours' and 'takes theirs' is shorter and matches the flags.
 EDGE 2: texts that still name a bare resolve as what settles it: docs/COMMANDS.md:172, README.md:1108, core/release/notes/J4GSJ9.md:3, core/release/notes/WTHAEG.md:2 (both notes unreleased). Add the two flags.
 Holds: every other printed command does what the text says, for board, logbook and archive, ours and theirs. internal/cli/web_late.go and core/role/jaira/SKILL.md are right. The web page gets the same line through push_error, the commands are complete there. Optimize not started; nothing seen that is worth a cut.
+- **2026-12-22 14:46 · Kinan** — Repair after critique: filed-away text names 'reject --why --force' (a person's call; reason to be noted before restore), 'keeps yours'/'takes theirs', 'shows both sides', four other texts name the flags. Footer: at 80 cells a filed-away line can still be 82 wide depending on the file name (older wrap defect, own ticket); the board text passes.
