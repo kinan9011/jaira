@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:10:33Z
+updated-at: 2026-12-22T15:11:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:14Z
@@ -73,3 +73,4 @@ Found beside the warnings: core/market fetch prints the raw address on a 401 or 
 Left as it is: the 'url' key of lanes market --json. It is the download address the listing itself sent and a script may fetch it; it is not the overridden address.
 - **2026-12-22 15:04 · Kinan** — The market's 'HTTP <status>' line (401 leak) was already fixed with BGP5QW. Left as planned: the 'url' key of lanes market --json is the download address the listing sent.
 - **2026-12-22 15:07 · Kinan** — critique at 5963c6c7: no finding. Every address in a warning, the override key and the errors goes through ShownAddress or CleanError; same probe as BGP5QW, no secret shown.
+- **2026-12-22 15:11 · Kinan** — dispatcher: waits in testing on purpose. The BGP5QW fix changes the market client these tests use, so testing and the hunt run once, for the whole branch, after all six tickets are built.
