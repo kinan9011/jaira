@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T14:50:59Z
+updated-at: 2026-12-22T14:51:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -69,3 +69,13 @@ A subheading that only contains the word plan does not move Definition of Done i
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
 - **2026-12-22 14:48 · Kinan** — teamlead 2026-12-22: scope frozen. No change in internal/tui (a test there broken by a shared function may be adapted); a ticket that needs one stops with a question to the teamlead. Defects older than this branch: file only data loss or a security fault. Any other: one line in the review notes.
 - **2026-12-22 14:49 · Kinan** — dispatcher: scope freeze noted above, or here if it is missing: no change in internal/tui
+- **2026-12-22 14:51 · Kinan** — Why a stack of headings and not only HeadingText.
+The class: the gate misses a checkbox because some line above it is taken for the end of its section. Three such lines: '#79 ...' (no heading), '### Plan B' (contains a section word), '### Backend' (names nothing and ends the section today). The goal asks for all three.
+Why not match section names whole: '## Definition of Done (extended)' and '## After done steps' are found today and are tested; matching whole would lose them, and a lost section opens the gate.
+Why Definition of Done and After done win inside another section: they are what the gate and the logbook wait for. '### After done steps' under Plan must not become Plan.
+Why a bare '### Plan' still opens Plan inside another section: with '# Definition of Done' on level one, jaira's own '## Plan' is deeper, and AddItem would never find it again.
+Why the title is special: real titles contain the words ('Explain ...' contains plan, others 'nach der Abnahme'). Without it '## Definition of Done (extended)' would stay inside the title's Plan section. Items standing right under such a title count as today, because AddItem may have put them there.
+Why a glued '#Definition of Done' counts and '#plan' does not: '#plan' is a plausible tag line, and reading it as a heading takes the items below it away from Definition of Done.
+Counted in the three boards on this machine: more than 350 tickets, all with the bare names, no glued heading.
+internal/tui: view.go calls HeadingText, BareSectionName and StripChecklistSections with unchanged signatures; it needs no change, one expected text in a test does.
+Seen and left alone, older, outside this ticket: '# comment' inside a code fence under Definition of Done still ends the section (HeadingText knows no fences; tried with 0.6.13: dod_complete true with an open box below it). progressNotes in internal/cli/resume.go and trimNotes in internal/cli/tickets.go have their own '#' rule: a '#79' line in a note hides the later notes from jaira resume.
