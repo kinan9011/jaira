@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:11:55Z
+updated-at: 2026-12-22T10:11:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -94,3 +94,4 @@ Nothing else to remove. Left alone: createFrom and setExtras are gone with no ca
 - **2026-12-22 10:11 · Kinan** — bughunt: change: blocker: internal/tui/followup.go:244 - What goes wrong: base is set once, at the create, and never moves to what a later write put on the ticket. Class: a value that already landed is still treated as not written. Example 1: the person types a question, the failed write reaches the file, another session then sets the question, and ctrl+s writes the person's old value over the newer one. Example 2: the write succeeds but the reload or load after it fails (followup.go:104 and 108), the person empties the question, and ctrl+s leaves the old question on the ticket and closes the draft as if saved. Confirmed by a temporary test run with go.sh test -run TestHunt ./internal/tui/ : example 1 ended with question mine instead of theirs-later, example 2 (.jaira/tags made a folder for one save) ended with question mine instead of empty.
 - **2026-12-22 10:11 · Kinan** — bughunt: change: blocker: internal/tui/followup.go:268 - What goes wrong: noteLeft records any difference read back after a failed write as something this write left there, also when another session made it. Class: another writer's value is taken for our own and later overwritten. Example: the goal is changed to mine2 and saved, the write fails while another session sets the goal to theirs, the person changes the goal back to what it was at the create, and ctrl+s writes that over theirs. Confirmed by a temporary test run with go.sh test -run TestHuntTheirsDuring ./internal/tui/ : left held goal theirs after the failed save and the next save ended with mine instead of theirs.
 - **2026-12-22 10:11 · Kinan** — hunt report: 2 findings, both change, on H7EMA0 as notes | read as a diff: internal/tui/followup.go internal/tui/followup_retry_test.go, with edit.Set, Store.Mutate and reload as far as writeRest leans on them | not checked: how often a real second session lands inside a failing write; other files of the ticket's commits were not read, the task limited this round to the fix since the last hunt
+- **2026-12-22 10:11 · Kinan** — bughunt: done at 26ee752b - 2 findings (2 change, 0 pre-existing) in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/signoff.go
