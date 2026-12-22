@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T14:49:23Z
+updated-at: 2026-12-22T14:49:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -43,6 +43,13 @@ claimed-at: 2026-12-22T14:42:29Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/milestone/write.go saveAll(): collect every *RecordError and return errors.Join of them (nil when there is none) instead of the first. EditAll(): the same, recErr = errors.Join(recErr, err). Correct both comments ('the first ref failure comes back'). A failed save still stops both and is returned alone, as today. errors.As(err, &re) keeps finding the first one in a join, so EditFields, lockAndMigrate and msDone work unchanged. Rename and Create use saveAndRecord and keep their plain *RecordError.
+- [ ] core/milestone/write.go, beside RecordError: func RecordErrors(err error) []*RecordError, every one an error holds, in order: err itself when it is one, else walk Unwrap() []error, else Unwrap() error, recursively (EditAll nests a join in a join).
+- [ ] The two readers that name only one. internal/cli/milestones.go warnIfRecordOnly(): lost := milestone.RecordErrors(err); none: return err; else one warnRef per entry with the payload and text of today, return nil. internal/tui/layer.go recordOnly(): the same list, one line per entry in the text of today, joined with newlines into one m.notify (renderMessage wraps and splits on newlines). internal/cli/web_late.go needs no change: lateRecorder notes each milestone as it is recorded.
+- [ ] Core test, core/milestone/write_test.go beside TestEditTakingAMilestoneOutClosesTheChain: a, b and c after a, fakeRec{err: ...}: Edit a with Unplace: RecordErrors names a, b, c in this order, all three files are saved, errors.As still finds one. With no err: Edit returns nil. EditAll over two milestones with a failing recorder: both named. RecordErrors(nil) and of a foreign error: empty.
+- [ ] Command test, internal/cli/milestones_test.go beside the --no-roadmap test: twoBoards, create a, b --after a, c --after a; first a removal that is queued: stderrOf(...) (flusherr_test.go) holds no 'could not be queued'; place it again, breakQueue(t, dir, "milestone-ids") (web_write_test.go), 'milestone set a --no-roadmap': exit 0 and stderr names a, b and c; with --json three lines, each with its milestone. Web test, web_write_test.go in TestWebMilestoneAnswerNamesWhatWasQueued: a removal with the whole folder broken by breakQueue: unqueued has all three IDs, not_queued all three names. Terminal test, internal/tui/recorderror_test.go: recordOnly(errors.Join(two RecordErrors)) returns nil and m.message holds both names.
+- [ ] core/release/notes/KK1RZX.md, one line: when taking a milestone off the roadmap warns that milestones could not be queued, fix the cause and look at every one it names, not only the one removed; with --json there is one line per milestone on stderr. Then go vet and go test ./... -race.
 
 ## Progress
 - **2026-12-22 14:48 · Kinan** — Scope freeze by Kinan (2026-12-22, via the teamlead): no new change in internal/tui on this branch; a test there that breaks through a shared function may be adapted. If the terminal roadmap needs its own change to name every milestone, stop and ask.
