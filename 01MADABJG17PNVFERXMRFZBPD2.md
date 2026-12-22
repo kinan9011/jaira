@@ -1,7 +1,7 @@
 ---
 id: 01MADABJG17PNVFERXMRFZBPD2
 title: TUI delete removes a ticket that others still reference
-status: signoff
+status: done
 ready: true
 creator: Kinan
 goal: "Deleting in the TUI refuses a referenced ticket, as CLI and web do"
@@ -15,9 +15,13 @@ tags:
 blocked-by: []
 related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
-commits: []
+commits:
+  - cf493b3fa11355644f4f9293be5960b39a28d694
+  - 30ff8d05cef66a6df5e433289a88984cacdd91cc
+  - a61456ca6d5f30c7646c8982bfcb1355aa25eaf8
+  - 0536ad042839920c1a59ce0832c2dd915c7be292
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T14:24:52Z
+updated-at: 2026-12-22T14:24:56Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
