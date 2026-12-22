@@ -1,7 +1,7 @@
 ---
 id: 01MAF9VNY69T54P58EXS4BJWPB
 title: "Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:05:45Z
+updated-at: 2026-12-22T17:05:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
