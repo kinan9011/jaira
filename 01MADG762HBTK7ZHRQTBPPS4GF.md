@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T15:04:14Z
+updated-at: 2026-12-22T15:04:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:04Z
@@ -36,6 +36,12 @@ review-gaps: |-
   note: limit: offline, jaira fetch exits 0 and prints "no tickets on refs yet" on a clone without refs, beside the new line that the remote was not reached. A script has to read stderr
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; built binary: offline note queued, typed fetch reports not reached, background sends nothing, typed fetch sends, merged and held reported, reject refusal names 'jaira fetch'; missing remote exit 1"
 hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
+review-verdict: "accept: all six definition-of-done items are met; sending, silence of the background fetch and the offline line seen in my own run"
+review-round: 1
+review-verdict-gaps: |-
+  note: limit: the background fetch never sends a ticket. A change made offline goes out with your next writing command, a typed jaira fetch, or an open board
+  note: limit: while any ticket or epic waits, or a ticket is held, the background fetch also keeps back milestones it would otherwise send. The help says so; a typed fetch sends them
+  note: limit: offline, jaira fetch exits 0 and prints "no tickets on refs yet" on a clone without refs, beside the new line that the remote was not reached. A script has to read stderr
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
