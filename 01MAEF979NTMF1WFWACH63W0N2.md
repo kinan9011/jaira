@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T14:18:47Z
+updated-at: 2026-12-22T14:25:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -116,3 +116,4 @@ Not covered: a page reload empties the store, as in the ticket panel. A queued r
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
 - **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
 - **2026-12-22 14:18 · Kinan** — report: a not-queued warning on the roadmap stays until dismissed or that milestone is queued; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing for a person; follow-up KK1RZX
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
