@@ -1,7 +1,7 @@
 ---
 id: 01MADBY55XVA8Y9HAR2WG3FG8F
 title: Web panel hides body text typed under Progress or inside a checklist section
-status: testing
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:31:03Z
+updated-at: 2026-12-22T08:31:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1066765
 claimed-at: 2026-12-22T08:19:12Z
