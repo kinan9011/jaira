@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T15:04:05Z
+updated-at: 2026-12-22T15:04:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:59Z
@@ -41,6 +41,11 @@ review-round: 2
 review-verdict-gaps: |-
   note: limit: the original three-writes case was already fixed before this branch by WTHAEG; what this ticket fixes is a write or a pull that meets another jaira process while it is sending
   note: elsewhere: 0Q8VWN (filed by this review) - jaira pull still throws away an edit made by hand in a file that really is older than the shared state. Same on the base
+review-check: |-
+  1. Take a throwaway ticket on a board with a remote.
+  2. Run in one line: jaira set <id> goal=g; jaira set <id> tags=ui; jaira set <id> tags= ; echo $?
+  3. The last line is 0 and jaira show <id> lists no tags.
+  The meeting with a second process cannot be timed by hand; go test ./core/refsync -run 'TestAWriteMeetingAnotherFlushIsNotStale|TestAPullMeetingAFlushKeepsTheSentWrite' covers it.
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
