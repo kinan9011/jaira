@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:46:06Z
+updated-at: 2026-12-22T15:46:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -88,3 +88,4 @@ Checked by reading: Open again while busy, with another file open, after a switc
 - **2026-12-22 15:46 · Kinan** — bughunt: change: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:52 (refusals.clear in the repo effect), also shared/lib/shown.ts:48 - edge, not a blocker. class: the typed text kept for a refused save lives only while its repo stays shown; example: close the file while Save is out, the red line with 'Open again' appears, switch to another repo and back: line and text are gone. Second case, as the release note words it ('and come back'): answered while another repo is shown and never switched back, nothing is said (shown.write answers null). ran: read
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:75 and :149, also pages/roadmap/ui/RoadmapPage.svelte:128 - class: a refusal answered after its page was left is told into the destroyed component's state, so nobody sees it; example: Save a lane file the server refuses, leave Settings before the answer: nothing is said, on return the file is unchanged. Silent before the change too; the comment at LaneEditor.svelte:33 says page-gone refusals are covered, which they are not. ran: read (App.svelte renders SettingsPage only while route.view is settings)
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: internal/cli/web_config.go (SaveLaneFile: version check, then WriteAtomic) - DATA LOSS class, narrow window: read-check-write of a lane file in the per-user catalogue is guarded by w.mu only, which is per repository; no file lock as PatchSettings takes for the default board. example: two tabs on two repos save the same built-in override within milliseconds, both pass the version check, the second overwrites the first with no stale refusal. ran: read
+- **2026-12-22 15:46 · Kinan** — hunt report: 3 findings, 1 change (edge), 2 pre-existing (one data-loss class) | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
