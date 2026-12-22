@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:55Z
+updated-at: 2026-12-22T10:25:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -69,4 +69,4 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] Part of the last step, tests and page: TestWebCreateThatCouldNotBeQueuedMakesOneTicket: queue broken, POST /tickets once plain and once with follows: 200 with id and not_queued, one file each; after repair one note sends it and grace has the ticket. A create whose .jaira/tags cannot be written: 200 with the text, one file. create-ticket: POST calls the watchAnswers hook with the new id; the follow-up needs nothing, drafts.submit already hands its answer to landed(). Browser test: Enter in the title box with an unqueued answer opens the form with the warning and makes one ticket; Save follow-up opens the new ticket with it. Add a second line to core/release/notes/T6WC9A.md: - When the web board says that a new ticket could not be queued for the remote, do not create it again: it exists. Fix the cause and change it once, and teammates get it. Run all checks again and commit.
 
 ## Progress
-
+- **2026-12-22 10:25 · Kinan** — What each web write does today when queueing fails, and what it must do. Read in the code; note, goal, move, add item, create, archive and delete were also run on 3f4b63a9 and answer 500. Must answer 200 with not_queued: PATCH ticket, note, add items, set item, tags, claim, release, single move, archive, reject, logbook, delete, create (follow-up included). Bulk move: 200 today, but the ticket reads moved false with an error and status 500 although it moved. Half done today: set item, add items and create skip the readiness write; tags skips the colour in .jaira/tags; logbook stops after stamping the commits and leaves the ticket on the board; a move skips the lane trim, the hook and the claim result; a trim stops at the first ticket it could not queue. Never ends in this error: restore (records nothing), reject of a ticket that is only on its ref (writes the remote directly), milestones (msDone), epics (own queue, own error). Pressed again today: note, add items and create write twice; patch, tick, tags, claim, move repeat the same value; archive answers 404 and delete 409.
