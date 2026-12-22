@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:48:48Z
+updated-at: 2026-12-22T09:48:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -37,6 +37,7 @@ claimed-at: 2026-12-22T09:26:40Z
 - [ ] Same test with the old file in a second worktree of the clone
 - [ ] A plain hand edit followed by 'jaira set' with no teammate change is still sent without being held
 - [ ] Every jaira write moves updated-at forward, also several in one second and behind a clock up to one hour ahead
+- [ ] Missing or unreadable updated-at, CRLF files, a fresh clone and a second worktree need no stored state and lose no teammate's text (nostamp, ticketstates and ticketmerge tests stay green unchanged)
 
 ## Options
 
