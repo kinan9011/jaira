@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:59:13Z
+updated-at: 2026-12-22T09:59:15Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
@@ -80,3 +80,4 @@ Nothing else to remove. Left alone: the command adds the --force hint by looking
 - **2026-12-22 09:58 · Kinan** — hunt report: 2 findings, 0 brought in by this branch, noted above | read whole: core/edit/file.go, internal/cli/delete.go; terminal delete path in model.go and the web delete call read only around the change | not checked: model.go was not read whole; the two-session timing was not run
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 2 findings (0 change, 2 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/edit/file.go internal/cli/delete.go
 - **2026-12-22 09:59 · Kinan** — Line correction for the hunt notes above: the delete-a-parent finding is at core/edit/file.go:114 (the link check), the missing lock is between lines 139 and 166.
+- **2026-12-22 09:59 · Kinan** — bughunt: done at 30ff8d05 - 2 findings (0 change, 2 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/edit/file.go internal/cli/delete.go
