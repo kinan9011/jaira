@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T14:48:52Z
+updated-at: 2026-12-22T14:48:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -57,3 +57,11 @@ claimed-at: 2026-12-22T14:41:54Z
 
 ## Progress
 - **2026-12-22 14:43 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One dispatcher and one worktree (feat/7sm3hx, base bd43c45c) for 7SM3HX, XBXT15, 739NXS, 6ZEWGE, 8YD0P2, KK1RZX, in that order.
+- **2026-12-22 14:48 · Kinan** — Planned. Decisions and why:
+- 'File changed on disk' is told by a flag, "stale": true, in the 409 answer. SaveLaneFile answers 409 for three things today (old version, id of another lane, id changed) and NewLane for two. Matching text breaks on the next rewording. Status 412 would also do, but the API and its tests promise 409.
+- Refusal lines: one rule, YGCASV's, moved to shared/lib/refusals.svelte.ts and used by both pages. The key names everything the request sends, so only the same change sent again ends a line (its note of 13:42).
+- The open point of 0Z7V07 (refused after switching away and back) falls out of the same fix and is a definition-of-done item now. While the other repo is shown it stays silent: that is definition of done 1 of 0Z7V07.
+- 'Open again' is added because the goal says typed text survives a refused save, and Close would otherwise throw it away.
+Left as it is, same limit as YGCASV: a refusal that arrives while another repo is shown, or after the Settings page was left, is told nowhere.
+Seen, not touched: Edit or New lane pressed while another file is open replaces its unsaved text without asking.
+Edges: two saves at once cannot happen (busy), except after a switch and back; empty and over-large text are 400 and keep the text; CRLF is untouched; permissions do not apply (loopback page).
