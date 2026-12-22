@@ -1,7 +1,7 @@
 ---
 id: 01MAFGC5KVVZA9HBJJRKH9VFBE
 title: "Web board: a click outside a picker or search popup does not close it"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,13 +20,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:51:39Z
+updated-at: 2026-12-22T18:51:42.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
-outcome-what: "Four popups (search, people/tags/milestones picker, lane picker, key map) carry closedby=\"any\"; dist rebuilt; two browser tests; release note"
-outcome-why: "A modal <dialog> ignores outside clicks unless closedby=\"any\" is set"
-outcome-resolves: "A click beside those popups closes them through the same onclose path as Esc, so nothing is applied"
+outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; four browser tests; release note"
+outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
+outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them"
 review-summary: none
 review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
 test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 unit tests, go vet and go test ./...; the new popup test fails on the build before the change"
