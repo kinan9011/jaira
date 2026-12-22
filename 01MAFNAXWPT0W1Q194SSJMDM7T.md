@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:15:54Z
+updated-at: 2026-12-22T20:15:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -84,3 +84,4 @@ review-check: |-
 - **2026-12-22 20:09 · Kinan** — bughunt: pre-existing: core/service/service.go:295 - class: Uninstall drops the error of the command that stops the service and then reports success, also at 297 (launchctl bootout); example: "systemctl --user disable --now" fails because the shell has no user bus (XDG_RUNTIME_DIR unset, as under su or cron): the unit file is deleted, the command prints "service stopped and removed", the board keeps running and the enable symlink stays, and a second --uninstall-service says "no service is installed", so it cannot be repaired by running it again. blame: f3cc304e (before the ticket). ran: scratch go test with a Runner that always fails: Uninstall returned (true, nil) with the file gone, the second call (false, nil); "systemctl --user is-active" without XDG_RUNTIME_DIR exits 1 with "Failed to connect to user scope bus"
 - **2026-12-22 20:09 · Kinan** — hunt report: 2 findings, 0 of them change, both as notes on JMDM7T | read whole: core/service (service.go, service_test.go), core/web/ui index.html, sw.js, theme.test.ts, both dist copies; also their neighbours theme.ts, install.svelte.ts and the callers in internal/cli/web_service.go; old and new Unit, Plist and TaskXML compared over 24 inputs, no difference in content found | not checked: real launchd and Task Scheduler (no macOS or Windows here) - whether launchd takes <true></true> as it took <true/> (Python plistlib does), and whether launchctl bootstrap right after bootout can fail while the old process is still ending; the page and service worker were not run in a browser
 - **2026-12-22 20:09 · Kinan** — bughunt: done at b46daddc - 2 findings (0 change, 2 pre-existing) in 4 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/service/service.go core/web/ui/dist/index.html core/web/ui/dist/sw.js core/web/ui/index.html core/web/ui/public/sw.js core/web/ui/src/shared/lib/theme.test.ts
+- **2026-12-22 20:15 · Kinan** — review: done at b46daddc
