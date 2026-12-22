@@ -17,10 +17,10 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:49:43Z
+updated-at: 2026-12-22T15:52:47Z
 updated-by: Kinan
-claimed-by: DZQ75T-3034751
-claimed-at: 2026-12-22T15:40:28Z
+claimed-by: DZQ75T-3956733
+claimed-at: 2026-12-22T15:52:47Z
 outcome-what: "core/lane lists lane files with os.ReadDir (laneFilePaths) instead of filepath.Glob: active check, board load, named boards, shared lanes, catalogue."
 outcome-why: "The folder path was used as a pattern, so in x[1] the board showed the lanes of x1 or was set up again."
 outcome-resolves: "Only the folder's own files are read (TestLanesAreReadFromTheirOwnFolderWhateverItsNameIs, fails on the old code); links, x.md folder and missing folder covered (TestLaneFolderLinksFoldersAndAbsence). Checked: error paths (Shared now returns an unreadable shared folder instead of showing nothing, as planned), unusual names; no concurrency change."
