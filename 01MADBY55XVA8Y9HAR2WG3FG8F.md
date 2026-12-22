@@ -21,10 +21,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:58:18Z
+updated-at: 2026-12-22T09:06:43Z
 updated-by: Kinan
-claimed-by: DZQ75T-2187518
-claimed-at: 2026-12-22T08:58:08Z
+claimed-by: DZQ75T-2344600
+claimed-at: 2026-12-22T09:06:43Z
 outcome-what: "Only '#' signs followed by a space are a heading in the terminal detail view and in the checklist strip; a heading with its own text and nothing below keeps its label; bare section names still go when empty."
 outcome-why: "Lines like '#79 is the cause' or '#42 blocks this' are ordinary text and never reached the terminal."
 outcome-resolves: "DoD 7: TestBodySectionsKeepHashLines renders the hunt's four examples through renderBodySections at widths 80 and 24, and fresh tickets (LF and CRLF) render nothing. Checked: concurrency and permissions not touched (pure rendering); error paths none; input: empty, CRLF, bare '##', glued '#word', long labels."
