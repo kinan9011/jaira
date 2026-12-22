@@ -20,14 +20,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:02:48Z
+updated-at: 2026-12-22T19:02:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
 outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; four browser tests; release note"
 outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
 outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them"
-review-summary: none
+review-summary: "The search, tags, people, milestones, lane and key map popups now close when you click or tap in the dimmed page beside them. One small shared helper (core/web/ui/src/shared/lib/beside.ts) does it for all of them: it closes only when the press began outside the popup and the click also ended outside, so clicking the popup's own padding or dragging a text selection out of it keeps it open. It closes on the click, the last event of a tap, so Firefox has nothing left to hand to the button underneath. Closing takes the same path as Esc, so unapplied ticks are dropped. The move dialog and the roadmap form do not use the helper and stay open."
 review-gaps: "none; one shared action for the four popups"
 test-verdict: "pass: at e8bb4ea1, 148 e2e tests in Chromium and Firefox, one Chromium failure in the new popup test, a timing slip of the test, fixed at 30c85665 and then 16 of 16 green; 495 unit tests; go test core/web, core/release. All 150 e2e green in both browsers on feat/4535vt, which contains 30c85665"
 hunt-verdict: "pass: bughunt done at 30c85665, 0 change, 0 pre-existing; the round 1 blocker is gone"
