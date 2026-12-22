@@ -17,10 +17,10 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T14:49:06Z
+updated-at: 2026-12-22T14:57:04Z
 updated-by: Kinan
-claimed-by: DZQ75T-199472
-claimed-at: 2026-12-22T14:42:05Z
+claimed-by: DZQ75T-832865
+claimed-at: 2026-12-22T14:57:04Z
 ---
 
 # A refused release or market address is dropped without a word
