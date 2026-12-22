@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:30:03Z
+updated-at: 2026-12-22T07:30:05Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -56,3 +56,11 @@ claimed-at: 2026-12-22T07:25:48Z
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); one worktree feat/1ke1pc for 1KE1PC, 7QZGSR, 8HWPKK
+- **2026-12-22 07:30 · Kinan** — The line numbers in the context are old. State today:
+1. App.svelte same() is still exact only: missing.
+2. live.ts reconcile() and correctionNotice() still drop the board silently: missing.
+3. Half met. YWGZM3 and 8BKBNK made BoardPage.svelte key() return while a ticket is open, so b (now the panel's first blocker) and all other board keys are quiet. Only z, c and m run before that return. m is meant to: the e2e test 'the wide panel covers the board, yet m ...' needs it. So only z and c are left.
+Address match: the panel's read already goes through store.go resolve(), and its answer carries the full id. The page reuses that id and rebuilds no match rule. The highlight therefore comes with the panel's answer, not before it. Rejected: rewriting the address to the full id; it would clear and reload the panel each time.
+Board without a repo: keep the choice rather than only show a notice; an unknown board falls into the existing 404 fallback, which has its notice.
+Focus is meant literally: a click on plain text in the panel leaves focus on the page body, and z and c work then.
+Merge: feat/cf12t1 also changes the UI, so core/web/ui/dist will conflict; rebuild it with npm run build, do not merge it by hand. No file of cf12t1 or tq4yrm is touched otherwise.
