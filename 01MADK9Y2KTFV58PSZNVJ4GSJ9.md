@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T03:10:12Z
+updated-at: 2026-12-22T03:10:14Z
 updated-by: Kinan
 ---
 
@@ -45,4 +45,9 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 03:10 · Kinan** — From WTHAEG (teamlead decision 2026-12-22: stays a ticket of its own). The bug hunter of WTHAEG rated this a blocker at b5ddfd56: silent data loss, core/refsync/refsync.go CheckFresh leases the current ref for a file with the ref's exact stamp. Reproduced by them: hand edit in ada's file, grace writes context=TEAM in the same second, ada fetches, ada sets external=ADA: reported sent, TEAM gone from the remote. Without the fetch the same case merges correctly.
+Why holding every such file is no option: a plain hand edit keeps the old updated-at, so it also has the ref's stamp and other bytes. Ticket files must stay hand-editable.
+What a fix has to tell apart, both with equal stamps and bytes that differ from the ref:
+1. file = the current ref plus a hand edit -> send, nothing held
+2. file = an older ref state plus a hand edit, and the ref has moved since -> merge or refuse
+Neither stamp nor bytes can say which. It needs to know which ref state the file was last in step with. Idea, not checked: remember that ref commit per ticket when jaira writes, pulls or sends the file, and lease that one instead of the current ref.
