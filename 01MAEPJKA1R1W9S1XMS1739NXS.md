@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:31:24Z
+updated-at: 2026-12-22T15:31:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -63,3 +63,10 @@ An older refusal is still shown while the newer save is out, and goes when that 
 Not changed: 'Saved' is one line for the whole page. If one save lands and the next one of the same row is refused, both texts stand, and both are true.
 Work after XBXT15; see its note.
 - **2026-12-22 15:15 · Kinan** — Beyond the plan: an older success answered late also sets no 'Saved' (tell returns whether it spoke), else 'Saved' stood beside the newest refusal. The 5 new tests are red on a binary built from bd43c45c.
+- **2026-12-22 15:31 · Kinan** — critique: BLOCKER, unmet definition of done 1 ("an error of the newest save stays"), new with 71372cad.
+Where: core/web/ui/src/pages/settings/ui/SettingsPage.svelte, sent, told, next(), tell().
+What happens: in repo A save a row and let the answer wait (n=1). Switch to repo B, save the same row there, or press Enter on "abc" in the days field (n=2, told=2). Switch back to A. The save of A is refused: tell() sees 1 <= 2 and says nothing. The newest save of A failed in silence. Replayed with the real shown.ts: no error as committed, "refused" with a counter per repo and row.
+Change: count per repository and row, as refusals.send(`${repo}/${key}`) does on the roadmap. Read the key once, at the moment of sending: const k = `${repo}/${row}` at the top of write() and of the refusal in saveDays(); sent and told are indexed by k, errors stays indexed by row. Correct the comment above the counters: a switch leaves them running, each repository has its own.
+Do not reset the counters on a switch: an older answer would then speak again.
+Test in core/web/ui/e2e/move.e2e.ts, after "a save that lands late keeps the refusal of a days value typed since": hold the PATCH of repo one (days 5) with holdBack, its pattern bound to /repos/<one>/settings and refuse true; toTwo; days "abc" + Enter, wait for #err-days; toOne; wait until #set-days is back and #err-days is gone; release; #err-days must say "refused". Put logbook_days back. It must be red on 59500436.
+Then rebuild dist, npm test, e2e. No change to the release note.
