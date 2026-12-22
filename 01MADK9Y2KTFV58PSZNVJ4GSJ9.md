@@ -23,11 +23,11 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T13:36:07Z
+updated-at: 2026-12-22T13:36:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
-question: ""
+question: "One more loss at the delete-then-write lease: add one condition (recommended), take df045519 out, or accept it as a known limit?"
 outcome-what: "A ticket write that replaces a queued delete is leased on the state its file was built on, not on the delete's; a table test covers every pair of queued and new entry (write, delete, filing)."
 outcome-why: "A restored file written after a delete could be put over a teammate's fetched change."
 outcome-resolves: "DoD 6: TestNoPairOfQueuedAndNewEntryLosesTheTeammate, 270 rows, 260 pass, 10 skipped (QW6F9B, older). gofmt, go vet, go test -race ./... green."
