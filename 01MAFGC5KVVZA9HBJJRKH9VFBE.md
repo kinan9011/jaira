@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:04:45.001Z
+updated-at: 2026-12-22T19:09:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -29,8 +29,8 @@ outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets
 outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them; the move dialog and roadmap form stay open"
 review-summary: "none"
 review-gaps: "none"
-test-verdict: "pass: at e8bb4ea1, 148 e2e tests in Chromium and Firefox, one Chromium failure in the new popup test, a timing slip of the test, fixed at 30c85665 and then 16 of 16 green; 495 unit tests; go test core/web, core/release. All 150 e2e green in both browsers on feat/4535vt, which contains 30c85665"
-hunt-verdict: "pass: bughunt done at 30c85665, 0 change, 0 pre-existing; the round 1 blocker is gone"
+test-verdict: "pass: at 0e23c208 on feat/4535vt (cd78f524, contains it), 150 e2e tests in Chromium and Firefox, 495 unit tests, go test core/web and core/release"
+hunt-verdict: "pass: bughunt done at 30c85665, 0 findings; since then only the e2e test changed (0e23c208), not hunted again"
 round: 3
 back-from: review
 back-by: lane
