@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:54:59Z
+updated-at: 2026-12-22T09:55:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -54,7 +54,7 @@ claimed-at: 2026-12-22T09:51:27Z
 - [x] Failing test first, core/refsync/samestamp_test.go TestAnEqualStampNeverPutsAnOldFileOverTheRef: table hand edit / second worktree (worktreeOf, needs one git commit first) / unsent copy from another worktree, times teammate's updated-by same or 'grace', times fetched or not; the teammate's write goes through onRef with the stamp unchanged. Expect TEAM on the remote, own edit there too unless held. Today the fetched rows report 'sent' and TEAM is gone. Leave out the row unsent copy + same updated-by (known limit, see note).
 - [x] Failing test, core/ticket (beside the Mutate tests) TestEveryWriteMovesUpdatedAtForward: three Mutates in one second have three rising stamps; a last stamp up to one hour ahead gives last+1s; more than one hour ahead, missing or unreadable gives now. Fails today: the three stamps are equal.
 - [x] Guard tests in samestamp_test.go, green today and to stay green: plain hand edit, and a hand edit of a field that two sent writes set in the same second, are sent unmerged and unheld, fetched or not. The second one is held as soon as the lookup exists without the Touch change.
-- [ ] core/ticket/schema.go Touch: whole seconds; where now is not after the stamp the document holds and that is less than one hour ahead, write that stamp plus one second. All stamping writers pass through it (Mutate, Pull, Release, Reject). Leave the merge's own stamp in ticketmerge.go alone.
+- [x] core/ticket/schema.go Touch: whole seconds; where now is not after the stamp the document holds and that is less than one hour ahead, write that stamp plus one second. All stamping writers pass through it (Mutate, Pull, Release, Reject). Leave the merge's own stamp in ticketmerge.go alone.
 - [ ] core/gitref/gitref.go: States(id, sha), all states behind one commit, oldest first (rev-list, then one cat-file --batch); share the batch parser with ReadMany instead of copying it.
 - [ ] core/refsync/refsync.go: builtOn(t, sha), the oldest state with the file's updated-at AND updated-by; '' for no stamp, no match or an error. CheckFresh leases it for a file that is not the ref's bytes and has nothing queued, in place of the equal-stamp condition; rewrite the CheckFresh comment to the new rule.
 - [ ] Write core/release/notes/J4GSJ9.md, each one line: '- Expect a hand edit made on a ticket a teammate changed in the same second to be merged with their change or held, never put over it.' and '- Expect updated-at to run a few seconds ahead of the clock after several writes in one second: every write now moves it forward by at least one second.'
