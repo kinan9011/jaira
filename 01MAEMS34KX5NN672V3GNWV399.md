@@ -1,7 +1,7 @@
 ---
 id: 01MAEMS34KX5NN672V3GNWV399
 title: Release override warning prints the password in the address
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,13 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
-commits: []
+commits:
+  - 5963c6c77cb22c46bd40ad50c47b3249702ec224
+  - 8637c29159e34a745fb3a1d2086db84a6edd9f6f
+  - 954bdd999e832c11d43e8f91c255b811ccab6740
+  - 3a5d58368a3c09b0d2190d054c5ed92f45fa4fab
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T16:35:56Z
+updated-at: 2026-12-22T16:35:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1146149
 claimed-at: 2026-12-22T16:32:26Z
