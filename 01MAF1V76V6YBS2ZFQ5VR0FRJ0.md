@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:30:59Z
+updated-at: 2026-12-22T15:31:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-2798707
 claimed-at: 2026-12-22T15:30:03Z
@@ -54,6 +54,7 @@ review-check: |-
   3. Clone A, network on: jaira fetch. You see "<id> is held, not sent: goal changed on both sides" and three commands.
   4. Type the first one: it shows both goals. Type the one with --take-ours: no error.
   5. Clone B: jaira fetch, jaira pull <id>, jaira show <id>. The goal is A.
+  The filed-away message: go test ./internal/cli -run TestFollowingTheHeldTextSendsTheChange types its commands for logged, archived and rejected tickets.
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
