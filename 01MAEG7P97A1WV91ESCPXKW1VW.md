@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:38:58Z
+updated-at: 2026-12-22T10:39:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:54Z
@@ -82,3 +82,4 @@ New-ticket prompt: decided to treat it the same, since the typed title is on the
 A retried 'jaira create' or a second press in the web still makes a second ticket, because their answers must stay. T6WC9A changes the web answer; a ticket beside the error is what it needs.
 HKV7KM in the backlog describes the same fault as this ticket. It can be rejected as a duplicate by a person.
 - **2026-12-22 10:38 · Kinan** — bughunt: pre-existing: internal/cli/tickets.go:252 - class: a caller drops the ticket that edit.Create hands back beside the error, so nothing says it exists and doing it again makes a second one; example: 'jaira create x' on a board with a remote whose outbox cannot be written exits with 'the write was not recorded for the remote' and no id, and the second run leaves two tickets. The same happens when the readiness write or the tag list fails. EDH4T7 says XKW1VW covers create, and T6WC9A covers only the web create (internal/cli/web_write.go:72). blame: the return is older than the XKW1VW commit; ran: temporary Go test running create twice with a plain file at outbox/tickets (2 tickets).
+- **2026-12-22 10:39 · Kinan** — bughunt: pre-existing: internal/cli/sync.go:217 - class: sync-tasks saves its task map only at the end, so any failure after a create in the same run forgets that ticket and the next run writes it again; the same early returns are at sync.go:204 when Create returns no ticket and sync.go:228 for blocked-by; example: a payload with a new task followed by a renamed mapped task whose ticket lock is held: the run fails with 'timed out waiting for lock' after writing the new ticket, and the next run creates it a second time. blame: 8081e7daf, before the ticket; ran: temporary Go test (2 tickets after the failed run, 3 after the next).
