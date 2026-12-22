@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:19:12Z
+updated-at: 2026-12-22T08:22:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-1066765
 claimed-at: 2026-12-22T08:19:12Z
@@ -92,3 +92,4 @@ Older tickets, checked over all 337 files: notes outside Progress (this ticket h
 
 ## Progress
 - **2026-12-22 08:13 · Kinan** — Critique round 1 fixed. An empty checklist heading goes only when its text is exactly a section name (any case, dash/underscore as space); '##Plan ##' or 'Plan:' therefore stays, on purpose. Terminal: a label wider than 12 columns takes its own wrapped line, so prose keeps the normal column.
+- **2026-12-22 08:22 · Kinan** — bughunt: change: blocker: internal/tui/view.go:1034 - class: renderBodySections turns every line starting '#' into a section label and drops a label with no text under it, so lines the strip now keeps never reach the terminal; also view.go:989 (flush, not filled). Examples: under ## Progress '#79 is the cause' or '#plan the rollout with ops' renders nothing; '### Plan B: after the freeze' above checklist items renders nothing; '#42 blocks this' between Plan items renders nothing. Web shows all four (rest keeps them). Unclear mark: the dropping code is older than the ticket, but the ticket's own test inputs (core/ticket/bodyview_test.go 'headings with their own text stay') and its release note promise them in the terminal view. ran: scratch test on a copy rendering StripChecklistSections output through renderBodySections at width 80, all four give ""
