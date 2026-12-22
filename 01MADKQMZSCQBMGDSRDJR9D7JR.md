@@ -1,7 +1,7 @@
 ---
 id: 01MADKQMZSCQBMGDSRDJR9D7JR
 title: A write that restores an earlier state in the same second is refused although it landed
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T11:04:02Z
+updated-at: 2026-12-22T11:04:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1385882
 claimed-at: 2026-12-22T10:12:07Z
@@ -30,6 +30,10 @@ review-summary: |-
   BLOCKER core/refsync/refsync.go refresh: pull overwrites the file without the ticket lock and puts an earlier state over a write another process just sent (definition of done 2) - take Store.Lock(id) and load under it; MKQ650 has this lock uncommitted, add the race test
   core/refsync/refsync.go CheckFresh: a hand edit on a waiting write that is sent meanwhile is held against itself - search builtOn from the ref as it is now
   core/refsync/refsync.go hadBefore: the commit in the cache key is untested - add a test with one Syncer before and after the ref moves
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
