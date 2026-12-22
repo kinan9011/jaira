@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:58:13Z
+updated-at: 2026-12-22T19:01:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -28,7 +28,7 @@ outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popu
 outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
 outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them"
 review-summary: none
-review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
+review-gaps: "none; one shared action for the four popups"
 test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 unit tests, go vet and go test ./...; the new popup test fails on the build before the change"
 hunt-verdict: "fail: in Firefox a tap beside a popup also presses the button under it"
 round: 2
