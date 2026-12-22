@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:39:02Z
+updated-at: 2026-12-22T08:39:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
@@ -113,3 +113,7 @@ Older tickets, checked over all 337 files: notes outside Progress (this ticket h
 - **2026-12-22 08:30 · Kinan** — testing: note: edge: hunter's 'change: blocker' view.go:1034 counted as not blocking. The terminal treats every '#' line as a section label and drops one with nothing under it; that renderer rule predates this ticket (same at 9c6cc3f4), critique round 1 said leave it, and the goal is the web panel, which shows all such lines. Release note says 'shows in the web panel and the terminal detail view': true except for lines starting '#' with no text below. Fix if wanted: treat only '#' followed by space as a heading and keep an empty label.
 - **2026-12-22 08:38 · Kinan** — review: terminal drops lines starting with # that have nothing under them: follow-up, not this ticket. The rule in view.go:1034 is older, the goal is the web panel, which shows them. A fix must decide which empty headings show. No ticket filed: the lane prompt leaves that to the person.
 - **2026-12-22 08:38 · Kinan** — review: done at 84beab9c
+- **2026-12-22 08:39 · Kinan** — review: verdict accept, no blocker, but the move to signoff is refused by the installed jaira 0.6.13: 'no bug hunt finished on it'. The hunt note is there (bughunt: done at 84beab9c); 0.6.13 looks for notes under the first '## Progress' it finds, which on this ticket is inside a criterion. Options:
+1. Move with the branch build, which finds Progress by whole line: /tmp/claude-1000/s/991345195485/scratchpad/jaira-branch move G3FG8F --to signoff (recommended; needs the teamlead's word, the house rules allow that build for notes only)
+2. A person moves it with the installed jaira and --force
+3. Leave it in review until the installed jaira has the MF8HD1 fix
