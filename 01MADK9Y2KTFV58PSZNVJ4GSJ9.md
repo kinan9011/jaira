@@ -23,10 +23,10 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:58:42Z
+updated-at: 2026-12-22T14:58:54Z
 updated-by: Kinan
-claimed-by: DZQ75T-1399285
-claimed-at: 2026-12-22T13:50:29Z
+claimed-by: DZQ75T-858943
+claimed-at: 2026-12-22T14:58:54Z
 question: ""
 outcome-what: "A ticket write over a queued delete keeps its own lease only if the replaced entry was not a merge; the pair table has merged and held old entries and every row asserts its outcome."
 outcome-why: "A merged file keeps the teammate's updated-by, so it passed for their write and went over their later change."
