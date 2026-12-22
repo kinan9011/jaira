@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:26:25Z
+updated-at: 2026-12-22T08:26:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -88,3 +88,4 @@ shown.write returns the type it was given and the cast in RoadmapPage.svelte is 
 Merge 2ac30444: RoadmapPage, SettingsPage and shown.ts are untouched by it. live.ts now reads again on every open of the event stream, so the roadmap may read once more; an older read is dropped by shown.load, so nothing changes on screen.
 Not run here: tests, build and e2e, that is testing's part.
 - **2026-12-22 08:26 · Kinan** — bughunt: pre-existing: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:177 - class: a write refused after its dialog was closed is reported nowhere, so the person takes it for done; also pick() :156 and create/edit through MilestoneForm.svelte:35 (the form is gone), those by reading. Example: Remove from roadmap, Remove, Escape while the request is out, server answers 409: no text anywhere on the page. blame: the catch is 1a38b1dd2 (before the ticket); the turn check of 717f903d6 on the same line only changes where the lost text went. ran: scratch playwright script, same result in the build before the ticket
+- **2026-12-22 08:26 · Kinan** — hunt report: 1 finding, pre-existing, note on 7JB5TH; 5 more on CF12T1, one a blocker in the shared shown.ts/SettingsPage.svelte | modules read whole: SettingsPage.svelte, features/edit-settings (index, api, types, settings.ts), RoadmapPage.svelte, edit-milestone MilestoneForm and ConnectPicker, shown.ts with its test, live.ts, App.svelte wiring in part, internal/cli/web_config.go settings part; e2e/move.e2e.ts only the settings and roadmap tests; dist not read, only run. Live rereads while a colour or create write is out: tried in Chromium, nothing wrong | not checked: Firefox, the test suites (testing's part), LaneEditor.svelte. Not a blind hunt: the hunter had printed both tickets in full before reading the rule against it; every finding was confirmed on the code or in the browser
