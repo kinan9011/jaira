@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:03:41Z
+updated-at: 2026-12-22T08:03:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-605472
 claimed-at: 2026-12-22T08:03:41Z
@@ -84,3 +84,8 @@ The advice has to be 'after the next fetch, make it again if it is gone': repeat
 Known limit, accepted: a later write whose push goes through clears the panel's notice (notePush), as it does for every push_error. The answer to the write itself always shows it.
 Not the same fault: a ticket write whose queueing fails answers 500, loud, although the ticket was saved. An epic write answers its error and has written nothing.
 - **2026-12-22 07:38 · Kinan** — Differs from plan: (1) a directory at <id>.json cannot break create (ID unknown before), so the test puts a dangling symlink at outbox/milestone-ids: fails every milestone queueing, push stays silent. (2) SetMilestones has no own ErrNotExist case any more, just msDone(err): a queue failure with ENOENT would have read as 404; msErr already maps ErrNotExist to 404. (3) Seen, unchanged: EditFields drops a rename's RecordError when the rest of the form is then refused (the refusal keeps its status, DoD 4).
+- **2026-12-22 08:03 · Kinan** — critique: no finding. Checked by running, not only by reading.
+Rename whose queueing fails while the rest of the same edit is refused: definition-of-done item 3 is met as written. Item 4 rules that case (a refusal keeps its status and error), the page shows the error and reads the roadmap again, and roadmapWrite already leaves out a failed push on a refusal in the same way. core/milestone/roadmap.go EditFields is unchanged by this ticket.
+Unknown milestone: 404 on every route (add, remove, a mixed add which writes nothing, edit, connect, unknown predecessor, colour, unplace, create after an unknown one). Dropping the own os.ErrNotExist case in SetMilestones lost nothing: msErr has it. One status changed: two files with one milestone ID (TwinFilesError) now answer 409 on SetMilestones, before 500.
+Rename and goal in one edit with a broken queue: both stay in the file, push_error is there.
+Let stand, not blocking: (1) saving the same change again before the next fetch writes nothing and answers 200 without push_error; the message tells the person to wait for the fetch. (2) core/web/ui/src/features/edit-ticket/model/notices.ts:5 clears every notice of the repository after any clean write, on the reasoning that a push sends everything; that is not true for an unqueued milestone, so its message can go while the change is still unsent. The person has been shown it once.
