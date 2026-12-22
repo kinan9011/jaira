@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:02:53Z
+updated-at: 2026-12-22T19:02:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -35,6 +35,9 @@ round: 2
 back-from: testing
 back-by: lane
 back-count: 1
+review-verdict: "accept: all four criteria hold in Chromium and Firefox, and no defect found in the touched modules; one missing test goes back as fix-now"
+review-round: 2
+review-verdict-gaps: "note: edge: fix-now: core/web/ui/e2e/move.e2e.ts has no test that the move dialog stays open on a click beside it (DoD 3); only the roadmap form has one. It does stay open: a throwaway test passed in Chromium and Firefox. Fix: in the test 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert that the note still holds the text."
 ---
 
 # Web board: a click outside a picker or search popup does not close it
