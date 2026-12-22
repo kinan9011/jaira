@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:14:10Z
+updated-at: 2026-12-22T10:15:04Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -29,7 +29,7 @@ outcome-what: "lane.Remove deletes the file whose id is the lane, not <id>.md. T
 outcome-why: "A lane in a differently named file came back on the next load, and a <id>.md holding another lane was deleted."
 outcome-resolves: "Tests cover another file name, two files with one id and an <id>.md holding another lane. Each failed on the old code. The full test run is still to tick."
 review-summary: none
-review-gaps: "none left. Commit d978406f answers all four findings: the web lane editor answers 409 through the existing condition, with a test; hasID and writeFile are gone from core/lane/remove_test.go; the comment on Remove is wrapped again. Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see."
+review-gaps: "none left. Commit 256406b2 lists the lane folder with os.ReadDir, the way core/ticket and core/lane/boards.go already do. Left alone: the older pattern searches in core/lane/lane.go are filed as 6ZAR07; when they are fixed, one shared helper that lists the .md files of a folder can serve them and laneFiles. The check that skips folders in laneFiles is not strictly needed, because reading a folder fails and is skipped anyway, but it is the usual form in this repository."
 round: 3
 back-from: testing
 back-by: lane
