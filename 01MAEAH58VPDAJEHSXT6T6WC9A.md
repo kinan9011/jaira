@@ -1,7 +1,7 @@
 ---
 id: 01MAEAH58VPDAJEHSXT6T6WC9A
 title: "Web: a ticket write that was saved answers 500 when its ref cannot be queued"
-status: optimize
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T12:42:12Z
+updated-at: 2026-12-22T12:42:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -28,6 +28,10 @@ outcome-what: "The web's ticket writes queue through internal/cli/web_late.go: a
 outcome-why: "A saved write was answered 500, so pressing again wrote it twice and multi-step writes stopped half way."
 outcome-resolves: "Every ticket write, create included, answers 200 when saved and unqueued; two-clone tests prove the advice; npm test 475/475, e2e 115/115 Chromium and Firefox, go vet and go test -race ./... green. Checked: overlapping writes, refused writes keep their status, no-change writes, a late create failure."
 review-summary: none
+round: 2
+back-from: optimize
+back-by: lane
+back-count: 1
 ---
 
 # Web: a ticket write that was saved answers 500 when its ref cannot be queued
