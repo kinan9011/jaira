@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:39:09Z
+updated-at: 2026-12-22T10:39:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -130,3 +130,4 @@ Danger found while planning: 'created' also protected the case where the create 
 A create that fails after the file was written still makes a second ticket after this commit, as before this branch. XKW1VW closes that in the next commit.
 CLI and web do not fill the three new Spec fields, so their tickets are the same bytes as before. A board template still supplies them where no body is given.
 - **2026-12-22 10:39 · Kinan** — hunt report: 0 findings | follow-up hunt since 26ee752b: internal/tui/followup.go and core/edit/create.go read whole, signoff.go and model.go around the changed calls, modal.go whole | not checked: core/edit/edit_test.go and internal/tui/followup_retry_test.go were not read for defects, and no tests were run for this ticket.
+- **2026-12-22 10:39 · Kinan** — bughunt: done at a5d131d8 - 0 findings (0 change, 0 pre-existing) in 3 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/create.go core/edit/edit_test.go core/release/notes/H7EMA0.md internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/modal.go internal/tui/model.go internal/tui/signoff.go
