@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T14:49:11Z
+updated-at: 2026-12-22T14:49:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -44,4 +44,5 @@ claimed-at: 2026-12-22T14:42:15Z
 - [ ] Check in core/web/ui: 'npx tsc --noEmit -p .' names draft.svelte.ts no more (before: TS2304 at 15,17 and 18,19); npm test green; npm run build leaves dist unchanged (types are stripped). No release note: a user cannot see this. No new check in CI: not asked.
 
 ## Progress
-
+- **2026-12-22 14:49 · Kinan** — Planned. Ran 'npx tsc --noEmit -p .' in core/web/ui on bd43c45c: three errors. Two are this ticket. The third is vite.config.ts(1,36) TS2307, node:url, because @types/node is not installed; it is not a TS2304 and stays, a new dependency for it was not asked.
+tsc does not look into .svelte files and the tsconfig leaves *.test.ts out, so unknown names there would not show. That is why no test is added.
