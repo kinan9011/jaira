@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:00:23Z
+updated-at: 2026-12-22T15:00:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-832865
 claimed-at: 2026-12-22T14:57:04Z
@@ -47,7 +47,7 @@ claimed-at: 2026-12-22T14:57:04Z
 - [x] internal/cli/self.go: print each selfupdate.Skipped() line as 'warning: ...' to cmd.ErrOrStderr() directly before client := selfupdate.New(), so it also shows when the request to GitHub then fails. With --json too: stdout stays one JSON object
 - [x] internal/cli/market.go: the same line from market.Skipped() on cmd.ErrOrStderr() before the first request, in lanes market and in lanes market adopt, with and without --json. No new JSON key
 - [x] core/selfupdate/override_test.go: TestSkippedOverrideSaysWhy, a table over every address in TestReleaseHostOverrideRefusesCleartextAndOddSchemes with the reason expected, blank gives nothing, a used override gives nothing. core/market/market_test.go: TestMarketSkippedOverrideIsNamed
-- [ ] New file internal/cli/override_warning_test.go: TestSelfUpgradeNamesASkippedOverride (--check, --check --json, --version, a real upgrade) and TestLanesMarketNamesASkippedOverride (market, adopt, --json). Must not reach the network: put a RoundTripper that answers from memory into http.DefaultTransport and restore it with t.Cleanup; the clients have no Transport of their own, so they use it
+- [x] New file internal/cli/override_warning_test.go: TestSelfUpgradeNamesASkippedOverride (--check, --check --json, --version, a real upgrade) and TestLanesMarketNamesASkippedOverride (market, adopt, --json). Must not reach the network: put a RoundTripper that answers from memory into http.DefaultTransport and restore it with t.Cleanup; the clients have no Transport of their own, so they use it
 - [ ] docs/COMMANDS.md, rows 'jaira self upgrade' and 'jaira lanes market': one half sentence each, a set address that is not used is named on stderr
 - [ ] core/release/notes/635M0M.md, in the same commit: '- Read the warning on stderr when you set JAIRA_RELEASE_API, JAIRA_RELEASE_DOWNLOADS or JAIRA_MARKET_API: jaira self upgrade and jaira lanes market now say when they do not use the address, and why.'
 - [ ] gofmt, go vet, go test ./core/selfupdate ./core/market ./internal/cli in the container
