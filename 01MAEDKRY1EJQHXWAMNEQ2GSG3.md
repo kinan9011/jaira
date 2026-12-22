@@ -1,7 +1,7 @@
 ---
 id: 01MAEDKRY1EJQHXWAMNEQ2GSG3
 title: Update check never refreshes after a cache timestamp from the future
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -16,9 +16,14 @@ tags:
 blocked-by: []
 related: []
 follows: 01MACS596QTPXG0PV45817AV52
-commits: []
+commits:
+  - ab54c23f9cb81704179117dba6acc320753746cf
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T14:26:22Z
+updated-at: 2026-12-22T14:26:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
