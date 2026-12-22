@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:30:59Z
+updated-at: 2026-12-22T08:31:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1066765
 claimed-at: 2026-12-22T08:19:12Z
@@ -34,6 +34,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none removed. Considered: StripChecklistSections repeats the section scan of checklistUnder (core/ticket/schema.go:610), but it needs line positions and the parser returns items only, so they differ; nothing added is uncalled; the cost is one pass over a body per render."
+test-verdict: "pass: at 84beab9c gates green (go vet, go test -race -count=1 RC=0, npm 449/449, dist identical, e2e 56/56 x2); DoD 1-5 checked: running jaira web puts each prose line once in panel.rest, notes and items once, fresh ticket (also CRLF) rest is Options only, unknown ticket 404; TUI at 60/80/120 shows prose once, fits, no placeholder; read-only change, no writers. DoD 6 'seen by a person' is marked [-] not needed by the teamlead's rule, left as is for the person"
 ---
 
 # Web panel hides body text typed under Progress or inside a checklist section
