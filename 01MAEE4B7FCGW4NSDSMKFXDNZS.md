@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T10:15:06Z
+updated-at: 2026-12-22T10:30:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:31Z
@@ -44,7 +44,7 @@ claimed-at: 2026-12-22T10:07:31Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] core/web/config.go: add Version string json:"version" to DefaultBoardData and to DefaultBoardPatch. Comment: hash of what is on plus the warnings; a save names the version it read and is refused 409 when it is no longer current. Extend the PATCH usage text in configRoutes with "version": "<from GET settings>" inside default_board.
+- [x] core/web/config.go: add Version string json:"version" to DefaultBoardData and to DefaultBoardPatch. Comment: hash of what is on plus the warnings; a save names the version it read and is refused 409 when it is no longer current. Extend the PATCH usage text in configRoutes with "version": "<from GET settings>" inside default_board.
 - [ ] internal/cli/web_config.go: move the default-board half of settingsNow into func defaultBoardNow(set *lane.Set) (*lane.DefaultBoard, web.DefaultBoardData, error): one lane.LoadDefaultBoard, Selected, the rows, Warnings from lane.Validate, and Version = sha(json.Marshal of []any{ids of lanes that are on, names of options that are on, Warnings}) with the existing sha(). settingsNow calls it. Hash only what is on: a new lane that is off must not change the version. Do not hash the raw file.
 - [ ] internal/cli/web_config.go defaultBoardFrom: call defaultBoardNow(set) in place of lane.LoadDefaultBoard; keep the two name checks first (400), then if p.Version != data.Version return fmt.Errorf("the default board changed since this page read it; check the boxes and save again: %w", web.ErrConflict). No special case for an empty version.
 - [ ] internal/cli/web_config.go PatchSettings: inside 'if b := p.DefaultBoard; b != nil', before lane.Load, os.MkdirAll(filepath.Dir(lane.DefaultBoardPath()), 0o755), then unlock, err := ticket.LockFile(lane.DefaultBoardPath() + ".lock") and defer unlock(), so check and write are one step for two repositories of one server and for two servers (w.mu is per repository). Keep the write order as it is. Do not touch RemoveLane, core/lane, core/ticket or internal/tui.
