@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:11:07Z
+updated-at: 2026-12-22T09:11:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-2324415
 claimed-at: 2026-12-22T09:05:07Z
@@ -56,4 +56,9 @@ claimed-at: 2026-12-22T09:05:07Z
 - [ ] release note core/release/notes/H7EMA0.md, one line; gofmt, vet, go test -race ./internal/tui/; commit code, note and ticket file together
 
 ## Progress
-
+- **2026-12-22 09:11 · Kinan** — Reproduced with a throwaway test on 2026-12-22 (deleted again): the extra-field write fails, title and goal are changed, ctrl+s again. The draft closes, one new ticket, the old title and an empty goal are on it.
+New finding: with real keys it is worse. notify does not know the editor, so closing the error message leads to the board. The draft is kept in memory but no key leads back to it. That has to be fixed here, else a second save is not possible.
+What the draft holds: title, goal, context, assignee, tier, question, mode, waiting-on, and follows. The create writes all but question, mode and waiting-on. Tags, blocked-by and epic are not in the draft. Body and definition of done are set when the draft opens and cannot be edited in it, so the retry does not write the body; the heading in the body keeps the first title, as it does for every title edit.
+Why no version check on the retry: a changed ticket would then refuse every further save and the person could only throw the draft away. Writing only the changed fields keeps other people's work.
+Why the doubt rule: a write can reach the file and still return an error, when recording it for the remote fails.
+Follow-up filed as XKW1VW, not part of this ticket: when the create itself fails after writing the file, a second save makes a second ticket.
