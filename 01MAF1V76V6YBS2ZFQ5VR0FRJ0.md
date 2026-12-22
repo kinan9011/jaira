@@ -1,7 +1,7 @@
 ---
 id: 01MAF1V76V6YBS2ZFQ5VR0FRJ0
 title: "The 'held, not sent' message names a jaira resolve that settles nothing"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:47:19Z
+updated-at: 2026-12-22T14:47:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
