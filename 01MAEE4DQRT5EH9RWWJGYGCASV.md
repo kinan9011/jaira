@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:17:40Z
+updated-at: 2026-12-22T14:17:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -42,6 +42,18 @@ review-round: 4
 review-verdict-gaps: |-
   note: edge: the lines live in the page, so going from the roadmap to the board or Settings loses them, and a refusal that arrives while the person is there is told nowhere, although the same repository is still shown. The planning note accepts the late case; definition of done 3 names only dismiss, sending again and another repository as ends. Fix: keep them in a store per repository, as the not-queued warnings of 63W0N2 are (core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte refused, dialogWrite()). By reading, not run
   note: limit: after a refused change and a corrected one that lands, the first line stays until it is dismissed; that is the rule of the note of 13:42
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose repository one, open Roadmap in the sidebar and create a milestone alpha at a [+].
+  5. Open the browser's developer tools, Network, and set throttling to Slow 3G (or 3G).
+  6. At a [+] choose a new milestone, type the name alpha again, press Create and at once Escape -> the dialog is closed, and after a moment a red line above the graph says "Create alpha ... failed: milestone "alpha" already exists".
+  7. Select alpha and press c (another change) -> the red line stays.
+  8. Press Dismiss -> the line goes.
+  9. Do step 6 again but do not press Escape -> the message stands in the dialog only, no red line on the page. Turn throttling off.
 ---
 
 # Web roadmap: a write refused after its dialog was closed is reported nowhere
