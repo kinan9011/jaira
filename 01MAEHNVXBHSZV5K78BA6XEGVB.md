@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:43:40Z
+updated-at: 2026-12-22T15:43:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -120,3 +120,4 @@ TestManyUnclosedFencesStayLinear takes 0.03 s, and 0.3 to 0.6 s on a tenth of a 
 Merge 70c52da2 (umbrella 265ff936): sections.go, bodyview.go, checklist.go and body.go unchanged, schema.go differs only in the updated-at stamps; core/ticket and the focused cli checklist tests green on it.
 Limits as in round 1.
 - **2026-12-22 15:43 · Kinan** — bughunt: change: blocker: core/ticket/bodyview.go:34 (HeadingText), read by core/ticket/sections.go:45 - class: a heading with no space after the signs is no heading any more unless its name starts with a gate name, so ##Options, ##Plan or ##Open questions below Definition of Done or After done no longer ends that section and its boxes count in the gate; its own section reads empty (planning and brainstorm options are lost); example: "## Definition of Done", "- [x] a", "##Options", "- [ ] planning"; blame: 1b0a1a37; ran: scratch board with "## Options"/"## Plan" respelled "##Options"/"##Plan", new binary reads dod = a, brainstorm, planning and jaira move --to done refuses on criteria 2 and 3, binary built from origin/feat/web-board reads dod = a only
+- **2026-12-22 15:43 · Kinan** — bughunt: change: blocker: core/ticket/sections.go:44-60 (closingFence use) - class: a stray fence sign pairs with any later fence, and every non-gate heading between them (Options, Plan, Progress) stops existing, so its boxes count in the section above; options and plan read empty; trigger is narrow (needs two fence signs) but needs no hand edit; example: jaira dod <id> --add "```" then jaira note <id> with a second line holding one ``` ; blame: 1e2f8b84/1b0a1a37; ran: those two commands on a scratch board (exit 0 both), new binary reads dod = a, ```, brainstorm, planning; binary from origin/feat/web-board reads dod = a, ```. Note: ReadsAsStructure (core/ticket/body.go:154) lets a lone fence sign into a note
