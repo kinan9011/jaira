@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:58:40Z
+updated-at: 2026-12-22T14:58:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -38,7 +38,7 @@ back-by: lane
 back-count: 2
 review-gaps: "pair table cut from 594 rows (about 110 s more for core/refsync) to 163 (5 to 8 s): one prepared repository pair copied per row, rows in parallel, dimensions no code reads left out and named in the comment; a delete nobody wrote against must now be carried out. Filing test uses the shared command map, sideAt replaces three copies of opening a clone. Nothing unneeded in core/outbox and core/refsync since 9c041827; nobase_test.go keeps the two smaller tests, only they name the reported line and cover archive and reject."
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD 11 table: 163 rows, 157 pass, 6 skipped and named (QW6F9B), a row without an assertion fails; the proof line still says 594 rows and 10 skips"
-hunt-verdict: "fail: bughunt done at 9c041827, 1 change blocker (a delete inherits a no-base lease and is never sent)"
+hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
