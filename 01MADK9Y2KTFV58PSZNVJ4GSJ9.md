@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:14:49Z
+updated-at: 2026-12-22T12:16:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -149,3 +149,4 @@ Other places that ask for the ref twice, let stand: Record reads the commit befo
 - **2026-12-22 12:06 · Kinan** — testing: note: edge (from this change, outside DoD 10's 'a second or more later'): jaira 0.6.13 'set' in the same second as a write of this build exits 3 'older than its ref' although its text IS on the ref and in its file; a second later exit 0, old-after-old exit 0. Nothing lost. Reproduce: new build 'set goal', old build 'pull' then 'set context' in that second.
 - **2026-12-22 12:06 · Kinan** — testing: note: older behaviour, not a finding of this change: after the stale refusal (exit 3) of a hand-edited file, the suggested 'jaira pull' replaces the file and drops the unsent hand edit.
 - **2026-12-22 12:14 · Kinan** — Repair after the hunt: 968fdc49 lets a delete keep its own lease instead of an unknown base; tests in core/refsync/nobase_test.go. Never shipped, so no release note line. The tester's 'note' and 'delete' race (delete stays queued) fails the same way on 6517b0ef: filed as E041AR, not fixed here. Gates on 927015b7: gofmt clean, vet ok, 42 packages -race.
+- **2026-12-22 12:16 · Kinan** — bughunt: change: core/refsync/ticketmerge.go mergeBase (with refsync.go CheckFresh, gitref.NoBase) - class: a write with an unknown base is merged from an empty base, so it is held on differing text although nobody else wrote; example: edit updated-by by hand on a pulled ticket, 'jaira note', the send says 'held, not sent: body changed on both sides' and waits for 'jaira resolve'; the same after 'jaira archive' offline, with the ticket already filed away. Not a blocker: nothing is lost or overwritten and resolve settles it, it reads as the designed refusal. Confirmed by running the CLI in a scratch clone at 927015b7.
