@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T13:52:14Z
+updated-at: 2026-12-22T13:53:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
@@ -31,6 +31,7 @@ outcome-resolves: "Late answers and refusals change nothing in the other repo, n
 review-summary: none
 review-gaps: "none to cut (read at 076ea98a). Considered and left: visit beside createShown, because only visit tells one-two-one apart; the resets of editError and stale on a repo switch in LaneEditor.svelte repeat what openEdit and openNew do, two harmless lines not worth a round."
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (e2e late-answer and repo-switch tests). Browser probe, both browsers, repo one-two-one with an answer out: screen matches disk, repo two's buttons free, a late save does not touch a newly opened file, a second move lands. Page change only, no new write. One edge in a note."
+hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 2 pre-existing filed as 7SM3HX"
 ---
 
 # Web lane editor shows and saves the previous repo's lanes after a repo switch
