@@ -1,7 +1,7 @@
 ---
 id: 01MAEXH76KKSQDAVPJYF8YD0P2
 title: "Web: a ticket write whose later step fails is answered as failed although it is saved"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,9 +19,11 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
-commits: []
+commits:
+  - 2ed0f5af4bcad63141d100e271bbcc614845b5b4
+  - 1b018ff3b8ee606c59f942b1a0a90efff0a2157e
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T16:35:26Z
+updated-at: 2026-12-22T16:35:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
