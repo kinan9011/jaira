@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:27:59Z
+updated-at: 2026-12-22T10:28:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -57,7 +57,8 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: TestFollowUpIsSavedInOneWrite: two records, the ticket with every value and its readiness
 - [x] A question, mode or waiting-on value that is refused leaves no ticket behind and the draft open with the message; test
   proof: TestFollowUpWithARefusedModeWritesNoTicket; core/edit/edit_test.go TestCreateWritesQuestionModeAndWaitingOn
-- [ ] Once the ticket is written the draft is closed for good: when only reading the board again fails, the new ticket is open with the message, and no further save can make a second one; test
+- [x] Once the ticket is written the draft is closed for good: when only reading the board again fails, the new ticket is open with the message, and no further save can make a second one; test
+  proof: TestFollowUpIsClosedOnceWrittenEvenIfTheReloadFails
 
 ## Options
 
