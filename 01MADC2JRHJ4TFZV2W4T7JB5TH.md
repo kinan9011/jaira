@@ -19,21 +19,28 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:53:18Z
+updated-at: 2026-12-22T08:56:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
 outcome-what: "RoadmapPage.svelte reads and writes through createShown; a repo switch resets selection, drawer, notice and dialog; a 'turn' counter keeps a late answer or refusal away from a dialog asked for since. 15 browser tests, dist, release note."
 outcome-why: "A write or [+] answer arriving after a repo switch showed the previous repository's milestones, dialog or message."
 outcome-resolves: "Late answers for a repo no longer shown change nothing; dialogs and drawer close on a switch; every write and activatePlus covered by browser tests that failed on the old page. npm test, e2e on both browsers, go vet and go test -race pass."
-review-summary: none
+review-summary: "The roadmap page now reads and writes through the same helper as the Settings page (shared/lib/shown.ts). Switching repos empties the graph at once, closes an open dialog and the drawer, and clears the message line. An answer or refusal of a change sent for the repo left behind changes nothing on screen; the shown repo is only read again. A second counter, turn, moves whenever a dialog is opened, asked for or closed, so a late answer cannot close, fill or replace a dialog opened since, also when the person went to the other repo and came back."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: none. The fix removed the only duplicate (hand-made gates in the settings browser test) and the only cast; no caller or helper is left unused.
+review-gaps: |-
+  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a change refused after a switch to another repo is said nowhere, Next colour included; definition of done 1 asks for exactly that
+  note: elsewhere: RoadmapPage.svelte:177 - a change refused after its dialog was closed in the same repo is reported nowhere, there before this change (YGCASV)
 test-verdict: "pass: npm test 462/462, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 72/72 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-3 verified in tree and tests: all five writes and activatePlus covered; notice clearing on a switch has no committed test, checked with a scratch browser test (Chromium, passed); server code unchanged"
 hunt-verdict: "pass: bughunt done at 4e9f25c5, 0 change, 1 pre-existing (write refused after its dialog closed is reported nowhere; note for the person)"
+review-verdict: "accept: all three definition-of-done items hold in code and browser tests for all five writes and the [+]; no defect of this change found"
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a change refused after a switch to another repo is said nowhere, Next colour included; definition of done 1 asks for exactly that
+  note: elsewhere: RoadmapPage.svelte:177 - a change refused after its dialog was closed in the same repo is reported nowhere, there before this change (YGCASV)
 ---
 
 # Web roadmap page shows the previous repo's milestones after a late write answer
