@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:07:21Z
+updated-at: 2026-12-22T15:07:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-918677
 claimed-at: 2026-12-22T15:00:58Z
@@ -71,3 +71,4 @@ review-summary: "none. Smaller, no send-back: a token in the path of a mirror ad
 Found beside the warnings: core/market fetch prints the raw address on a 401 or 500. That is the likeliest leak of all, a wrong password is what produces the 401.
 Left as it is: the 'url' key of lanes market --json. It is the download address the listing itself sent and a script may fetch it; it is not the overridden address.
 - **2026-12-22 15:04 · Kinan** — The market's 'HTTP <status>' line (401 leak) was already fixed with BGP5QW. Left as planned: the 'url' key of lanes market --json is the download address the listing sent.
+- **2026-12-22 15:07 · Kinan** — critique at 5963c6c7: no finding. Every address in a warning, the override key and the errors goes through ShownAddress or CleanError; same probe as BGP5QW, no secret shown.
