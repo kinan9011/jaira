@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:43:02Z
+updated-at: 2026-12-22T07:44:31Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -44,6 +44,7 @@ back-count: 1
   proof: live.test.ts 'a 404 for a repo still listed reads the board once per event, not in a loop'
 - [x] a repos event that arrives while the failing board read, or an older /api/repos answer, is still in flight leads to one more board read (node tests)
   proof: live.test.ts 'a repos event while the failing board read is in flight...', '...older list answer is in flight...'
+- [ ] a broken repo selected while the /api/repos answer that repairs it is in flight gets its board (node test)
 
 ## Options
 
