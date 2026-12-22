@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T12:19:10Z
+updated-at: 2026-12-22T12:19:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -44,7 +44,7 @@ back-count: 1
 ## Definition of Done
 
 - [x] A not-queued warning on the roadmap page stays through other successful writes and a second unqueued write of another milestone, until dismissed or that milestone is written and queued; tested
-  proof: core/web/ui/e2e/move.e2e.ts: 'a roadmap warning of a change not queued stays until dismissed or its milestone is queued', 'a milestone queued from the ticket panel ends its roadmap warning'; features/edit-ticket/model/notices.test.ts: 'a roadmap warning, under the empty id, stays apart from the tickets of its repo'
+  proof: e2e: 'a roadmap warning of a change not queued stays until dismissed or its milestone is queued' (Save without changes keeps it); TestWebMilestoneAnswerNamesWhatWasQueued
 - [x] A failed-push notice behaves as before and the not-queued text shows once
   proof: core/web/ui/e2e/move.e2e.ts: 'a push failure beside a change not queued is told once each'
 - [x] the warning belongs to its repo: it is still there after going to the board and back or to another repo and back, also when the answer came after the switch, and never shows on another repo; browser test
