@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:57:41Z
+updated-at: 2026-12-22T07:58:20Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-515273
@@ -101,3 +101,4 @@ Merge: feat/cf12t1 also changes the UI, so core/web/ui/dist will conflict; rebui
 - **2026-12-22 07:48 · Kinan** — bughunt: done at ec8db063 - 1 finding (0 change, 1 pre-existing) in 13 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/8HWPKK.md core/web/ui/dist/assets/index-BBqb2_Cu.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/entities/ticket/index.ts core/web/ui/src/entities/ticket/model/handle.test.ts core/web/ui/src/entities/ticket/model/handle.ts core/web/ui/src/shared/lib/keys.test.ts core/web/ui/src/shared/lib/keys.ts core/web/ui/src/shared/lib/live.test.ts core/web/ui/src/shared/lib/live.ts core/web/ui/src/widgets/panel-slot/ui/PanelSlot.svelte
 - **2026-12-22 07:53 · Kinan** — testing: note: the hunter's pre-existing finding (route.ts:79, q and me cleared on an address without a repo) is already filed as 9Z37Y5; nothing new filed. Seen on the page too: #/?board=two&q=one ends as #/<repo>/board?board=two.
 - **2026-12-22 07:57 · Kinan** — review: done at ec8db063
+- **2026-12-22 07:58 · Kinan** — report: lowercase handle and id prefix highlight the card, a board without a repo is kept, z and c are quiet with focus in the panel, m stays | signoff, context 134k of 1000k, cache warm 60 min after the last answer | nothing open; lost filter on an address without a repo is older, filed as 9Z37Y5
