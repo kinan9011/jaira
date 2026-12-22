@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:26:26Z
+updated-at: 2026-12-22T07:29:47Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -29,6 +29,7 @@ claimed-at: 2026-12-22T07:25:43Z
 ## Definition of Done
 
 - [ ] A repos event for a selected repo that had a boardError refetches its board, with a test in live.test.ts
+- [ ] the same holds when the repair is seen through r, a reconnect or a change event, and for a repo that broke while its board was on screen (node tests)
 
 ## Options
 
