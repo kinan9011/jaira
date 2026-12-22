@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:40:23Z
+updated-at: 2026-12-22T15:43:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:23Z
@@ -74,3 +74,4 @@ Left as it is: the 'url' key of lanes market --json. It is the download address 
 - **2026-12-22 15:04 · Kinan** — The market's 'HTTP <status>' line (401 leak) was already fixed with BGP5QW. Left as planned: the 'url' key of lanes market --json is the download address the listing sent.
 - **2026-12-22 15:07 · Kinan** — critique at 5963c6c7: no finding. Every address in a warning, the override key and the errors goes through ShownAddress or CleanError; same probe as BGP5QW, no secret shown.
 - **2026-12-22 15:11 · Kinan** — dispatcher: waits in testing on purpose. The BGP5QW fix changes the market client these tests use, so testing and the hunt run once, for the whole branch, after all six tickets are built.
+- **2026-12-22 15:43 · Kinan** — hunt report: 0 findings; checked concurrency, error paths, input, permissions | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: a real GitHub request; the url field of lanes market --json is server data and was not judged
