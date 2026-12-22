@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:28:50Z
+updated-at: 2026-12-22T11:28:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -131,3 +131,8 @@ Not for this ticket: an empty lease puts a ticket deleted on the remote back. Ol
 Checked, let stand: the new history lookup runs only for a write to a hand-edited file (2 more git processes); 'jaira list' and 'next' run 30 git processes before and after, 31 tickets, 10 hand-edited. Mutants killed: newest instead of oldest, no updated-by check, no match leasing the current ref, merge comparing the fraction, both merge stamps, Touch not moving forward.
 - **2026-12-22 11:04 · Kinan** — Dispatcher, for this round, beside the critique's findings: QW6F9B says J4GSJ9 made one old defect wider. On 6517b0ef a write was refused when only updated-by differs, or when reading the ref's history fails; since 0f328a2e it queues an empty lease and can put a ticket deleted on the remote back. A regression of this branch is fixed on this branch: both cases must again end in 'not sent' (merge or hold while the ref exists), with a test that fails on 0f328a2e. The older part (updated-at itself changed or removed) stays in QW6F9B unless the very same line settles it; then say so on QW6F9B.
 - **2026-12-22 11:22 · Kinan** — Round 2: an unknown base on an existing ref is now the lease gitref.NoBase (refused without a push; merged while the ref exists, 'gone' once removed, also for a delete that inherits it). This one line also covers QW6F9B's changed and removed updated-at (core/refsync/goneref_test.go). An older binary reading a queued no-base entry fails to send it and keeps it queued. dist rebuilt from source in a scratch copy: unchanged.
+- **2026-12-22 11:28 · Kinan** — critique round 2 of 663c4423 (read at 0d825d58).
+BLOCKER, new with this commit, breaks definition of done 6 ('better held than put over a ref state it was not built on'): core/refsync/refsync.go CheckFresh. 'exists' comes from y.Repo.SHA, the content and sha from y.refTicket after it. When a fetch brings the ticket's ref in between, exists is false and sha is the ref as it is now, so builtOn is skipped and the write leases the current ref.
+Run: the clone has the ticket file with a hand edit and no ref yet (a clone before its first fetch). A teammate changed the context in the same second. 'set goal' has asked for the ref, the background fetch brings it, the write goes on: 'sent', and the teammate's context is gone from the remote. 5 of 5 on 0d825d58. On 2f7672f0 the same case is refused and merged, because the condition there was sha != "".
+Smallest fix, tried: after refTicket, exists = exists || sha != "". The case is green with it, and so are the other tests of core/refsync and core/gitref. Add the case as a test; the probe is TestProbeRefArrivesBetweenReads in ~/.cache/jaira-go/crit.x8sd/r2/core/refsync/zz_probe_test.go (hold the first git call that names the ref, fetch, release).
+Holds: other updated-by, unreadable history, unreadable ref, changed and removed updated-at each end in 'was not sent: the ticket was taken off the board; your file is unchanged' (red on 2f7672f0). A ticket that never had a ref is still sent, also with a hand edit. Three plain hand edits in a row go out without a merge. NoBase itself never reaches a push. Archiving such a ticket: held while the ref exists, not sent once it is removed. Both fraction assertions are red with FormatTime put back.
