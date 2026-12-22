@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:21:11Z
+updated-at: 2026-12-22T14:21:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -216,3 +216,4 @@ To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
 6. After a command that takes the file off the board the filed copy is removed and the file put back as it was, like 'git checkout'.
 7. Second worktree: the last command runs there on a copy of ada's file; the first worktree keeps its own queue, so its unsent text is not lost (32 rows say BAD-OWNLOST for that reason alone).
 8. Flush up to 5 times. BAD: the ref lacks TEAM although no successful last delete had fetched it; the ref is gone for the same reason; MINE is missing on the ref after a successful write that is not held; the removed ref is back; the entry still waits and is not held.
+- **2026-12-22 14:21 · Kinan** — optimize: seven mutants, each turns the pair table red: without !old.Merged 4 rows, without the own lease for a write over a delete 5, without lease != "" 6, a delete inheriting no-base again 2, the current ref in place of builtOn 14, !queued in CheckFresh 12, an early return before the assertion 48 ('the row asserted nothing'). core/refsync alone: 60 s at 927015b7, 173 s for the old table by itself on 83bbc94a, 71 s now; with -race 66 s and 71 s. Gates: gofmt, vet, 42 packages -race green.
