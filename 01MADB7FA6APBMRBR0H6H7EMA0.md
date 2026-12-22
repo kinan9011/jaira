@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:31:50Z
+updated-at: 2026-12-22T09:31:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-2324415
 claimed-at: 2026-12-22T09:05:07Z
@@ -30,7 +30,8 @@ claimed-at: 2026-12-22T09:05:07Z
 
 ## Definition of Done
 
-- [ ] After a failed second write, a changed title, goal, context or body is on the ticket after the next save, or the draft stays open and says what was not written; test that makes setExtras fail once
+- [x] After a failed second write, a changed title, goal, context or body is on the ticket after the next save, or the draft stays open and says what was not written; test that makes setExtras fail once
+  proof: internal/tui/followup_retry_test.go TestFollowUpRetryWritesWhatTheDraftHoldsNow
 - [ ] after a failed save, closing the message leads back to the draft in the editor, with everything typed still there; driven by real key presses in the test
 - [ ] the message after a failed second write names the ticket that already exists and says that its last changes are not written yet
 - [ ] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
