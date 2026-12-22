@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:25Z
+updated-at: 2026-12-22T10:25:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -54,6 +54,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] core/web/write.go, writesWith: after takeNotQueued, queued = cmp.Or(queued, notes.NotQueued). moveMany: join the NotQueued of the results with a space into queued; answer not_queued when it is not empty and push_error = pushError(queued, pushErr) when that is not empty. A refused single move keeps its 409 as it is: the page sends typed text through the bulk address only. Extend the comments of MoveNotes, NotQueuedError and writes().
 - [ ] internal/cli/web_write_test.go: turn breakMilestoneQueue into breakQueue(t, dir, folder) with folder "milestone-ids" or "tickets" and change its callers. Add TestWebReportsATicketWriteThatCouldNotBeQueued on twoBoards and hubOver: make the tickets first, break "tickets", then a table: patch goal, body patch, note, add item, tick item, tag, claim, release, single move, archive, logbook (ticket in done), reject, delete. Each answers 200; not_queued holds the handle and "could not be queued"; push_error starts with it; the ticket (nothing for delete) is in the answer; and the change is on disk: one note, not two; the file in archive/, in logbook/, gone.
 - [ ] Same file: TestWebQueuedAgainClearsTheTicketWarning: broken, note, repaired, note again: the second answer has no not_queued. A refused write while the queue is broken keeps its status: an empty note 400, an unknown id 404, a stale version 409.
+- [ ] internal/cli/web_move_test.go: TestWebBulkMoveReportsWhatCouldNotBeQueued: two tickets moved with the queue broken: 200, both moved, each result has its own not_queued with its own handle, the answer has both in not_queued and push_error. A bulk move refused by a gate with a typed note keeps moved false and its refusal, and has not_queued. With holdsFixture (it has no remote, so give the board one, as twoBoards does) or by hand: a move into a full lane with the queue broken files the oldest ticket, has no trim_error, and not_queued names both tickets.
 
 ## Progress
 
