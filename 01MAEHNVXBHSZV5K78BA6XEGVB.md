@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:14:27Z
+updated-at: 2026-12-22T16:14:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
@@ -151,3 +151,10 @@ Remaining, the smaller mistake each time: two stray fence signs below Definition
 Conditions: a test proves that jaira logbook refuses the excepted boxes in a subheading below After done; a small fixed table of the odd spellings is the test, the generated comparison stays out of the repository; the release note says that a '#' line naming the plan, such as '#79 blocks the plan', can open Plan, as before.
 Stop rule: this is the last design round. A later finding goes back only if a body refused on 265ff936 passes now, or if a normal heading ('## Plan', '## Definition of Done') is read wrongly. Everything else is a note that starts with 'limit:'.
 - **2026-12-22 16:12 · Kinan** — Round 4: round 3 patch taken (teamlead). Gate test is a fixed table of 13 odd spellings; the full combination (3456 bodies) ran once in the scratchpad only: green, 1078 fail on 954bdd99. TestOpenStepUnderAnUnusualPlanHeadingBlocks deleted, the table covers it. CheckAdvance compare against 265ff936 and 1e2f8b84^, 400000 bodies each: no refusal lost except 1279 with the box in After done, held by jaira logbook. ./internal/cli, tui, core green.
+- **2026-12-22 16:14 · Kinan** — critique of a14313e1: nothing that meets the blocker rule. The code does the same as the round 3 patch, isHeading and opensHeld are names for its two conditions.
+Measured on CheckAdvance to done, 265ff936 against a14313e1, 400000 generated bodies in two seeds: no refusal lost, except boxes in a subheading below After done, which jaira logbook holds (TestLogbookWaitsForABoxInASubheadingBelowAfterDone).
+60000 bodies with normal level-two headings, titles that hold a section name, code blocks, subheadings and '#79' lines: every open box is in the section a reader expects.
+Gate table: 10 of 13 rows fail on 304455b1, the other three guard what worked there. Release note is true, its new last sentence too.
+limit: a glued plan name below After done ('## After done', '#Plan') has no row of its own in the table; the generated comparison covers it, 'below after done' tests the same branch with Definition of Done.
+limit: '#79 blocks the plan' between two After done boxes moves the second one to Plan, as before the ticket; it then holds the move to done and not the logbook.
+limit: two stray fence signs below Definition of Done count the Plan and Options boxes between them there.
