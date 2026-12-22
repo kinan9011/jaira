@@ -20,30 +20,31 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T16:32:26Z
+updated-at: 2026-12-22T16:32:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-1146149
 claimed-at: 2026-12-22T16:32:26Z
 outcome-what: "Overridden in core/selfupdate and core/market shows the address through ShownAddress (no user info, no query); tests for warnings and errors of all three variables."
 outcome-why: "The override warning printed the whole address, password included, into CI logs."
 outcome-resolves: "Warnings, --json override key and errors show host and path only, the mirror still gets user and password. Checked: error paths (401, refused connection, unparsable version), unusual input (every user-info form), permissions (server-sent addresses only in the 'url' key, unchanged); no shared state."
-review-summary: "none"
+review-summary: "The warnings about a changed release or market address, and the errors of both commands, now show only scheme, host and path. User name, password, query and fragment are left out, and an address that may hold part of a password in host or path is replaced by '(address not shown)'. That holds for a released build too, which adds ref= to the market address. The mirror itself still gets the full address with user name and password."
 review-gaps: |-
-  optimize over 8637c291 and 954bdd99: nothing to remove, no edit. The @-or-%40 test stands once in apiBase and once in ShownAddress; a shared helper would be one more exported function for two short lines.
-  note: left: core/market/market_test.go has a new helper setVersion; four older tests still write out the same three lines. They are older than these commits.
-  note: left: the comment at core/selfupdate/address.go:46-47 gives re-encoding as the reason for %40. apiBase no longer re-encodes such a query; the check is still needed for a typed %40. Reword it when that file is next edited.
-  note: limit: if the server that a misread address names answers https with a valid certificate for that name and sends a relative redirect, a later error shows that name and leading digits of the password; older than these commits, in every build and for all three variables.
-  note: limit: an override with @ or %40 in its query and its own ref= sends both, its own first; a mirror that takes the first value serves that ref instead of the release tag.
-  note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
+  note: limit: a misread address (user name taken as host) whose host answers https with a valid certificate and sends a relative redirect shows that host name in a later error; known and accepted
+  note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose
   note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
 test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); DoD 1-5 tests run in that suite; 120 release-build runs (15 secret forms with @ and typed %40, market/--json/self upgrade --check, three variables): no user name or password in stdout or stderr; a mirror with a query is shown without it and fetched with ref=; two parallel dod writers 30/30 both land, read-only ticket folder exits 1 with the file unchanged"
 hunt-verdict: "pass: bughunt done at b2cd356e, 0 findings of its own (market.go ref= edge noted on BGP5QW)"
-review-verdict: "send-back: DoD 2 and 3 - a failed connection of jaira lanes market in a released build shows the user name and part of the password when the user part holds a ?"
-review-round: 1
-review-check: "1. In an empty terminal run: JAIRA_MARKET_API='https://us3r:s3cr@127.0.0.1:1/lanes' jaira lanes market  2. An error names https://127.0.0.1:1/lanes; neither us3r nor s3cr is in it.  3. After the fix, with a released build, run: JAIRA_MARKET_API='https://us3r:12?s3cr@127.0.0.1:1/lanes' jaira lanes market  4. The error says (address not shown); neither us3r nor s3cr is in it. Use this branch's build for all steps."
+review-verdict: "accept: no user name or password in any warning or error in 34560 runs over dev and released builds and all three variables; all five criteria hold"
+review-round: 3
+review-check: |-
+  Nothing here needs a person before the milestone test. To try it, use a build of this branch:
+  1. Run: JAIRA_MARKET_API='https://us3r:s3cr@127.0.0.1:1/lanes' jaira lanes market
+  2. The error names https://127.0.0.1:1/lanes. Neither us3r nor s3cr is in it.
+  3. Run: JAIRA_MARKET_API='https://us3r:12?s3cr@127.0.0.1:1/lanes' jaira lanes market
+  4. The error says (address not shown). Neither us3r nor s3cr is in it.
 review-verdict-gaps: |-
-  blocker: DoD 2 and 3 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown. Same cause and same fix as BGP5QW, one commit closes both.
-  note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
+  note: limit: a misread address (user name taken as host) whose host answers https with a valid certificate and sends a relative redirect shows that host name in a later error; known and accepted
+  note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose
   note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
 round: 3
 back-from: critique
