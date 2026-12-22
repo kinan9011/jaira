@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:58:57Z
+updated-at: 2026-12-22T15:03:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:54Z
@@ -31,7 +31,7 @@ question: ""
 outcome-what: "A ticket write over a queued delete keeps its own lease only if the replaced entry was not a merge; the pair table has merged and held old entries and every row asserts its outcome."
 outcome-why: "A merged file keeps the teammate's updated-by, so it passed for their write and went over their later change."
 outcome-resolves: "DoD 11: table 594 rows, 584 pass, 10 skipped (QW6F9B, older), 4 red before the condition. gofmt, go vet, go test -race ./... green."
-review-summary: "none"
+review-summary: "Every jaira write now gives a ticket its own updated-at: whole seconds as before, plus a fraction (.001) when one second sees several writes. Before a write, jaira looks up which earlier state of the shared ticket the file came from, by updated-at and updated-by, and pushes only against that state. If a teammate wrote since, the push is refused and both versions are merged, or held where both changed the same text. If no state fits, nothing is pushed over anything: it is merged, held, or reported as taken off the board. When a waiting write is replaced by a newer one, one commented rule in queueKind says which starting state counts, and a table of 163 cases tests it. Run by me with two clones and the built program: on the base build a teammate's same-second change was silently overwritten; now it is merged (not fetched yet), held (same field) or the write is refused (already fetched)."
 round: 6
 back-from: critique
 back-by: lane
