@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:28:49Z
+updated-at: 2026-12-22T11:01:01Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -115,3 +115,4 @@ Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneD
 - **2026-12-22 10:12 · Kinan** — hunt report: 0 findings | read as a diff: core/lane/order.go core/lane/remove_test.go, with the three callers of lane.Remove | not checked: other files of the ticket's commits, the task limited this round to the fix since the last hunt; the pattern search in core/lane/lane.go is already filed as 6ZAR07
 - **2026-12-22 10:12 · Kinan** — bughunt: done at 26ee752b - 0 findings in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/lane/order.go core/lane/remove_test.go
 - **2026-12-22 10:28 · Kinan** — review: done at 26ee752b
+- **2026-12-22 11:01 · Kinan** — testing: checks rerun on 84e39066 and green (build, gofmt, vet, race tests, npm test, e2e in both browsers; check-ticket-commits red on 6e724f62 only).
