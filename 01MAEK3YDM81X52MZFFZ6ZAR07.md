@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:52:57Z
+updated-at: 2026-12-22T15:53:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:47Z
@@ -99,3 +99,4 @@ Correction to my round 1 note: the terminal board does not show this warning. in
 - **2026-12-22 15:43 · Kinan** — bughunt: pre-existing: core/lane/share.go:209 - class: a listing error of one publisher folder under .jaira/shared is dropped, only the top folder warns; example: chmod 000 .jaira/shared/mate, then jaira lanes shared says "no lanes have been published to this project", exit 0, no warning; the old Glob ignored the same error; ran: exactly that on a scratch board
 - **2026-12-22 15:44 · Kinan** — hunt report: 2 findings (0 change), notes on 6ZAR07 | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: Windows Sweep and the web change hash (read only); go test of core/lane passed
 - **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 2 findings (0 change, 2 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/lane/boards.go core/lane/corrections.go core/lane/folder_name_test.go core/lane/lane.go core/lane/order.go core/lane/share.go core/release/notes/6ZAR07.md internal/cli/web_config_test.go
+- **2026-12-22 15:53 · Kinan** — review: done at 70c52da2
