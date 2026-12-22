@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:24:40Z
+updated-at: 2026-12-22T09:24:42Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -49,13 +49,15 @@ review-verdict-gaps: |-
   note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repository is said nowhere. Definition of done 5 wants no error of the previous repository on the new page, and the page shows what is on disk
   note: elsewhere: older than this change, all filed: the days error stays under a valid value (XBXT15), a refused choice stays selected (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor keeps the left repository's lanes (0Z7V07)
 review-check: |-
-  1. Start the page of this build with jaira web in a repository that has a board, with a second repository listed under Repositories in the left bar. Use boards you may change: these steps save real values.
-  2. Click Settings in the left bar. Type 7 into 'Logbook on the board', do not press Save. Untick one lane under 'Default board', do not save.
-  3. Change 'Agents per ticket'. You see 'Saved' at the top; the 7 and the unticked lane are still there.
-  4. Press F12, open Network, set throttling to '3G'. Change 'Chat model' and at once click the other repository on the left.
-  5. The rows disappear at once, then the other repository's own values come. Your 7, the unticked lane and 'Saved' are gone, and the chat model of the first repository never appears.
-  6. Set throttling back to 'No throttling'. Type 5 into the days box, then type the old number again. The Save button is grey: nothing is unsaved.
-  7. Put 'Agents per ticket' and 'Chat model' back to what you had.
+  1. In /home/rukawa/orca/workspaces/jaira/cf12t1 build this version: go build -o /tmp/jaira-cf12t1 ./cmd/jaira. Then run /tmp/jaira-cf12t1 web in a repository that has a board, with a second repository listed in the left bar. Use boards you may change: these steps save real values.
+  2. Click Settings in the left bar. Note the number in 'Logbook on the board', 'Agents per ticket' and 'Chat model'.
+  3. Type 7 into 'Logbook on the board', do not press Save. Untick one lane under 'Default board', do not save.
+  4. Change 'Agents per ticket'. You see 'Saved' at the top; the 7 and the unticked lane are still there.
+  5. Press F12, open Network, set throttling to 'Offline'. Press Enter in the days box. An error shows under the row; the 7 and the unticked lane are still there.
+  6. Set throttling to '3G'. Change 'Chat model' and at once click the other repository on the left.
+  7. The rows disappear at once, then the other repository's own values come. Your 7, the unticked lane, the error and 'Saved' are gone, and the chat model you just chose does not appear.
+  8. Set throttling to 'No throttling'. Type 5 into the days box, then type the old number again. The Save button is grey: nothing is unsaved.
+  9. Go back to the first repository and set 'Agents per ticket' and 'Chat model' to what you noted.
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
