@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:24:17Z
+updated-at: 2026-12-22T14:43:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -222,3 +222,4 @@ To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
 - **2026-12-22 14:24 · Kinan** — bughunt: change: internal/cli/web_late.go Record text - class: after a not-queued write the next one is leased 'no-base' and held, so 'change the ticket once more: that sends all of it' is not true even when nobody else wrote; example: POST note, make the outbox unwritable, POST note (200 with not_queued), make it writable, POST note: 'held, not sent: body changed on both sides', the remote has the first note only. Not a blocker: nothing is lost, and the text names the resolve way out. Confirmed with jaira web and curl.
 - **2026-12-22 14:24 · Kinan** — hunt report: 3 change findings (2 blockers) as notes on J4GSJ9 | diff df045519..5e76db70 of queueKind, web_late.go, web_write.go, web_move.go, core/web/write.go; core/web/ui: all uses of updated_at compare by Date.parse or show a day or age, none as text, the fraction is kept to the millisecond; no lock taken twice on the web write paths (by reading) | not run: web move, logbook, reject, delete and milestone writes with an unwritable outbox, core/ticket tests, parallel requests
 - **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - 3 findings (3 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go internal/cli/web_late.go internal/cli/web_write.go internal/cli/web_move.go core/web/write.go
+- **2026-12-22 14:43 · Kinan** — bughunt: pre-existing: core/outbox/outbox.go queueKind - corrects the 'change: blocker' note on '!old.Merged': the same steps overwrite the teammate's goal on 6517b0ef, 9c041827, 01e4b021 and 5e76db70, 5 of 5 runs each with the teammate's write earlier or in the same second (merge step taken; without it 5 of 5 keep it; teammate later: restored file refused as stale, the delete removes the ticket). Only df045519 held it, 83bbc94a took that back for merged entries. Ran: CLI in a scratch clone.
