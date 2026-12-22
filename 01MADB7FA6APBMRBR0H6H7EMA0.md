@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:11:43Z
+updated-at: 2026-12-22T09:31:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-2324415
 claimed-at: 2026-12-22T09:05:07Z
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T09:05:07Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] failing test in internal/tui/followup_test.go: m.store.Recorder is a fake that also has CheckFresh. CheckFresh runs before a write, once for the readiness write of the create and once for setExtras; failing the second call makes setExtras fail once with nothing written. Then change title, goal, context, assignee and tier, press ctrl+s, expect one ticket with all new values
+- [x] failing test in internal/tui/followup_test.go: m.store.Recorder is a fake that also has CheckFresh. CheckFresh runs before a write, once for the readiness write of the create and once for setExtras; failing the second call makes setExtras fail once with nothing written. Then change title, goal, context, assignee and tier, press ctrl+s, expect one ticket with all new values
 - [ ] second failing case: the fake's Record fails on its third call. The extra fields are then in the file although an error came back. Empty the question before the retry and expect it empty
 - [ ] internal/tui/model.go, notify: add modeEdit to the modes a message returns to, and a case modeEdit in underlying in modal.go so the editor stays visible behind the message. Today the message leads to the board and the draft cannot be reached
 - [ ] internal/tui/followup.go: the draft remembers the field values the create wrote. The second write goes over editableFields: skip a field whose remembered value equals the draft; for a field without a remembered value skip it when the ticket on disk already holds the draft's value; write all others in one edit.Set. Forget the remembered value of every field in that write before it starts, so a failed write leaves them in doubt
