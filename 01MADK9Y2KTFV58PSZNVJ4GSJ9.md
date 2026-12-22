@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:05:01Z
+updated-at: 2026-12-22T15:05:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:54Z
@@ -32,10 +32,10 @@ outcome-what: "A ticket write over a queued delete keeps its own lease only if t
 outcome-why: "A merged file keeps the teammate's updated-by, so it passed for their write and went over their later change."
 outcome-resolves: "DoD 11: table 594 rows, 584 pass, 10 skipped (QW6F9B, older), 4 red before the condition. gofmt, go vet, go test -race ./... green."
 review-summary: "Every jaira write now gives a ticket its own updated-at: whole seconds as before, plus a fraction (.001) when one second sees several writes. Before a write, jaira looks up which earlier state of the shared ticket the file came from, by updated-at and updated-by, and pushes only against that state. If a teammate wrote since, the push is refused and both versions are merged, or held where both changed the same text. If no state fits, nothing is pushed over anything: it is merged, held, or reported as taken off the board. When a waiting write is replaced by a newer one, one commented rule in queueKind says which starting state counts, and a table of 163 cases tests it. Run by me with two clones and the built program: on the base build a teammate's same-second change was silently overwritten; now it is merged (not fetched yet), held (same field) or the write is refused (already fetched)."
-round: 6
-back-from: critique
+round: 7
+back-from: review
 back-by: lane
-back-count: 2
+back-count: 1
 review-gaps: |-
   note: edge: fix-now: core/release/notes/J4GSJ9.md line 1 is not true for the usual case. It promises "merged or held", but when the teammate's change is already fetched the write is refused (exit 3, older than its ref), and the 'jaira pull' it names replaces the file and drops the hand edit. Run with two clones. Fix: say "merged, held or refused, never put over it; copy your edit before the jaira pull a refusal names"
   note: limit: you copy a ticket file from another worktree whose write is not sent yet, and the same person writes that ticket from a third place in the very same second: that third write is still overwritten. By another person it is held
