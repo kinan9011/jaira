@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:35:43Z
+updated-at: 2026-12-22T15:35:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-2931212
 claimed-at: 2026-12-22T15:35:36Z
@@ -29,6 +29,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "none for f433c8c2, no edit; the two outdated comments are corrected. Left: the terminal lane screen shows shared warnings only when a shared lane was read (internal/tui/lanes.go:815, older, internal/tui frozen); an unreadable folder of one person inside .jaira/shared is skipped silently, as before; TestWebLaneEditorOpensWhenSharedLanesCannotBeListed checks the 200 only, the warning text is checked in core/lane; sort.Strings in Shared stays, folder names and full paths sort differently."
 ---
 
 # A project folder with [ ] * or ? in its name loads the lanes of another folder
