@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:39:19Z
+updated-at: 2026-12-22T08:39:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
@@ -118,3 +118,4 @@ Older tickets, checked over all 337 files: notes outside Progress (this ticket h
 1. Move with the branch build, which finds Progress by whole line: /tmp/claude-1000/s/991345195485/scratchpad/jaira-branch move G3FG8F --to signoff (recommended; needs the teamlead's word, the house rules allow that build for notes only)
 2. A person moves it with the installed jaira and --force
 3. Leave it in review until the installed jaira has the MF8HD1 fix
+- **2026-12-22 08:39 · Kinan** — decision (teamlead 2026-12-22): the hunt finding on internal/tui/view.go:1034 (flush, 989) is fixed in this ticket, in one more round. Lines like '#79 is the cause' or '#42 blocks this' are ordinary text and the release note says the terminal shows them. Only '#' signs followed by a space are a heading, and a heading with no text below it keeps its label. Test through renderBodySections with the hunt's four examples. An empty section the views leave out today (a fresh ticket's Progress, an untouched Plan) still must not appear: definition-of-done item 4 stands.
