@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T16:16:51Z
+updated-at: 2026-12-22T16:16:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:02:03Z
@@ -115,3 +115,4 @@ Left alone, older than this commit: when the misread host itself answers https w
 - **2026-12-22 16:02 · Kinan** — critique at 954bdd99: no finding. The finding of 15:59 is carried out as written, with its test. Probe repeated on a clean archive of 954bdd99: 838656 runs, no user name or password shown except after a followed relative redirect, which stays as judged at 15:59. core/market and core/selfupdate green, gofmt clean.
 - **2026-12-22 16:02 · Kinan** — optimize at 954bdd99: no edit; what was left and why is in review-gaps.
 - **2026-12-22 16:16 · Kinan** — hunt report: 0 findings of its own (the market.go edge is noted on BGP5QW) | read as diff since 70c52da2: core/market, core/selfupdate; read whole: core/selfupdate/address.go address_test.go | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
+- **2026-12-22 16:16 · Kinan** — bughunt: done at 0794b3cd - 0 findings of its own (the market.go edge is noted on BGP5QW), 2 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/NWV399.md core/selfupdate/address.go core/selfupdate/address_test.go core/selfupdate/override_test.go core/selfupdate/selfupdate.go internal/cli/override_warning_test.go
