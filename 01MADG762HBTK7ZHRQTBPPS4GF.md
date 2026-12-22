@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:35:47Z
+updated-at: 2026-12-22T10:35:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-2364014
 claimed-at: 2026-12-22T10:29:11Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T10:29:11Z
 
 ## Definition of Done
 
-- [ ] A typed 'jaira fetch' sends what is queued and reports it like any other command, shown by a test with a write queued offline
+- [x] A typed 'jaira fetch' sends what is queued and reports it like any other command, shown by a test with a write queued offline
+  proof: internal/cli/fetch.go SendWaiting call; TestTypedFetchSendsWhatWaits
 - [ ] The refusal text in Syncer.Reject names a command that really sends
 - [ ] The background fetch ('--send-milestones-only', spawned after a command and by 'jaira web') still sends no ticket write: the write stays queued and unreported, and the next typed fetch sends and reports it; shown by a test
 - [ ] A typed fetch reports a merged and a held ticket on stderr in the words every other command uses (Report.TicketLine), once per run; shown by a test
