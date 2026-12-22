@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:09Z
+updated-at: 2026-12-22T11:22:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -56,7 +56,7 @@ claimed-at: 2026-12-22T10:07:56Z
 - [x] RoadmapPage.svelte, markup after the refused list of YGCASV and before notice: {#each unqueuedOf(repo, "") as [milestone, text] (milestone)} <div class="mark" role="status">{text} <button class="dismiss" onclick={() => dismissUnqueued(repo, "", milestone)}>Dismiss</button></div> {/each}. The repo effect must not clear these; they are keyed by repo. Reuse the .dismiss style.
 - [x] features/edit-ticket/model/notices.test.ts: test "a roadmap warning, under the empty id, stays apart from the tickets of its repo": noteQueue with id "" for m1 and m2 and with id "T1" for m1; queuedOf(q, "r", "") lists m1 and m2 only, queuedOf(q, "r", "T1") lists its own only, clearing "" / m1 leaves m2 and T1.
 - [x] e2e/move.e2e.ts, beside the roadmap tests: helper `unqueue(name, path, push = "")` that routes the writes on path, fetches the real answer and fulfils it with not_queued: `${name} could not be queued` and push_error: that text, plus `; ${push}` when push is given (see the test "a milestone write that was not queued stays in the panel until dismissed"). Helper `const warnings = () => page.locator("div.mark[role=status]")`.
-- [ ] e2e test "a roadmap warning of a change not queued stays until dismissed or its milestone is queued": Next colour on a with unqueue: one warning. The same on b with its own text: two warnings. unrouteAll, Next colour on b: only the one of a is left. Edit b and Save: still there. Next colour on a: gone. Then unqueue a once more and press Dismiss: gone.
+- [x] e2e test "a roadmap warning of a change not queued stays until dismissed or its milestone is queued": Next colour on a with unqueue: one warning. The same on b with its own text: two warnings. unrouteAll, Next colour on b: only the one of a is left. Edit b and Save: still there. Next colour on a: gone. Then unqueue a once more and press Dismiss: gone.
 - [ ] e2e test "a push failure beside a change not queued is told once each": unqueue with push "remote is away": p.mark reads exactly "Saved here, but not pushed: remote is away" and the not-queued text is on the page once. A clean write of b empties p.mark and leaves the warning. A further case with push_error only and no not_queued gives the p.mark line and no warning.
 - [ ] e2e test "a roadmap warning belongs to its repo": hold the unqueued colour answer of a back, m.toTwo(), let it through, m.untouched(); then page.goBack() and wait for m.bubble(m.a): the warning shows. Set location.hash to the same repo key with /board, wait for section.lane, page.goBack(), wait for the bubble: still there. Never page.reload() here, which empties the store.
 - [ ] e2e test "a late answer of an older write does not clear a newer warning": two Next colour on a; the route holds the clean answer of the first and answers the second with not_queued; then let the first through: the warning is still there. The other way round (first unqueued and late, second clean): no warning.
