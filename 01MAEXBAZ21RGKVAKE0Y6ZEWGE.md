@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T16:04:19Z
+updated-at: 2026-12-22T16:04:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -33,6 +33,7 @@ hunt-verdict: "pass: bughunt done at adf71c7e, 0 findings"
 review-verdict: "accept: tsc at adf71c7e names draft.svelte.ts no more; no defect found"
 review-round: 1
 review-verdict-gaps: "note: elsewhere: core/web/ui/vite.config.ts:1 - tsc still reports TS2307 for node:url because @types/node is not installed; there before this change and not the TS2304 of this ticket"
+review-check: "Nothing is needed in the app: the page is the same. To see it yourself, run npx tsc --noEmit -p . in core/web/ui; the only error left names vite.config.ts, not draft.svelte.ts."
 ---
 
 # Web: draft.svelte.ts uses the type Draft without importing it
