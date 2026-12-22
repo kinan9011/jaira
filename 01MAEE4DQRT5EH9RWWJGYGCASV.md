@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T10:13:00Z
+updated-at: 2026-12-22T10:13:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -58,4 +58,13 @@ claimed-at: 2026-12-22T10:07:50Z
 - [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox (JAIRA_E2E_BROWSER=firefox). Commit sources, dist, test, note and ticket file together as fix(YGCASV).
 
 ## Progress
-
+- **2026-12-22 10:13 · Kinan** — Planning, shared by YGCASV and 63W0N2 (YGCASV first).
+The notice area of RoadmapPage.svelte gets three kinds, because they end differently:
+1. notice (exists): push failures, colour and [+] refusals. The next write replaces it.
+2. refused (YGCASV, page state): a refusal whose dialog is gone. Ends by Dismiss, by sending the same change again, or by a repo switch.
+3. not-queued warnings (63W0N2, the store of features/edit-ticket). End by Dismiss or a queued write of that milestone.
+Why not put the refusal into notice, as the ticket context suggests: write() empties notice on every success, so a second write finishing just after would erase the refusal unseen.
+Why turn tells that the dialog is closed: close() moves it, and Escape runs close() through the dialog close event.
+Pressing Remove or Connect twice makes no false refusal: core/milestone Unplace and Connect accept the repeat, and MilestoneForm disables its button.
+Left as it is: a refusal that arrives after a repo switch, or after the roadmap page was left, is dropped. 7JB5TH decided that for the switch, and the definition of done covers only the shown repo.
+createShown.write is used by its present contract only: null after a repo switch, throws a refusal. If FXDNZS or AD3K6D changes shown.ts, check these two.
