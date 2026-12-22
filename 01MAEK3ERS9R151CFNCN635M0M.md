@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:43:56Z
+updated-at: 2026-12-22T15:44:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:21Z
@@ -81,3 +81,4 @@ Why the value is not shown: the variable name is enough to find it, and an addre
 - **2026-12-22 15:32 · Kinan** — critique at 598bdd40 (test only): no finding. path.Base on the request path is right for a URL and needs no exemption mark; it matches the same requests as before. Run with golang:1.27 on a copy of 56b8a2f7: internal/wintrap green, the override and stay-quiet tests of internal/cli green, vet and gofmt clean.
 - **2026-12-22 15:43 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go (Latest: apiBase()+"/releases/latest", DownloadURL: downloadBase()+"/"+tag) - class: an override carrying a query or fragment is accepted as usable, then the path is appended after it, so the wrong address is asked and nothing says why; the warning hides the query; example: JAIRA_RELEASE_API=https://host/api?token=x asks /api?token=x/releases/latest; core/market/market.go apiBase handles this with url.Parse; read
 - **2026-12-22 15:43 · Kinan** — hunt report: 1 finding (0 change), note on 635M0M | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: a real GitHub request, the query override against a server (read only)
+- **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 1 finding (0 change, 1 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/635M0M.md core/selfupdate/override_test.go core/selfupdate/selfupdate.go docs/COMMANDS.md internal/cli/market.go internal/cli/override_warning_test.go internal/cli/self.go
