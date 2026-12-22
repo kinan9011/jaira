@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:23:48Z
+updated-at: 2026-12-22T12:23:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -154,3 +154,12 @@ Other places that ask for the ref twice, let stand: Record reads the commit befo
 - **2026-12-22 12:16 · Kinan** — hunt report: blocker from 9c041827 is gone (offline delete after a hand edit deletes the ref, also after two queued writes; a teammate's later write still refuses the delete and keeps theirs); 1 new change edge and 1 pre-existing, as notes on J4GSJ9 | diff 9c041827..927015b7, core/outbox/outbox.go and core/ticket/store.go now read whole | not read: core/refsync/nobase_test.go and other tests; no test suite, no parallel load
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - 2 findings (1 change, 1 pre-existing) in 3 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go
 - **2026-12-22 12:16 · Kinan** — Decision (dispatcher) on the hunt's change edge at 927015b7: accepted, no send-back. Editing updated-by by hand makes the file match no state of the ref; 6517b0ef refused such a write, now it is held and 'jaira resolve' settles it. Nothing is lost, and item 6 says holding is better than putting a file over a state it was not built on. FOR SIGNOFF: the message says 'changed on both sides' although nobody else wrote.
+- **2026-12-22 12:23 · Kinan** — critique of 968fdc49 (read at 927015b7).
+BLOCKER, breaks definition of done 6: a write after a queued delete is leased on the delete's state, not on the state the file was built on. The teammate's fetched text is gone from the remote, nothing is held.
+Run: hand edit with another updated-by, a note (unknown base), a teammate's change of the context in the same second is fetched, 'delete', the file comes back (git checkout), a set, send. On 6517b0ef and 9c041827 the text survives; since 968fdc49 it is lost, because the unknown base no longer travels through the delete.
+Without the note first the same loss is older: red on 6517b0ef, 9c041827 and 927015b7. It is this ticket's own fault class, and one fix closes both.
+Causes: core/refsync/refsync.go CheckFresh skips builtOn when anything is queued, a delete too; core/outbox/outbox.go queueKind gives a write the lease of the delete it replaces.
+Smallest fix, tried: (1) in CheckFresh, !(queued && e.Op == outbox.OpWrite) in place of !queued; (2) in queueKind, a ticket write that replaces a delete keeps its own lease. All 12 cases green with it, also the 57-case sweep and all of core/refsync, core/outbox and core/edit. Test to take over: TestZZWriteAfterDelete in ~/.cache/jaira-go/crit.x8sd/zz3_test.go; two rows are enough, same second with and without the note first.
+Holds: the delete never removes a change this clone has not fetched (refused, 'someone else wrote it first', dropped, the ticket stays). A change already fetched goes with it, as with any delete that has nothing queued. The waiting note goes with the deleted ticket, as with any delete after a note. A delete after a merge leases the merged state. A flush already under way with the old note leaves the newer delete alone.
+For optimize: in core/refsync/nobase_test.go the three 'unchanged' rows of TestFilingAfterAWriteOfUnknownBaseKeepsTheTeammate assert nothing about the outcome, and the whole test is green without 968fdc49. Drop those rows, or assert 'held'.
+E041AR is older: two overlapping Box.Flush calls leave the delete queued on 6517b0ef as well.
