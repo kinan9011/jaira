@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:22:57Z
+updated-at: 2026-12-22T09:22:59Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2625439
@@ -48,7 +48,7 @@ claimed-at: 2026-12-22T09:13:50Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] core/lane test, seen failing first: three boards - the lane's file renamed to my.md; a second file with the same id; my.md holding review while review.md holds human. After Remove, load the board again and look at the lanes and the files
-- [ ] core/lane/order.go, Remove: read the *.md files of ProjectLanesDir(root) again and collect those whose parsed id is the wanted one. Do this at remove time and not from Lane.Source: Source may be old when the terminal board stood open, and it names only the first of two files. An unreadable or unparsable file does not count as a match
+- [x] core/lane/order.go, Remove: read the *.md files of ProjectLanesDir(root) again and collect those whose parsed id is the wanted one. Do this at remove time and not from Lane.Source: Source may be old when the terminal board stood open, and it names only the first of two files. An unreadable or unparsable file does not count as a match
 - [ ] one match: delete exactly that file, then take the id out of the order as today. No match, the file is already gone: only clean the order, as today. Two or more: refuse before anything is written, name the files and say to keep one
 - [ ] return the path that was deleted; 'jaira lanes remove --json' prints it. With no match return the lane's Source
 - [ ] internal/cli/lanes.go: give the two-files refusal the validation exit code. Its text must not contain 'cannot be removed', which the command and the web read as 'tickets sit in it'. The terminal board and the web show the text as it is; web_config.go is not touched
