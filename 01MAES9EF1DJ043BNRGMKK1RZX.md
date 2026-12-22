@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T16:04:38Z
+updated-at: 2026-12-22T16:04:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -39,6 +39,7 @@ review-round: 1
 review-verdict-gaps: |-
   note: elsewhere: core/milestone/migrate.go:209 and core/refsync/refsync.go:676 - these two paths still name only the first milestone that could not be queued; there before this change, not a removal
   note: elsewhere: core/milestone/write.go saveAll() and EditAll() - when a later file cannot be saved, only that error is told and the milestones not queued before it are not named; there before this change
+review-check: "Nothing is needed in the app: the message appears only when the queue on disk cannot be written, which is not a normal state. go test ./internal/cli -run 'TestSetNoRoadmapNamesEveryMilestoneNotQueued|TestWebRemovalNamesEveryMilestoneNotQueued' covers the command and the web page, TestRecordErrorNamesEveryMilestoneNotQueued in core/milestone the terminal text."
 ---
 
 # Removing a milestone names only the first milestone that could not be queued
