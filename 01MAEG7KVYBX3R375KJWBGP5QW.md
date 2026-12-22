@@ -1,7 +1,7 @@
 ---
 id: 01MAEG7KVYBX3R375KJWBGP5QW
 title: Self upgrade follows a redirect from https to plain http
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,18 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
-commits: []
+commits:
+  - e792d1def6a23a4c943be7b3572391659291a042
+  - 16c90ccd539671723921f857369002c8c89fc552
+  - 56b8a2f7bd1d46d9b1984cf01cd500510c72e01b
+  - 70c52da25e4438d4d4599fe03fb06f1f1a250b1b
+  - 8637c29159e34a745fb3a1d2086db84a6edd9f6f
+  - 954bdd999e832c11d43e8f91c255b811ccab6740
+  - 0794b3cdeee008bb0d68fdfba4b50abd72417b2a
+  - b2cd356e35454d17d13287af5e1af77343ed8ff9
+  - 3a5d58368a3c09b0d2190d054c5ed92f45fa4fab
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:35:41Z
+updated-at: 2026-12-22T16:35:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1146149
 claimed-at: 2026-12-22T16:32:23Z
