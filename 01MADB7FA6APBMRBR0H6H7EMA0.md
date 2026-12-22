@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:47:24Z
+updated-at: 2026-12-22T10:47:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -134,3 +134,4 @@ CLI and web do not fill the three new Spec fields, so their tickets are the same
 - **2026-12-22 10:41 · Kinan** — optimize: sent back. 1. core/edit/create.go, Create: delete the loop that copies question, mode and waiting-on into fields only when they are not empty. Put the three straight into the fields map beside the tier, as goal, context and tier already are. ticket.NewDoc leaves out empty fields, and a board template still fills an empty one, so the files stay the same. TestCreateWritesQuestionModeAndWaitingOn already checks that an empty one writes no line.
 Nothing else to remove. Checked: writeRest, noteLeft, created, base and left are gone with no reference in the code. The message case for the editor in model.go and modal.go is still needed. Items marked as superseded match the teamlead decision.
 - **2026-12-22 10:47 · Kinan** — hunt report: 0 findings | read as a diff since a5d131d8: core/edit/create.go with its callers (command, web and terminal board), internal/tui/followup.go. Empty question, mode and waiting-on are still not written to the file, and a board template still fills them as before | no test was run for that, it was read in create.go and schema.go.
+- **2026-12-22 10:47 · Kinan** — bughunt: done at 84e39066 - 0 findings (0 change, 0 pre-existing), follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/create.go core/edit/edit_test.go core/release/notes/H7EMA0.md internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/modal.go internal/tui/model.go internal/tui/signoff.go
