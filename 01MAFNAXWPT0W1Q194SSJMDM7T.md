@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:17:28Z
+updated-at: 2026-12-22T20:17:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -28,8 +28,8 @@ outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
 review-summary: "none"
 review-gaps: "none: round 2 adds assertions only"
-test-verdict: "pass: go test ./... green, with -race in three shards (RC=0); npm test 496 and e2e 144 in Chromium and Firefox green; DoD 1-5 verified in the tree; the built binary serves the new sw.js and theme script; systemd-analyze verify accepts the unit (run with a stand-in for the binary); --install-service --port 0 exits 2; a failing step on install is covered by TestFailedInstallLeavesNoFile; no new writes, so no two-writer case; not installed on a real macOS or Windows machine"
-hunt-verdict: "pass: no finding in this change; two older faults in core/service filed as 77RRBS and CJ74SP"
+test-verdict: "pass: round 2 changes tests only; go test ./core/service and npm test (496) green; nine broken variants of service.go and one of index.html each fail them; full suite, -race and e2e were green at b46daddc, shipped code unchanged since; not installed on a real macOS or Windows machine"
+hunt-verdict: "pass: 0 findings at 9198cd00; two older faults in core/service are 77RRBS and CJ74SP"
 review-verdict: "accept: all five definition-of-done items hold and no blocker was found; two missing test assertions go back once as fix-now"
 review-round: 1
 review-verdict-gaps: |-
