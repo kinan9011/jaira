@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T10:25:25Z
+updated-at: 2026-12-22T10:28:52Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
@@ -25,14 +25,34 @@ claimed-at: 2026-12-22T09:53:42Z
 outcome-what: The board delete calls edit.Delete unforced and hands it the typed handle. The shared refusal no longer mentions --force; the delete command adds that itself.
 outcome-why: "The board deleted a ticket others pointed at, leaving a blocker that never clears."
 outcome-resolves: "Referenced tickets are refused and named, for blocked-by and follows; an unreferenced one is still deleted after one typed handle."
-review-summary: none
-review-gaps: "none left. Commit 30ff8d05 makes the handle check private to core/edit, and nothing outside that package uses it. Left alone: the command adds the --force hint by looking at the refusal's reason, because only the command has that flag."
+review-summary: "Deleting a ticket in the terminal board now goes through the same check as the command and the web: if another ticket is blocked by it or follows from it, the delete is refused and those tickets are named. Before, the board passed the force setting, which skipped that check along with the second question. The typed handle is now handed to the shared delete, so the person still types it once and a wrong handle deletes nothing. The shared refusal no longer mentions --force, because the terminal board and the web have no such thing; 'jaira delete' adds that hint itself, also in its JSON answer."
+review-gaps: |-
+  note: limit: on a ticket others point at, a wrongly typed handle shows the refusal about the links instead of "that is not ..."; nothing is deleted either way
+  note: elsewhere: core/edit/file.go:114 - a ticket that others name as their parent is still deleted; older, filed as K50FPJ
+  note: elsewhere: core/edit/file.go:139 - a link added by another session at the same moment is missed; older, filed as FFEXHN
+  note: elsewhere: core/edit/file.go:130 - the terminal board and the command delete a ticket that is in a milestone or an epic and leave a dead entry there, while the web refuses (internal/cli/web_write.go:264); tried with a milestone, which still counted 1 ticket; older, new ticket
 round: 3
 back-from: critique
 back-by: lane
 back-count: 1
 test-verdict: "pass: Head 30ff8d05: build, gofmt, go vet, go test -race of all packages, npm test 468/468, e2e Chromium and Firefox 77/77 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-4 covered by the tests in internal/tui, core/edit and internal/cli, all green. Terminal board behaviour checked through those tests only; jaira delete of a referenced ticket tried: exit 3, names the other ticket, offers --force, both files stay."
 hunt-verdict: "pass: bughunt done at 30ff8d05, 0 change, 2 pre-existing (filed as K50FPJ and FFEXHN)"
+review-verdict: "accept: all four criteria hold; the terminal board refuses as the command and the web do"
+review-round: 3
+review-check: |-
+  1. In a scratch board (git init, jaira init), run: jaira create "Blocker" - note its six-character handle.
+  2. Run: jaira create "Waits" --blocked-by <handle of Blocker>
+  3. Run: jaira - open the ticket Blocker and press X (capital).
+  4. Type the handle of Blocker and press Enter.
+  5. You should see "still referenced by" with the handle of Waits, and no mention of --force. Blocker is still there.
+  6. Leave the board. Run: jaira set <handle of Waits> blocked-by=
+  7. Run: jaira - open Blocker, press X, type a wrong handle, press Enter. You should see that nothing was deleted.
+  8. Press X again, type the right handle, press Enter. Blocker is gone, with no second question.
+review-verdict-gaps: |-
+  note: limit: on a ticket others point at, a wrongly typed handle shows the refusal about the links instead of "that is not ..."; nothing is deleted either way
+  note: elsewhere: core/edit/file.go:114 - a ticket that others name as their parent is still deleted; older, filed as K50FPJ
+  note: elsewhere: core/edit/file.go:139 - a link added by another session at the same moment is missed; older, filed as FFEXHN
+  note: elsewhere: core/edit/file.go:130 - the terminal board and the command delete a ticket that is in a milestone or an epic and leave a dead entry there, while the web refuses (internal/cli/web_write.go:264); tried with a milestone, which still counted 1 ticket; older, new ticket
 ---
 
 # TUI delete removes a ticket that others still reference
