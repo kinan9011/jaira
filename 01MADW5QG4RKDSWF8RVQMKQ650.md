@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T09:41:30Z
+updated-at: 2026-12-22T09:42:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -70,3 +70,4 @@ The lock name stays the one from the file name, as Mutate and refsync use it.
 Checked in a scratch copy of 6517b0ef: the store, FileLane, edit.Logbook and Pull tests fail as described, the store ones in 3 of 3 runs. TrimLane was not run. A prototype of this plan passes them and the suites of core/ticket, edit, refsync, move, link, web, lane, internal/cli and internal/tui.
 The waits in the tests are upper limits: a slow machine can hide the old fault, it cannot fail the fixed code.
 Other branches: feat/2x6dmr changes only the text of the 'referenced' refusal in edit.Delete, a few lines above. internal/cli/web_card_test.go (feat/tq4yrm) needs ', nil' in two Store.Logbook calls.
+- **2026-12-22 09:42 · Kinan** — Decision (dispatcher): the lock around the stale-file refresh of 'jaira pull' stays in this ticket, because its goal (never both on the board and in the archive) is broken without it. Release, restore and placing on a ref stay in 83CTAD. Before building: take in origin/feat/web-board if feat/2x6dmr is in it.
