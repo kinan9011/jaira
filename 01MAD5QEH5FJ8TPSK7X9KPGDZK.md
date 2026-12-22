@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:25:16Z
+updated-at: 2026-12-22T10:25:18Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
@@ -35,7 +35,7 @@ back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "pass: head 26ee752b: build, gofmt, go vet, go test -race of all packages, npm test 470/470, e2e Chromium and Firefox 78/78 and the dist rebuild pass; check-ticket-commits is red on 6e724f62 only. DoD 1-7 verified. Tried with the built binary: in x[1], a*, a? and [q] 'lanes remove' deletes its own lane file and the sibling keeps its file. Two files, another file name and parallel removes were tried at 30ff8d05; since then only the folder listing in core/lane/order.go changed."
-hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: core/lane/order.go:383 searches with the folder path as a pattern), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 26ee752b, 0 change, 0 pre-existing in the fix; the older pattern search in core/lane/lane.go is 6ZAR07"
 ---
 
 # lane remove leaves a lane file not named <id>.md
