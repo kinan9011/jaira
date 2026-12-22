@@ -1,7 +1,7 @@
 ---
 id: 01MAFGC5KVVZA9HBJJRKH9VFBE
 title: "Web board: a click outside a picker or search popup does not close it"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:03:02Z
+updated-at: 2026-12-22T19:03:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -31,8 +31,8 @@ review-summary: "The search, tags, people, milestones, lane and key map popups n
 review-gaps: "note: edge: fix-now: core/web/ui/e2e/move.e2e.ts has no test that the move dialog stays open on a click beside it (DoD 3); only the roadmap form has one. It does stay open: a throwaway test passed in Chromium and Firefox. Fix: in the test 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert that the note still holds the text."
 test-verdict: "pass: at e8bb4ea1, 148 e2e tests in Chromium and Firefox, one Chromium failure in the new popup test, a timing slip of the test, fixed at 30c85665 and then 16 of 16 green; 495 unit tests; go test core/web, core/release. All 150 e2e green in both browsers on feat/4535vt, which contains 30c85665"
 hunt-verdict: "pass: bughunt done at 30c85665, 0 change, 0 pre-existing; the round 1 blocker is gone"
-round: 2
-back-from: testing
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
 review-verdict: "accept: all four criteria hold in Chromium and Firefox, and no defect found in the touched modules; one missing test goes back as fix-now"
