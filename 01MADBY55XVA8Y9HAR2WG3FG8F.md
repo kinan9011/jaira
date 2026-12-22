@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:42:32Z
+updated-at: 2026-12-22T07:50:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-4123504
 claimed-at: 2026-12-22T07:42:00Z
@@ -61,7 +61,7 @@ Class of fault: a view cuts more than the other view shows. Input classes for th
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [~] core/ticket/bodyview_test.go: failing table test for StripChecklistSections: prose before, between and after items in Plan, Definition of Done and After done stays under its heading; items and proofs are gone; the earlier of two proofs stays; a proof with no item above it stays; empty section, NewBody template, placeholder above real items and CRLF leave no heading; a code block keeps its lines
+- [x] core/ticket/bodyview_test.go: failing table test for StripChecklistSections: prose before, between and after items in Plan, Definition of Done and After done stays under its heading; items and proofs are gone; the earlier of two proofs stays; a proof with no item above it stays; empty section, NewBody template, placeholder above real items and CRLF leave no heading; a code block keeps its lines
 - [ ] same file: failing test for StripNotes: prose with no note, prose before the first note (note and its continuation lines gone, prose once), empty section, a section after Progress; the cases in TestProgressHeadingIsAWholeLine stay unchanged
 - [ ] core/ticket/body.go: name the Plan placeholder line as one unexported constant, used by NewBody and by StripChecklistSections
 - [ ] core/ticket/bodyview.go StripChecklistSections: inside a checklist section leave out only parseCheckbox lines (put an empty line there), the proof line the parser keeps for an item, and the placeholder; write the heading only when a non-blank line is left; correct the comment
