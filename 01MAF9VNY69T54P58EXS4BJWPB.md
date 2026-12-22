@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:55:07Z
+updated-at: 2026-12-22T16:55:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -66,7 +66,7 @@ claimed-at: 2026-12-22T16:42:09Z
 - [x] Unit tests for items 3, 5 and 6: for no status, 409, 500 and 503, at the read and at the write: gone is not true, discard() keeps the draft and its text, and a retry after the fault saves it. The same for a write 404 with a read that answers. 404 followed by a 500 takes gone back; 404 followed by a found ticket saves. discard() pressed while a save is held: dropped when that save ends in 404, kept when it finds the ticket with a conflict; discard() pressed on A never drops B.
 - [x] Browser test in e2e/move.e2e.ts for items 1, 2 and 4: create with the lane's +, type a goal, 'jaira set <id> goal=theirs', Save shows the conflict without Discard, 'jaira delete <id> --force', Save (more than 1 s after the conflict: saveDraft ignores an earlier press) says deleted elsewhere, the goal text is still there, a second new ticket is refused in its title box, Discard closes the panel, Enter in the same title box creates the second ticket without a reload. Then the deleted id is not on the board, no Undo is offered, and no request to it was sent after Discard.
 - [x] Browser test for items 3 and 5, which only the page adapter can show: page.route answers the ticket's GET with 500, then with 404 while GET /api/repos lists no such repository: text kept, no Discard; unroute, Save saves it. A filed-away ticket ('jaira archive'): no Discard; after 'jaira restore' Save saves it.
-- [ ] core/release/notes/4BJWPB.md with one '- ' line; npm run build in core/web/ui and commit dist with the source. Run npm test, the random test with DRAFT_RUNS=400000, and npm run e2e with JAIRA_BIN built after the new dist, in Chromium and with JAIRA_E2E_BROWSER=firefox (CI runs Chromium only).
+- [x] core/release/notes/4BJWPB.md with one '- ' line; npm run build in core/web/ui and commit dist with the source. Run npm test, the random test with DRAFT_RUNS=400000, and npm run e2e with JAIRA_BIN built after the new dist, in Chromium and with JAIRA_E2E_BROWSER=firefox (CI runs Chromium only).
 
 ## Progress
 - **2026-12-22 16:38 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. Settled by the teamlead: a Discard button, shown only after the server said 404 for the form's ticket; a 404 never drops the typed text by itself. No change in internal/tui, none in Go code unless the page cannot tell a 404 from other failures without it.
