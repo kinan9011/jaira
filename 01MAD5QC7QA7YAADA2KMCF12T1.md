@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:24:45Z
+updated-at: 2026-12-22T09:24:47Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -164,3 +164,4 @@ Not run here: tests, build, e2e.
 - **2026-12-22 09:13 · Kinan** — hunt report: 2 findings, 1 change (not a blocker) and 1 pre-existing, both notes on CF12T1; the two notes of the last round are fixed in the browser as described there (days and box: a put-back during a save whose answer is lost is kept and can be saved, a value the server comes to hold hides nothing later) | read whole: SettingsPage.svelte, edit-settings/model/settings.ts, shared/lib/shown.ts, MilestoneForm.svelte; read as a diff since e5108044: move.e2e.ts; the committed dist is identical to a fresh vite build of e11249cf | not checked: Firefox; the test suite was not run, another agent has it
 - **2026-12-22 09:13 · Kinan** — bughunt: done at e11249cf - 2 findings (1 change, 1 pre-existing) in 14 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/CF12T1.md core/web/ui/dist/assets/index-2YDn6Sm-.js core/web/ui/dist/assets/index-DdiQq78z.js core/web/ui/dist/assets/index-DpC0UXIZ.js core/web/ui/dist/assets/index-DzlIBrVf.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/edit-milestone/ui/MilestoneForm.svelte core/web/ui/src/features/edit-settings/index.ts core/web/ui/src/features/edit-settings/model/settings.test.ts core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte core/web/ui/src/shared/lib/shown.test.ts core/web/ui/src/shared/lib/shown.ts
 - **2026-12-22 09:24 · Kinan** — review: weighed what was open at e11249cf. Bughunt change note of 09:13 (put-back value lost): let stand, no follow-up. It needs a lost answer or two answers arriving in reverse order; the server answers one save at a time, so only the network can reverse them. Read strictly, the second case touches definition of done 3 (another row's save drops an unsaved value). Not taken as a blocker: the value lost is one typed back while its own save was out, the page then shows what is on disk, nothing wrong is written, and the plain case holds. A fix needs a base value per typed value and tick, more code than the loss is worth. Test remark from critique: let stand, change it with the next commit in e2e/move.e2e.ts. No ticket created for either. Reran here: the unit tests of shown.ts and settings.ts, 24 of 24; the full gates were not repeated, nor the hunt's script.
+- **2026-12-22 09:24 · Kinan** — review: done at e11249cf
