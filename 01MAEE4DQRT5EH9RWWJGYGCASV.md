@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:17:48Z
+updated-at: 2026-12-22T14:18:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -122,3 +122,4 @@ Checked and fine: a refusal of the newest send is always shown, on the page or i
 - **2026-12-22 13:52 · Kinan** — hunt report: 0 new findings; the second-round finding is fixed as a class (edit, connect, create, remove: a different request gets a different key, only an identical one ends a line). By design a line stays when the same edit is resent after another session changed name, goal or a predecessor's name, since the request then differs | read as a diff since 14c52ae4: RoadmapPage.svelte, with MilestoneForm, ConnectPicker, ConfirmRemove | not checked: no browser run, e2e not run
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt of the diff since 14c52ae4; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go
 - **2026-12-22 14:17 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: a refused roadmap change whose dialog was closed stands on the page until dismissed or sent again; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | decision for later: the line is lost when the person leaves the roadmap page
