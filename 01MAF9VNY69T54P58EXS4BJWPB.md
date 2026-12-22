@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:55:31Z
+updated-at: 2026-12-22T16:55:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -82,3 +82,4 @@ Rejected: carrying the status on the errors save() and part() throw; left() and 
 Left out on purpose, for the teamlead: a ticket filed away elsewhere while its form holds unsaved text still blocks the next new ticket until 'jaira restore'. The ticket is not deleted, so this ticket's Discard does not apply. Derived from the answers above, not played in a browser.
 - **2026-12-22 16:42 · Kinan** — decision (teamlead 2026-12-22): take the filed-away case in. A ticket filed away, archived or rejected elsewhere while its form holds unsaved text is the same dead end. Same Discard button; the message says that the ticket is off the board (filed away, archived or rejected), not deleted. First play it in a browser to see which answer the page gets. Condition: the page can tell this case from the existing server answers, without a Go change, and a conflict, a 500 or a lost connection still shows no Discard. If it cannot be told apart, stop there and leave it as a note: limit, with the answer seen.
 - **2026-12-22 16:43 · Kinan** — Item 7 played in Chromium on 67d65bde UI (read, write): jaira archive: GET 200 filed_away=.jaira/archive/<id>-...md, PATCH 404 'ticket: not found'. jaira logbook: GET 200 filed_away=.jaira/logbook/<who-date>/..., PATCH 404. jaira reject: GET 200 filed_away=.jaira/archive/..., rejected.kind=wontfix, PATCH 404. A ticket on the board answers filed_away=''. So the page can tell, no Go change. Deviation from plan: gone is 'deleted'|'off' instead of boolean, set by the read alone (404 = deleted, filed_away set = off), and nothing is written to an off-board ticket; the plan's 'filed away shows no Discard' is replaced by item 7.
+- **2026-12-22 16:55 · Kinan** — Deviations from the plan: (1) plan item 5 compared repo ids by 'id'; /api/repos entries carry 'key' (core/web/hub.go RepoInfo). With 'id' every deleted ticket counted as unknown repository; only the browser test caught it, api.read in draft.svelte.ts has no unit test. (2) Draft.gone is 'deleted'|'off', and look() in draft.ts is the one place that sets it, from the read. (3) Item 7 browser tests replace the plan's 'filed away shows no Discard'. A filed-away ticket is no longer written to at all.
