@@ -1,7 +1,7 @@
 ---
 id: 01MAES9EF1DJ043BNRGMKK1RZX
 title: Removing a milestone names only the first milestone that could not be queued
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,10 +21,13 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:40:35Z
+updated-at: 2026-12-22T15:40:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
+outcome-what: "A second and later unqueued milestone of one write is added to the first RecordError's Err by name (saveAll and EditAll). Release note added."
+outcome-why: Only the first of several milestones that could not be queued was reported.
+outcome-resolves: "DoD 1 and 3 by the three new tests; DoD 2 open until the full suite runs on the merged state. Focused -race on core/edit, move, milestone, web, internal/cli is green."
 ---
 
 # Removing a milestone names only the first milestone that could not be queued
