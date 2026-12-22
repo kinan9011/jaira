@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T12:05:33Z
+updated-at: 2026-12-22T12:39:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -90,3 +90,7 @@ outcome-resolves: "Every ticket write, create included, answers 200 when saved a
 - Restore, epic writes and milestone writes name no ticket ID, so no special case for them. The milestone half of the shape comes with 63W0N2.
 - Plan's archive check 'ref equals the file' holds except for updated-at, which the send may restamp. Grace still lists an archived ticket: filing keeps the ref (RecordFiled).
 - The browser board has no remote and epics need one, so queued ids and the epic answers are faked there; the Go tests cover the real remote.
+- **2026-12-22 12:39 · Kinan** — critique at ab54c23f, whole diff read, no finding that must be fixed. Checked: every write in web_write.go and web_move.go takes the lock, starts with an empty record and answers what it recorded; only restore does not, and it records nothing. One rule for the not-queued error is left on the web side, the recorder; web create only adds the text of another late failure. The faked answers in the browser tests have the server's shape (queued, unqueued, not_queued; an empty queued list means the same as none).
+The advice was run in a throwaway copy with two clones, eight sequences: move to done, archive, edit then archive, reject, and archive or reject of a ticket that never had a ref. Each arrived at the other clone or was answered with the further step to take (restore, resolve, logbook). Without 'jaira pull' a second reject is refused, so that step is needed; for archive it changes nothing.
+Let stand: (1) a single move that is refused keeps the typed text but its answer does not say that this text was not queued; the page always uses the bulk move, which says it. (2) An empty new ticket taken back whose delete cannot be queued comes back from its ref, and the warning shows only when it is opened. (3) On a board without a remote the text of a late create failure stays until dismissed.
+For optimize: docs/superpowers/specs/2026-12-19-web-board-design.md:104 and :109 still say that only a milestone write can be answered 200 with not_queued, and do not name queued and unqueued; bring them up to date. In web_late.go msDone, the fallback for a RecordError with an empty NotQueued is reached only when a later write of the same milestone was queued, and then says something untrue; check whether it can go.
