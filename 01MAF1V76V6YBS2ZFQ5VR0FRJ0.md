@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:21:46Z
+updated-at: 2026-12-22T14:31:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -46,3 +46,4 @@ claimed-at: 2026-12-22T14:21:39Z
 
 ## Progress
 - **2026-12-22 14:21 · Kinan** — Teamlead 2026-12-22: goes along on feat/j4gsj9, as a text change only, because the holds of J4GSJ9 send people to this message. No plan lane: the definition of done says what the two texts must say. Same wording as internal/cli/web_late.go.
+- **2026-12-22 14:31 · Kinan** — in-progress 2026-12-22: text change + internal/cli/heldtext_test.go + release note + README line are in the worktree of feat/j4gsj9, NOT committed. Red on old text, green on new; vet and race group 1 green. Group 2: only internal/tui TestTheFooterShowsEveryFlushReport fails - footer lines 2 cells too wide. Cause is older: internal/tui/view.go newsBlock calls wrap(text, m.width, 2) and wrap adds the indent on top of width; the longer text hits it. Fix is m.width-2 there (tried, internal/tui -race green, reverted). core/web/ui/dist unchanged. Also: filed-away text now names 'jaira archive' for unfinished tickets, because 'logbook' refuses them.
