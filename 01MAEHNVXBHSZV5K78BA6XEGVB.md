@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T14:41:38Z
+updated-at: 2026-12-22T14:41:54Z
 updated-by: Kinan
 ---
 
@@ -33,6 +33,7 @@ updated-by: Kinan
 ## Definition of Done
 
 - [ ] A '#79 ...' line between two items leaves both counted; a test on the gate's parser covers it
+- [ ] A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
 A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
 
 ## Options
