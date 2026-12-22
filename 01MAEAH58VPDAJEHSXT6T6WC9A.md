@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T12:55:53Z
+updated-at: 2026-12-22T12:57:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -105,3 +105,4 @@ For optimize: docs/superpowers/specs/2026-12-19-web-board-design.md:104 and :109
 (3) docs/superpowers/specs/2026-12-19-web-board-design.md:104,109 are out of date. 104: every ticket and milestone write that is saved but not queued answers 200 with not_queued, queued (IDs) and unqueued (ID to text); the page keeps a warning until it is dismissed or that ID is queued; a create whose later step failed answers 200 and says so in not_queued too. 109: the bulk answer and each of its results carry the same three fields, the answer push_error as well.
 Considered and left: Recorded.add in core/web/write.go beside note in web_late.go, since one joins results and the other single records; Unqueued.svelte beside the same loop in RoadmapPage.svelte, which has the roadmap's own look; the not_queued text of a bulk move still names a ticket that a later move of the same batch queued, while queued and unqueued are right.
 - **2026-12-22 12:55 · Kinan** — Optimize round 1: all three cuts made as written, none changed behaviour except the untrue warning. lateRecorder now records milestones too (msRecorder, recordLog, ms field gone). Recorded, watchSends and noted live in shared/lib/push.ts. Test TestWebMilestoneQueuedTheSecondTimeReportsNoFailure calls RecordMilestone twice on the recorder (a queue cannot be made to fail once inside one request); seen failing with the fallback still in msDone. Older, not touched: features/create-ticket/model/draft.svelte.ts uses the type Draft without importing it (tsc TS2304, same at ab54c23f).
+- **2026-12-22 12:57 · Kinan** — critique at 65265fbc, read only ab54c23f..65265fbc without dist: no findings, behaviour is unchanged except the untrue warning of cut 1. Page: noted() takes the number before it calls fn and tells the answer after it; all four callers pass the repository of the request. On the roadmap the number is now taken inside shown.write, which calls its function at once, so order and repository are the same. A refused write skips the note and throws to the same place as before. The store registers while its module loads, before App is mounted. Server: core/milestone gets the ticket store only as a lock, so no request records both a ticket and a milestone, and one record emptied in begin() and per ticket in moveOne is enough. msDone still sends every error that is not a RecordError through msErr. The two spec lines match the answers in core/web/write.go and roadmap.go. No suite was run in this lane.
