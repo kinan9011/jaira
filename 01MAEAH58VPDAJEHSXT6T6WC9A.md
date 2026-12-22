@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:36Z
+updated-at: 2026-12-22T10:25:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -59,6 +59,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] core/web/ui/src/shared/lib/push.ts: move pushFailure there from features/edit-ticket/model/notices.ts, unchanged; notices.ts re-exports it by the relative path with .ts, as create-ticket/model/draft.ts imports message, so its test and the import of the roadmap page stay. Reason: the move dialog needs it too, and one feature does not import another.
 - [ ] features/edit-ticket/model/store.svelte.ts: a ticket's own warning is noteQueue with the empty milestone. sent(): always call noteQueue(queued, repo, id, milestone, t.not_queued); keep the noteUnqueued line of 63W0N2 for a non-empty milestone only. act(): an answer without version (delete, epic) calls notePush, and noteQueue only when it has not_queued, so an epic write does not clear a ticket warning. A restore writes nothing to the remote: landed() gets a flag for it and then calls notePush only. Say in the comments of noteQueue and queuedOf what the empty milestone means. Add a case to notices.test.ts: the empty milestone beside "m1", each cleared alone.
 - [ ] New features/edit-ticket/ui/Unqueued.svelte { repo, id }: the unqueuedOf loop with the Dismiss button, taken from TicketPanel.svelte with its styles; TicketPanel uses it. Role status and the button name stay, the existing test reads them.
+- [ ] features/edit-ticket/ui/Actions.svelte, remove(): after a delete that could not be queued do not close the panel: call onclose() only when unqueuedOf(at, src) has no entry with the empty milestone. The ticket is still on its ref, so the panel reloads it from there and shows the warning.
 
 ## Progress
 
