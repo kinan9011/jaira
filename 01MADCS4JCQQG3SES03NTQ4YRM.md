@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:38:24Z
+updated-at: 2026-12-22T07:38:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-3808961
 claimed-at: 2026-12-22T07:31:05Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-22T07:31:05Z
   proof: TestWebUnqueuedMilestoneWriteReachesTheOtherCloneAsAdvised: change gone after ada's fetch, repeated add reaches grace, new milestone reaches grace without another write; message says so (internal/cli/web_roadmap.go msDone)
 - [x] Every milestone write of the page reports it: SetMilestones and the roadmap's create, edit, connect, colour and unplace answer 200 with push_error naming the milestone, the cause and what to do; create still answers the new milestone's id; one table test over all six
   proof: TestWebReportsAMilestoneThatCouldNotBeQueued: rows add, remove, create (id set), edit, connect, colour, unplace
-- [ ] Unchanged: a refused write (400, 404, 409) keeps its status and error, a write that is queued has no push_error, a push that fails as well shows both texts, and two writes at once never get each other's push_error
+- [x] Unchanged: a refused write (400, 404, 409) keeps its status and error, a write that is queued has no push_error, a push that fails as well shows both texts, and two writes at once never get each other's push_error
+  proof: TestNotQueuedWritesAnswerWithPushError (core/web/roadmap_test.go, also -race): refusal 409, queued no push_error, both texts joined, 40 concurrent requests; 404/409 rows in TestWebReportsAMilestoneThatCouldNotBeQueued
 
 ## Options
 
