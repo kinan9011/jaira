@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:22:55Z
+updated-at: 2026-12-22T09:22:58Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -32,7 +32,7 @@ outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped
 review-summary: "none"
 review-gaps: "none to cut. The moved line adds no code, the three browser cases share patchElsewhere, boardOf and flipDispatch with the older one. Still standing from the review at e5108044: a save refused after a repo switch is said nowhere (let stand, definition of done 5); older than this change: AD3K6D, FXDNZS, 0Z7V07."
 test-verdict: "pass: at e11249cf: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 77/77 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
-hunt-verdict: "pass: bughunt done at e5108044, last round's 3 change findings fixed (rerun in Chromium), 3 new change findings, none a blocker, 0 pre-existing (notes for the person)"
+hunt-verdict: "pass: bughunt done at e11249cf, both fixed notes confirmed in Chromium, 1 change (typed-back value lost after a lost or out-of-order answer, no blocker), 1 pre-existing (days error stays under a valid value); notes for the person"
 round: 3
 back-from: review
 back-by: lane
