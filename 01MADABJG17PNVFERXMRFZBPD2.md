@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:31:09Z
+updated-at: 2026-12-22T09:31:11Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2939201
@@ -60,3 +60,4 @@ Order changes slightly: a wrong handle on a referenced ticket now shows the refe
 Checked: one unreadable ticket file does not block the delete, Referencing skips it. A rejected ticket that points here still counts.
 There is no way to force the delete from the terminal board any more. 'jaira delete --force' is that way.
 Edge left as it is: another process may add a reference between the check and the removal. CLI and web have the same gap.
+- **2026-12-22 09:31 · Kinan** — Checked: the reference look and the removal are not under one lock, so a link written in between still dangles; same as CLI and web, older than this change.
