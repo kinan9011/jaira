@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:38:23Z
+updated-at: 2026-12-22T16:38:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1171258
 claimed-at: 2026-12-22T16:38:23Z
@@ -53,4 +53,4 @@ claimed-at: 2026-12-22T16:38:23Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 16:38 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. Settled by the teamlead: a Discard button, shown only after the server said 404 for the form's ticket; a 404 never drops the typed text by itself. No change in internal/tui, none in Go code unless the page cannot tell a 404 from other failures without it.
