@@ -1,7 +1,7 @@
 ---
 id: 01MADHR6PG397W8MBP531KE1PC
 title: Web board misses a change that lands before the live stream opens
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:57:30Z
+updated-at: 2026-12-22T07:57:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-515273
 claimed-at: 2026-12-22T07:57:17Z
