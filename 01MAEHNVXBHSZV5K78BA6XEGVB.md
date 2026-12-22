@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:45Z
+updated-at: 2026-12-22T15:13:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -90,3 +90,4 @@ Counted in the three boards on this machine: more than 350 tickets, all with the
 internal/tui: view.go calls HeadingText, BareSectionName and StripChecklistSections with unchanged signatures; it needs no change, one expected text in a test does.
 Seen and left alone, older, outside this ticket: '# comment' inside a code fence under Definition of Done still ends the section (HeadingText knows no fences; tried with 0.6.13: dod_complete true with an open box below it). progressNotes in internal/cli/resume.go and trimNotes in internal/cli/tickets.go have their own '#' rule: a '#79' line in a note hides the later notes from jaira resume.
 - **2026-12-22 14:52 · Kinan** — decision (teamlead 2026-12-22): fix the code fence here too. A line starting with '#' inside a code fence must not end the section, because the goal says every checkbox is counted and dod_complete=true with an open box lets unfinished work through. Limits: whether a checkbox INSIDE the fence counts stays as it is today; no internal/tui change. If it needs more than the one walk over the headings, stop and leave it out as a line in the review notes. This replaces the last paragraph of the planner's note ('seen and left alone') for fences only.
+- **2026-12-22 15:13 · Kinan** — Deviations from the plan: the walk is scanSections(lines), a whole-body function, not a line-fed sectionScan type, because a fence needs to see its closing line. A fence with a heading naming definition of done or after done inside is treated as no fence (a stray ``` pairing with a later one must not hide such a section); there the old behaviour stays. Rule 1 uses BareSectionName, which also knows 'notes'. Old/new parser over 349 ticket files: 3805 items, identical. One-off dump files parked in the session scratchpad, none in the worktree. go vet and go test core+internal green except internal/wintrap TestRepositoryIsClean: internal/cli/override_warning_test.go:41, not from this ticket.
