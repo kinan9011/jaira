@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:03:55Z
+updated-at: 2026-12-22T15:03:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:54Z
@@ -66,6 +66,12 @@ review-verdict-gaps: |-
   note: elsewhere: 0Q8VWN (filed by this review) - jaira pull after "older than its ref" throws away a hand edit without a copy. Same on the base
   note: elsewhere: QW6F9B, BP933M, E041AR, K5M5X2 - a removed ticket coming back in rare orders, a deleted never-sent ticket coming back, a refused delete that runs later, a wrong 409 on the web board. All older; the table skips 6 rows for QW6F9B
   note: elsewhere: core/outbox/outbox.go settle - a delete and a write of a put-back old file, both queued while an earlier write is just being sent, are pushed on top of that write without a merge. By reading only, not run; the base does the same; belongs to YWVG42
+review-check: |-
+  1. Use a build of the umbrella branch and a throwaway ticket on a board with a remote.
+  2. Run in one line: jaira set <id> external=1; jaira set <id> external=2; jaira set <id> external=3. Open its file in .jaira/tickets/: updated-at may end in a fraction such as .001Z, created-at does not.
+  3. Change the goal line in that file by hand and save. Run: jaira set <id> external=4. You see "Updated" and no "held" line.
+  4. Run: jaira fetch, then in a second clone jaira fetch and jaira show <id>. The new goal is there.
+  The same-second collision cannot be hit by hand reliably; go test ./core/refsync -run 'TestAnEqualStampNeverPutsAnOldFileOverTheRef|TestNoPairOfQueuedAndNewEntryLosesTheTeammate' covers it.
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
