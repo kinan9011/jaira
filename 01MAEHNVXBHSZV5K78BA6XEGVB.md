@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:38:38Z
+updated-at: 2026-12-22T15:38:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-2831865
 claimed-at: 2026-12-22T15:30:53Z
@@ -57,7 +57,7 @@ back-count: 1
 - [x] Acceptance rule: counting one checkbox too many is better than missing one, and a Definition of Done or After done section is never lost
   proof: TestSectionsOfHeadings 'unclosed fence', 'stray fence before a fenced block', 'fence naming a gate', 'glued ...', 'title with ...'
 - [x] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
-  proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows
+  proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows, incl. 'fence naming a gate', 'fence in a bullet', 'fence in a numbered item'; TestManyUnclosedFencesStayLinear
 A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
 
 ## Options
