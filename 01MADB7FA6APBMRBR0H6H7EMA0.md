@@ -1,7 +1,7 @@
 ---
 id: 01MADB7FA6APBMRBR0H6H7EMA0
 title: "TUI follow-up: saving again after a failed save drops the edits made in between"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:54:33Z
+updated-at: 2026-12-22T09:54:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
