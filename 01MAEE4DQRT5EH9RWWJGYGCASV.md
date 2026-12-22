@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T11:06:05Z
+updated-at: 2026-12-22T11:06:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -53,7 +53,7 @@ claimed-at: 2026-12-22T10:07:50Z
 - [x] e2e, loop over WRITES: test `a ${name} refused after its dialog was closed is told on the page`: roadmaps(), holdBack(method, path, true), send(m), press Escape, wait until modal().count() is 0, release(); refusals() has one entry that contains "failed: refused" and the name of the milestone (new-<a> for create, b for connect, a for edit and remove). Then Dismiss removes it.
 - [x] e2e, loop over WRITES: test `a ${name} refused with its dialog open is told in the dialog only`: the same without Escape; modal().getByRole("alert") reads "refused" and refusals() is empty.
 - [x] e2e, test "a refusal on the page outlives another write and goes when the change is sent again": remove refused after Escape as above; press Next colour in the drawer and wait for its answer: the refusal is still there. page.unrouteAll(), then Remove again and confirm: the refusal is gone and the dialog is closed.
-- [ ] e2e, existing test "a late refusal leaves the dialog opened after coming back as it is": also assert that the page then shows the refusal once, for the refuse case; the modal still has no alert.
+- [x] e2e, existing test "a late refusal leaves the dialog opened after coming back as it is": also assert that the page then shows the refusal once, for the refuse case; the modal still has no alert.
 - [ ] Write core/release/notes/YGCASV.md, one line: - On the web roadmap, read the red line above the graph after you close a dialog while its change is still being saved: a change the server refuses is now named there until you dismiss it or make it again.
 - [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox (JAIRA_E2E_BROWSER=firefox). Commit sources, dist, test, note and ticket file together as fix(YGCASV).
 
