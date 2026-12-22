@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:57:54Z
+updated-at: 2026-12-22T09:57:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
@@ -67,3 +67,4 @@ Edges that do not apply: file paths, CRLF, two writers, a failure halfway (the f
 Not part of this ticket: a redirect from https to plain http is followed by http.Client. It is older and sits behind OverrideOf; filed as a follow-up.
 - **2026-12-22 09:13 · Kinan** — Checked four kinds of fault: two writers and failure halfway do not apply (one environment value is read); unusual input is the table test; trust from outside is the change itself. No second remote-address override parses by hand. Release note is marked as needing action.
 - **2026-12-22 09:57 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go:131 - The download client follows redirects without checking where they lead. An https address, the default one included, can send the download on to a plain http address on another machine, so the rule 'https or this machine only' holds for the first address alone. Example: an override server answers with a redirect to http. Confirmed by reading: no redirect check is set anywhere on the client.
+- **2026-12-22 09:57 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go:81 - A refused override address is dropped without a word, and the upgrade then downloads from GitHub instead of the address the person set. Example: JAIRA_RELEASE_DOWNLOADS=http://mirror.example or an address with a typing mistake. Confirmed by reading: the function returns empty and the callers at lines 45 and 55 fall back to the default.
