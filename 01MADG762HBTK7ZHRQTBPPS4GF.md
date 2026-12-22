@@ -22,8 +22,10 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T09:26:26Z
+updated-at: 2026-12-22T09:26:44Z
 updated-by: Kinan
+claimed-by: DZQ75T-2994734
+claimed-at: 2026-12-22T09:26:44Z
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
