@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:23:23Z
+updated-at: 2026-12-22T09:23:25Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2625439
@@ -69,3 +69,4 @@ Why two files are refused and not both deleted: Load already warns about the sec
 Checked and fine: Export refuses to overwrite an existing <id>.md, and refresh and the editors use Lane.Source.
 Not a defect: removing the very last lane sets the board up again with the default lanes on the next load. Load documents that.
 Edges: a symlink is only unlinked, not followed. Named boards (.jaira/boards) are not reached by Remove, as today.
+- **2026-12-22 09:23 · Kinan** — Checked: a second file or an order write failing halfway leaves at worst the file gone and the order line kept, which Load ignores; unreadable files hold no lane, as in Load; two writers unchanged from before. Full go test -race (item 3) is ticked only after the run over the head.
