@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:57:25Z
+updated-at: 2026-12-22T13:35:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
@@ -31,7 +31,7 @@ question: ""
 outcome-what: "A ticket write that replaces a queued delete is leased on the state its file was built on, not on the delete's; a table test covers every pair of queued and new entry (write, delete, filing)."
 outcome-why: "A restored file written after a delete could be put over a teammate's fetched change."
 outcome-resolves: "DoD 6: TestNoPairOfQueuedAndNewEntryLosesTheTeammate, 270 rows, 260 pass, 10 skipped (QW6F9B, older). gofmt, go vet, go test -race ./... green."
-review-summary: "round after the hunt (968fdc49): the delete itself is right, it leases the ref as last seen. One blocker: a write queued on top of that delete inherits its lease, so a file of unknown base goes over a teammate's fetched change (core/outbox/outbox.go queueKind, core/refsync/refsync.go CheckFresh). Two-condition fix in the note."
+review-summary: "df045519: one more loss at the same spot, new with this commit, so the ticket stays in critique for the teamlead. A merged write that waits, then a delete, the file comes back, a write: the teammate's change of that second is overwritten. core/outbox/outbox.go queueKind; one-condition fix tried and green, in the note."
 round: 5
 back-from: critique
 back-by: lane
