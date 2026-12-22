@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:38:52Z
+updated-at: 2026-12-22T07:40:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956308
 claimed-at: 2026-12-22T07:38:46Z
@@ -35,6 +35,11 @@ claimed-at: 2026-12-22T07:38:46Z
 - [ ] Prose lines inside Plan, Definition of Done and After done show in the web panel beside their items
 - [ ] Notes and checklist items still show once each; a Go test covers each case; the terminal detail view is checked for the same loss
 - **2026-12-22 07:25 · Kinan** — parent session: orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); branch feat/tq4yrm carries TQ4YRM, G3FG8F, 17AV52 in this order, base origin/feat/web-board 9c6cc3f4
+- **2026-12-22 07:40 · Kinan** — Found by a run (throwaway Go tests over NewBody tickets and the terminal detail view, deleted again).
+Web panel: lost are prose and indented lines under an item in Plan, Definition of Done and After done, and prose under '## Progress' with no note and before the first note. 'rest' held only the Options section each time. Notes and items showed once.
+Terminal detail view: loses the same prose in the three checklist sections. Progress prose shows there, because it never calls StripNotes.
+Callers. StripChecklistSections: internal/cli/web_panel.go:79 and internal/tui/view.go:1490. StripNotes: internal/cli/web_panel.go:79 and core/ticket/body_test.go:133. So one fix in core/ticket/bodyview.go repairs both boards; the terminal is part of item 3.
+A fresh ticket holds the line '<Steps, in order - filled in by ...>' under Plan (core/ticket/body.go:67). It is hidden today only because the whole section is cut, and it stays in the file after steps are added (316 tickets here carry it). Git history knows one wording.
 
 ## Options
 
