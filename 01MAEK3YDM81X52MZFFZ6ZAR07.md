@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:40:28Z
+updated-at: 2026-12-22T15:43:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:28Z
@@ -85,3 +85,4 @@ Left alone, one line each: an unreadable folder of one person inside .jaira/shar
 - **2026-12-22 15:35 · Kinan** — critique round 2 at f433c8c2: no finding, all four edits are in as written.
 Tried with golang:1.27 on a copy, once with a file in place of .jaira/shared and once with the folder locked: GET /lane-editor answers 200 with the warning; DELETE /lane-editor/lanes/blocked answers 200 with the warning and blocked.md is gone. 'jaira lanes shared' prints the warning on stderr, with --json under warnings, exit 0. The web page shows it: LaneEditor.svelte:277 has a Warnings block that does not depend on shared lanes being there (read, not opened in a browser). core/lane and the lane tests of internal/cli are green, vet and gofmt clean.
 Correction to my round 1 note: the terminal board does not show this warning. internal/tui/lanes.go:815 prints shared warnings only when at least one shared lane was read. Older behaviour, internal/tui is frozen, and the release note does not promise it.
+- **2026-12-22 15:43 · Kinan** — bughunt: pre-existing: core/session/session.go:45 - class: the project folder name is used as a Glob pattern (the fault this ticket fixed for lane folders), also internal/cli/web_board.go:317 (board change hash) and core/selfupdate/replace_windows.go:50 (Sweep, pattern from the install path); example: in a repository folder named sess[1] a checkpoint is saved but never listed, and a neighbour folder sess1 has the pattern-matching name; blame: 8081e7da (before the ticket); ran: in b/sess[1] jaira checkpoint --focus OWN (exit 0, file written under ~/.jaira/state/sess[1]-79cd5c01/sessions/), then jaira sessions says "No sessions have checkpointed". Sweep and web_board: read only
