@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:46:00Z
+updated-at: 2026-12-22T15:46:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -86,3 +86,4 @@ Checked by reading: Open again while busy, with another file open, after a switc
 - **2026-12-22 15:31 · Kinan** — Accepted limit, for the person at signoff: a lane file save that is refused while another repository is shown is told nowhere and its text is gone, and switching the repository clears a line that still offers 'Open again'. Same limit as YGCASV; switching with an open editor drops its text on master too. Not fixed here.
 - **2026-12-22 15:32 · Kinan** — Correction to the note before: not master (the web lane editor does not exist there) but bd43c45c, the base of this branch, already closes an open editor and drops its text on a repository switch (LaneEditor.svelte:42 there).
 - **2026-12-22 15:46 · Kinan** — bughunt: change: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:52 (refusals.clear in the repo effect), also shared/lib/shown.ts:48 - edge, not a blocker. class: the typed text kept for a refused save lives only while its repo stays shown; example: close the file while Save is out, the red line with 'Open again' appears, switch to another repo and back: line and text are gone. Second case, as the release note words it ('and come back'): answered while another repo is shown and never switched back, nothing is said (shown.write answers null). ran: read
+- **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:75 and :149, also pages/roadmap/ui/RoadmapPage.svelte:128 - class: a refusal answered after its page was left is told into the destroyed component's state, so nobody sees it; example: Save a lane file the server refuses, leave Settings before the answer: nothing is said, on return the file is unchanged. Silent before the change too; the comment at LaneEditor.svelte:33 says page-gone refusals are covered, which they are not. ran: read (App.svelte renders SettingsPage only while route.view is settings)
