@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:09:57Z
+updated-at: 2026-12-22T09:10:00Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2322025
@@ -56,4 +56,11 @@ claimed-at: 2026-12-22T09:04:51Z
 - [ ] release note core/release/notes/KPGDZK.md, one line; gofmt, vet, go test -race ./core/lane/, then ./internal/tui/ and ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
-
+- **2026-12-22 09:10 · Kinan** — Answer to the open question: yes, the lane comes back. Tried with a throwaway test on Load, Remove, Load (test deleted again):
+review.md renamed to my.md: Remove reports success with the path review.md, my.md stays, review is on the board again.
+A second file a-copy.md with the id review: review.md is deleted, review comes back from a-copy.md.
+my.md holds review and review.md holds human: Remove review deletes review.md. The human lane is gone and review is still there. That is data loss: lane files are per person and mostly not in git.
+Why two files are refused and not both deleted: Load already warns about the second file and ignores it, so it may be a copy somebody kept on purpose.
+Checked and fine: Export refuses to overwrite an existing <id>.md, and refresh and the editors use Lane.Source.
+Not a defect: removing the very last lane sets the board up again with the default lanes on the next load. Load documents that.
+Edges: a symlink is only unlinked, not followed. Named boards (.jaira/boards) are not reached by Remove, as today.
