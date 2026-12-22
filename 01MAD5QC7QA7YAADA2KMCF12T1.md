@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:10:54Z
+updated-at: 2026-12-22T09:10:58Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -30,11 +30,7 @@ outcome-what: "shared/lib/shown.ts reads the shown repo again after every write,
 outcome-why: "A save answer was put straight into the page state: it could show another repo's settings, go back to an older state, or drop unsaved input. Round 2: most settings are per person, so a left repo's write must reread the shown one. Round 3: comparing in the catch used the value from before the save and lost a put-back value when only the answer was lost."
 outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped, the shown repo is read again (shown.test.ts, settings.test.ts). DoD 3 and 6: typed days and ticks survive landed, refused and unanswered saves (e2e). DoD 5: a repo switch empties the page at once (e2e). DoD 4: npm test 468, go vet, e2e Chromium and Firefox 77/77, dist rebuilt with no diff; go test -race is testing's."
 review-summary: "none"
-review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:70 - a save whose answer is lost throws away what was typed or ticked back meanwhile (28, type 5, Save, type 28, answer breaks off: page shows 5). putBack() runs in the catch and compares with the value from before the save. Fix: delete it there and, in the createShown callback (line 38-41), add as last line: if (!x.error) putBack();
-  note: edge: fix-now: the same one-line move closes the other half: SettingsPage.svelte:38 never settles when a new server value arrives, so a value that came to equal the saved one (type 99, terminal sets 99, later 14), or was put back while a save of a left repo was out, hides later server values. Add the browser cases named in the review note to core/web/ui/e2e/move.e2e.ts
-  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repo is said nowhere. Definition of done 5 wants no error of the previous repo on the new page; the page shows what is on disk, and a message would need a new rule for which rows belong to the person
-  note: elsewhere: a refused select keeps the refused choice (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor on this page keeps the left repo's lanes (0Z7V07); all older than this change
+review-gaps: "none to cut. The moved line adds no code, the three browser cases share patchElsewhere, boardOf and flipDispatch with the older one. Still standing from the review at e5108044: a save refused after a repo switch is said nowhere (let stand, definition of done 5); older than this change: AD3K6D, FXDNZS, 0Z7V07."
 test-verdict: "pass: at e5108044: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 74/74 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
 hunt-verdict: "pass: bughunt done at e5108044, last round's 3 change findings fixed (rerun in Chromium), 3 new change findings, none a blocker, 0 pre-existing (notes for the person)"
 round: 3
