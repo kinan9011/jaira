@@ -1,7 +1,7 @@
 ---
 id: 01MAEGGC8TT2BMMZEA950T35J1
 title: "A 'proof:' line inside a progress note replaces the proof of a checklist item above it"
-status: testing
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:49:35Z
+updated-at: 2026-12-22T15:49:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:25Z
