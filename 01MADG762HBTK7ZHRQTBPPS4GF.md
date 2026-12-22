@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T11:52:46Z
+updated-at: 2026-12-22T11:52:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3102500
 claimed-at: 2026-12-22T11:52:46Z
@@ -30,6 +30,7 @@ outcome-what: "A typed 'jaira fetch' now sends what waits (Syncer.SendWaiting, o
 outcome-why: "fetch never flushed because flushRefs only runs when the process queued something, although the reject refusal told people to run it."
 outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before (queued note not sent, reject refused again, no lines), green after; background fetch unchanged; exit code unchanged. Checked: concurrency (same single flush as any writing command), error paths (flush error returns before the unreached line; offline covered), input (milestone entries count in N, as webPush), permissions (none new). gofmt, go vet, go test -race ./... green."
 review-summary: none
+review-gaps: "refs.go: the comments above flushRefs and afterCommand name the typed fetch (critique's note). fetchsend_test.go: helper refSHA dropped, the background test asks the existing remoteTicket for the note. Left: dirty and sendAsked stay two flags, a writing command is silent offline; the milestonesOnly check in fetch.go stays beside the one in flushRefs, without it a background fetch with waiting milestones would report offline."
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
