@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:32:21Z
+updated-at: 2026-12-22T20:32:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -92,3 +92,4 @@ back-count: 1
 - **2026-12-22 20:17 · Kinan** — hunt report: 0 findings, 0 of them change | read as a diff since b46daddc: core/service/service_test.go, core/web/ui/src/shared/lib/theme.test.ts (tests only; no shipped file changed, no new file); go test ./core/service passes, the theme test passes under node --test, and on a scratch copy five broken variants of service.go and one of index.html each fail them | not checked: real launchd and Task Scheduler (no macOS or Windows here); the full test suites and the e2e were not run in this round; the hunter saw the ticket text by accident through jaira show, so this round was not blind to its story
 - **2026-12-22 20:17 · Kinan** — bughunt: done at 9198cd00 - 0 findings (0 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/service/service.go core/service/service_test.go core/web/ui/dist/index.html core/web/ui/dist/sw.js core/web/ui/index.html core/web/ui/public/sw.js core/web/ui/src/shared/lib/theme.test.ts
 - **2026-12-22 20:18 · Kinan** — review: done at 9198cd00
+- **2026-12-22 20:32 · Kinan** — accepted by Kinan on 2026-12-22 in the session ('move them to done'); the agent carried out the move with --force on that instruction
