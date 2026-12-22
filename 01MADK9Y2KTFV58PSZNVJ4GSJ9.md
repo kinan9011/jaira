@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T13:35:38Z
+updated-at: 2026-12-22T13:36:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
@@ -190,3 +190,15 @@ Taking df045519 out instead brings back delete, file back, write in the same sec
 The empty own lease: right. The delete's older lease then refuses the push, so nothing is overwritten and a removed ticket stays removed.
 Table TestNoPair...: rows missing: a merged and a held entry as the queued one (the merged one is this loss). Asserts too little: 'knowingly' lets a logbook drop the teammate's text, though a filing is a write and only a delete may; a refused write is not checked at all.
 Own table: 1584 chains of two to four entries (also archive, reject, held, merged, unfetched). Teammate's text lost in 96 on 6517b0ef, 24 on 9c041827, 1 here. 594 more with the last step in a second worktree: none lost. The 10 skipped rows are all red on 6517b0ef. Test to take over: TestZZReal in ~/.cache/jaira-go/crit.x8sd/r5/core/refsync/zz8_test.go, it uses only jaira's own stamps.
+- **2026-12-22 13:36 · Kinan** — J4GSJ9: critique found one more loss at the same spot, brought in by df045519. As you said, I stop and ask. The ticket is still in critique.
+
+The loss: Grace sends; Ada's unsent write is refused and merged, and the merged entry waits. In that very second Grace writes the context and sends. Ada fetches, deletes the ticket, gets the file back by git checkout, writes a note, sends. Grace's context is gone from the remote. It needs all of it: a waiting merge, a delete, a restored file, the same second.
+
+Numbers from the critic's own wider table (1584 chains of two to four entries, with archive, reject, held, merged and unfetched), chains that lose the teammate's text:
+6517b0ef: 96. 9c041827: 24. df045519: 1. df045519 with the condition below: 0. Another 594 chains ending in a second worktree lose nothing on df045519.
+
+1. (Recommended) Add one condition: a write over a queued delete keeps its own lease only if the replaced entry was not a merge (!old.Merged, core/outbox/outbox.go). Tried: 0 of 1584 chains and 0 of 200 repeats lose text; core/refsync, core/outbox, core/merge, internal/cli green. In the same commit the committed table gets the missing rows (merged and held entry as the old one) and an assertion in the 84 rows that check nothing today. One test is run by critique on it: its 1584 chains; no open-ended round after that.
+2. Take df045519 out: the earlier loss (delete, file back, write in the same second) is back. It needs no merge, so it is the likelier one.
+3. Leave df045519 as it is, accept this loss as a known limit and name it at signoff.
+
+Everything else on df045519 is green: race runs, npm test 470 of 470, e2e 78 of 78 on Chromium and Firefox, hunt without a blocker. The other three tickets wait for the review.
