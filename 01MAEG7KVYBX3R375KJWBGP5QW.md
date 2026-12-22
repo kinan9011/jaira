@@ -20,14 +20,14 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:59:40Z
+updated-at: 2026-12-22T15:59:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-4089562
 claimed-at: 2026-12-22T15:59:38Z
 outcome-what: "New core/selfupdate/address.go (trusted, ShownAddress, CheckStep, NewHTTPClient, CleanError), used by both the release and the market client; market download_url checked too; release note."
 outcome-why: "net/http follows a redirect from https to plain http, and its errors print passwords and user names."
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
-review-summary: "Both download clients (jaira self upgrade and jaira lanes market) now share one HTTP client that checks every redirect: https may only lead to https, plain http only from one address on this machine to another, at most ten hops. The lane market also checks every download address in the listing before it asks for it, because such an address is no redirect. Error texts are rebuilt with scheme, host and path only. Plain http from a remote host cannot get through in either client: each request goes through these checks or starts from an address already checked. Hiding the user part has one hole, see the gaps."
+review-summary: "Both download clients (jaira self upgrade and jaira lanes market) now share one HTTP client that checks every redirect: https may only lead to https, plain http only from one address on this machine to another, at most ten hops. The lane market also checks every download address in the listing before it asks for it, because such an address is no redirect. Error texts are rebuilt with scheme, host and path only. Plain http from a remote host cannot get through in either client: each request goes through these checks or starts from an address already checked. The address with an unescaped ? is now hidden in a released build too, with one rest: core/market/market.go:70: the new branch looks only for a literal @, so a query that holds only a typed %40 is still re-encoded. Re-encoding drops a part with ; or a bad % and overwrites an own ref=, the %40 goes with it, and a released build then shows the host. Use the condition ShownAddress uses: if strings.Contains(u.RawQuery, \"@\") || strings.Contains(u.RawQuery, \"%40\") {"
 review-gaps: |-
   blocker: DoD 4 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown.
   note: elsewhere: scripts/install.sh:20 and :33 use curl -L without --proto-redir =https, so a first install still follows https to plain http, there before this branch; filed as DR0HN0
