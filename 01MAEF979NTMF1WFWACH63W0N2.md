@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T12:39:58Z
+updated-at: 2026-12-22T12:40:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -74,7 +74,7 @@ back-count: 1
 - [x] e2e test "a roadmap warning belongs to its repo": hold the unqueued colour answer of a back, m.toTwo(), let it through, m.untouched(); then page.goBack() and wait for m.bubble(m.a): the warning shows. Set location.hash to the same repo key with /board, wait for section.lane, page.goBack(), wait for the bubble: still there. Never page.reload() here, which empties the store.
 - [x] e2e test "a late answer of an older write does not clear a newer warning": two Next colour on a; the route holds the clean answer of the first and answers the second with not_queued; then let the first through: the warning is still there. The other way round (first unqueued and late, second clean): no warning.
 - [x] e2e test "a milestone queued from the ticket panel ends its roadmap warning": create a ticket, unqueue a, open the ticket over the roadmap by the address (?ticket=<id>), tick milestone a under Change milestones: the roadmap warning is gone.
-- [ ] Write core/release/notes/63W0N2.md, one line: - When the web roadmap says that a milestone change "could not be queued for the remote", fix the cause it names and make the change again if it is gone after the next fetch; the warning now stays through other changes until you dismiss it or that milestone is saved and queued.
+- [x] Write core/release/notes/63W0N2.md, one line: - When the web roadmap says that a milestone change "could not be queued for the remote", fix the cause it names and make the change again if it is gone after the next fetch; the warning now stays through other changes until you dismiss it or that milestone is saved and queued.
 - [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox. Commit sources, dist, tests, note and ticket file together as fix(63W0N2).
 
 ## Progress
