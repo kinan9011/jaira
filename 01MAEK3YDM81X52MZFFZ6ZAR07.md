@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:53:24Z
+updated-at: 2026-12-22T15:53:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:47Z
@@ -36,7 +36,7 @@ test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 2 pre-existing (session files still use Glob; unreadable publisher folder gives no warning; neither data loss nor security, notes left)"
 review-verdict: "accept: all four criteria hold in the code and the core/lane tests pass at 70c52da2; no pattern search is left in core/lane outside tests"
 review-round: 2
-review-check: "1. With this branch's build run: mkdir -p '/tmp/lanes-try/x[1]' && cd '/tmp/lanes-try/x[1]' && git init && jaira init  2. Run: jaira lanes  and note the list.  3. Run: git add -A -f .jaira && git status --short .jaira/lanes  4. Run: jaira lanes  again: the same list.  5. Run: git diff --stat -- .jaira/lanes  : it prints nothing, so opening the board rewrote no lane file."
+review-check: "Use this branch's build. 1. Run: mkdir -p '/tmp/lanes-try/x[1]' && cd '/tmp/lanes-try/x[1]' && git init && jaira init  2. Run: jaira lanes > ../a && sha256sum .jaira/lanes/* > ../s1  3. Run: jaira lanes > ../b && sha256sum .jaira/lanes/* > ../s2  4. Run: cmp ../a ../b && cmp ../s1 ../s2 && echo same  5. It prints: same. The board shows its own lanes and opening it rewrote no lane file."
 review-verdict-gaps: |-
   note: elsewhere: core/session/session.go:45, internal/cli/web_board.go:317 and core/selfupdate/replace_windows.go:50 still use a folder name as a search pattern, so checkpoints in a folder named x[1] are not listed; no file is lost; there before this branch
   note: elsewhere: core/lane/share.go:209 skips one unreadable person folder inside .jaira/shared without a warning; the old code did the same
