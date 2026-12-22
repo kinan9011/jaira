@@ -19,14 +19,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:13:10.001Z
+updated-at: 2026-12-22T20:15:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
 outcome-what: "core/service builds the launchd plist and the Windows task XML from Go data through encoding/xml; index.html states the theme rule of theme.ts in its own words, with a test that holds the two together; sw.js has no listeners; dist rebuilt"
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
-review-summary: none
+review-summary: "The macOS launchd file and the Windows task file are now filled from Go values and written by Go's XML encoder; before, they were text templates with values pasted in. Content is the same as before: command, port, environment, restart rule, log path. The web, --no-open and --port arguments now stand in one place for all three systems. The script in index.html that sets the theme before the first paint is written anew with the same rule as theme.ts, and a new test runs it against theme.ts. The service worker sw.js lost its two listeners and is now only a comment; the browser still registers and activates it. The built files in dist match the sources."
 review-gaps: "none: the command arguments now live once in Spec.args (were written three times); writeFileAtomic, sdQuote and the Runner calls left alone"
 test-verdict: "pass: go test ./... green, with -race in three shards (RC=0); npm test 496 and e2e 144 in Chromium and Firefox green; DoD 1-5 verified in the tree; the built binary serves the new sw.js and theme script; systemd-analyze verify accepts the unit (run with a stand-in for the binary); --install-service --port 0 exits 2; a failing step on install is covered by TestFailedInstallLeavesNoFile; no new writes, so no two-writer case; not installed on a real macOS or Windows machine"
 hunt-verdict: "pass: no finding in this change; two older faults in core/service filed as 77RRBS and CJ74SP"
