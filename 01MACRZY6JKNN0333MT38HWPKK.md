@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:30:18Z
+updated-at: 2026-12-22T07:38:54Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T07:25:48Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] address match: pure helper isOpen(x, ref, panel) in core/web/ui/src/entities/ticket/model/handle.ts, exported from entities/ticket/index.ts: true for the exact id or handle as today, or when panel.id === ref and panel.ticket.id === x.id. Tests in handle.test.ts: exact, lowercase handle, prefix, ambiguous (panel.ticket null), panel still on another ref
+- [x] address match: pure helper isOpen(x, ref, panel) in core/web/ui/src/entities/ticket/model/handle.ts, exported from entities/ticket/index.ts: true for the exact id or handle as today, or when panel.id === ref and panel.ticket.id === x.id. Tests in handle.test.ts: exact, lowercase handle, prefix, ambiguous (panel.ticket null), panel still on another ref
 - [ ] core/web/ui/src/app/App.svelte: same() calls isOpen with route.ticket and panel; step() passes ticket?.id ?? route.ticket to neighbour() and compares next with it
 - [ ] board without a repo, core/web/ui/src/shared/lib/live.ts reconcile(): keep wantBoard when wantRepo is ''. correctionNotice(): drop the silent first line; the repository line only when want.repo is not ''
 - [ ] live.test.ts: #/?board=ops opens board ops of the first repo; if that repo lacks it the 404 fallback gives the notice 'The board "ops" does not exist'; the assert that expects '' for {repo '', board 'ops'} now expects that notice, the one for {repo '', board ''} stays ''
