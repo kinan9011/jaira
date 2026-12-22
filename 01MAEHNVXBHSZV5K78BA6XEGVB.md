@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:30:53Z
+updated-at: 2026-12-22T15:32:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2831865
 claimed-at: 2026-12-22T15:30:53Z
@@ -110,3 +110,4 @@ Rows to add to sectionBodies in core/ticket/sections_test.go: one per body named
 Checked with the patch: 200000 generated bodies old against new, no gate item lost; every ticket file under .jaira parses as before; core/ticket green, focused cli and tui checklist tests green. Release note fits as it is.
 Let stand: a plain '# comment' in an indented code block or an unclosed fence still ends the section (older); '# after done' as a comment in a fence moves the boxes below it to After done, where the logbook still waits for them; '# Definition of Done (extended)' as the very first heading counts as the title.
 Optimize: gateNames goes with 1. StripChecklistSections, sectionsNamed and ReadsAsStructure: nothing to cut, no second fence recogniser in the repository.
+- **2026-12-22 15:32 · Kinan** — teamlead 2026-12-22: umbrella moved to 265ff936 (feat/j4gsj9 merged). Dispatcher merges origin/feat/web-board into this branch once no worker writes, before the joint testing run, the hunt and the review.
