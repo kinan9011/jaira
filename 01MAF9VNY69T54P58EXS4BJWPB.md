@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:38:29Z
+updated-at: 2026-12-22T16:38:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1171258
 claimed-at: 2026-12-22T16:38:23Z
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T16:38:23Z
 ## Options
 
 - [ ] brainstorm
-- [ ] planning
+- [x] planning
 
 ## Plan
 
