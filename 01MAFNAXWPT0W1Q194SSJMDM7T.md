@@ -1,7 +1,7 @@
 ---
 id: 01MAFNAXWPT0W1Q194SSJMDM7T
 title: "Web board: write the service files and the first-paint theme script independently of Kanzo"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:15:59Z
+updated-at: 2026-12-22T20:16:02.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -53,6 +53,10 @@ review-check: |-
   7. Open http://127.0.0.1:4799/sw.js - you see four comment lines and no addEventListener.
   8. Press Ctrl-C in the terminal - the board stops.
   9. The service files have no safe check by hand: installing would replace the service on this machine. go test ./core/service covers them. A real install on macOS or Windows is untested.
+round: 2
+back-from: review
+back-by: lane
+back-count: 1
 ---
 
 # Web board: write the service files and the first-paint theme script independently of Kanzo
