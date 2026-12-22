@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:38:39Z
+updated-at: 2026-12-22T16:41:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1171258
 claimed-at: 2026-12-22T16:38:23Z
@@ -42,6 +42,8 @@ claimed-at: 2026-12-22T16:38:23Z
 - [ ] Discard drops the form, and the next new ticket is created without a reload; nothing brings the deleted ticket back
 - [ ] Any other failure (no connection, 409, 500) behaves as before: no Discard button, the typed text stays and a retry saves it
 - [ ] Unit tests cover the 404, the Discard and the other failures; a browser test plays the whole case (conflict, deletion elsewhere, Discard, new ticket) in Chromium and Firefox
+- [ ] A 404 that does not mean the ticket was deleted (a write to a ticket that was filed away elsewhere, a repository the server does not know) shows neither 'deleted elsewhere' nor Discard, and the typed text stays
+- [ ] Discard drops only the draft it was pressed on, and only if the last read still answered 404; a save that is running ends first, and no request goes to the deleted ticket afterwards
 
 ## Options
 
