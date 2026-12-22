@@ -21,7 +21,8 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:17:50Z
+updated-at: 2026-12-22T14:21:38Z
+updated-by: Kinan
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
