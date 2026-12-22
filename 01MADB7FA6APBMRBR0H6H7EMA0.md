@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:06:29Z
+updated-at: 2026-12-22T10:06:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -47,7 +47,7 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: followup_retry_test.go failedSave presses esc and lands in the editor with the typed goal
 - [x] the message after a failed second write names the ticket that already exists and says that its last changes are not written yet
   proof: failedSave checks the message for the handle and 'not written'; followup.go saveFollowUp
-- [x] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
+- [ ] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
   proof: TestFollowUpRetryKeepsAnotherWritersField
 - [x] a field emptied again before the retry is empty on the ticket, also when the failed write had in fact reached the file; test
   proof: TestFollowUpRetryEmptiesAFieldTheFailedWriteReached
