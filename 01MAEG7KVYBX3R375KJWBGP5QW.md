@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:16:44Z
+updated-at: 2026-12-22T16:25:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:01:46Z
@@ -132,3 +132,4 @@ Left alone, older than this commit: when the misread host itself answers https w
 - **2026-12-22 16:16 · Kinan** — bughunt: change: core/market/market.go:70-73 - class: a JAIRA_MARKET_API query holding @ or %40 is only appended to, so a ref= it already carries stays in front of the pinned one and a server reading the first ref serves that one (before, q.Set replaced it); example: '?ref=main&who=a%40b' on a released build asks ref=main first. Override users only, not a blocker. Also applies to NWV399 (same lines). read
 - **2026-12-22 16:16 · Kinan** — hunt report: 1 finding (1 change, not a blocker), noted on BGP5QW | read as diff since 70c52da2: core/market, core/selfupdate; read whole: none | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
 - **2026-12-22 16:16 · Kinan** — bughunt: done at 0794b3cd - 1 finding (1 change, not a blocker), noted on BGP5QW, 2 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/BGP5QW.md core/selfupdate/address.go core/selfupdate/address_test.go core/selfupdate/selfupdate.go
+- **2026-12-22 16:25 · Kinan** — hunt report: 0 findings | seam diff 0794b3cd..b2cd356e only: core/edit set.go and checklist.go (setReady against this branch's core/ticket and core/gate), core/edit/tags.go, core/milestone/write.go, core/web web.go and config.go, internal/cli web_write.go, web_config.go, web_config_test.go; no module read whole; merge had no conflicts, merged code adds no new call into core/lane, core/market or core/selfupdate; go vet clean, focused tests of ticket, lane, market, selfupdate, edit, gate, milestone, web and internal/cli TestWeb* pass; scratch probe of 15 odd bodies through edit.SetBody: answered, stored and re-read ready agree | not checked: the umbrella's own code (hunted on its branch), web UI and e2e, full suite, -race
