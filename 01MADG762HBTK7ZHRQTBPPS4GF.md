@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T12:16:28Z
+updated-at: 2026-12-22T12:20:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:08Z
@@ -31,7 +31,7 @@ outcome-why: "fetch never flushed because flushRefs only runs when the process q
 outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before (queued note not sent, reject refused again, no lines), green after; background fetch unchanged; exit code unchanged. Checked: concurrency (same single flush as any writing command), error paths (flush error returns before the unreached line; offline covered), input (milestone entries count in N, as webPush), permissions (none new). gofmt, go vet, go test -race ./... green."
 review-summary: none
 review-gaps: "refs.go: the comments above flushRefs and afterCommand name the typed fetch (critique's note). fetchsend_test.go: helper refSHA dropped, the background test asks the existing remoteTicket for the note. Left: dirty and sendAsked stay two flags, a writing command is silent offline; the milestonesOnly check in fetch.go stays beside the one in flushRefs, without it a background fetch with waiting milestones would report offline."
-test-verdict: "pass: gates green at 9c041827; DoD 1-6 tests exist and ran; built binary: offline note queued, typed fetch says 'not reached; 1 change(s) wait' (exit 0), background fetch sends nothing, typed fetch sends and reports merged and held once per run, reject refusal names 'jaira fetch' and succeeds after it; missing remote exit 1"
+test-verdict: "pass: at 927015b7: core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); change since 9c041827 is help and docs text only; DoD 1-6 and built-binary paths verified at 9c041827; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
