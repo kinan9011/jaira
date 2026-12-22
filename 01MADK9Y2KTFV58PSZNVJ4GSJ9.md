@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T10:11:39Z
+updated-at: 2026-12-22T10:11:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -52,7 +52,8 @@ question: ""
   proof: core/refsync/samestamp_test.go TestAHandEditOnASharedStampHistoryIsSent, TestAHandEditOfTheDifferingProseOnASharedStampHistoryIsHeld
 - [x] No reader of updated-at compares stamps as text or fails on a fraction: Go, core/web/ui, cockpit mod, role scripts; a test for the order of 09:55:47Z and 09:55:47.001Z. Only the merge ignores the fraction on purpose when it asks which of two copies is newer
   proof: core/ticket/touch_test.go TestAStampWithAFractionIsLaterThanTheWholeSecond; UI and cockpit use Date.parse, collect.py takes the date prefix
-- [ ] Mixed builds: this build writes a fraction, 0.6.13 writes the same ticket a second or more later, then this build again: nothing is dropped; shown by a test
+- [x] Mixed builds: this build writes a fraction, 0.6.13 writes the same ticket a second or more later, then this build again: nothing is dropped; shown by a test
+  proof: core/refsync/samestamp_test.go TestAWriteAfterAnOlderBuildDropsNothing; run by hand with installed jaira 0.6.13
 
 ## Options
 
