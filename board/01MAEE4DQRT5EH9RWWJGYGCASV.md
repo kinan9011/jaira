@@ -1,7 +1,7 @@
 ---
 id: 01MAEE4DQRT5EH9RWWJGYGCASV
 title: "Web roadmap: a write refused after its dialog was closed is reported nowhere"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,13 +20,23 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T11:06:27Z
+updated-at: 2026-12-22T13:53:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
-outcome-what: "RoadmapPage.svelte: writes sent from a dialog go through dialogWrite(); a refusal that arrives after the dialog was closed is listed on the page, per change, until dismissed, sent again or another repo is shown."
-outcome-why: "A refusal of a closed dialog was shown nowhere, so the person took the change for done."
-outcome-resolves: "Create, edit, connect and remove refused after Escape show their text on the page (browser tests per write); it survives another write; a refusal with the dialog open stays in the dialog. npm test 471/471, e2e 103/103 Chromium and Firefox. Checked: overlapping writes (keyed by change, deleted when resent), refusal after repo switch (dropped, as 7JB5TH decided), text rendered as text."
+outcome-what: "Refusals are keyed by action and milestone ID instead of the shown label."
+outcome-why: "After a rename the same change sent again had another key, so its old refusal stayed."
+outcome-resolves: "Browser test with a rename in between passes in Chromium and Firefox; full run 116/116 other tests in both, npm test 476/476."
+review-summary: "none"
+round: 4
+back-from: critique
+back-by: lane
+back-count: 1
+review-gaps: |-
+  none to cut (read at ab54c23f). Considered and left: dialogWrite replaces three copies of the same turn check; refused beside notice and the not-queued lines, because each ends differently.
+  Round at ebb050a7: none worth a round. Considered and left: the send counter asked, still needed when the same change is sent twice and the older refusal comes late, and its repository in the key, since two checkouts can hold the same IDs; the test of Remove sent again after a rename, which still proves the key by ID; of the two rename tests either would prove the rule, the goal-only one is the case the bughunt found; heldWrites beside holdBack in move.e2e.ts, which releases all requests at once instead of one by one.
+test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (e2e refused-dialog tests). Browser probe with a real server refusal after Escape: line on the page, stays through another write, not shown on repo two. Page change only, no new write."
+hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (2 found, fixed in 14c52ae4 and 8d110e52)"
 ---
 
 # Web roadmap: a write refused after its dialog was closed is reported nowhere
@@ -38,7 +48,7 @@ outcome-resolves: "Create, edit, connect and remove refused after Escape show th
 - [x] npm test and npm run e2e green; dist rebuilt; release note line added
   proof: npm test 471/471, e2e 103/103 Chromium and Firefox; dist rebuilt; core/release/notes/YGCASV.md
 - [x] the refusal on the page stays when another write succeeds meanwhile, until it is dismissed, the same change is sent again or another repo is shown; it never appears in a dialog opened since; browser test
-  proof: core/web/ui/e2e/move.e2e.ts: 'a refusal on the page outlives another write and goes when the change is sent again', 'a late refusal leaves the dialog opened after coming back as it is'; repo switch: untouched() reads .mark
+  proof: e2e: 'a refusal on the page outlives another write ...', 'a refused change sent again after a rename ends its line'
 - [x] a refusal whose dialog is still open shows in that dialog only, as before; browser test
   proof: core/web/ui/e2e/move.e2e.ts: 'a create|edit|connect|remove refused with its dialog open is told in the dialog only'
 
@@ -75,3 +85,22 @@ Why turn tells that the dialog is closed: close() moves it, and Escape runs clos
 Pressing Remove or Connect twice makes no false refusal: core/milestone Unplace and Connect accept the repeat, and MilestoneForm disables its button.
 Left as it is: a refusal that arrives after a repo switch, or after the roadmap page was left, is dropped. 7JB5TH decided that for the switch, and the definition of done covers only the shown repo.
 createShown.write is used by its present contract only: null after a repo switch, throws a refusal. If FXDNZS or AD3K6D changes shown.ts, check these two.
+- **2026-12-22 11:48 · Kinan** — critique at 338c4c6f, round 1, must fix (definition of done 3, 'goes when the same change is sent again'): core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:134,140,179,188,211 keys a refusal by its shown text, which holds the label. Rename the milestone in between and the same change sent again has another key: Remove a refused after Escape, Edit a to a2, Remove a2 goes through, and 'Remove a failed' stays. Key it by what was asked and the milestone's ID (remove/<id>, edit/<id>, connect/<id>, create/<name>) and keep the text beside the reason as the value. Add a browser test with that rename. Let stand: three kinds of notice, because they end differently (planning note); colour and [+] refusals stay in notice; a refusal after a repo switch or after leaving the page is dropped (planning note); refusals in the edit-ticket store are not reused, they belong to a ticket's buttons.
+- **2026-12-22 12:25 · Kinan** — Critique round 1 fixed: a refusal is keyed by what was asked and the milestone ID (create/<name>, edit/<id>, connect/<id>, remove/<id>); the shown text is the value. Test: 'a refused change sent again after a rename ends its line'.
+- **2026-12-22 12:39 · Kinan** — critique at ab54c23f, round 2: the finding of round 1 is fixed. A refusal is keyed by action and milestone ID, its text is only the value, and the browser test renames in between. No new finding.
+- **2026-12-22 13:00 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:119-129 - class: a refusal line is cleared only when the same ask is sent, not when a later send of it succeeds; example: save milestone edit (slow push), close the dialog, save it again with a corrected name before the first answer: the first refusal arrives after the second send, and 'Edit X failed' stays on the page although the second one landed. Narrow timing, not a blocker. read.
+- **2026-12-22 13:00 · Kinan** — hunt report: 1 finding (1 change, not a blocker), note on YGCASV | read whole: RoadmapPage.svelte | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
+- **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 1 finding (1 change, 0 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
+- **2026-12-22 13:08 · Kinan** — Dispatcher: the bughunt change note is fixed in the round T6WC9A needs anyway. The newest send of a change decides: a refusal of an older send of the same key is dropped when a newer send of it has started. Browser test: edit, close, edit again with another name, answer the first with a refusal after the second was sent; no 'Edit X failed' stays once the second landed, and a refusal of the second still shows.
+- **2026-12-22 13:20 · Kinan** — Bughunt change note fixed: dialogWrite counts sends per repo and key; a refusal of an older send is dropped. Test: 'a refusal of an older send is dropped, and the newer one lands / is refused too'.
+- **2026-12-22 13:21 · Kinan** — critique at 14c52ae4, must fix (definition of done 1 and 3): core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte, pick(), key connect/<id>. The key leaves out where the milestone is connected. Connect on a placed milestone adds an arrow and keeps the others (core/milestone/roadmap.go Connect), so 'connect b after a' and 'connect b after c' are two changes, not one sent twice.
+Failure: at the [+] after a pick b, press Escape while it is saved, at the [+] after c pick b. The first is refused after the second was sent: since 14c52ae4 that refusal is dropped, the second one lands, and nobody is told that the arrow from a is missing. If the first refusal came earlier, the second send already deleted its line; that part is older and came from the key this lane proposed in round 1.
+Fix: put the predecessors into the key, connect/<id>/<plus.after joined>, and the place into the text (plus.where), so that two such lines can be told apart. Browser test: two connects of one milestone at two [+], the first refused after the second was sent, its line shows and stays when the second lands.
+Checked and fine: a refusal of the newest send is always shown, on the page or in its open dialog; the counter is kept per repository, so a switch and back neither drops the newest refusal nor mixes two checkouts; create, edit and remove keys name one change each (an edit sends all its fields). No suite was run, the failure is by reading.
+- **2026-12-22 13:21 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:120-131 - class: 'a newer send under the same key' is taken to replace the older one, though it may carry a different change; example: rename a milestone, close the dialog, reopen it (the old name is in the form) and save only a new goal before the first answer: the refusal of the rename is now dropped and nothing says the rename did not happen (same for connect/<id> with another predecessor). Needs two sends within one request's time. Not a blocker. read.
+- **2026-12-22 13:21 · Kinan** — hunt report: 1 finding (1 change, not a blocker), note on YGCASV; the first-round finding is fixed for every key (edit, connect, remove, create of the same name) | read as a diff since 65265fbc: RoadmapPage.svelte, core/web/roadmap.go | not checked: no browser run, the added e2e test was not run
+- **2026-12-22 13:22 · Kinan** — bughunt: done at 14c52ae4 - 1 finding (1 change, 0 pre-existing), follow-up hunt of the diff since 65265fbc; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go
+- **2026-12-22 13:42 · Kinan** — Rule for refusal lines, replacing the dispatcher note of 13:08 where they differ: the key is the action, the milestone ID and everything the request sends (edit: name, goal, after; connect: the place; create: name, goal, after; remove: the ID alone). Only the same change sent again clears or replaces its line; the per-key send counter stays for overlapping sends of the same change. Reason: a newer send may carry a different change (rename, then a goal-only save from a form that still shows the old name), and one line too many is better than a change that failed in silence (definition of done 3). The shown text names the place, or the fields that differ from what the form showed. Checks: npm 477/477, e2e 123/123 Firefox and Chromium (first Chromium run had one 8 s load timeout in the setup helper repoTwo, rerun clean).
+- **2026-12-22 13:51 · Kinan** — critique at 8d110e52, read only 14c52ae4..ebb050a7 without dist, judged by the rule of 13:42 and definition of done 3: no findings. The key now holds the action, the milestone ID and what is sent: name, goal and after for create and edit, the predecessors for connect, the ID alone for remove. The same object is used for the key and for the request, so the two cannot differ. Only the same change clears a line on sending, and the counter drops an older refusal only when the same change was sent again. The connect finding of the last round is fixed and has a browser test, as has a rename followed by a goal-only save. Follows from the rule and stands: after a refused rename and a corrected one that lands, the first line stays until it is dismissed. Let stand: a [+] with several predecessors names only the first in the line, the key holds all. No suite was run in this lane.
+- **2026-12-22 13:52 · Kinan** — hunt report: 0 new findings; the second-round finding is fixed as a class (edit, connect, create, remove: a different request gets a different key, only an identical one ends a line). By design a line stays when the same edit is resent after another session changed name, goal or a predecessor's name, since the request then differs | read as a diff since 14c52ae4: RoadmapPage.svelte, with MilestoneForm, ConnectPicker, ConfirmRemove | not checked: no browser run, e2e not run
+- **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt of the diff since 14c52ae4; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go

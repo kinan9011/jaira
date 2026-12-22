@@ -1,10 +1,10 @@
 ---
 id: 01MADW5QG4RKDSWF8RVQMKQ650
 title: "Archive, File away and Reject move a ticket off the board without the ticket lock"
-status: in-progress
+status: testing
 ready: true
 creator: Kinan
-assignee: Kinan
+assignee: "Kinan"
 goal: "A write that runs beside archive, logbook, reject or delete is either kept or refused: a ticket never ends up both on the board and in the archive, and only a ticket still in the terminal lane is filed"
 context: |-
   Archiving or filing a ticket while another session writes it can leave it in two places or file unfinished work.
@@ -21,20 +21,20 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:23:06Z
+updated-at: 2026-12-22T12:57:35Z
 updated-by: Kinan
-claimed-by: DZQ75T-2994734
-claimed-at: 2026-12-22T09:26:47Z
+claimed-by: DZQ75T-3148863
+claimed-at: 2026-12-22T11:54:10Z
 outcome-what: "Archive, logbook, reject and delete check and move the ticket under its lock (Store.hold); logbook and sweeps re-check the lane inside it; the stale-file refresh of pull reads under it"
 outcome-why: "They moved or removed a file without the lock every write holds, so a parallel write left a ticket on the board and in the archive, or filed unfinished work"
 outcome-resolves: "A parallel write is now kept or refused as not_found: one place only; sweeps and logbook leave a ticket that left the lane; pull does not write a filed ticket back. Race tests fail before and pass after"
-review-summary: |-
-  BLOCKER core/ticket/store.go hold: the second lookup resolves the id from the file name as a prefix or suffix, so with a hand-named file a waiting delete, archive or write hits another ticket - look up the id the file declares, exactly
-  core/ticket/offboard_race_test.go: delete can be stopped through its check argument - add it to TestAWriteWhileLeavingTheBoard; today no test fails when Delete gives the lock back early
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Tests only. behind_test.go: the two pull tests share pullWhileHeld; offboard_race_test.go: one-shot hook as an atomic flag, filed as a bool, the extra write operation without copying a row. Left: the three small recorders in ticket and edit tests, each does another thing in another package; the after-done check in both edit.Logbook and Store.Logbook, sweeps reach only the second; the lookup by id after the wait in hold. Mutants for early unlock, prefix lookup, no second lookup and pull without lock go red."
+test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: gates green at 9c041827, no lock timeout in the suite; DoD 1-5 tests exist and ran; 60 parallel rounds each of note&archive, move&logbook (both orders), note&reject, note&delete: ticket never in two places on disk, losers exit 5 or 3, 0 lock timeouts; web archive beside CLI note: one place; edge noted: pre-existing delete race message; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
@@ -99,3 +99,15 @@ Checked, let stand:
 - Mutants red: archive, logbook, reject giving the lock back early, no lane check in the sweeps, no second check in logbook, no version check in delete, no second lookup. Pull giving the lock back early stays green; the race test R9D7JR owes covers that.
 - A sweep that stamps commits on a ticket that left the lane: not this ticket's. The goal is about where the file ends up, your note of 11:03 names it, and the stamp adds only true commits and a new updated-at.
 - Syncer.restore is 83CTAD.
+- **2026-12-22 11:32 · Kinan** — Round 2: hold remembers the id the file declares and looks exactly that up after waiting. refsync's refresh uses localPath, an exact file-name id match, so it cannot take another ticket. The delete row of TestAWriteWhileLeavingTheBoard is red when Delete gives the lock back early. Seen, not changed, older: for a hand-named file hold's callers still record the file-name fragment as the ref id.
+- **2026-12-22 11:42 · Kinan** — critique round 2 of aded576a: no findings. The lookup after the wait is exact and takes the declared id, so the name part can no longer match another ticket; the three cases of round 1 answer 'not found'. Delete is now in the test with the check as its moment.
+Odd files, run: a file left without a readable id is refused with 'missing required field "id"'. Two files declaring one id: when the first leaves, the second is used, as any later command would. A file renamed by hand to its full name meanwhile is found.
+Not a finding, older than this branch: if a person puts another ticket under the very same hand-given file name while a command waits, the command acts on that one. Names jaira gives carry the full id, so it needs two renames by hand within the wait. Comparing t.ID with the declared id after LoadFile would refuse it.
+The ref named after the file name's fragment is real on 6517b0ef and filed as its own ticket following this one.
+- **2026-12-22 11:57 · Kinan** — bughunt: pre-existing: core/ticket/trim.go:131 - class: read-modify-write outside the ticket lock, also the callers core/edit/file.go:38,84,320 and the move and logbook paths that pass an earlier read; example: commits written onto the ticket between the caller's Load and StampCommits are replaced by the older list, and the logbook then files without them; blame: 04074c52 (before the ticket); ran: scratch Go test (Create, Mutate sets commits [abc1234], StampCommits with the earlier read) leaves commits empty on disk.
+- **2026-12-22 11:57 · Kinan** — bughunt: pre-existing: core/ticket/store.go:1740 (write) - class: the id a write is queued under is cut from the file name, not read from the ticket, so a hand-named file sends to the wrong ref; example: a pulled ticket renamed to my-ticket.md, then 'jaira note' exits 0 and creates refs/jaira/tickets/my on the remote while the ticket's real ref stays unchanged; ran: the CLI in a scratch clone, same result on the build before 0f328a2e.
+- **2026-12-22 11:57 · Kinan** — hunt report: 2 findings, both pre-existing, as notes on MKQ650; one joint hunt with J4GSJ9, R9D7JR, PPS4GF | read whole: core/refsync/refsync.go and ticketmerge.go, core/gitref/gitref.go, core/merge/merge.go, core/edit/set.go and file.go, core/ticket/trim.go, internal/cli/fetch.go, refs.go and web_board.go, moves.ts; in part: core/ticket/store.go (write, lock, off-board and lookup paths), schema.go and internal/cli/tickets.go (changed hunks only), core/outbox/outbox.go and core/refsync/schedule.go (callees) | not read: test files of the change, README.md and docs/COMMANDS.md beyond the PPS4GF hunks, core/refsync/epic.go; no race run under parallel load; concurrency, error paths, input, permissions checked for what was read
+- **2026-12-22 11:58 · Kinan** — bughunt: done at 9c041827 - 2 findings (0 change, 2 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/release/notes/MKQ650.md
+- **2026-12-22 12:06 · Kinan** — testing: note: pre-existing: 'note' and 'delete' of one ticket in parallel in one clone: delete exits 0 and often says 'was not taken off the board ... it stays with their change'. On this head the delete can stay queued and the next typed 'fetch' or write removes the ticket after all, so the line is then wrong (base 6517b0ef prints the same line while the ref is already gone, and there a surviving ref is never deleted: 18 of 60 runs, silent).
+- **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md

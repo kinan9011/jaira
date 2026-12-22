@@ -1,10 +1,10 @@
 ---
 id: 01MADKQMZSCQBMGDSRDJR9D7JR
 title: A write that restores an earlier state in the same second is refused although it landed
-status: optimize
+status: testing
 ready: true
 creator: Kinan
-assignee: Kinan
+assignee: "Kinan"
 goal: "A CLI write that lands exits 0, also when it brings the ticket back to a state it had earlier in the same second"
 context: |-
   jaira set exits 3 'the ticket file here is older than its ref', but the change IS written to the file and the ref. A caller that believes the exit code retries or reports a failure that did not happen.
@@ -19,10 +19,10 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T11:29:02Z
+updated-at: 2026-12-22T12:57:32Z
 updated-by: Kinan
-claimed-by: DZQ75T-1385882
-claimed-at: 2026-12-22T10:12:07Z
+claimed-by: DZQ75T-3148863
+claimed-at: 2026-12-22T11:54:06Z
 outcome-what: "refTicket returns the commit it read; isStale and hadBefore search only that commit's history (gitref.HadAt), so CheckFresh, pull, detached and Ahead judge a file against the ref state they read."
 outcome-why: "Another process sending the queued write between the read and the history search made the file look old: exit 3 although it landed, and pull put the earlier state back."
 outcome-resolves: "DoD 1: CLI test, three writes in one second. DoD 2: two race tests with a held git call, red before, green after. Checked concurrency (send between read and search), error paths (unreadable ref leases nothing, as before), CRLF lookup kept."
@@ -31,6 +31,8 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Tests only. flushrace_test.go: git wrapper setup split out (wrapGit) so J4GSJ9's failGit uses it too, setGoal widened to setting(key,val) for three equal closures; restoredstate_test.go uses the existing remoteTicket and onlyRefID, history taken out of its comment. Left: the race tests for write, pull and hand edit look alike but each goes red for another fix (mutants run); hadBefore keeps the ref bytes beside the commit, they save git calls for a CRLF file; the Set-up of a second syncer stands twice, one with and one without a recorder."
+test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: gates green at 9c041827; DoD 1-2 tests exist and ran; three sets in one second restoring a value exit 0 0 0, ref and file hold it, pull keeps it (3 of 3); parallel writers both land; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
@@ -72,3 +74,7 @@ EDGE 2: core/refsync/refsync.go hadBefore: with the commit taken out of the cach
 Other callers looked at, left alone: mergeBase and 'later' in ticketmerge.go ask the live ref, which is right there; CatchUpMilestones as your note says.
 - **2026-12-22 11:22 · Kinan** — Round 2: the refresh race is closed by MKQ650's lock; TestAPullDoesNotWriteAnEarlierStateOverALaterWrite is red with the lock removed (scratch copy). builtOn now searches from the ref as it is by then. The cache-key test is red without the commit in the key.
 - **2026-12-22 11:28 · Kinan** — critique round 2 of 0d825d58: no findings. Searching from the ref as it is by then also holds when a teammate writes on top of the send before the search: nothing held, the remote has both texts, fetched here or not (2f7672f0 holds the unfetched case). Oldest state with the same updated-at and updated-by, so J4GSJ9's rule is unchanged. The pull race test is red without the lock, the cache test red without the commit in the key. The blocker in the same function belongs to J4GSJ9 (663c4423).
+- **2026-12-22 11:57 · Kinan** — hunt report: no finding; one joint hunt with J4GSJ9, PPS4GF, MKQ650 | read whole: core/refsync/refsync.go and ticketmerge.go, core/gitref/gitref.go, core/merge/merge.go, core/edit/set.go and file.go, core/ticket/trim.go, internal/cli/fetch.go, refs.go and web_board.go, moves.ts; in part: core/ticket/store.go (write, lock, off-board and lookup paths), schema.go and internal/cli/tickets.go (changed hunks only), core/outbox/outbox.go and core/refsync/schedule.go (callees) | not read: test files of the change, README.md and docs/COMMANDS.md beyond the PPS4GF hunks, core/refsync/epic.go; no race run under parallel load; concurrency, error paths, input, permissions checked for what was read
+- **2026-12-22 11:57 · Kinan** — bughunt: done at 9c041827 - 0 findings (0 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md

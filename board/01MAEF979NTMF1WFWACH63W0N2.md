@@ -1,7 +1,7 @@
 ---
 id: 01MAEF979NTMF1WFWACH63W0N2
 title: "Web roadmap: a 'could not be queued' warning disappears at the next write"
-status: critique
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,21 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:35Z
+updated-at: 2026-12-22T13:53:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
-outcome-what: "Roadmap page keeps not-queued warnings per milestone in the edit-ticket store (empty ticket id), shown until Dismiss or a queued write of that milestone; the send order decides between overlapping writes."
-outcome-why: "Every later write replaced the notice line, so the only word of a change that will never reach teammates disappeared."
-outcome-resolves: "Warning survives other writes, board and repo switches, and late answers; push failure text unchanged and not doubled; a queued milestone change from the ticket panel ends it. npm test 472/472, e2e 109/109 Chromium and Firefox. Checked: overlapping writes, refused writes (no change), repo switch, text rendered as text."
+outcome-what: "Both warning findings and the ordering finding fixed: answers of milestone writes name queued and unqueued IDs (msRecorder), and the edit-ticket store orders tickets', panel's and roadmap's answers by send number per repo and ID."
+outcome-why: "A write that changed nothing cleared the warning, a successor's failure was filed under the removed milestone, and panel and roadmap writes overtook each other."
+outcome-resolves: "Unchanged Save keeps the warning; a successor's failure stands under the successor; an older panel answer clears nothing newer. npm test 476/476, e2e 116/116 Chromium and Firefox, go test -race internal/cli core/web."
+review-summary: none
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
+review-gaps: "none to cut on its own (read at ab54c23f). Its recorder (web_late.go msRecorder, msDone) and the numbering in write() of RoadmapPage.svelte are folded together with those of T6WC9A; the finding stands there, so test this ticket again on the head that holds it. Left: the loop over unqueuedOf in RoadmapPage.svelte beside Unqueued.svelte, which looks different."
+test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-5 verified (e2e roadmap warning tests, notices.test.ts). Browser probe with a really broken milestone queue: warning survives another milestone's write and a repo and board switch, goes when that milestone is queued; real queued/unqueued use the milestone id as the fakes do."
+hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
@@ -36,15 +44,15 @@ outcome-resolves: "Warning survives other writes, board and repo switches, and l
 ## Definition of Done
 
 - [x] A not-queued warning on the roadmap page stays through other successful writes and a second unqueued write of another milestone, until dismissed or that milestone is written and queued; tested
-  proof: core/web/ui/e2e/move.e2e.ts: 'a roadmap warning of a change not queued stays until dismissed or its milestone is queued', 'a milestone queued from the ticket panel ends its roadmap warning'; features/edit-ticket/model/notices.test.ts: 'a roadmap warning, under the empty id, stays apart from the tickets of its repo'
+  proof: e2e: 'a roadmap warning of a change not queued stays until dismissed or its milestone is queued' (Save without changes keeps it); TestWebMilestoneAnswerNamesWhatWasQueued
 - [x] A failed-push notice behaves as before and the not-queued text shows once
   proof: core/web/ui/e2e/move.e2e.ts: 'a push failure beside a change not queued is told once each'
 - [x] the warning belongs to its repo: it is still there after going to the board and back or to another repo and back, also when the answer came after the switch, and never shows on another repo; browser test
   proof: core/web/ui/e2e/move.e2e.ts: 'a roadmap warning belongs to its repo'
 - [x] of two overlapping writes of one milestone the one sent last decides: a late answer of the older one neither clears nor restores the warning; browser test
-  proof: core/web/ui/e2e/move.e2e.ts: 'a late answer of an older write does not clear a newer warning', '... does not restore a newer warning' (both fail without the send number)
+  proof: e2e: 'a late answer of an older write ...', 'an older answer of the panel does not clear a newer roadmap warning'; notices.test.ts: 'the roadmap and the panel write one milestone: one order for both, per repo'
 - [x] npm test and npm run e2e green; dist rebuilt; release note line added
-  proof: npm test 472/472, e2e 109/109 Chromium and Firefox; dist rebuilt; core/release/notes/63W0N2.md
+  proof: npm test 476/476, e2e 116/116 Chromium and Firefox, go vet, go test -race internal/cli core/web; dist rebuilt; core/release/notes/63W0N2.md
 
 ## Options
 
@@ -69,8 +77,8 @@ outcome-resolves: "Warning survives other writes, board and repo switches, and l
 - [x] e2e test "a roadmap warning belongs to its repo": hold the unqueued colour answer of a back, m.toTwo(), let it through, m.untouched(); then page.goBack() and wait for m.bubble(m.a): the warning shows. Set location.hash to the same repo key with /board, wait for section.lane, page.goBack(), wait for the bubble: still there. Never page.reload() here, which empties the store.
 - [x] e2e test "a late answer of an older write does not clear a newer warning": two Next colour on a; the route holds the clean answer of the first and answers the second with not_queued; then let the first through: the warning is still there. The other way round (first unqueued and late, second clean): no warning.
 - [x] e2e test "a milestone queued from the ticket panel ends its roadmap warning": create a ticket, unqueue a, open the ticket over the roadmap by the address (?ticket=<id>), tick milestone a under Change milestones: the roadmap warning is gone.
-- [ ] Write core/release/notes/63W0N2.md, one line: - When the web roadmap says that a milestone change "could not be queued for the remote", fix the cause it names and make the change again if it is gone after the next fetch; the warning now stays through other changes until you dismiss it or that milestone is saved and queued.
-- [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox. Commit sources, dist, tests, note and ticket file together as fix(63W0N2).
+- [x] Write core/release/notes/63W0N2.md, one line: - When the web roadmap says that a milestone change "could not be queued for the remote", fix the cause it names and make the change again if it is gone after the next fetch; the warning now stays through other changes until you dismiss it or that milestone is saved and queued.
+- [x] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox. Commit sources, dist, tests, note and ticket file together as fix(63W0N2).
 
 ## Progress
 - **2026-12-22 10:13 · Kinan** — Planning. The note on YGCASV describes the three kinds of notice on the roadmap page; this ticket adds the third.
@@ -80,3 +88,10 @@ Why the wrap inside shown.write(): it answers null when another repo is shown by
 Why the send number: two quick presses on Next colour overlap, and the slow push of the first can answer after the second. The rule is the one shown.ts has for data.
 Not covered: a page reload empties the store, as in the ticket panel. A queued roadmap write does not clear a warning in a ticket panel; there Dismiss does.
 - **2026-12-22 11:22 · Kinan** — In e2e, holdBack() lets a request through with r.continue(), which skips every other page.route on it. To hold an answer that another route rewrites, write the route with r.fallback().
+- **2026-12-22 11:48 · Kinan** — critique at 338c4c6f, round 1, must fix. (1) Definition of done 1: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:111-113 and core/web/ui/src/features/edit-ticket/model/store.svelte.ts:30 take every answer without not_queued as 'this milestone was queued'. That is not so when the write changed nothing: core/milestone/write.go:206 (editLocked) returns before saveAll and queues nothing. Goal of a not queued, warning shows, Edit a, Save with the same values: 200 without not_queued, the warning goes, the change is still only here and the next fetch overwrites it. The same with Connect or Remove sent twice. (2) Definition of done 1: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:113 files the warning under the milestone of the request, but Remove also saves the milestones behind it (write.go saveAll with succ). If only the one behind could not be queued, its warning stands under the removed one: a later write of the removed one clears it, a queued write of the right one does not. Fix for the first two: let the answer name the milestones it did queue and the one it could not. internal/cli/web_roadmap.go and the ticket milestones write can pass a recorder around w.y that notes the IDs of RecordMilestone calls (embed the Syncer, so CatchUpMilestones still runs). The store clears exactly the queued IDs and files the warning under the failed one. No change to core/refsync; core/milestone keeps recording nothing for an unchanged file (write_test.go asserts it). (3) Definition of done 4: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:5,107-113 keeps the send order in the page, while core/web/ui/src/features/edit-ticket/model/store.svelte.ts:30 clears the same warning with no order. A panel write of the milestone queued earlier and answered late clears the newer roadmap warning, and an older unqueued roadmap answer restores one a newer panel write ended. The key lacks the repo too: two checkouts of one repository have the same milestone IDs. Move the counter into the store beside queued, key it by repo and milestone, take the number for both writers when the request is sent. Tests: Go, an unchanged Edit and a Remove whose successor alone fails; browser, a Save without changes keeps the warning, and an older panel answer does not clear a newer one. Let stand: the empty ticket id as the roadmap's place in the store (queuedOf keeps it apart, tested); the send number is not a copy of shown.ts, which orders data per page and not warnings per milestone; a queued roadmap write does not end a panel's warning (planning note).
+- **2026-12-22 12:18 · Kinan** — Critique round 1 fixed. Departures from the plan, on the teamlead's order: the page's send counter (RoadmapPage module script) is gone; the edit-ticket store orders every writer's answer by send number per repo and ID (noteRecorded). A warning is cleared only for an ID the answer names as queued. internal/cli/web_late.go: msRecorder around w.y notes each RecordMilestone, so a Remove whose successor alone fails files the warning under the successor. core/refsync, core/ticket, core/milestone unchanged. Still so: a queued roadmap write does not end a panel's warning (planning note).
+- **2026-12-22 12:39 · Kinan** — critique at ab54c23f, round 2: all three findings of round 1 are fixed. The answer names the milestones queued and not queued (msRecorder), only a named one clears its warning, a successor's failure stands under the successor, and one send order per repository and ID covers panel and roadmap. No new finding. Two plan items (release note, test runs and commit) are still open although both were done; tick them before the last lane.
+- **2026-12-22 13:01 · Kinan** — hunt report: 0 findings | read whole: web_late.go, web_roadmap.go, web_write.go, push.ts, notices.ts, store.svelte.ts, write.ts, Pickers.svelte, RoadmapPage.svelte | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
+- **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
+- **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
+- **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
