@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:02:46Z
+updated-at: 2026-12-22T11:02:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-22T09:26:47Z
   proof: core/ticket/store.go hold() in Archive/Reject/Delete/Logbook; core/ticket/offboard_race_test.go TestAWriteBeforeLeavingTheBoard; core/edit/logbook_race_test.go TestLogbookChecksTheLaneAsItFiles
 - [x] A write that waited for the lock finds the ticket gone, is refused as not found (ticket.ErrNotFound, exit code of not_found) and does not write the file again; shown for archive, logbook and reject, and for a write that comes before delete
   proof: TestAWriteWhileLeavingTheBoard (archive, logbook, reject); TestAWriteBeforeLeavingTheBoard/delete; store.go hold() maps a missing file to ErrNotFound
-- [ ] 'jaira logbook --all', a lane that files on entry and a lane cap leave a ticket on the board that left the lane after the list was read; shown by a test
+- [x] 'jaira logbook --all', a lane that files on entry and a lane cap leave a ticket on the board that left the lane after the list was read; shown by a test
+  proof: core/ticket/trim_test.go TestASweepLeavesATicketThatLeftTheLane (FileLane serves logbook --all and lane on entry, TrimLane the cap)
 - [ ] 'jaira pull' of a file older than its ref does not write the ticket back beside an archive; shown by a test
 - [ ] No path takes the lock of one ticket twice: the full suites of core and internal pass without 'timed out waiting for lock'
 
