@@ -21,14 +21,14 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:58:08Z
+updated-at: 2026-12-22T08:58:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-2187518
 claimed-at: 2026-12-22T08:58:08Z
 outcome-what: "Only '#' signs followed by a space are a heading in the terminal detail view and in the checklist strip; a heading with its own text and nothing below keeps its label; bare section names still go when empty."
 outcome-why: "Lines like '#79 is the cause' or '#42 blocks this' are ordinary text and never reached the terminal."
 outcome-resolves: "DoD 7: TestBodySectionsKeepHashLines renders the hunt's four examples through renderBodySections at widths 80 and 24, and fresh tickets (LF and CRLF) render nothing. Checked: concurrency and permissions not touched (pure rendering); error paths none; input: empty, CRLF, bare '##', glued '#word', long labels."
-review-summary: "The web panel and the terminal detail view used to cut the whole Plan, Definition of Done and After done sections out of the ticket text because they draw those lists themselves, and the web panel cut all of Progress. Anything typed there was saved but invisible. Now only what is drawn elsewhere is left out: the list items, the proof shown for each, the notes, and the untouched placeholder line of a new ticket. Everything else stays under its own heading, below the lists. A section with nothing left disappears together with its plain name, so a new ticket shows no empty headings. In the terminal a long section name gets a line of its own, so the text beside it fits."
+review-summary: "internal/cli/web_panel.go:79 strips the checklists before the notes, so body text after an emptied checklist section below Progress is in no place in the web panel; call StripNotes first: DropLeadingTitle(StripChecklistSections(StripNotes(t.Body)))"
 round: 3
 back-from: review
 back-by: lane
