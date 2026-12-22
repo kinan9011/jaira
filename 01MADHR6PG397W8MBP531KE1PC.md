@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:29:42Z
+updated-at: 2026-12-22T07:29:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -51,3 +51,8 @@ claimed-at: 2026-12-22T07:25:39Z
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); one worktree feat/1ke1pc for 1KE1PC, 7QZGSR, 8HWPKK
+- **2026-12-22 07:29 · Kinan** — Decision: reread on every open of /api/events, the first included. events.go handleEvents subscribes before it flushes the first bytes, so whatever happens after onopen arrives as an event, and the reread covers whatever happened before it.
+Cost of the double read: /api/repos is answered from memory. The board is read twice only when the stream opens after the first repo list answer, which is exactly the case with the gap. If the stream opens first (connect() runs first), the board read has not begun yet and happens once.
+Rejected: reading only after onopen. It avoids every double read, but a proxy that holds the stream back would leave the page on Loading for ever; it would need a timer.
+Paused: onopen sets dirty, resume() reloads. Reconnect: same path as before.
+Tried on a scratch copy of live.ts together with the 7QZGSR and 8HWPKK changes: only the one old test named in step 1 breaks.
