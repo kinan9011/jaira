@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:00:41Z
+updated-at: 2026-12-22T13:00:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -85,3 +85,4 @@ createShown.write is used by its present contract only: null after a repo switch
 - **2026-12-22 12:25 · Kinan** — Critique round 1 fixed: a refusal is keyed by what was asked and the milestone ID (create/<name>, edit/<id>, connect/<id>, remove/<id>); the shown text is the value. Test: 'a refused change sent again after a rename ends its line'.
 - **2026-12-22 12:39 · Kinan** — critique at ab54c23f, round 2: the finding of round 1 is fixed. A refusal is keyed by action and milestone ID, its text is only the value, and the browser test renames in between. No new finding.
 - **2026-12-22 13:00 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:119-129 - class: a refusal line is cleared only when the same ask is sent, not when a later send of it succeeds; example: save milestone edit (slow push), close the dialog, save it again with a corrected name before the first answer: the first refusal arrives after the second send, and 'Edit X failed' stays on the page although the second one landed. Narrow timing, not a blocker. read.
+- **2026-12-22 13:00 · Kinan** — hunt report: 1 finding (1 change, not a blocker), note on YGCASV | read whole: RoadmapPage.svelte | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
