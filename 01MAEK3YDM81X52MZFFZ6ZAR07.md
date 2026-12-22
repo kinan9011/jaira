@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T14:49:03Z
+updated-at: 2026-12-22T14:51:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:43Z
@@ -37,6 +37,14 @@ claimed-at: 2026-12-22T14:42:43Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Failing test core/lane/folder_name_test.go TestLanesAreReadFromTheirOwnFolderWhateverItsNameIs: folders 'x[1]' beside 'x1', 'x*' and 'x?' beside 'xa' (skip * and ? on Windows), each with another lane; Load, ProjectLanesActive, LoadBoard, Shared and Installable (JAIRA home in such a folder) see only their own files. Build it like TestRemoveReadsItsOwnFolderWhateverItsNameIs in remove_test.go
+- [ ] core/lane/order.go: cut func laneFilePaths(dir string) ([]string, error) out of laneFiles: os.ReadDir, no folders, names ending .md, full paths; a missing folder is no error. laneFiles calls it
+- [ ] Replace every filepath.Glob in core/lane outside tests: lane.go ProjectLanesActive and readLaneDir, order.go Installable, boards.go hasLaneFiles. They ignore the error, as they do today
+- [ ] core/lane/share.go Shared: os.ReadDir on the shared folder, laneFilePaths on each entry; do not filter entries with IsDir (a linked folder works today) and ignore an entry that is no folder. Keep the sort over the full paths so the order stays. Return the ReadDir error unless the folder is missing
+- [ ] grep filepath.Glob core/lane: only tests are left
+- [ ] core/release/notes/6ZAR07.md, in the same commit: '- Expect the board to show its own lanes in a folder with [ ] * or ? in its name; until now jaira read the lanes of a neighbouring folder or none.'
+- [ ] gofmt, go vet, go test ./core/lane ./internal/cli in the container
 
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
