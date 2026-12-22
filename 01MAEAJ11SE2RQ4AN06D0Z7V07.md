@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:14:40Z
+updated-at: 2026-12-22T10:14:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -56,4 +56,9 @@ claimed-at: 2026-12-22T10:07:43Z
 - [ ] npm test; npm run build (dist); npm run e2e in Chromium and Firefox; commit fix(0Z7V07).
 
 ## Progress
-
+- **2026-12-22 10:14 · Kinan** — Planned. Two parts: the lanes come from createShown (the rule CF12T1 and 7JB5TH use), the rest of the screen is reset on a switch and guarded by a counter, visit.
+Why a counter and not a compare of repo names: one, two, one again has the same name, but the answer belongs to the earlier visit and would close a question asked since.
+Why not {#key repo}: a fresh editor would drop the late answer and could keep showing the order it read before that write landed. It also would not stop openEdit(), whose reveal() finds #lane-file by id in the whole page.
+busy must be reset on the switch, or a stalled request of repo one locks repo two's buttons.
+Unit tests: shown.test.ts already covers the data rule; the new code is wiring in a component, so it is proven in the browser.
+Left as it is, not part of this ticket: Close pressed while a save is out opens the file again when the answer lands.
