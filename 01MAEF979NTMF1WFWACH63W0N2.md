@@ -1,7 +1,7 @@
 ---
 id: 01MAEF979NTMF1WFWACH63W0N2
 title: "Web roadmap: a 'could not be queued' warning disappears at the next write"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:48:14Z
+updated-at: 2026-12-22T11:48:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -33,6 +33,10 @@ review-summary: |-
   (1) core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:111-113 and core/web/ui/src/features/edit-ticket/model/store.svelte.ts:30 take every answer without not_queued as 'this milestone was queued'. That is not so when the write changed nothing: core/milestone/write.go:206 (editLocked) returns before saveAll and queues nothing. Goal of a not queued, warning shows, Edit a, Save with the same values: 200 without not_queued, the warning goes, the change is still only here and the next fetch overwrites it. The same with Connect or Remove sent twice.
   (2) core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:113 files the warning under the milestone of the request, but Remove also saves the milestones behind it (write.go saveAll with succ). If only the one behind could not be queued, its warning stands under the removed one: a later write of the removed one clears it, a queued write of the right one does not. Fix for the first two: let the answer name the milestones it did queue and the one it could not. internal/cli/web_roadmap.go and the ticket milestones write can pass a recorder around w.y that notes the IDs of RecordMilestone calls (embed the Syncer, so CatchUpMilestones still runs). The store clears exactly the queued IDs and files the warning under the failed one. No change to core/refsync; core/milestone keeps recording nothing for an unchanged file (write_test.go asserts it).
   (3) core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:5,107-113 keeps the send order in the page, while core/web/ui/src/features/edit-ticket/model/store.svelte.ts:30 clears the same warning with no order. A panel write of the milestone queued earlier and answered late clears the newer roadmap warning, and an older unqueued roadmap answer restores one a newer panel write ended. The key lacks the repo too: two checkouts of one repository have the same milestone IDs. Move the counter into the store beside queued, key it by repo and milestone, take the number for both writers when the request is sent.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
