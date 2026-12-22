@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T10:58:53Z
+updated-at: 2026-12-22T11:00:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:31Z
@@ -28,6 +28,7 @@ outcome-what: A default-board save now names the version it read (hash of what i
 outcome-why: "The whole selection was saved unchecked, so it silently undid a lane or option changed elsewhere since the page was read."
 outcome-resolves: "A stale or missing version writes nothing and shows a message; ticks stay, other boxes show the disk, a second press saves both. Checked: concurrency (lock file, two repos/servers; terminal and editor take no lock), error paths (409 writes nothing, lost answer re-reads), unusual input (no version, broken or missing file), permissions (nothing new trusted from the client)."
 review-summary: none
+review-gaps: "none to cut (read at 076ea98a). Considered and left: the lanes and options lists in defaultBoardNow, because Selected also returns what is off and hashing its maps would refuse a save after a new lane that is off; LockFile, sha and ErrConflict are the existing helpers; MkdirAll before the lock is the pattern of settings.Update."
 ---
 
 # Web Settings: saving the default board undoes a change made elsewhere since the page was read
