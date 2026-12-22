@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:04:31Z
+updated-at: 2026-12-22T15:04:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-918677
 claimed-at: 2026-12-22T15:00:58Z
@@ -48,7 +48,7 @@ claimed-at: 2026-12-22T15:00:58Z
 - [x] Needs ShownAddress and CleanError from BGP5QW (core/selfupdate/address.go); do that ticket first
 - [x] core/selfupdate/selfupdate.go Overridden and core/market/market.go Overridden: print name + '=' + ShownAddress(v) instead of the raw value. That covers both warnings in internal/cli/self.go, both notes in internal/cli/market.go and the 'override' key of lanes market --json and adopt --json
 - [x] core/market/market.go fetch: the line '%s: HTTP %d' prints the raw address on every status but 200 and 404, so a wrong password (401) shows the password. Use selfupdate.ShownAddress(url)
-- [ ] Grep core/selfupdate, core/market, internal/cli/self.go and internal/cli/market.go for every other place that formats an address or the environment value; each goes through ShownAddress or CleanError
+- [x] Grep core/selfupdate, core/market, internal/cli/self.go and internal/cli/market.go for every other place that formats an address or the environment value; each goes through ShownAddress or CleanError
 - [ ] core/selfupdate/override_test.go: TestReleaseHostOverrideHonoursHTTPSAndLoopback gets a second column with the shown address (HTTPS:// is shown as https://, user:pw@ is gone); downloadBase() must still return the value unchanged, password included
 - [ ] core/selfupdate/override_test.go TestOverriddenHidesTheUserInfo and core/market/market_test.go TestMarketOverriddenHidesTheUserInfo and TestMarketStatusErrorHidesTheUserInfo (401)
 - [ ] internal/cli/override_warning_test.go (file of 635M0M): TestOverrideWarningsHideThePassword, one case per variable: self upgrade --check and a real self upgrade with JAIRA_RELEASE_API and with JAIRA_RELEASE_DOWNLOADS, lanes market, adopt and both with --json with JAIRA_MARKET_API. Server: httptest.NewTLSServer, address https://user:geheim@127.0.0.1:port; set http.DefaultTransport to srv.Client().Transport and restore it. Check stdout and stderr together
