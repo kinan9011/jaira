@@ -20,21 +20,29 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:52:40Z
+updated-at: 2026-12-22T15:52:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:40Z
 outcome-what: "New core/selfupdate/address.go (trusted, ShownAddress, CheckStep, NewHTTPClient, CleanError), used by both the release and the market client; market download_url checked too; release note."
 outcome-why: "net/http follows a redirect from https to plain http, and its errors print passwords and user names."
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
-review-summary: "none. Every request of the market client (listing, download_url, Fetch) passes CheckStep in core/market/market.go fetch, a loopback override included. At 56b8a2f7 TestListSkipsAPlainHTTPDownloadAddress proves the check: it asks for two refusals by text and fails without CheckStep. Smaller, no send-back: 'lanes market adopt' drops List's warnings (older), so a lane refused for a plain http download_url reads as 'no lane'; scripts/install.sh uses curl -L without --proto-redir, GitHub only, outside this ticket."
-review-gaps: "none for 56b8a2f7, no edit. Still left: the two fetch functions of core/market and core/selfupdate (headers, size limit and status text differ, older than this ticket); apiBase is parsed again for each file, no cost beside a network request."
+review-summary: "Both download clients (jaira self upgrade and jaira lanes market) now share one HTTP client that checks every redirect: https may only lead to https, plain http only from one address on this machine to another, at most ten hops. The lane market also checks every download address in the listing before it asks for it, because such an address is no redirect. Error texts are rebuilt with scheme, host and path only. Plain http from a remote host cannot get through in either client: each request goes through these checks or starts from an address already checked. Hiding the user part has one hole, see the gaps."
+review-gaps: |-
+  blocker: DoD 4 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown.
+  note: elsewhere: scripts/install.sh:20 and :33 use curl -L without --proto-redir =https, so a first install still follows https to plain http, there before this branch; filed as its own ticket
 round: 3
 back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-6 verified, named tests run; real binary against local TLS/HTTP servers: https->https works, down/hop-down/down-up/remote/bad Location/loop refused with 0 hits on the http server, loopback override works, http download_url skipped, refused upgrade leaves the binary untouched; browser tests not run; writes nothing concurrently"
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
+review-verdict: "send-back: DoD 4 - in a released build an error of jaira lanes market shows the user name and part of the password when the user part of JAIRA_MARKET_API holds a ?"
+review-round: 3
+review-check: "Nothing needs a person. The refusals need a test server with its own certificate: go test ./core/selfupdate ./core/market -run 'TestRedirectSteps|TestRedirectLimitIsTen|TestList|TestFetch|TestCleanError' covers them. After the fix, the new test for a released build covers the open point."
+review-verdict-gaps: |-
+  blocker: DoD 4 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown.
+  note: elsewhere: scripts/install.sh:20 and :33 use curl -L without --proto-redir =https, so a first install still follows https to plain http, there before this branch; filed as its own ticket
 ---
 
 # Self upgrade follows a redirect from https to plain http
