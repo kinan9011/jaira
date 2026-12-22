@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:41:52Z
+updated-at: 2026-12-22T15:41:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -69,3 +69,10 @@ It can: recordOnly prints Name and Err of the one *RecordError it finds. If Err 
 Cost: --json on stderr stays one line whose milestone is the removed one; the others stand in error as text. A small terminal window may cut a very long message at its end.
 Still true from the first note: the web page already names every one and gets only a test; Migrate and publishUnsent keep the first failure and are left.
 - **2026-12-22 15:40 · Kinan** — Old code fails the core and command tests (only the first name); the web test passes there too, the page already named all three. DoD 2 and plan step 6 wait for the full suite, run after the coordinator merges the base. Migrate and refsync's milestone catch-up still report only the first of several: older, not this ticket, loses no data beyond what the next fetch already warns of here.
+- **2026-12-22 15:41 · Kinan** — critique: nothing to change in bf2b0fd2. Checked:
+- readers of the error: the command text (Warning), its --json (milestone holds the first name, error the others), recordOnly in internal/tui/layer.go (Name and Err, in a message that wraps) and the web page (one text per milestone from lateRecorder, the joined error is dropped by msDone) all name every milestone. No edit in internal/tui.
+- no typed nil: saveAll and EditAll return a plain nil when recErr is nil. No shared error is changed: saveAndRecord makes a new RecordError per milestone, also() changes only the first one of that write.
+- a failed save returns at once in both loops, before the record error.
+- three milestones with one cause: the cause is repeated behind each name. Long, but clear, and right when the causes differ.
+- old write.go under the new tests: the core and command tests fail, the web test passes, as the note of 15:40 says.
+Definition of done 2 is still open: full suite with -race on the merged state.
