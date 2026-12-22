@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:16:40Z
+updated-at: 2026-12-22T16:16:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:01:46Z
@@ -130,3 +130,4 @@ Left alone, older than this commit: when the misread host itself answers https w
 - **2026-12-22 16:01 · Kinan** — critique at 954bdd99: no finding. The finding of 15:59 is carried out as written, with its test. Probe repeated on a clean archive of 954bdd99: 838656 runs, no user name or password shown except after a followed relative redirect, which stays as judged at 15:59. core/market and core/selfupdate green, gofmt clean.
 - **2026-12-22 16:01 · Kinan** — optimize at 954bdd99: no edit; what was left and why is in review-gaps.
 - **2026-12-22 16:16 · Kinan** — bughunt: change: core/market/market.go:70-73 - class: a JAIRA_MARKET_API query holding @ or %40 is only appended to, so a ref= it already carries stays in front of the pinned one and a server reading the first ref serves that one (before, q.Set replaced it); example: '?ref=main&who=a%40b' on a released build asks ref=main first. Override users only, not a blocker. Also applies to NWV399 (same lines). read
+- **2026-12-22 16:16 · Kinan** — hunt report: 1 finding (1 change, not a blocker), noted on BGP5QW | read as diff since 70c52da2: core/market, core/selfupdate; read whole: none | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
