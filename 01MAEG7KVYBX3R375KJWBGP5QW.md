@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:40:18Z
+updated-at: 2026-12-22T15:43:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:18Z
@@ -96,3 +96,4 @@ Run with golang:1.27 on a copy: vet of core/market and core/selfupdate, tests of
 - **2026-12-22 15:17 · Kinan** — dispatcher: open small point for the next code round: TestListSkipsAPlainHTTPDownloadAddress in core/market/market_test.go stays green without the address check, so it proves nothing for definition-of-done item 3. Make it fail without CheckStep (a server that would answer, and a look at the warning text).
 - **2026-12-22 15:25 · Kinan** — teamlead 2026-12-22, load rule until further notice: one heavy job per branch at a time (full Go suite, -race, or a full e2e run in one browser), full Go suites with -p 2. Focused tests may run beside it. No test is dropped. A timeout or red test from this period counts only after it was repeated alone; no raised timeout, no code change because of it.
 - **2026-12-22 15:33 · Kinan** — critique at 56b8a2f7 (test only): no finding. The open point of 15:17 is closed: with CheckStep switched off in a copy the test fails with 'refused 0 addresses', with it core/market is green (golang:1.27, vet and gofmt clean).
+- **2026-12-22 15:43 · Kinan** — hunt report: 0 findings; checked concurrency, error paths, input, permissions | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: a real GitHub request, an HTTP proxy, Windows; go test of core/selfupdate and core/market passed
