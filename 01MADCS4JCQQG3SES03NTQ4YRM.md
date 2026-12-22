@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:49:05Z
+updated-at: 2026-12-22T08:54:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-2040320
 claimed-at: 2026-12-22T08:49:05Z
@@ -70,7 +70,8 @@ back-count: 1
   proof: TestWebReportsAMilestoneThatCouldNotBeQueued: rows add, remove, create (id set), edit, connect, colour, unplace
 - [x] Unchanged: a refused write (400, 404, 409) keeps its status and error, a write that is queued has no push_error, a push that fails as well shows both texts, and two writes at once never get each other's push_error
   proof: TestNotQueuedWritesAnswerWithPushError (core/web/roadmap_test.go, also -race): refusal 409, queued no push_error, both texts joined, 40 concurrent requests; 404/409 rows in TestWebReportsAMilestoneThatCouldNotBeQueued
-- [ ] Ticket panel: a 'could not be queued' warning stays through other successful writes and through a second failed one, until the person dismisses it or a write of the same milestone on that ticket goes through; a failed-push notice is cleared as before; tested in notices.test.ts
+- [x] Ticket panel: a 'could not be queued' warning stays through other successful writes and through a second failed one, until the person dismisses it or a write of the same milestone on that ticket goes through; a failed-push notice is cleared as before; tested in notices.test.ts
+  proof: notices.test.ts 'a not-queued warning outlives other writes'; e2e 'stays in the panel until dismissed' (chromium, firefox)
 
 ## Options
 
