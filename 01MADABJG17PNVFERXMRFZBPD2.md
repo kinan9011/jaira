@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:30:58Z
+updated-at: 2026-12-22T09:31:00Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2939201
@@ -47,7 +47,7 @@ claimed-at: 2026-12-22T09:23:32Z
 - [x] core/edit/file.go, Delete: end the refusal at 'delete or repair those first' and drop 'or pass --force'. The web shows this text unchanged today, so this corrects the web without touching web_write.go
 - [x] internal/cli/delete.go: when the refusal's Reason is 'referenced', add ', or pass --force' to its message, so the command reads as before. Extend TestDeleteRefusesAReferencedTicket to look for it
 - [x] release note core/release/notes/FZBPD2.md, one line: remove the link first when the terminal board refuses to delete a ticket that others point at
-- [ ] gofmt, vet, go test -race ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
+- [x] gofmt, vet, go test -race ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
 - **2026-12-22 09:11 · Kinan** — force=true in edit.Delete does two things: it skips the reference check and it skips asking for the handle. The board asks for the handle itself, so only the second was wanted. force=false with an ask function that hands over the typed text keeps the one question and brings the reference check back.
