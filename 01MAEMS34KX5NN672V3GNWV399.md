@@ -1,7 +1,7 @@
 ---
 id: 01MAEMS34KX5NN672V3GNWV399
 title: Release override warning prints the password in the address
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:59:52Z
+updated-at: 2026-12-22T15:59:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-4089562
 claimed-at: 2026-12-22T15:59:48Z
@@ -41,8 +41,8 @@ review-verdict-gaps: |-
   blocker: DoD 2 and 3 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown. Same cause and same fix as BGP5QW, one commit closes both.
   note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
   note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
-round: 2
-back-from: review
+round: 3
+back-from: critique
 back-by: lane
 back-count: 1
 ---
