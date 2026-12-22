@@ -137,8 +137,7 @@ func (w *webSource) Board(name, q string) (*web.Board, error) {
 		b.Board = lane.DefaultBoardName
 	}
 	for _, l := range set.Columns(statuses) {
-		wl := webLane(l)
-		b.Lanes = append(b.Lanes, wl)
+		b.Lanes = append(b.Lanes, webLane(l))
 		b.Tickets[l.ID] = []map[string]any{}
 	}
 	ix := link.Build(w.s, set, all)
