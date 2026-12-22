@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:32:34Z
+updated-at: 2026-12-22T11:32:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1884202
 claimed-at: 2026-12-22T11:32:34Z
@@ -136,3 +136,4 @@ BLOCKER, new with this commit, breaks definition of done 6 ('better held than pu
 Run: the clone has the ticket file with a hand edit and no ref yet (a clone before its first fetch). A teammate changed the context in the same second. 'set goal' has asked for the ref, the background fetch brings it, the write goes on: 'sent', and the teammate's context is gone from the remote. 5 of 5 on 0d825d58. On 2f7672f0 the same case is refused and merged, because the condition there was sha != "".
 Smallest fix, tried: after refTicket, exists = exists || sha != "". The case is green with it, and so are the other tests of core/refsync and core/gitref. Add the case as a test; the probe is TestProbeRefArrivesBetweenReads in ~/.cache/jaira-go/crit.x8sd/r2/core/refsync/zz_probe_test.go (hold the first git call that names the ref, fetch, release).
 Holds: other updated-by, unreadable history, unreadable ref, changed and removed updated-at each end in 'was not sent: the ticket was taken off the board; your file is unchanged' (red on 2f7672f0). A ticket that never had a ref is still sent, also with a hand edit. Three plain hand edits in a row go out without a merge. NoBase itself never reaches a push. Archiving such a ticket: held while the ref exists, not sent once it is removed. Both fraction assertions are red with FormatTime put back.
+- **2026-12-22 11:32 · Kinan** — Round 3: CheckFresh takes existence and content from one rev-parse (ReadAt of that commit), so a fetch in between can only lead to a refused push; the second, later look for builtOn stays. TestARefArrivingDuringAWriteIsNotOverwritten red on 0d825d58.
