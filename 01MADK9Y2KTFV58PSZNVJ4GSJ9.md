@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:20:50Z
+updated-at: 2026-12-22T12:23:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -31,7 +31,7 @@ question: ""
 outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by; an unknown base is refused without a push, and a delete over such an entry keeps its own lease; the merge compares which copy is newer by whole second."
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
 outcome-resolves: "DoD 1-10, proofs on each item. Delete after a write of unknown base: core/refsync/nobase_test.go. gofmt, go vet, go test -race ./... green on 927015b7."
-review-summary: "none"
+review-summary: "round after the hunt (968fdc49): the delete itself is right, it leases the ref as last seen. One blocker: a write queued on top of that delete inherits its lease, so a file of unknown base goes over a teammate's fetched change (core/outbox/outbox.go queueKind, core/refsync/refsync.go CheckFresh). Two-condition fix in the note."
 round: 4
 back-from: testing
 back-by: lane
