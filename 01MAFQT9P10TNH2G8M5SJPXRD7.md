@@ -1,7 +1,7 @@
 ---
 id: 01MAFQT9P10TNH2G8M5SJPXRD7
 title: "Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,13 +26,13 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:59:48Z
+updated-at: 2026-12-22T20:59:51.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
-outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-notices.mjs, packed it into every release archive, checked it in CI; corrected the Kanzo rule in the web board spec; credited Kanzo in the README"
-outcome-why: "Release downloads carried 28 libraries without the licence texts MIT, BSD and Apache-2.0 require, and the spec suggested a clean-room build that did not happen"
-outcome-resolves: "The list is read from the real builds, so it covers every linked module and bundled library; the snapshot shows it in all six archives; --check fails with any entry removed; spec and README say what the definition of done asks. Checked: a missing file, CRLF, a missing licence or copyright line stop with an error; concurrency and permissions do not apply"
+outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-notices.mjs, packed it into every release archive, checked it in CI; switched off Vite's modulepreload polyfill and rebuilt dist; corrected the Kanzo rule in the web board spec; credited Kanzo in the README"
+outcome-why: "Release downloads carried 28 libraries without the licence texts MIT, BSD and Apache-2.0 require, plus Vite's polyfill, which Vite's own list does not report; the spec suggested a clean-room build that did not happen"
+outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; spec and README say what the definition of done asks"
 executed-by: opus
 review-summary: none
 review-gaps: "none: no duplicate in the repository (scripts/shipped-history.sh has the same --write/--check shape for another list), nothing unused. Left alone: the platform list is typed in scripts/third-party-notices.mjs beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
