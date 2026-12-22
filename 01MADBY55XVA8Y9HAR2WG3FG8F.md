@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T09:26:53Z
+updated-at: 2026-12-22T09:28:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2652354
 claimed-at: 2026-12-22T09:14:46Z
@@ -136,3 +136,4 @@ Let stand: a hand-edited note that holds a line such as '#plan' and then a check
 - **2026-12-22 09:26 · Kinan** — bughunt: pre-existing: core/ticket/checklist.go:616-619 - class: any line starting '#' ends or starts a checklist section, unlike HeadingText; also the first pass of StripChecklistSections (core/ticket/bodyview.go:74-77) follows the same rule; example: an unticked Done-when item below a hand-typed '#79 ...' line is not counted, so the terminal gate can pass with it open; blame: older than the ticket's commits; ran: scratch go test (2 boxes, 1 parsed)
 - **2026-12-22 09:26 · Kinan** — hunt report: 2 findings (1 change not a blocker, 1 pre-existing), notes on G3FG8F | follow-up hunt, diff 84beab9c..87684229 only, with body.go, bodyview.go and the TUI section renderer around it | not run: the go test suites and e2e
 - **2026-12-22 09:26 · Kinan** — bughunt: done at 87684229 - 2 findings (1 change, 1 pre-existing) in 8 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/G3FG8F.md core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go internal/cli/web_panel.go internal/cli/web_panel_test.go internal/tui/checklist_test.go internal/tui/view.go
+- **2026-12-22 09:28 · Kinan** — hunt correction: both findings above name core/ticket/checklist.go:616-619; the file is core/ticket/schema.go:616-619 (checklistUnder at 610). git blame: 0bcb3e803 and 1ac96d71f, neither names G3FG8F, so the pre-existing mark holds
