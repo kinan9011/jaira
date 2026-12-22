@@ -163,6 +163,9 @@
     stage = 'form';
   }
 
+  // The [+] that opened the dialog can be gone by now, and the focus with it.
+  const focusNew = () => void tick().then(() => graph?.focusTarget(sel));
+
   async function submit(f: MilestoneFields) {
     const { mode, id, initial } = form;
     const sent = mode === 'create' ? { ...f, after: plus.after } : f;
@@ -181,6 +184,7 @@
     const made = mode === 'create' ? w.id : id;
     if (byId[made]?.placed) sel = { kind: 'bubble', id: made };
     close();
+    if (mode === 'create') focusNew();
   }
 
   async function pick(id: string) {
@@ -189,6 +193,7 @@
       if (!(await dialogWrite(`connect/${id}/${JSON.stringify(plus.after)}`, what, () => connectMilestone(repo, id, plus.after)))) return;
       sel = { kind: 'bubble', id };
       close();
+      focusNew();
     } catch (e) {
       dialogError = message(e);
     }
@@ -222,13 +227,15 @@
     stage = 'remove';
   };
 
-  // What e, c and x act on: the row or the bubble with the focus, else (focus in
-  // the drawer, or nowhere) the open milestone, else the selected bubble.
+  // What e, c and x act on: the row with the focus, the open milestone from its
+  // drawer, else the selected bubble. With the focus nowhere an open milestone
+  // the graph cannot highlight goes before the bubble.
   function acted(e: KeyboardEvent): Milestone | undefined {
     const at = e.target instanceof Element ? e.target : null;
     const row = at?.closest('[data-unplaced]')?.getAttribute('data-unplaced');
     if (row) return byId[row];
-    return at?.closest('svg') ? selected : (open ?? selected);
+    if (at?.closest('aside.detail')) return open;
+    return open && !open.placed && !at?.closest('svg') ? open : selected;
   }
 
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };

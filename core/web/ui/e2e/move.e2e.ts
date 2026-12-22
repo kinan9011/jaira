@@ -2803,7 +2803,7 @@ test('c, e and x act on the unplaced milestone picked in the list, not on the on
   jaira('milestone', 'set', late, '--after', '');
   await lateRow.waitFor({ state: 'detached' });
   await page.locator('aside.detail').getByText('A swimlane of its own').waitFor();
-  await changes(late, () => page.keyboard.press('c')); // still the open one
+  await changes(m.a, () => page.keyboard.press('c')); // the one highlighted in the graph
   await page.keyboard.press('Escape');
   const was = colours();
   await page.keyboard.press('c');
@@ -2816,5 +2816,28 @@ test('c, e and x act on the unplaced milestone picked in the list, not on the on
   assert.equal(await goalForm.inputValue(), m.a);
   await page.keyboard.press('Escape');
 });
+
+for (const start of ['a placed', 'an unplaced']) {
+  test(`with ${start} milestone open, c after a [+] acts on the milestone just made`, async () => {
+    const m = await roadmaps();
+    const [loose, fresh] = [`open${round}`, `fresh${round}`];
+    jaira('milestone', 'create', loose);
+    const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
+    if (start === 'a placed') await m.bubble(m.a).press('Enter');
+    else await page.getByRole('button', { name: new RegExp(`^${loose} `) }).click();
+    await page.locator('aside.detail').waitFor();
+    await m.bubble(m.a).focus();
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('n');
+    await page.getByLabel('Name', { exact: true }).fill(fresh);
+    await press('Create');
+    await m.bubble(fresh).waitFor();
+    await until(async () => (await modal().count()) === 0, 'the form stayed');
+    const was = colours();
+    await page.keyboard.press('c');
+    await until(() => colours()[fresh] !== was[fresh], 'c left the new milestone alone');
+    assert.deepEqual({ ...colours(), [fresh]: 0 }, { ...was, [fresh]: 0 });
+  });
+}
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));
