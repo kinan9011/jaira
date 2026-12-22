@@ -1,7 +1,7 @@
 ---
 id: 01MAEPJKA1R1W9S1XMS1739NXS
 title: "Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,14 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
-commits: []
+commits:
+  - 71372cadfbf5c1ef2a4badbd3ea65273578a793c
+  - 5950043659d483b14161f93d329afd18d8616e9d
+  - 34333462abeb9a8500f2dbe09200176965b75cae
+  - ece190972ae2028d4b8914e8c7d2c1f4457471b0
+  - 1b018ff3b8ee606c59f942b1a0a90efff0a2157e
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:35:11Z
+updated-at: 2026-12-22T16:35:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
