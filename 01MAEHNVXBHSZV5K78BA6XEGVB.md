@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:49:50Z
+updated-at: 2026-12-22T15:50:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -131,3 +131,4 @@ Limits as in round 1.
 1. Fix. A glued heading with TWO or more signs counts when the whole rest is a section name (BareSectionName: '##Options', '##Plan', '##Steps', '##Progress'), one sign stays text ('#plan' is a tag line). Inside HeadingText, no second rule. '##Open questions' names no section: its boxes count in the section above, which the acceptance rule accepts.
 2. Partly. '- [ ] ```' is no fence in markdown, the text behind a checkbox is a plain paragraph: take the checkbox part out of listMarker in core/ticket/sections.go, then the example with jaira dod --add no longer opens a fence. A list marker without a checkbox stays. What is left, two stray fence signs that pair over other sections, counts boxes too many and hides none: the acceptance rule prefers that, so do not let more headings count inside a fence.
 Tests: rows for '##Options', '##Plan', '##Progress', '#plan' and the checkbox line with a fence sign, with a note below that holds one.
+- **2026-12-22 15:50 · Kinan** — dispatcher, correction to my decision above, point 2: testing showed that a pair of fence signs can also HIDE work: under '## Notes' a swallowed '## Plan' drops its open step and the move to done succeeds. So: inside a fence a heading counts when it names a gate section (as now) or is a bare Plan name at level one or two. Boxes below a '## Plan' comment in a fence then land in Plan, whose open steps the gate refuses too, so nothing gets past. '## Options' inside a fence stays text: opening it would take boxes out of the gate. Point 1 and the checkbox part of point 2 stand. Test over the class on the gate itself: with '##Plan' and with a fenced-over '## Plan' below '## Notes' the move to done is refused.
