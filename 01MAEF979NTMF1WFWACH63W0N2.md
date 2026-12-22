@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T10:13:47Z
+updated-at: 2026-12-22T11:21:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -47,7 +47,7 @@ claimed-at: 2026-12-22T10:07:56Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Start after YGCASV is committed: both change the notice area of core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte. entities/milestone/model/types.ts, Written: add `not_queued?: string` and extend the comment: push_error holds that text too, in front of a push failure.
+- [x] Start after YGCASV is committed: both change the notice area of core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte. entities/milestone/model/types.ts, Written: add `not_queued?: string` and extend the comment: push_error holds that text too, in front of a push failure.
 - [ ] features/edit-ticket/model/store.svelte.ts: add `export const noteUnqueued = (repo: string, milestone: string, message?: string) => noteQueue(queued, repo, "", milestone, message)` with the comment "a write of the milestone itself (roadmap page) has no ticket: it stands under the empty id". notices.ts keeps its code; say in the comments of noteQueue and queuedOf that the id is empty for the roadmap page.
 - [ ] store.svelte.ts, sent(): when milestone is set and t.not_queued is empty, also call noteUnqueued(repo, milestone): a queued write from the ticket panel sends the whole milestone file, so it ends the roadmap warning too. An unqueued panel write leaves the roadmap warning alone.
 - [ ] features/edit-ticket/index.ts: export noteUnqueued from the store and pushFailure from ./model/notices. The page imports noteUnqueued, unqueuedOf, dismissUnqueued and pushFailure from @/features/edit-ticket; pages may import features, so nothing moves to shared.
