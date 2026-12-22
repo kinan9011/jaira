@@ -22,7 +22,7 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T10:46:30Z
-updated-at: 2026-12-22T11:29:15Z
+updated-at: 2026-12-22T11:29:16Z
 updated-by: Kinan
 ---
 
@@ -43,4 +43,6 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 11:29 · Kinan** — From critique round 2 of J4GSJ9: commit 663c4423 on feat/j4gsj9 covers every case in this definition of done (changed updated-at, removed updated-at, other updated-by, never had a ref); tests in core/refsync/goneref_test.go. One repair on that commit is still open, see J4GSJ9.
+What is left, seen on 2f7672f0 and on 0d825d58: once the clone has fetched the removal, nothing says the ticket ever had a ref. The next write of the file, hand edited or not, is sent and puts the ticket back on the remote without a word. That is also so for the write after the one refused with 'was not sent: the ticket was taken off the board'.
+To decide: is that second write a wish to bring the ticket back, or must it be refused too? If it is a wish, close this ticket with J4GSJ9.
