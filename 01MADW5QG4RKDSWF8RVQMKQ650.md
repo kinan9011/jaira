@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T15:04:29Z
+updated-at: 2026-12-22T15:04:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:08Z
@@ -33,7 +33,13 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Tests only. behind_test.go: the two pull tests share pullWhileHeld; offboard_race_test.go: one-shot hook as an atomic flag, filed as a bool, the extra write operation without copying a row. Left: the three small recorders in ticket and edit tests, each does another thing in another package; the after-done check in both edit.Logbook and Store.Logbook, sweeps reach only the second; the lookup by id after the wait in hold. Mutants for early unlock, prefix lookup, no second lookup and pull without lock go red."
+review-gaps: |-
+  note: limit: a write that loses against archive, logbook, reject or delete is refused with exit 5 (not found). The person has to restore the ticket and run it again; after a delete the ticket is gone
+  note: limit: logbook --all may still write the commit list onto a ticket that just left the lane; the ticket itself stays on the board
+  note: elsewhere: 83CTAD - release, restore and putting a ticket on its ref still move the file without the lock
+  note: elsewhere: A5N81Q - commits written onto a ticket in the moment before it is filed can be missing in the archive
+  note: elsewhere: XB6RBA - a ticket file renamed by hand sends its changes to a wrong place
+  note: elsewhere: E041AR - note and delete of one ticket at the same time: delete can say the ticket stays, and a later fetch removes it after all
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; 40 parallel rounds each of archive, logbook, reject, delete: one place only, 0 lock timeouts; a note behind a delete whose ref removal is unsent exits 3 'pull it first', ref then removed"
 hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 ---
