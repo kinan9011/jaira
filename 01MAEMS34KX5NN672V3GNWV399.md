@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T16:02:10Z
+updated-at: 2026-12-22T16:02:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:02:03Z
@@ -109,3 +109,4 @@ Shape, left as it is: always appending is shorter, but an override with its own 
 Left alone: a query with @ and its own ref= sends both, own value first. No secret is shown, but a mirror that takes the first value serves that ref and not the release tag. A normal query is unchanged: sorted, re-encoded, ref= set to the release tag, address shown.
 Left alone, older than this commit: when the misread host itself answers https with a valid certificate for that name and sends a relative redirect, the next address is https://us3r:12/rel without the @, and a later error shows it, in every build and for all three variables. It needs a server that proves the user name as its host name.
 - **2026-12-22 16:02 · Kinan** — critique at 954bdd99: no finding. The finding of 15:59 is carried out as written, with its test. Probe repeated on a clean archive of 954bdd99: 838656 runs, no user name or password shown except after a followed relative redirect, which stays as judged at 15:59. core/market and core/selfupdate green, gofmt clean.
+- **2026-12-22 16:02 · Kinan** — optimize at 954bdd99: no edit; what was left and why is in review-gaps.
