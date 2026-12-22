@@ -1,7 +1,7 @@
 ---
 id: 01MADC3SHJ0B1N4MXPQRHFZQ85
 title: sync-tasks and move --executed-by still store line breaks that split a row in jaira list
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,10 +22,13 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:45:47Z
+updated-at: 2026-12-22T09:45:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3112741
 claimed-at: 2026-12-22T09:32:14Z
+outcome-what: "sync-tasks, move's executed-by and commits, dod --option, claim --session and checkpoint --focus and --session now store one line."
+outcome-why: "A line break split one row in two, and in dod --option it added a second item that was already ticked."
+outcome-resolves: "Tests with LF, CRLF, a lone CR, a trailing break and control characters; each failed before the change."
 ---
 
 # sync-tasks and move --executed-by still store line breaks that split a row in jaira list
