@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:50:38Z
+updated-at: 2026-12-22T07:50:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-4123504
 claimed-at: 2026-12-22T07:42:00Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-22T07:42:00Z
   proof: TestStripChecklistSectionsKeepsProse; TestWebPanelKeepsTypedProse
 - [x] Notes and checklist items still show once each; a Go test covers each case; the terminal detail view is checked for the same loss
   proof: TestWebPanelKeepsTypedProse (notes and items once); TestDetailKeepsChecklistProse (terminal detail view)
-- [ ] A fresh ticket's panel shows no template placeholder, no empty section and no bare heading, also with CRLF line endings and after steps were added under the placeholder
+- [x] A fresh ticket's panel shows no template placeholder, no empty section and no bare heading, also with CRLF line endings and after steps were added under the placeholder
+  proof: TestStripChecklistSectionsKeepsProse (fresh, fresh CRLF, placeholder above items, empty sections); TestStripNotesKeepsProse (empty section, CRLF); TestWebPanelKeepsTypedProse (fresh ticket)
 - [ ] Acceptance rule: showing a stray line is better than losing body text; only parsed items, their shown proof, notes and the exact template line are left out
 - [-] seen by a person: 'jaira' in a terminal, detail view of a ticket with prose under Plan: the prose stands readable below the checklists
   proof: not needed: the Go test over the rendered terminal detail view (plan item 7) proves it; the teamlead allows a person's item only where nothing else can
