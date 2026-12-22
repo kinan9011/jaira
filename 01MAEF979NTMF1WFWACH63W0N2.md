@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T12:19:15Z
+updated-at: 2026-12-22T12:19:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -52,7 +52,7 @@ back-count: 1
 - [x] of two overlapping writes of one milestone the one sent last decides: a late answer of the older one neither clears nor restores the warning; browser test
   proof: e2e: 'a late answer of an older write ...', 'an older answer of the panel does not clear a newer roadmap warning'; notices.test.ts: 'the roadmap and the panel write one milestone: one order for both, per repo'
 - [x] npm test and npm run e2e green; dist rebuilt; release note line added
-  proof: npm test 472/472, e2e 109/109 Chromium and Firefox; dist rebuilt; core/release/notes/63W0N2.md
+  proof: npm test 476/476, e2e 116/116 Chromium and Firefox, go vet, go test -race internal/cli core/web; dist rebuilt; core/release/notes/63W0N2.md
 
 ## Options
 
