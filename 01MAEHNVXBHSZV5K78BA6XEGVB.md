@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:55:46Z
+updated-at: 2026-12-22T15:55:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -56,7 +56,7 @@ hunt-verdict: "fail: bughunt done at 70c52da2, 2 change blockers (glued ##Plan/#
 - [x] Every reader and writer uses the same walk: ParseX, SetItemState, SetItemProof, SetItemText, AddItem, StripChecklistSections; the test that compares them covers every body of the table
   proof: TestCheckboxReadersAndWritersAgree; walk in core/ticket/sections.go scanSections
 - [x] The tickets of this repository give the same items and proofs before and after the change
-  proof: one-off old/new dump of .jaira tickets, logbook, archive: 349 files, 3805 items, cmp identical
+  proof: one-off old(1e2f8b84^)/new compare of .jaira tickets, logbook, archive: 370 files, 3874 items, 0 files differ
 - [x] Acceptance rule: counting one checkbox too many is better than missing one, and a Definition of Done or After done section is never lost
   proof: TestSectionsOfHeadings 'unclosed fence', 'stray fence before a fenced block', 'fence naming a gate', 'glued ...', 'title with ...'
 - [x] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
