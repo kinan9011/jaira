@@ -1,7 +1,7 @@
 ---
 id: 01MADKQMZSCQBMGDSRDJR9D7JR
 title: A write that restores an earlier state in the same second is refused although it landed
-status: backlog
+status: pre-process
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T09:27:30Z
+updated-at: 2026-12-22T09:27:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:42Z
