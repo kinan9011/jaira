@@ -22,10 +22,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:48:45Z
+updated-at: 2026-12-22T09:49:39Z
 updated-by: Kinan
-claimed-by: DZQ75T-3112741
-claimed-at: 2026-12-22T09:32:14Z
+claimed-by: DZQ75T-238051
+claimed-at: 2026-12-22T09:49:39Z
 outcome-what: "sync-tasks, move's executed-by and commits, dod --option, claim --session and checkpoint --focus and --session now store one line."
 outcome-why: "A line break split one row in two, and in dod --option it added a second item that was already ticked."
 outcome-resolves: "Tests with LF, CRLF, a lone CR, a trailing break and control characters; each failed before the change."
