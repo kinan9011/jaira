@@ -1,7 +1,7 @@
 ---
 id: 01MADBY55XVA8Y9HAR2WG3FG8F
 title: Web panel hides body text typed under Progress or inside a checklist section
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:03:56Z
+updated-at: 2026-12-22T08:03:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-605472
 claimed-at: 2026-12-22T08:03:43Z
@@ -31,6 +31,10 @@ outcome-resolves: "DoD 1-5 proven by the tests named on each item; DoD 6 stays s
 review-summary: |-
   1. core/ticket/bodyview.go:67 closeSection drops a checklist heading that has no prose under it even when the heading itself says something: '### Plan B: after the freeze' above items, or '#plan the rollout with ops' typed under Progress, vanish from the panel. Definition-of-done item 5 lists what may be left out and headings with own text are not on it. Drop the heading only when its text is exactly a section name (compare with the names in kinds, dash and underscore as space, case ignored); otherwise count it as kept.
   2. internal/tui/view.go:1013 renderBodySections pads the label to 12 columns but 'definition of done' has 18, so the first prose line now shown under it runs 2 columns past the width and the follow-up split pane cuts a word (reproduced at widths 60, 80, 100). Wrap the first line by the real label width, or put a label longer than 12 on its own line.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web panel hides body text typed under Progress or inside a checklist section
