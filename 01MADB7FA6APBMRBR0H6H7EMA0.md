@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:17:57Z
+updated-at: 2026-12-22T10:18:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -81,6 +81,14 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
 - [-] release note core/release/notes/H7EMA0.md, one line; gofmt, vet, go test -race ./internal/tui/; commit code, note and ticket file together
   proof: teamlead decision 2026-12-22: the follow-up is one write, there is no second write and no merge on a retry; replaced by the items below
+- [ ] ORDER: one worker does both tickets, H7EMA0 first with its own commit, then XKW1VW with its own commit. Each commit is green by itself
+- [ ] failing tests first. core/edit: a Spec with question, mode and waiting-on puts all three on the ticket; a control character in question or waiting-on, or an unknown mode, is refused and no file exists (one table); a Spec without them writes no new line into the file. internal/tui: all nine values are in the bytes of the first Record call and there are exactly two writes, the ticket and its readiness
+- [ ] core/edit/create.go: Spec gets Question, Mode and BlockedReason. Create checks them beside the other texts, before anything is written: CleanText for question and waiting-on (they keep their line breaks), CheckMode for mode, whose returned form is stored. Put them into fields; empty ones are left out of the file as today
+- [ ] internal/tui/followup.go: createOnly passes the three through Spec and loses its own checks. Delete writeRest, noteLeft and the draft's created, base and left
+- [ ] saveFollowUp: create refused, then message and draft stay as they are. Ticket returned, then first drop the draft and open that ticket in the detail view, only after that reload and load. A failure there is a message over the open ticket. This order must be in this commit: without 'created', a draft left open by a failed reload would make a second ticket
+- [ ] internal/tui/followup_retry_test.go: delete the retry-merge tests and what only they use. Keep one test by real keys: the save fails once with nothing written (a plain file where the tickets folder belongs, then put back), esc leads to the editor with everything typed, title, goal and question are changed, ctrl+s gives exactly one ticket with the last values. Add: refused mode keeps the draft and writes no ticket; a failed reload after the create (a plain file where the milestones folder belongs) leaves the ticket open and one ticket
+- [ ] keep as they are: modeEdit in notify (model.go) and in underlying (modal.go), and the sign-off follow-up calling createOnly
+- [ ] core/release/notes/H7EMA0.md: replace the line, the retry it describes was never released. gofmt, vet, go test -race ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
 - **2026-12-22 09:11 · Kinan** — Reproduced with a throwaway test on 2026-12-22 (deleted again): the extra-field write fails, title and goal are changed, ctrl+s again. The draft closes, one new ticket, the old title and an empty goal are on it.
