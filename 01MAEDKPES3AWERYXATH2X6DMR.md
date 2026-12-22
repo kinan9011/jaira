@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T11:00:59Z
+updated-at: 2026-12-22T11:01:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
@@ -95,3 +95,4 @@ Not part of this ticket: a redirect from https to plain http is followed by http
 - **2026-12-22 10:25 · Kinan** — testing: checks rerun on 26ee752b and green (build, gofmt, vet, race tests, npm test, e2e in both browsers, dist rebuild; check-ticket-commits red on 6e724f62 only). This ticket's code did not change since 30ff8d05.
 - **2026-12-22 10:28 · Kinan** — review: done at 26ee752b
 - **2026-12-22 11:00 · Kinan** — testing: checks rerun on 84e39066 and green (build, gofmt, vet, race tests, npm test, e2e in both browsers; check-ticket-commits red on 6e724f62 only).
+- **2026-12-22 11:01 · Kinan** — report: fixed, reviewed and accepted on feat/2x6dmr, head 84e39066 | signoff, context unknown | open: nothing for this ticket; Kinan accepts it with the whole umbrella
