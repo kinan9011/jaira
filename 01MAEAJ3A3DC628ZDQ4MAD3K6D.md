@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T13:59:47Z
+updated-at: 2026-12-22T13:59:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:58Z
@@ -34,6 +34,17 @@ hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
 review-verdict: "accept: all three definition-of-done items hold for all three selects; no defect found in the page or the shared read and write rule"
 review-round: 1
 review-verdict-gaps: "note: limit: when an older pick of a row is refused after a newer pick was sent, its message stays under the row although the select shows the newer, saved value; core/web/ui/src/pages/settings/ui/SettingsPage.svelte write(), older than this ticket"
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Open Settings. Agents per ticket shows lanes.
+  5. In a second terminal: chmod 500 ~/jaira-try/home   (jaira can no longer save settings)
+  6. In the page set Agents per ticket to worker -> the select goes back to lanes and a red "permission denied" stands under the row.
+  7. Set Notes language to another value -> the same: it goes back, with the message under its own row.
+  8. chmod 700 ~/jaira-try/home   and pick worker again -> it stays on worker and the message is gone. Reload -> still worker.
 ---
 
 # Web Settings page: a refused choice stays selected although it was not saved
