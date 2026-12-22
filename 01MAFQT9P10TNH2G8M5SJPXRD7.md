@@ -25,7 +25,7 @@ related: []
 follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits: []
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:52:55Z
+updated-at: 2026-12-22T20:52:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -47,7 +47,8 @@ claimed-at: 2026-12-22T20:45:34Z
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md, end of 'Kanzo licence rule'
 - [x] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
   proof: README.md, 'Licence and credits'
-- [ ] The notices cover the Go standard library and runtime too, and every licence file between a used package and its module root; a dependency without a licence text or a copyright line stops the generator instead of being skipped
+- [x] The notices cover the Go standard library and runtime too, and every licence file between a used package and its module root; a dependency without a licence text or a copyright line stops the generator instead of being skipped
+  proof: scripts/third-party-notices.mjs entry() throws without a licence text or copyright line; goEntries() adds GOROOT and walks from package to module root
 
 ## Options
 
