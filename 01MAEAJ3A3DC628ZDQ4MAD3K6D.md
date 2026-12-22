@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T10:44:34Z
+updated-at: 2026-12-22T10:44:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:37Z
@@ -59,3 +59,4 @@ claimed-at: 2026-12-22T10:07:37Z
 Ruled out: setting el.value by hand after the refusal. It fights with a second pick still being saved.
 Compared by value, not counted: every order of answers ends on the server's value.
 Checked for the same fault elsewhere: Theme cannot be refused; the ticket panel's select (features/edit-ticket/ui/SavedText.svelte) shows a draft, not the server value directly; the default-board boxes keep an unsaved tick on purpose (CF12T1).
+- **2026-12-22 10:44 · Kinan** — The overlap and lost-answer tests pass without the fix, because the browser keeps the picked value by itself; they guard the fix. The overlap test holds both PATCHes (plan held one) so it fails when the pick is dropped unconditionally. An internal/cli run under load 26 failed once; alone it passed.
