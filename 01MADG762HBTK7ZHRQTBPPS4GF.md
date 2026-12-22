@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T09:40:49Z
+updated-at: 2026-12-22T09:40:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:44Z
@@ -59,3 +59,7 @@ claimed-at: 2026-12-22T09:26:44Z
 
 ## Progress
 - **2026-12-22 09:27 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One worktree (feat/j4gsj9, base origin/feat/web-board 6517b0ef) carries J4GSJ9, R9D7JR, PPS4GF, MKQ650 in this order; at least one commit per ticket. Workers are subagents of the dispatcher.
+- **2026-12-22 09:40 · Kinan** — Planning. How a background fetch is told from a typed one: the hidden flag --send-milestones-only (g.milestonesOnly). core/refsync/schedule.go FetchTask and internal/cli/web.go fetchInChild both pass it, nothing else in the repository spawns 'jaira fetch'. So no new flag is needed. The board (internal/tui/refs.go) and the web timer call Flush themselves and are not touched.
+Checked in a scratch copy of 6517b0ef: a note written offline is still queued after a typed fetch, and the reject that names 'jaira fetch' is refused again after it. With SendWaiting both work.
+Order matters: the mark comes after Incoming succeeded. With a remote git cannot open, fetch fails with that error anyway and a second attempt would only repeat it.
+Found, not decided: with the remote unreachable (connection refused) 'jaira fetch' prints 'no tickets on refs yet' and exits 0, and Flush says nothing. The write stays queued, but nobody is told. Reported to the teamlead.
