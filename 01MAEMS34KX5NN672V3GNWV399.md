@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:52:52Z
+updated-at: 2026-12-22T15:53:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:45Z
@@ -88,3 +88,4 @@ Left as it is: the 'url' key of lanes market --json. It is the download address 
 - **2026-12-22 15:11 · Kinan** — dispatcher: waits in testing on purpose. The BGP5QW fix changes the market client these tests use, so testing and the hunt run once, for the whole branch, after all six tickets are built.
 - **2026-12-22 15:43 · Kinan** — hunt report: 0 findings; checked concurrency, error paths, input, permissions | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: a real GitHub request; the url field of lanes market --json is server data and was not judged
 - **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 0 findings in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/NWV399.md core/selfupdate/override_test.go core/selfupdate/selfupdate.go internal/cli/override_warning_test.go
+- **2026-12-22 15:53 · Kinan** — review: done at 70c52da2
