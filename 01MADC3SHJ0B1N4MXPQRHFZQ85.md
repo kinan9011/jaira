@@ -1,7 +1,7 @@
 ---
 id: 01MADC3SHJ0B1N4MXPQRHFZQ85
 title: sync-tasks and move --executed-by still store line breaks that split a row in jaira list
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:48:42Z
+updated-at: 2026-12-22T09:48:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3112741
 claimed-at: 2026-12-22T09:32:14Z
@@ -30,6 +30,10 @@ outcome-what: "sync-tasks, move's executed-by and commits, dod --option, claim -
 outcome-why: "A line break split one row in two, and in dod --option it added a second item that was already ticked."
 outcome-resolves: "Tests with LF, CRLF, a lone CR, a trailing break and control characters; each failed before the change."
 review-summary: "internal/cli/session.go:67 stores 'checkpoint --model' without cleaning it, and the note with the list of writers does not name it, so definition-of-done item 3 is not met. The terminal board puts the model, and the text of --why, in the session's one row (internal/tui/view.go:415-419), and a line break in either splits that row. Clean both with edit.CleanLine next to session and focus."
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # sync-tasks and move --executed-by still store line breaks that split a row in jaira list
