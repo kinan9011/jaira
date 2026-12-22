@@ -1,7 +1,7 @@
 ---
 id: 01MAEK3YDM81X52MZFFZ6ZAR07
 title: "A project folder with [ ] * or ? in its name loads the lanes of another folder"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:32:33Z
+updated-at: 2026-12-22T15:34:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-2870829
 claimed-at: 2026-12-22T15:32:25Z
