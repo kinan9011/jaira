@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:43:59Z
+updated-at: 2026-12-22T16:54:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -55,7 +55,7 @@ claimed-at: 2026-12-22T16:42:09Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [~] model/draft.ts, Draft: add 'gone?: boolean' next to 'removing' (the last read said the ticket is deleted). Failing unit tests first in draft.test.ts; give rig() a switch that makes read and every write reject with status 404.
+- [x] model/draft.ts, Draft: add 'gone?: boolean' next to 'removing' (the last read said the ticket is deleted). Failing unit tests first in draft.test.ts; give rig() a switch that makes read and every write reject with status 404.
 - [ ] model/draft.ts, save(): judge the 404 at the api.read(d) call, inside the callback given to part(), before part() wraps the error in a plain Error without status. Read answered: d.gone = false. Read failed: d.gone = (status === 404). So the status does not have to survive the rethrow, and part() keeps its shape. Every read sets it, so a retry that fails with 500 or no connection takes Discard away again, and a restored ticket saves normally. Do not clear it at the start of save(): the button would flicker.
 - [ ] model/draft.ts, save(): with d.gone, throw 'Not saved: the ticket was deleted elsewhere. Copy your text if you need it, then press Discard.' instead of the 'Not saved: goal (...)' text. left() and saveDraft() already put it into s.error, so the form, the notice outside the form and the title box refusal all say it without a change there.
 - [ ] model/draft.ts, save(), catch of the write: a 404 from a write takes the path of the 409 (undo, count in 'refused', read again; at most 3 times). A write's 404 never sets gone; the read after it decides. Deleted between read and write: that read answers 404. Filed away: that read answers 200, and after the tries the old error stands, without Discard.
