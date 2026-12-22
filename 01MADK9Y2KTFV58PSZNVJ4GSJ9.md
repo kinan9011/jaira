@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:48:24Z
+updated-at: 2026-12-22T09:48:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -51,6 +51,7 @@ claimed-at: 2026-12-22T09:26:40Z
 - [ ] Guard tests in samestamp_test.go, green today and to stay green: plain hand edit, and a hand edit of a field that two sent writes set in the same second, are sent unmerged and unheld, fetched or not. The second one is held as soon as the lookup exists without the Touch change.
 - [ ] core/ticket/schema.go Touch: whole seconds; where now is not after the stamp the document holds and that is less than one hour ahead, write that stamp plus one second. All stamping writers pass through it (Mutate, Pull, Release, Reject). Leave the merge's own stamp in ticketmerge.go alone.
 - [ ] core/gitref/gitref.go: States(id, sha), all states behind one commit, oldest first (rev-list, then one cat-file --batch); share the batch parser with ReadMany instead of copying it.
+- [ ] core/refsync/refsync.go: builtOn(t, sha), the oldest state with the file's updated-at AND updated-by; '' for no stamp, no match or an error. CheckFresh leases it for a file that is not the ref's bytes and has nothing queued, in place of the equal-stamp condition; rewrite the CheckFresh comment to the new rule.
 
 ## Progress
 - **2026-12-22 03:10 · Kinan** — From WTHAEG (teamlead decision 2026-12-22: stays a ticket of its own). The bug hunter of WTHAEG rated this a blocker at b5ddfd56: silent data loss, core/refsync/refsync.go CheckFresh leases the current ref for a file with the ref's exact stamp. Reproduced by them: hand edit in ada's file, grace writes context=TEAM in the same second, ada fetches, ada sets external=ADA: reported sent, TEAM gone from the remote. Without the fetch the same case merges correctly.
