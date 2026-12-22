@@ -24,14 +24,14 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:04:46Z
+updated-at: 2026-12-22T16:04:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
 outcome-what: "One walk over the headings (core/ticket/sections.go) used by all four checklist parsers, the writers, StripChecklistSections and ReadsAsStructure; only HeadingText lines are headings, subheadings stay in their section, '#' lines in closed code fences are text."
 outcome-why: "A hand-typed '#79' line, a subheading or a code-block comment ended a section, so open checkboxes were not counted and the gate passed."
 outcome-resolves: "Items below such lines are counted again (TestSectionsOfHeadings); readers and writers agree for every body (TestCheckboxReadersAndWritersAgree); 349 existing ticket files parse identically. Checked: unusual input (CRLF, indent, stray and unclosed fences); no concurrency, error-path or permission change, the parser is pure."
-review-summary: "none"
+review-summary: "1 finding: the invariant (an open box that refused the move to done before still refuses) does not hold at 304455b1. core/ticket/sections.go:60-78: let any '#' line that names Plan or Definition of Done open it, glued or fenced, wherever no Plan or Definition of Done is open, and never keep a plan heading inside Options. Tested patch: /tmp/claude-1000/s/979885652024/scratchpad/6XEGVB-round3.patch"
 round: 3
 back-from: testing
 back-by: lane
