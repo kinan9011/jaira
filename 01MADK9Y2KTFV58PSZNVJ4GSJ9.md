@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: backlog
+status: pre-process
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:27:24Z
+updated-at: 2026-12-22T09:27:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
