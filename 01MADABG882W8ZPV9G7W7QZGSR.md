@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:32:14Z
+updated-at: 2026-12-22T07:32:17Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -46,7 +46,7 @@ claimed-at: 2026-12-22T07:25:43Z
 - [x] live.ts: one flag 'recheck' (asked to look again, no board read started since). Set it in onEvent for 'repos' and for a change of the shown repo, and in reloadAll(). Clear it in loadBoard right before deps.get, not in the early returns
 - [x] live.ts loadRepos: after reconcile(), if recheck and (boardError or the shown repo's list entry has an error) call loadBoard(). live.ts loadBoard: after setting boardError for a failed read, if recheck call loadBoard()
 - [x] leave the 404 branch calling loadRepos() without setting recheck: that is what ends the loop; add the rule to the list in the file header
-- [ ] write core/release/notes/7QZGSR.md, one line starting '- '
+- [x] write core/release/notes/7QZGSR.md, one line starting '- '
 - [ ] in core/web/ui: npm test, npm run build; commit src, core/web/ui/dist, the note and the ticket file together as fix(7QZGSR); no browser test needed
 
 ## Progress
