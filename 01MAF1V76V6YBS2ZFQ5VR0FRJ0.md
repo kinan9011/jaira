@@ -21,11 +21,11 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:33:41Z
+updated-at: 2026-12-22T14:33:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
-question: "R0FRJ0 needs one code line beside the text: the TUI news wrap in internal/tui/view.go (m.width -> m.width-2). Add it in this ticket?"
+question: ""
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
