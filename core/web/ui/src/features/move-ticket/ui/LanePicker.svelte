@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { closeBeside } from '@/shared/lib/beside';
   import type { BoardLane } from '@/entities/board';
 
   // The keyboard's drag (TUI m): the lanes of the board, the current one
@@ -29,7 +30,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" closedby="any" bind:this={dlg} {onclose} onkeydown={key} aria-label="Move to lane" aria-describedby="move-what">
+<dialog class="modal" use:closeBeside bind:this={dlg} {onclose} onkeydown={key} aria-label="Move to lane" aria-describedby="move-what">
   <h2 id="move-what">Move {what}</h2>
   {#each lanes.filter((l) => !l.unknown) as l (l.id)}
     <button aria-current={l.id === current ? 'true' : undefined} onclick={() => onpick(l.id)}>{l.name}</button>

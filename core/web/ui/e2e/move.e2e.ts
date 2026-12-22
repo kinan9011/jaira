@@ -610,10 +610,47 @@ test('a click beside a popup that holds nothing typed closes it, a click inside 
     assert.equal(await dlg.count(), 1, `a click inside closed ${name}`);
     if (name === 'Tags') await dlg.getByRole('checkbox', { name: 'beside' }).click();
     await beside();
-    await until(async () => (await dlg.count()) === 0, `a click beside left ${name} open`);
+    // Off the page, not only closed: a key pressed between the two is undone by the close event.
+    await until(async () => (await page.locator('dialog').count()) === 0, `a click beside left ${name} open`);
   }
   assert.doesNotMatch(decodeURIComponent(page.url()), /tag:/, 'the tick was applied');
   assert.equal(show(id).status, 'todo');
+});
+
+test('a tap beside a popup closes it and presses nothing under it', async () => {
+  const touch = await browser.newPage({ viewport: { width: 1200, height: 800 }, hasTouch: true });
+  try {
+    await touch.goto(url);
+    const theme = touch.getByRole('button', { name: /^Theme/ });
+    const before = await theme.innerText();
+    const b = (await theme.boundingBox())!;
+    for (const [name, key] of [['Search all repositories', 'Control+k'], ['Tags', 't'], ['Key map', '?']]) {
+      await touch.locator('section.lane').first().waitFor();
+      await touch.keyboard.press(key);
+      const dlg = touch.getByRole('dialog', { name, exact: true });
+      await dlg.waitFor();
+      await touch.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+      await dlg.waitFor({ state: 'detached' });
+      await touch.waitForTimeout(300);
+      assert.equal(await theme.innerText(), before, `the tap beside ${name} pressed the button under it`);
+    }
+  } finally {
+    await touch.close();
+  }
+});
+
+test('a text selection dragged out of the search popup keeps it open', async () => {
+  await page.getByRole('button', { name: 'Search all repositories' }).click();
+  const dlg = page.getByRole('dialog', { name: 'Search all repositories', exact: true });
+  const box = dlg.getByRole('textbox');
+  await box.fill('select me');
+  const b = (await box.boundingBox())!;
+  await page.mouse.move(b.x + 40, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(5, 500, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  assert.equal(await box.inputValue(), 'select me');
 });
 
 test('a link with a filter and no repository opens the first one with that filter', async () => {

@@ -1,1 +1,1 @@
-- Web board: click beside the search, people, tags, milestones, lane or key map popup to close it, as Esc does; Safari needs version 27.3 or later for this.
+- Web board: click or tap beside the search, people, tags, milestones, lane or key map popup to close it, as Esc does.
