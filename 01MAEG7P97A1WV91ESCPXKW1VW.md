@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:35:46Z
+updated-at: 2026-12-22T10:35:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:54Z
@@ -44,7 +44,8 @@ claimed-at: 2026-12-22T10:20:54Z
   proof: internal/tui/latecreate_test.go TestPromptAndSignOffThatFailLateOpenTheTicket
 - [x] a second sync-tasks run after a late failure finds the ticket of the first run instead of making another; test
   proof: internal/cli/latecreate_test.go TestSyncTasksDoesNotWriteATicketTwice
-- [ ] acceptance rule: showing a ticket that exists with a warning is better than an error that hides it; the CLI and the web never call it a success
+- [x] acceptance rule: showing a ticket that exists with a warning is better than an error that hides it; the CLI and the web never call it a success
+  proof: tui: the message says the ticket is written but what failed; cli and web keep their error (TestCreateThatFailsLateIsNoSuccess)
 
 ## Options
 
