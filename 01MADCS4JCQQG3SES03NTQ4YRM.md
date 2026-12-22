@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T09:15:18Z
+updated-at: 2026-12-22T09:26:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2187518
 claimed-at: 2026-12-22T08:58:11Z
@@ -132,3 +132,4 @@ Let stand, not blocking: (1) saving the same change again before the next fetch 
 Limit, let stand: an add of a ticket the file already lists changes no bytes (core/milestone/write.go editLocked), so it queues nothing and answers clean, and that would clear the warning. The picker sends the opposite of what it shows, so it takes a list that is out of date to get there.
 tsc --noEmit: two errors, create-ticket/model/draft.svelte.ts:14 and vite.config.ts:1. Both files are unchanged against origin/feat/web-board, so older than this branch.
 - **2026-12-22 09:15 · Kinan** — limit (critique round 3): a not-queued warning can outlive its cause when a write of another ticket queues the same milestone file; Dismiss ends it.
+- **2026-12-22 09:26 · Kinan** — bughunt: change: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:21 (noteQueue call) with core/milestone/write.go:206-208 - class: 'the write went through' is taken to mean 'it was queued', but a no-op milestone write returns nil without RecordMilestone and answers 200 with no not_queued, which clears the warning; example: an unqueued add, then a second add of the same ticket (stale checkbox or second tab before the board reloads, or a repeat API call) drops the warning while the ref is still not queued; not a blocker: needs a stale page; read
