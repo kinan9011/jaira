@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:06Z
+updated-at: 2026-12-22T15:13:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -58,7 +58,7 @@ A subheading that only contains the word plan does not move Definition of Done i
 - [x] New file core/ticket/sections.go: type sectionScan, a stack of open headings (level = number of '#', set of Section values, title bool). heading(line) bool: false when HeadingText says no. Else pop every entry of the same or a deeper level, then rule 1: the heading is only a section name (isOneOf over the four lists) or is the Progress heading (noteHeadingLine): push what HeadingIn matches. Rule 2: the entry on top belongs to a section, is no title, and the heading names neither definition of done nor after done: the subheading stays in that section, push nothing. Rule 3: push what HeadingIn matches, also when that is nothing. A level-one heading that is more than a section name is pushed with title = true: lines right under it count as today, but it holds no subheadings. in(sec Section) bool reads the top entry
 - [x] core/ticket/schema.go checklistUnder(body, sec Section) walks with sectionScan; the four Parse functions pass their Section. A heading ends the item above it: a proof line below a heading belongs to no earlier item
 - [x] core/ticket/checklist.go: checklistLineIndexes and sectionHeadingLine walk with the same sectionScan; no HasPrefix '#' is left in the file
-- [ ] core/ticket/bodyview.go StripChecklistSections: first pass with sectionScan (Plan, Definition of Done, After done), remembering per line whether it is a heading; second pass uses that memory and drops the local kindOf. A subheading that stays in the section is text and stays. proofAt and hasItem follow checklistUnder, the heading rule included
+- [x] core/ticket/bodyview.go StripChecklistSections: first pass with sectionScan (Plan, Definition of Done, After done), remembering per line whether it is a heading; second pass uses that memory and drops the local kindOf. A subheading that stays in the section is text and stays. proofAt and hasItem follow checklistUnder, the heading rule included
 - [ ] core/ticket/body.go ReadsAsStructure: checkbox, note start or HeadingText; the loop over the section names goes, and the comment that says '#Plan' counts is corrected. TestCleanNoteRefusesWhatTheParserReadsAsStructure must stay green unchanged
 - [ ] Adapt two expectations: core/ticket/bodyview_test.go case 'section names in any case' ends in '#definition of done' instead of '#steps'; internal/tui/checklist_test.go case 'reference between Plan items' wants 'plan #42 blocks this', because item two is a counted item now. No code change in internal/tui
 - [ ] Grep HasPrefix(..."#") and TrimLeft(..."# ") in core/ticket: none may be left that decides about a checklist section
