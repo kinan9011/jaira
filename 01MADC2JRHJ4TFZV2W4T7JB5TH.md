@@ -19,17 +19,14 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:22:13Z
+updated-at: 2026-12-22T08:22:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
 outcome-what: "RoadmapPage.svelte reads and writes through createShown; a repo switch resets selection, drawer, notice and dialog; a 'turn' counter keeps a late answer or refusal away from a dialog asked for since. 15 browser tests, dist, release note."
 outcome-why: "A write or [+] answer arriving after a repo switch showed the previous repository's milestones, dialog or message."
 outcome-resolves: "Late answers for a repo no longer shown change nothing; dialogs and drawer close on a switch; every write and activatePlus covered by browser tests that failed on the old page. npm test, e2e on both browsers, go vet and go test -race pass."
-review-summary: |-
-  1. core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:95 casts the answer with 'as Written | null', because write() in core/web/ui/src/shared/lib/shown.ts:42 forgets the type it was given. Change shown.ts to 'async write<W extends T>(fn: () => Promise<W>): Promise<W | null>' and its 'let data: T' to 'let data: W'; then drop the cast and its brackets on line 95. SettingsPage needs no change.
-  2. core/web/ui/e2e/move.e2e.ts, test 'a settings answer of a repo left behind is dropped, and the switch empties the page' (lines 1079-1102): builds two request gates by hand (gate, readGate, holdReads, page.route, answered), the job of holdBack() further down in the same file. Move holdBack() above that test and use it twice: holdBack('PATCH', /\/settings$/) before the save, holdBack('GET', /\/settings$/) right before the model is picked. Release the GET after the check that the page is empty, the PATCH once #set-days is back. Keep every assertion.
-  3. core/release/notes/7JB5TH.md: 'no longer shows ..., opens its dialog or leaves its message' can be read as if it now opens the dialog. Replace the line with: - Switch repositories on the web roadmap while a change is still being saved: the page now shows only the new repository, closes an open dialog and drawer, and drops the late answer.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
