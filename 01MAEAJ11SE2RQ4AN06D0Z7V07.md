@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:09:42Z
+updated-at: 2026-12-22T10:14:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -34,6 +34,7 @@ claimed-at: 2026-12-22T10:07:43Z
 - [ ] an answer or refusal of act(), save(), openEdit() or reloadFile() for a repo no longer shown changes nothing on screen; test
 - [ ] a repo switch closes an open lane file and its remove and adopt questions, so nothing typed for repo one can be saved into repo two; test
 - [ ] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+- [ ] while an action of repo one is still out, repo two's buttons work at once; coming back to repo one shows what that action saved, not the order from before it; browser test
 
 ## Options
 
