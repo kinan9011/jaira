@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:32:04Z
+updated-at: 2026-12-22T09:32:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-2324415
 claimed-at: 2026-12-22T09:05:07Z
@@ -68,3 +68,4 @@ What the draft holds: title, goal, context, assignee, tier, question, mode, wait
 Why no version check on the retry: a changed ticket would then refuse every further save and the person could only throw the draft away. Writing only the changed fields keeps other people's work.
 Why the doubt rule: a write can reach the file and still return an error, when recording it for the remote fails.
 Follow-up filed as XKW1VW, not part of this ticket: when the create itself fails after writing the file, a second save makes a second ticket.
+- **2026-12-22 09:32 · Kinan** — The draft body cannot be edited, so only the fields can change between saves. A side effect of letting a message return to the editor: a field write refused on tab in an existing ticket now returns to the editor, not the board. A create that fails after writing the file is a separate, older fault and has its own follow-up ticket.
