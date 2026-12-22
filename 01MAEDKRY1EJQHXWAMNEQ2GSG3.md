@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T12:35:40Z
+updated-at: 2026-12-22T12:35:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -40,7 +40,7 @@ claimed-at: 2026-12-22T10:08:12Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] core/selfupdate/cache_test.go: extend the table of TestStaleAtThresholds with "61 minutes ahead is stale" (age -61m, want true) and "59 minutes ahead is not stale" (age -59m, want false). Run it: the first new row fails.
-- [ ] core/selfupdate/cache.go, Stale: return time.Since(c.CheckedAt).Abs() > MaxAge. Extend its comment: more than MaxAge old, or more than MaxAge ahead of this clock. Nothing else changes: up to an hour ahead stays fresh, so a small clock difference causes no extra check. Duration.Abs saturates, so year 9999 is stale too.
+- [x] core/selfupdate/cache.go, Stale: return time.Since(c.CheckedAt).Abs() > MaxAge. Extend its comment: more than MaxAge old, or more than MaxAge ahead of this clock. Nothing else changes: up to an hour ahead stays fresh, so a small clock difference causes no extra check. Duration.Abs saturates, so year 9999 is stale too.
 - [ ] cache_test.go: add TestPollCacheReplacesAFutureTimestamp: Write a Check 48h ahead with Latest "1.3.0"; PollCache returns "1.3.0", true; Read then gives a CheckedAt that is not Stale and at most a minute from now. SpawnRefresh does nothing in a test binary, so no network is used.
 - [ ] internal/tui/devbuild_test.go, TestVersionLineNamesADevBuildWithoutAnUpgradeClaim: it dates its cache 100 years ahead to keep it fresh, which is no longer true. Write time.Now().UTC() instead and shorten the comment to "A fresh cache that holds a published release, which must not leak into a dev build's line."
 - [ ] Write core/release/notes/Q2GSG3.md, one line: - If jaira never told you about a newer release after your computer clock had been wrong, just run it again: a check dated in the future no longer counts as done.
