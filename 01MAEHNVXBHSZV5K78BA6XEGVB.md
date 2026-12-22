@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:05:46Z
+updated-at: 2026-12-22T16:05:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -39,6 +39,7 @@ back-count: 1
 review-gaps: "none; every new helper (closingFence, startsWithGateName, listMarker) has a use, gateNames is gone, no second fence reader in the repository"
 test-verdict: "fail: DoD 4 and 7 unmet at 70c52da2: an open plan step under a glued ##Plan or between two fence signs moves to done (rc 0), the umbrella binary refuses; gates green (race RC=0, npm 477/477), DoD 6 confirmed for all ticket files, the #79/subheading/fence/glued-DoD gate cases refuse as demanded"
 hunt-verdict: "fail: bughunt done at 70c52da2, 2 change blockers (glued ##Plan/##Options and paired stray fences hide Plan/Options, boxes counted elsewhere or lost), 1 pre-existing (title with \"plan\" takes plan items, note for the person)"
+blocker-rule: "a body whose move to done was refused on 265ff936 passes now, or a normal heading ('## Plan', '## Definition of Done') is read wrongly; everything else is a note: limit"
 ---
 
 # A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate
