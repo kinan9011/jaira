@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:32:57Z
+updated-at: 2026-12-22T07:33:00Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -54,7 +54,7 @@ claimed-at: 2026-12-22T07:25:42Z
 - [x] features/edit-settings/model/settings.ts: add withTicks(db, ticks) (server rows with the unsaved ticks laid over) and unsent(ticks, sent) (drops what was sent and not changed since); delete afterWrite and its test, export the new two in index.ts instead
 - [x] SettingsPage.svelte, state: s holds only what the server said, set by createShown; ticks (Record 'lanes:<id>' / 'options:<name>' -> boolean) and days (string or null, null shows s.logbook_days) hold what is not saved. toggle() writes ticks, never s; the boxes and selection() read withTicks(s.default_board, ticks); the days box and its Save button read days ?? s.logbook_days
 - [x] SettingsPage.svelte, write(): go through shown.write(() => patchSettings(repo, p)); null (another repo is shown) returns without saved, errors, days, ticks or onwrite. On success set saved, call onwrite, let days go only for the days row and only if the text is still the one sent, and ticks through unsent only for the board row. A refusal sets errors[row] and resets nothing typed or ticked
-- [ ] SettingsPage.svelte, repo switch: the effect on repo empties days, ticks, errors and saved and calls shown.load(repo), which empties s and loadError. The board prop only feeds LaneEditor's hint, so a board switch drops nothing
+- [x] SettingsPage.svelte, repo switch: the effect on repo empties days, ticks, errors and saved and calls shown.load(repo), which empties s and loadError. The board prop only feeds LaneEditor's hint, so a board switch drops nothing
 - [ ] Browser test in core/web/ui/e2e/move.e2e.ts, before the last test ('no page error in any of it'): a helper repoTwo() makes a second repo under root and adds it with POST /api/repos {root}; stall PATCH **/settings in repo one, switch by the address, let it through: repo two's chat model stays and no 'Saved' shows; then typed days and a tick survive a save of the dispatch row, and a refused one
 - [ ] Release note core/release/notes/CF12T1.md, one line: on the web Settings page a typed logbook window and unsaved default-board ticks stay while another row saves, and a late save answer no longer shows another repository's settings
 - [ ] Rebuild dist from source: npm ci && npm run build in core/web/ui; run npm test, build the binary after the dist build, npm run e2e with JAIRA_BIN, go test ./... -race (docker golang:1.27, no Go on this machine); one commit fix(CF12T1) with sources, dist, note and ticket file, before 7JB5TH starts
