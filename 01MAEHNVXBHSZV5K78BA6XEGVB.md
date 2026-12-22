@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:30:54Z
+updated-at: 2026-12-22T16:31:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
@@ -37,7 +37,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none; no dead code, every helper has a use, the redundant gate test is gone"
-test-verdict: "fail: DoD 4 and 7 unmet at 70c52da2: an open plan step under a glued ##Plan or between two fence signs moves to done (rc 0), the umbrella binary refuses; gates green (race RC=0, npm 477/477), DoD 6 confirmed for all ticket files, the #79/subheading/fence/glued-DoD gate cases refuse as demanded"
+test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); dev and release binaries: open step under ##Plan, ##Plan:, fenced ## Plan below Notes, ### Implementation plan below Options refuses done (exit 3), ticked is allowed; ### Migration plan below After done passes done (DoD 9 exception) and jaira logbook refuses (exit 3); two parallel dod writers 30/30 both land; DoD 6 (repository tickets compare) not rerun here"
 hunt-verdict: "fail: bughunt done at 70c52da2, 2 change blockers (glued ##Plan/##Options and paired stray fences hide Plan/Options, boxes counted elsewhere or lost), 1 pre-existing (title with \"plan\" takes plan items, note for the person)"
 blocker-rule: "a body whose move to done was refused on 265ff936 passes now, or a normal heading ('## Plan', '## Definition of Done') is read wrongly; everything else is a note: limit"
 ---
