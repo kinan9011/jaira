@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T13:01:10Z
+updated-at: 2026-12-22T13:01:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -58,3 +58,4 @@ review-gaps: "none (read at ab54c23f): one call to Duration.Abs. The threshold r
 - **2026-12-22 12:35 · Kinan** — devbuild_test.go now dates its cache in 2000 and asserts the stamp is unchanged after versionLine: PollCache restamps a stale file before it asks, so an unchanged stamp proves a dev build did not ask. Seen failing with PollCache put into the dev branch.
 - **2026-12-22 12:39 · Kinan** — critique at ab54c23f, whole diff read, no finding. PollCache is the only caller of Stale. devbuild_test.go still proves its point: PollCache restamps a stale file before it asks, so an unchanged stamp from 2000 means a dev build did not ask.
 - **2026-12-22 13:01 · Kinan** — hunt report: 0 findings | read whole: core/selfupdate/cache.go | not checked: test files, e2e, spec doc and release notes not read; no browser run, UI timing findings are by reading
+- **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/selfupdate/cache.go
