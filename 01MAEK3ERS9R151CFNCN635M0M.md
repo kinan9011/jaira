@@ -17,21 +17,29 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:52:43Z
+updated-at: 2026-12-22T15:52:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:43Z
 outcome-what: "readOverride gives a fixed reason per refused address; SkippedOverride/Skipped in core/selfupdate and core/market; self upgrade and lanes market [adopt] print one warning per skipped variable on stderr, also with --json."
 outcome-why: A refused override was dropped silently and jaira used GitHub instead.
 outcome-resolves: "Each skipped variable is named with its reason before the first request; no part of the address is quoted. Checked: error paths (request fails after the warning), unusual input (blank, unparsable, disguised hosts), permissions (env only); no shared state."
-review-summary: none
-review-gaps: "none for 598bdd40. Still left: internal/cli/override_warning_test.go holds its own lane text in fakeGitHub, marketGizmo in internal/cli/market_test.go would do (test only). TestSkippedOverrideSaysWhy repeats the addresses of the older refusal test on purpose: that one had to stay unchanged. warnSkippedMarket has two callers; market.Skipped keeps the variable name in core/market like Overridden. No dead code."
+review-summary: "When JAIRA_RELEASE_API, JAIRA_RELEASE_DOWNLOADS or JAIRA_MARKET_API is set but refused, jaira self upgrade and jaira lanes market (adopt too) print one warning line per variable on stderr before the first request: the variable name, the reason, and that jaira asks GitHub instead. The reasons are fixed sentences, so no part of the address can appear in them. The same function decides whether an address is used and why it is not, so the two cannot disagree. Other commands do not call it."
+review-gaps: |-
+  note: elsewhere: core/selfupdate/selfupdate.go:220 and :279 append the path behind a query in JAIRA_RELEASE_API or JAIRA_RELEASE_DOWNLOADS, so https://host/api?token=x asks the wrong address and only the failed request shows it; there before this branch
+  note: elsewhere: internal/cli/self.go: jaira self upgrade --json replaces the binary from an overridden host without naming it (the warning is printed only in the text output and with --check without --json); there before this branch
 round: 2
 back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; each refused-address kind warns once on stderr with its reason in self upgrade --check --json and lanes market --json, blank/empty silent, no part of the address shown; writes nothing"
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 1 pre-existing (query override gets the path appended, note for the person)"
+review-verdict: "accept: all five criteria hold in the code and the named tests pass at 70c52da2; no defect found in this change"
+review-round: 2
+review-check: "1. With this branch's build run: JAIRA_MARKET_API='http://us3r:s3cr@example.com/lanes' jaira lanes market  2. The first line on stderr reads: warning: JAIRA_MARKET_API is set but not used: plain http is only allowed for localhost, 127.0.0.1 and ::1, use https; jaira asks GitHub instead  3. Neither us3r, s3cr nor example.com appears, and the normal lane list follows (needs the network).  4. Run the same with jaira next in a board: no such warning."
+review-verdict-gaps: |-
+  note: elsewhere: core/selfupdate/selfupdate.go:220 and :279 append the path behind a query in JAIRA_RELEASE_API or JAIRA_RELEASE_DOWNLOADS, so https://host/api?token=x asks the wrong address and only the failed request shows it; there before this branch
+  note: elsewhere: internal/cli/self.go: jaira self upgrade --json replaces the binary from an overridden host without naming it (the warning is printed only in the text output and with --check without --json); there before this branch
 ---
 
 # A refused release or market address is dropped without a word
