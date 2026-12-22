@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T14:00:17Z
+updated-at: 2026-12-22T14:00:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -44,6 +44,18 @@ review-round: 2
 review-verdict-gaps: |-
   note: limit: a queued write on the roadmap does not end a warning shown in a ticket panel for the same milestone, though the other way round it does; there Dismiss ends it. docs/superpowers/specs/2026-12-19-web-board-design.md line 104 says shorter than that that a queued ID ends the warning
   note: limit: reloading the page forgets the warnings, as in the ticket panel
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose repository one, open Roadmap in the sidebar and make two milestones, alpha and beta.
+  5. In a second terminal: chmod -R a-w ~/jaira-try/home/state/one-*/outbox   (nothing can be queued for the remote)
+  6. Select alpha and press c -> a line says alpha was written here but could not be queued, with Dismiss. Select beta and press c -> a second line for beta.
+  7. chmod -R u+w ~/jaira-try/home/state/one-*/outbox   then select beta and press c -> only beta's line goes, alpha's stays.
+  8. Go to the board and back, then to repository two and back -> alpha's line is still there in one and never shows in two.
+  9. Select alpha and press c -> its line goes.
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
