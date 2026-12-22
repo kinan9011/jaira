@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T10:14:33Z
+updated-at: 2026-12-22T10:14:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:37Z
@@ -52,4 +52,7 @@ claimed-at: 2026-12-22T10:07:37Z
 - [ ] npm test; npm run build (dist); npm run e2e in Chromium and Firefox; commit fix(AD3K6D).
 
 ## Progress
-
+- **2026-12-22 10:14 · Kinan** — Planned. Cause: value={s.dispatch} is the same string before and after a refusal, so Svelte does not write the select again. Fix: keep the pick in state (picks) while its save is out and drop it after, as the page already does for typed days and ticks. Then the value changes twice and Svelte sets it back.
+Ruled out: setting el.value by hand after the refusal. It fights with a second pick still being saved.
+Compared by value, not counted: every order of answers ends on the server's value.
+Checked for the same fault elsewhere: Theme cannot be refused; the ticket panel's select (features/edit-ticket/ui/SavedText.svelte) shows a draft, not the server value directly; the default-board boxes keep an unsaved tick on purpose (CF12T1).
