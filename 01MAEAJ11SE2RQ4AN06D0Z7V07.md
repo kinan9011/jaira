@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:56:07Z
+updated-at: 2026-12-22T10:56:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-22T10:07:43Z
   proof: e2e 'a repo switch closes the lane file and its questions'
 - [x] npm test and npm run e2e green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
   proof: npm test 471/471; e2e 94/94 Chromium and Firefox; core/web/ui/dist rebuilt; core/release/notes/0Z7V07.md
-- [ ] while an action of repo one is still out, repo two's buttons work at once; coming back to repo one shows what that action saved, not the order from before it; browser test
+- [x] while an action of repo one is still out, repo two's buttons work at once; coming back to repo one shows what that action saved, not the order from before it; browser test
+  proof: Move right and Edit enabled in repo two while repo one is held (the late-answer e2e tests); 'a move still out when the repo is left is shown on coming back'
 
 ## Options
 
