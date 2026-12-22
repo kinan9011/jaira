@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:38:09Z
+updated-at: 2026-12-22T07:38:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-3808961
 claimed-at: 2026-12-22T07:31:05Z
@@ -48,7 +48,7 @@ claimed-at: 2026-12-22T07:31:05Z
 - [x] Use the helper in both answer paths: Hub.writesWith (core/web/write.go, take it out BEFORE written() reads the ticket, which returns nothing on an error) and Hub.roadmapWrite (core/web/roadmap.go). moveMany writes no milestone and stays. The sync record stays as it is: its text says 'queued, retried', which is false here
 - [x] internal/cli/web_roadmap.go: msDone returns web.NotQueuedError instead of nil, text = RecordError.Warning() plus 'Fix that and wait for the next fetch: if the change is gone then, make it again.' Its callers EditMilestone, ConnectMilestone, NextColour, Unplace need nothing more; CreateMilestone must return ms.ID beside this error. RecordError.Warning() itself stays, the CLI and TUI print it
 - [x] internal/cli/web_write.go: SetMilestones returns msDone(err) for a RecordError instead of nil. Correct the two comments that say the push reports it (SetMilestones, msDone) and say in the Writer and Roadmap interface comments that NotQueuedError means written
-- [ ] core/web tests with the fakes: NotQueuedError alone, together with a failing Push (both texts), and a refusal, on a ticket route and a roadmap route
+- [x] core/web tests with the fakes: NotQueuedError alone, together with a failing Push (both texts), and a refusal, on a ticket route and a roadmap route
 - [ ] Definition-of-done item 2 as a Go test: after the failed add repair the queue, fetch on ada (change gone), add again, fetch on grace (she has it); a new milestone reaches grace after ada's fetch without another write
 - [ ] Panel: no UI code change and no dist rebuild. The answer goes post() -> landed() -> notePush() -> noticeOf() -> TicketPanel.svelte:171 ('Saved here, not pushed yet: ...'); the roadmap shows it as notice (RoadmapPage.svelte:92). Prove it with an e2e case in core/web/ui/e2e/move.e2e.ts: stub POST **/milestones with the ticket plus push_error, pick a milestone in the panel, expect the text
 - [ ] Write core/release/notes/TQ4YRM.md (one line, as an instruction) and one sentence at push_error in docs/superpowers/specs/2026-12-19-web-board-design.md; run go vet and go test for core/web, core/milestone, internal/cli
