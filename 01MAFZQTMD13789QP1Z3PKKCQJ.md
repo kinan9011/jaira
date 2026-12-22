@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,10 +19,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:21:52Z
+updated-at: 2026-12-22T23:21:55.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
+outcome-what: "Web board: ticket create form and lane + removed, New epic (header, n) instead; POST tickets needs follows; no-remote epic create names jaira share; teamlead role splits empty epics"
+outcome-why: People create epics only; the AI teamlead creates the tickets
+outcome-resolves: "DoD 1-5 proven by Go, node and browser tests; DoD 6 needs a person in a browser"
 ---
 
 # Web board: people create epics, the teamlead creates the tickets
