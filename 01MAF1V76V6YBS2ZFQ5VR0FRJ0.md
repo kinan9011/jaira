@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:21:39Z
+updated-at: 2026-12-22T14:21:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -45,4 +45,4 @@ claimed-at: 2026-12-22T14:21:39Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 14:21 · Kinan** — Teamlead 2026-12-22: goes along on feat/j4gsj9, as a text change only, because the holds of J4GSJ9 send people to this message. No plan lane: the definition of done says what the two texts must say. Same wording as internal/cli/web_late.go.
