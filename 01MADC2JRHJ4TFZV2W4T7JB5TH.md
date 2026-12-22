@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:50:17Z
+updated-at: 2026-12-22T08:50:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -94,3 +94,4 @@ Not run here: tests, build and e2e, that is testing's part.
 - **2026-12-22 08:26 · Kinan** — bughunt: done at 4e9f25c5 - 1 finding (0 change, 1 pre-existing) in 6 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7JB5TH.md core/web/ui/dist/assets/index-71dv6kiU.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/shared/lib/shown.ts
 - **2026-12-22 08:33 · Kinan** — dispatcher: the review waits. CF12T1 went back from testing (hunt blocker in the shared shown.ts); its fix changes shown.ts, so this ticket gets a new hunt line and its fresh review on the head after that fix. Testing also found that no committed test covers 'a repo switch clears the notice' (definition of done 3); it is added in the same round.
 - **2026-12-22 08:50 · Kinan** — hunt report: 0 findings on 7JB5TH; one on CF12T1 (shown.ts:51) also reaches Next colour on the roadmap page | read as a diff since 4e9f25c5: shown.ts and its test, e2e; RoadmapPage.svelte is unchanged since and was followed only through its writes; settings.ts and SettingsPage.svelte belong to CF12T1 and were hunted there | ran in chromium: refused remove with the reread held, colour write landing after a repo switch, refused edit and resubmit, refused colour while a form is open: all right; not checked: Firefox, the test suite
+- **2026-12-22 08:50 · Kinan** — bughunt: done at e5108044 - 0 findings (0 change, 0 pre-existing) in 11 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7JB5TH.md core/web/ui/dist/assets/index-2YDn6Sm-.js core/web/ui/dist/assets/index-71dv6kiU.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/edit-settings/index.ts core/web/ui/src/features/edit-settings/model/settings.test.ts core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/pages/settings/ui/SettingsPage.svelte core/web/ui/src/shared/lib/shown.test.ts core/web/ui/src/shared/lib/shown.ts
