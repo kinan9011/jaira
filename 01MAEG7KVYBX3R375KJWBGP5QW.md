@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:56:48Z
+updated-at: 2026-12-22T14:56:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-622387
 claimed-at: 2026-12-22T14:50:18Z
@@ -72,3 +72,4 @@ Why URL.Redacted() is not enough: it keeps a user name that is a token, and an u
 https to http on loopback is refused: the definition of done says https to plain http, and a remote host has no business sending jaira to a local port. Redirects among loopback addresses keep working.
 Setting CheckRedirect switches off Go's own limit of ten, so it is written out.
 Edges that do not apply: file paths, CRLF, two writers. Not in scope: an invalid HTTP_PROXY value, which Go prints itself.
+- **2026-12-22 14:56 · Kinan** — Past the plan: CleanError also keeps the redirect-limit text (errTooMany) - with a relative Location the url.Error URL is the bare path, shown as hidden. The market's 'HTTP <status>' line uses ShownAddress already here (DoD 4); NWV399 only needs tests for it.
