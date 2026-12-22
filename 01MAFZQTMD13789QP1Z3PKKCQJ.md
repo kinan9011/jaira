@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:21:50Z
+updated-at: 2026-12-22T23:21:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -57,4 +57,4 @@ claimed-at: 2026-12-22T23:00:27Z
 - [x] docs, release note, drop YWGZM3 create line, rebuild dist
 
 ## Progress
-
+- **2026-12-22 23:21 · Kinan** — Run Go tests in docker golang:1.27 (no Go on host). Tests that need a plain ticket use the CLI create + 'jaira pull': with a remote, CLI create lands on the ref only. Removed the unreleased notes about the deleted create form (4BJWPB, YWGZM3 line, T6WC9A line).
