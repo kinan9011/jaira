@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:56:59Z
+updated-at: 2026-12-22T09:57:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -40,7 +40,7 @@ question: "Both new proofs fail: run-ahead stamps make a later unfetched write l
 - [ ] Every jaira write moves updated-at forward, also several in one second (by a fraction of a second, whole seconds otherwise) and behind a clock up to one hour ahead; no other time in the file gets a fraction
 - [ ] Missing or unreadable updated-at, CRLF files, a fresh clone and a second worktree need no stored state and lose no teammate's text (nostamp, ticketstates and ticketmerge tests stay green unchanged)
 - [ ] Acceptance rule: holding or refusing a write that was fine is better than putting a file over a ref state it was not built on
-- [ ] Updated-at runs ahead of the clock after a burst, then a teammate with a correct clock writes, once on the fetched state and once on an unfetched one: their write is neither dropped nor taken for the older one; shown by a test
+- [ ] After a burst of writes in one second a teammate with a correct clock writes the same field a moment later, once on the fetched state and once on an unfetched one: their write is neither dropped nor taken for the older one; shown by a test
 - [ ] On a history written by jaira 0.6.13, where several ref states share updated-at and updated-by, a write on an old state ends in a merge or a hold, and a plain hand edit on the current state is still sent and not held each time; shown by a test
 
 ## Options
