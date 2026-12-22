@@ -1,7 +1,7 @@
 ---
 id: 01MADCS4JCQQG3SES03NTQ4YRM
 title: "Web: a milestone change that cannot be queued for the remote is reported as saved"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,9 +17,16 @@ tags:
 blocked-by: []
 related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
-commits: []
+commits:
+  - 1493c1a85e211345ea78153a8fca1edc81d785d0
+  - 92a8e1497f7823334dd47c6824253a7a567ca8f7
+  - 84beab9ca9334f38802cfe3ebeaac3bf44ea31d7
+  - d5efd53a105459a65583ab45b28a41d659db4860
+  - ce9b4bfdc2d0ef14f92aa684e406440f2ce95f44
+  - f69cec7cfb48893c6bb7acc1ce8e3073d79ec7bd
+  - 3f4b63a99824865fb055048a16e53ffe71ec81ca
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T14:24:10Z
+updated-at: 2026-12-22T14:24:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:33Z
