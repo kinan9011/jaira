@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:46:21Z
+updated-at: 2026-12-22T17:46:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2000989
 claimed-at: 2026-12-22T17:46:16Z
@@ -55,6 +55,15 @@ review-gaps: |-
   note: elsewhere: 'jaira fetch' can stop with 'cannot lock ref' when a running 'jaira web' updates the same ticket ref; a second run works (seen by the testing lane; no Go code changed here)
 test-verdict: "pass at 6dc44dbb: go vet ok; go test -race 42 pkgs ok, 0 cached; npm 495/0; random 400000 177/0; e2e Chromium 144/0 (rerun alone; first run 143/1 on an untouched multi-select test under load), Firefox 144/0; dist equal; teammate reject after fetch and after pull in both browsers: off the board, Discard, next ticket saves, rejected ticket and ref unchanged; DoD 1-7 hold"
 hunt-verdict: "pass: bughunt done at 6dc44dbb, 0 change, 0 pre-existing"
+review-verdict: "accept: all 7 definition-of-done items hold at 6dc44dbb and no defect was found in the create-ticket feature. Checked here: npm test 495/0, dist equal to a fresh build, the 7 new browser tests and 10 neighbours 17/0 in Chromium and Firefox with a binary built from this head; without the rejection check its unit test fails. Full Go and browser suites not repeated (see test-verdict)."
+review-round: 3
+review-verdict-gaps: |-
+  note: limit: a teammate archives the ticket or files it in the logbook in another clone, and the file here is not committed: this page cannot see it. After 'jaira fetch' Save is refused without Discard, and the message names 'jaira pull <id>'; after that pull Save puts the text onto a ticket the teammate took off their board, and the page does not say so (played by the critique lane, not repeated here)
+  note: limit: a teammate deletes the ticket in another clone and the file here is not committed: Save goes through and the ticket stays on this board; the page does not say that it was deleted there (played by the critique lane, not repeated here)
+  note: limit: a ticket file that is there but cannot be read (conflict markers, emptied) offers no Discard on purpose: the form keeps the text and blocks the next new ticket until the file is repaired
+  note: limit: a broken ticket file that was also renamed by hand, so that its name no longer starts with the ticket id, is still called deleted; the text stays until Discard is pressed
+  note: elsewhere: core/web/ui/e2e/move.e2e.ts:522 'Ctrl-clicked cards move together' failed once in Chromium under load and passed alone; this branch does not touch it
+  note: elsewhere: 'jaira fetch' can stop with 'cannot lock ref' when a running 'jaira web' updates the same ticket ref; a second run works (seen by the testing lane; no Go code changed here)
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
