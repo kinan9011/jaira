@@ -1,7 +1,7 @@
 ---
 id: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 title: "Web Settings page: a refused choice stays selected although it was not saved"
-status: backlog
+status: todo
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T10:07:37Z
+updated-at: 2026-12-22T10:08:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:37Z
