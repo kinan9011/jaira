@@ -19,7 +19,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:12Z
-updated-at: 2026-12-22T09:58:00Z
+updated-at: 2026-12-22T09:58:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-226508
 claimed-at: 2026-12-22T09:48:32Z
@@ -69,3 +69,4 @@ Not part of this ticket: a redirect from https to plain http is followed by http
 - **2026-12-22 09:57 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go:131 - The download client follows redirects without checking where they lead. An https address, the default one included, can send the download on to a plain http address on another machine, so the rule 'https or this machine only' holds for the first address alone. Example: an override server answers with a redirect to http. Confirmed by reading: no redirect check is set anywhere on the client.
 - **2026-12-22 09:57 · Kinan** — bughunt: pre-existing: core/selfupdate/selfupdate.go:81 - A refused override address is dropped without a word, and the upgrade then downloads from GitHub instead of the address the person set. Example: JAIRA_RELEASE_DOWNLOADS=http://mirror.example or an address with a typing mistake. Confirmed by reading: the function returns empty and the callers at lines 45 and 55 fall back to the default.
 - **2026-12-22 09:58 · Kinan** — hunt report: 2 findings, 0 brought in by this branch, both noted above | read whole: core/selfupdate/selfupdate.go; concurrency, error paths, unusual input and permissions checked | not checked: cache.go, install.go and replace.go of the same package were not read whole; no redirect was run against a server
+- **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 2 findings (0 change, 2 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/selfupdate/selfupdate.go
