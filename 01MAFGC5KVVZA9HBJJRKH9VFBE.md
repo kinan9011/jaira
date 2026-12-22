@@ -1,7 +1,7 @@
 ---
 id: 01MAFGC5KVVZA9HBJJRKH9VFBE
 title: "Web board: a click outside a picker or search popup does not close it"
-status: todo
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:32:05.001Z
+updated-at: 2026-12-22T18:32:08.001Z
 updated-by: Kinan
 ---
 
