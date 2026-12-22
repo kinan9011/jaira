@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:49:35Z
+updated-at: 2026-12-22T09:49:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -74,3 +74,4 @@ Why a limit of one hour: a clock or typo far in the future (2999) would otherwis
 Checked with a prototype in a scratch copy, not in this branch: all existing core and internal tests stay green; hand edit and second worktree merge clean.
 KNOWN LIMIT: a file copied from another worktree while that write is still unsent, and a write by the SAME person (or both without updated-by) with the very same stamp from a third place: still overwrites. Nothing in the file tells the two apart. By a different person it is held.
 - **2026-12-22 09:49 · Kinan** — Decision (dispatcher): updated-at may run some seconds ahead of the clock after a burst of writes; it is no new field and the release note says so. The known limit (copy of another worktree's unsent write, same updated-by, same second) is accepted for this ticket. No stored state.
+- **2026-12-22 09:49 · Kinan** — Teamlead accepted the plan and the known limit. FOR SIGNOFF, known limit: if a file is a copy of another worktree's UNSENT write, and the same person (or nobody, no updated-by) wrote the ref from a third place in the very same second, that write is still overwritten; nothing in the file tells the two apart. By a different person it is held.
