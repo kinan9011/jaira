@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:27:54Z
+updated-at: 2026-12-22T17:28:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -46,13 +46,12 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Nothing removed, no code changed. No dead code: part() went with its last caller, every new branch in look(), save(), discard() and the 404 path of api.read is reached by a test.
-  Left, too small for a new dist and two browser runs; take them along if this code is opened again:
-  1. draft.svelte.ts:29 spells out /api/repos/<repo>/board by hand; repoApi (shared/api/repo.ts:3) builds the same address. tickets() at line 15 of that file did so before this change.
-  2. draft.test.ts, 'Discard pressed on A does not drop B': the closing mend() has no effect.
-  3. draft.test.ts: 500 and 503 take the same path in the failure loop; one would do. It costs under a millisecond.
-  Looked like duplicates, are not: filed_away on Ticket beside FullTicket (entities/ticket/model/full.ts:81), because the draft model declares only the fields it reads; the 404 re-read in save(), because without it a ticket deleted between read and write needs a second press; the unit and browser tests of the same cases, because only the browser runs api.read in draft.svelte.ts.
-  Checked: draft.test.ts 176/0. Browser tests not run in this lane.
+  Head 6dc44dbb. Nothing removed in this round, no code changed, nothing left over that is worth a new dist and two browser runs.
+  The three small points of the earlier round are done: the board address goes through repoApi, the closing mend() without effect and the repeated 503 case are gone.
+  No dead code: both halves of the off-board check in look() (filed_away, rejected.kind) are reached by a unit test and a browser test. filed_away cannot be dropped in favour of rejected.kind, nor the reverse: an archived ticket has no rejection, and a ticket rejected by a teammate has filed_away empty.
+  Left on purpose: the unit case 'rejected and filed away' takes the same path as 'filed away'; it is one table row and is the answer a local 'jaira reject' gives. The {} case of the empty-rejection test is what every other save test reads; it costs nothing. tickets() in draft.svelte.ts:15 still builds its address by hand; it is older than this branch.
+  The two-clone browser test beside the local 'rejected' one is no duplicate: only there does the file stay in tickets/.
+  Checked: npm test 495/0. Browser tests not run in this lane.
 test-verdict: "fail: DoD 7 unmet - a ticket a teammate rejects on its ref shows no Discard and after 'jaira pull' Save writes onto it; gates green at e905a300 (vet; go test -race 42 pkgs ok; npm 494/0; random 400000 176/0; e2e Chromium 143/0, Firefox 143/0; dist equal)"
 hunt-verdict: "fail: bughunt done at e905a300, 1 change (blocker: rejection judged by folder only, reproduced), 0 pre-existing"
 ---
