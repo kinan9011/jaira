@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T10:13:10Z
+updated-at: 2026-12-22T10:13:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -65,4 +65,9 @@ claimed-at: 2026-12-22T10:07:56Z
 - [ ] Run npm test and npm run build in core/web/ui, build the Go binary with the new dist, run npm run e2e with JAIRA_BIN in Chromium and in Firefox. Commit sources, dist, tests, note and ticket file together as fix(63W0N2).
 
 ## Progress
-
+- **2026-12-22 10:13 · Kinan** — Planning. The note on YGCASV describes the three kinds of notice on the roadmap page; this ticket adds the third.
+Why the store of features/edit-ticket and not page state: the page is destroyed when the person goes to the board (key b), and page state would forget the warning there. The store lives as long as the browser tab and is keyed by repo.
+Why nothing moves to shared: a page may import a feature, and one store lets a queued write from the ticket panel end the roadmap warning.
+Why the wrap inside shown.write(): it answers null when another repo is shown by then, and the warning would be lost although nothing sends that change later.
+Why the send number: two quick presses on Next colour overlap, and the slow push of the first can answer after the second. The rule is the one shown.ts has for data.
+Not covered: a page reload empties the store, as in the ticket panel. A queued roadmap write does not clear a warning in a ticket panel; there Dismiss does.
