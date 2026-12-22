@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:12:55Z
+updated-at: 2026-12-22T08:26:13Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -96,3 +96,4 @@ SettingsPage days and ticks: two states, both needed. days is null when nothing 
 settings.test.ts repeats two cases of shown.test.ts through a small copy of the page's wiring: definition of done 1 asks for the test there. The page itself is covered by the two browser tests.
 Release note: says what changed, not what to do. Left, because the fix asks nothing of the reader and other fixes (78F7CD) read the same way.
 Not run here: tests and e2e, that is testing's part.
+- **2026-12-22 08:26 · Kinan** — bughunt: change: blocker: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:58 with core/web/ui/src/shared/lib/shown.ts:54 (and :49, :51) - class: a setting that belongs to the person, not to the repo, is saved in repo A and its answer arrives after a switch to repo B: it is dropped as "another repo's" and B is not read again. Only chat_model is per repo; logbook_days, dispatch, language and default_board are one file per person (internal/cli/web_config.go PatchSettings), so B keeps showing the old value until the page is read again. Example 1: untick lane backlog in A, Save default board with the PATCH held, switch to B, let it through: disk has backlog off, B shows it ticked; then change one other box in B and save: the whole selection is sent and A's saved untick is undone on disk (data loss). Example 2: dispatch worker saved the same way: disk worker, B shows lanes. Needs B's read to be answered before A's PATCH is written; each repo has its own server lock, so nothing orders the two. Not in the build before the ticket: there B showed the right value for both examples (and A's chat model, the bug this ticket fixes). ran: scratch playwright script with the dist of 4e9f25c5 and of origin/feat/web-board against one server
