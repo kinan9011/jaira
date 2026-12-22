@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T14:18:40Z
+updated-at: 2026-12-22T14:25:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:58Z
@@ -88,3 +88,4 @@ Checked for the same fault elsewhere: Theme cannot be refused; the ticket panel'
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 13:59 · Kinan** — review: done at ebb050a7
 - **2026-12-22 14:18 · Kinan** — report: a refused select goes back to the saved value; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing for a person; old refusal beside Saved filed as 739NXS
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
