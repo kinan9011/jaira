@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T10:06:06Z
+updated-at: 2026-12-22T10:25:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
@@ -97,3 +97,4 @@ Why StripControl for a synced task: CleanLine refuses a control character. A ref
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 1 finding (0 change, 1 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/cli/sync.go internal/cli/session.go internal/cli/claim.go
 - **2026-12-22 09:59 · Kinan** — Line correction for the hunt note above: the goal written by sync-tasks is at internal/cli/sync.go:185 and :359 (not 176 and 355).
 - **2026-12-22 09:59 · Kinan** — bughunt: done at 30ff8d05 - 1 finding (0 change, 1 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/cli/sync.go internal/cli/session.go internal/cli/claim.go
+- **2026-12-22 10:25 · Kinan** — testing: checks rerun on 26ee752b and green (build, gofmt, vet, race tests, npm test, e2e in both browsers, dist rebuild; check-ticket-commits red on 6e724f62 only). This ticket's code did not change since 30ff8d05.
