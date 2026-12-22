@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:40:50Z
+updated-at: 2026-12-22T10:45:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
@@ -43,7 +43,7 @@ back-count: 1
 - [x] After a create that failed after writing the file, text the person typed is on the ticket or still on screen; test
   proof: TestFollowUpThatFailsLateIsOneTicket: typed goal and question are on the ticket
 - [x] CLI create, web create and sync-tasks answer a create that failed after writing the file as they do today: same exit code, same answer; a test each, or the existing one named in the proof
-  proof: internal/cli/latecreate_test.go TestCreateThatFailsLateIsNoSuccess (command, web) and TestSyncTasksThatFailsLateIsNoSuccess, green before and after the change
+  proof: internal/cli/latecreate_test.go TestCreateThatFailsLateIsNoSuccess (command, web) and TestSyncTasksDoesNotWriteATicketTwice; the answers were pinned green before the change
 - [x] edit.Create returns a ticket exactly when its file is on the disk, beside the error when a later step failed; one table test over the three late failures (recording, readiness, tag list) and one refusal with no file and no ticket
   proof: core/edit/latecreate_test.go TestCreateReturnsTheTicketItWroteBesideTheError
 - [x] the store create leaves no file behind when the new ticket cannot be read back; test
