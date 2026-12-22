@@ -21,17 +21,26 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:57:17Z
+updated-at: 2026-12-22T07:57:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-515273
 claimed-at: 2026-12-22T07:57:17Z
 outcome-what: "live.ts: every open of /api/events rereads repos and board, the first included (or marks dirty while paused); the 'dropped' flag is gone; header rule updated; tests, release note, dist rebuilt"
 outcome-why: "A change landing between the first board read and the stream opening was never sent again, so the page stayed stale until another change"
 outcome-resolves: "DoD 1: the first open rereads, covered by a node test. DoD 2: one board read when the stream opens before the repo list answer, nothing while paused until resume, reconnect rereads; all in live.test.ts. Checked: concurrency (coalesced loads queue at most one), errors (reload failures go the existing path); no new input or permissions. npm test 432/432, npm run build ok"
-review-summary: none
-review-gaps: none
+review-summary: "The page now reads the repository list and the board again every time its live event stream (/api/events) opens, the first time included. Before, it did so only after the stream had dropped once. The server never repeats an event it sent before the stream was open, so a change in that gap was lost until the next one. If a drag is on when the stream opens, the reread waits until the drag ends. If the stream opens before the repository list has arrived, the board is still read only once. Checked on ec8db063: npm test 449/449, a fresh build equals the committed core/web/ui/dist, and in Chromium with the stream held back 1.5 seconds a ticket moved in that gap appeared in its new lane by itself."
+review-gaps: "note: limit: when the stream opens after the repository list has arrived, the board is read twice at page load; decided in the ticket's note of 07:29, reading only after the open would leave the page on Loading when a proxy holds the stream back"
 test-verdict: "pass: gates at ec8db063: go vet and go test -race -count=1 ./... RC=0, npm test 449/449, build ok with dist unchanged, e2e Chromium 55/55 and Firefox 55/55; DoD 1-2 verified in live.test.ts; scratch page in Chromium and Firefox: with /api/events held a late ticket is absent, appears once the stream opens; a plain load reads the board 1-2 times (2 when the stream opens after the list answer); change writes nothing, so no two-writer run"
 hunt-verdict: "pass: bughunt done at ec8db063, 0 change, 0 pre-existing"
+review-verdict: "accept: both definition-of-done items hold in the code, the new tests fail on the base code and pass here; no defect found"
+review-round: 1
+review-check: |-
+  1. Normally the gap is a few milliseconds, so slow the page down: open the web board in Chrome, press F12, open the Network tab and set the throttling list from "No throttling" to "Slow 4G"
+  2. In a terminal in the same repository type jaira tag <id of a card you can see> test but do not press Enter yet
+  3. Reload the page and press Enter in the terminal the moment the cards appear
+  4. Do not touch the page: within a few seconds the card shows the tag "test"
+  5. Hitting the gap by hand stays luck. The exact case is covered by: cd core/web/ui && node --experimental-strip-types --test --test-name-pattern "stream opening is shown" src/shared/lib/live.test.ts - it ends with "pass 1"
+review-verdict-gaps: "note: limit: when the stream opens after the repository list has arrived, the board is read twice at page load; decided in the ticket's note of 07:29, reading only after the open would leave the page on Loading when a proxy holds the stream back"
 ---
 
 # Web board misses a change that lands before the live stream opens
