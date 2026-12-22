@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:08:01.001Z
+updated-at: 2026-12-22T20:09:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -55,4 +55,4 @@ review-gaps: "none: the command arguments now live once in Spec.args (were writt
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-22 20:09 · Kinan** — bughunt: pre-existing: core/service/service.go:349 - class: characters systemd does not accept or unescape in the executable path of ExecStart are escaped as if they were in an argument, and Validate (line 80) does not refuse them, so the unit written cannot start; examples: "$" becomes "$$", which systemd does not collapse in the program path, so it looks for a directory literally named "a$$b"; a double or single quote gives "Executable path contains special characters" and a unit that is not loaded. TestUnitQuotesExecutableAndEnvironment pins the "$$" and the quote output as right. blame: f3cc304e (before the ticket); line 358, which calls it, was rewritten by this ticket, but its output is byte-identical to the old code (compared both versions). ran: systemd-analyze --user verify on a scratch unit, systemd 257 ("Command .../a$$b/jaira is not executable", while a single "$" passes)
