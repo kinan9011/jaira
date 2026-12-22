@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:20:01Z
+updated-at: 2026-12-22T13:21:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -116,3 +116,4 @@ Considered and left: Recorded.add in core/web/write.go beside note in web_late.g
 - **2026-12-22 13:07 · Kinan** — testing: note: edge: after one unqueued note, title or tag on an existing ticket the next write is held every time (6 of 6 plus 3 of 3), not only sometimes; the answer says 'change the ticket once more: that sends all of it. If it is held then, jaira resolve <H> settles it', and a bare resolve only lists the field. resolve --take-ours reaches the second clone. Fix if wanted: name --take-ours in the three texts of web_late.go.
 - **2026-12-22 13:08 · Kinan** — testing: class: the not-queued message names a command that does not do what it says; example: after an unqueued note, title or tag the next write is held every time, and the message says 'jaira resolve <H>' settles it, but the bare command only lists the field. fix: internal/cli/web_late.go, text of Record: say that 'jaira resolve <H>' shows both sides and 'jaira resolve <H> --take-ours' keeps this one and sends it; check the other two texts and the release note for the same; the Go test follows the text word by word. Rides along: the bughunt change note on core/web/write.go, a refused single move that had saved typed text answers 409 without not_queued, queued and unqueued.
 - **2026-12-22 13:19 · Kinan** — Testing and bughunt notes fixed: the not-queued text of a ticket write names 'jaira resolve <H> --take-ours' (only Record's text names resolve; release note and spec had no such wording), and writeFailure puts queued, unqueued and not_queued beside a refused move.
+- **2026-12-22 13:21 · Kinan** — critique at fd20f159, read only 65265fbc..14c52ae4 without dist: no findings. A refused single move carries queued, unqueued and not_queued only from its own record: moveOne empties it under the write lock, and a move with no typed text saves nothing, so its 409 looks as before. Only the two move refusals use the new fields; every other refusal, and every roadmap refusal, is the plain error as before. The 200 answers are built from the same three fields as before. 'jaira resolve --take-ours' exists and no other text of the web names a bare resolve. Let stand: a single move sent without 'from' that saved text and then fails with something other than a gate refusal (a stale ticket) answers the plain error without these fields; the page never sends that. No suite was run in this lane.
