@@ -1,7 +1,7 @@
 ---
 id: 01MAEPJKA1R1W9S1XMS1739NXS
 title: "Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,10 +20,13 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:15:55Z
+updated-at: 2026-12-22T15:15:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
+outcome-what: "Web Settings: saves are numbered per row and only an answer newer than the last one told sets the row's error or 'Saved' (tell() in SettingsPage.svelte); a days value the page refuses counts as an attempt."
+outcome-why: "A late refusal of an older save stayed under the row after the newest save had gone through, so nobody could tell whether the choice was saved."
+outcome-resolves: "DoD 1 and 3 by browser tests for the four answer orders and the typed-value case, all red without the change; DoD 2 after the full e2e run."
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
