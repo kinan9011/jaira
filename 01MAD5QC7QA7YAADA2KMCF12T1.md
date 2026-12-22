@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:30:20Z
+updated-at: 2026-12-22T07:30:22Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -36,6 +36,8 @@ claimed-at: 2026-12-22T07:25:42Z
 - [ ] an older PATCH answer arriving after a newer one is dropped; test
 - [ ] saving one row keeps unsaved values of other rows (logbook days, default-board ticks); test
 - [ ] npm test and go test ./... -race green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
+- [ ] switching repo empties the page at once: no row, typed value, tick, error or 'Saved' of the previous repo is shown while the new one loads; test
+- [ ] a refused save resets nothing the person typed or ticked, in its own row or another; test
 
 ## Options
 
