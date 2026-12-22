@@ -24,7 +24,8 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T09:35:17Z
+updated-at: 2026-12-22T14:41:38Z
+updated-by: Kinan
 ---
 
 # A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate
