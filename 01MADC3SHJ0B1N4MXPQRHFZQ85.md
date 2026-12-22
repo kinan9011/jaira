@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:11:13Z
+updated-at: 2026-12-22T09:11:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2325999
 claimed-at: 2026-12-22T09:05:14Z
@@ -48,6 +48,14 @@ claimed-at: 2026-12-22T09:05:14Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] failing tests first, in internal/cli: sync-tasks with a line break in the subject for a new and for a changed task (LF, CRLF, a lone CR, a break at the end only); move --executed-by and executed_by from --from-lane; dod --option
+- [ ] internal/cli/sync.go: one small helper gives a task's title and owner as they are stored: edit.StripControl, then edit.CleanLine. Use it where a new ticket is made and in update, there also for the comparison with the stored title. A subject that is empty after this is skipped like an empty one. taskHash and the digest keep using the text as it came, so existing task maps still match
+- [ ] internal/cli/flow.go, move: clean executedBy and each entry of commits with edit.CleanLine before staged is built, after the --from-lane values are read. A refused text then stops the move, and --dry-run, before anything is written
+- [ ] internal/cli/checklist.go, setOption: clean the name with edit.CleanLine before it is compared with the options that exist, so a second call finds the item the first one made
+- [ ] internal/cli/claim.go: clean the value of --session once, before claim and --release both use it. internal/cli/session.go: clean --focus, which 'jaira sessions' prints in a row
+- [ ] go once more over the list of writers in the note on this ticket and correct it if one was missed
+- [ ] release note core/release/notes/HFZQ85.md, one line; gofmt, vet, go test -race ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
 
