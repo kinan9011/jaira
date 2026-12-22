@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:09:55Z
+updated-at: 2026-12-22T09:10:48Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -148,3 +148,12 @@ Not run here: tests, build, e2e, and the hunt's two examples in a browser. Testi
 - **2026-12-22 08:56 · Kinan** — review: done at e5108044
 - **2026-12-22 08:56 · Kinan** — review: fix-now: (1) SettingsPage.svelte: move putBack() from the catch (line 70) into the createShown callback as 'if (!x.error) putBack();'. (2) add the browser cases above to e2e/move.e2e.ts, one of them with a tick. (3) with the same commit: MilestoneForm.svelte lines 8-9, 'has re-read the roadmap by then' becomes 're-reads the roadmap'. Rebuild dist. Nothing else; shown.ts and settings.ts stay.
 - **2026-12-22 09:09 · Kinan** — in-progress round 3, review fix-now: putBack() moved from the catch in write() into the createShown callback, so typed values and ticks are compared with each fresh server value, never with the one from before the save. Three browser cases, seen red on the e5108044 dist (the tick half of the lost-answer case checked alone, red too). DoD 3 on a landed save checked with a throwaway browser case, not kept. npm test 468, e2e Chromium and Firefox 77/77, go vet ok; umbrella had not moved.
+- **2026-12-22 09:10 · Kinan** — critique and optimize, round 3, on e11249cf: nothing to send back. putBack() in the createShown callback, state by state:
+Repo switch: data is null, putBack() does nothing; the effect has emptied days and ticks already.
+Answer of a write, its own row: the row still counts as being saved, because the count drops only after shown.write returns. So a value put back meanwhile is kept, and write() lets go only of what was sent.
+Answer of a write while another row's save is out: that row is skipped, the others are compared with the new values.
+Refused or lost answer: the count drops first, then the new read answers, so the comparison is with what is on disk.
+Failed read: skipped, the old values say nothing new.
+Repo two's read while a save of repo one is out: that row is skipped until the read after the save. This closes the edge accepted in round 2.
+Small weakness in e2e/move.e2e.ts, test 'a save whose answer is lost ...', no round of its own: the days error is still on the page in the second lose(), so getByRole('alert').waitFor() returns at once and could fail on two alerts. It passes because 500 ms follow. With the next code commit, wait for the row's own error text. If testing sees that test fail with 'strict mode violation', this is why.
+Not run here: tests, build, e2e.
