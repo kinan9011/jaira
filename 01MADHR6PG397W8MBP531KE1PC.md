@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:31:22Z
+updated-at: 2026-12-22T07:31:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-22T07:25:39Z
 
 ## Definition of Done
 
-- [ ] A change that lands between the first board read and the stream opening is shown on the page; a node test in core/web/ui covers it
+- [x] A change that lands between the first board read and the stream opening is shown on the page; a node test in core/web/ui covers it
+  proof: live.test.ts 'a change between the first board read and the stream opening is shown'; live.ts connect() onopen
 - [ ] a page whose stream opens before the repo list is answered reads the board once, not twice; an open while paused loads nothing until resume; a reconnect still rereads everything (node tests in live.test.ts)
 
 ## Options
