@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:21:43Z
+updated-at: 2026-12-22T15:21:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:32Z
@@ -34,7 +34,8 @@ claimed-at: 2026-12-22T14:42:32Z
 
 - [x] For the body in the context, the Plan item has the proof 'real'; a Go test covers it
   proof: TestProofInANoteIsNotTheItemsProof 'reported body' (core/ticket/proof_test.go)
-- [ ] In the web panel 'proof: real' and the note's 'proof: from the note' each show exactly once
+- [x] In the web panel 'proof: real' and the note's 'proof: from the note' each show exactly once
+  proof: TestWebPanelShowsAProofAndANotesProofOnce (internal/cli/web_note_proof_test.go)
 - [ ] Tested as well: a note without a proof line, two notes, a note between two items (the second item keeps its own proof), a dated note in another hand-written shape, an item without a proof above a note with one (stays without), CRLF
 - [ ] A later proof line with no note or heading in between still wins, as today; the terminal detail view shows both texts of the example once
 - [ ] jaira dod --proof on such an item replaces the item's proof line and leaves the note unchanged; tested
