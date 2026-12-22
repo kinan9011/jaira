@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T21:04:59.001Z
+updated-at: 2026-12-22T21:08:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -34,8 +34,11 @@ outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-n
 outcome-why: "Release downloads carried 28 libraries without the licence texts MIT, BSD and Apache-2.0 require, plus Vite's polyfill, which Vite's own list does not report; the spec suggested a clean-room build that did not happen"
 outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; the spec says what the definition of done asks; the README credit was dropped by Kinan's decision"
 executed-by: opus
-review-summary: none
-review-gaps: "none: round 3 only removes README lines. Left alone: the platform list typed beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
+review-summary: "Every release archive now carries THIRD_PARTY_NOTICES with the licence texts of the Go library, 23 Go modules and the 4 npm packages in the web page (svelte, clsx, marked, dompurify). A script, scripts/third-party-notices.mjs, builds the file from what the six release platforms link and what Vite bundles, and stops when a text or a copyright line is missing or a build tool injects code of its own. CI runs it with --check on pull requests. Vite's preload polyfill is switched off, so its code no longer ships, and the page was rebuilt. The web board spec now says Kanzo's source was read and that this is no clean-room build. The README explains the notices and does not name Kanzo, by Kinan's recorded decision."
+review-gaps: |-
+  note: limit: scripts/install.sh and scripts/install.ps1 install only the binary, so the notices are in the downloaded archive but not beside the installed jaira; a ticket note says this is on purpose
+  note: limit: DoD 6 (README credits Kanzo) is not met and is marked dropped, by Kinan's decision of 2026-12-22 noted on the ticket
+  note: limit: the check runs on pull requests only, like the check of the built page; a push to master and the release build do not repeat it
 test-verdict: "pass: round 1 at a752f308: Go suite in three shards green except TestWebScanSeesTheClock, which is pre-existing, fails the same on feat/web-board inside a Claude session and passes with env -i; race detector not repeated, because no .go file differs from 19d0f048, where it was green today. Round 2 at b4a98536: npm test 496 pass, e2e 153 pass in Chromium and in Firefox, go test ./core/web ok, --check rc 0 and rc 1 with the polyfill on. Round 3 at 6236a944 changes only README prose: README tests ok. Failure paths: no go rc 1, no mode rc 2, missing licence rc 1 with the old file untouched; two parallel --write runs give the committed file. The CI step has not run on GitHub yet"
 hunt-verdict: "pass: stop-after-fix, no hunt in round 3 (README prose only); bughunt done at b4a98536 with 0 findings, its one finding from round 1 is fixed"
 round: 3
@@ -43,6 +46,20 @@ back-from: testing
 back-by: lane
 back-count: 2
 stop-after-fix: "true"
+review-verdict: "accept: the notices match what all six platforms link and what the page bundles, the check fails on a removed entry, no blocker found"
+review-round: 3
+review-check: |-
+  1. cd /home/rukawa/orca/workspaces/jaira/jpxrd7 (needs go on the PATH, and npm ci run once in core/web/ui)
+  2. node scripts/third-party-notices.mjs --check; echo $? - the last line is 0
+  3. Open THIRD_PARTY_NOTICES, delete the line "marked 18.0.14", save, and run step 2 again - it prints "missing or outdated: marked 18.0.14" and the last line is 1
+  4. git checkout THIRD_PARTY_NOTICES - the file is whole again
+  5. goreleaser release --snapshot --clean, then tar tzf dist/*linux_amd64.tar.gz - the list shows THIRD_PARTY_NOTICES beside LICENSE; the Windows zip shows it too (unzip -l)
+  6. Open docs/superpowers/specs/2026-12-19-web-board-design.md at "Kanzo licence rule" - the last paragraph says it is not a clean-room build and that the closest parts were rewritten in JMDM7T
+  7. Open README.md at the end - "Licence" links LICENSE and THIRD_PARTY_NOTICES and does not name Kanzo
+review-verdict-gaps: |-
+  note: limit: scripts/install.sh and scripts/install.ps1 install only the binary, so the notices are in the downloaded archive but not beside the installed jaira; a ticket note says this is on purpose
+  note: limit: DoD 6 (README credits Kanzo) is not met and is marked dropped, by Kinan's decision of 2026-12-22 noted on the ticket
+  note: limit: the check runs on pull requests only, like the check of the built page; a push to master and the release build do not repeat it
 ---
 
 # Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README
