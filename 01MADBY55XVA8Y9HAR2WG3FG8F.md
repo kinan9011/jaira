@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:40:55Z
+updated-at: 2026-12-22T07:40:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956308
 claimed-at: 2026-12-22T07:38:46Z
@@ -65,6 +65,7 @@ Class of fault: a view cuts more than the other view shows. Input classes for th
 - [ ] core/ticket/body.go: name the Plan placeholder line as one unexported constant, used by NewBody and by StripChecklistSections
 - [ ] core/ticket/bodyview.go StripChecklistSections: inside a checklist section leave out only parseCheckbox lines (put an empty line there), the proof line the parser keeps for an item, and the placeholder; write the heading only when a non-blank line is left; correct the comment
 - [ ] core/ticket/bodyview.go StripNotes: cut from the first noteStart match to the end of the section instead of the whole section; drop the heading only when nothing but blanks stands before it; correct the comment
+- [ ] internal/cli/web_panel_test.go: panel 'rest' of a ticket with prose in all four sections holds each prose line once and no item or note; 'notes' and the item lists still hold theirs once; a fresh ticket's 'rest' is Options only
 
 ## Progress
 
