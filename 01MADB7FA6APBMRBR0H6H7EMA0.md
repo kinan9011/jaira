@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:18:00Z
+updated-at: 2026-12-22T10:18:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1151139
 claimed-at: 2026-12-22T10:07:22Z
@@ -121,3 +121,8 @@ Details: compare the read-back text in the form edit.Set stores it (an assignee 
 What it means where another session writes after our text had reached the file: a field the person did not touch since keeps the other text; a field the person changed or emptied since takes the person's text (item 6).
 Tried on 2026-12-22 in a copy outside the worktree: 88 combinations over all eight fields (reached the file or not, another session wrote or not, draft unchanged, changed or put back), both failing cases above and all existing follow-up tests pass with it. With the code of 26ee752b both cases fail.
 Tests to add: write works and the reload fails (.jaira/tags is a folder for one save), then the question is emptied; another session writes during the failing save, then the field is put back; our text reached the file, another session changes it, ctrl+s without a further change.
+- **2026-12-22 10:18 · Kinan** — Plan brought up to date on 2026-12-22 for the one-write decision. The critique's proposal to keep only base is dropped with it.
+What goes: writeRest, noteLeft, created, base, left and their tests. What stays: the message leads back to the editor, and createFrom and setExtras stay deleted.
+Danger found while planning: 'created' also protected the case where the create works and only reading the board again fails. The draft then stays open today. Without 'created' the next ctrl+s would make a second ticket, so the draft must close before the reload.
+A create that fails after the file was written still makes a second ticket after this commit, as before this branch. XKW1VW closes that in the next commit.
+CLI and web do not fill the three new Spec fields, so their tickets are the same bytes as before. A board template still supplies them where no body is given.
