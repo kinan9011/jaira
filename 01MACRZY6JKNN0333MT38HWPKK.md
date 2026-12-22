@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:38:57Z
+updated-at: 2026-12-22T07:38:59Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -47,7 +47,7 @@ claimed-at: 2026-12-22T07:25:48Z
 
 - [x] address match: pure helper isOpen(x, ref, panel) in core/web/ui/src/entities/ticket/model/handle.ts, exported from entities/ticket/index.ts: true for the exact id or handle as today, or when panel.id === ref and panel.ticket.id === x.id. Tests in handle.test.ts: exact, lowercase handle, prefix, ambiguous (panel.ticket null), panel still on another ref
 - [x] core/web/ui/src/app/App.svelte: same() calls isOpen with route.ticket and panel; step() passes ticket?.id ?? route.ticket to neighbour() and compares next with it
-- [ ] board without a repo, core/web/ui/src/shared/lib/live.ts reconcile(): keep wantBoard when wantRepo is ''. correctionNotice(): drop the silent first line; the repository line only when want.repo is not ''
+- [x] board without a repo, core/web/ui/src/shared/lib/live.ts reconcile(): keep wantBoard when wantRepo is ''. correctionNotice(): drop the silent first line; the repository line only when want.repo is not ''
 - [ ] live.test.ts: #/?board=ops opens board ops of the first repo; if that repo lacks it the 404 fallback gives the notice 'The board "ops" does not exist'; the assert that expects '' for {repo '', board 'ops'} now expects that notice, the one for {repo '', board ''} stays ''
 - [ ] keys: PanelSlot.svelte's <aside> gets data-ticket-panel; boardKey() in core/web/ui/src/shared/lib/keys.ts returns null for a target inside it, except for m; correct the KEYS comment on z, c and m. keys.test.ts: z, c, b null inside the panel, m still 'move', z, c, b work outside
 - [ ] browser tests in core/web/ui/e2e/move.e2e.ts: ?ticket=<lowercase handle> and ?ticket=<id without its last character> give that card the class selected and j steps on; with a panel button focused z and c change nothing on the board, with a card focused they do
