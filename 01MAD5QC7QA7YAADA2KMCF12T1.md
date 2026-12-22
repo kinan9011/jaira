@@ -1,7 +1,7 @@
 ---
 id: 01MAD5QC7QA7YAADA2KMCF12T1
 title: "web Settings page: stale save answers overwrite unsaved rows"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 goal: "A save on the web Settings page never overwrites what the person has typed or ticked but not saved, and never shows another repo's settings."
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:32:29Z
+updated-at: 2026-12-22T08:32:36Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -33,6 +33,10 @@ review-summary: none
 review-gaps: "none. Searched for duplicates, dead code, fluff and cost: afterWrite has no caller left; the other late-answer counters (loader.ts, global-search/model/search.ts, LaneEditor.svelte) have other keys or belong to 0Z7V07. Left alone: the hand-written request gates in the first settings browser test, which 7JB5TH's holdBack() can replace (sent back there)."
 test-verdict: "pass: npm test 462/462, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 72/72 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests (late and out-of-order answers, landed and refused saves, repo switch); server code unchanged"
 hunt-verdict: "fail: bughunt done at 4e9f25c5, 3 change (1 blocker: a per-user setting saved in repo A shows stale in repo B and a save there undoes it), 2 pre-existing (refused select = AD3K6D; default board has no version check, note for the person)"
+round: 2
+back-from: testing
+back-by: lane
+back-count: 1
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
