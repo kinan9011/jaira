@@ -20,16 +20,14 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:34:07Z
+updated-at: 2026-12-22T15:37:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
 outcome-what: "Web Settings: saves are numbered per row and only an answer newer than the last one told sets the row's error or 'Saved' (tell() in SettingsPage.svelte); a days value the page refuses counts as an attempt."
 outcome-why: "A late refusal of an older save stayed under the row after the newest save had gone through, so nobody could tell whether the choice was saved."
 outcome-resolves: "DoD 1 and 3 by browser tests for the four answer orders and the typed-value case, all red without the change; DoD 2 after the full e2e run."
-review-summary: |-
-  BLOCKER core/web/ui/src/pages/settings/ui/SettingsPage.svelte next()/tell(): the counters are per row, not per repository. A save in repository B silences the refusal of the newest save of the same row in repository A. Count per `${repo}/${row}`, as refusals.send does.
-  note: core/web/ui/src/pages/settings/ui/SettingsPage.svelte saveDays(): 5 is being saved, abc + Enter is refused by the page, then a valid 7 is typed: a late refusal of 5 is told nowhere. Accepted by the plan (a value the page refuses is an attempt).
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
