@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:22:03Z
+updated-at: 2026-12-22T13:42:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -98,3 +98,4 @@ Checked and fine: a refusal of the newest send is always shown, on the page or i
 - **2026-12-22 13:21 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:120-131 - class: 'a newer send under the same key' is taken to replace the older one, though it may carry a different change; example: rename a milestone, close the dialog, reopen it (the old name is in the form) and save only a new goal before the first answer: the refusal of the rename is now dropped and nothing says the rename did not happen (same for connect/<id> with another predecessor). Needs two sends within one request's time. Not a blocker. read.
 - **2026-12-22 13:21 · Kinan** — hunt report: 1 finding (1 change, not a blocker), note on YGCASV; the first-round finding is fixed for every key (edit, connect, remove, create of the same name) | read as a diff since 65265fbc: RoadmapPage.svelte, core/web/roadmap.go | not checked: no browser run, the added e2e test was not run
 - **2026-12-22 13:22 · Kinan** — bughunt: done at 14c52ae4 - 1 finding (1 change, 0 pre-existing), follow-up hunt of the diff since 65265fbc; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go
+- **2026-12-22 13:42 · Kinan** — Rule for refusal lines, replacing the dispatcher note of 13:08 where they differ: the key is the action, the milestone ID and everything the request sends (edit: name, goal, after; connect: the place; create: name, goal, after; remove: the ID alone). Only the same change sent again clears or replaces its line; the per-key send counter stays for overlapping sends of the same change. Reason: a newer send may carry a different change (rename, then a goal-only save from a form that still shows the old name), and one line too many is better than a change that failed in silence (definition of done 3). The shown text names the place, or the fields that differ from what the form showed. Checks: npm 477/477, e2e 123/123 Firefox and Chromium (first Chromium run had one 8 s load timeout in the setup helper repoTwo, rerun clean).
