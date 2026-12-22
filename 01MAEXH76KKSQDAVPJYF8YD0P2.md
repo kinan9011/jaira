@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:59:27Z
+updated-at: 2026-12-22T16:00:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -31,6 +31,7 @@ outcome-resolves: "DoD 1-4: tag is warned, items/tick/patch have no later step l
 review-summary: none
 review-gaps: "Nothing removed. The change itself deletes refreshOwn and four second writes (Patch, SetBody, Checklist, AddItems); refreshReady keeps one caller, Create. TestEditsWriteTheTicketOnce and TestWebItemAndPatchWritesAreOneStep overlap, but the definition of done asks for both layers. staleAt in web_late_test.go is no copy of failingWrite: it wraps the page's own lateRecorder."
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-4 verified (named Go tests run green); scratch board over HTTP: tags dir gives 200 with not_queued, tag once, clean after repair; 20 rounds of two parallel item adds, all 40 present once; read-only tickets dir 500 and file unchanged; 'jaira tag' still exits 1 on a written tag (note)"
+hunt-verdict: "pass: bughunt done at adf71c7e, 0 change, 1 pre-existing (note)"
 ---
 
 # Web: a ticket write whose later step fails is answered as failed although it is saved
