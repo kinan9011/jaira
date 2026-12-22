@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:37:24Z
+updated-at: 2026-12-22T15:37:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -74,3 +74,9 @@ Every other web write, read for this:
 - restore: reads the ticket after moving it. Only a file that vanishes in between hits it. file.go, not ours.
 - all of them: core/web/write.go answers 500 when the ticket cannot be read back for the answer (readErr). That needs the ticket or the lanes to vanish between write and read; pressing again then fails too, so nothing is doubled. Left.
 - **2026-12-22 15:35 · Kinan** — Old code fails: TestEditsWriteTheTicketOnce (2 records, 2 checks), both web tests (500 on tag, 'err = late' on items/patch). TestOneWriteFlipsReadyBothWays passes on old code too, it guards behaviour; it needs an explicit Body because the template's placeholder DoD box already counts as filled. Plan step 6 stays open: full suite runs once after the coordinator merges the base.
+- **2026-12-22 15:37 · Kinan** — critique: nothing to change. Checked:
+- callers of Patch, Set, SetBody, Checklist, AddItems in internal/cli and internal/tui: each looks at the error first and uses the returned ticket, so none sees a changed result. core/move and internal/cli/sync.go call none of them and already set ready in their own one write.
+- ready cannot go stale: setReady decodes the edited text again and is the last step of the write; Mutate decodes once more for the answer, so the item counts are the new ones.
+- tag: one warning, through lateRecorder.warn, same shape as CreateTicket; a remove alone never reaches the tag list; the push still runs beside the warning.
+- the new tests run on the old source: TestEditsWriteTheTicketOnce, TestWebTagWithABrokenTagListIsSavedWithAWarning and TestWebItemAndPatchWritesAreOneStep fail, all pass on 2ed0f5af.
+Left, on the planning note of 14:49: 'jaira tag' still exits with an error when only the tag list failed, though the tag is on the ticket.
