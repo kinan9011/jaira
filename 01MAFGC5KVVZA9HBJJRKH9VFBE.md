@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:50:14Z
+updated-at: 2026-12-22T18:50:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -54,3 +54,4 @@ test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 
 
 ## Progress
 - **2026-12-22 18:41 · Kinan** — closedby="any" instead of an own click handler: a click on the dialog's padding also has the dialog as target, so a handler needs geometry and drag cases the browser already covers. The e2e popup test must stand before the roadmap tests, which leave the page on another repo.
+- **2026-12-22 18:50 · Kinan** — bughunt: change: blocker: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:65 - class: in Firefox with touch input, a tap beside a closedby="any" dialog closes it and also presses whatever lies under the finger; same attribute in features/filter-board/ui/TickPicker.svelte:43, features/move-ticket/ui/LanePicker.svelte:32, widgets/key-map/ui/KeyMap.svelte:12. Cause: the dialog closes on pointerup, and Firefox sends mousedown/mouseup/click after touchend to the page that is no longer inert. Example: ticket panel open, search open, tap beside it over "Claim": the search closes and the ticket file on disk is written (updated_at changed, Claim button gone). Over the theme button the theme switches, 3 of 3. With closedby removed from the live dialog the same tap writes nothing. Not affected: Firefox with a mouse, Chromium with mouse or touch. Limit: seen in Playwright Firefox 159 with synthesized touch, not on a real touchscreen. The new e2e test clicks with the mouse only, so it cannot see this. ran: node /tmp/claude-1000/s/677358430457/scratchpad/hunt/h4.mjs (Claim) and h2.mjs (theme)
