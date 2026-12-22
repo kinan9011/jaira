@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T13:35:35Z
+updated-at: 2026-12-22T13:35:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
@@ -181,3 +181,12 @@ Yes or no:
 - **2026-12-22 12:42 · Kinan** — Decision (dispatcher) on the hunt's change edge at df045519: accepted, no send-back. Offline note, delete, the file put back with that note in it, another note: held with 'changed on both sides' although nobody else wrote; 'jaira resolve' settles it, nothing is lost. The restored file holds a state no ref ever had, so what it was built on cannot be known; item 6 says holding is better there. FOR SIGNOFF, same family as the hold after a hand edit of updated-by.
 - **2026-12-22 12:57 · Kinan** — testing: note: edge (test): in TestNoPairOfQueuedAndNewEntryLosesTheTeammate 84 of the 260 run rows reach no assertion (the 'knowingly' rows with a ref not removed by someone else); a delete that is never sent would pass there. Fix: in those rows assert the outcome: a delete or filing that goes out leaves what it should (ref gone, or filed state), a refused one keeps TEAM.
 - **2026-12-22 12:57 · Kinan** — testing: note: for the person: hand edit of updated-by, note (unsent), teammate's change fetched, delete --force, git checkout of a file older than that change, set (exit 3 'older than its ref'), fetch: the queued delete still goes out and takes the teammate's change with it, silently. The table allows it (the delete had fetched it). With updated-by unedited the delete is refused and the text stays.
+- **2026-12-22 13:35 · Kinan** — critique of df045519. LEFT IN CRITIQUE for the teamlead (rule of 2026-12-22).
+LOSS, new with df045519 (6517b0ef and 927015b7 keep the text, 0 of 100 lost; here about 1 in 6 with forged stamps, and every time the seconds fall together):
+1. grace writes a field and sends. 2. ada has an unsent write; her send is refused and merged, and the merged entry waits. 3. In that second grace writes the context and sends. 4. ada fetches, deletes the ticket, the file comes back (git checkout), ada writes a note and sends. Grace's context is gone from the remote, nothing is held.
+Cause: the merge gives its result a new updated-at but keeps updated-by grace. The merged file and grace's own write then carry the same time and the same name, so builtOn takes her write for the state the file was built on. The write over the delete now uses that own lease; before it kept the delete's lease, the state that was merged onto, which is right.
+Smallest fix, tried: core/outbox/outbox.go queueKind, ownLease for a write over a delete also needs !old.Merged. With it 0 of 200 lost, and core/refsync, core/outbox, core/merge and internal/cli are green. Tried and dropped: the merge writing the merger's name into updated-by; it breaks TestAKilledFlushMergesAgainToTheSameFile.
+Taking df045519 out instead brings back delete, file back, write in the same second. That loss needs no merge, so it is the more likely one, and without a note first it is on 6517b0ef too.
+The empty own lease: right. The delete's older lease then refuses the push, so nothing is overwritten and a removed ticket stays removed.
+Table TestNoPair...: rows missing: a merged and a held entry as the queued one (the merged one is this loss). Asserts too little: 'knowingly' lets a logbook drop the teammate's text, though a filing is a write and only a delete may; a refused write is not checked at all.
+Own table: 1584 chains of two to four entries (also archive, reject, held, merged, unfetched). Teammate's text lost in 96 on 6517b0ef, 24 on 9c041827, 1 here. 594 more with the last step in a second worktree: none lost. The 10 skipped rows are all red on 6517b0ef. Test to take over: TestZZReal in ~/.cache/jaira-go/crit.x8sd/r5/core/refsync/zz8_test.go, it uses only jaira's own stamps.
