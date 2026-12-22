@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T11:54:08Z
+updated-at: 2026-12-22T11:57:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:08Z
@@ -79,3 +79,4 @@ Found, not decided: with the remote unreachable (connection refused) 'jaira fetc
 - **2026-12-22 10:36 · Kinan** — Added to the plan for DoD 6: Syncer.SendAsked, read by flushRefs. Offline, Flush returns no reports and no error, so the line needs to know a person asked; kept on the per-command Syncer, not a global. A held entry plus an unreachable remote gives the count line (no report comes back then).
 - **2026-12-22 10:55 · Kinan** — critique of 0c5e89cd: no findings. Checked: two flags stay two, because dirty is also set by a command that wrote and that one stays silent offline; a merge and a held ticket are said once (one flush, no second one inside fetch); an unreachable remote with nothing waiting says nothing, plain and --json (own test); both background callers (schedule.go FetchTask, web.go fetchInChild) pass --send-milestones-only, nothing else spawns fetch; the --json line goes to stderr. Its tests and my two are green.
 For optimize, comments only: internal/cli/refs.go says above flushRefs 'It sends nothing ... unless this process actually queued something' and above afterCommand 'The flush only runs when this process actually wrote something'. Both leave out a typed fetch now.
+- **2026-12-22 11:57 · Kinan** — bughunt: change: internal/cli/refs.go:310 (onlyMilestonesWait, used by flushRefs) - class: any waiting ticket or epic entry stops the background fetch from sending the milestones it queued itself (a held ticket stops it until resolved); before this change that fetch flushed everything; example: a milestone file with no ref plus one note written offline, then online 'jaira fetch --send-milestones-only' twice reports milestones_published once and the remote gets no milestone ref, without the waiting ticket it does. It goes out with the next writing command or a typed fetch, so an edge; the help text 'the automatic background fetch sends milestones only' is wrong in that state. Confirmed by running the CLI in a scratch clone.
