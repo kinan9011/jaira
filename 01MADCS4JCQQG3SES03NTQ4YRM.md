@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T10:04:41Z
+updated-at: 2026-12-22T10:04:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:33Z
@@ -144,3 +144,4 @@ tsc --noEmit: two errors, create-ticket/model/draft.svelte.ts:14 and vite.config
 - **2026-12-22 09:28 · Kinan** — hunt addendum: the no-op finding is now confirmed by a run (scratch go test on milestone.EditAll with a failing Recorder: first add returns 'boom', repeat add returns nil, no further RecordMilestone call)
 - **2026-12-22 09:28 · Kinan** — bughunt: done at 87684229 - 1 finding (1 change, 0 pre-existing) in 19 files, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/TQ4YRM.md core/web/roadmap.go core/web/roadmap_test.go core/web/ui/dist/assets/index-DhvhHzBB.js core/web/ui/dist/assets/index-gtIQHnH7.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.test.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte core/web/write.go docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web_roadmap.go internal/cli/web_write.go internal/cli/web_write_test.go
 - **2026-12-22 09:35 · Kinan** — testing: note: edge: hunter's no-op finding, seen in the browser: right after an outside 'jaira fetch' Chromium clicked a milestone box that had not refreshed yet; the page sent a no-op remove and the warning cleared (4 of 5 scripted runs, no wait). Needs a stale page; not a blocker. Also: with the queue broken, two parallel removes sometimes leave one locally listed; both answers warn, and the base binary (origin/feat/web-board) does the same without warning, so older.
+- **2026-12-22 10:04 · Kinan** — review: done at 027e7524
