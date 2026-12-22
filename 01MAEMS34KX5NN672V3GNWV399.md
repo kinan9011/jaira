@@ -20,14 +20,14 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:59:50Z
+updated-at: 2026-12-22T15:59:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-4089562
 claimed-at: 2026-12-22T15:59:48Z
 outcome-what: "Overridden in core/selfupdate and core/market shows the address through ShownAddress (no user info, no query); tests for warnings and errors of all three variables."
 outcome-why: "The override warning printed the whole address, password included, into CI logs."
 outcome-resolves: "Warnings, --json override key and errors show host and path only, the mirror still gets user and password. Checked: error paths (401, refused connection, unparsable version), unusual input (every user-info form), permissions (server-sent addresses only in the 'url' key, unchanged); no shared state."
-review-summary: "The warning about an overridden release or lane address now prints scheme, host and path only; user name, password and query are left out, and an address that cannot be cleaned safely is shown as (address not shown). The same holds for the override key of the --json output and for errors. The mirror itself still receives the user name and password. The warnings are clean in every form tried. One error text is not, see the gaps."
+review-summary: "The warning about an overridden release or lane address now prints scheme, host and path only; user name, password and query are left out, and an address that cannot be cleaned safely is shown as (address not shown). The same holds for the override key of the --json output and for errors. The mirror itself still receives the user name and password. The warnings are clean in every form tried. The address with an unescaped ? is now hidden in a released build too, with one rest: core/market/market.go:70: the new branch looks only for a literal @, so a query that holds only a typed %40 is still re-encoded. Re-encoding drops a part with ; or a bad % and overwrites an own ref=, the %40 goes with it, and a released build then shows the host. Use the condition ShownAddress uses: if strings.Contains(u.RawQuery, \"@\") || strings.Contains(u.RawQuery, \"%40\") {"
 review-gaps: |-
   blocker: DoD 2 and 3 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown. Same cause and same fix as BGP5QW, one commit closes both.
   note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
