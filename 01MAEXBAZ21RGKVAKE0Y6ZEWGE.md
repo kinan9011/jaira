@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T16:07:44Z
+updated-at: 2026-12-22T16:35:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -62,3 +62,4 @@ tsc does not look into .svelte files and the tsconfig leaves *.test.ts out, so u
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/web/ui/src/features/create-ticket/model/draft.svelte.ts
 - **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
 - **2026-12-22 16:07 · Kinan** — bughunt: done at ece19097 - nothing of this ticket changed since adf71c7e; files: core/web/ui/src/features/create-ticket/model/draft.svelte.ts
+- **2026-12-22 16:35 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all signoff tickets once the three branches are merged"); moved to done with --force on that word
