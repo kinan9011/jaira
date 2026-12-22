@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:21:56Z
+updated-at: 2026-12-22T11:21:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -50,7 +50,7 @@ claimed-at: 2026-12-22T10:07:56Z
 - [x] Start after YGCASV is committed: both change the notice area of core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte. entities/milestone/model/types.ts, Written: add `not_queued?: string` and extend the comment: push_error holds that text too, in front of a push failure.
 - [x] features/edit-ticket/model/store.svelte.ts: add `export const noteUnqueued = (repo: string, milestone: string, message?: string) => noteQueue(queued, repo, "", milestone, message)` with the comment "a write of the milestone itself (roadmap page) has no ticket: it stands under the empty id". notices.ts keeps its code; say in the comments of noteQueue and queuedOf that the id is empty for the roadmap page.
 - [x] store.svelte.ts, sent(): when milestone is set and t.not_queued is empty, also call noteUnqueued(repo, milestone): a queued write from the ticket panel sends the whole milestone file, so it ends the roadmap warning too. An unqueued panel write leaves the roadmap warning alone.
-- [ ] features/edit-ticket/index.ts: export noteUnqueued from the store and pushFailure from ./model/notices. The page imports noteUnqueued, unqueuedOf, dismissUnqueued and pushFailure from @/features/edit-ticket; pages may import features, so nothing moves to shared.
+- [x] features/edit-ticket/index.ts: export noteUnqueued from the store and pushFailure from ./model/notices. The page imports noteUnqueued, unqueuedOf, dismissUnqueued and pushFailure from @/features/edit-ticket; pages may import features, so nothing moves to shared.
 - [ ] RoadmapPage.svelte, write(): take `const r = repo; const n = ++sends.asked;` first. Wrap fn: shown.write(async () => { const a = await fn(); if (a.id && n > (sends.answered[a.id] ?? 0)) { sends.answered[a.id] = n; noteUnqueued(r, a.id, a.not_queued); } return a; }). Declare `const sends = { asked: 0, answered: {} as Record<string, number> }` in a `<script lang="ts" module>` block, not as $state: like the store it must outlive the page, or a late answer from before a visit to the board counts as new. The wrap notes the warning for repo r even when shown.write() answers null because another repo is shown.
 - [ ] RoadmapPage.svelte, write(), after the await: `if (w) { const failed = pushFailure(w); notice = failed ? `Saved here, but not pushed: ${failed}` : ""; }`. The text for a failed push stays word for word.
 - [ ] RoadmapPage.svelte, markup after the refused list of YGCASV and before notice: {#each unqueuedOf(repo, "") as [milestone, text] (milestone)} <div class="mark" role="status">{text} <button class="dismiss" onclick={() => dismissUnqueued(repo, "", milestone)}>Dismiss</button></div> {/each}. The repo effect must not clear these; they are keyed by repo. Reuse the .dismiss style.
