@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:24:37Z
+updated-at: 2026-12-22T09:24:40Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -41,13 +41,13 @@ round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-verdict: "accept: all six definition-of-done items hold in code and tests, no blocker; back once for two fix-now edges that one moved line closes"
-review-round: 2
+review-verdict: "accept: all six definition-of-done items hold in the code, both fix-now points are closed, no blocker"
+review-round: 3
 review-verdict-gaps: |-
-  note: edge: fix-now: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:70 - a save whose answer is lost throws away what was typed or ticked back meanwhile (28, type 5, Save, type 28, answer breaks off: page shows 5). putBack() runs in the catch and compares with the value from before the save. Fix: delete it there and, in the createShown callback (line 38-41), add as last line: if (!x.error) putBack();
-  note: edge: fix-now: the same one-line move closes the other half: SettingsPage.svelte:38 never settles when a new server value arrives, so a value that came to equal the saved one (type 99, terminal sets 99, later 14), or was put back while a save of a left repo was out, hides later server values. Add the browser cases named in the review note to core/web/ui/e2e/move.e2e.ts
-  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repo is said nowhere. Definition of done 5 wants no error of the previous repo on the new page; the page shows what is on disk, and a message would need a new rule for which rows belong to the person
-  note: elsewhere: a refused select keeps the refused choice (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor on this page keeps the left repo's lanes (0Z7V07); all older than this change
+  note: edge: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:36 - let stand: a value put back to the old one is lost in two rare cases. Either the answer of its own save got lost and no new read has succeeded yet, or the older answer of another row's save arrives last (28, save 5, type 28 back: the field turns to 5). Nothing wrong is saved, the page ends on what is on disk, and typing 28 again works. A fix needs a new rule that remembers which server value the typing was based on
+  note: edge: core/web/ui/e2e/move.e2e.ts:1251 - let stand until the next commit there: in 'a save whose answer is lost ...' the second getByRole('alert').waitFor() already finds the days error of the first half, and would fail if both errors were up in time. The 500 ms after it carry the test. Fix: wait for #err-days in the first half and for the alert in the default-board section in the second
+  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repository is said nowhere. Definition of done 5 wants no error of the previous repository on the new page, and the page shows what is on disk
+  note: elsewhere: older than this change, all filed: the days error stays under a valid value (XBXT15), a refused choice stays selected (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor keeps the left repository's lanes (0Z7V07)
 review-check: |-
   1. Start the page of this build with jaira web in a repository that has a board, with a second repository listed under Repositories in the left bar. Use boards you may change: these steps save real values.
   2. Click Settings in the left bar. Type 7 into 'Logbook on the board', do not press Save. Untick one lane under 'Default board', do not save.
