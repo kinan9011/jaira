@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:53:11Z
+updated-at: 2026-12-22T08:53:13Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -32,7 +32,7 @@ outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped
 review-summary: none
 review-gaps: "none to cut. boardTicks() serves both the put-back rule and what a board save sent; unsent() is reused by settle(). Left: one stale comment in MilestoneForm.svelte lines 8-9 (wording in the note), and four near-equal tests over the per-person rows, which testing asked for."
 test-verdict: "pass: at e5108044: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 74/74 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
-hunt-verdict: "fail: bughunt done at 4e9f25c5, 3 change (1 blocker: a per-user setting saved in repo A shows stale in repo B and a save there undoes it), 2 pre-existing (refused select = AD3K6D; default board has no version check, note for the person)"
+hunt-verdict: "pass: bughunt done at e5108044, last round's 3 change findings fixed (rerun in Chromium), 3 new change findings, none a blocker, 0 pre-existing (notes for the person)"
 round: 2
 back-from: testing
 back-by: lane
