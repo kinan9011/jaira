@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T16:03:50Z
+updated-at: 2026-12-22T16:03:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -44,6 +44,13 @@ review-verdict-gaps: |-
   note: elsewhere: LaneEditor.svelte act() and save() - a refusal answered after the Settings page was left is told nowhere, there before this change
   note: elsewhere: LaneEditor.svelte act() and save() - a lane write that landed with a warning (message_error, such as a catalogue copy that failed) says nothing after a switch away and back, there before this change
   note: elsewhere: internal/cli/web_config.go SaveLaneFile - the version check and the write are guarded per repository only, so two repositories saving the same per-user lane file within milliseconds can overwrite each other; by reading, not reproduced, there before this change
+review-check: |-
+  1. Run jaira web, open Settings, go down to Lanes and press Edit on the first lane.
+  2. Change its id: line to something-else and press Save. A red text says the lane keeps its id, your text is still there, and there is no Reload from disk button.
+  3. Put the id back. Change the same file in another editor and save it there.
+  4. Press Save in the browser. The red text says the file changed since you opened it, and Reload from disk is there now.
+  5. Press Reload from disk. The text from the other editor is shown.
+  Close during a running save is too fast to hit by hand; the browser tests 'Close while a save is out keeps the file closed' cover it.
 ---
 
 # Web lane editor: a refused or closed save loses text or is told nowhere
