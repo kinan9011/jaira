@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T14:00:03Z
+updated-at: 2026-12-22T14:00:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
@@ -102,3 +102,4 @@ Left as it is, not part of this ticket: Close pressed while a save is out opens 
 - **2026-12-22 13:07 · Kinan** — testing: note: edge: in the lane editor, a move or file save that is refused after switching to another repo and back is dropped without a message (the screen shows the disk, the switch had closed the file). Seen in the browser probe at 65265fbc; DoD 1 allows it. Fix if wanted: tell a late refusal on the page, as YGCASV does for the roadmap.
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
+- **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
