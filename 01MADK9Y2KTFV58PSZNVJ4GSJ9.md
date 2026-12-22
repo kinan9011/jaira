@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:16:21Z
+updated-at: 2026-12-22T12:16:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3987898
 claimed-at: 2026-12-22T12:14:44Z
@@ -152,3 +152,4 @@ Other places that ask for the ref twice, let stand: Record reads the commit befo
 - **2026-12-22 12:16 · Kinan** — bughunt: change: core/refsync/ticketmerge.go mergeBase (with refsync.go CheckFresh, gitref.NoBase) - class: a write with an unknown base is merged from an empty base, so it is held on differing text although nobody else wrote; example: edit updated-by by hand on a pulled ticket, 'jaira note', the send says 'held, not sent: body changed on both sides' and waits for 'jaira resolve'; the same after 'jaira archive' offline, with the ticket already filed away. Not a blocker: nothing is lost or overwritten and resolve settles it, it reads as the designed refusal. Confirmed by running the CLI in a scratch clone at 927015b7.
 - **2026-12-22 12:16 · Kinan** — bughunt: pre-existing: core/refsync/refsync.go:222 (RecordDelete) - class: a delete of a ticket with no local ref returns without touching its queued write, so the next send creates the deleted ticket; example: offline 'jaira create', 'jaira delete <id> --force' (exit 0), back online the next writing command or 'jaira fetch' puts it on the remote and it shows as a card again; same on the build before 0f328a2e; ran: the CLI in a scratch clone.
 - **2026-12-22 12:16 · Kinan** — hunt report: blocker from 9c041827 is gone (offline delete after a hand edit deletes the ref, also after two queued writes; a teammate's later write still refuses the delete and keeps theirs); 1 new change edge and 1 pre-existing, as notes on J4GSJ9 | diff 9c041827..927015b7, core/outbox/outbox.go and core/ticket/store.go now read whole | not read: core/refsync/nobase_test.go and other tests; no test suite, no parallel load
+- **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - 2 findings (1 change, 1 pre-existing) in 3 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go
