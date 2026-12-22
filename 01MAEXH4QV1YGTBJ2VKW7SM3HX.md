@@ -1,7 +1,7 @@
 ---
 id: 01MAEXH4QV1YGTBJ2VKW7SM3HX
 title: "Web lane editor: a refused or closed save loses text or is told nowhere"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,10 +20,13 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:12:16Z
+updated-at: 2026-12-22T15:12:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
+outcome-what: "Lane editor: the server marks only the changed-on-disk 409 with stale: true and Reload from disk shows for that one alone. A save refused after Close or a repo switch, and a lane action refused after switching away and back, is named in a red line, with Open again for a save. The roadmap's refusal lines moved to shared/lib/refusals.svelte.ts, used by both pages. A file closed while its save lands stays closed."
+outcome-why: "Typed lane text was thrown away by a Reload offered for any 409, a closed file opened again, and refusals arriving with no form open were dropped."
+outcome-resolves: "DoD 1-5, each proven by browser tests in core/web/ui/e2e/move.e2e.ts and the Go test of the 409 answers. Checked: concurrency (newest send per key decides), error paths (every write refusal ends under the file, in msg or in a line), unusual input (moved id, taken id), permissions (no new input trusted)."
 ---
 
 # Web lane editor: a refused or closed save loses text or is told nowhere
