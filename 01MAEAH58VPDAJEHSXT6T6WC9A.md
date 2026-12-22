@@ -1,7 +1,7 @@
 ---
 id: 01MAEAH58VPDAJEHSXT6T6WC9A
 title: "Web: a ticket write that was saved answers 500 when its ref cannot be queued"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,15 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
-commits: []
+commits:
+  - 75f07c250d788b1e77b6a6841dfb4abcd96640af
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - ebb050a715347ce017f9eede43eef45d1c90116b
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T14:26:07Z
+updated-at: 2026-12-22T14:26:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
