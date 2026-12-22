@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:18:52Z
+updated-at: 2026-12-22T20:18:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -34,11 +34,10 @@ review-gaps: |-
   note: elsewhere: core/service/service.go Uninstall - drops the error of the stop command and reports success, there before this change, ticket CJ74SP
 test-verdict: "pass: round 2 changes tests only; go test ./core/service and npm test (496) green; nine broken variants of service.go and one of index.html each fail them; full suite, -race and e2e were green at b46daddc, shipped code unchanged since; not installed on a real macOS or Windows machine"
 hunt-verdict: "pass: 0 findings at 9198cd00; two older faults in core/service are 77RRBS and CJ74SP"
-review-verdict: "accept: all five definition-of-done items hold and no blocker was found; two missing test assertions go back once as fix-now"
-review-round: 1
+review-verdict: "accept: all five definition-of-done items hold, both findings of the first review are closed, no blocker"
+review-round: 2
 review-verdict-gaps: |-
-  note: edge: fix-now: no test pins what the rewritten plist and task XML carry beyond command, log path and user: with KeepAlive removed, RunAtLoad or the logon trigger set to false, RestartOnFailure at 0 or ExecutionTimeLimit removed, go test ./core/service still passes; fix: assert these keys in TestPlistRoundTripsHostileStrings and TestTaskXMLQuotesTheCommandLine (core/service/service_test.go)
-  note: edge: fix-now: the first-paint test ignores the attribute name (setAttribute: (_, v)), so writing data-thme instead of data-theme in core/web/ui/index.html passes all 496 tests and the light flash comes back; fix: record a value only when the name is data-theme (core/web/ui/src/shared/lib/theme.test.ts)
+  note: edge: the plist test checks the values but not the names of the keys ProgramArguments, EnvironmentVariables and StandardErrorPath, and no test checks RestartSec=5 in the systemd unit: misspelling one of those names or dropping that line still passes go test ./core/service; the shipped names and the line are right today; fix: assert them in core/service/service_test.go
   note: limit: the plist and the task XML were compared as XML with the old output and are equal in content, but were not loaded by a real launchd or Task Scheduler; there is no macOS or Windows machine here
   note: elsewhere: core/service/service.go sdQuote - a $ or a quote in the path of the binary gives a unit systemd cannot start, there before this change, ticket 77RRBS
   note: elsewhere: core/service/service.go Uninstall - drops the error of the stop command and reports success, there before this change, ticket CJ74SP
