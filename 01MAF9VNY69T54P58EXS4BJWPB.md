@@ -28,10 +28,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:57:57Z
+updated-at: 2026-12-22T16:58:44Z
 updated-by: Kinan
-claimed-by: DZQ75T-1192722
-claimed-at: 2026-12-22T16:42:09Z
+claimed-by: DZQ75T-1303572
+claimed-at: 2026-12-22T16:58:44Z
 outcome-what: "The web board's new-ticket form now offers a Discard button when its ticket was deleted elsewhere (read 404) or is off the board (read answers filed_away: archived, rejected, logbook). The text stays until Discard is pressed; Discard sends no request and offers no Undo. Page only, no Go change."
 outcome-why: "The form could never be saved or left, so no further new ticket could be created without a reload that threw the typed text away."
 outcome-resolves: "Items 1-7 ticked with tests: npm test 494/0, random test 400000 runs, npm run e2e 142/0 in Chromium and Firefox. Checked: concurrency (Discard is queued behind a running save, drops only its own draft), error paths (no status/409/500/503 show no Discard; unknown repository told apart by GET /api/repos, a failing /api/repos counts as that failure), unusual input (cleared field, restored ticket), permissions (no new input from outside is trusted beyond the server's own status and filed_away)."
