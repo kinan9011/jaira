@@ -21,10 +21,10 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T11:00:29Z
+updated-at: 2026-12-22T11:01:00Z
 updated-by: Kinan
-claimed-by: DZQ75T-1165988
-claimed-at: 2026-12-22T10:07:43Z
+claimed-by: DZQ75T-513609
+claimed-at: 2026-12-22T11:01:00Z
 outcome-what: The lane editor reads and writes through createShown; a repo switch closes the open file and its questions and frees the buttons; openEdit and Reload ignore answers that are no longer theirs.
 outcome-why: "Late answers of the repo left behind were shown in the next one, and an open file could be saved into it."
 outcome-resolves: "Late answers and refusals change nothing in the other repo, nothing typed carries over, coming back shows the saved order. Checked: concurrency (late answers, switch while out), error paths (refusals after switch), unusual input (Close or another file during Reload), permissions (no change)."
