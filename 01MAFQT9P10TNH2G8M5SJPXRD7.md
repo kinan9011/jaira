@@ -25,7 +25,7 @@ related: []
 follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits: []
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:52:50Z
+updated-at: 2026-12-22T20:52:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-22T20:45:34Z
   proof: .github/workflows/ci.yaml job web-dist runs --check; run locally without cobra, without mousetrap (Windows only) and without dompurify: each exits 1 and names the entry
 - [x] The licence of every shipped dependency is checked, and any that does not fit an MIT release is reported on this ticket
   proof: all 28 entries classified by licence text: MIT, BSD-3-Clause or Apache-2.0 (dompurify: MPL-2.0 OR Apache-2.0); none conflicts with an MIT release
-- [ ] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
+- [x] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md, end of 'Kanzo licence rule'
 - [ ] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
 - [ ] The notices cover the Go standard library and runtime too, and every licence file between a used package and its module root; a dependency without a licence text or a copyright line stops the generator instead of being skipped
 
