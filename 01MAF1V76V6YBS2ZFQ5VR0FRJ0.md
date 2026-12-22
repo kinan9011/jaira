@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:39:17Z
+updated-at: 2026-12-22T14:39:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -57,3 +57,9 @@ review-summary: "082431a6: right for a ticket on the board, logged and archived.
 - **2026-12-22 14:31 · Kinan** — in-progress 2026-12-22: text change + internal/cli/heldtext_test.go + release note + README line are in the worktree of feat/j4gsj9, NOT committed. Red on old text, green on new; vet and race group 1 green. Group 2: only internal/tui TestTheFooterShowsEveryFlushReport fails - footer lines 2 cells too wide. Cause is older: internal/tui/view.go newsBlock calls wrap(text, m.width, 2) and wrap adds the indent on top of width; the longer text hits it. Fix is m.width-2 there (tried, internal/tui -race green, reverted). core/web/ui/dist unchanged. Also: filed-away text now names 'jaira archive' for unfinished tickets, because 'logbook' refuses them.
 - **2026-12-22 14:33 · Kinan** — Coordinator: both texts shortened; with them internal/tui passes WITHOUT the view.go line, so the open question is moot. The footer overflow is an older defect of its own: reproduced on 01e4b021 with another long news line (81/80, 121/120 cells); the view.go line goes to the teamlead. Still uncommitted; full race run not repeated on the short texts.
 - **2026-12-22 14:34 · Kinan** — Decision (dispatcher): the texts are short enough without a change in internal/tui; the footer overflow is older and has its own ticket. Text only, as the teamlead asked.
+- **2026-12-22 14:39 · Kinan** — critique of 082431a6.
+BLOCKER: core/refsync/ticketmerge.go TicketLine, the filed-away text. A rejected ticket lies in the archive too. 'jaira restore' takes its rejection off, and the text ends with 'if finished logbook, else archive'. Run with two clones: ada rejects offline, grace changes the goal, ada types the printed commands: the ticket ends archived without rejected-kind, here and on the ref, and nothing says so. With 'jaira reject' as the last step the rejection is on the ref again (run, ours and theirs).
+Fix: name it, for example: then 'jaira logbook X' if finished, 'jaira reject X --why ...' if it was rejected, else 'jaira archive X'. Add 'reject' as a fourth place to TestFollowingTheHeldTextSendsTheChange and check Rejected.Kind on the ref; the release note's last sentence needs reject too. Run internal/tui after it, the footer draws this text.
+EDGE 1: 'shows both, ... sends this one, ... takes the other': the word 'sides' is gone, so 'this one' refers to nothing, least of all on the web page. 'keeps yours' and 'takes theirs' is shorter and matches the flags.
+EDGE 2: texts that still name a bare resolve as what settles it: docs/COMMANDS.md:172, README.md:1108, core/release/notes/J4GSJ9.md:3, core/release/notes/WTHAEG.md:2 (both notes unreleased). Add the two flags.
+Holds: every other printed command does what the text says, for board, logbook and archive, ours and theirs. internal/cli/web_late.go and core/role/jaira/SKILL.md are right. The web page gets the same line through push_error, the commands are complete there. Optimize not started; nothing seen that is worth a cut.
