@@ -1,7 +1,7 @@
 ---
 id: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 title: "lane remove leaves a lane file not named <id>.md"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 goal: "Removing a lane removes its file whatever the file is named, so the lane does not come back on the next load."
@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T10:06:16Z
+updated-at: 2026-12-22T10:06:20Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -30,8 +30,8 @@ outcome-why: "A lane in a differently named file came back on the next load, and
 outcome-resolves: "Tests cover another file name, two files with one id and an <id>.md holding another lane. Each failed on the old code. The full test run is still to tick."
 review-summary: none
 review-gaps: "none left. Commit d978406f answers all four findings: the web lane editor answers 409 through the existing condition, with a test; hasID and writeFile are gone from core/lane/remove_test.go; the comment on Remove is wrapped again. Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see."
-round: 2
-back-from: optimize
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "fail: in a folder like x[1], 'lanes remove' deletes the lane file of the folder x1 and keeps its own (DoD 6 not met)"
