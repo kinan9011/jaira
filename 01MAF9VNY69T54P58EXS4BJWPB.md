@@ -1,7 +1,7 @@
 ---
 id: 01MAF9VNY69T54P58EXS4BJWPB
 title: "Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:57:55Z
+updated-at: 2026-12-22T16:57:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -40,6 +40,10 @@ review-summary: |-
   2. SHOULD, same edit: core/web/ui/src/features/create-ticket/model/draft.ts:103 look() nests two then-callbacks in part() in a catch, returns null and needs d.gone!. Flat shape: one try/catch around api.read, one assignment of d.gone (filed_away: off, 404: deleted, else undefined), then throw the GONE text, or "Not saved: name (reason)", or return the ticket. part() has no other caller left: inline it and delete it.
   3. SMALL, same edit: draft.test.ts, comment "A write's 404 beside a read that answers is a ticket filed away, not deleted" is wrong since item 7: that case is a ticket still on the board. draft.ts:59 filed_away belongs on Ticket (the read), not on Held, which is also the answer of a patch.
   Let stand: Discard queued behind a running save, no Undo, the shared off-board text, 404 re-read in save (the three-turn limit of 409), the closed form reached through the toast "Back to it".
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
