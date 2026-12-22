@@ -1,7 +1,7 @@
 ---
 id: 01MAEE4DQRT5EH9RWWJGYGCASV
 title: "Web roadmap: a write refused after its dialog was closed is reported nowhere"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,13 +20,13 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T12:26:20Z
+updated-at: 2026-12-22T12:26:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
-outcome-what: "RoadmapPage.svelte: writes sent from a dialog go through dialogWrite(); a refusal that arrives after the dialog was closed is listed on the page, per change, until dismissed, sent again or another repo is shown."
-outcome-why: "A refusal of a closed dialog was shown nowhere, so the person took the change for done."
-outcome-resolves: "Create, edit, connect and remove refused after Escape show their text on the page (browser tests per write); it survives another write; a refusal with the dialog open stays in the dialog. npm test 471/471, e2e 103/103 Chromium and Firefox. Checked: overlapping writes (keyed by change, deleted when resent), refusal after repo switch (dropped, as 7JB5TH decided), text rendered as text."
+outcome-what: "Refusals are keyed by action and milestone ID instead of the shown label."
+outcome-why: "After a rename the same change sent again had another key, so its old refusal stayed."
+outcome-resolves: "Browser test with a rename in between passes in Chromium and Firefox; full run 116/116 other tests in both, npm test 476/476."
 review-summary: "core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:134,140,179,188,211 keys a refusal by its shown text, which holds the label. Rename the milestone in between and the same change sent again has another key: Remove a refused after Escape, Edit a to a2, Remove a2 goes through, and 'Remove a failed' stays. Key it by what was asked and the milestone's ID (remove/<id>, edit/<id>, connect/<id>, create/<name>) and keep the text beside the reason as the value."
 round: 2
 back-from: critique
