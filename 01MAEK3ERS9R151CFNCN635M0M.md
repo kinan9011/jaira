@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:07:19Z
+updated-at: 2026-12-22T15:07:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-832865
 claimed-at: 2026-12-22T14:57:04Z
@@ -69,3 +69,4 @@ The hourly check runs 'self upgrade --check --json' as a child with stderr on th
 Why stderr also with --json: the existing 'overridden by' warnings of self upgrade are on stderr, but are left out with --json. A script that set a mirror and gets GitHub is exactly who has to hear it, and stderr does not disturb the JSON.
 Why before the request: on a machine without GitHub access the command fails, and the skipped address is the reason.
 Why the value is not shown: the variable name is enough to find it, and an address that does not parse cannot be cleaned (see the note on BGP5QW).
+- **2026-12-22 15:07 · Kinan** — critique at 5963c6c7: no finding. One rule (trusted) decides both use and refusal, the reasons are fixed texts, only self.go and market.go print them.
