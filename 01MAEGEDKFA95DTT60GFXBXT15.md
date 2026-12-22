@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T16:08:01Z
+updated-at: 2026-12-22T16:35:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -72,3 +72,4 @@ core/web/ui/src/shared/lib/shown.ts is not involved: it orders the data of the p
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/XBXT15.md core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
 - **2026-12-22 16:08 · Kinan** — bughunt: done at ece19097 - nothing of this ticket changed since adf71c7e (SettingsPage.svelte differs only in write(), a 739NXS hunk; typeDays is as before); files: core/release/notes/XBXT15.md core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
+- **2026-12-22 16:35 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all signoff tickets once the three branches are merged"); moved to done with --force on that word
