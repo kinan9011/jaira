@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T15:51:12Z
+updated-at: 2026-12-22T15:59:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -30,6 +30,7 @@ outcome-why: Only the first of several milestones that could not be queued was r
 outcome-resolves: "DoD 1 and 3 by the three new tests; DoD 2 open until the full suite runs on the merged state. Focused -race on core/edit, move, milestone, web, internal/cli is green."
 review-summary: none
 review-gaps: "Nothing removed. Remark, not worth a round: core/milestone/write.go saveAll() and EditAll() hold the same 'first one, else also()' branch; an also() that accepts a nil receiver and returns the error would save about 6 lines. The command, web and core tests each guard a different reader and stay."
+test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-3 verified, item 2 ticked after the green suite; scratch board: queued removal of a says nothing, broken queue names a, b and c in text and in --json (milestone a, error names b and c), exit 0; web removal by TestWebRemovalNamesEveryMilestoneNotQueued; no commit of the ticket touches internal/tui"
 ---
 
 # Removing a milestone names only the first milestone that could not be queued
