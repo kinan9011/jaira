@@ -20,14 +20,14 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:17:13Z
+updated-at: 2026-12-22T14:17:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
 outcome-what: "Refusals are keyed by action and milestone ID instead of the shown label."
 outcome-why: "After a rename the same change sent again had another key, so its old refusal stayed."
 outcome-resolves: "Browser test with a rename in between passes in Chromium and Firefox; full run 116/116 other tests in both, npm test 476/476."
-review-summary: "none"
+review-summary: "When the server refuses a create, edit, connect or remove on the roadmap after its dialog was closed, the page now shows a red line above the graph that names the change and the reason. A refusal while the dialog is open still shows in the dialog only. Each line belongs to one exact change: the action, the milestone ID and everything the request sends. Another write does not end it, not even another change of the same milestone. It ends when it is dismissed, when the same change is sent again, or when another repository is shown. When the same change is sent twice, only the newer answer counts."
 round: 4
 back-from: critique
 back-by: lane
