@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:48:52Z
+updated-at: 2026-12-22T09:48:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -66,3 +66,10 @@ What a fix has to tell apart, both with equal stamps and bytes that differ from 
 2. file = an older ref state plus a hand edit, and the ref has moved since -> merge or refuse
 Neither stamp nor bytes can say which. It needs to know which ref state the file was last in step with. Idea, not checked: remember that ref commit per ticket when jaira writes, pulls or sends the file, and lease that one instead of the current ref.
 - **2026-12-22 09:26 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One worktree (feat/j4gsj9, base origin/feat/web-board 6517b0ef) carries J4GSJ9, R9D7JR, PPS4GF, MKQ650 in this order; at least one commit per ticket. Workers are subagents of the dispatcher.
+- **2026-12-22 09:48 · Kinan** — Plan reasoning (pre-process). One rule for J4GSJ9 and R9D7JR: a stamp names one ref state, and a file is judged against the one ref commit that was read.
+1. Every jaira write moves updated-at forward by at least a second. A hand edit keeps updated-at and updated-by, so these two say which ref state it was built on.
+2. A file that is not the ref's bytes leases the OLDEST ref state with its stamp and updated-by; none means no lease. The push is then refused and merged from the right base. Oldest, because older jaira builds left several states with one stamp.
+Why not the remembered ref commit per ticket (the idea above): a second worktree's files come from git checkout, so it has no record exactly there; a checkout or reset that puts an older file back makes the record wrong; it adds a write that can be lost in a crash. The rule here needs no new file, field or state.
+Why a limit of one hour: a clock or typo far in the future (2999) would otherwise stay on the ticket forever. Beyond it the write takes the real time, as today.
+Checked with a prototype in a scratch copy, not in this branch: all existing core and internal tests stay green; hand edit and second worktree merge clean.
+KNOWN LIMIT: a file copied from another worktree while that write is still unsent, and a write by the SAME person (or both without updated-by) with the very same stamp from a third place: still overwrites. Nothing in the file tells the two apart. By a different person it is held.
