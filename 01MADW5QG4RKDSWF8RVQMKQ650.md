@@ -21,8 +21,10 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T09:26:29Z
+updated-at: 2026-12-22T09:26:47Z
 updated-by: Kinan
+claimed-by: DZQ75T-2994734
+claimed-at: 2026-12-22T09:26:47Z
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
