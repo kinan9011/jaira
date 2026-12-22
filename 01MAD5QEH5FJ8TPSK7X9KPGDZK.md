@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:52:01Z
+updated-at: 2026-12-22T09:52:40Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -57,7 +57,8 @@ back-count: 1
   proof: remove_test.go TestRemoveDeletesTheFileThatHoldsTheLane/id.md_holds_another_lane
 - [x] acceptance rule: refusing a remove is better than deleting a file that holds something else
   proof: core/lane/order.go Remove: two or more files refuse before anything is written
-- [~] The web lane editor answers 409, with the files named, when two files hold the lane to remove; test
+- [x] The web lane editor answers 409, with the files named, when two files hold the lane to remove; test
+  proof: internal/cli/web_config_test.go TestWebLaneRemoveRefusesALaneHeldByTwoFiles
 
 ## Options
 
