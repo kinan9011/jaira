@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:37:21Z
+updated-at: 2026-12-22T15:42:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -32,6 +32,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Nothing removed. sent/told look like shown.ts (page data) and refusals.svelte.ts (lines keyed by the whole change), but the rule differs: the newest ANSWERED save speaks, so an older refusal shows until the newer save lands. Neither can be called instead. Remark, not worth a round: SettingsPage.svelte next() and tell() could be one function that returns the teller, as refusals.send() does; k and n would then not be passed around (about 3 lines)."
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
