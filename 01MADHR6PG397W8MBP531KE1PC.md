@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:53:23Z
+updated-at: 2026-12-22T07:53:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -31,6 +31,7 @@ outcome-resolves: "DoD 1: the first open rereads, covered by a node test. DoD 2:
 review-summary: none
 review-gaps: none
 test-verdict: "pass: gates at ec8db063: go vet and go test -race -count=1 ./... RC=0, npm test 449/449, build ok with dist unchanged, e2e Chromium 55/55 and Firefox 55/55; DoD 1-2 verified in live.test.ts; scratch page in Chromium and Firefox: with /api/events held a late ticket is absent, appears once the stream opens; a plain load reads the board 1-2 times (2 when the stream opens after the list answer); change writes nothing, so no two-writer run"
+hunt-verdict: "pass: bughunt done at ec8db063, 0 change, 0 pre-existing"
 ---
 
 # Web board misses a change that lands before the live stream opens
