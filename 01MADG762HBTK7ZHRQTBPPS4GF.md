@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:35:31Z
+updated-at: 2026-12-22T10:35:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-2364014
 claimed-at: 2026-12-22T10:29:11Z
@@ -50,7 +50,7 @@ claimed-at: 2026-12-22T10:29:11Z
 
 - [x] Failing test, new file internal/cli/fetchsend_test.go, TestTypedFetchSendsWhatWaits: cloneWithRemotes, pull a ticket, 'note' inside offline(), then runAndSend(fetch). Expect: outbox empty and remoteTicket holds the note. Red today: flushRefs returns early because this process queued nothing (refs.Dirty() is false), so the note stays queued
 - [x] Failing test, same file, TestRejectRefusalNamesACommandThatSends: a pulled ticket with an unsent note and its file removed; 'reject' is refused and names 'jaira fetch'; run that; the same reject then succeeds. Red today: the second reject is refused with the same words
-- [ ] Failing test, same file, TestTypedFetchReportsAMergeAndAHeldTicket: a second clone writes the ref first, once another field, once the same field; the typed fetch prints TicketLine for each on stderr, each once. Red today: nothing is sent and nothing printed
+- [x] Failing test, same file, TestTypedFetchReportsAMergeAndAHeldTicket: a second clone writes the ref first, once another field, once the same field; the typed fetch prints TicketLine for each on stderr, each once. Red today: nothing is sent and nothing printed
 - [ ] Guard test, same file, TestBackgroundFetchSendsNoTicket: the args of refsync.FetchTask against the same waiting note; the ref is unchanged, the entry still queued, stderr empty. Green today and has to stay green: it pins the decision that only a typed fetch sends
 - [ ] core/refsync/refsync.go, beside Dirty: a one-line method SendWaiting that sets y.dirty, so the one flush after the command runs. Not a direct Flush inside fetch: together with afterCommand that would flush twice and report a held ticket twice
 - [ ] internal/cli/fetch.go: after refs.Incoming() succeeded, call refs.SendWaiting() unless g.milestonesOnly. flushRefs, SpawnFetch, FetchTask and web.go fetchInChild stay as they are: both background callers already pass --send-milestones-only
