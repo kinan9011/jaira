@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:41:31Z
+updated-at: 2026-12-22T16:41:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1171258
 claimed-at: 2026-12-22T16:38:23Z
@@ -69,3 +69,6 @@ claimed-at: 2026-12-22T16:38:23Z
 
 ## Progress
 - **2026-12-22 16:38 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. Settled by the teamlead: a Discard button, shown only after the server said 404 for the form's ticket; a 404 never drops the typed text by itself. No change in internal/tui, none in Go code unless the page cannot tell a 404 from other failures without it.
+- **2026-12-22 16:41 · Kinan** — Checked against a running 'jaira web' (67d65bde), what answers 404: a deleted ticket: read and every write 404. A ticket filed away elsewhere: read 200, every write 404 (reads look in the archive and logbook, writes do not). A repository the server does not know: read 404, 'no repository ...'. A missing definition-of-done line: 409, not 404. So only the read's 404 decides, and an unknown repository is told apart by GET /api/repos, not by the English error text. No Go change needed.
+Rejected: carrying the status on the errors save() and part() throw; left() and saveDraft() would both have to judge it, and could not tell a write's 404 from a read's. Rejected: awaiting discard before closing the panel; it could close a ticket opened meanwhile.
+Left out on purpose, for the teamlead: a ticket filed away elsewhere while its form holds unsaved text still blocks the next new ticket until 'jaira restore'. The ticket is not deleted, so this ticket's Discard does not apply. Derived from the answers above, not played in a browser.
