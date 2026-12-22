@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T14:00:31Z
+updated-at: 2026-12-22T14:00:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -40,6 +40,14 @@ review-gaps: |-
   note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; new ticket
 test-verdict: "pass: 14c52ae4, own clone: go vet ok, core/web ok, internal/cli ok on the second -race run (first run red in one timing subtest, see note), npm test 477/477, build leaves dist unchanged, e2e 120/120 Chromium and Firefox. By hand with a second clone: after an unqueued note, title and tag the new message followed word for word delivers all three; a refused single move with typed text and a broken queue answers 409 with not_queued, keeps text and lane, claims nothing when nothing was typed."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (1 found at 65265fbc, fixed in fd20f159), 1 pre-existing filed as 8YD0P2"
+review-verdict: "accept: all five definition-of-done items hold; every ticket write answers its record, restore records nothing; confirmed with a queue that really cannot be written; the gaps are rare and lose no data"
+review-round: 3
+review-verdict-gaps: |-
+  note: edge: leaving the form of an empty new ticket takes the ticket back; when that delete cannot be queued the page says "Empty ticket removed", but the ticket is still on its ref and comes back as a card, and the warning shows only once that card is opened. Confirmed by a run of the delete (200 with unqueued, a read still finds the ticket); the page side by reading. Needs the queue to break between create and leaving. Fix: show the warning in that notice (core/web/ui/src/features/create-ticket/model/draft.ts leave(), core/web/ui/src/app/App.svelte)
+  note: edge: in a bulk move not_queued can still name a ticket that a later move of the same request queued, while unqueued no longer does; core/web/write.go Recorded.add. Fix: build the text from unqueued
+  note: limit: reloading the page forgets the warnings, as for milestones
+  note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
+  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; new ticket
 ---
 
 # Web: a ticket write that was saved answers 500 when its ref cannot be queued
