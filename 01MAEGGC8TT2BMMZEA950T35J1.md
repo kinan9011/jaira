@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:21:37Z
+updated-at: 2026-12-22T15:21:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:32Z
@@ -53,7 +53,7 @@ claimed-at: 2026-12-22T14:42:32Z
 - [x] core/ticket/bodyview.go StripChecklistSections, first pass: the same condition, so 'proof: from the note' is not marked as drawn and stays as text in the terminal detail view, which does not take the notes out
 - [x] New file internal/cli/web_note_proof_test.go, TestWebPanelShowsAProofAndANotesProofOnce, built like TestWebPanelKeepsTypedProse (newWriteBoard, editTicketFile): count both texts over rest, notes and plan_items. No change in web_panel.go
 - [x] core/release/notes/0T35J1.md, in the same commit: '- Expect the proof written under a checklist item to stay: a proof: line inside a progress note below it no longer replaces it.'
-- [ ] gofmt, go vet, go test ./core/ticket ./internal/cli ./internal/tui in the container
+- [x] gofmt, go vet, go test ./core/ticket ./internal/cli ./internal/tui in the container
 
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
