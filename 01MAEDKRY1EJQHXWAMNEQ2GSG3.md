@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T10:10:07Z
+updated-at: 2026-12-22T10:23:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -38,6 +38,8 @@ claimed-at: 2026-12-22T10:08:12Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/selfupdate/cache_test.go: extend the table of TestStaleAtThresholds with "61 minutes ahead is stale" (age -61m, want true) and "59 minutes ahead is not stale" (age -59m, want false). Run it: the first new row fails.
 
 ## Progress
 
