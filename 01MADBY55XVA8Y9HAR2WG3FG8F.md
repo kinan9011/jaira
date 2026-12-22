@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:40:43Z
+updated-at: 2026-12-22T07:40:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956308
 claimed-at: 2026-12-22T07:38:46Z
@@ -59,6 +59,8 @@ Class of fault: a view cuts more than the other view shows. Input classes for th
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/ticket/bodyview_test.go: failing table test for StripChecklistSections: prose before, between and after items in Plan, Definition of Done and After done stays under its heading; items and proofs are gone; the earlier of two proofs stays; a proof with no item above it stays; empty section, NewBody template, placeholder above real items and CRLF leave no heading; a code block keeps its lines
 
 ## Progress
 
