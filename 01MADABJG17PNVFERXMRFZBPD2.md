@@ -17,11 +17,11 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:11:40Z
+updated-at: 2026-12-22T09:23:32Z
 assignee: Kinan
 updated-by: Kinan
-claimed-by: DZQ75T-2323436
-claimed-at: 2026-12-22T09:04:59Z
+claimed-by: DZQ75T-2939201
+claimed-at: 2026-12-22T09:23:32Z
 ---
 
 # TUI delete removes a ticket that others still reference
