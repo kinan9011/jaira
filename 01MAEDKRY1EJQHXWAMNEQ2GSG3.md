@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T12:35:51Z
+updated-at: 2026-12-22T12:35:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -28,7 +28,8 @@ claimed-at: 2026-12-22T10:08:12Z
 
 ## Definition of Done
 
-- [ ] Stale reports a checked_at more than MaxAge in the future as stale; a test covers it
+- [x] Stale reports a checked_at more than MaxAge in the future as stale; a test covers it
+  proof: core/selfupdate/cache_test.go: TestStaleAtThresholds '61 minutes ahead is stale', TestPollCacheReplacesAFutureTimestamp
 
 ## Options
 
