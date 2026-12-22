@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T09:14:51Z
+updated-at: 2026-12-22T09:14:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-2652354
 claimed-at: 2026-12-22T09:14:46Z
@@ -88,6 +88,11 @@ Class of fault: a view cuts more than the other view shows. Input classes for th
 2. internal/tui/view.go:1013 renderBodySections pads the label to 12 columns but 'definition of done' has 18, so the first prose line now shown under it runs 2 columns past the width and the follow-up split pane cuts a word (reproduced at widths 60, 80, 100). Wrap the first line by the real label width, or put a label longer than 12 on its own line. Add a test with a long prose line under Definition of Done.
 Older tickets, checked over all 337 files: notes outside Progress (this ticket has 3 under Definition of Done) show as text under that heading in both views; before, neither showed them. Notes in the older form '- **date** — text' without an author are not parsed as notes; the panel hid them, now it shows them under Progress. Both are better than before, nothing to change. They are not counted as notes and stand as raw markdown.
 - **2026-12-22 08:18 · Kinan** — critique round 2: none. Both round-1 findings are fixed: headings with their own text stay (core/ticket/bodyview.go:86), a label over 12 columns gets its own line (internal/tui/view.go:1015). Callers checked: the web panel and the terminal detail body, which the split pane shares. A throwaway test over 318 ticket and logbook files found no body line lost and no checklist item doubled. Left alone per the round-1 note: the terminal still hides a heading with nothing under it.
+- **2026-12-22 09:14 · Kinan** — critique: round 4, no finding. The finding of 08:58 is fixed in 87684229: internal/cli/web_panel.go:79 calls StripNotes first, and TestWebPanelKeepsTypedProse has the body.
+Compared old and new order: all 341 markdown files under .jaira give the same text. 600000 random bodies: nothing doubled, 1667 lines the old order lost now show.
+One case shows less than before (10 lines in the random bodies): a checklist section typed inside Progress, an item with a proof, then a note with its own 'proof:' line. The parser gives the note's proof to the item, so the item's real proof shows nowhere.
+Let stand: the cause is checklistUnder in core/ticket/schema.go (e7577d98, older than this branch), and no ticket has such a body. Follow-up ticket filed.
+Tests: core/ticket and internal/tui green. internal/cli had one failure, TestWebMoveRefusesATicketThatLeftTheLaneShown, 'TempDir RemoveAll cleanup: directory not empty', no assertion; alone it passes 5 of 5.
 
 ## Options
 
