@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T13:59:45Z
+updated-at: 2026-12-22T13:59:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:58Z
@@ -31,6 +31,9 @@ review-summary: "The page now keeps the value picked in a select only while its 
 review-gaps: "note: limit: when an older pick of a row is refused after a newer pick was sent, its message stays under the row although the select shows the newer, saved value; core/web/ui/src/pages/settings/ui/SettingsPage.svelte write(), older than this ticket"
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-3 verified (e2e refused-row and older-refusal tests). Real refusal (unwritable home) puts the select back and shows the error; two servers saving different settings at once, 30 rounds, no write lost. The change writes nothing itself."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
+review-verdict: "accept: all three definition-of-done items hold for all three selects; no defect found in the page or the shared read and write rule"
+review-round: 1
+review-verdict-gaps: "note: limit: when an older pick of a row is refused after a newer pick was sent, its message stays under the row although the select shows the newer, saved value; core/web/ui/src/pages/settings/ui/SettingsPage.svelte write(), older than this ticket"
 ---
 
 # Web Settings page: a refused choice stays selected although it was not saved
