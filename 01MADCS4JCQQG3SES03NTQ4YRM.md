@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T10:01:44Z
+updated-at: 2026-12-22T10:02:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:33Z
@@ -41,12 +41,12 @@ review-check: |-
   2. Make a throwaway board: export JAIRA_HOME=$(mktemp -d) JAIRA_NO_UPDATE_CHECK=1; cd $(mktemp -d); git init -q --bare r.git; git init -q -b master w; cd w; git remote add origin ../r.git; git commit -q --allow-empty -m i; git push -q -u origin master; $J init; $J share; git add -A; git commit -qm board; git push -q
   3. $J create Demo --goal g --context c --dod one ; $J milestone create a ; $J milestone create b ; $J fetch
   4. Break the milestone queue: Q=$(find $JAIRA_HOME -name milestone-ids); rmdir $Q; touch $Q
-  5. Run: $J web --port 4811
+  5. Run in the same terminal: $J web --port 4811 & (it goes on in the background)
   6. Open http://127.0.0.1:4811/ and the ticket Demo, click Change milestones, tick a. A red line says: milestone "a" was written here but could not be queued for the remote, then the cause and what to do, with a Dismiss button.
   7. Tick b. Now two such lines stand there, one for a and one for b. A separate line "Saved here, not pushed yet" names the failed push.
   8. Add a note to the ticket. Both lines for a and b are still there.
   9. Click Dismiss on b. Only the line for a is left.
-  10. In a second terminal with the same JAIRA_HOME and folder: rm $Q; $J fetch. Do not reload the page. After a moment a and b are unticked, as the text warned.
+  10. In the same terminal run: rm $Q; $J fetch. Do not reload the page. After a moment a and b are unticked, as the text warned.
   11. Tick a. Its red line goes, and a stays ticked after another $J fetch.
 review-verdict-gaps: |-
   note: edge: the warning does not last until the person can act on it: notices.ts:3-6 drops it on the next clean write of any ticket in the repository, and replaces it when a second pick on the same ticket fails too; run on a scratch board, two failed picks, both gone after the fetch, only the last one named. Needs a rule for when it ends (keep it apart from push failures, collect per milestone); accepted as a known limit before the work, and best done once for both pages
