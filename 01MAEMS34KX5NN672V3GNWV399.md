@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T14:49:11Z
+updated-at: 2026-12-22T14:49:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:13Z
@@ -31,6 +31,10 @@ claimed-at: 2026-12-22T14:42:13Z
 ## Definition of Done
 
 - [ ] The override warnings of self upgrade, self upgrade --check and the market show the host but not the password; a test for each of the three variables
+- [ ] The user info is hidden in every form: user only (often a token), user:password, percent-encoded, a password with @ / # ? : or a space; one table test over all of them
+- [ ] Errors hide it as well: a 401 from the mirror, a refused connection, --version '1%zz'; tested
+- [ ] The mirror still receives the user name and password: a test server that asks for them is answered
+- [ ] Acceptance rule: hiding a harmless address is better than showing a secret
 
 ## Options
 
