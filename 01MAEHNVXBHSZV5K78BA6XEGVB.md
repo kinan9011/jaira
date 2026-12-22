@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:55:55Z
+updated-at: 2026-12-22T15:55:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -60,7 +60,7 @@ hunt-verdict: "fail: bughunt done at 70c52da2, 2 change blockers (glued ##Plan/#
 - [x] Acceptance rule: counting one checkbox too many is better than missing one, and a Definition of Done or After done section is never lost
   proof: TestSectionsOfHeadings 'glued plan below the notes', 'stray fences over the plan', 'stray fences over the options', 'checkbox before a fence sign', 'unclosed fence', 'fence naming a gate'; TestOpenStepUnderAnUnusualPlanHeadingBlocks; limits in the round 3 note
 - [x] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
-  proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows, incl. 'fence naming a gate', 'fence in a bullet', 'fence in a numbered item'; TestManyUnclosedFencesStayLinear
+  proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows, 'fenced comments that only hold plan', 'fenced level-one plan comment'; TestManyUnclosedFencesStayLinear
 A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
 
 ## Options
