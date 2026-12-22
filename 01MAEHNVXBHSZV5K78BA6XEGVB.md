@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:42Z
+updated-at: 2026-12-22T15:13:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-22T14:42:23Z
   proof: one-off old/new dump of .jaira tickets, logbook, archive: 349 files, 3805 items, cmp identical
 - [x] Acceptance rule: counting one checkbox too many is better than missing one, and a Definition of Done or After done section is never lost
   proof: TestSectionsOfHeadings 'unclosed fence', 'stray fence before a fenced block', 'title with ...'
-- [ ] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
+- [x] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
+  proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows
 A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
 
 ## Options
