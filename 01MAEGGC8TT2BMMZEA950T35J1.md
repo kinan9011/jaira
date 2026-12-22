@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T16:29:39Z
+updated-at: 2026-12-22T16:31:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1102504
 claimed-at: 2026-12-22T16:29:23Z
@@ -32,7 +32,7 @@ outcome-resolves: "The reported body parses with proof 'real' and both texts sho
 review-summary: "The dated first line of a progress note now ends the checklist item above it, as a heading does. A 'proof:' line inside the note is therefore the note's text and no longer overwrites the item's proof. The rule sits in the parser (core/ticket/schema.go checklistUnder) and in the function that takes the drawn checklists out of the body (core/ticket/bodyview.go StripChecklistSections), so the gate, the terminal and the web panel agree. It uses the pattern the note reader already uses to find a note."
 review-gaps: "note: elsewhere: core/ticket/checklist.go:137 (SetItemProof) looks only at the line right below the item, there before this change: with a blank line or text between item and proof, jaira dod --proof writes a second proof line and the older one below still wins"
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; live web panel shows proof real and each text once for the ticket shape; dod --proof replaces the item line, note intact; bad index rc 3 file unchanged; 20x two parallel dod writes: 0 lost. Edge: a line without \"- \" or without time is not a note by the board rule, its proof: line still counts for the item"
-hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
+hunt-verdict: "pass: bughunt done at b2cd356e, 0 findings of this change since 70c52da2"
 review-verdict: "accept: all five criteria hold in the code and their tests; no blocker"
 review-round: 1
 review-check: |-
