@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T14:44:00Z
+updated-at: 2026-12-22T14:44:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -224,3 +224,4 @@ To rebuild it if the cache is gone, on the helpers of core/refsync's tests:
 - **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - 3 findings (3 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/refsync/ticketmerge.go core/gitref/gitref.go core/merge/merge.go core/edit/set.go internal/cli/web_board.go core/web/ui/src/features/move-ticket/model/moves.ts core/release/notes/J4GSJ9.md core/outbox/outbox.go core/ticket/store.go internal/cli/web_late.go internal/cli/web_write.go internal/cli/web_move.go core/web/write.go
 - **2026-12-22 14:43 · Kinan** — bughunt: pre-existing: core/outbox/outbox.go queueKind - corrects the 'change: blocker' note on '!old.Merged': the same steps overwrite the teammate's goal on 6517b0ef, 9c041827, 01e4b021 and 5e76db70, 5 of 5 runs each with the teammate's write earlier or in the same second (merge step taken; without it 5 of 5 keep it; teammate later: restored file refused as stale, the delete removes the ticket). Only df045519 held it, 83bbc94a took that back for merged entries. Ran: CLI in a scratch clone.
 - **2026-12-22 14:44 · Kinan** — bughunt: pre-existing: core/refsync/refsync.go detached, last line '(e.Merged || len(e.Held()) > 0) && !file.UpdatedAt.Equal(q.UpdatedAt)' - corrects the 'change: blocker' note on web 409: same on 01e4b021. Needs a merged or held entry, a plain queued write or none answers 200 not_queued. patch and tick: 409 although the file is written; archive, logbook, reject: 409, ticket stays; delete and move: 200 not_queued. Ran: jaira web and curl, both builds, a debug print naming the clause.
+- **2026-12-22 14:44 · Kinan** — bughunt: pre-existing: internal/cli/web_late.go Record text 'sends all of it' - corrects the 'change' note: on 01e4b021 and 5e76db70 alike the next write after a not-queued one is held and the remote gets neither.
