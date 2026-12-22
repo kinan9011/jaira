@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:45:26Z
+updated-at: 2026-12-22T07:45:28Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -75,3 +75,4 @@ Steps, reproduced with createLive: repo a is shown, b is listed as broken; r (or
 The window is as short as one /api/repos answer, and the base commit has the same fault, but it is this ticket's own class (board decision on a list older than the event) and breaks the rule in the header of live.ts.
 Tried on a scratch copy: with that one line the 44 tests of live.test.ts pass, and a random run of 20000 sequences (break, repair, repo gone, select, pause, reconnect, r, answers out of order) ends wrong 0 times instead of 8. No loop: that branch sends no request. Please add the steps above as a node test and rebuild core/web/ui/dist.
 Let stand: the flag itself. Reading the list first and then always the board would be simpler, but reads the board twice at start, which definition-of-done item 2 of 1KE1PC forbids.
+- **2026-12-22 07:45 · Kinan** — critique round 2 (ec8db063): the finding is answered, nothing new. The new node test fails on live.ts of 99e1223d and passes now; the random run of 20000 sequences on the committed live.ts ends wrong 0 times (8 before); npm test 449/449. The header rule and the comment on recheck match the code. No loop: the info.error branch sends no request, and the next board read clears the flag.
