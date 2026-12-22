@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T14:58:20Z
+updated-at: 2026-12-22T14:58:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
@@ -35,6 +35,7 @@ back-by: lane
 back-count: 1
 review-gaps: "Tests only. behind_test.go: the two pull tests share pullWhileHeld; offboard_race_test.go: one-shot hook as an atomic flag, filed as a bool, the extra write operation without copying a row. Left: the three small recorders in ticket and edit tests, each does another thing in another package; the after-done check in both edit.Logbook and Store.Logbook, sweeps reach only the second; the lookup by id after the wait in hold. Mutants for early unlock, prefix lookup, no second lookup and pull without lock go red."
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; 40 parallel rounds each of archive, logbook, reject, delete: one place only, 0 lock timeouts; a note behind a delete whose ref removal is unsent exits 3 'pull it first', ref then removed"
+hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
