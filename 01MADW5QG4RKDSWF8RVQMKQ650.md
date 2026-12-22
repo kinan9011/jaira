@@ -21,10 +21,10 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T14:58:49Z
+updated-at: 2026-12-22T14:59:08Z
 updated-by: Kinan
-claimed-by: DZQ75T-3148863
-claimed-at: 2026-12-22T11:54:10Z
+claimed-by: DZQ75T-858943
+claimed-at: 2026-12-22T14:59:08Z
 outcome-what: "Archive, logbook, reject and delete check and move the ticket under its lock (Store.hold); logbook and sweeps re-check the lane inside it; the stale-file refresh of pull reads under it"
 outcome-why: "They moved or removed a file without the lock every write holds, so a parallel write left a ticket on the board and in the archive, or filed unfinished work"
 outcome-resolves: "A parallel write is now kept or refused as not_found: one place only; sweeps and logbook leave a ticket that left the lane; pull does not write a filed ticket back. Race tests fail before and pass after"
