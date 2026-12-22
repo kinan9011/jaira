@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:46:34Z
+updated-at: 2026-12-22T15:59:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -90,3 +90,4 @@ Checked by reading: Open again while busy, with another file open, after a switc
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: internal/cli/web_config.go (SaveLaneFile: version check, then WriteAtomic) - DATA LOSS class, narrow window: read-check-write of a lane file in the per-user catalogue is guarded by w.mu only, which is per repository; no file lock as PatchSettings takes for the default board. example: two tabs on two repos save the same built-in override within milliseconds, both pass the version check, the second overwrites the first with no stale refusal. ran: read
 - **2026-12-22 15:46 · Kinan** — hunt report: 3 findings, 1 change (edge), 2 pre-existing (one data-loss class) | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 3 findings (1 change, 2 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7SM3HX.md core/web/config.go core/web/ui/dist/assets/index-BhGIXITi.js core/web/ui/dist/assets/index-mD6jx7Jc.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/shared/api/http.test.ts core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/lib/refusals.svelte.ts core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte core/web/web.go internal/cli/web_config.go internal/cli/web_config_test.go
+- **2026-12-22 15:59 · Kinan** — testing: note: edge: class: proof lines that name line numbers go stale with a base merge; example: DoD proofs cite move.e2e.ts:1734/1755/1767/1794, the tests stand at 1836/1857/1869/1896 at adf71c7e (all found by name and green); fix: cite test names only. Not a blocker.
