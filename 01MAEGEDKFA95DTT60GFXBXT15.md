@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T14:48:56Z
+updated-at: 2026-12-22T14:48:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -41,6 +41,10 @@ claimed-at: 2026-12-22T14:42:01Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/web/ui/src/pages/settings/ui/SettingsPage.svelte, the oninput of #set-days: after days = ... and putBack() add one rule: if parseDays(e.currentTarget.value) has no 'error', errors.days = ''. parseDays is the check saveDays() uses; add no second one. Move the handler into a function typeDays(v: string) beside toggle(). aria-invalid and aria-describedby already follow errors.days. Do not show an error while typing: only Save does.
+- [ ] core/web/ui/e2e/move.e2e.ts, beside 'days and a box put back show what is saved elsewhere since': test 'a valid number of days ends the error under it': read the saved value, fill 'abc', Enter, #err-days is there and aria-invalid is 'true'; fill 'ab': still there; fill the saved value: #err-days gone, aria-invalid 'false', Save disabled. Same once more with 10000 and then an unsaved valid value.
+- [ ] core/release/notes/XBXT15.md, one line; npm test, npm run build, go build, npm run e2e in both browsers.
 
 ## Progress
 
