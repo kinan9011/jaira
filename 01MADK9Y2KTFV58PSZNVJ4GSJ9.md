@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:40:05Z
+updated-at: 2026-12-22T12:40:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
@@ -174,3 +174,4 @@ Yes or no:
 1. (Recommended) Yes, one more round: two conditions (CheckFresh treats a queued delete as 'no write waiting'; a ticket write that replaces a delete keeps its own lease). Already tried: 12 variants, the 57-case sweep, core/refsync, core/outbox and core/edit green. With it a table test over every pair of queued entry and new entry, so the spot is closed as a whole. If critique finds something there again, I stop for good.
 2. No: accept it as a known limit, note it for signoff, go on to the review.
 - **2026-12-22 12:24 · Kinan** — TEAMLEAD DECISION 2026-12-22: one more repair round, yes. It is a loss of a teammate's text that this branch introduced and the repair is tried. Part of the round: a table test over every pair of queued entry and new entry (write, delete, move off the board; same and different updated-by; same second and later), and one comment at that spot stating which lease wins. Critique reads the table for missing rows. If it then finds another loss there that this branch introduced: stop, ask the teamlead with the option to take the last repair out; a loss already on 6517b0ef becomes a follow-up.
+- **2026-12-22 12:40 · Kinan** — Repair of the critique blocker: a ticket write over a queued delete keeps its own lease (outbox.queueKind, rule in the comment there), and CheckFresh runs builtOn unless a write is queued. One change to the tried fix: not when that lease is empty, else a ref removed after the delete was queued came back (8 table rows). Table: core/refsync/nobase_test.go TestNoPairOfQueuedAndNewEntryLosesTheTeammate, 270 rows, 10 skipped: ref removed and fetched before anything was queued, red on 6517b0ef too, the open question of QW6F9B.
