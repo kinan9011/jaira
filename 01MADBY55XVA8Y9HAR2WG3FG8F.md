@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T10:02:09Z
+updated-at: 2026-12-22T10:04:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:36Z
@@ -36,17 +36,15 @@ back-count: 1
 review-gaps: "note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test and no person has looked yet; step 5 of the check covers it"
 test-verdict: "pass: 87684229: same gates green; DoD 1-5 and 7 verified, 6 left as it stood for the person; '#79', '#42' between items, '### Plan B' and prose after an emptied section show once in the panel answer and in the terminal at 60/80/120; fresh and CRLF tickets show no empty section; unknown ticket 404 / exit 5; the change writes nothing"
 hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (release note wording), 1 pre-existing filed as 6XEGVB"
-review-verdict: "accept: criteria 1 to 5 hold, no text is lost in the web panel; no blocker. Criterion 6 is struck, not seen"
-review-round: 2
+review-verdict: "accept: criteria 1 to 5 and 7 hold at 027e7524, in the code, in the tests and on a real board in both views; no blocker. Criterion 6 is struck, not seen by a person"
+review-round: 4
 review-check: |-
   1. Do steps 1 to 3 of the check on TQ4YRM: they build /tmp/jaira-try as $J and make a throwaway board with the ticket Demo.
   2. $J pull <id of Demo> , then open its file in .jaira/tickets/ in an editor. Type these lines and save: "Prose under plan." below ## Plan ; "Prose between." and "#42 blocks this" below the item in ## Definition of Done ; "Prose under progress." and "#79 is the cause" below ## Progress ; "### Plan C: after the freeze" as the last line. Then run: $J note <id of Demo> "a note"
   3. Run: $J web --port 4811 & (it goes on in the background). Open http://127.0.0.1:4811/ and the ticket Demo. The Body part shows each typed line once, under Definition of Done, Plan and Progress. The item "one" shows once under Done when, the note once under Notes. The line starting <Steps, in order is nowhere.
   4. Create a second ticket with $J create Fresh --goal g --context c --dod one and open it on the web. Its Body shows Options only, no empty Plan or Progress heading.
   5. Stop the web board with kill %1 and run $J. Press Enter twice: once for the board, once for Demo. The same lines stand readable below the checklists, "#42 blocks this" and "#79 is the cause" included, and "plan c: after the freeze" has a line of its own. Make the window narrow: no line runs past the edge.
-review-verdict-gaps: |-
-  note: elsewhere: internal/tui/view.go:1034 the terminal takes every line starting with # for a section label and drops it when nothing stands under it, so "#79 is the cause" alone under Progress shows on the web and not in the terminal, and the release note is too wide by that case; rule older than this ticket (6b77a3b5), goal and criteria 1, 2, 4 are about the web panel. New ticket: decide what counts as a heading and which empty ones show
-  note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test, nobody has looked at it; step 4 of the check covers it
+review-verdict-gaps: "note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test and no person has looked yet; step 5 of the check covers it"
 question: ""
 ---
 
