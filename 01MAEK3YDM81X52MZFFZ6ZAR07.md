@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:29:32Z
+updated-at: 2026-12-22T15:29:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:43Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T14:42:43Z
 
 - [x] Loading lanes in a folder named x[1] reads that folder only, with a test
   proof: TestLanesAreReadFromTheirOwnFolderWhateverItsNameIs/x[1] (core/lane/folder_name_test.go)
-- [ ] Every place in core/lane that lists lane files does it by folder: today's board, named boards, shared lanes, the catalogue in the home folder; tested with [ ], * and ?
+- [x] Every place in core/lane that lists lane files does it by folder: today's board, named boards, shared lanes, the catalogue in the home folder; tested with [ ], * and ?
+  proof: same test: Load, LoadBoard, Shared, Installable over x[1], x*, x?; laneFilePaths in core/lane/order.go; no filepath.Glob left outside tests
 - [ ] Opening a board in such a folder does not set it up again: its own lane and order files are unchanged after Load; tested
 - [ ] Unchanged and tested: a linked lane file and a linked shared folder are read, a folder named x.md is no lane file, a missing folder is no error
 
