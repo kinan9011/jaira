@@ -25,7 +25,7 @@ related: []
 follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits: []
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:52:43Z
+updated-at: 2026-12-22T20:52:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-22T20:45:34Z
 
 - [x] THIRD_PARTY_NOTICES in the repository root holds the copyright line and licence text of every Go module linked into the binary on any released platform, and of svelte, marked and dompurify
   proof: THIRD_PARTY_NOTICES: 28 entries, 23 Go modules over six platforms plus the Go library, and clsx, dompurify, marked, svelte; written by scripts/third-party-notices.mjs
-- [ ] Every release archive contains THIRD_PARTY_NOTICES: it is listed under files: in .goreleaser.yaml and a snapshot build shows it in the tar.gz and the zip
+- [x] Every release archive contains THIRD_PARTY_NOTICES: it is listed under files: in .goreleaser.yaml and a snapshot build shows it in the tar.gz and the zip
+  proof: .goreleaser.yaml archives.files; goreleaser v2.13.1 snapshot on 2026-12-22: all four tar.gz and both zips list THIRD_PARTY_NOTICES
 - [ ] CI fails when a shipped Go module or a library bundled into core/web/ui/dist is missing from THIRD_PARTY_NOTICES, shown by a run with one entry removed
 - [ ] The licence of every shipped dependency is checked, and any that does not fit an MIT release is reported on this ticket
 - [ ] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
