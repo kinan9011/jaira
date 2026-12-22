@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T13:50:36Z
+updated-at: 2026-12-22T14:16:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-1399285
 claimed-at: 2026-12-22T13:50:29Z
@@ -31,7 +31,7 @@ question: ""
 outcome-what: "A ticket write over a queued delete keeps its own lease only if the replaced entry was not a merge; the pair table has merged and held old entries and every row asserts its outcome."
 outcome-why: "A merged file keeps the teammate's updated-by, so it passed for their write and went over their later change."
 outcome-resolves: "DoD 11: table 594 rows, 584 pass, 10 skipped (QW6F9B, older), 4 red before the condition. gofmt, go vet, go test -race ./... green."
-review-summary: "df045519: one more loss at the same spot, new with this commit, so the ticket stays in critique for the teamlead. A merged write that waits, then a delete, the file comes back, a write: the teammate's change of that second is overwritten. core/outbox/outbox.go queueKind; one-condition fix tried and green, in the note."
+review-summary: "none"
 round: 6
 back-from: critique
 back-by: lane
