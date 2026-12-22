@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:39:17Z
+updated-at: 2026-12-22T08:39:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1592902
 claimed-at: 2026-12-22T08:37:49Z
@@ -49,6 +49,7 @@ review-check: |-
 review-verdict-gaps: |-
   note: elsewhere: internal/tui/view.go:1034 the terminal takes every line starting with # for a section label and drops it when nothing stands under it, so "#79 is the cause" alone under Progress shows on the web and not in the terminal, and the release note is too wide by that case; rule older than this ticket (6b77a3b5), goal and criteria 1, 2, 4 are about the web panel. New ticket: decide what counts as a heading and which empty ones show
   note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test, nobody has looked at it; step 4 of the check covers it
+question: "May G3FG8F be moved to signoff with the branch build, since the installed jaira cannot see its finished bug hunt?"
 ---
 
 # Web panel hides body text typed under Progress or inside a checklist section
