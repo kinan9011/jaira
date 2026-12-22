@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T14:42:52Z
+updated-at: 2026-12-22T14:48:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -31,6 +31,7 @@ claimed-at: 2026-12-22T14:42:01Z
 
 - [ ] typing a valid value into logbook days clears its error and aria-invalid; browser test
 - [ ] npm test and npm run e2e green; dist rebuilt; release note line added
+- [ ] an invalid value typed after the error keeps it (0 to 9999, whole days: empty, abc, -1, 1.5, 10000 stay invalid; 0, 9999 and ' 7 ' are valid)
 
 ## Options
 
