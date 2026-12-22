@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:23:10Z
+updated-at: 2026-12-22T23:23:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -67,3 +67,9 @@ review-summary: |-
 
 ## Progress
 - **2026-12-22 23:21 · Kinan** — Run Go tests in docker golang:1.27 (no Go on host). Tests that need a plain ticket use the CLI create + 'jaira pull': with a remote, CLI create lands on the ref only. Removed the unreleased notes about the deleted create form (4BJWPB, YWGZM3 line, T6WC9A line).
+- **2026-12-22 23:23 · Kinan** — critique round 1: the approach stands (refuse on the server, reuse CreateEpicForm, shared open flag). Fix what the deleted form left behind, then rebuild core/web/ui/dist:
+internal/cli/web_write.go:263-303 the delete-with-version path existed only so the page could take back an empty new ticket; the deleted form was its one caller (Actions.svelte:86 sends only confirm, the CLI and terminal board pass ""). Remove it: version in the DELETE body (core/web/write.go:412) and in the Writer interface (core/web/write.go:268), webSource.listed, the version parameter and check in core/edit/file.go:137-166, TestWebDeleteWithAVersionKeepsWhatHoldsAnything, and version? in the DELETE row of docs/superpowers/specs/2026-12-19-web-board-design.md. Leave ticket.Store.Delete and its check alone: offboard_race_test.go hooks into it (MKQ650)
+core/web/web.go:147 Lane.Default was read only by the deleted newTicket(). Remove the field, its setting at internal/cli/web_board.go:139-142, core/web/ui/src/entities/board/model/types.ts:17-18 and the defaults count in internal/cli/web_search_test.go:54-62
+core/web/ui/src/app/App.svelte:127 filterBy now only forwards to go. Delete it and call go at its four callers
+docs/COMMANDS.md:57 says n opens the epic form "from anywhere", but n is a board-scope key (keys.ts:50). Write: `n` on the board, or "New epic" in the header of any view
+core/web/ui/e2e/move.e2e.ts:1169 the comment still names the title box. Drop it
