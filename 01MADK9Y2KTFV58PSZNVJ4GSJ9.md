@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:07:21Z
+updated-at: 2026-12-22T12:14:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-3756501
 claimed-at: 2026-12-22T12:07:16Z
@@ -148,3 +148,4 @@ Other places that ask for the ref twice, let stand: Record reads the commit befo
 - **2026-12-22 12:01 · Kinan** — FOR SIGNOFF: after an edit jaira cannot place in the ticket's history (e.g. updated-by changed by hand) with an unsent note, a following archive, logbook or reject is held with 'body changed on both sides' although nobody else wrote; 'jaira resolve' settles it, nothing is lost.
 - **2026-12-22 12:06 · Kinan** — testing: note: edge (from this change, outside DoD 10's 'a second or more later'): jaira 0.6.13 'set' in the same second as a write of this build exits 3 'older than its ref' although its text IS on the ref and in its file; a second later exit 0, old-after-old exit 0. Nothing lost. Reproduce: new build 'set goal', old build 'pull' then 'set context' in that second.
 - **2026-12-22 12:06 · Kinan** — testing: note: older behaviour, not a finding of this change: after the stale refusal (exit 3) of a hand-edited file, the suggested 'jaira pull' replaces the file and drops the unsent hand edit.
+- **2026-12-22 12:14 · Kinan** — Repair after the hunt: 968fdc49 lets a delete keep its own lease instead of an unknown base; tests in core/refsync/nobase_test.go. Never shipped, so no release note line. The tester's 'note' and 'delete' race (delete stays queued) fails the same way on 6517b0ef: filed as E041AR, not fixed here. Gates on 927015b7: gofmt clean, vet ok, 42 packages -race.
