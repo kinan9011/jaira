@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:31:02Z
+updated-at: 2026-12-22T09:31:05Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2939201
@@ -30,7 +30,8 @@ claimed-at: 2026-12-22T09:23:32Z
 
 - [x] The TUI delete of a referenced ticket is refused with the referencing tickets named, with a test
   proof: internal/tui/delete_test.go TestDeleteRefusesAReferencedTicketInTheBoard/blocked-by
-- [ ] an unreferenced ticket is still deleted after its handle is typed once, with no second question; a wrong handle still deletes nothing
+- [x] an unreferenced ticket is still deleted after its handle is typed once, with no second question; a wrong handle still deletes nothing
+  proof: TestDeleteRemovesTheTicketWhenTheHandleMatches and TestDeleteNeedsTheHandleTypedBack; model.go confirmDelete
 - [ ] the refusal in the terminal board and in the web does not offer --force, which neither has; 'jaira delete' still offers it; a test for the shared text and one for the command
 - [ ] a ticket that only follows the deleted one counts as a reference too, as in CLI and web
 
