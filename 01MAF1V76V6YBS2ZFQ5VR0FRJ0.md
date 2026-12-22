@@ -1,7 +1,7 @@
 ---
 id: 01MAF1V76V6YBS2ZFQ5VR0FRJ0
 title: "The 'held, not sent' message names a jaira resolve that settles nothing"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:39:20Z
+updated-at: 2026-12-22T14:39:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -30,6 +30,10 @@ outcome-what: "Both 'held, not sent' texts now say that 'jaira resolve <id>' sho
 outcome-why: "The old texts named a bare 'jaira resolve', which only shows the sides, so the change stayed held; for an archived ticket they also named 'jaira logbook', which refuses it."
 outcome-resolves: "DoD 1: text test of each line. DoD 2: test runs the commands out of the printed text, board and filed away (logged, archived), and finds the change in the second clone. DoD 3: core/release/notes/R0FRJ0.md. Text only; gofmt, go vet, go test -race ./... green; core/web/ui/dist unchanged."
 review-summary: "082431a6: right for a ticket on the board, logged and archived. One blocker: for a rejected ticket the printed commands take the rejection off and file it as a plain archived one, for everybody (core/refsync/ticketmerge.go TicketLine). Two edges: 'this one' has nothing to refer to; four other texts still name a bare resolve. In the note."
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
