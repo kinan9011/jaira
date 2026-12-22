@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T09:41:27Z
+updated-at: 2026-12-22T09:41:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -61,3 +61,12 @@ claimed-at: 2026-12-22T09:26:47Z
 
 ## Progress
 - **2026-12-22 09:27 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One worktree (feat/j4gsj9, base origin/feat/web-board 6517b0ef) carries J4GSJ9, R9D7JR, PPS4GF, MKQ650 in this order; at least one commit per ticket. Workers are subagents of the dispatcher.
+- **2026-12-22 09:41 · Kinan** — Planning. The class: a ticket file is moved or removed by code that read it without the lock every write holds.
+The lock is a file made with O_EXCL, so it is not reentrant: taken twice by one call it waits 5 s and fails.
+Where that would happen once Archive, Logbook, Reject and Delete lock themselves: Store.Reject (calls Mutate, then Archive; safe one after the other, not nested) and edit.Delete with a version (holds s.Lock while calling Store.Delete, used by the web). No other caller holds the ticket lock: edit.Archive, edit.Logbook, edit.Reject and FileLane's prepare call StampCommits, which has released it again; move.Move settles the lane after its Mutate; the merge of a refused write (refsync/ticketmerge.go) and Syncer.restore lock but call none of the four; CLI restore and milestone filing hold the milestone lock, another name.
+Why one lock for the whole Reject: between two locks a timeout or an archive of the same name would leave a rejected ticket in tickets/, which no board lists.
+Why the check is a parameter and not a second method: whoever files a ticket has to say what must still hold, or it does not compile.
+The lock name stays the one from the file name, as Mutate and refsync use it.
+Checked in a scratch copy of 6517b0ef: the store, FileLane, edit.Logbook and Pull tests fail as described, the store ones in 3 of 3 runs. TrimLane was not run. A prototype of this plan passes them and the suites of core/ticket, edit, refsync, move, link, web, lane, internal/cli and internal/tui.
+The waits in the tests are upper limits: a slow machine can hide the old fault, it cannot fail the fixed code.
+Other branches: feat/2x6dmr changes only the text of the 'referenced' refusal in edit.Delete, a few lines above. internal/cli/web_card_test.go (feat/tq4yrm) needs ', nil' in two Store.Logbook calls.
