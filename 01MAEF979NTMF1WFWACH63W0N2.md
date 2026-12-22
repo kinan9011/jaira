@@ -22,14 +22,14 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T13:53:32Z
+updated-at: 2026-12-22T14:00:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
 outcome-what: "Both warning findings and the ordering finding fixed: answers of milestone writes name queued and unqueued IDs (msRecorder), and the edit-ticket store orders tickets', panel's and roadmap's answers by send number per repo and ID."
 outcome-why: "A write that changed nothing cleared the warning, a successor's failure was filed under the removed milestone, and panel and roadmap writes overtook each other."
 outcome-resolves: "Unchanged Save keeps the warning; a successor's failure stands under the successor; an older panel answer clears nothing newer. npm test 476/476, e2e 116/116 Chromium and Firefox, go test -race internal/cli core/web."
-review-summary: none
+review-summary: "A roadmap warning that a change could not be queued for the remote is now kept per repository and milestone in the store the ticket panel already uses, instead of in the one line every write replaces. The server names in each answer the milestones it queued (queued) and those it could not (unqueued, with the text). Only a milestone named as queued ends its warning, so a save that changes nothing ends none. Of two overlapping writes the one sent last decides, across roadmap and ticket panel. A failed push keeps its own line, and the not-queued text is no longer repeated in it."
 round: 2
 back-from: critique
 back-by: lane
