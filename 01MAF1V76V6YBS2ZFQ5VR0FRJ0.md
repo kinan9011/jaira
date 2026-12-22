@@ -1,0 +1,45 @@
+---
+id: 01MAF1V76V6YBS2ZFQ5VR0FRJ0
+title: "The 'held, not sent' message names a jaira resolve that settles nothing"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Whoever follows the 'held, not sent' message word for word gets the held change sent."
+context: |-
+  When a ticket change is held because both sides changed it, jaira says: '<id> is held, not sent: body changed on both sides; jaira resolve <id> settles it'. That command settles nothing.
+  Without a flag, 'jaira resolve <id>' only lists the two sides. The change stays held and teammates do not get it.
+  What does send it: 'jaira resolve <id> --take-ours' keeps this side, --take-theirs takes the other one.
+  Where: core/refsync/ticketmerge.go:245, and line 248 for a ticket that is filed away (restore, resolve, logbook). The text shows in the terminal and in push_error on the web board.
+  Seen at ebb050a7 with a real web server: a note written after one that could not be queued was answered with this text.
+  T6WC9A fixed the same mistake in its own message, internal/cli/web_late.go:46; use the same wording. Older than T6WC9A. The branch feat/j4gsj9 also changes core/refsync, so check it first.
+definition-of-done: "both 'held, not sent' texts say that 'jaira resolve <id>' shows both sides and name --take-ours and --take-theirs as what settles it; Go test on the text of each"
+tags:
+  - cli
+blocked-by: []
+related: []
+follows: 01MAEAH58VPDAJEHSXT6T6WC9A
+commits: []
+created-at: 2026-12-22T14:17:50Z
+updated-at: 2026-12-22T14:17:50Z
+---
+
+# The 'held, not sent' message names a jaira resolve that settles nothing
+
+## Definition of Done
+
+- [ ] both 'held, not sent' texts say that 'jaira resolve <id>' shows both sides and name --take-ours and --take-theirs as what settles it; Go test on the text of each
+- [ ] following the new text word for word sends the held change to a second clone, for a ticket on the board and for one filed away; Go test
+- [ ] release note line in core/release/notes/<ID>.md
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
