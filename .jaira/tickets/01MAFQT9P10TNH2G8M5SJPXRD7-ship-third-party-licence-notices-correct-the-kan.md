@@ -1,7 +1,7 @@
 ---
 id: 01MAFQT9P10TNH2G8M5SJPXRD7
-title: "Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README"
-status: testing
+title: "Ship third-party licence notices and correct the Kanzo rule in the web board spec"
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,22 +26,23 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T21:00:01.001Z
+updated-at: 2026-12-22T21:04:23.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
-outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-notices.mjs, packed it into every release archive, checked it in CI; switched off Vite's modulepreload polyfill and rebuilt dist; corrected the Kanzo rule in the web board spec; credited Kanzo in the README"
+outcome-what: "Added THIRD_PARTY_NOTICES and its generator scripts/third-party-notices.mjs, packed it into every release archive, checked it in CI; switched off Vite's modulepreload polyfill and rebuilt dist; corrected the Kanzo rule in the web board spec; README has a Licence section, without naming Kanzo"
 outcome-why: "Release downloads carried 28 libraries without the licence texts MIT, BSD and Apache-2.0 require, plus Vite's polyfill, which Vite's own list does not report; the spec suggested a clean-room build that did not happen"
-outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; spec and README say what the definition of done asks"
+outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; the spec says what the definition of done asks; the README credit was dropped by Kinan's decision"
 executed-by: opus
 review-summary: none
 review-gaps: "none: round 2 adds one build option and one ten-line guard, both needed. Left alone: the platform list typed beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
 test-verdict: "pass: DoD 1-7 verified in the tree at a752f308. Go suite in three shards green except TestWebScanSeesTheClock, which is pre-existing, fails the same on feat/web-board inside a Claude session and passes with env -i; race detector not repeated, because no .go file differs from 19d0f048, where the race run was green today. npm test 496 pass. Generator: --check rc 0; without go rc 1; no mode rc 2; a missing licence text rc 1 and the old file untouched; two parallel --write runs give the committed file. The CI step itself has not run on GitHub yet"
 hunt-verdict: "fail: Vite's modulepreload polyfill is in the page without its licence"
-round: 2
+round: 3
 back-from: testing
 back-by: lane
-back-count: 1
+back-count: 2
+stop-after-fix: "true"
 ---
 
 # Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README
@@ -58,7 +59,7 @@ back-count: 1
   proof: all 28 entries classified by licence text: MIT, BSD-3-Clause or Apache-2.0 (dompurify: MPL-2.0 OR Apache-2.0); none conflicts with an MIT release
 - [x] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md, end of 'Kanzo licence rule'
-- [x] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
+- [-] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
   proof: README.md, 'Licence and credits'
 - [x] The notices cover the Go standard library and runtime too, and every licence file between a used package and its module root; a dependency without a licence text or a copyright line stops the generator instead of being skipped
   proof: scripts/third-party-notices.mjs entry() throws without a licence text or copyright line; goEntries() adds GOROOT and walks from package to module root
@@ -80,3 +81,6 @@ back-count: 1
 - **2026-12-22 20:55 · Kinan** — hunt report: 1 finding, 1 of them change (blocker), as a note on JPXRD7 | read whole: scripts/third-party-notices.mjs, .github/workflows/ci.yaml, .goreleaser.yaml, core/release/notes/JPXRD7.md; THIRD_PARTY_NOTICES by its entry list and selected entries, its text compared by --check; README.md and the web board spec only as this change's diff | not checked: the script under Node 22 and Go 1.26 as CI has them (ran with Node 26.13.1 and Go 1.27.5), a real goreleaser archive, and the spec's statements about what was read in Kanzo and how the trees compare
 - **2026-12-22 20:55 · Kinan** — bughunt: done at a752f308 - 1 finding (1 change, 0 pre-existing) in 7 modules, first hunt; concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .goreleaser.yaml README.md THIRD_PARTY_NOTICES core/release/notes/JPXRD7.md docs/superpowers/specs/2026-12-19-web-board-design.md scripts/third-party-notices.mjs
 - **2026-12-22 20:59 · Kinan** — Round 2: Vite's build.license skips code a build tool injects, because it has a virtual id and no package folder. The modulepreload polyfill was the only such code. It is switched off instead of listed: the page is one chunk with nothing to preload, and Vite's LICENSE.md is mostly texts of tools that do not ship. The generator now stops on any rendered virtual module; with the polyfill on again it exits 1.
+- **2026-12-22 21:01 · Kinan** — hunt report: 0 findings | read as a diff since a752f308: scripts/third-party-notices.mjs; no change since then: ci.yaml, .goreleaser.yaml, README.md, THIRD_PARTY_NOTICES, the release note, the design spec; new and read whole: core/web/ui/vite.config.ts, core/web/ui/dist/index.html; the bundle core/web/ui/dist/assets/index-Cvw6YtCX.js was checked by rebuilding it (byte-identical), not read line by line. Ran in a copy: --check exits 0; the guard refused the Vite polyfill, the Rolldown runtime (CommonJS and namespace imports) and the oxc helpers (older targets), and passed the real page | not checked: the CI job itself, which runs Node 22 (hunted with Node 26.13.1 and Go 1.27.5), and the page in a browser
+- **2026-12-22 21:01 · Kinan** — bughunt: done at b4a98536 - 0 findings (0 change, 0 pre-existing) in 4 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .goreleaser.yaml README.md THIRD_PARTY_NOTICES core/release/notes/JPXRD7.md core/web/ui/dist/assets/index-Cvw6YtCX.js core/web/ui/dist/index.html core/web/ui/vite.config.ts docs/superpowers/specs/2026-12-19-web-board-design.md scripts/third-party-notices.mjs
+- **2026-12-22 21:04 · Kinan** — decision (Kinan, 2026-12-22): the README does not name Kanzo; the credit was courtesy, not a duty. DoD 6 is superseded. The licence texts and the web board spec stay as they are. stop-after-fix is set because this round changes only README prose.
