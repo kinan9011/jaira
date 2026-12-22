@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:27:47Z
+updated-at: 2026-12-22T10:27:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-2050530
 claimed-at: 2026-12-22T10:20:51Z
@@ -88,7 +88,7 @@ hunt-verdict: "fail: bughunt done at 30ff8d05, 1 change (blocker: internal/tui/f
 - [x] saveFollowUp: create refused, then message and draft stay as they are. Ticket returned, then first drop the draft and open that ticket in the detail view, only after that reload and load. A failure there is a message over the open ticket. This order must be in this commit: without 'created', a draft left open by a failed reload would make a second ticket
 - [x] internal/tui/followup_retry_test.go: delete the retry-merge tests and what only they use. Keep one test by real keys: the save fails once with nothing written (a plain file where the tickets folder belongs, then put back), esc leads to the editor with everything typed, title, goal and question are changed, ctrl+s gives exactly one ticket with the last values. Add: refused mode keeps the draft and writes no ticket; a failed reload after the create (a plain file where the milestones folder belongs) leaves the ticket open and one ticket
 - [x] keep as they are: modeEdit in notify (model.go) and in underlying (modal.go), and the sign-off follow-up calling createOnly
-- [ ] core/release/notes/H7EMA0.md: replace the line, the retry it describes was never released. gofmt, vet, go test -race ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
+- [x] core/release/notes/H7EMA0.md: replace the line, the retry it describes was never released. gofmt, vet, go test -race ./core/edit/ ./internal/tui/, then ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
 - **2026-12-22 09:11 · Kinan** — Reproduced with a throwaway test on 2026-12-22 (deleted again): the extra-field write fails, title and goal are changed, ctrl+s again. The draft closes, one new ticket, the old title and an empty goal are on it.
