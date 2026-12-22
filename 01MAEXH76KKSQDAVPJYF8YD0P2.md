@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:37:29Z
+updated-at: 2026-12-22T15:42:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -29,6 +29,7 @@ outcome-what: "Patch, SetBody, Checklist and AddItems set ready inside their one
 outcome-why: "A later step that failed after the ticket was written was answered as a failure, and pressing again added items twice."
 outcome-resolves: "DoD 1-4: tag is warned, items/tick/patch have no later step left; tests in core/edit/oncewrite_test.go and internal/cli/web_late_test.go. Checked: go vet, gofmt, -race on core/edit, move, milestone, web, internal/cli; full suite not run yet."
 review-summary: none
+review-gaps: "Nothing removed. The change itself deletes refreshOwn and three second writes; refreshReady keeps one caller, Create. TestEditsWriteTheTicketOnce and TestWebItemAndPatchWritesAreOneStep overlap, but the definition of done asks for both layers. staleAt in web_late_test.go is no copy of failingWrite: it wraps the page's own lateRecorder."
 ---
 
 # Web: a ticket write whose later step fails is answered as failed although it is saved
