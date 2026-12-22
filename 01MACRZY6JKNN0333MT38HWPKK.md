@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:30:00Z
+updated-at: 2026-12-22T07:30:03Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -44,6 +44,15 @@ claimed-at: 2026-12-22T07:25:48Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] address match: pure helper isOpen(x, ref, panel) in core/web/ui/src/entities/ticket/model/handle.ts, exported from entities/ticket/index.ts: true for the exact id or handle as today, or when panel.id === ref and panel.ticket.id === x.id. Tests in handle.test.ts: exact, lowercase handle, prefix, ambiguous (panel.ticket null), panel still on another ref
+- [ ] core/web/ui/src/app/App.svelte: same() calls isOpen with route.ticket and panel; step() passes ticket?.id ?? route.ticket to neighbour() and compares next with it
+- [ ] board without a repo, core/web/ui/src/shared/lib/live.ts reconcile(): keep wantBoard when wantRepo is ''. correctionNotice(): drop the silent first line; the repository line only when want.repo is not ''
+- [ ] live.test.ts: #/?board=ops opens board ops of the first repo; if that repo lacks it the 404 fallback gives the notice 'The board "ops" does not exist'; the assert that expects '' for {repo '', board 'ops'} now expects that notice, the one for {repo '', board ''} stays ''
+- [ ] keys: PanelSlot.svelte's <aside> gets data-ticket-panel; boardKey() in core/web/ui/src/shared/lib/keys.ts returns null for a target inside it, except for m; correct the KEYS comment on z, c and m. keys.test.ts: z, c, b null inside the panel, m still 'move', z, c, b work outside
+- [ ] browser tests in core/web/ui/e2e/move.e2e.ts: ?ticket=<lowercase handle> and ?ticket=<id without its last character> give that card the class selected and j steps on; with a panel button focused z and c change nothing on the board, with a card focused they do
+- [ ] write core/release/notes/8HWPKK.md, one line starting '- ' per change (address match, board without repo, z and c in the panel)
+- [ ] in core/web/ui: npm test, npm run build, then build jaira with that dist and run JAIRA_BIN=<binary> npm run e2e; commit src, core/web/ui/dist, the note and the ticket file together as fix(8HWPKK)
 
 ## Progress
 - **2026-12-22 07:25 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead); one worktree feat/1ke1pc for 1KE1PC, 7QZGSR, 8HWPKK
