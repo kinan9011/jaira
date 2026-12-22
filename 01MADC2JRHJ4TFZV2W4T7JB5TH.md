@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:56:09Z
+updated-at: 2026-12-22T08:56:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -41,6 +41,13 @@ review-round: 2
 review-verdict-gaps: |-
   note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a change refused after a switch to another repo is said nowhere, Next colour included; definition of done 1 asks for exactly that
   note: elsewhere: RoadmapPage.svelte:177 - a change refused after its dialog was closed in the same repo is reported nowhere, there before this change (YGCASV)
+review-check: |-
+  1. Start the page of this build with jaira web in a repository that has a board, with a second repository listed under Repositories in the left bar. Use boards you may change: these steps save real values. Both need a milestone on the roadmap.
+  2. Click Roadmap in the left bar, then click a milestone. A drawer opens beside the graph.
+  3. Press F12, open Network, set throttling to '3G'.
+  4. Click 'Next colour' and at once click the other repository on the left. Its roadmap comes; the first repository's milestones, drawer and messages do not come back, also not after ten seconds.
+  5. Go back to the first repository, click a milestone, click Edit, then Save, and at once press the browser's Back button. The dialog closes; the page you land on stays as it is when the late answer arrives.
+  6. Set throttling back to 'No throttling'.
 ---
 
 # Web roadmap page shows the previous repo's milestones after a late write answer
