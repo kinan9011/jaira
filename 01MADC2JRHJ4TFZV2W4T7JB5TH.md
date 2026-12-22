@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:32:39Z
+updated-at: 2026-12-22T08:33:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -92,3 +92,4 @@ Not run here: tests, build and e2e, that is testing's part.
 - **2026-12-22 08:26 · Kinan** — bughunt: pre-existing: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:177 - class: a write refused after its dialog was closed is reported nowhere, so the person takes it for done; also pick() :156 and create/edit through MilestoneForm.svelte:35 (the form is gone), those by reading. Example: Remove from roadmap, Remove, Escape while the request is out, server answers 409: no text anywhere on the page. blame: the catch is 1a38b1dd2 (before the ticket); the turn check of 717f903d6 on the same line only changes where the lost text went. ran: scratch playwright script, same result in the build before the ticket
 - **2026-12-22 08:26 · Kinan** — hunt report: 1 finding, pre-existing, note on 7JB5TH; 5 more on CF12T1, one a blocker in the shared shown.ts/SettingsPage.svelte | modules read whole: SettingsPage.svelte, features/edit-settings (index, api, types, settings.ts), RoadmapPage.svelte, edit-milestone MilestoneForm and ConnectPicker, shown.ts with its test, live.ts, App.svelte wiring in part, internal/cli/web_config.go settings part; e2e/move.e2e.ts only the settings and roadmap tests; dist not read, only run. Live rereads while a colour or create write is out: tried in Chromium, nothing wrong | not checked: Firefox, the test suites (testing's part), LaneEditor.svelte. Not a blind hunt: the hunter had printed both tickets in full before reading the rule against it; every finding was confirmed on the code or in the browser
 - **2026-12-22 08:26 · Kinan** — bughunt: done at 4e9f25c5 - 1 finding (0 change, 1 pre-existing) in 6 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7JB5TH.md core/web/ui/dist/assets/index-71dv6kiU.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/shared/lib/shown.ts
+- **2026-12-22 08:33 · Kinan** — dispatcher: the review waits. CF12T1 went back from testing (hunt blocker in the shared shown.ts); its fix changes shown.ts, so this ticket gets a new hunt line and its fresh review on the head after that fix. Testing also found that no committed test covers 'a repo switch clears the notice' (definition of done 3); it is added in the same round.
