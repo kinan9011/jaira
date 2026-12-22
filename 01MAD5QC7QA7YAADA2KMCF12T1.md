@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:57:44Z
+updated-at: 2026-12-22T09:09:53Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -147,3 +147,4 @@ Not run here: tests, build, e2e, and the hunt's two examples in a browser. Testi
 - **2026-12-22 08:56 · Kinan** — review: weighed the three hunt notes of 08:50. Notes 1 and 2: fix now, one moved line closes both; not a further small edge patched, but the comparison done at the one right moment, against a fresh server value. Keeping a base value per typed value or tick is not needed. Note 3 (refusal after a switch said nowhere): let stand, definition of done 5 and 7JB5TH ask for silence there. What was tried in a scratch copy of e5108044: delete line 70 (putBack in the catch) of SettingsPage.svelte and put "if (!x.error) putBack();" last in the createShown callback, after loadError is set. The !x.error matters: a failed read hands over the old value again. The existing rule in settle() (skip a row whose save is out) stays and does the rest: the save drops its count before the read after it answers. Result in Chromium, four cases red before and green after: answer of a written save lost, 28 typed meanwhile stays 28 (once with the read after it failing too); 99 typed, 99 then 14 set elsewhere, page shows 14; save of repo one held and refused after a switch, 6 then 28 typed in repo two, 77 set elsewhere, page shows 77. The three existing settings browser tests stayed green. Not tried: ticks in those cases (same function), Firefox.
 - **2026-12-22 08:56 · Kinan** — review: done at e5108044
 - **2026-12-22 08:56 · Kinan** — review: fix-now: (1) SettingsPage.svelte: move putBack() from the catch (line 70) into the createShown callback as 'if (!x.error) putBack();'. (2) add the browser cases above to e2e/move.e2e.ts, one of them with a tick. (3) with the same commit: MilestoneForm.svelte lines 8-9, 'has re-read the roadmap by then' becomes 're-reads the roadmap'. Rebuild dist. Nothing else; shown.ts and settings.ts stay.
+- **2026-12-22 09:09 · Kinan** — in-progress round 3, review fix-now: putBack() moved from the catch in write() into the createShown callback, so typed values and ticks are compared with each fresh server value, never with the one from before the save. Three browser cases, seen red on the e5108044 dist (the tick half of the lost-answer case checked alone, red too). DoD 3 on a landed save checked with a throwaway browser case, not kept. npm test 468, e2e Chromium and Firefox 77/77, go vet ok; umbrella had not moved.
