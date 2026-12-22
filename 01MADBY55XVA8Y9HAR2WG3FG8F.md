@@ -21,16 +21,14 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:18:04Z
+updated-at: 2026-12-22T08:18:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-1052699
 claimed-at: 2026-12-22T08:18:04Z
 outcome-what: "StripChecklistSections leaves out only parsed items, the proof kept per item and the Plan placeholder; an empty section drops its heading only when the heading is exactly a section name. StripNotes cuts from the first note to the section end. Terminal detail view puts a label wider than 12 columns on its own wrapped line. No UI or dist change."
 outcome-why: "Both functions cut whole sections, so typed prose was saved in the file but shown in neither the web panel nor the terminal detail view (Progress prose: web only)."
 outcome-resolves: "DoD 1-5 proven by the tests named on each item; DoD 6 stays superseded by TestDetailKeepsChecklistProse. go vet ./... and go test ./... pass. Checked: concurrency, permissions, failure halfway do not apply (read-only functions); unusual input: empty, CRLF, indented lines, code block, duplicate section names, double proof, own-text headings, long heading."
-review-summary: |-
-  1. core/ticket/bodyview.go:67 closeSection drops a checklist heading that has no prose under it even when the heading itself says something: '### Plan B: after the freeze' above items, or '#plan the rollout with ops' typed under Progress, vanish from the panel. Definition-of-done item 5 lists what may be left out and headings with own text are not on it. Drop the heading only when its text is exactly a section name (compare with the names in kinds, dash and underscore as space, case ignored); otherwise count it as kept.
-  2. internal/tui/view.go:1013 renderBodySections pads the label to 12 columns but 'definition of done' has 18, so the first prose line now shown under it runs 2 columns past the width and the follow-up split pane cuts a word (reproduced at widths 60, 80, 100). Wrap the first line by the real label width, or put a label longer than 12 on its own line.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
