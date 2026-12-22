@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T14:24:24Z
+updated-at: 2026-12-22T14:49:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
@@ -112,3 +112,4 @@ The ref named after the file name's fragment is real on 6517b0ef and filed as it
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
 - **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
 - **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - no finding, follow-up hunt: its off-board paths met by the web writes are covered by the note on J4GSJ9; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 14:49 · Kinan** — bughunt: done at 49807f82 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 5e76db70 (49807f82 is R0FRJ0's texts only); 5e76db70's findings were pre-existing; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
