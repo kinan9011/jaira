@@ -21,13 +21,14 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:35:21Z
+updated-at: 2026-12-22T15:37:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
 outcome-what: "Patch, SetBody, Checklist and AddItems set ready inside their one write (setReady); Tag returns the TagResult beside a tag-list error and the web SetTags answers 200 with a warning. Release note added."
 outcome-why: "A later step that failed after the ticket was written was answered as a failure, and pressing again added items twice."
 outcome-resolves: "DoD 1-4: tag is warned, items/tick/patch have no later step left; tests in core/edit/oncewrite_test.go and internal/cli/web_late_test.go. Checked: go vet, gofmt, -race on core/edit, move, milestone, web, internal/cli; full suite not run yet."
+review-summary: none
 ---
 
 # Web: a ticket write whose later step fails is answered as failed although it is saved
