@@ -1,7 +1,7 @@
 ---
 id: 01MAD5QC7QA7YAADA2KMCF12T1
 title: "web Settings page: stale save answers overwrite unsaved rows"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 goal: "A save on the web Settings page never overwrites what the person has typed or ticked but not saved, and never shows another repo's settings."
@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:56:40Z
+updated-at: 2026-12-22T08:56:45Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -37,8 +37,8 @@ review-gaps: |-
   note: elsewhere: a refused select keeps the refused choice (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor on this page keeps the left repo's lanes (0Z7V07); all older than this change
 test-verdict: "pass: at e5108044: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 74/74 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
 hunt-verdict: "pass: bughunt done at e5108044, last round's 3 change findings fixed (rerun in Chromium), 3 new change findings, none a blocker, 0 pre-existing (notes for the person)"
-round: 2
-back-from: testing
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
 review-verdict: "accept: all six definition-of-done items hold in code and tests, no blocker; back once for two fix-now edges that one moved line closes"
