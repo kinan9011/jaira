@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:00:31Z
+updated-at: 2026-12-22T15:00:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-832865
 claimed-at: 2026-12-22T14:57:04Z
@@ -50,7 +50,7 @@ claimed-at: 2026-12-22T14:57:04Z
 - [x] New file internal/cli/override_warning_test.go: TestSelfUpgradeNamesASkippedOverride (--check, --check --json, --version, a real upgrade) and TestLanesMarketNamesASkippedOverride (market, adopt, --json). Must not reach the network: put a RoundTripper that answers from memory into http.DefaultTransport and restore it with t.Cleanup; the clients have no Transport of their own, so they use it
 - [x] docs/COMMANDS.md, rows 'jaira self upgrade' and 'jaira lanes market': one half sentence each, a set address that is not used is named on stderr
 - [x] core/release/notes/635M0M.md, in the same commit: '- Read the warning on stderr when you set JAIRA_RELEASE_API, JAIRA_RELEASE_DOWNLOADS or JAIRA_MARKET_API: jaira self upgrade and jaira lanes market now say when they do not use the address, and why.'
-- [ ] gofmt, go vet, go test ./core/selfupdate ./core/market ./internal/cli in the container
+- [x] gofmt, go vet, go test ./core/selfupdate ./core/market ./internal/cli in the container
 
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
