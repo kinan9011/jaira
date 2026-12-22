@@ -28,10 +28,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:41:36Z
+updated-at: 2026-12-22T16:42:09Z
 updated-by: Kinan
-claimed-by: DZQ75T-1171258
-claimed-at: 2026-12-22T16:38:23Z
+claimed-by: DZQ75T-1192722
+claimed-at: 2026-12-22T16:42:09Z
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
