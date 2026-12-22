@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:31:07Z
+updated-at: 2026-12-22T09:31:09Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2939201
@@ -34,7 +34,8 @@ claimed-at: 2026-12-22T09:23:32Z
   proof: TestDeleteRemovesTheTicketWhenTheHandleMatches and TestDeleteNeedsTheHandleTypedBack; model.go confirmDelete
 - [x] the refusal in the terminal board and in the web does not offer --force, which neither has; 'jaira delete' still offers it; a test for the shared text and one for the command
   proof: core/edit/edit_test.go TestDeleteReferencedRefusalOffersNoForce; internal/cli/delete_test.go TestDeleteRefusesAReferencedTicket
-- [ ] a ticket that only follows the deleted one counts as a reference too, as in CLI and web
+- [x] a ticket that only follows the deleted one counts as a reference too, as in CLI and web
+  proof: TestDeleteRefusesAReferencedTicketInTheBoard/follows
 
 ## Options
 
