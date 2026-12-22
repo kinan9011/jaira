@@ -22,21 +22,38 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T10:25:28Z
+updated-at: 2026-12-22T10:29:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
 outcome-what: "sync-tasks, move's executed-by and commits, dod --option, claim --session and checkpoint --focus, --why, --model and --session now store one line."
 outcome-why: "A line break split one row in two, and in dod --option it added a second item that was already ticked."
 outcome-resolves: "Tests with LF, CRLF, a lone CR, a trailing break and control characters; the checkpoint case covers focus, why, model and session and failed before the change."
-review-summary: "none"
+review-summary: "Texts that are shown as one row are now stored as one line by the commands that skipped that rule: the title and owner 'jaira sync-tasks' writes, 'move --executed-by' and the commits given to a move, the option name of 'jaira dod --option', the session name of 'claim', and all four texts of 'checkpoint'. A line break becomes a space. This also stops an option name from adding a second, already ticked item. For synced tasks, forbidden control characters are removed instead of refused, so one bad task cannot stop the whole sync, and the cleaned title is what the next sync compares, so it reports no change. The other commands refuse such characters before they write anything. Each case was run with the built program."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none to remove. Considered and left: all commands clean through edit.CleanLine, no second folding rule was added. storedLine in internal/cli/sync.go is not a plain forward: it drops control characters where CleanLine refuses them, and it has three callers. The four cleaning blocks in internal/cli/session.go repeat a pattern, but each names its own field in the refusal. The test helper load in internal/cli/oneline_test.go is close to mustLoad in reject_test.go; load takes an open store and mustLoad a directory, so swapping them saves nothing."
+review-gaps: |-
+  note: limit: a name in the JAIRA_USER variable that holds a line break is still stored as it is in assignee, creator and updated-by (tried: "A, line break, B"); the ticket's notes leave it out on purpose, because it is the name of who is acting and not a text given to a command
+  note: elsewhere: internal/cli/sync.go:185 and core/edit/stage.go:21 - long texts keep control characters; older, filed as SXM5B8
+  note: elsewhere: internal/cli/sync.go - two syncs at the same moment create a task twice; older, filed as GWWYJT
 test-verdict: "pass: Head 30ff8d05: build, gofmt, go vet, go test -race of all packages, npm test 468/468, e2e Chromium and Firefox 77/77 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-7 verified. Tried with the built binary: line breaks in sync-tasks, move --executed-by, dod --option, claim and checkpoint are stored as one line; a control character in --focus or --executed-by exits 2 and writes nothing; broken JSON exits 2. 'dod --option' ticks its one item by design and leaves it unticked with --todo. Two parallel dod --option both land; two parallel sync-tasks make a duplicate, older than this branch (GWWYJT)."
 hunt-verdict: "pass: bughunt done at 30ff8d05, 0 change, 1 pre-existing (filed as SXM5B8); the duplicate from parallel sync-tasks is GWWYJT"
+review-verdict: "accept: all seven criteria hold; every writer in the list was run or read and stores one line"
+review-round: 2
+review-check: |-
+  Use a bash shell and a scratch board (git init, jaira init).
+  1. Run: echo '{"tasks":[{"id":"1","subject":"one\ntwo","description":"d"}]}' | jaira sync-tasks
+  2. Run: jaira list - the title is "one two" on one row.
+  3. Run: echo '{"tasks":[{"id":"1","subject":"one\ntwo","description":"other"}]}' | jaira sync-tasks - you should see "0 created, 0 updated".
+  4. Run: jaira dod <handle> --option $'x\n- [x] forged' - one new item appears, "x - [x] forged", not two.
+  5. Run: jaira checkpoint --focus $'a\nb' --why $'c\nd' --model $'e\nf'
+  6. Run: jaira sessions - "a b" is on one row and "c d" on the next. Run: jaira - the session takes one row at the top.
+review-verdict-gaps: |-
+  note: limit: a name in the JAIRA_USER variable that holds a line break is still stored as it is in assignee, creator and updated-by (tried: "A, line break, B"); the ticket's notes leave it out on purpose, because it is the name of who is acting and not a text given to a command
+  note: elsewhere: internal/cli/sync.go:185 and core/edit/stage.go:21 - long texts keep control characters; older, filed as SXM5B8
+  note: elsewhere: internal/cli/sync.go - two syncs at the same moment create a task twice; older, filed as GWWYJT
 ---
 
 # sync-tasks and move --executed-by still store line breaks that split a row in jaira list
