@@ -1,7 +1,7 @@
 ---
 id: 01MAFQT9P10TNH2G8M5SJPXRD7
 title: "Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:55:35Z
+updated-at: 2026-12-22T20:55:38.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -38,6 +38,10 @@ review-summary: none
 review-gaps: "none: no duplicate in the repository (scripts/shipped-history.sh has the same --write/--check shape for another list), nothing unused. Left alone: the platform list is typed in scripts/third-party-notices.mjs beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
 test-verdict: "pass: DoD 1-7 verified in the tree at a752f308. Go suite in three shards green except TestWebScanSeesTheClock, which is pre-existing, fails the same on feat/web-board inside a Claude session and passes with env -i; race detector not repeated, because no .go file differs from 19d0f048, where the race run was green today. npm test 496 pass. Generator: --check rc 0; without go rc 1; no mode rc 2; a missing licence text rc 1 and the old file untouched; two parallel --write runs give the committed file. The CI step itself has not run on GitHub yet"
 hunt-verdict: "fail: Vite's modulepreload polyfill is in the page without its licence"
+round: 2
+back-from: testing
+back-by: lane
+back-count: 1
 ---
 
 # Ship third-party licence notices, correct the Kanzo rule in the web board spec, credit Kanzo in the README
