@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:26:40Z
+updated-at: 2026-12-22T09:26:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:40Z
@@ -53,3 +53,4 @@ What a fix has to tell apart, both with equal stamps and bytes that differ from 
 1. file = the current ref plus a hand edit -> send, nothing held
 2. file = an older ref state plus a hand edit, and the ref has moved since -> merge or refuse
 Neither stamp nor bytes can say which. It needs to know which ref state the file was last in step with. Idea, not checked: remember that ref commit per ticket when jaira writes, pulls or sends the file, and lease that one instead of the current ref.
+- **2026-12-22 09:26 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50. One worktree (feat/j4gsj9, base origin/feat/web-board 6517b0ef) carries J4GSJ9, R9D7JR, PPS4GF, MKQ650 in this order; at least one commit per ticket. Workers are subagents of the dispatcher.
