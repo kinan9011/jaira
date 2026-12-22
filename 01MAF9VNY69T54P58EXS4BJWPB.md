@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:06:34Z
+updated-at: 2026-12-22T17:09:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -104,3 +104,4 @@ Left out on purpose, for the teamlead: a ticket filed away elsewhere while its f
 3. SMALL, same edit: draft.test.ts, comment "A write's 404 beside a read that answers is a ticket filed away, not deleted" is wrong since item 7: that case is a ticket still on the board. draft.ts:59 filed_away belongs on Ticket (the read), not on Held, which is also the answer of a patch.
 Let stand: Discard queued behind a running save, no Undo, the shared off-board text, 404 re-read in save (the three-turn limit of 409), the closed form reached through the toast "Back to it".
 - **2026-12-22 17:05 · Kinan** — critique round 2 (e905a300, read against 1760516d): all three findings of round 1 are met. Checked for the fix itself: warnings is always an array (internal/cli/web_board.go builds it from []string{}), and every unreadable-file warning starts with the file name, which jaira writes as <full id>-<slug>.md (store.go List, id.go Filename); emptied, conflict markers and a missing id line were probed against the built server. Let stand: a ticket file renamed by hand and broken as well, or whose id line was changed by hand, still reads as deleted; the text stays until Discard is pressed. npm test 494/0; the browser tests were not rerun in this lane.
+- **2026-12-22 17:09 · Kinan** — bughunt: change: blocker: core/web/ui/src/features/create-ticket/model/draft.ts, look(): d.gone = now?.filed_away ? 'off' : ... - class: off the board is judged by the file's folder alone (server filed_away, internal/cli/tickets.go filedAway), so a ticket rejected on its ref, or a file in tickets/ carrying a rejection, is off the board but not seen as such. Example: a teammate's clone runs 'jaira reject <new ticket> --force', this clone fetches: card gone from the board, detail has filed_away "" and a rejected object, Save gets 409 'file is older than its ref', no Discard, next new ticket refused ('not saved yet') until reload. After 'jaira pull' (as that 409 advises) filed_away is still "": PATCH writes the goal onto the rejected, invisible ticket. The release note promises 'rejected elsewhere' is handled. The detail JSON already carries 'rejected', which look() ignores. ran: two clones + jaira web + real draft.ts via node (gone undefined, draft open, next submit refused); after jaira pull, PATCH then grep shows rejected-kind and goal: mine in one file
