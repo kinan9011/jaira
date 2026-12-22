@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T15:42:42Z
+updated-at: 2026-12-22T15:46:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -60,3 +60,4 @@ review-gaps: none
 - **2026-12-22 14:49 · Kinan** — Planned. The rule is: a valid value typed ends the message, whichever message it is, a refusal of the server included. A refusal is about the value that was sent; the person has changed it by then.
 Order: work this before 739NXS. This ticket touches only the typing side (oninput). 739NXS then changes saveDays() and write(). The two do not touch the same lines.
 core/web/ui/src/shared/lib/shown.ts is not involved: it orders the data of the page, not the messages under the rows.
+- **2026-12-22 15:46 · Kinan** — hunt report: no findings | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
