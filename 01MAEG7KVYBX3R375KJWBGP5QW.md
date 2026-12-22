@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:01:56Z
+updated-at: 2026-12-22T16:01:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:01:46Z
@@ -29,7 +29,11 @@ outcome-why: "net/http follows a redirect from https to plain http, and its erro
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
 review-summary: "none"
 review-gaps: |-
-  blocker: DoD 4 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown.
+  optimize over 8637c291 and 954bdd99: nothing to remove, no edit. The @-or-%40 test stands once in apiBase and once in ShownAddress; a shared helper would be one more exported function for two short lines.
+  note: left: core/market/market_test.go has a new helper setVersion; four older tests still write out the same three lines. They are older than these commits.
+  note: left: the comment at core/selfupdate/address.go:46-47 gives re-encoding as the reason for %40. apiBase no longer re-encodes such a query; the check is still needed for a typed %40. Reword it when that file is next edited.
+  note: limit: if the server that a misread address names answers https with a valid certificate for that name and sends a relative redirect, a later error shows that name and leading digits of the password; older than these commits, in every build and for all three variables.
+  note: limit: an override with @ or %40 in its query and its own ref= sends both, its own first; a mirror that takes the first value serves that ref instead of the release tag.
   note: elsewhere: scripts/install.sh:20 and :33 use curl -L without --proto-redir =https, so a first install still follows https to plain http, there before this branch; filed as DR0HN0
 round: 5
 back-from: critique
