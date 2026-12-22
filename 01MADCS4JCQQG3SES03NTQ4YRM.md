@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:38:20Z
+updated-at: 2026-12-22T07:38:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3808961
 claimed-at: 2026-12-22T07:31:05Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-22T07:31:05Z
 
 - [x] A milestone change whose queueing fails answers with push_error, and the panel shows it; a Go test makes the queueing fail
   proof: TestWebReportsAMilestoneThatCouldNotBeQueued (internal/cli/web_write_test.go, queue broken); e2e 'a milestone write that was not queued is shown in the panel' passed in Chromium and Firefox
-- [ ] The queued-later path is checked: the change reaches a second clone without another write to that milestone, or the message says what to do
+- [x] The queued-later path is checked: the change reaches a second clone without another write to that milestone, or the message says what to do
+  proof: TestWebUnqueuedMilestoneWriteReachesTheOtherCloneAsAdvised: change gone after ada's fetch, repeated add reaches grace, new milestone reaches grace without another write; message says so (internal/cli/web_roadmap.go msDone)
 - [ ] Every milestone write of the page reports it: SetMilestones and the roadmap's create, edit, connect, colour and unplace answer 200 with push_error naming the milestone, the cause and what to do; create still answers the new milestone's id; one table test over all six
 - [ ] Unchanged: a refused write (400, 404, 409) keeps its status and error, a write that is queued has no push_error, a push that fails as well shows both texts, and two writes at once never get each other's push_error
 
