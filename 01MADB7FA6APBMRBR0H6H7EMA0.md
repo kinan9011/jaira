@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T11:02:06Z
+updated-at: 2026-12-22T14:25:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-508338
 claimed-at: 2026-12-22T11:00:41Z
@@ -155,3 +155,4 @@ Nothing else to remove. Checked: writeRest, noteLeft, created, base and left are
 - **2026-12-22 10:47 · Kinan** — bughunt: done at 84e39066 - 0 findings (0 change, 0 pre-existing), follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/create.go core/edit/edit_test.go core/release/notes/H7EMA0.md internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/modal.go internal/tui/model.go internal/tui/signoff.go
 - **2026-12-22 11:01 · Kinan** — review: done at 84e39066
 - **2026-12-22 11:02 · Kinan** — report: fixed, reviewed and accepted on feat/2x6dmr, head 84e39066 | signoff, context unknown | open: nothing for this ticket; Kinan accepts it with the whole umbrella
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
