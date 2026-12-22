@@ -20,8 +20,10 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:04:27Z
+updated-at: 2026-12-22T09:05:07Z
 updated-by: Kinan
+claimed-by: DZQ75T-2324415
+claimed-at: 2026-12-22T09:05:07Z
 ---
 
 # TUI follow-up: saving again after a failed save drops the edits made in between
