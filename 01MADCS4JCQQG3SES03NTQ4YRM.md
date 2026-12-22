@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:22:22Z
+updated-at: 2026-12-22T08:22:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1066765
 claimed-at: 2026-12-22T08:19:09Z
@@ -95,3 +95,4 @@ Let stand, not blocking: (1) saving the same change again before the next fetch 
 - **2026-12-22 08:22 · Kinan** — bughunt: change: blocker: core/milestone/write.go:183 - class: a write of several milestone files reports only the first one that could not be queued; also saveAll (write.go:447, unplace with successors); example: POST tickets/{id}/milestones {"add":["renamed","other"]} with a broken queue answers push_error naming only "renamed"; after fixing the queue and one fetch both adds are gone, and the message never named "other". Unclear mark: the first-error rule (56b37844) and the loss are older, the message that under-reports is new (internal/cli/web_roadmap.go:48). Reach is narrow: the page sends one name per click, only an API caller sends several. ran: scratch test on a copy, go test ./internal/cli -run TestHuntUnqueued
 - **2026-12-22 08:22 · Kinan** — bughunt: pre-existing: core/milestone/roadmap.go:173 - class: an earlier RecordError is dropped when a later step fails; example: EditFields renames (ref not queued), the following Edit is refused (loop added by another writer between the two locks, or a failed save), the caller gets only the refusal and never hears the rename was not queued; blame: 1a38b1dd (before the ticket); read.
 - **2026-12-22 08:22 · Kinan** — hunt report: 3 findings (2 change, both blocker; 1 pre-existing), notes on TQ4YRM | read whole: core/web/write.go, core/web/roadmap.go, internal/cli/web_write.go, internal/cli/web_roadmap.go (plus core/milestone write.go and roadmap.go they call); read as diff only: roadmap_test.go, web_write_test.go, move.e2e.ts, spec doc, release note | not checked: browser behaviour of the two notices (read only, no e2e run); core/milestone rest of package not read.
+- **2026-12-22 08:22 · Kinan** — bughunt: done at 84beab9c - 3 findings (2 change, 1 pre-existing) in 8 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/TQ4YRM.md core/web/roadmap.go core/web/roadmap_test.go core/web/ui/e2e/move.e2e.ts core/web/write.go docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web_roadmap.go internal/cli/web_write.go internal/cli/web_write_test.go
