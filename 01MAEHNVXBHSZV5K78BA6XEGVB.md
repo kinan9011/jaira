@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:45:20Z
+updated-at: 2026-12-22T15:49:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3365283
 claimed-at: 2026-12-22T15:43:02Z
@@ -37,6 +37,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none; every new helper (closingFence, startsWithGateName, listMarker) has a use, gateNames is gone, no second fence reader in the repository"
+test-verdict: "fail: DoD 4 and 7 unmet at 70c52da2: an open plan step under a glued ##Plan or between two fence signs moves to done (rc 0), the umbrella binary refuses; gates green (race RC=0, npm 477/477), DoD 6 confirmed for all ticket files, the #79/subheading/fence/glued-DoD gate cases refuse as demanded"
 ---
 
 # A hand-typed '#79 ...' line in a ticket body hides the checklist items below it from the gate
