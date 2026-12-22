@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T14:48:41Z
+updated-at: 2026-12-22T14:48:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:41:56Z
@@ -59,3 +59,10 @@ claimed-at: 2026-12-22T14:41:56Z
 
 ## Progress
 - **2026-12-22 14:41 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
+- **2026-12-22 14:48 · Kinan** — teamlead 2026-12-22: scope frozen. No change in internal/tui (a test there broken by a shared function may be adapted); a ticket that needs one stops with a question to the teamlead. Defects older than this branch: file only data loss or a security fault. Any other: one line in the review notes.
+- **2026-12-22 14:48 · Kinan** — Why the plan looks like this.
+Tried with golang:1.27: when CheckRedirect refuses, net/http puts the raw redirect target into the error, password included: Get "https://a:pw@b/x": refused. For every other failure it hides the password but shows the user name, which is often a token. A Location that does not parse is printed raw. http.NewRequest prints the raw address too, reachable with --version '1%zz'. So the fix for the redirect alone would have added a leak; ShownAddress and CleanError belong in this ticket, NWV399 reuses them.
+Why URL.Redacted() is not enough: it keeps a user name that is a token, and an unescaped password moves elsewhere. https://user:12/34@mirror parses as host user:12 with path /34@mirror, https://user:p@ss/word@mirror as host ss. Hence the rule about an @ left over after the host.
+https to http on loopback is refused: the definition of done says https to plain http, and a remote host has no business sending jaira to a local port. Redirects among loopback addresses keep working.
+Setting CheckRedirect switches off Go's own limit of ten, so it is written out.
+Edges that do not apply: file paths, CRLF, two writers. Not in scope: an invalid HTTP_PROXY value, which Go prints itself.
