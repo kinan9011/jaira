@@ -20,10 +20,10 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:40:16Z
+updated-at: 2026-12-22T10:40:50Z
 updated-by: Kinan
-claimed-by: DZQ75T-2050530
-claimed-at: 2026-12-22T10:20:54Z
+claimed-by: DZQ75T-3054855
+claimed-at: 2026-12-22T10:40:50Z
 outcome-what: edit.Create hands back the written ticket beside the error. The terminal board opens it and says what failed; sync-tasks keeps it in its task map; the store create reads the ticket back before writing the file.
 outcome-why: "A create that failed after writing the file returned no ticket, so saving or syncing again made a second one."
 outcome-resolves: "Command and web answer as before, pinned by tests green before and after. Late failures in the board open one ticket, and a second sync run finds the first."
