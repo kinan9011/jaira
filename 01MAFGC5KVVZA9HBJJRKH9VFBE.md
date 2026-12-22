@@ -20,14 +20,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:09:29Z
+updated-at: 2026-12-22T19:09:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
 outcome-what: "Shared action closeBeside (shared/lib/beside.ts) on the four popups; dist rebuilt; browser tests, now also for the move dialog; release note"
 outcome-why: "A modal <dialog> ignores outside clicks, and closedby=\"any\" lets a Firefox tap press the button under it"
 outcome-resolves: "A press beside those popups closes them through the same onclose path as Esc and reaches nothing under them; the move dialog and roadmap form stay open"
-review-summary: "none"
+review-summary: "Delta review from 30c85665: only a test was added, that a click beside the move dialog keeps its text. The change as a whole: the search, tags, people, milestones, lane and key map popups close when you click or tap in the dimmed page beside them. One small helper (core/web/ui/src/shared/lib/beside.ts) closes them on the click, and only when the press also began outside, so a click on the padding or a text selection dragged out keeps them open and a tap in Firefox presses nothing underneath. Closing works like Esc, so unapplied ticks are dropped. The move dialog and the roadmap form stay open."
 review-gaps: "none"
 test-verdict: "pass: at 0e23c208 on feat/4535vt (cd78f524, contains it), 150 e2e tests in Chromium and Firefox, 495 unit tests, go test core/web and core/release"
 hunt-verdict: "pass: bughunt done at 30c85665, 0 findings; since then only the e2e test changed (0e23c208), not hunted again"
