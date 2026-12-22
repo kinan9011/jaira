@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:48:55Z
+updated-at: 2026-12-22T14:49:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -74,3 +74,4 @@ Note, no finding: the printed 'jaira reject' always writes kind wontfix. A ticke
 - **2026-12-22 14:48 · Kinan** — bughunt: change: (not a blocker) filed-away held text: following it for a ticket rejected with --kind obsolete or --duplicate-of leaves it rejected as wontfix with no duplicate target: restore takes the rejection off and the printed 'jaira reject <id> --why "reason" --force' names no --kind/--duplicate-of. Reproduced on 49807f82, both sides. The text asks to note only the reason; it should say kind and duplicate target too.
 - **2026-12-22 14:48 · Kinan** — hunt report: 1 change (non-blocker) | diff 5e76db70..49807f82, TicketLine whole, heldtext_test.go; printed commands typed through the CLI after a held fetch, ours and theirs: on board, archived, logbooked, rejected obsolete, rejected duplicate, both rejected, archived while teammate moved, logbooked while teammate moved, both archived - all reach the ref with the chosen goal, nothing left queued | not checked: TUI/web drawing of the line (footer width is SBS7R9), ticket filed twice, hand-named files (XB6RBA)
 - **2026-12-22 14:48 · Kinan** — bughunt: done at 49807f82 - 1 finding (1 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/ticketmerge.go internal/cli/heldtext_test.go README.md docs/COMMANDS.md core/release/notes/R0FRJ0.md core/release/notes/J4GSJ9.md core/release/notes/WTHAEG.md
+- **2026-12-22 14:49 · Kinan** — Decision (dispatcher) on the hunt's change finding at 49807f82: accepted as an edge, no send-back on its own. Reason and rejection stay; the kind (obsolete, duplicate) and the duplicate's target are lost unless the person adds --kind or --duplicate-of. It needs a held change on an already rejected ticket. If the review sends anything back, the hint becomes 'note the reason and kind first' in the same commit. FOR SIGNOFF otherwise.
