@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T10:01:42Z
+updated-at: 2026-12-22T10:01:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:33Z
@@ -37,14 +37,17 @@ hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (
 review-verdict: "accept: all four criteria hold in the code, in go test -race and on a running jaira web; no blocker. The warning can disappear before the person acts on it, that is the note to read first"
 review-round: 1
 review-check: |-
-  1. In this repository: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -v /tmp:/out -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /out/jaira-try ./cmd/jaira ; J=/tmp/jaira-try
+  1. In this repository, build the program: docker run --rm -u $(id -u):$(id -g) -v "$PWD":/w -v /tmp:/out -w /w -e HOME=/tmp -e GOCACHE=/tmp/c -e GOPATH=/tmp/g golang:1.27 go build -buildvcs=false -o /out/jaira-try ./cmd/jaira ; J=/tmp/jaira-try
   2. Make a throwaway board: export JAIRA_HOME=$(mktemp -d) JAIRA_NO_UPDATE_CHECK=1; cd $(mktemp -d); git init -q --bare r.git; git init -q -b master w; cd w; git remote add origin ../r.git; git commit -q --allow-empty -m i; git push -q -u origin master; $J init; $J share; git add -A; git commit -qm board; git push -q
   3. $J create Demo --goal g --context c --dod one ; $J milestone create a ; $J milestone create b ; $J fetch
   4. Break the milestone queue: Q=$(find $JAIRA_HOME -name milestone-ids); rmdir $Q; touch $Q
-  5. $J web --port 4811 . Open the ticket Demo, click Change milestones, tick a. You should see a red line: Saved here, not pushed yet: milestone "a" was written here but could not be queued for the remote, then the cause and what to do.
-  6. Tick b. The line now names b only; a is no longer mentioned. That is the first open note: decide whether you accept it.
-  7. On the Roadmap page create a milestone. A notice with the same advice names it.
-  8. In a second terminal with the same JAIRA_HOME: rm $Q; $J fetch. Reload the page: a and b are unticked again, as the text warned. Tick a: no red line, and it stays after the next fetch.
+  5. Run: $J web --port 4811
+  6. Open http://127.0.0.1:4811/ and the ticket Demo, click Change milestones, tick a. A red line says: milestone "a" was written here but could not be queued for the remote, then the cause and what to do, with a Dismiss button.
+  7. Tick b. Now two such lines stand there, one for a and one for b. A separate line "Saved here, not pushed yet" names the failed push.
+  8. Add a note to the ticket. Both lines for a and b are still there.
+  9. Click Dismiss on b. Only the line for a is left.
+  10. In a second terminal with the same JAIRA_HOME and folder: rm $Q; $J fetch. Do not reload the page. After a moment a and b are unticked, as the text warned.
+  11. Tick a. Its red line goes, and a stays ticked after another $J fetch.
 review-verdict-gaps: |-
   note: edge: the warning does not last until the person can act on it: notices.ts:3-6 drops it on the next clean write of any ticket in the repository, and replaces it when a second pick on the same ticket fails too; run on a scratch board, two failed picks, both gone after the fetch, only the last one named. Needs a rule for when it ends (keep it apart from push failures, collect per milestone); accepted as a known limit before the work, and best done once for both pages
   note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:92 (file of feat/cf12t1) replaces its notice on every write in the same way; same fix, new ticket
