@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:00:36Z
+updated-at: 2026-12-22T15:00:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-832865
 claimed-at: 2026-12-22T14:57:04Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T14:57:04Z
 
 - [x] A command that skips a set address prints which variable it skipped and why; a test covers it
   proof: TestSelfUpgradeNamesASkippedOverride, TestLanesMarketNamesASkippedOverride
-- [ ] Every kind of refused address has its reason tested: does not parse, no host, plain http to a remote host, http with a user name, another scheme; an empty or blank variable prints nothing
+- [x] Every kind of refused address has its reason tested: does not parse, no host, plain http to a remote host, http with a user name, another scheme; an empty or blank variable prints nothing
+  proof: TestSkippedOverrideSaysWhy
 - [ ] The message never holds any part of the address; tested with a password in it, also in an address that does not parse
 - [ ] The line shows once per command, on stderr, for each skipped variable; with --json stdout is still one JSON object; tested for self upgrade, self upgrade --check, lanes market and lanes market adopt
 - [ ] next, resume, claim, move, the board and the hourly background check print nothing new
