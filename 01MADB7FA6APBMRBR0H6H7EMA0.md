@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:54:03Z
+updated-at: 2026-12-22T09:54:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -28,9 +28,7 @@ outcome-what: "The draft remembers what the create wrote; every save then writes
 outcome-why: "A second save after a failed write wrote only three fields, closed the draft and kept the old title without a word."
 outcome-resolves: "Tests make the second write fail, change fields and save again; another writer's field survives and an emptied field ends up empty."
 review-summary: none
-review-gaps: |-
-  1. internal/tui/followup_retry_test.go: delete ctrlS and call m.key(save()). save in edit_test.go of the same package is already the ctrl+s key press.
-  Nothing else to remove. Left alone: createFrom and setExtras are gone with no caller left; the older tests in followup_test.go that spell out the ctrl+s key are not part of this change.
+review-gaps: "none left. Commit 3a88aaa8 removes ctrlS and uses the existing save helper. Left alone: the older tests in followup_test.go that spell out the ctrl+s key are not part of this change."
 round: 2
 back-from: optimize
 back-by: lane
