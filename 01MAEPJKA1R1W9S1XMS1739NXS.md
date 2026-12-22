@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T14:49:06Z
+updated-at: 2026-12-22T14:49:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -49,4 +49,7 @@ claimed-at: 2026-12-22T14:42:08Z
 - [ ] core/release/notes/739NXS.md, one line; npm test, npm run build, go build, npm run e2e in both browsers.
 
 ## Progress
-
+- **2026-12-22 14:49 · Kinan** — Planned. Clearing errors[row] on every success is not enough: an older success would then erase the newest refusal, and an older refusal that arrives last would still stand beside 'Saved'. Hence a number per row, and only an answer newer than the last one told may speak.
+An older refusal is still shown while the newer save is out, and goes when that one lands. An existing browser test wants it, and it is true at that moment.
+Not changed: 'Saved' is one line for the whole page. If one save lands and the next one of the same row is refused, both texts stand, and both are true.
+Work after XBXT15; see its note.
