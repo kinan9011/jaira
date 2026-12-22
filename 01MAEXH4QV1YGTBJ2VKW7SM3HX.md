@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:12:11Z
+updated-at: 2026-12-22T15:12:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-22T14:41:54Z
   proof: npm test 478/478; npm run e2e 129/129 Chromium and Firefox; dist rebuilt; core/release/notes/7SM3HX.md
 - [x] a lane action or a lane file save that is refused after a switch to another repository and back is named on the page; while the other repository is shown nothing appears there; browser test
   proof: core/web/ui/e2e/move.e2e.ts:1794 'a move|save refused after a switch away and back is named on the page'; silence on the other repo: 'a late move|Save refusal of a repo left behind changes nothing in the lane editor'
-- [ ] the text of a save refused after Close is not lost: its line has 'Open again', which shows the file with the typed text and the reason; browser test
+- [x] the text of a save refused after Close is not lost: its line has 'Open again', which shows the file with the typed text and the reason; browser test
+  proof: core/web/ui/e2e/move.e2e.ts:1767 and :1794, Open again shows the typed text and the reason
 
 ## Options
 
