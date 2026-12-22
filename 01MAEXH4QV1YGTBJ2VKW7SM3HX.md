@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:32:04Z
+updated-at: 2026-12-22T15:42:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -32,6 +32,7 @@ review-summary: |-
   note: core/release/notes/7SM3HX.md says too much: after a switch the refusal is named only if the person is back before the answer arrives. An answer that arrives while the other repository is shown is told nowhere. Write "or switch repositories and come back while a change is still being saved".
   note: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte save(): text of a save refused while another repository is shown is lost, and a repo switch also clears a line that still has Open again. The planning note accepts this limit (same as YGCASV); the goal sentence promises more. For a person to know, not to repair here.
   note: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte: Open again is disabled without a reason while another file is open; a title "Close the open file first" would say it.
+review-gaps: "Nothing removed. Checked: refusals.svelte.ts replaces the roadmap's own code and has two users; move.svelte.ts and edit-ticket/store.svelte.ts keep other kinds of refusals (batch results, per button), no second copy; every method and every field is used. Remark, not worth a round: LaneEditor.svelte:7 imports HttpError from '@/shared/api/http', the other 19 imports use '@/shared/api'."
 ---
 
 # Web lane editor: a refused or closed save loses text or is told nowhere
