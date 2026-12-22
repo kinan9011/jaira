@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T10:06:26Z
+updated-at: 2026-12-22T10:06:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -90,3 +90,4 @@ Nothing else to remove. Left alone: createFrom and setExtras are gone with no ca
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 4 findings (1 change, 3 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/signoff.go
 - **2026-12-22 09:59 · Kinan** — Line correction for the hunt notes above: the hidden editor is at internal/tui/followup.go:278 to 281 (not 264); the silent refused save is at internal/tui/edit.go:93 (not 90).
 - **2026-12-22 09:59 · Kinan** — bughunt: done at 30ff8d05 - 4 findings (1 change, 3 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/signoff.go
+- **2026-12-22 10:06 · Kinan** — testing: class: a field the create does not write has no record of what was written, so a retry writes the draft value over the disk even when the person never changed it; example: first save fails, another session sets a question on the new ticket, ctrl+s again: the question is empty (the hunter ran this as a temporary test); fix: after the create, record for every editable field what the new ticket holds (the empty ones too), so only changed or doubtful fields are written; test over question, mode and waiting-on with another writer in between. The full suite is green otherwise.
