@@ -19,7 +19,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T14:48:59Z
+updated-at: 2026-12-22T14:49:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:01Z
@@ -47,4 +47,6 @@ claimed-at: 2026-12-22T14:42:01Z
 - [ ] core/release/notes/XBXT15.md, one line; npm test, npm run build, go build, npm run e2e in both browsers.
 
 ## Progress
-
+- **2026-12-22 14:49 · Kinan** — Planned. The rule is: a valid value typed ends the message, whichever message it is, a refusal of the server included. A refusal is about the value that was sent; the person has changed it by then.
+Order: work this before 739NXS. This ticket touches only the typing side (oninput). 739NXS then changes saveDays() and write(). The two do not touch the same lines.
+core/web/ui/src/shared/lib/shown.ts is not involved: it orders the data of the page, not the messages under the rows.
