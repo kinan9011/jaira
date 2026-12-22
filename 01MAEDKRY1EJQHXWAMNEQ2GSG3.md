@@ -18,7 +18,7 @@ related: []
 follows: 01MACS596QTPXG0PV45817AV52
 commits: []
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T10:23:42Z
+updated-at: 2026-12-22T10:23:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
@@ -47,4 +47,4 @@ claimed-at: 2026-12-22T10:08:12Z
 - [ ] Run go vet and go test ./core/selfupdate ./internal/tui ./internal/cli; commit code, tests, note and ticket file as fix(Q2GSG3).
 
 ## Progress
-
+- **2026-12-22 10:23 · Kinan** — Planned as one line, Duration.Abs. The change was tried in a throwaway clone: core/selfupdate and the version line tests of internal/tui pass. One place relied on the old behaviour: internal/tui/devbuild_test.go dates its cache 100 years ahead. Edges: a zero checked_at is still stale; an unparseable date is no cache at all; several processes at once behave as before, the first one rewrites the stamp. PollCache is the only caller of Stale outside tests.
