@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -23,14 +23,14 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T12:40:08Z
+updated-at: 2026-12-22T12:40:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-702581
 claimed-at: 2026-12-22T12:40:05Z
 question: ""
-outcome-what: "Touch gives a second write in one second a millisecond fraction; CheckFresh leases the oldest ref state with the file's updated-at and updated-by; an unknown base is refused without a push, and a delete over such an entry keeps its own lease; the merge compares which copy is newer by whole second."
-outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
-outcome-resolves: "DoD 1-10, proofs on each item. Delete after a write of unknown base: core/refsync/nobase_test.go. gofmt, go vet, go test -race ./... green on 927015b7."
+outcome-what: "A ticket write that replaces a queued delete is leased on the state its file was built on, not on the delete's; a table test covers every pair of queued and new entry (write, delete, filing)."
+outcome-why: "A restored file written after a delete could be put over a teammate's fetched change."
+outcome-resolves: "DoD 6: TestNoPairOfQueuedAndNewEntryLosesTheTeammate, 270 rows, 260 pass, 10 skipped (QW6F9B, older). gofmt, go vet, go test -race ./... green."
 review-summary: "round after the hunt (968fdc49): the delete itself is right, it leases the ref as last seen. One blocker: a write queued on top of that delete inherits its lease, so a file of unknown base goes over a teammate's fetched change (core/outbox/outbox.go queueKind, core/refsync/refsync.go CheckFresh). Two-condition fix in the note."
 round: 5
 back-from: critique
