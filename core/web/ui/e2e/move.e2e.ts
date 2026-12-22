@@ -2840,4 +2840,24 @@ for (const start of ['a placed', 'an unplaced']) {
   });
 }
 
+test('with a milestone open, c after connecting another through a [+] acts on the connected one', async () => {
+  const m = await roadmaps();
+  const loose = `joined${round}`;
+  jaira('milestone', 'create', loose);
+  await page.getByRole('button', { name: new RegExp(`^${loose} `) }).waitFor();
+  const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
+  await m.bubble(m.a).press('Enter');
+  await page.locator('aside.detail').waitFor();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Enter');
+  await modal().getByRole('button', { name: /^Connect/ }).click();
+  await modal().getByRole('button', { name: loose }).click();
+  await m.bubble(loose).waitFor();
+  await until(async () => (await modal().count()) === 0, 'the picker stayed');
+  const was = colours();
+  await page.keyboard.press('c');
+  await until(() => colours()[loose] !== was[loose], 'c left the connected milestone alone');
+  assert.deepEqual({ ...colours(), [loose]: 0 }, { ...was, [loose]: 0 });
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));

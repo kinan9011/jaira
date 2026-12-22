@@ -20,21 +20,37 @@ related: []
 follows: 01MAFGC5KVVZA9HBJJRKH9VFBE
 commits: []
 created-at: 2026-12-22T18:45:19Z
-updated-at: 2026-12-22T19:09:18.001Z
+updated-at: 2026-12-22T19:15:31.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2871505
 claimed-at: 2026-12-22T18:45:48Z
-outcome-what: "RoadmapPage.svelte lists unplaced milestones with done/total under the graph; a click opens the drawer; c, e, x act on what has the focus; a new or connected milestone gets the focus; dist rebuilt; four browser tests; release note"
+outcome-what: "RoadmapPage.svelte lists unplaced milestones with done/total under the graph; a click opens the drawer; c, e, x act on what has the focus; a new or connected milestone gets the focus; dist rebuilt; five browser tests; release note"
 outcome-why: "The graph draws placed milestones only, so a board whose milestones have no after: line looked empty"
 outcome-resolves: "Every milestone the server sends is on the page, in the graph or in the list, and the keys act on the one picked"
-review-summary: none
-review-gaps: "none"
-test-verdict: "pass: at 24f201e3, 147 e2e tests in Chromium and in Firefox, 495 unit tests, go test core/web and core/release; the new test fails on the build before the change; page seen in a screenshot"
-hunt-verdict: "fail: after a + used with a drawer open, c, e and x hit the open milestone, not the new highlighted one"
-round: 4
-back-from: testing
+review-summary: "The roadmap page now lists, under the graph, every milestone the server marks as not placed, with 'x of y done'. A click opens the same drawer a bubble opens; the list follows live updates and disappears when it is empty. The keys e, c and x now choose their target when pressed: the list row with the focus, else the open milestone when the focus is in its drawer, else an open unplaced milestone, else the highlighted bubble. x does nothing on an unplaced one. After creating or connecting a milestone through a [+], the focus goes to its bubble, so the keys act on it. The built bundle in dist matches a fresh build of the source."
+review-gaps: |-
+  note: edge: fix-now: e2e/move.e2e.ts tests the focus after a [+] for Create only; the same focusNew() call in pick() (Connect an existing one, RoadmapPage.svelte:196) has no test, so removing it fails nothing. Fix: run the "c after a [+]" test through Connect too
+  note: limit: with an unplaced milestone open and the focus moved back onto a bubble in the graph, e, c and x act on that focused bubble, not on the open drawer; the comment above acted() says so, while DoD 4 read to the letter ("focused or open") could mean the drawer
+test-verdict: "pass: at 379f56b1, 152 e2e tests in Chromium and in Firefox, 495 unit tests, go test core/web and core/release"
+hunt-verdict: "pass: bughunt done at 379f56b1, 0 change, 0 pre-existing, after three rounds whose findings are fixed"
+round: 5
+back-from: review
 back-by: lane
-back-count: 3
+back-count: 1
+review-verdict: "accept: the diff meets the four criteria and no defect was found; the four new browser tests pass in Chromium and Firefox. One missing test goes back as fix-now"
+review-round: 4
+review-check: |-
+  1. In a terminal, in a repository with a jaira board, run: jaira milestone create loose-one   (this adds a milestone to that board)
+  2. Run: jaira web   and open the address it prints
+  3. Click Roadmap in the side menu. Under the graph you see "Not on the roadmap" with loose-one and "0 of 0 done"
+  4. Click loose-one. A drawer opens on the right and says "Not on the roadmap"
+  5. Press e. The form shows the name loose-one, not a milestone from the graph. Press Escape
+  6. Press x. Nothing happens, no dialog opens
+  7. In the terminal run: jaira milestone set loose-one --after ""   The row leaves the list and a bubble loose-one appears in the graph
+  8. If no other milestone is unplaced, the heading "Not on the roadmap" is gone from under the graph
+review-verdict-gaps: |-
+  note: edge: fix-now: e2e/move.e2e.ts tests the focus after a [+] for Create only; the same focusNew() call in pick() (Connect an existing one, RoadmapPage.svelte:196) has no test, so removing it fails nothing. Fix: run the "c after a [+]" test through Connect too
+  note: limit: with an unplaced milestone open and the focus moved back onto a bubble in the graph, e, c and x act on that focused bubble, not on the open drawer; the comment above acted() says so, while DoD 4 read to the letter ("focused or open") could mean the drawer
 ---
 
 # Web board: the roadmap page does not show milestones that are not placed on it
@@ -73,3 +89,7 @@ back-count: 3
 - **2026-12-22 19:07 · Kinan** — hunt report: 1 finding, change and blocker, note on 4535VT; both round 2 cases are fixed | read as a diff: RoadmapPage.svelte, RoadmapGraph.svelte (back to its base text), the roadmap tests in move.e2e.ts; dist and feat/h9vfbe left out as told | tried and right: row by click and by Tab, bubble then Tab into the drawer, another row focused, placed elsewhere open and closed, Edit and Save of an unplaced one, repo switch; both roadmap list tests pass in Chromium and Firefox. Connect through a + with the drawer open was read, not run: it sets the selection the same way as create
 - **2026-12-22 19:07 · Kinan** — bughunt: done at cd78f524 - 1 finding (1 change, 0 pre-existing) in 3 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/4535VT.md core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte
 - **2026-12-22 19:09 · Kinan** — After create or connect the focus goes to the new bubble: the [+] that had it can be gone. With the focus nowhere the graph's highlight decides, except for an open unplaced milestone, which the graph cannot highlight.
+- **2026-12-22 19:11 · Kinan** — hunt report: no findings; the round 3 case is fixed for create and for connect | read as a diff: RoadmapPage.svelte and the roadmap tests in move.e2e.ts; dist left out as told | c, e and x tried after create and connect through a + with a placed and with an unplaced drawer open, connecting the open one itself, the far + by mouse, Tab from a row and from a bubble into the drawer; c alone after a cancelled +, Edit and Save, a click on blank page, placed elsewhere, removal from the drawer: all follow the rule in the comment above acted. One difference from 311b9b4f follows from that rule and is not counted: after Remove from roadmap in the drawer, c acts on the milestone just removed, which is still open and marked in the list, where the base took the highlighted bubble (base read, not run). The five roadmap tests pass in Chromium and Firefox; no test in them covers connect. The script ran in Chromium only
+- **2026-12-22 19:11 · Kinan** — bughunt: done at 379f56b1 - 0 findings (0 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/4535VT.md core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte
+- **2026-12-22 19:14 · Kinan** — review: done at 379f56b1
+- **2026-12-22 19:14 · Kinan** — review: fix-now: add a browser test that c after [+] > Connect an existing one acts on the milestone just connected (pick() in RoadmapPage.svelte calls focusNew(), only the Create path is tested). No source change expected.
