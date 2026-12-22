@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T14:00:01Z
+updated-at: 2026-12-22T14:00:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
@@ -41,6 +41,17 @@ review-verdict-gaps: |-
   note: edge: a move or a file save that is refused after a switch to another repository and back is told nowhere; the list shows what is on disk. Definition of done 1 asks for silence on another repository, so this needs a decision: say it on the page as YGCASV does (core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte act() and save())
   note: limit: a switch throws away unsaved lane text without asking; the ticket wants the file closed, and the release note says to save first
   note: elsewhere: LaneEditor.svelte save(), reloadFile() and Close - Close during a save opens the file again or hides its refusal, and Reload is offered for every 409; filed as 7SM3HX
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose repository one, open Settings, scroll to Lanes.
+  5. Press Edit on the lane review and type a word into the text. Press Remove on another lane -> the question "Remove ...?" shows.
+  6. Choose repository two in the sidebar -> no lane file is open and no question shows.
+  7. Open the browser's developer tools, Network, and set throttling to Slow 3G (or 3G). In repository one press the right arrow of the lane todo and at once choose repository two -> its arrow buttons work and its order does not change.
+  8. Go back to repository one -> todo stands one place further right. Turn throttling off.
 ---
 
 # Web lane editor shows and saves the previous repo's lanes after a repo switch
