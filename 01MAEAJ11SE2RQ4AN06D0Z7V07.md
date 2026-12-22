@@ -21,7 +21,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T10:56:15Z
+updated-at: 2026-12-22T10:58:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:43Z
@@ -70,3 +70,4 @@ busy must be reset on the switch, or a stalled request of repo one locks repo tw
 Unit tests: shown.test.ts already covers the data rule; the new code is wiring in a component, so it is proven in the browser.
 Left as it is, not part of this ticket: Close pressed while a save is out opens the file again when the answer lands.
 - **2026-12-22 10:56 · Kinan** — Built as planned. Without the fix 8 of the 9 new tests fail, mostly already at the busy check; 'a move still out ... shown on coming back' passes without it, because the old code showed the late answer too. With the visit guards removed only Edit, Edit refusal and Reload fail: createShown already drops late move and Save answers of another repo. Untested: the one-two-one case the visit counter exists for. Close pressed while a save is out still reopens the file (left as planned).
+- **2026-12-22 10:58 · Kinan** — critique at 076ea98a, whole diff read, no finding. visit beside createShown is not a second rule: createShown decides the data, visit decides messages, questions, busy and the open file, and only visit tells one-two-one apart. Close during a save reopening the file is left as the planning note accepted it.
