@@ -21,7 +21,7 @@ related: []
 follows: 01MADB0SCJM17M61711Q78F7CD
 commits: []
 created-at: 2026-12-22T00:17:20Z
-updated-at: 2026-12-22T07:43:31Z
+updated-at: 2026-12-22T07:48:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
 claimed-at: 2026-12-22T07:25:39Z
@@ -64,3 +64,4 @@ Rejected: reading only after onopen. It avoids every double read, but a proxy th
 Paused: onopen sets dirty, resume() reloads. Reconnect: same path as before.
 Tried on a scratch copy of live.ts together with the 7QZGSR and 8HWPKK changes: only the one old test named in step 1 breaks.
 - **2026-12-22 07:43 · Kinan** — critique: no finding. Read live.ts together with 7QZGSR and 8HWPKK. Stands on the note of 07:29: the double read at start is accepted, reading only after onopen was rejected.
+- **2026-12-22 07:48 · Kinan** — hunt report: 0 findings (0 change) | modules read whole: live.ts and its test, plus what each change touches; not read as a diff. Not run: unit, Go and e2e suites (asked not to); no browser. A vite build into a scratch dir matches the committed dist; minified bundles not read by eye; deleted old bundle names are listed but no longer exist. A 20000-seed fuzz of createLive (break, repair, stream drop, pause, repo switch) converged every time.
