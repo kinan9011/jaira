@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:55:16Z
+updated-at: 2026-12-22T16:55:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -42,7 +42,8 @@ claimed-at: 2026-12-22T16:42:09Z
   proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'a deleted ticket: the form says so, keeps the text, and Discard frees the next one'; core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...' (Chromium 142/0, Firefox 142/0)
 - [x] Discard drops the form, and the next new ticket is created without a reload; nothing brings the deleted ticket back
   proof: core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...' (next ticket created without reload, no Undo, deleted card gone); core/web/ui/src/features/create-ticket/model/draft.test.ts 'a deleted ticket: ...' asserts s.removed is empty
-- [ ] Any other failure (no connection, 409, 500) behaves as before: no Discard button, the typed text stays and a retry saves it
+- [x] Any other failure (no connection, 409, 500) behaves as before: no Discard button, the typed text stays and a retry saves it
+  proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'a read|write failing with <status>: no Discard, the text stays, a retry saves it'; core/web/ui/e2e/move.e2e.ts 'a 500, a lost connection or an unknown repository: ...'
 - [ ] Unit tests cover the 404, the Discard and the other failures; a browser test plays the whole case (conflict, deletion elsewhere, Discard, new ticket) in Chromium and Firefox
 - [ ] A 404 that does not mean the ticket was deleted never says 'deleted elsewhere', and the typed text stays: a repository the server does not know shows no Discard; a write to a ticket that was filed away elsewhere is covered by the item on tickets off the board
 - [ ] Discard drops only the draft it was pressed on, and only if the last read still said that the ticket is deleted or off the board; a save that is running ends first, and no request goes to that ticket afterwards
