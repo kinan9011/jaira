@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:29:22Z
+updated-at: 2026-12-22T15:29:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:43Z
@@ -45,7 +45,7 @@ claimed-at: 2026-12-22T14:42:43Z
 - [x] core/lane/order.go: cut func laneFilePaths(dir string) ([]string, error) out of laneFiles: os.ReadDir, no folders, names ending .md, full paths; a missing folder is no error. laneFiles calls it
 - [x] Replace every filepath.Glob in core/lane outside tests: lane.go ProjectLanesActive and readLaneDir, order.go Installable, boards.go hasLaneFiles. They ignore the error, as they do today
 - [x] core/lane/share.go Shared: os.ReadDir on the shared folder, laneFilePaths on each entry; do not filter entries with IsDir (a linked folder works today) and ignore an entry that is no folder. Keep the sort over the full paths so the order stays. Return the ReadDir error unless the folder is missing
-- [ ] grep filepath.Glob core/lane: only tests are left
+- [x] grep filepath.Glob core/lane: only tests are left
 - [ ] core/release/notes/6ZAR07.md, in the same commit: '- Expect the board to show its own lanes in a folder with [ ] * or ? in its name; until now jaira read the lanes of a neighbouring folder or none.'
 - [ ] gofmt, go vet, go test ./core/lane ./internal/cli in the container
 
