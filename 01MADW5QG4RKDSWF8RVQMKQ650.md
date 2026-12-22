@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:57:41Z
+updated-at: 2026-12-22T11:57:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
@@ -104,3 +104,4 @@ Odd files, run: a file left without a readable id is refused with 'missing requi
 Not a finding, older than this branch: if a person puts another ticket under the very same hand-given file name while a command waits, the command acts on that one. Names jaira gives carry the full id, so it needs two renames by hand within the wait. Comparing t.ID with the declared id after LoadFile would refuse it.
 The ref named after the file name's fragment is real on 6517b0ef and filed as its own ticket following this one.
 - **2026-12-22 11:57 · Kinan** — bughunt: pre-existing: core/ticket/trim.go:131 - class: read-modify-write outside the ticket lock, also the callers core/edit/file.go:38,84,320 and the move and logbook paths that pass an earlier read; example: commits written onto the ticket between the caller's Load and StampCommits are replaced by the older list, and the logbook then files without them; blame: 04074c52 (before the ticket); ran: scratch Go test (Create, Mutate sets commits [abc1234], StampCommits with the earlier read) leaves commits empty on disk.
+- **2026-12-22 11:57 · Kinan** — bughunt: pre-existing: core/ticket/store.go:1740 (write) - class: the id a write is queued under is cut from the file name, not read from the ticket, so a hand-named file sends to the wrong ref; example: a pulled ticket renamed to my-ticket.md, then 'jaira note' exits 0 and creates refs/jaira/tickets/my on the remote while the ticket's real ref stays unchanged; ran: the CLI in a scratch clone, same result on the build before 0f328a2e.
