@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB0N5P69YHSDPQV2T196J
 commits: []
 created-at: 2026-12-21T17:04:39Z
-updated-at: 2026-12-22T07:39:06Z
+updated-at: 2026-12-22T07:39:08Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -51,7 +51,7 @@ claimed-at: 2026-12-22T07:25:48Z
 - [x] live.test.ts: #/?board=ops opens board ops of the first repo; if that repo lacks it the 404 fallback gives the notice 'The board "ops" does not exist'; the assert that expects '' for {repo '', board 'ops'} now expects that notice, the one for {repo '', board ''} stays ''
 - [x] keys: PanelSlot.svelte's <aside> gets data-ticket-panel; boardKey() in core/web/ui/src/shared/lib/keys.ts returns null for a target inside it, except for m; correct the KEYS comment on z, c and m. keys.test.ts: z, c, b null inside the panel, m still 'move', z, c, b work outside
 - [x] browser tests in core/web/ui/e2e/move.e2e.ts: ?ticket=<lowercase handle> and ?ticket=<id without its last character> give that card the class selected and j steps on; with a panel button focused z and c change nothing on the board, with a card focused they do
-- [ ] write core/release/notes/8HWPKK.md, one line starting '- ' per change (address match, board without repo, z and c in the panel)
+- [x] write core/release/notes/8HWPKK.md, one line starting '- ' per change (address match, board without repo, z and c in the panel)
 - [ ] in core/web/ui: npm test, npm run build, then build jaira with that dist and run JAIRA_BIN=<binary> npm run e2e; commit src, core/web/ui/dist, the note and the ticket file together as fix(8HWPKK)
 
 ## Progress
