@@ -20,17 +20,27 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:52:45Z
+updated-at: 2026-12-22T15:52:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:45Z
 outcome-what: "Overridden in core/selfupdate and core/market shows the address through ShownAddress (no user info, no query); tests for warnings and errors of all three variables."
 outcome-why: "The override warning printed the whole address, password included, into CI logs."
 outcome-resolves: "Warnings, --json override key and errors show host and path only, the mirror still gets user and password. Checked: error paths (401, refused connection, unparsable version), unusual input (every user-info form), permissions (server-sent addresses only in the 'url' key, unchanged); no shared state."
-review-summary: "none. Smaller, no send-back: a token in the path of a mirror address is still shown, and the 'url' key of lanes market --json still carries the listing's address with its query; both are accepted in the note of 14:49."
-review-gaps: "No send-back. Left: internal/cli/override_warning_test.go:128 repeats the lane text of line 32, marketGizmo in internal/cli/market_test.go:14 would do for both (test only). The user-info tables in core/market and core/selfupdate overlap, kept: each proves its own Overridden. URL.Redacted is no substitute, it shows a user name that is a token. No dead code."
+review-summary: "The warning about an overridden release or lane address now prints scheme, host and path only; user name, password and query are left out, and an address that cannot be cleaned safely is shown as (address not shown). The same holds for the override key of the --json output and for errors. The mirror itself still receives the user name and password. The warnings are clean in every form tried. One error text is not, see the gaps."
+review-gaps: |-
+  blocker: DoD 2 and 3 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown. Same cause and same fix as BGP5QW, one commit closes both.
+  note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
+  note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; 486 runs over all user-info forms x three variables x 401/refused/scheme, text and --json: 0 leaks; 401 and --version 1%zz clean; mirror receives user:password and the upgrade succeeds; writes nothing concurrently"
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
+review-verdict: "send-back: DoD 2 and 3 - a failed connection of jaira lanes market in a released build shows the user name and part of the password when the user part holds a ?"
+review-round: 1
+review-check: "1. In an empty terminal run: JAIRA_MARKET_API='https://us3r:s3cr@127.0.0.1:1/lanes' jaira lanes market  2. An error names https://127.0.0.1:1/lanes; neither us3r nor s3cr is in it.  3. After the fix, with a released build, run: JAIRA_MARKET_API='https://us3r:12?s3cr@127.0.0.1:1/lanes' jaira lanes market  4. The error says (address not shown); neither us3r nor s3cr is in it. Use this branch's build for all steps."
+review-verdict-gaps: |-
+  blocker: DoD 2 and 3 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown. Same cause and same fix as BGP5QW, one commit closes both.
+  note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
+  note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
 ---
 
 # Release override warning prints the password in the address
