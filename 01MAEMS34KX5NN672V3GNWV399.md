@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:04:40Z
+updated-at: 2026-12-22T15:04:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-918677
 claimed-at: 2026-12-22T15:00:58Z
@@ -52,7 +52,7 @@ claimed-at: 2026-12-22T15:00:58Z
 - [x] core/selfupdate/override_test.go: TestReleaseHostOverrideHonoursHTTPSAndLoopback gets a second column with the shown address (HTTPS:// is shown as https://, user:pw@ is gone); downloadBase() must still return the value unchanged, password included
 - [x] core/selfupdate/override_test.go TestOverriddenHidesTheUserInfo and core/market/market_test.go TestMarketOverriddenHidesTheUserInfo and TestMarketStatusErrorHidesTheUserInfo (401)
 - [x] internal/cli/override_warning_test.go (file of 635M0M): TestOverrideWarningsHideThePassword, one case per variable: self upgrade --check and a real self upgrade with JAIRA_RELEASE_API and with JAIRA_RELEASE_DOWNLOADS, lanes market, adopt and both with --json with JAIRA_MARKET_API. Server: httptest.NewTLSServer, address https://user:geheim@127.0.0.1:port; set http.DefaultTransport to srv.Client().Transport and restore it. Check stdout and stderr together
-- [ ] core/release/notes/NWV399.md, in the same commit: '- Change the password of a private release or lane mirror if it stands in an old log: jaira self upgrade and jaira lanes market no longer print the user name, password or query of the address they were pointed at.'
+- [x] core/release/notes/NWV399.md, in the same commit: '- Change the password of a private release or lane mirror if it stands in an old log: jaira self upgrade and jaira lanes market no longer print the user name, password or query of the address they were pointed at.'
 - [ ] gofmt, go vet, go test ./core/selfupdate ./core/market ./internal/cli in the container
 
 ## Progress
