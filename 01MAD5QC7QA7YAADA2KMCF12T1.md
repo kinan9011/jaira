@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:12:39Z
+updated-at: 2026-12-22T08:12:44Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -87,3 +87,10 @@ Ruled out: {#key live.repo} in App.svelte as EpicsPage has it. App.svelte belong
 Outside this ticket, seen in a browser on today's build: LaneEditor.svelte on the same page has the same gap, and a refused select keeps showing the refused value. Both are follow-up tickets.
 dist: parallel branches rebuild it too; on a merge conflict rebuild, never merge it by hand.
 - **2026-12-22 07:59 · Kinan** — teamlead 2026-12-22: origin/feat/web-board moved to 760c8006 (1KE1PC, 7QZGSR, 8HWPKK: live.ts, App.svelte, keys.ts, handle.ts, e2e/move.e2e.ts). Merge it into feat/cf12t1 after the 7JB5TH commit and before testing; rebuild dist from source, rerun all gates, push, send the sha to the teamlead.
+- **2026-12-22 08:12 · Kinan** — critique and optimize, round 1, on 4e9d4eaf: nothing to send back. Judged and let stand:
+shared/lib/shown.ts beside entities/ticket/model/loader.ts: two on purpose (pre-process note 07:30). loader.ts is keyed by ticket id, orders by updated_at and handles 404; shown.ts orders by sent writes. Merging them would add branches to both.
+{#key live.repo} in App.svelte: ruled out in the same note; it covers neither the order of answers nor unsaved input.
+SettingsPage days and ticks: two states, both needed. days is null when nothing is typed; ticks lie over the server's list, so no answer can overwrite them.
+settings.test.ts repeats two cases of shown.test.ts through a small copy of the page's wiring: definition of done 1 asks for the test there. The page itself is covered by the two browser tests.
+Release note: says what changed, not what to do. Left, because the fix asks nothing of the reader and other fixes (78F7CD) read the same way.
+Not run here: tests and e2e, that is testing's part.
