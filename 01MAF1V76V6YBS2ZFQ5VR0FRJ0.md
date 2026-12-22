@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:37:54Z
+updated-at: 2026-12-22T14:37:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -36,7 +36,8 @@ question: ""
   proof: core/refsync/ticketmerge.go TicketLine; internal/cli/heldtext_test.go TestHeldTextNamesWhatSettlesIt
 - [x] following the new text word for word sends the held change to a second clone, for a ticket on the board and for one filed away; Go test
   proof: internal/cli/heldtext_test.go TestFollowingTheHeldTextSendsTheChange (board, logbook, archive; ours and theirs)
-- [ ] release note line in core/release/notes/<ID>.md
+- [x] release note line in core/release/notes/<ID>.md
+  proof: core/release/notes/R0FRJ0.md:1
 
 ## Options
 
