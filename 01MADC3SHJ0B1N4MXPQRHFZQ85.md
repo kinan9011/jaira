@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:45:44Z
+updated-at: 2026-12-22T09:45:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3112741
 claimed-at: 2026-12-22T09:32:14Z
@@ -78,3 +78,4 @@ flow.go assignee: the name of the person acting, from git or JAIRA_USER, not a t
 release.go: writes an empty assignee. mergedriver.go: puts back a value that another clone already stored.
 reject --why: folded in core/edit. tags: only letters, digits and dashes survive. epic title and description, milestone goal: folded in their own packages. milestone and epic names: kebab form. people names: a line break is refused.
 Why StripControl for a synced task: CleanLine refuses a control character. A refusal in the middle of a list would stop the sync before the task map is saved, and the next run would create the first tickets again.
+- **2026-12-22 09:45 · Kinan** — Added to the list of writers: 'checkpoint --session' is printed in the same row as the focus by 'jaira sessions', so it is cleaned too. Task descriptions stay as they came: the goal is prose.
