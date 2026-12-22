@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:32:19Z
+updated-at: 2026-12-22T07:32:21Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -28,7 +28,8 @@ claimed-at: 2026-12-22T07:25:43Z
 
 ## Definition of Done
 
-- [ ] A repos event for a selected repo that had a boardError refetches its board, with a test in live.test.ts
+- [x] A repos event for a selected repo that had a boardError refetches its board, with a test in live.test.ts
+  proof: live.test.ts 'a repaired repo shows its board again, seen through a repos event'; live.ts loadRepos recheck
 - [ ] the same holds when the repair is seen through r, a reconnect or a change event, and for a repo that broke while its board was on screen (node tests)
 - [ ] no endless reload: a board answered with 404 while /api/repos still lists the repo is read once per event, not in a loop (node test)
 - [ ] a repos event that arrives while the failing board read, or an older /api/repos answer, is still in flight leads to one more board read (node tests)
