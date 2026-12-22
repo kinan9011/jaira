@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T08:12:58Z
+updated-at: 2026-12-22T08:13:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -75,3 +75,9 @@ Board: the page has no board prop and /api/repos/<repo>/roadmap takes none; ever
 Input classes: an empty roadmap (sel settles on nothing, as today), a write refused halfway (a rename landed: read again, as today), two writers (live read). Encoding, Windows, permissions: untouched, the server does not change.
 Browser tests go into e2e/move.e2e.ts: npm run e2e names that one file and its server and page setup is not exported. Place them last before 'no page error', because the second repo stays in the running server.
 - **2026-12-22 08:09 · Kinan** — Deviations from the plan: activatePlus() now returns whether it opened its dialog and the n key uses that (a returned-early n would otherwise open the form on a newer [+]). repoTwo() in e2e/move.e2e.ts now takes repo one's key from /api/repos: read off the address it was repo two after an earlier test, so a switch switched nothing. roadmaps() unplaces earlier rounds' milestones: Firefox cannot scroll to targets in a wide SVG. Concurrency, error path (refusal, late refusal), empty roadmap checked; server and permissions untouched.
+- **2026-12-22 08:13 · Kinan** — critique, round 1, on 717f903d: three small fixes, no change of behaviour. Commit them as fix(7JB5TH).
+1. core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:95 casts the answer with 'as Written | null', because write() in core/web/ui/src/shared/lib/shown.ts:42 forgets the type it was given. Change shown.ts to 'async write<W extends T>(fn: () => Promise<W>): Promise<W | null>' and its 'let data: T' to 'let data: W'; then drop the cast and its brackets on line 95. SettingsPage needs no change.
+2. core/web/ui/e2e/move.e2e.ts, test 'a settings answer of a repo left behind is dropped, and the switch empties the page' (lines 1079-1102): builds two request gates by hand (gate, readGate, holdReads, page.route, answered), the job of holdBack() further down in the same file. Move holdBack() above that test and use it twice: holdBack('PATCH', /\/settings$/) before the save, holdBack('GET', /\/settings$/) right before the model is picked. Release the GET after the check that the page is empty, the PATCH once #set-days is back. Keep every assertion.
+3. core/release/notes/7JB5TH.md: 'no longer shows ..., opens its dialog or leaves its message' can be read as if it now opens the dialog. Replace the line with: - Switch repositories on the web roadmap while a change is still being saved: the page now shows only the new repository, closes an open dialog and drawer, and drops the late answer.
+Judged and let stand, do not change: the turn counter in RoadmapPage.svelte. It is needed beside the repo check (repo one, two, one; Escape and then another dialog; a late [+] over an open form), and one number is its simplest form. The two effects stay two: one runs on a repo switch only, the other on every live change. The browser table of four writes, each answered and refused, is what definition of done 1 and 3 ask for.
+After the fix: npm test, npm run check if there is one, npm run build (types only, dist should not change), npm run e2e.
