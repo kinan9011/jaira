@@ -234,6 +234,8 @@ test('a retried note the server rejects keeps its field and text', async () => {
   const note = dialog().getByLabel('What is still open');
   for (const bad of ['still open:\n- [ ] the empty case', 'still open:\n# the empty case']) {
     await note.fill(bad);
+    await beside();
+    assert.equal(await note.inputValue(), bad, 'a click beside the move dialog lost the text');
     await button('Retry').click();
     await dialog().getByText('rephrase it').waitFor();
     assert.equal(await note.inputValue(), bad);
@@ -576,6 +578,81 @@ test('m opens the lane picker and moves the focused card', async () => {
   await page.keyboard.press('Enter');
   await onDisk(id, 'backlog');
   await picker().waitFor({ state: 'detached' });
+});
+
+// A click in the dimmed page beside a dialog, and one on its own padding.
+const beside = () => page.mouse.click(5, 500);
+async function inside(dlg: Locator) {
+  const b = (await dlg.boundingBox())!;
+  await page.mouse.click(b.x + 4, b.y + 4);
+}
+
+test('a click beside a popup that holds nothing typed closes it, a click inside does not', async () => {
+  const id = ticket('light dismiss');
+  jaira('tag', id, 'beside');
+  await page.reload();
+  await inLane(id, 'todo');
+  const opened: [string, () => Promise<void>][] = [
+    ['Search all repositories', () => page.getByRole('button', { name: 'Search all repositories' }).click()],
+    ['Milestones', () => page.getByRole('button', { name: 'Milestones', exact: true }).click()],
+    ['Tags', () => page.getByRole('button', { name: 'Tags', exact: true }).click()],
+    ['People', () => page.keyboard.press('u')],
+    ['Key map', () => page.keyboard.press('?')],
+    ['Move to lane', async () => {
+      await card(id).getByRole('button').focus();
+      await page.keyboard.press('m');
+    }],
+  ];
+  for (const [name, open] of opened) {
+    const dlg = page.getByRole('dialog', { name, exact: true });
+    await open();
+    await dlg.waitFor();
+    await inside(dlg);
+    await page.waitForTimeout(100);
+    assert.equal(await dlg.count(), 1, `a click inside closed ${name}`);
+    if (name === 'Tags') await dlg.getByRole('checkbox', { name: 'beside' }).click();
+    await beside();
+    // Off the page, not only closed: a key pressed between the two is undone by the close event.
+    await until(async () => (await page.locator('dialog').count()) === 0, `a click beside left ${name} open`);
+  }
+  assert.doesNotMatch(decodeURIComponent(page.url()), /tag:/, 'the tick was applied');
+  assert.equal(show(id).status, 'todo');
+});
+
+test('a tap beside a popup closes it and presses nothing under it', async () => {
+  const touch = await browser.newPage({ viewport: { width: 1200, height: 800 }, hasTouch: true });
+  try {
+    await touch.goto(url);
+    const theme = touch.getByRole('button', { name: /^Theme/ });
+    const before = await theme.innerText();
+    const b = (await theme.boundingBox())!;
+    for (const [name, key] of [['Search all repositories', 'Control+k'], ['Tags', 't'], ['Key map', '?']]) {
+      await touch.locator('section.lane').first().waitFor();
+      await touch.keyboard.press(key);
+      const dlg = touch.getByRole('dialog', { name, exact: true });
+      await dlg.waitFor();
+      await touch.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+      await dlg.waitFor({ state: 'detached' });
+      await touch.waitForTimeout(300);
+      assert.equal(await theme.innerText(), before, `the tap beside ${name} pressed the button under it`);
+    }
+  } finally {
+    await touch.close();
+  }
+});
+
+test('a text selection dragged out of the search popup keeps it open', async () => {
+  await page.getByRole('button', { name: 'Search all repositories' }).click();
+  const dlg = page.getByRole('dialog', { name: 'Search all repositories', exact: true });
+  const box = dlg.getByRole('textbox');
+  await box.fill('select me');
+  const b = (await box.boundingBox())!;
+  await page.mouse.move(b.x + 40, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(5, 500, { steps: 4 });
+  await page.mouse.up();
+  await page.waitForTimeout(200);
+  assert.equal(await box.inputValue(), 'select me');
 });
 
 test('a link with a filter and no repository opens the first one with that filter', async () => {
@@ -2636,6 +2713,15 @@ test('a late [+] answer does not replace a form opened meanwhile', async () => {
   await page.getByLabel('Goal').fill('typed since');
   await release();
   assert.equal(await page.getByLabel('Goal').inputValue(), 'typed since');
+});
+
+test('a click beside the roadmap form keeps it and what was typed', async () => {
+  const m = await roadmaps();
+  await edit(m);
+  await page.getByLabel('Goal').fill('half typed');
+  await beside();
+  await page.waitForTimeout(300);
+  assert.equal(await page.getByLabel('Goal').inputValue(), 'half typed');
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

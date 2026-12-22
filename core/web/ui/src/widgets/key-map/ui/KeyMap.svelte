@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { closeBeside } from '@/shared/lib/beside';
   import { KEYS, type Scope } from '@/shared/lib/keys';
 
   // ?: the key map, the table the handlers themselves look keys up in.
@@ -9,7 +10,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" use:open onclose={onclose} onkeydown={(e) => e.key === '?' && (e.preventDefault(), onclose())} aria-label="Key map">
+<dialog class="modal" use:closeBeside use:open onclose={onclose} onkeydown={(e) => e.key === '?' && (e.preventDefault(), onclose())} aria-label="Key map">
   {#each GROUPS as [scope, name]}
     <h2>{name}</h2>
     <dl>
