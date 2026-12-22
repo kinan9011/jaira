@@ -20,21 +20,46 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T11:00:57Z
+updated-at: 2026-12-22T11:01:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
 outcome-what: edit.Create hands back the written ticket beside the error. The terminal board opens it and says what failed; sync-tasks keeps it in its task map; the store create reads the ticket back before writing the file.
 outcome-why: "A create that failed after writing the file returned no ticket, so saving or syncing again made a second one."
 outcome-resolves: "Command and web answer as before, pinned by tests green before and after. Late failures in the board open one ticket, and a second sync run finds the first."
-review-summary: "none"
+review-summary: "Creating a ticket can fail after its file is already written, for example when the change cannot be recorded for the remote. Until now the caller got only an error, so saving again made a second ticket. edit.Create now hands back the written ticket beside the error. The terminal board opens that ticket and says that it is written and what failed; this covers the follow-up, the follow-up from the sign-off and the new-ticket prompt. 'jaira sync-tasks' remembers the ticket, so the next run finds it. 'jaira create' and the web still answer with the same error as before. The store also checks that a new ticket can be read before it writes the file. Closing a saved follow-up puts the cursor back on its source ticket. Tried with the built program and a blocked recording folder: one ticket in the board with the typed goal, and the second sync run created none. The one-line titles of HFZQ85 and the delete refusal of FZBPD2 still hold."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none left. Commit 84e39066 uses the existing ticketFiles helper instead of a second counter and merges the two sync-tasks tests that started with the same failing run. The cursor fix in closeFollowUp is one line through selectByID, with a test. Left alone: blockTags returns a path nobody reads, because it shares its type in the test table with blockOutbox; the small failingWrite recorder exists in core/edit and internal/tui, because test helpers of two packages cannot be shared without a package of their own."
+review-gaps: |-
+  note: limit: the message about a ticket that was written has the heading REFUSED, like every error in the terminal board; the text below it is right
+  note: elsewhere: internal/tui/model.go:2272 - leaving a saved follow-up by deleting it with X keeps the two-pane view, so the next ticket opens beside the old one; reject and accept look the same by reading; older, found by the bug hunt, new ticket
+  note: elsewhere: internal/cli/tickets.go:252 - jaira create prints no id after such a failure, so running it again makes a second ticket; older, filed as 203HNH, and T6WC9A covers the web
+  note: elsewhere: internal/cli/sync.go - a sync that stops on another error forgets tickets it already created; older, filed as 0FBH6V
+  note: elsewhere: HKV7KM describes the same fault as this ticket; a person can reject it as a duplicate
 test-verdict: "pass: Head 84e39066: build, gofmt, go vet, go test -race of all packages, npm test 470/470, e2e Chromium and Firefox 78/78 pass; check-ticket-commits is red on 6e724f62 only. DoD 1-8 verified by the named tests. Tried with the built binary: a create whose record fails exits 1 with empty output and one file; after a failed sync-tasks the second run creates nothing and the board shows one ticket. Terminal board behaviour checked through its tests only."
 hunt-verdict: "pass: bughunt done at 84e39066, 0 change, 1 pre-existing (filed as FYW1R9); older findings from the round at a5d131d8 are 203HNH and 0FBH6V"
+review-verdict: "accept: all eight criteria hold; a late failure leaves one ticket, and command and web never call it a success"
+review-round: 2
+review-check: |-
+  The failure has to be forced, so this uses a scratch board with a remote. Use a bash shell.
+  1. Run: mkdir /tmp/late && cd /tmp/late && git init --bare remote.git && git init board && cd board
+  2. Run: git remote add origin ../remote.git && git commit --allow-empty -m start && git push origin HEAD
+  3. Run: export JAIRA_HOME=/tmp/late/home && jaira init && jaira share && jaira create "Source"
+  4. Run: ls -d /tmp/late/home/state/*/outbox - this is the recording folder; go on with its path as OUT, for example OUT=$(ls -d /tmp/late/home/state/*/outbox)
+  5. Run: mv $OUT/tickets $OUT/tickets.off; touch $OUT/tickets - recording now fails.
+  6. Run: echo '{"tasks":[{"id":"1","subject":"late task"}]}' | jaira sync-tasks - you should see "the write was not recorded for the remote".
+  7. Run: jaira - pick this board, open "late task", press n, type a goal, press ctrl+s. You should see "<handle> is written, but:" and the reason.
+  8. Press esc. The new ticket is open with your goal. Press ctrl+s again: nothing new is made. Leave the board.
+  9. Run: rm $OUT/tickets; mv $OUT/tickets.off $OUT/tickets
+  10. Run the command of step 6 again. You should see "0 created". Run: ls .jaira/tickets - one "late task" and one follow-up of it.
+review-verdict-gaps: |-
+  note: limit: the message about a ticket that was written has the heading REFUSED, like every error in the terminal board; the text below it is right
+  note: elsewhere: internal/tui/model.go:2272 - leaving a saved follow-up by deleting it with X keeps the two-pane view, so the next ticket opens beside the old one; reject and accept look the same by reading; older, found by the bug hunt, new ticket
+  note: elsewhere: internal/cli/tickets.go:252 - jaira create prints no id after such a failure, so running it again makes a second ticket; older, filed as 203HNH, and T6WC9A covers the web
+  note: elsewhere: internal/cli/sync.go - a sync that stops on another error forgets tickets it already created; older, filed as 0FBH6V
+  note: elsewhere: HKV7KM describes the same fault as this ticket; a person can reject it as a duplicate
 ---
 
 # A create that fails after writing the file makes a second ticket on retry
