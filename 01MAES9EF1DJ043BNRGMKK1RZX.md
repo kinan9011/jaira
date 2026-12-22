@@ -21,7 +21,7 @@ related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
 commits: []
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T16:04:41Z
+updated-at: 2026-12-22T16:04:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
@@ -92,3 +92,4 @@ Definition of done 2 is still open: full suite with -race on the merged state.
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: core/milestone/write.go (EditAll loop 'return err', saveAll 'return err') - class: a later file that cannot be saved drops the not-queued reports already collected; the web answer (web_late.go msDone/saved) drops them too. example: add to two milestones, ref write fails for the first, file save fails for the second: only the save error is told. ran: read
 - **2026-12-22 15:46 · Kinan** — hunt report: 2 findings, pre-existing | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 2 findings (0 change, 2 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/milestone/write.go core/milestone/write_test.go core/release/notes/KK1RZX.md internal/cli/milestones_test.go internal/cli/web_write_test.go
+- **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
