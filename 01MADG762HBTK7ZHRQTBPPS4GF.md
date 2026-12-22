@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T12:57:28Z
+updated-at: 2026-12-22T14:24:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:08Z
@@ -86,3 +86,4 @@ For optimize, comments only: internal/cli/refs.go says above flushRefs 'It sends
 - **2026-12-22 12:16 · Kinan** — hunt report: no new finding; the edge from 9c041827 is now documented as behaviour (help and docs/COMMANDS.md match onlyMilestonesWait), the code is unchanged | diff 9c041827..927015b7 for internal/cli/fetch.go and docs/COMMANDS.md | not re-run: the milestone scenario, since no code on its path changed
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - 0 findings (0 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
 - **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827 (text only); files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
+- **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - no finding, follow-up hunt: nothing of this ticket's code changed that was read for it; files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
