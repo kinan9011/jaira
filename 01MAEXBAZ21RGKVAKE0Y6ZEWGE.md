@@ -1,7 +1,7 @@
 ---
 id: 01MAEXBAZ21RGKVAKE0Y6ZEWGE
 title: "Web: draft.svelte.ts uses the type Draft without importing it"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,9 +17,11 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
-commits: []
+commits:
+  - 5950043659d483b14161f93d329afd18d8616e9d
+  - 1b018ff3b8ee606c59f942b1a0a90efff0a2157e
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T16:35:19Z
+updated-at: 2026-12-22T16:35:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
