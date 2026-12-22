@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T10:25:50Z
+updated-at: 2026-12-22T10:25:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -65,6 +65,7 @@ claimed-at: 2026-12-22T10:08:01Z
 - [ ] core/web/ui/e2e/move.e2e.ts, beside "a milestone write that was not queued stays in the panel until dismissed", answers changed on the way back in the same manner: (1) a note: the box is empty, "Add note" pressed twice quickly makes one note in the file, the warning shows once, an epic change and a restore leave it, the next clean note removes it, Dismiss removes it; (2) delete: the panel stays open with the warning, a clean delete closes it; (3) the new-ticket form: a PATCH not queued shows the warning in the form and in the panel after Save; (4) a drag with not_queued in the result: the dialog says moved and the warning, and no "Not pushed yet".
 - [ ] Write core/release/notes/T6WC9A.md, one line: - When the web board shows that a ticket change "could not be queued for the remote", do not make it again: it is saved. Fix the cause it names and follow the step beside it, or teammates will not get the change; an API answer is 200 with that text in not_queued and at the start of push_error, where it was 500.
 - [ ] Run go vet, go test -race ./internal/cli ./core/web, npm test, npm run build, build the binary with the new dist, npm run e2e in Chromium and Firefox. Commit sources, dist, tests, note and ticket file as fix(T6WC9A).
+- [ ] LAST STEP, only after feat/2x6dmr (XKW1VW) is in origin/feat/web-board: merge that in. It makes edit.Create return the written ticket together with the error when a later step failed; core/edit/create.go stays as it comes. This covers the title box, Undo and the follow-up form: all three send POST /tickets to CreateTicket. In CreateTicket remove the two recorder lines; without a ticket return webErr(err); with a ticket return its id, w.written(...) and: no error, w.saved(nil); an error, a *web.NotQueuedError "<H> is created, but a later step failed: <err>. Open it and check its fields and tags.", followed by w.late.warning() when there is one. If XKW1VW already changed CreateTicket, keep its rule and add only the warning.
 
 ## Progress
 
