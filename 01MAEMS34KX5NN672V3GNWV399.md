@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T16:26:11Z
+updated-at: 2026-12-22T16:30:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-4105443
 claimed-at: 2026-12-22T16:02:03Z
@@ -36,7 +36,7 @@ review-gaps: |-
   note: limit: an override with @ or %40 in its query and its own ref= sends both, its own first; a mirror that takes the first value serves that ref instead of the release tag.
   note: limit: the url key of jaira lanes market --json is the download address the listing sent, query included; kept on purpose (note of 14:49)
   note: limit: a secret in the path of a mirror address is shown; host and path stay visible on purpose
-test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; 486 runs over all user-info forms x three variables x 401/refused/scheme, text and --json: 0 leaks; 401 and --version 1%zz clean; mirror receives user:password and the upgrade succeeds; writes nothing concurrently"
+test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); DoD 1-5 tests run in that suite; 120 release-build runs (15 secret forms with @ and typed %40, market/--json/self upgrade --check, three variables): no user name or password in stdout or stderr; a mirror with a query is shown without it and fetched with ref=; two parallel dod writers 30/30 both land, read-only ticket folder exits 1 with the file unchanged"
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 0 pre-existing"
 review-verdict: "send-back: DoD 2 and 3 - a failed connection of jaira lanes market in a released build shows the user name and part of the password when the user part holds a ?"
 review-round: 1
