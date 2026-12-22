@@ -17,21 +17,29 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:52:47Z
+updated-at: 2026-12-22T15:52:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:47Z
 outcome-what: "core/lane lists lane files with os.ReadDir (laneFilePaths) instead of filepath.Glob: active check, board load, named boards, shared lanes, catalogue."
 outcome-why: "The folder path was used as a pattern, so in x[1] the board showed the lanes of x1 or was set up again."
 outcome-resolves: "Only the folder's own files are read (TestLanesAreReadFromTheirOwnFolderWhateverItsNameIs, fails on the old code); links, x.md folder and missing folder covered (TestLaneFolderLinksFoldersAndAbsence). Checked: error paths (Shared now returns an unreadable shared folder instead of showing nothing, as planned), unusual names; no concurrency change."
-review-summary: "none. Round 2 at f433c8c2: the finding is answered, an unlistable .jaira/shared is a warning that names the path and no longer an error. One listing helper (laneFilePaths) serves every place in core/lane, reused from KPGDZK."
+review-summary: "Lane files are now found by listing the folder instead of searching with a pattern, so [ ] * or ? in a folder name no longer means anything. One helper does it for today's board, named boards, the lane catalogue in the home folder and the shared lanes. Before, a board in x[1] read the lanes of a neighbour x1, or found none and was set up again over its own files. New beside it: a .jaira/shared that cannot be read gives a warning in jaira lanes shared and the web lane editor instead of looking empty, and the editor still opens."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none for f433c8c2, no edit; the two outdated comments are corrected. Left: the terminal lane screen shows shared warnings only when a shared lane was read (internal/tui/lanes.go:815, older, internal/tui frozen); an unreadable folder of one person inside .jaira/shared is skipped silently, as before; TestWebLaneEditorOpensWhenSharedLanesCannotBeListed checks the 200 only, the warning text is checked in core/lane; sort.Strings in Shared stays, folder names and full paths sort differently."
+review-gaps: |-
+  note: elsewhere: core/session/session.go:45, internal/cli/web_board.go:317 and core/selfupdate/replace_windows.go:50 still use a folder name as a search pattern, so checkpoints in a folder named x[1] are not listed; no file is lost; there before this branch
+  note: elsewhere: core/lane/share.go:209 skips one unreadable person folder inside .jaira/shared without a warning; the old code did the same
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-4 verified, named tests run; x[1], x*, x? beside matching neighbours: head sees no foreign lane (old binary does), own lane files unchanged, two parallel opens rc 0; .jaira/shared as a file: warning on stderr and in --json, rc 0"
 hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 2 pre-existing (session files still use Glob; unreadable publisher folder gives no warning; neither data loss nor security, notes left)"
+review-verdict: "accept: all four criteria hold in the code and the core/lane tests pass at 70c52da2; no pattern search is left in core/lane outside tests"
+review-round: 2
+review-check: "1. With this branch's build run: mkdir -p '/tmp/lanes-try/x[1]' && cd '/tmp/lanes-try/x[1]' && git init && jaira init  2. Run: jaira lanes  and note the list.  3. Run: git add -A -f .jaira && git status --short .jaira/lanes  4. Run: jaira lanes  again: the same list.  5. Run: git diff --stat -- .jaira/lanes  : it prints nothing, so opening the board rewrote no lane file."
+review-verdict-gaps: |-
+  note: elsewhere: core/session/session.go:45, internal/cli/web_board.go:317 and core/selfupdate/replace_windows.go:50 still use a folder name as a search pattern, so checkpoints in a folder named x[1] are not listed; no file is lost; there before this branch
+  note: elsewhere: core/lane/share.go:209 skips one unreadable person folder inside .jaira/shared without a warning; the old code did the same
 ---
 
 # A project folder with [ ] * or ? in its name loads the lanes of another folder
