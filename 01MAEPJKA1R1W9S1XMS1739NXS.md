@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:37:16Z
+updated-at: 2026-12-22T15:37:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -72,3 +72,4 @@ Change: count per repository and row, as refusals.send(`${repo}/${key}`) does on
 Do not reset the counters on a switch: an older answer would then speak again.
 Test in core/web/ui/e2e/move.e2e.ts, after "a save that lands late keeps the refusal of a days value typed since": hold the PATCH of repo one (days 5) with holdBack, its pattern bound to /repos/<one>/settings and refuse true; toTwo; days "abc" + Enter, wait for #err-days; toOne; wait until #set-days is back and #err-days is gone; release; #err-days must say "refused". Put logbook_days back. It must be red on 59500436.
 Then rebuild dist, npm test, e2e. No change to the release note.
+- **2026-12-22 15:37 · Kinan** — critique round 2: the blocker is closed by 34333462. sent and told are counted under repo and row, the key is read when the save is sent, errors stays by row, and the new browser test walks the reported path. Read by eye, browser test not run here. Nothing new opened.
