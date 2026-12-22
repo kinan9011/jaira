@@ -1,6 +1,6 @@
 ---
 title: Web board
-description: One Kanzo-style web board with drag and drop and every TUI feature, replacing jaira web
+description: One web board with drag and drop and every TUI feature, replacing jaira web
 created-at: 2026-12-19T14:11:12Z
 ---
 
