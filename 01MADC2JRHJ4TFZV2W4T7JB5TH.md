@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T09:13:16Z
+updated-at: 2026-12-22T09:13:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -112,3 +112,4 @@ Not run here: tests, build and e2e, that is testing's part.
 - **2026-12-22 08:53 · Kinan** — testing: gates at e5108044: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 74/74 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); bughunt done at e5108044, 0 findings.
 - **2026-12-22 08:56 · Kinan** — review: done at e5108044 - read RoadmapPage.svelte, shown.ts and the edit-milestone dialogs whole; the CF12T1 fix-now round touches SettingsPage.svelte only, nothing here
 - **2026-12-22 09:13 · Kinan** — hunt report: 0 findings on 7JB5TH; what the shared hunt found is in the settings page and is noted on CF12T1 | read whole: SettingsPage.svelte, edit-settings/model/settings.ts, shared/lib/shown.ts; read as a diff since e5108044: move.e2e.ts; RoadmapPage.svelte has no change since then; the committed dist is identical to a fresh vite build of e11249cf | not checked: Firefox; the test suite was not run, another agent has it
+- **2026-12-22 09:13 · Kinan** — bughunt: done at e11249cf - 0 findings (0 change, 0 pre-existing) in 12 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7JB5TH.md core/web/ui/dist/assets/index-2YDn6Sm-.js core/web/ui/dist/assets/index-71dv6kiU.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/edit-settings/index.ts core/web/ui/src/features/edit-settings/model/settings.test.ts core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/pages/settings/ui/SettingsPage.svelte core/web/ui/src/shared/lib/shown.test.ts core/web/ui/src/shared/lib/shown.ts
