@@ -1,7 +1,7 @@
 ---
 id: 01MADW5QG4RKDSWF8RVQMKQ650
 title: "Archive, File away and Reject move a ticket off the board without the ticket lock"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:23:03Z
+updated-at: 2026-12-22T11:23:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -31,6 +31,10 @@ outcome-resolves: "A parallel write is now kept or refused as not_found: one pla
 review-summary: |-
   BLOCKER core/ticket/store.go hold: the second lookup resolves the id from the file name as a prefix or suffix, so with a hand-named file a waiting delete, archive or write hits another ticket - look up the id the file declares, exactly
   core/ticket/offboard_race_test.go: delete can be stopped through its check argument - add it to TestAWriteWhileLeavingTheBoard; today no test fails when Delete gives the lock back early
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
