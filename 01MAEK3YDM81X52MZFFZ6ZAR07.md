@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T15:35:38Z
+updated-at: 2026-12-22T15:35:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-2931212
 claimed-at: 2026-12-22T15:35:36Z
@@ -81,3 +81,6 @@ Tried in a copy: with edit 1 GET and DELETE answer 200 with the warning, core/la
 What optimize would cut, same round: the word 'glob' in the comments core/lane/order.go:15 and core/lane/corrections.go:12 is no longer true, write 'listing'. Nothing else: no dead code, no second helper; sort.Strings in Shared must stay (folders 'a' and 'a-b' sort differently as names and as paths).
 Checked and closed: no filepath.Glob left in core/lane outside tests. Order, *.md only, case, dotfiles and links are as before; a folder named x.md no longer counts, as the definition of done asks. Setting the board up again: with the old glob back in ProjectLanesActive the case x[1] beside 'unmatched' fails on the extra lane files and the rewritten order file, so it is proven gone. The * and ? cases are skipped on Windows before a folder is made.
 Left alone, one line each: an unreadable folder of one person inside .jaira/shared is still skipped without a word, as before.
+- **2026-12-22 15:35 · Kinan** — critique round 2 at f433c8c2: no finding, all four edits are in as written.
+Tried with golang:1.27 on a copy, once with a file in place of .jaira/shared and once with the folder locked: GET /lane-editor answers 200 with the warning; DELETE /lane-editor/lanes/blocked answers 200 with the warning and blocked.md is gone. 'jaira lanes shared' prints the warning on stderr, with --json under warnings, exit 0. The web page shows it: LaneEditor.svelte:277 has a Warnings block that does not depend on shared lanes being there (read, not opened in a browser). core/lane and the lane tests of internal/cli are green, vet and gofmt clean.
+Correction to my round 1 note: the terminal board does not show this warning. internal/tui/lanes.go:815 prints shared warnings only when at least one shared lane was read. Older behaviour, internal/tui is frozen, and the release note does not promise it.
