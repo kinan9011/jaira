@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:01:25Z
+updated-at: 2026-12-22T13:07:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -33,6 +33,7 @@ back-from: optimize
 back-by: lane
 back-count: 1
 review-gaps: "Round 1 folded msRecorder and recordLog into lateRecorder, dropped the untrue fallback of msDone, folded three send hooks and four copies of the send step into noted in shared/lib/push.ts, and brought spec lines 104 and 109 up to date. Round 2 at 65265fbc: all three made as asked, no export, import or index entry left over. Left: draft.svelte.ts of create-ticket uses the type Draft without importing it, older than this branch; Recorded.add beside note; Unqueued.svelte beside the loop in RoadmapPage.svelte; the not_queued text of a bulk move can name a ticket a later move of the batch queued."
+test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-5 verified (web_late_test.go, web_move_test.go, e2e not-queued tests). Real server, broken queue: note, patch, tags, dod, claim, release, move, bulk, delete, create and milestone writes answer 200 with not_queued; parallel notes all land; two parallel creates make two tickets; after repair and jaira resolve --take-ours the second clone has the change. One edge in a note."
 ---
 
 # Web: a ticket write that was saved answers 500 when its ref cannot be queued
