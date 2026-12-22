@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:02:55Z
+updated-at: 2026-12-22T19:02:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -38,6 +38,15 @@ back-count: 1
 review-verdict: "accept: all four criteria hold in Chromium and Firefox, and no defect found in the touched modules; one missing test goes back as fix-now"
 review-round: 2
 review-verdict-gaps: "note: edge: fix-now: core/web/ui/e2e/move.e2e.ts has no test that the move dialog stays open on a click beside it (DoD 3); only the roadmap form has one. It does stay open: a throwaway test passed in Chromium and Firefox. Fix: in the test 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert that the note still holds the text."
+review-check: |-
+  1. In the worktree /home/rukawa/orca/workspaces/jaira/h9vfbe run: go run ./cmd/jaira web. The board opens in the browser.
+  2. Press t, tick a tag, then click the dimmed page beside the popup. The popup closes and the board is not filtered.
+  3. Press t again and click the empty edge inside the popup. It stays open. Press Esc.
+  4. Repeat the click beside with Ctrl+K (search), u (people), ? (key map), the Milestones button, and m on a focused card (lane picker). Each one closes.
+  5. Press Ctrl+K, type a word, and drag a text selection from the field out into the dimmed page. The search stays open.
+  6. Focus a card in todo, press m and pick Done. A dialog lists what is missing. Type into a field and click beside it. The dialog stays and keeps your text.
+  7. On the Roadmap page edit a milestone, type a goal and click beside the form. The form stays and keeps your text.
+  8. On a touchscreen, in Firefox if you can, open the search and tap beside it, right over the Theme button. The search closes and the theme does not change.
 ---
 
 # Web board: a click outside a picker or search popup does not close it
