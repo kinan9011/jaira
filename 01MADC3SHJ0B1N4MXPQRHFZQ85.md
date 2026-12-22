@@ -22,7 +22,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:38:48Z
-updated-at: 2026-12-22T09:58:47Z
+updated-at: 2026-12-22T09:59:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-238051
 claimed-at: 2026-12-22T09:49:39Z
@@ -93,3 +93,4 @@ Why StripControl for a synced task: CleanLine refuses a control character. A ref
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: internal/cli/sync.go:176 - Longer texts from some commands are stored with control characters that 'jaira set' refuses, and are later printed to the terminal as they are. Places: the task description that sync-tasks writes as the goal (also line 355), and --question, --reason, --what, --why and --resolves on 'move' (core/edit/stage.go:21). Example: a description holding an escape code and a zero byte was stored and shown by 'jaira show'; 'move --question' with an escape code exit 0, the same text with 'set' exit 2. Ran both with the built binary.
 - **2026-12-22 09:58 · Kinan** — hunt report: 1 finding, older than this branch, noted above; no defect found that the branch brought in | read whole: internal/cli/sync.go, internal/cli/session.go, internal/cli/claim.go; flow.go and checklist.go read around the changed commands | not checked: flow.go and checklist.go were not read whole
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 1 finding (0 change, 1 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/cli/sync.go internal/cli/session.go internal/cli/claim.go
+- **2026-12-22 09:59 · Kinan** — Line correction for the hunt note above: the goal written by sync-tasks is at internal/cli/sync.go:185 and :359 (not 176 and 355).
