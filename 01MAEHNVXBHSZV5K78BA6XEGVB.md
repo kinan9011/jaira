@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:12:28Z
+updated-at: 2026-12-22T16:12:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-4127973
 claimed-at: 2026-12-22T16:04:46Z
@@ -62,7 +62,8 @@ blocker-rule: "a body whose move to done was refused on 265ff936 passes now, or 
   proof: TestAnOpenBoxBelowAPlanOrDoneLineAlwaysBlocks (core/gate/plan_test.go); TestSectionsOfHeadings 'glued plan below the notes', 'stray fences over the plan', 'stray fences over the options', 'stray fences over a longer plan name', 'plan below the options', 'checkbox before a fence sign', 'unclosed fence', 'fence naming a gate'
 - [x] A '# comment' line inside a code fence under Definition of Done does not end the section; the box below the fence is counted; a checkbox inside the fence counts as it did before; tested (decision teamlead 2026-12-22)
   proof: TestSectionsOfHeadings 'comment in a backtick fence' and the other fence rows, 'fenced comments that only hold plan', 'fenced level-one plan comment'; TestManyUnclosedFencesStayLinear
-- [ ] No body the move to done refused before this ticket passes now, except boxes in a subheading below After done, which jaira logbook still refuses; both tested (decision teamlead 2026-12-22)
+- [x] No body the move to done refused before this ticket passes now, except boxes in a subheading below After done, which jaira logbook still refuses; both tested (decision teamlead 2026-12-22)
+  proof: TestAnOpenBoxBelowAPlanOrDoneLineAlwaysBlocks (core/gate/plan_test.go); TestLogbookWaitsForABoxInASubheadingBelowAfterDone (core/ticket/afterdone_test.go); one-off CheckAdvance compare 265ff936 against this change, 400000 bodies: none refused before passes, except 1279 with the box in After done
 A subheading that only contains the word plan does not move Definition of Done items into Plan; tested
 
 ## Options
