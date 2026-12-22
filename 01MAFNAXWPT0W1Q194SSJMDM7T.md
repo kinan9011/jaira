@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:15:47Z
+updated-at: 2026-12-22T20:15:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -27,7 +27,12 @@ outcome-what: "core/service builds the launchd plist and the Windows task XML fr
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
 review-summary: "The macOS launchd file and the Windows task file are now filled from Go values and written by Go's XML encoder; before, they were text templates with values pasted in. Content is the same as before: command, port, environment, restart rule, log path. The web, --no-open and --port arguments now stand in one place for all three systems. The script in index.html that sets the theme before the first paint is written anew with the same rule as theme.ts, and a new test runs it against theme.ts. The service worker sw.js lost its two listeners and is now only a comment; the browser still registers and activates it. The built files in dist match the sources."
-review-gaps: "none: the command arguments now live once in Spec.args (were written three times); writeFileAtomic, sdQuote and the Runner calls left alone"
+review-gaps: |-
+  note: edge: fix-now: no test pins what the rewritten plist and task XML carry beyond command, log path and user: with KeepAlive removed, RunAtLoad or the logon trigger set to false, RestartOnFailure at 0 or ExecutionTimeLimit removed, go test ./core/service still passes; fix: assert these keys in TestPlistRoundTripsHostileStrings and TestTaskXMLQuotesTheCommandLine (core/service/service_test.go)
+  note: edge: fix-now: the first-paint test ignores the attribute name (setAttribute: (_, v)), so writing data-thme instead of data-theme in core/web/ui/index.html passes all 496 tests and the light flash comes back; fix: record a value only when the name is data-theme (core/web/ui/src/shared/lib/theme.test.ts)
+  note: limit: the plist and the task XML were compared as XML with the old output and are equal in content, but were not loaded by a real launchd or Task Scheduler; there is no macOS or Windows machine here
+  note: elsewhere: core/service/service.go sdQuote - a $ or a quote in the path of the binary gives a unit systemd cannot start, there before this change, ticket 77RRBS
+  note: elsewhere: core/service/service.go Uninstall - drops the error of the stop command and reports success, there before this change, ticket CJ74SP
 test-verdict: "pass: go test ./... green, with -race in three shards (RC=0); npm test 496 and e2e 144 in Chromium and Firefox green; DoD 1-5 verified in the tree; the built binary serves the new sw.js and theme script; systemd-analyze verify accepts the unit (run with a stand-in for the binary); --install-service --port 0 exits 2; a failing step on install is covered by TestFailedInstallLeavesNoFile; no new writes, so no two-writer case; not installed on a real macOS or Windows machine"
 hunt-verdict: "pass: no finding in this change; two older faults in core/service filed as 77RRBS and CJ74SP"
 ---
