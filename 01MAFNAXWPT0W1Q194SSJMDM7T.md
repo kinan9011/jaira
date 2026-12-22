@@ -19,14 +19,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:17:42.001Z
+updated-at: 2026-12-22T20:18:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
 outcome-what: "core/service builds the launchd plist and the Windows task XML from Go data through encoding/xml; index.html states the theme rule of theme.ts in its own words, with a test that holds the two together; sw.js has no listeners; dist rebuilt"
 outcome-why: These parts read close to Kanzo (AGPL-3.0) and jaira is MIT
 outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft, systemd and HTML prescribe; the installed service files mean the same as before"
-review-summary: "none"
+review-summary: "The macOS launchd file and the Windows task file are now filled from Go values and written by Go's XML encoder; before, they were text templates with values pasted in. Content is the same as before: command, port, environment, restart rule, log path. The web, --no-open and --port arguments now stand in one place for all three systems. The script in index.html that sets the theme before the first paint is written anew with the same rule as theme.ts, and a test runs it against theme.ts. The service worker sw.js lost its two listeners and is now only a comment; the browser still registers and activates it. The built files in dist match the sources. This was a delta review from b46daddc: since then only two test files changed. They now check the start, restart, time limit and battery settings of the service files and the name of the theme attribute, which closes both findings of the first review."
 review-gaps: "none: round 2 adds assertions only"
 test-verdict: "pass: round 2 changes tests only; go test ./core/service and npm test (496) green; nine broken variants of service.go and one of index.html each fail them; full suite, -race and e2e were green at b46daddc, shipped code unchanged since; not installed on a real macOS or Windows machine"
 hunt-verdict: "pass: 0 findings at 9198cd00; two older faults in core/service are 77RRBS and CJ74SP"
