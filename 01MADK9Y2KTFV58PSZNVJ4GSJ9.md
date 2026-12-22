@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:57:16Z
+updated-at: 2026-12-22T10:05:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -103,3 +103,4 @@ Please answer with two numbers.
 1. updated-at keeps whole seconds and gets a fraction only when needed: 09:55:47Z, then 09:55:47.001Z, .002Z. Reason: whole seconds running ahead made a teammate's later unfetched change of the same field look older and it was dropped; a fraction does not run ahead noticeably. 0.6.13 reads it (checked on a scratch board) and writes whole seconds again. Conditions: (a) no reader of updated-at (Go, core/web/ui, cockpit mod, role scripts in Python, jq, shell) compares stamps as text or parses whole seconds only; '09:55:47.001Z' sorts before '09:55:47Z'. (b) mixed test with 0.6.13. (c) only updated-at gets a fraction. (d) release note says it.
 2. The one hold on a 0.6.13 history is accepted. Reason: the file is byte for byte what the same edit on the older state would give, so nothing in it tells the two apart; it ends with the first write by the new build.
 FOR SIGNOFF: name this hold beside the known limit of the unsent copy.
+- **2026-12-22 10:05 · Kinan** — STOPPED before commit 1, decided rule implemented, uncommitted. One row fails: TestAWriteAfterABurst.../unfetched/same-second. Grace's stamp comes from her older file, so it lands below Ada's .00N in the same second, and merge.go takes Ada's assignee as newer (0.6.13 behaviour: tie, ours wins). Candidate fix, tried and reverted: core/merge/merge.go theirsIsNewer := theirTime.Truncate(time.Second).After(ourTime.Truncate(time.Second)) -- then refsync, ticket, merge, edit, web, internal/... all green. It compares recency by whole second, which DoD item 9 words against. Manual mixed run with installed 0.6.13 done on a scratch board: fraction, 0.6.13 whole second, fraction again, nothing dropped.
