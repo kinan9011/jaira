@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:32:30Z
+updated-at: 2026-12-22T07:42:57Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3770686
@@ -25,6 +25,7 @@ claimed-at: 2026-12-22T07:25:43Z
 outcome-what: "live.ts: flag 'recheck' set by repos events, changes of the shown repo, r and every stream open; loadRepos and a failed loadBoard read the board once more when it is set; tests, release note, dist rebuilt"
 outcome-why: "The board read decided on a repo list older than the event, so a repaired repo stayed on Loading with the old error"
 outcome-resolves: "DoD 1-4 each covered by node tests in live.test.ts. Checked: concurrency (events during an in-flight board or list read), errors (500, 404 loop bounded: 404's own list reread does not set the flag), no new input or permissions. npm test 442/442, npm run build ok"
+review-summary: "core/web/ui/src/shared/lib/live.ts:165 loadBoard returns early on info.error without setting recheck, and live.ts:170 clears recheck for a read of the repo shown before; so a broken repo selected while a newer /api/repos answer is in flight stays on Loading with the old error once that answer says it is repaired. Set 'recheck = true' in the info.error branch: nothing was read, the decision rests on the list alone"
 ---
 
 # Web board stays on Loading after a broken repo is fixed
