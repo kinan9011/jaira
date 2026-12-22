@@ -20,13 +20,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:41:24.001Z
+updated-at: 2026-12-22T18:41:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
 outcome-what: "Four popups (search, people/tags/milestones picker, lane picker, key map) carry closedby=\"any\"; dist rebuilt; two browser tests; release note"
 outcome-why: "A modal <dialog> ignores outside clicks unless closedby=\"any\" is set"
 outcome-resolves: "A click beside those popups closes them through the same onclose path as Esc, so nothing is applied"
+review-summary: none
 ---
 
 # Web board: a click outside a picker or search popup does not close it
