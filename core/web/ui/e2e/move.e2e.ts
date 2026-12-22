@@ -610,7 +610,8 @@ test('a click beside a popup that holds nothing typed closes it, a click inside 
     assert.equal(await dlg.count(), 1, `a click inside closed ${name}`);
     if (name === 'Tags') await dlg.getByRole('checkbox', { name: 'beside' }).click();
     await beside();
-    await until(async () => (await dlg.count()) === 0, `a click beside left ${name} open`);
+    // Off the page, not only closed: a key pressed between the two is undone by the close event.
+    await until(async () => (await page.locator('dialog').count()) === 0, `a click beside left ${name} open`);
   }
   assert.doesNotMatch(decodeURIComponent(page.url()), /tag:/, 'the tick was applied');
   assert.equal(show(id).status, 'todo');
