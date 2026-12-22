@@ -1,7 +1,7 @@
 ---
 id: 01MAEAH58VPDAJEHSXT6T6WC9A
 title: "Web: a ticket write that was saved answers 500 when its ref cannot be queued"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:08:33Z
+updated-at: 2026-12-22T13:08:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -28,8 +28,8 @@ outcome-what: "The web's ticket writes queue through internal/cli/web_late.go: a
 outcome-why: "A saved write was answered 500, so pressing again wrote it twice and multi-step writes stopped half way."
 outcome-resolves: "Every ticket write, create included, answers 200 when saved and unqueued; two-clone tests prove the advice; npm test 475/475, e2e 115/115 Chromium and Firefox, go vet and go test -race ./... green. Checked: overlapping writes, refused writes keep their status, no-change writes, a late create failure."
 review-summary: none
-round: 2
-back-from: optimize
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Round 1 folded msRecorder and recordLog into lateRecorder, dropped the untrue fallback of msDone, folded three send hooks and four copies of the send step into noted in shared/lib/push.ts, and brought spec lines 104 and 109 up to date. Round 2 at 65265fbc: all three made as asked, no export, import or index entry left over. Left: draft.svelte.ts of create-ticket uses the type Draft without importing it, older than this branch; Recorded.add beside note; Unqueued.svelte beside the loop in RoadmapPage.svelte; the not_queued text of a bulk move can name a ticket a later move of the batch queued."
