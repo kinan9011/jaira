@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T16:04:31Z
+updated-at: 2026-12-22T16:04:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -102,3 +102,4 @@ Left, on the planning note of 14:49: 'jaira tag' still exits with an error when 
 - **2026-12-22 15:46 · Kinan** — hunt report: 1 finding, pre-existing | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 1 finding (0 change, 1 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/edit/checklist.go core/edit/oncewrite_test.go core/edit/set.go core/edit/tags.go core/release/notes/8YD0P2.md internal/cli/web_late_test.go internal/cli/web_write.go
 - **2026-12-22 15:59 · Kinan** — testing: note: edge: class: the command reports failure for a write that landed; example: with .jaira/tags a directory, 'jaira tag <id> cli' exits 1 ('read .../.jaira/tags: is a directory') and the ticket carries 'cli'; fix, if wanted: print the tags-are-on warning and exit 0, as the web does. Planned that way (note 15:37), not this goal (the page). Not a blocker.
+- **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
