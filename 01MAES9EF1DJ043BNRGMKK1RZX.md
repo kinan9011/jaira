@@ -1,7 +1,7 @@
 ---
 id: 01MAES9EF1DJ043BNRGMKK1RZX
 title: Removing a milestone names only the first milestone that could not be queued
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,9 +19,11 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAEF979NTMF1WFWACH63W0N2
-commits: []
+commits:
+  - bf2b0fd2546be808666bd260a33898acca8017ca
+  - 1b018ff3b8ee606c59f942b1a0a90efff0a2157e
 created-at: 2026-12-22T11:48:19Z
-updated-at: 2026-12-22T16:35:34Z
+updated-at: 2026-12-22T16:35:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:29Z
