@@ -17,11 +17,11 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:03Z
-updated-at: 2026-12-22T07:53:43Z
+updated-at: 2026-12-22T07:57:19Z
 assignee: Kinan
 updated-by: Kinan
-claimed-by: DZQ75T-3770686
-claimed-at: 2026-12-22T07:25:43Z
+claimed-by: DZQ75T-515273
+claimed-at: 2026-12-22T07:57:19Z
 outcome-what: "live.ts: flag 'recheck' set by repos events, changes of the shown repo, r, every stream open and a broken list entry of the shown repo; loadRepos and a failed loadBoard read the board once more when it is set; tests, release note, dist rebuilt"
 outcome-why: "The board read decided on a repo list older than the event, so a repaired repo stayed on Loading with the old error"
 outcome-resolves: "DoD 1-5 each covered by node tests in live.test.ts. Checked: concurrency (events and repo selection during an in-flight board or list read), errors (500, 404 loop bounded: 404's own list reread does not set the flag; the info.error branch sends no request), no new input or permissions. npm test 449/449, npm run build ok"
