@@ -1,0 +1,41 @@
+---
+id: 01MADKQMZSCQBMGDSRDJR9D7JR
+title: A write that restores an earlier state in the same second is refused although it landed
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A CLI write that lands exits 0, also when it brings the ticket back to a state it had earlier in the same second"
+context: |-
+  jaira set exits 3 'the ticket file here is older than its ref', but the change IS written to the file and the ref. A caller that believes the exit code retries or reports a failure that did not happen.
+  Reproduced 5 of 5 on 9b8c73e0, CLI only, after 'jaira pull': within one second run 'jaira set <id> goal=g', then 'jaira set <id> tags=ui', then 'jaira set <id> tags='. The third exits 3; tags are empty afterwards.
+  Also seen 3 of 8 in the browser: save in the new-ticket form, then at once 'jaira set <id> tags='.
+  Likely cause (from reading, not traced): isStale in core/refsync/refsync.go calls a file stale on an equal updated-at when the ref has carried those bytes before.
+  Related, opposite direction: J4GSJ9.
+definition-of-done: "A test with three writes in one second whose last restores an earlier state: exit 0 and the ref holds it"
+tags: []
+blocked-by: []
+related: []
+follows: 01MA7AC9XJVA2EWBB890YWGZM3
+commits: []
+created-at: 2026-12-22T00:51:59Z
+updated-at: 2026-12-22T00:51:59Z
+---
+
+# A write that restores an earlier state in the same second is refused although it landed
+
+## Definition of Done
+
+- [ ] A test with three writes in one second whose last restores an earlier state: exit 0 and the ref holds it
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
