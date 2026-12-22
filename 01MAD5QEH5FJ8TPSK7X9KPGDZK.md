@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:58:09Z
+updated-at: 2026-12-22T09:58:12Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -91,3 +91,4 @@ Edges: a symlink is only unlinked, not followed. Named boards (.jaira/boards) ar
 Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see.
 - **2026-12-22 09:58 · Kinan** — bughunt: change: blocker: core/lane/order.go:383 - Removing a lane can delete the lane file of a different project and leave its own file in place. The folder path is used as a search pattern, so characters like [ ] * ? in a folder name change which folder is searched. Example: projects in folders x1 and x[1] side by side; 'jaira lanes remove blocked' inside x[1] deletes x1/.jaira/lanes/blocked.md and reports success. Before this branch the file was addressed by its exact path. It needs two folders with such names, so it is rare. Ran it with the built binary in a fresh temporary folder: exit 0, x1 lost blocked.md, x[1] kept it. The same pattern search is older at core/lane/lane.go:570 and :751, where it makes x[1] show the lanes of x1.
 - **2026-12-22 09:58 · Kinan** — hunt report: 1 finding, brought in by this branch, noted above | read whole: core/lane/order.go; lane.go, boards.go, web_config.go, lanes.go and the terminal lane screen read only around the lane loading and removal paths | not checked: those files were not read whole
+- **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 1 finding (1 change, 0 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/lane/order.go
