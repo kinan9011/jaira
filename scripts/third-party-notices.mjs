@@ -60,11 +60,21 @@ function goEntries() {
   })];
 }
 
+// Vite's licence list knows only modules that lie in a package folder. Code a
+// build tool injects has a virtual id instead, and would go unnoticed.
+const refuseInjected = {
+  name: 'refuse-injected',
+  generateBundle(_, bundle) {
+    for (const chunk of Object.values(bundle)) for (const [id, m] of Object.entries(chunk.modules ?? {}))
+      if (m.renderedLength && id.startsWith('\0')) throw new Error(`${id.slice(1)}: a build tool put this into the page, and its licence is not listed`);
+  },
+};
+
 async function pageEntries() {
   const { build } = await import(pathToFileURL(createRequire(join(ui, 'package.json')).resolve('vite')));
   const outDir = mkdtempSync(join(tmpdir(), 'jaira-notices-'));
   try {
-    await build({ root: ui, logLevel: 'error', build: { outDir, license: { fileName: 'licences.json' } } });
+    await build({ root: ui, logLevel: 'error', plugins: [refuseInjected], build: { outDir, license: { fileName: 'licences.json' } } });
     return JSON.parse(read(join(outDir, 'licences.json'))).sort((a, b) => byName(a.name, b.name)).map(({ name, version }) => {
       const dir = join(ui, 'node_modules', name);
       const { module, main } = JSON.parse(read(join(dir, 'package.json')));
