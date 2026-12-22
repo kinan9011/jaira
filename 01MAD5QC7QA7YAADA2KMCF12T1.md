@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:56:07Z
+updated-at: 2026-12-22T08:56:28Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -48,6 +48,14 @@ review-verdict-gaps: |-
   note: edge: fix-now: the same one-line move closes the other half: SettingsPage.svelte:38 never settles when a new server value arrives, so a value that came to equal the saved one (type 99, terminal sets 99, later 14), or was put back while a save of a left repo was out, hides later server values. Add the browser cases named in the review note to core/web/ui/e2e/move.e2e.ts
   note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repo is said nowhere. Definition of done 5 wants no error of the previous repo on the new page; the page shows what is on disk, and a message would need a new rule for which rows belong to the person
   note: elsewhere: a refused select keeps the refused choice (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor on this page keeps the left repo's lanes (0Z7V07); all older than this change
+review-check: |-
+  1. Start the page of this build with jaira web in a repository that has a board, with a second repository listed under Repositories in the left bar. Use boards you may change: these steps save real values.
+  2. Click Settings in the left bar. Type 7 into 'Logbook on the board', do not press Save. Untick one lane under 'Default board', do not save.
+  3. Change 'Agents per ticket'. You see 'Saved' at the top; the 7 and the unticked lane are still there.
+  4. Press F12, open Network, set throttling to '3G'. Change 'Chat model' and at once click the other repository on the left.
+  5. The rows disappear at once, then the other repository's own values come. Your 7, the unticked lane and 'Saved' are gone, and the chat model of the first repository never appears.
+  6. Set throttling back to 'No throttling'. Type 5 into the days box, then type the old number again. The Save button is grey: nothing is unsaved.
+  7. Put 'Agents per ticket' and 'Chat model' back to what you had.
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
