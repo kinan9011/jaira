@@ -19,10 +19,10 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T14:58:45Z
+updated-at: 2026-12-22T14:58:59Z
 updated-by: Kinan
-claimed-by: DZQ75T-3148863
-claimed-at: 2026-12-22T11:54:06Z
+claimed-by: DZQ75T-858943
+claimed-at: 2026-12-22T14:58:59Z
 outcome-what: "refTicket returns the commit it read; isStale and hadBefore search only that commit's history (gitref.HadAt), so CheckFresh, pull, detached and Ahead judge a file against the ref state they read."
 outcome-why: "Another process sending the queued write between the read and the history search made the file look old: exit 3 although it landed, and pull put the earlier state back."
 outcome-resolves: "DoD 1: CLI test, three writes in one second. DoD 2: two race tests with a held git call, red before, green after. Checked concurrency (send between read and search), error paths (unreadable ref leases nothing, as before), CRLF lookup kept."
