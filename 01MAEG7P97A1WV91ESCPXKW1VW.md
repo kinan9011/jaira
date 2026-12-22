@@ -1,7 +1,7 @@
 ---
 id: 01MAEG7P97A1WV91ESCPXKW1VW
 title: A create that fails after writing the file makes a second ticket on retry
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,13 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
-commits: []
+commits:
+  - a5d131d8ce600fd51dda0820272ddb7fa09713f1
+  - 84e39066cf69928447f1fb3dd1a1638e989ed482
+  - a61456ca6d5f30c7646c8982bfcb1355aa25eaf8
+  - 0536ad042839920c1a59ce0832c2dd915c7be292
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T14:25:18Z
+updated-at: 2026-12-22T14:25:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
