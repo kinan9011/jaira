@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T21:04:13.001Z
+updated-at: 2026-12-22T21:04:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -58,7 +58,7 @@ back-count: 2
   proof: all 28 entries classified by licence text: MIT, BSD-3-Clause or Apache-2.0 (dompurify: MPL-2.0 OR Apache-2.0); none conflicts with an MIT release
 - [x] The web board design spec says that Kanzo's source was read for behaviour, that this is not a clean-room build, and that the closest parts were rewritten in JMDM7T
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md, end of 'Kanzo licence rule'
-- [x] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
+- [-] README.md credits Kanzo, with a link, as the inspiration for the web board's layout
   proof: README.md, 'Licence and credits'
 - [x] The notices cover the Go standard library and runtime too, and every licence file between a used package and its module root; a dependency without a licence text or a copyright line stops the generator instead of being skipped
   proof: scripts/third-party-notices.mjs entry() throws without a licence text or copyright line; goEntries() adds GOROOT and walks from package to module root
