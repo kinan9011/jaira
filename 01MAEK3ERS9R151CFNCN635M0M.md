@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T16:26:04Z
+updated-at: 2026-12-22T16:26:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:43Z
@@ -96,3 +96,4 @@ Why the value is not shown: the variable name is enough to find it, and an addre
 - **2026-12-22 16:16 · Kinan** — hunt report: 0 findings | read as diff since 70c52da2: core/market; read whole: none | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
 - **2026-12-22 16:16 · Kinan** — bughunt: done at 0794b3cd - 0 findings, 2 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/635M0M.md core/selfupdate/override_test.go core/selfupdate/selfupdate.go docs/COMMANDS.md internal/cli/market.go internal/cli/override_warning_test.go internal/cli/self.go
 - **2026-12-22 16:26 · Kinan** — hunt report: 0 findings | seam diff 0794b3cd..b2cd356e only: core/edit set.go and checklist.go (setReady against this branch's core/ticket and core/gate), core/edit/tags.go, core/milestone/write.go, core/web web.go and config.go, internal/cli web_write.go, web_config.go, web_config_test.go; no module read whole; merge had no conflicts, merged code adds no new call into core/lane, core/market or core/selfupdate; go vet clean, focused tests of ticket, lane, market, selfupdate, edit, gate, milestone, web and internal/cli TestWeb* pass; scratch probe of 15 odd bodies through edit.SetBody: answered, stored and re-read ready agree | not checked: the umbrella's own code (hunted on its branch), web UI and e2e, full suite, -race
+- **2026-12-22 16:26 · Kinan** — bughunt: done at b2cd356e - 0 findings, 0 modules read whole, follow-up hunt of the merge seam since 0794b3cd; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/635M0M.md core/selfupdate/override_test.go core/selfupdate/selfupdate.go docs/COMMANDS.md internal/cli/market.go internal/cli/override_warning_test.go internal/cli/self.go
