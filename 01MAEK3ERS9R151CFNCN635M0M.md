@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T16:26:06Z
+updated-at: 2026-12-22T16:31:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:43Z
@@ -33,7 +33,7 @@ back-from: testing
 back-by: lane
 back-count: 1
 test-verdict: "pass: gates at 70c52da2: gofmt and vet clean, go test -race -p 2 ./... RC=0, npm test 477/477, check-ticket-commits red only on 6e724f62 (known); DoD 1-5 verified, named tests run; each refused-address kind warns once on stderr with its reason in self upgrade --check --json and lanes market --json, blank/empty silent, no part of the address shown; writes nothing"
-hunt-verdict: "pass: bughunt done at 70c52da2, 0 change, 1 pre-existing (query override gets the path appended, note for the person)"
+hunt-verdict: "pass: bughunt done at b2cd356e, 0 findings of this change since 70c52da2"
 review-verdict: "accept: all five criteria hold in the code and the named tests pass at 70c52da2; no defect found in this change"
 review-round: 2
 review-check: "1. With this branch's build run: JAIRA_MARKET_API='http://us3r:s3cr@example.com/lanes' jaira lanes market  2. The first line on stderr reads: warning: JAIRA_MARKET_API is set but not used: plain http is only allowed for localhost, 127.0.0.1 and ::1, use https; jaira asks GitHub instead  3. Neither us3r, s3cr nor example.com appears, and the normal lane list follows (needs the network).  4. Run the same with jaira next in a board: no such warning."
