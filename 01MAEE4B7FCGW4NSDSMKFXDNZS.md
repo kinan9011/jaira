@@ -1,7 +1,7 @@
 ---
 id: 01MAEE4B7FCGW4NSDSMKFXDNZS
 title: "Web Settings: saving the default board undoes a change made elsewhere since the page was read"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,14 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
-commits: []
+commits:
+  - 2279aecd6d4a885f383fccbe8249873d5592e449
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T14:25:27Z
+updated-at: 2026-12-22T14:25:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
