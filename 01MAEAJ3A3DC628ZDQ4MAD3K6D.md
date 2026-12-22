@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T10:44:25Z
+updated-at: 2026-12-22T10:44:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:37Z
@@ -49,7 +49,7 @@ claimed-at: 2026-12-22T10:07:37Z
 - [x] core/web/ui/e2e/move.e2e.ts, beside the other settings tests: for each of #set-dispatch, #set-model, #set-lang a test 'a refused <row> goes back to the saved value': reload, remember inputValue, route PATCH **/settings to 409 {error: 'refused'} and continue the rest, select an option with another value (read the option values, never a fixed index), wait for the alert inside that .row, then until inputValue is the old one, and the alert is still there after 500 ms (the read after the save).
 - [x] same file: test 'an older refusal does not take away a newer pick' on #set-lang: use a page.route of its own that holds only the first PATCH (holdBack would hold both), pick a second value whose PATCH goes through, then answer the first with 409; the select shows the second value and so does GET settings. Test 'a pick whose answer is lost shows what was saved': route PATCH with r.fetch() then r.abort(), wait for the alert, then until the select shows the picked value. Put the settings back with patchElsewhere at the end of each test.
 - [x] Release note core/release/notes/AD3K6D.md, one line: a choice on the web Settings page that is refused goes back to the saved value; read the message under the row and pick again.
-- [ ] npm test; npm run build (dist); npm run e2e in Chromium and Firefox; commit fix(AD3K6D).
+- [x] npm test; npm run build (dist); npm run e2e in Chromium and Firefox; commit fix(AD3K6D).
 
 ## Progress
 - **2026-12-22 10:14 · Kinan** — Planned. Cause: value={s.dispatch} is the same string before and after a refusal, so Svelte does not write the select again. Fix: keep the pick in state (picks) while its save is out and drop it after, as the page already does for typed days and ticks. Then the value changes twice and Svelte sets it back.
