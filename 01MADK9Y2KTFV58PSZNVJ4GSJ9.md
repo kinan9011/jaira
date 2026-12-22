@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T15:03:50Z
+updated-at: 2026-12-22T15:03:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:58:54Z
@@ -36,7 +36,19 @@ round: 6
 back-from: critique
 back-by: lane
 back-count: 2
-review-gaps: "pair table cut from 594 rows (about 110 s more for core/refsync) to 163 (5 to 8 s): one prepared repository pair copied per row, rows in parallel, dimensions no code reads left out and named in the comment; a delete nobody wrote against must now be carried out. Filing test uses the shared command map, sideAt replaces three copies of opening a clone. Nothing unneeded in core/outbox and core/refsync since 9c041827; nobase_test.go keeps the two smaller tests, only they name the reported line and cover archive and reject."
+review-gaps: |-
+  note: edge: fix-now: core/release/notes/J4GSJ9.md line 1 is not true for the usual case. It promises "merged or held", but when the teammate's change is already fetched the write is refused (exit 3, older than its ref), and the 'jaira pull' it names replaces the file and drops the hand edit. Run with two clones. Fix: say "merged, held or refused, never put over it; copy your edit before the jaira pull a refusal names"
+  note: limit: you copy a ticket file from another worktree whose write is not sent yet, and the same person writes that ticket from a third place in the very same second: that third write is still overwritten. By another person it is held
+  note: limit: a ticket that jaira 0.6.13 wrote twice in one second: a hand edit of the goal, context or body that differs between those two writes is held although nobody else wrote. It ends with the first write by the new version
+  note: limit: you change updated-by by hand and then write, archive, file or reject: held with "changed on both sides" although nobody else wrote. jaira resolve settles it, nothing is lost
+  note: limit: offline you add a note, delete the ticket, put the file back and add another note: held the same way although nobody else wrote. jaira resolve settles it, nothing is lost
+  note: limit: a colleague still on 0.6.13 who writes in the same second as the new version gets exit 3 although the change did land. Nothing is lost
+  note: limit: deleting a ticket also deletes a teammate's change that was already fetched here, without a word. A change not fetched yet stops the delete, except after your own change was merged or, with updated-by edited by hand, as named by the tester
+  note: limit: the refusal shows both times only to the minute, so for two writes in one minute both sides look the same
+  note: elsewhere: YWVG42 - jaira merges your waiting change, then offline you delete the ticket, put an old copy back, change it by hand and add a note: the teammate's change is overwritten. As old as the base
+  note: elsewhere: 0Q8VWN (filed by this review) - jaira pull after "older than its ref" throws away a hand edit without a copy. Same on the base
+  note: elsewhere: QW6F9B, BP933M, E041AR, K5M5X2 - a removed ticket coming back in rare orders, a deleted never-sent ticket coming back, a refused delete that runs later, a wrong 409 on the web board. All older; the table skips 6 rows for QW6F9B
+  note: elsewhere: core/outbox/outbox.go settle - a delete and a write of a put-back old file, both queued while an earlier write is just being sent, are pushed on top of that write without a merge. By reading only, not run; the base does the same; belongs to YWVG42
 test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD 11 table: 163 rows, 157 pass, 6 skipped and named (QW6F9B), a row without an assertion fails; the proof line still says 594 rows and 10 skips"
 hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
 ---
