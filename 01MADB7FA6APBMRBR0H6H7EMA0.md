@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:59:18Z
+updated-at: 2026-12-22T09:59:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-288929
 claimed-at: 2026-12-22T09:51:32Z
@@ -87,3 +87,4 @@ Nothing else to remove. Left alone: createFrom and setExtras are gone with no ca
 - **2026-12-22 09:58 · Kinan** — hunt report: 4 findings, 1 brought in by this branch, noted above | read whole: internal/tui/followup.go, internal/tui/signoff.go; edit.go, modal.go, model.go and view.go read around the save, message and drawing paths | not checked: model.go, view.go and modal.go were not read whole
 - **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 4 findings (1 change, 3 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/signoff.go
 - **2026-12-22 09:59 · Kinan** — Line correction for the hunt notes above: the hidden editor is at internal/tui/followup.go:278 to 281 (not 264); the silent refused save is at internal/tui/edit.go:93 (not 90).
+- **2026-12-22 09:59 · Kinan** — bughunt: done at 30ff8d05 - 4 findings (1 change, 3 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: internal/tui/followup.go internal/tui/signoff.go
