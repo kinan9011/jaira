@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:04:48Z
+updated-at: 2026-12-22T16:04:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -91,3 +91,10 @@ Then rebuild dist, npm test, e2e. No change to the release note.
 - **2026-12-22 15:46 · Kinan** — hunt report: 1 finding, pre-existing | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 1 finding (0 change, 1 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/739NXS.md core/web/ui/dist/assets/index-ByUR-HLi.js core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/assets/index-DyHqxUQZ.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
+- **2026-12-22 16:04 · Kinan** — review: BLOCKER, definition of done 1 and 3.
+Class: an answer that arrives while another repository is shown is not counted, so an older answer may speak after it.
+Example, reproduced in Chromium at adf71c7e: in repo A pick two languages, both saves out. Switch to repo B; the second save lands. Switch back to A; the first save is refused. Its text stands under the row, although the second choice is saved and shown. By reading, the same gap lets an older success say 'Saved' after the newest save was refused while B was shown.
+Where: core/web/ui/src/pages/settings/ui/SettingsPage.svelte, write(): 'if (!answer) return' leaves told[k] as it was.
+Fix, tried in a copy: if (!answer) { told[k] = Math.max(told[k] ?? 0, n); return; } - errors stays untouched, for another repository is shown. With it the example and the eight existing tests of these rows are green.
+Add the example as a browser test in core/web/ui/e2e/move.e2e.ts, after 'a refusal is told after the same row was answered in another repository'. Then rebuild dist.
+Weight: nothing wrong is saved, only the text is wrong, and it is rare.
