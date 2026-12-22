@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T08:53:44Z
+updated-at: 2026-12-22T08:56:07Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-941437
@@ -29,14 +29,25 @@ claimed-at: 2026-12-22T08:12:39Z
 outcome-what: "shared/lib/shown.ts reads the shown repo again after every write, also one of a repo left behind, and throws a refusal without waiting for that read. SettingsPage.svelte calls onwrite for a left repo too and, through settle() in features/edit-settings/model/settings.ts, counts a value put back to the server's as not unsaved unless that row's save is out. Unit tests, two browser tests, rebuilt dist."
 outcome-why: "A save answer was put straight into the page state: it could show another repo's settings, go back to an older state, or drop unsaved input. Round 2: most settings are per person, so dropping a left repo's answer without reading again kept old values and could undo the save."
 outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped, the shown repo is read again (shown.test.ts, settings.test.ts). DoD 3 and 6: typed days and ticks survive landed and refused saves (e2e). DoD 5: a repo switch empties the page at once (e2e). DoD 4: npm test 468, go vet, e2e Chromium and Firefox 74/74, dist rebuilt with no diff; go test -race is testing's. Categories checked: concurrency (late, out-of-order, switched answers; put-back during a save), errors (refusal not held back by a slow read), input (days text compared exactly, ticks of unlisted lanes), permissions unchanged."
-review-summary: none
-review-gaps: "none to cut. boardTicks() serves both the put-back rule and what a board save sent; unsent() is reused by settle(). Left: one stale comment in MilestoneForm.svelte lines 8-9 (wording in the note), and four near-equal tests over the per-person rows, which testing asked for."
+review-summary: "The Settings page now keeps two things apart: what the server said, and what the person typed or ticked but has not saved. A server answer replaces only the first, so saving one row no longer wipes the days box or the ticks. A new small helper, shared/lib/shown.ts, decides which answer may be shown: a repo switch empties the page at once, an answer for a repo left behind is dropped, an older save answer after a newer one is dropped, and after every save the shown repo is read again. A refusal shows under its row at once and keeps the input. A value put back to the saved one stops counting as unsaved."
+review-gaps: |-
+  note: edge: fix-now: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:70 - a save whose answer is lost throws away what was typed or ticked back meanwhile (28, type 5, Save, type 28, answer breaks off: page shows 5). putBack() runs in the catch and compares with the value from before the save. Fix: delete it there and, in the createShown callback (line 38-41), add as last line: if (!x.error) putBack();
+  note: edge: fix-now: the same one-line move closes the other half: SettingsPage.svelte:38 never settles when a new server value arrives, so a value that came to equal the saved one (type 99, terminal sets 99, later 14), or was put back while a save of a left repo was out, hides later server values. Add the browser cases named in the review note to core/web/ui/e2e/move.e2e.ts
+  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repo is said nowhere. Definition of done 5 wants no error of the previous repo on the new page; the page shows what is on disk, and a message would need a new rule for which rows belong to the person
+  note: elsewhere: a refused select keeps the refused choice (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor on this page keeps the left repo's lanes (0Z7V07); all older than this change
 test-verdict: "pass: at e5108044: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 74/74 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 verified in tree and tests; server code unchanged"
 hunt-verdict: "pass: bughunt done at e5108044, last round's 3 change findings fixed (rerun in Chromium), 3 new change findings, none a blocker, 0 pre-existing (notes for the person)"
 round: 2
 back-from: testing
 back-by: lane
 back-count: 1
+review-verdict: "accept: all six definition-of-done items hold in code and tests, no blocker; back once for two fix-now edges that one moved line closes"
+review-round: 2
+review-verdict-gaps: |-
+  note: edge: fix-now: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:70 - a save whose answer is lost throws away what was typed or ticked back meanwhile (28, type 5, Save, type 28, answer breaks off: page shows 5). putBack() runs in the catch and compares with the value from before the save. Fix: delete it there and, in the createShown callback (line 38-41), add as last line: if (!x.error) putBack();
+  note: edge: fix-now: the same one-line move closes the other half: SettingsPage.svelte:38 never settles when a new server value arrives, so a value that came to equal the saved one (type 99, terminal sets 99, later 14), or was put back while a save of a left repo was out, hides later server values. Add the browser cases named in the review note to core/web/ui/e2e/move.e2e.ts
+  note: limit: core/web/ui/src/shared/lib/shown.ts:51 - a save refused after a switch to another repo is said nowhere. Definition of done 5 wants no error of the previous repo on the new page; the page shows what is on disk, and a message would need a new rule for which rows belong to the person
+  note: elsewhere: a refused select keeps the refused choice (AD3K6D), a default-board save undoes a change made elsewhere (FXDNZS), the lane editor on this page keeps the left repo's lanes (0Z7V07); all older than this change
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
