@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:58:20Z
+updated-at: 2026-12-22T09:58:23Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
@@ -78,3 +78,4 @@ Nothing else to remove. Left alone: the command adds the --force hint by looking
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: core/edit/file.go:105 - Delete only looks for blocked-by and follows links. A ticket that others name as their parent is deleted without a refusal, and 'jaira validate' then reports an error. Ran: create two tickets, set parent on one, delete the other: exit 0, then validate exit 3 with 'part of ..., which exists nowhere here'.
 - **2026-12-22 09:58 · Kinan** — bughunt: pre-existing: core/edit/file.go:139 - The check for links pointing at a ticket and the removal happen without a lock between them. A second session that adds a blocked-by link in that moment leaves a link to a deleted ticket. Confirmed by reading only; the lock is taken only when a version is passed, and it covers the deleted ticket, not the ones linking to it.
 - **2026-12-22 09:58 · Kinan** — hunt report: 2 findings, 0 brought in by this branch, noted above | read whole: core/edit/file.go, internal/cli/delete.go; terminal delete path in model.go and the web delete call read only around the change | not checked: model.go was not read whole; the two-session timing was not run
+- **2026-12-22 09:58 · Kinan** — bughunt: done at 30ff8d05 - 2 findings (0 change, 2 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/edit/file.go internal/cli/delete.go
