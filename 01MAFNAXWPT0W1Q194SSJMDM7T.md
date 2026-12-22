@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:07:37.001Z
+updated-at: 2026-12-22T20:07:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -39,7 +39,7 @@ outcome-resolves: "What still matches Kanzo there is only what Apple, Microsoft,
 - [x] index.html picks the first-paint theme by the same rule as shared/lib/theme.ts, for a saved, an unknown, a missing and an unreadable choice
   proof: src/shared/lib/theme.test.ts 'the first-paint script of index.html picks the theme theme.ts picks'
 - [x] sw.js carries no listener the board does not need
-  proof: core/web/ui/public/sw.js holds a comment only; TestStatic in core/web/web_test.go and e2e pass
+  proof: core/web/ui/public/sw.js holds a comment only; core/web/web_test.go TestServesInstallFiles and e2e pass
 - [x] core/web/ui/dist is what the sources build, and go test ./... and npm test pass
   proof: npm run build leaves dist as committed; go test ./... 42 packages ok; npm test 496 pass; e2e 144 pass in Chromium and in Firefox
 
