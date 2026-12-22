@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:41:44.001Z
+updated-at: 2026-12-22T18:50:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -29,6 +29,7 @@ outcome-why: "A modal <dialog> ignores outside clicks unless closedby=\"any\" is
 outcome-resolves: "A click beside those popups closes them through the same onclose path as Esc, so nothing is applied"
 review-summary: none
 review-gaps: "none; left alone: the chip picker in the ticket panel (shared/ui/Picker.svelte) is an inline list, not a dialog, and stays open on an outside click as before"
+test-verdict: "pass: at 311b9b4f, 146 e2e tests in Chromium and in Firefox, 495 unit tests, go vet and go test ./...; the new popup test fails on the build before the change"
 ---
 
 # Web board: a click outside a picker or search popup does not close it
