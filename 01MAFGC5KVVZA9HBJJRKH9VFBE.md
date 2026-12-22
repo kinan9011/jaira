@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T18:51:42.001Z
+updated-at: 2026-12-22T18:58:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-2552611
 claimed-at: 2026-12-22T18:32:10Z
@@ -65,3 +65,4 @@ back-count: 1
 - **2026-12-22 18:50 · Kinan** — hunt report: 1 finding, 1 change (blocker), 0 pre-existing, noted on H9VFBE | read whole: the four dialog components, App.svelte, BoardPage.svelte, MoveDialog.svelte, shared/lib/keys.ts; e2e/move.e2e.ts only its diff and its setup/helpers | not checked: Safari, a real touchscreen, the generated dist bundle, the full e2e suite. LanePicker and TickPicker were not tapped through in Firefox touch over a live button; they are listed because they carry the same attribute
 - **2026-12-22 18:50 · Kinan** — bughunt: done at 311b9b4f - 1 findings (1 change, 0 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/H9VFBE.md core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/filter-board/ui/TickPicker.svelte core/web/ui/src/features/global-search/ui/SearchDialog.svelte core/web/ui/src/features/move-ticket/ui/LanePicker.svelte core/web/ui/src/widgets/key-map/ui/KeyMap.svelte
 - **2026-12-22 18:51 · Kinan** — closedby="any" is out: Firefox hands the tap on to the button under it (Mozilla bug 2022750). src/shared/lib/beside.ts closes on click, the last event of a tap; works in every browser.
+- **2026-12-22 18:58 · Kinan** — hunt report: round 2, 0 findings; the round 1 blocker is gone at 30c85665: a tap beside search and lane picker over Claim writes nothing to disk, a tap beside all five popups over the theme button switches nothing, in Playwright Firefox and Chromium | read whole: shared/lib/beside.ts; read as a diff since 311b9b4f: the four dialog components, e2e/move.e2e.ts, the release note. Also ran, both browsers: padding clicks, drags in and out, right and middle click, Space and Enter in the dialogs, Esc | not checked: Safari, a real touchscreen, the generated dist bundle, the full e2e suite. The new tap test guards the Firefox fault only when run with JAIRA_E2E_BROWSER=firefox, since Chromium never had it. Scripts: /tmp/claude-1000/s/677358430457/scratchpad/hunt/r2.mjs and r2claim.mjs
