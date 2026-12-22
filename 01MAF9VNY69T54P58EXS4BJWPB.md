@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:55:25Z
+updated-at: 2026-12-22T16:55:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-22T16:42:09Z
   proof: npm test 494/0; DRAFT_RUNS=400000 random test pass; npm run e2e Chromium 142/0 and Firefox 142/0; core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...'
 - [x] A 404 that does not mean the ticket was deleted never says 'deleted elsewhere', and the typed text stays: a repository the server does not know shows no Discard; a write to a ticket that was filed away elsewhere is covered by the item on tickets off the board
   proof: core/web/ui/e2e/move.e2e.ts 'a 500, a lost connection or an unknown repository: ...'; core/web/ui/src/features/create-ticket/model/draft.test.ts 'a write failing with 404: no Discard...' and 'a ticket filed away between the read and the write is off the board'
-- [ ] Discard drops only the draft it was pressed on, and only if the last read still said that the ticket is deleted or off the board; a save that is running ends first, and no request goes to that ticket afterwards
+- [x] Discard drops only the draft it was pressed on, and only if the last read still said that the ticket is deleted or off the board; a save that is running ends first, and no request goes to that ticket afterwards
+  proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'Discard pressed while a save is out waits for its answer', 'Discard pressed on A does not drop B', 'a ticket off the board: ...' (no api call after Discard); core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...' (no request holds the id after Discard)
 - [ ] (decision teamlead 2026-12-22) When the form's ticket was filed away, archived or rejected elsewhere, the form says that the ticket is off the board, keeps the typed text and offers the same Discard button; a test covers it, and a conflict, a 500 or a lost connection still shows no Discard
 
 ## Options
