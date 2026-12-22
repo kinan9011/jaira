@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:16:41Z
+updated-at: 2026-12-22T17:16:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -48,6 +48,7 @@ review-gaps: |-
   3. draft.test.ts: 500 and 503 take the same path in the failure loop; one would do. It costs under a millisecond.
   Looked like duplicates, are not: filed_away on Ticket beside FullTicket (entities/ticket/model/full.ts:81), because the draft model declares only the fields it reads; the 404 re-read in save(), because without it a ticket deleted between read and write needs a second press; the unit and browser tests of the same cases, because only the browser runs api.read in draft.svelte.ts.
   Checked: draft.test.ts 176/0. Browser tests not run in this lane.
+test-verdict: "fail: DoD 7 unmet - a ticket a teammate rejects on its ref shows no Discard and after 'jaira pull' Save writes onto it; gates green at e905a300 (vet; go test -race 42 pkgs ok; npm 494/0; random 400000 176/0; e2e Chromium 143/0, Firefox 143/0; dist equal)"
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
