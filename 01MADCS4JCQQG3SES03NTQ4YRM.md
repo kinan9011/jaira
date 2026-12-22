@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:30:06Z
+updated-at: 2026-12-22T07:30:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-3773596
 claimed-at: 2026-12-22T07:25:59Z
@@ -59,3 +59,8 @@ Core of the throwaway test:
   b.call("POST", "/"+id+"/milestones", {"add":["round"]})   // today: 200, no push_error, ticket in the file
   os.Remove(entry); runAndSend(t, ada, "fetch", "--send-milestones-only")   // the ticket is gone from ada's file
   the same POST again; runAndSend(t, grace, "fetch")   // now grace has it
+- **2026-12-22 07:30 · Kinan** — Decision for definition-of-done item 2: the message says what to do; the change is not sent later by itself.
+Why: to send it later, the fetch would have to tell an unqueued change from an old copy or a hand edit by its bytes alone, and the wrong guess puts an old file over a teammate's newer ref (KWQCYZ). docs/COMMANDS.md ('jaira fetch') already names the overwrite of an unsent milestone file a known limit. Keeping the change in the server's memory instead would lose it on restart and race with the fetch.
+The advice has to be 'after the next fetch, make it again if it is gone': repeating it before the fetch does nothing (see the reproduction), and a new milestone needs no repeat.
+Known limit, accepted: a later write whose push goes through clears the panel's notice (notePush), as it does for every push_error. The answer to the write itself always shows it.
+Not the same fault: a ticket write whose queueing fails answers 500, loud, although the ticket was saved. An epic write answers its error and has written nothing.
