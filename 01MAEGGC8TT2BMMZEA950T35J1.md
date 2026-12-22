@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:49:37Z
+updated-at: 2026-12-22T16:17:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3034751
 claimed-at: 2026-12-22T15:40:25Z
@@ -82,3 +82,4 @@ Seen, older, let stand: with a blank line or text between item and proof, jaira 
 The condition heading-or-noteStart stands twice (schema.go:618, bodyview.go:78); let stand, one short line each.
 - **2026-12-22 15:44 · Kinan** — hunt report: 0 findings of its own (the two section-walk findings are on 6XEGVB); checked concurrency, error paths, input, permissions | modules read whole: the source files of this ticket's commits, plus core/selfupdate/cache.go; read as a diff: none (first hunt); test files of the list only run, not read | not checked: the web note path in a browser
 - **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 0 findings in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/0T35J1.md core/ticket/bodyview.go core/ticket/proof_test.go core/ticket/schema.go internal/cli/web_note_proof_test.go
+- **2026-12-22 16:17 · Kinan** — hunt report: 0 findings | read as diff since 70c52da2: core/ticket/bodyview.go; read whole: none | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
