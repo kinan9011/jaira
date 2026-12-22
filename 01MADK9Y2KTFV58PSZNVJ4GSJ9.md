@@ -1,7 +1,7 @@
 ---
 id: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 title: "A ticket write in the same second as a teammate's change can still overwrite it"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:28:53Z
+updated-at: 2026-12-22T11:28:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -32,10 +32,10 @@ outcome-what: "Touch gives a second write in one second a millisecond fraction; 
 outcome-why: "A file that never held the ref's state could be put over a teammate's change when both carried the same second."
 outcome-resolves: "DoD 1-10, proofs on each item. Checked concurrency (equal stamps, second worktree, burst, mixed 0.6.13), error paths (States failing leases no ref), unusual input (missing, unreadable, far-future stamp, CRLF). Known limit: unsent copy from another worktree with the same updated-by. Accepted hold on a 0.6.13 history."
 review-summary: "round 2 (663c4423): the unknown base no longer brings a removed ticket back; all three edges of round 1 are repaired. One blocker, brought in by this repair: CheckFresh (core/refsync/refsync.go) asks whether the ref exists before it reads the ref; a ref that arrives in between is leased as it is now, and the teammate's text is overwritten. One-line fix in the note."
-round: 2
+round: 3
 back-from: critique
 back-by: lane
-back-count: 1
+back-count: 2
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
