@@ -63,6 +63,7 @@
 
   const byId = $derived(Object.fromEntries((data?.milestones ?? []).map((m) => [m.id, m])));
   const open = $derived<Milestone | undefined>(byId[detail]);
+  const unplaced = $derived((data?.milestones ?? []).filter((m) => !m.placed));
   const selected = $derived<Milestone | undefined>(sel.kind === 'bubble' ? byId[sel.id] : undefined);
 
   function take(d: Roadmap) {
@@ -277,6 +278,22 @@
         {#if data.grid.bubbles.length === 0}
           <p class="empty">Nothing is on the roadmap yet. The + places the first milestone.</p>
         {/if}
+        {#if unplaced.length}
+          <section class="unplaced" aria-label="Not on the roadmap">
+            <h2>Not on the roadmap</h2>
+            <p class="muted">A + connects one of these.</p>
+            <ul class="members">
+              {#each unplaced as m (m.id)}
+                <li>
+                  <button onclick={() => (detail = m.id)}>
+                    <span class="title">{m.label}</span>
+                    <span class="where">{m.done} of {m.total} done</span>
+                  </button>
+                </li>
+              {/each}
+            </ul>
+          </section>
+        {/if}
       </div>
 
       {#if open}
@@ -343,6 +360,10 @@
   .body { flex: 1; min-height: 0; display: flex; }
   .graph { flex: 1; min-width: 0; overflow: auto; padding: 0.5rem 0.75rem; }
   .empty { color: var(--muted); margin: 0.5rem 1.25rem; }
+  .unplaced { max-width: 30rem; margin: 1rem 1.25rem; }
+  .unplaced h2 { margin: 0; font-size: 0.9rem; }
+  .unplaced .muted { margin: 0.15rem 0 0.5rem; font-size: 0.8rem; }
+  .unplaced .title, .unplaced .where { grid-column: 1 / -1; }
   .muted { color: var(--muted); }
   .pad { padding: 0 1.25rem; }
 

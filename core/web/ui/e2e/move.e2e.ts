@@ -2685,4 +2685,37 @@ test('a click beside the roadmap form keeps it and what was typed', async () => 
   assert.equal(await page.getByLabel('Goal').inputValue(), 'half typed');
 });
 
+test('the roadmap lists the milestones not placed on it, and opens one', async () => {
+  const m = await roadmaps();
+  const list = page.getByRole('region', { name: 'Not on the roadmap' });
+  const row = (name: string) => list.getByRole('button', { name: new RegExp(`^${name} `) });
+  const place = (placed: boolean) => page.evaluate(async ([name, placed]) => {
+    const base = `/api/repos/${location.hash.split('/')[1]}`;
+    const { milestones } = (await (await fetch(`${base}/roadmap`)).json()) as { milestones: { id: string; name: string }[] };
+    const id = milestones.find((x) => x.name === name)!.id;
+    const res = await fetch(`${base}/milestones/${id}/${placed ? 'connect' : 'unplace'}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: placed ? '{"after":[]}' : undefined,
+    });
+    if (!res.ok) throw new Error(await res.text());
+  }, [m.a, placed] as const);
+  assert.equal(await row(m.a).count(), 0, 'a placed milestone is listed');
+  await place(false);
+  await row(m.a).waitFor();
+  assert.match(await row(m.a).innerText(), /0 of 0 done/);
+  assert.equal(await m.bubble(m.a).count(), 0);
+  await row(m.a).click();
+  await page.locator('aside.detail').getByText('Not on the roadmap').waitFor();
+  await place(true);
+  await m.bubble(m.a).waitFor();
+  assert.equal(await row(m.a).count(), 0, 'still listed once placed');
+  // Every milestone placed: no list.
+  const all = await page.request.get(`${url}api/repos/${page.url().split('#/')[1].split('/')[0]}/roadmap`);
+  const data = await all.json();
+  data.milestones = data.milestones.filter((x: { placed: boolean }) => x.placed);
+  await page.route(/\/roadmap$/, (r) => r.fulfill({ json: data }));
+  await page.reload();
+  await m.bubble(m.a).waitFor();
+  assert.equal(await list.count(), 0);
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));
