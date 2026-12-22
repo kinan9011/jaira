@@ -1,7 +1,7 @@
 ---
 id: 01MAD5QC7QA7YAADA2KMCF12T1
 title: "web Settings page: stale save answers overwrite unsaved rows"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 goal: "A save on the web Settings page never overwrites what the person has typed or ticked but not saved, and never shows another repo's settings."
@@ -21,11 +21,14 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:42:35Z
+updated-at: 2026-12-22T07:42:38Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
 claimed-at: 2026-12-22T07:25:42Z
+outcome-what: "New core/web/ui/src/shared/lib/shown.ts (createShown) decides which answer the Settings page shows. SettingsPage.svelte keeps the server's settings apart from typed days and unsaved default-board ticks (withTicks, unsent); afterWrite removed. Unit tests, two browser tests, rebuilt dist, release note."
+outcome-why: "A save answer was put straight into the page state: it could show another repo's settings, go back to an older state, or drop unsaved input."
+outcome-resolves: "DoD 1-2: answers for a left repo and older writes are dropped (settings.test.ts, shown.test.ts). DoD 3 and 6: typed days and ticks survive landed and refused saves (e2e). DoD 5: a repo switch empties the page at once (e2e). DoD 4: npm test, go vet, go test -race, e2e on Chromium and Firefox green, dist rebuilt with no diff. Categories checked: concurrency (late and out-of-order answers, reads crossing writes); errors (refusal, failed re-read keeps data); unusual input (empty or invalid days stay typed, ticks for unlisted lanes ignored); permissions unchanged, server untouched."
 ---
 
 # web Settings page: stale save answers overwrite unsaved rows
