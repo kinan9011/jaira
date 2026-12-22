@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:23:06Z
+updated-at: 2026-12-22T09:23:08Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2625439
@@ -52,7 +52,7 @@ claimed-at: 2026-12-22T09:13:50Z
 - [x] one match: delete exactly that file, then take the id out of the order as today. No match, the file is already gone: only clean the order, as today. Two or more: refuse before anything is written, name the files and say to keep one
 - [x] return the path that was deleted; 'jaira lanes remove --json' prints it. With no match return the lane's Source
 - [x] internal/cli/lanes.go: give the two-files refusal the validation exit code. Its text must not contain 'cannot be removed', which the command and the web read as 'tickets sit in it'. The terminal board and the web show the text as it is; web_config.go is not touched
-- [ ] one CLI test: after 'jaira lanes remove' of a lane in a differently named file, 'jaira lanes' no longer lists it
+- [x] one CLI test: after 'jaira lanes remove' of a lane in a differently named file, 'jaira lanes' no longer lists it
 - [ ] release note core/release/notes/KPGDZK.md, one line; gofmt, vet, go test -race ./core/lane/, then ./internal/tui/ and ./internal/cli/; commit code, note and ticket file together
 
 ## Progress
