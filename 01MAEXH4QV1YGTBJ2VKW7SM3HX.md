@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:31:05Z
+updated-at: 2026-12-22T15:31:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -79,3 +79,6 @@ Left as it is, same limit as YGCASV: a refusal that arrives while another repo i
 Seen, not touched: Edit or New lane pressed while another file is open replaces its unsaved text without asking.
 Edges: two saves at once cannot happen (busy), except after a switch and back; empty and over-large text are 400 and keep the text; CRLF is untouched; permissions do not apply (loopback page).
 - **2026-12-22 15:12 · Kinan** — New browser tests: 6/6 green on the new binary, 6/6 red on a binary built from bd43c45c. Scope presses to the lane editor in e2e: the settings above have a Save of their own. Not fixed, seen by reading: leaving the Settings page unmounts the editor, so a refusal arriving after that is still not told (older than the branch); Reload pressed and then Save before it answers ends with the save told as a line with Open again.
+- **2026-12-22 15:31 · Kinan** — critique: no blocker, on to optimize. For optimize, wording only: core/release/notes/7SM3HX.md must say 'or switch repositories and come back while a change is still being saved'. Today it promises a red line after every switch, but an answer that arrives while the other repository is shown is told nowhere.
+Left alone, standing on the planning note of 14:48 and the plan's 'same limit as YGCASV': that silence, and that a repo switch clears a line with Open again.
+Checked by reading: Open again while busy, with another file open, after a switch and back, text typed after Save was pressed, the changed-on-disk flag on reopen. No text lost in these.
