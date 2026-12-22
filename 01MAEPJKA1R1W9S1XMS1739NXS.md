@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:04:11Z
+updated-at: 2026-12-22T16:04:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -90,3 +90,4 @@ Then rebuild dist, npm test, e2e. No change to the release note.
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:110-129 - class: the page-wide 'Saved' is not taken back by a newer refusal; example: change a row twice, the first save answers ok, the second is refused: 'Saved' stands beside the error under the row. ran: read (base 265ff936 had the same)
 - **2026-12-22 15:46 · Kinan** — hunt report: 1 finding, pre-existing | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
 - **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 1 finding (0 change, 1 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/739NXS.md core/web/ui/dist/assets/index-ByUR-HLi.js core/web/ui/dist/assets/index-Cmaxqg96.js core/web/ui/dist/assets/index-DyHqxUQZ.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
+- **2026-12-22 16:04 · Kinan** — review: done at adf71c7e
