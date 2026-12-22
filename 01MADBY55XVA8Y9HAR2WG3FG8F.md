@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T07:40:33Z
+updated-at: 2026-12-22T07:40:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956308
 claimed-at: 2026-12-22T07:38:46Z
@@ -40,6 +40,13 @@ Web panel: lost are prose and indented lines under an item in Plan, Definition o
 Terminal detail view: loses the same prose in the three checklist sections. Progress prose shows there, because it never calls StripNotes.
 Callers. StripChecklistSections: internal/cli/web_panel.go:79 and internal/tui/view.go:1490. StripNotes: internal/cli/web_panel.go:79 and core/ticket/body_test.go:133. So one fix in core/ticket/bodyview.go repairs both boards; the terminal is part of item 3.
 A fresh ticket holds the line '<Steps, in order - filled in by ...>' under Plan (core/ticket/body.go:67). It is hidden today only because the whole section is cut, and it stays in the file after steps are added (316 tickets here carry it). Git history knows one wording.
+- **2026-12-22 07:40 · Kinan** — Shape decided: leftover prose stays in the panel's existing Body section, under its own heading ('## Plan', '## Progress'), between the checklists and the notes. The Body section already renders markdown, so neither the UI source nor dist changes.
+Not chosen: prose drawn between the items. That needs a new field per item, UI and terminal changes, and a dist rebuild, for the same text.
+A removed item leaves an empty line, or the lines under two items would run together as one paragraph.
+The placeholder is matched as the exact line, not as '<...>': a person may type a link or a tag in angle brackets.
+A second 'proof:' line under one item: the parser keeps the last one, so the earlier one is shown as prose.
+Left as it is: any line starting with '#' whose words name a section is a heading to every parser in core/ticket, so it is dropped when nothing stands under it. Markdown link definitions ('[a]: http://...') draw nothing in any markdown view.
+Class of fault: a view cuts more than the other view shows. Input classes for the tests: empty section, untouched template, CRLF, indented lines, a code block, several sections with the same name. Concurrency, permissions and failure halfway do not apply: these are pure functions that only read.
 
 ## Options
 
