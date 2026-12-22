@@ -22,7 +22,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T11:22:13Z
+updated-at: 2026-12-22T11:22:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
@@ -58,7 +58,7 @@ claimed-at: 2026-12-22T10:07:56Z
 - [x] e2e/move.e2e.ts, beside the roadmap tests: helper `unqueue(name, path, push = "")` that routes the writes on path, fetches the real answer and fulfils it with not_queued: `${name} could not be queued` and push_error: that text, plus `; ${push}` when push is given (see the test "a milestone write that was not queued stays in the panel until dismissed"). Helper `const warnings = () => page.locator("div.mark[role=status]")`.
 - [x] e2e test "a roadmap warning of a change not queued stays until dismissed or its milestone is queued": Next colour on a with unqueue: one warning. The same on b with its own text: two warnings. unrouteAll, Next colour on b: only the one of a is left. Edit b and Save: still there. Next colour on a: gone. Then unqueue a once more and press Dismiss: gone.
 - [x] e2e test "a push failure beside a change not queued is told once each": unqueue with push "remote is away": p.mark reads exactly "Saved here, but not pushed: remote is away" and the not-queued text is on the page once. A clean write of b empties p.mark and leaves the warning. A further case with push_error only and no not_queued gives the p.mark line and no warning.
-- [ ] e2e test "a roadmap warning belongs to its repo": hold the unqueued colour answer of a back, m.toTwo(), let it through, m.untouched(); then page.goBack() and wait for m.bubble(m.a): the warning shows. Set location.hash to the same repo key with /board, wait for section.lane, page.goBack(), wait for the bubble: still there. Never page.reload() here, which empties the store.
+- [x] e2e test "a roadmap warning belongs to its repo": hold the unqueued colour answer of a back, m.toTwo(), let it through, m.untouched(); then page.goBack() and wait for m.bubble(m.a): the warning shows. Set location.hash to the same repo key with /board, wait for section.lane, page.goBack(), wait for the bubble: still there. Never page.reload() here, which empties the store.
 - [ ] e2e test "a late answer of an older write does not clear a newer warning": two Next colour on a; the route holds the clean answer of the first and answers the second with not_queued; then let the first through: the warning is still there. The other way round (first unqueued and late, second clean): no warning.
 - [ ] e2e test "a milestone queued from the ticket panel ends its roadmap warning": create a ticket, unqueue a, open the ticket over the roadmap by the address (?ticket=<id>), tick milestone a under Change milestones: the roadmap warning is gone.
 - [ ] Write core/release/notes/63W0N2.md, one line: - When the web roadmap says that a milestone change "could not be queued for the remote", fix the cause it names and make the change again if it is gone after the next fetch; the warning now stays through other changes until you dismiss it or that milestone is saved and queued.
