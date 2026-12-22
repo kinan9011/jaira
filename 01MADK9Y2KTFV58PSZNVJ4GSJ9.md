@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T10:11:41Z
+updated-at: 2026-12-22T10:11:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -70,7 +70,7 @@ question: ""
 - [x] core/ticket/schema.go Touch: whole seconds; where now is not after the stamp the document holds and that is less than one hour ahead, write that stamp plus one second. All stamping writers pass through it (Mutate, Pull, Release, Reject). Leave the merge's own stamp in ticketmerge.go alone.
 - [x] core/gitref/gitref.go: States(id, sha), all states behind one commit, oldest first (rev-list, then one cat-file --batch); share the batch parser with ReadMany instead of copying it.
 - [x] core/refsync/refsync.go: builtOn(t, sha), the oldest state with the file's updated-at AND updated-by; '' for no stamp, no match or an error. CheckFresh leases it for a file that is not the ref's bytes and has nothing queued, in place of the equal-stamp condition; rewrite the CheckFresh comment to the new rule.
-- [ ] Write core/release/notes/J4GSJ9.md, each one line: '- Expect a hand edit made on a ticket a teammate changed in the same second to be merged with their change or held, never put over it.' and '- Expect updated-at to run a few seconds ahead of the clock after several writes in one second: every write now moves it forward by at least one second.'
+- [x] Write core/release/notes/J4GSJ9.md, each one line: '- Expect a hand edit made on a ticket a teammate changed in the same second to be merged with their change or held, never put over it.' and '- Expect updated-at to run a few seconds ahead of the clock after several writes in one second: every write now moves it forward by at least one second.'
 - [ ] go vet and go test ./... in the container, gofmt on the changed files, then commit 1: fix(J4GSJ9): code, tests, note and this ticket file
 
 ## Progress
