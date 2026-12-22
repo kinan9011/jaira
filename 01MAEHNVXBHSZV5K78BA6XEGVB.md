@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:42:13Z
+updated-at: 2026-12-22T15:42:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-3130981
 claimed-at: 2026-12-22T15:42:10Z
@@ -112,3 +112,9 @@ Let stand: a plain '# comment' in an indented code block or an unclosed fence st
 Optimize: gateNames goes with 1. StripChecklistSections, sectionsNamed and ReadsAsStructure: nothing to cut, no second fence recogniser in the repository.
 - **2026-12-22 15:32 · Kinan** — teamlead 2026-12-22: umbrella moved to 265ff936 (feat/j4gsj9 merged). Dispatcher merges origin/feat/web-board into this branch once no worker writes, before the joint testing run, the hunt and the review.
 - **2026-12-22 15:38 · Kinan** — Round 2: patch from critique round 1 applied unchanged plus one comment fix. 9 new rows and the fence cost test failed before (walk 5m47s), pass after. Old (1e2f8b84^) vs new dump: 349 files, 3805 items, identical. Checked: unusual input (glued names, list-item fences, 200000 unclosed fences); no I/O, concurrency or permission change. Release note unchanged.
+- **2026-12-22 15:42 · Kinan** — critique round 2, commit 1b0a1a37: all six findings are worked in, no new one.
+200000 generated bodies (list-item fences, nested section names, CRLF), before 1e2f8b84 against now: no gate item lost. A second reading of the rules written apart from the code, over the same bodies: 319628 gate boxes, none missed.
+60000 of them through SetItemState, SetItemProof, SetItemText, AddItem and StripChecklistSections: readers and writers agree, no write changes another section's items.
+TestManyUnclosedFencesStayLinear takes 0.03 s, and 0.3 to 0.6 s on a tenth of a CPU; its limit is 30 s.
+Merge 70c52da2 (umbrella 265ff936): sections.go, bodyview.go, checklist.go and body.go unchanged, schema.go differs only in the updated-at stamps; core/ticket and the focused cli checklist tests green on it.
+Limits as in round 1.
