@@ -1,7 +1,7 @@
 ---
 id: 01MAEPJKA1R1W9S1XMS1739NXS
 title: "Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T15:31:27Z
+updated-at: 2026-12-22T15:31:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -30,6 +30,10 @@ outcome-resolves: "DoD 1 and 3 by browser tests for the four answer orders and t
 review-summary: |-
   BLOCKER core/web/ui/src/pages/settings/ui/SettingsPage.svelte next()/tell(): the counters are per row, not per repository. A save in repository B silences the refusal of the newest save of the same row in repository A. Count per `${repo}/${row}`, as refusals.send does.
   note: core/web/ui/src/pages/settings/ui/SettingsPage.svelte saveDays(): 5 is being saved, abc + Enter is refused by the page, then a valid 7 is typed: a late refusal of 5 is told nowhere. Accepted by the plan (a value the page refuses is an attempt).
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through
