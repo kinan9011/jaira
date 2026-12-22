@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T15:46:08Z
+updated-at: 2026-12-22T15:46:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -83,3 +83,4 @@ Every other web write, read for this:
 Left, on the planning note of 14:49: 'jaira tag' still exits with an error when only the tag list failed, though the tag is on the ticket.
 - **2026-12-22 15:42 · Kinan** — optimize: seen by reading, older than this branch, not fixed: internal/cli/sync.go:370 calls gate.Ready(t) in the write that seeds an empty goal, but t still holds the old, empty goal there (the reason setReady decodes again). So the stored ready flag can stay false until the next edit. The lists and the gate compute readiness fresh.
 - **2026-12-22 15:46 · Kinan** — bughunt: pre-existing: internal/cli/web_config.go (changed/editor, after every lane write) - class: a web write whose later step fails is answered as failed although it landed (sibling of this ticket, lane writes not ticket writes); example: .jaira/shared unreadable or lane.Load failing after NewLane: 500, the file is there, the retry says it exists already. ran: read
+- **2026-12-22 15:46 · Kinan** — hunt report: 1 finding, pre-existing | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
