@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T15:13:13Z
+updated-at: 2026-12-22T15:13:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:23Z
@@ -61,7 +61,7 @@ A subheading that only contains the word plan does not move Definition of Done i
 - [x] core/ticket/bodyview.go StripChecklistSections: first pass with sectionScan (Plan, Definition of Done, After done), remembering per line whether it is a heading; second pass uses that memory and drops the local kindOf. A subheading that stays in the section is text and stays. proofAt and hasItem follow checklistUnder, the heading rule included
 - [x] core/ticket/body.go ReadsAsStructure: checkbox, note start or HeadingText; the loop over the section names goes, and the comment that says '#Plan' counts is corrected. TestCleanNoteRefusesWhatTheParserReadsAsStructure must stay green unchanged
 - [x] Adapt two expectations: core/ticket/bodyview_test.go case 'section names in any case' ends in '#definition of done' instead of '#steps'; internal/tui/checklist_test.go case 'reference between Plan items' wants 'plan #42 blocks this', because item two is a counted item now. No code change in internal/tui
-- [ ] Grep HasPrefix(..."#") and TrimLeft(..."# ") in core/ticket: none may be left that decides about a checklist section
+- [x] Grep HasPrefix(..."#") and TrimLeft(..."# ") in core/ticket: none may be left that decides about a checklist section
 - [ ] One-off check, not committed: parse every ticket under .jaira/tickets, .jaira/logbook and .jaira/archive with the old and the new code in the container and compare items and proofs of all four checklists. Expected: no difference. Put the numbers in a note
 - [ ] core/release/notes/6XEGVB.md, in the same commit: '- ! Look at your open tickets once: checkboxes below a line such as #79 is the cause, or below a subheading inside Plan, Definition of Done or After done, are counted now, so a ticket that went through before can be refused until they are ticked.'
 - [ ] gofmt, go vet, go test ./core/... ./internal/... in the container
