@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T16:55:28Z
+updated-at: 2026-12-22T16:55:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1192722
 claimed-at: 2026-12-22T16:42:09Z
@@ -50,7 +50,8 @@ claimed-at: 2026-12-22T16:42:09Z
   proof: core/web/ui/e2e/move.e2e.ts 'a 500, a lost connection or an unknown repository: ...'; core/web/ui/src/features/create-ticket/model/draft.test.ts 'a write failing with 404: no Discard...' and 'a ticket filed away between the read and the write is off the board'
 - [x] Discard drops only the draft it was pressed on, and only if the last read still said that the ticket is deleted or off the board; a save that is running ends first, and no request goes to that ticket afterwards
   proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'Discard pressed while a save is out waits for its answer', 'Discard pressed on A does not drop B', 'a ticket off the board: ...' (no api call after Discard); core/web/ui/e2e/move.e2e.ts 'a deleted new ticket: ...' (no request holds the id after Discard)
-- [ ] (decision teamlead 2026-12-22) When the form's ticket was filed away, archived or rejected elsewhere, the form says that the ticket is off the board, keeps the typed text and offers the same Discard button; a test covers it, and a conflict, a 500 or a lost connection still shows no Discard
+- [x] (decision teamlead 2026-12-22) When the form's ticket was filed away, archived or rejected elsewhere, the form says that the ticket is off the board, keeps the typed text and offers the same Discard button; a test covers it, and a conflict, a 500 or a lost connection still shows no Discard
+  proof: core/web/ui/src/features/create-ticket/model/draft.test.ts 'a ticket off the board: the form says so without writing, Discard drops it, a restored one saves'; core/web/ui/e2e/move.e2e.ts 'a new ticket archived|filed in the logbook|rejected elsewhere: ...'
 
 ## Options
 
