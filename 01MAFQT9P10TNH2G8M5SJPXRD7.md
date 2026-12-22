@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T20:59:56.001Z
+updated-at: 2026-12-22T20:59:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -35,7 +35,7 @@ outcome-why: "Release downloads carried 28 libraries without the licence texts M
 outcome-resolves: "The list is read from the real builds, and code injected outside a package folder stops the generator, so nothing ships unlisted; all six snapshot archives carry the file; --check fails with any entry removed; spec and README say what the definition of done asks"
 executed-by: opus
 review-summary: none
-review-gaps: "none: no duplicate in the repository (scripts/shipped-history.sh has the same --write/--check shape for another list), nothing unused. Left alone: the platform list is typed in scripts/third-party-notices.mjs beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
+review-gaps: "none: round 2 adds one build option and one ten-line guard, both needed. Left alone: the platform list typed beside a pointer to .goreleaser.yaml, because reading YAML there would need a dependency"
 test-verdict: "pass: DoD 1-7 verified in the tree at a752f308. Go suite in three shards green except TestWebScanSeesTheClock, which is pre-existing, fails the same on feat/web-board inside a Claude session and passes with env -i; race detector not repeated, because no .go file differs from 19d0f048, where the race run was green today. npm test 496 pass. Generator: --check rc 0; without go rc 1; no mode rc 2; a missing licence text rc 1 and the old file untouched; two parallel --write runs give the committed file. The CI step itself has not run on GitHub yet"
 hunt-verdict: "fail: Vite's modulepreload polyfill is in the page without its licence"
 round: 2
