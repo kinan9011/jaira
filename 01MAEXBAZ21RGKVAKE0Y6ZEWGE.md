@@ -19,7 +19,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T12:59:15Z
-updated-at: 2026-12-22T15:46:26Z
+updated-at: 2026-12-22T15:46:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:15Z
@@ -53,3 +53,4 @@ review-gaps: none
 - **2026-12-22 14:49 · Kinan** — Planned. Ran 'npx tsc --noEmit -p .' in core/web/ui on bd43c45c: three errors. Two are this ticket. The third is vite.config.ts(1,36) TS2307, node:url, because @types/node is not installed; it is not a TS2304 and stays, a new dependency for it was not asked.
 tsc does not look into .svelte files and the tsconfig leaves *.test.ts out, so unknown names there would not show. That is why no test is added.
 - **2026-12-22 15:46 · Kinan** — hunt report: no findings | read whole: web/config.go web.go http.ts refusals.svelte.ts shown.ts LaneEditor RoadmapPage SettingsPage draft.svelte.ts draft.ts edit/{checklist,set,tags,file}.go cli/{web_write,web_config,web_late}.go milestone/write.go | not read: test and e2e files, built ui/dist; nothing executed, all findings are by reading
+- **2026-12-22 15:46 · Kinan** — bughunt: done at adf71c7e - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/web/ui/src/features/create-ticket/model/draft.svelte.ts
