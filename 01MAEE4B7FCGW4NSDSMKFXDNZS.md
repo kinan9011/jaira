@@ -20,7 +20,7 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T10:30:43Z
+updated-at: 2026-12-22T10:30:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:31Z
@@ -66,3 +66,4 @@ Why the version hashes what is on plus the warnings, not the file: with no file 
 Who calls PATCH /api/repos/<repo>/settings with default_board: only SettingsPage.svelte, plus internal/cli/web_config_test.go and patchElsewhere in e2e/move.e2e.ts. The terminal calls lane.SaveDefaultBoard directly. So the version can be required, as SaveLaneFile already does. A page left open over an upgrade sends no version and is refused with the same message.
 Edges: file missing or broken (same path, no special case); answer lost after the write landed (page reads again, next press has the new version); two servers or two repositories at once (lock file). Known limit: the terminal and an editor take no lock, so a write in the milliseconds between check and save is not seen.
 The other settings rows send one value each and undo nothing, so they get no version.
+- **2026-12-22 10:30 · Kinan** — Plan followed as written. go test -race full run: core/role TestHerdrHcTabListSaysWhichTerminalDidNotAnswer/ls_hangs failed once under load, passed alone; untouched package.
