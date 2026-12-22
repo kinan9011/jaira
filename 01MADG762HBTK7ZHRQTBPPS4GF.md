@@ -4,7 +4,7 @@ title: "jaira fetch does not send queued writes, although a refusal says it does
 status: testing
 ready: true
 creator: Kinan
-assignee: Kinan
+assignee: ""
 goal: A person told to send a waiting write has a command that sends it
 context: |-
   'jaira fetch' only reads refs; it never sends what waits in the outbox.
@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T12:06:27Z
+updated-at: 2026-12-22T12:06:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:08Z
