@@ -22,7 +22,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T10:36:03Z
+updated-at: 2026-12-22T10:36:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-2364014
 claimed-at: 2026-12-22T10:29:11Z
@@ -74,3 +74,4 @@ Checked in a scratch copy of 6517b0ef: a note written offline is still queued af
 Order matters: the mark comes after Incoming succeeded. With a remote git cannot open, fetch fails with that error anyway and a second attempt would only repeat it.
 Found, not decided: with the remote unreachable (connection refused) 'jaira fetch' prints 'no tickets on refs yet' and exits 0, and Flush says nothing. The write stays queued, but nobody is told. Reported to the teamlead.
 - **2026-12-22 09:42 · Kinan** — Decision (dispatcher, follows from the goal): a typed 'jaira fetch' that did not reach the remote while writes wait says so with one line on stderr, in the wording webPush already uses ('the remote was not reached; N change(s) wait to be sent'). The background fetch stays silent. Exit code unchanged.
+- **2026-12-22 10:36 · Kinan** — Added to the plan for DoD 6: Syncer.SendAsked, read by flushRefs. Offline, Flush returns no reports and no error, so the line needs to know a person asked; kept on the per-command Syncer, not a global. A held entry plus an unreachable remote gives the count line (no report comes back then).
