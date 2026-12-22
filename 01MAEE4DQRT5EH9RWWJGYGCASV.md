@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:17:42Z
+updated-at: 2026-12-22T14:17:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -121,3 +121,4 @@ Checked and fine: a refusal of the newest send is always shown, on the page or i
 - **2026-12-22 13:51 · Kinan** — critique at 8d110e52, read only 14c52ae4..ebb050a7 without dist, judged by the rule of 13:42 and definition of done 3: no findings. The key now holds the action, the milestone ID and what is sent: name, goal and after for create and edit, the predecessors for connect, the ID alone for remove. The same object is used for the key and for the request, so the two cannot differ. Only the same change clears a line on sending, and the counter drops an older refusal only when the same change was sent again. The connect finding of the last round is fixed and has a browser test, as has a rename followed by a goal-only save. Follows from the rule and stands: after a refused rename and a corrected one that lands, the first line stays until it is dismissed. Let stand: a [+] with several predecessors names only the first in the line, the key holds all. No suite was run in this lane.
 - **2026-12-22 13:52 · Kinan** — hunt report: 0 new findings; the second-round finding is fixed as a class (edit, connect, create, remove: a different request gets a different key, only an identical one ends a line). By design a line stays when the same edit is resent after another session changed name, goal or a predecessor's name, since the request then differs | read as a diff since 14c52ae4: RoadmapPage.svelte, with MilestoneForm, ConnectPicker, ConfirmRemove | not checked: no browser run, e2e not run
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt of the diff since 14c52ae4; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go
+- **2026-12-22 14:17 · Kinan** — review: done at ebb050a7
