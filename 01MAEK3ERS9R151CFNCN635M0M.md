@@ -17,10 +17,10 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T15:49:23Z
+updated-at: 2026-12-22T15:52:43Z
 updated-by: Kinan
-claimed-by: DZQ75T-3034751
-claimed-at: 2026-12-22T15:40:21Z
+claimed-by: DZQ75T-3956733
+claimed-at: 2026-12-22T15:52:43Z
 outcome-what: "readOverride gives a fixed reason per refused address; SkippedOverride/Skipped in core/selfupdate and core/market; self upgrade and lanes market [adopt] print one warning per skipped variable on stderr, also with --json."
 outcome-why: A refused override was dropped silently and jaira used GitHub instead.
 outcome-resolves: "Each skipped variable is named with its reason before the first request; no part of the address is quoted. Checked: error paths (request fails after the warning), unusual input (blank, unparsable, disguised hosts), permissions (env only); no shared state."
