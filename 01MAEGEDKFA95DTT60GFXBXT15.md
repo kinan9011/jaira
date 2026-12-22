@@ -19,7 +19,8 @@ related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
 commits: []
 created-at: 2026-12-22T09:13:45Z
-updated-at: 2026-12-22T09:13:45Z
+updated-at: 2026-12-22T14:41:29Z
+updated-by: Kinan
 ---
 
 # Web Settings: the logbook-days error stays although the value is valid again
