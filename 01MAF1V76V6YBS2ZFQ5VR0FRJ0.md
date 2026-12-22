@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T15:14:11Z
+updated-at: 2026-12-22T15:21:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-858943
 claimed-at: 2026-12-22T14:59:13Z
@@ -29,7 +29,9 @@ question: ""
 outcome-what: "Both 'held, not sent' texts now say that 'jaira resolve <id>' shows both sides and name --take-ours and --take-theirs; the filed-away one lists restore first and ends with logbook if finished, else archive. README sentence and release note added."
 outcome-why: "The old texts named a bare 'jaira resolve', which only shows the sides, so the change stayed held; for an archived ticket they also named 'jaira logbook', which refuses it."
 outcome-resolves: "DoD 1: text test of each line. DoD 2: test runs the commands out of the printed text, board and filed away (logged, archived), and finds the change in the second clone. DoD 3: core/release/notes/R0FRJ0.md. Text only; gofmt, go vet, go test -race ./... green; core/web/ui/dist unchanged."
-review-summary: "Only texts changed. The 'held, not sent' message now names the three commands: 'jaira resolve <id>' shows both sides, --take-ours keeps yours and sends it, --take-theirs takes theirs. For a ticket that is already filed away it starts with 'jaira restore <file>' and ends with reject, logbook or archive, depending on how it was filed. README, the command list and two unreleased release notes say the same. Seen by me in the built program for a ticket on the board, an archived one and a rejected one."
+review-summary: |-
+  Only texts changed. The 'held, not sent' message now names the three commands: 'jaira resolve <id>' shows both sides, --take-ours keeps yours and sends it, --take-theirs takes theirs. For a ticket that is already filed away it starts with 'jaira restore <file>' and ends with reject, logbook or archive, depending on how it was filed. README, the command list and two unreleased release notes say the same. Seen by me in the built program for a ticket on the board, an archived one and a rejected one.
+  Critique of fa0d8548: none
 round: 3
 back-from: review
 back-by: lane
