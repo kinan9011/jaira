@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T14:17:50Z
-updated-at: 2026-12-22T14:49:26Z
+updated-at: 2026-12-22T14:58:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3694204
 claimed-at: 2026-12-22T14:21:39Z
@@ -35,6 +35,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: none
+test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD 1-3; by hand, board, logbook, archive and reject, each ours and theirs: the printed commands exit 0 and a second clone has the chosen text; web PATCH answers 200 with the same line in push_error"
 ---
 
 # The 'held, not sent' message names a jaira resolve that settles nothing
