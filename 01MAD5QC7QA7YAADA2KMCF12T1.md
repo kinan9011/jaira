@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T09:11:01Z
+updated-at: 2026-12-22T09:13:07Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-2184057
@@ -153,3 +153,4 @@ Failed read: skipped, the old values say nothing new.
 Repo two's read while a save of repo one is out: that row is skipped until the read after the save. This closes the edge accepted in round 2.
 Small weakness in e2e/move.e2e.ts, test 'a save whose answer is lost ...', no round of its own: the days error is still on the page in the second lose(), so getByRole('alert').waitFor() returns at once and could fail on two alerts. It passes because 500 ms follow. With the next code commit, wait for the row's own error text. If testing sees that test fail with 'strict mode violation', this is why.
 Not run here: tests, build, e2e.
+- **2026-12-22 09:13 · Kinan** — bughunt: change: core/web/ui/src/pages/settings/ui/SettingsPage.svelte:36 - class: settle compares a typed value or a tick with a server value older than the last write that landed, takes it for put back and forgets it; the next read then shows the other value. Two ways in. (a) line 117 and toggle at line 87, after a save whose answer was lost and before a re-read has succeeded; example: server 28, save 5 (written, answer lost), type 28 back once 'Failed to fetch' shows and while the re-read is still out or has failed too: the field turns to 5. (b) line 41, when the answer of another row's save, computed before this row's write, arrives after this row's save is over; example: save 5, type 28 back, change 'Agents per ticket', whose older answer still says 28 and lands last: the field turns to 5. The default board boxes do the same in both cases. Not a blocker: the save stored what was sent, the page ends on what the server holds, only the unsaved put-back is lost, and it takes a lost answer or two reordered answers. ran: a Playwright script against a binary built from e11249cf, answers held back or aborted (days and box, a and b: 4 of 4 lose the put-back)
