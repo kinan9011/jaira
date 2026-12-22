@@ -1,7 +1,7 @@
 ---
 id: 01MADCS4JCQQG3SES03NTQ4YRM
 title: "Web: a milestone change that cannot be queued for the remote is reported as saved"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T08:07:44Z
+updated-at: 2026-12-22T08:07:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-605472
 claimed-at: 2026-12-22T08:03:41Z
