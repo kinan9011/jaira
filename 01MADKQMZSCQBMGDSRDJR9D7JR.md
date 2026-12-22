@@ -19,7 +19,8 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T00:51:59Z
+updated-at: 2026-12-22T09:26:24Z
+updated-by: Kinan
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
