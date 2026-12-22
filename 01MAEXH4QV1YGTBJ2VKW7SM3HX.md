@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T15:31:56Z
+updated-at: 2026-12-22T15:32:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -83,3 +83,4 @@ Edges: two saves at once cannot happen (busy), except after a switch and back; e
 Left alone, standing on the planning note of 14:48 and the plan's 'same limit as YGCASV': that silence, and that a repo switch clears a line with Open again.
 Checked by reading: Open again while busy, with another file open, after a switch and back, text typed after Save was pressed, the changed-on-disk flag on reopen. No text lost in these.
 - **2026-12-22 15:31 · Kinan** — Accepted limit, for the person at signoff: a lane file save that is refused while another repository is shown is told nowhere and its text is gone, and switching the repository clears a line that still offers 'Open again'. Same limit as YGCASV; switching with an open editor drops its text on master too. Not fixed here.
+- **2026-12-22 15:32 · Kinan** — Correction to the note before: not master (the web lane editor does not exist there) but bd43c45c, the base of this branch, already closes an open editor and drops its text on a repository switch (LaneEditor.svelte:42 there).
