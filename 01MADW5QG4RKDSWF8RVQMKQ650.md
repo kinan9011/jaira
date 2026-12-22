@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T12:20:58Z
+updated-at: 2026-12-22T12:41:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:10Z
@@ -110,3 +110,4 @@ The ref named after the file name's fragment is real on 6517b0ef and filed as it
 - **2026-12-22 11:58 · Kinan** — bughunt: done at 9c041827 - 2 findings (0 change, 2 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/release/notes/MKQ650.md
 - **2026-12-22 12:06 · Kinan** — testing: note: pre-existing: 'note' and 'delete' of one ticket in parallel in one clone: delete exits 0 and often says 'was not taken off the board ... it stays with their change'. On this head the delete can stay queued and the next typed 'fetch' or write removes the ticket after all, so the line is then wrong (base 6517b0ef prints the same line while the ref is already gone, and there a surviving ref is never deleted: 18 of 60 runs, silent).
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
