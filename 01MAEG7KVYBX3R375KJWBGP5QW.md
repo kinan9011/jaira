@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:10:17Z
+updated-at: 2026-12-22T15:10:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:09Z
@@ -79,3 +79,10 @@ Setting CheckRedirect switches off Go's own limit of ten, so it is written out.
 Edges that do not apply: file paths, CRLF, two writers. Not in scope: an invalid HTTP_PROXY value, which Go prints itself.
 - **2026-12-22 14:56 · Kinan** — Past the plan: CleanError also keeps the redirect-limit text (errTooMany) - with a relative Location the url.Error URL is the bare path, shown as hidden. The market's 'HTTP <status>' line uses ShownAddress already here (DoD 4); NWV399 only needs tests for it.
 - **2026-12-22 15:07 · Kinan** — critique at 5963c6c7: no finding. Every request of both clients goes through NewHTTPClient, download_url through CheckStep; loopback rule and ten-redirect limit unchanged. Probe: 18 user-info forms x 3 hosts x 5 schemes through redirect, download_url, redirect after download_url, override and errors, no secret in any text. Left alone: an invalid HTTP_PROXY value (note 14:48).
+- **2026-12-22 15:10 · Kinan** — optimize at 5963c6c7: one finding, sent back because it adds a check to Fetch and so changes behaviour.
+core/market/market.go:181-196, func download: delete it. Line 165 calls c.fetch(ctx, it.DownloadURL) again.
+Its check moves into func fetch (line 213), directly after the error check of NewRequestWithContext: parse apiBase() (error through selfupdate.CleanError), then 'if err := selfupdate.CheckStep(from, req.URL); err != nil { return nil, err }'. req.URL is the parsed address, so the second url.Parse goes.
+The parameter 'url' of fetch hides the package net/url: rename it to address, line 229 too. Move the reason of the download comment (a listed address is no redirect, CheckRedirect never sees it) onto fetch.
+Why: Fetch (line 203) calls c.fetch with an address nobody checked there; it relies on List. With the check in fetch no request of this client can skip it. The catalogue address itself passes, OverrideOf only returns trusted ones.
+Add one test: New().Fetch with Entry URL http://us3r:s3cr@mirror.invalid/x.md is refused and shows no secret.
+Tried in a copy of 5963c6c7 with golang:1.27: vet, core/market, core/selfupdate and the market, override and self upgrade tests of internal/cli are green, and that test passes.
