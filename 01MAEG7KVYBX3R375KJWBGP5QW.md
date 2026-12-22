@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:32:29Z
+updated-at: 2026-12-22T16:32:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1146149
 claimed-at: 2026-12-22T16:32:23Z
@@ -132,3 +132,4 @@ Left alone, older than this commit: when the misread host itself answers https w
 - **2026-12-22 16:16 · Kinan** — bughunt: done at 0794b3cd - 1 finding (1 change, not a blocker), noted on BGP5QW, 2 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/BGP5QW.md core/selfupdate/address.go core/selfupdate/address_test.go core/selfupdate/selfupdate.go
 - **2026-12-22 16:25 · Kinan** — hunt report: 0 findings | seam diff 0794b3cd..b2cd356e only: core/edit set.go and checklist.go (setReady against this branch's core/ticket and core/gate), core/edit/tags.go, core/milestone/write.go, core/web web.go and config.go, internal/cli web_write.go, web_config.go, web_config_test.go; no module read whole; merge had no conflicts, merged code adds no new call into core/lane, core/market or core/selfupdate; go vet clean, focused tests of ticket, lane, market, selfupdate, edit, gate, milestone, web and internal/cli TestWeb* pass; scratch probe of 15 odd bodies through edit.SetBody: answered, stored and re-read ready agree | not checked: the umbrella's own code (hunted on its branch), web UI and e2e, full suite, -race
 - **2026-12-22 16:26 · Kinan** — bughunt: done at b2cd356e - 0 findings, 0 modules read whole, follow-up hunt of the merge seam since 0794b3cd; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/BGP5QW.md core/selfupdate/address.go core/selfupdate/address_test.go core/selfupdate/selfupdate.go
+- **2026-12-22 16:32 · Kinan** — review: done at b2cd356e
