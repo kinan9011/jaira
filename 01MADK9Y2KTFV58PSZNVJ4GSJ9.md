@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T11:54:03Z
+updated-at: 2026-12-22T11:57:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3148863
 claimed-at: 2026-12-22T11:54:03Z
@@ -140,3 +140,4 @@ Holds: other updated-by, unreadable history, unreadable ref, changed and removed
 - **2026-12-22 11:32 · Kinan** — Round 3: CheckFresh takes existence and content from one rev-parse (ReadAt of that commit), so a fetch in between can only lead to a refused push; the second, later look for builtOn stays. TestARefArrivingDuringAWriteIsNotOverwritten red on 0d825d58.
 - **2026-12-22 11:42 · Kinan** — critique round 3 of abdde155 (read at aded576a): no findings, the blocker is closed for the whole write and not only at the one spot. Test: each git call of one write to a hand-edited file was held in turn, and meanwhile the ref arrived, moved in the same second, moved a second later, had the waiting write sent, had it sent and a teammate's change on top, or was removed. 57 cases: the teammate's text is always on the remote, the own text too unless it is held or refused as stale, a removed ref never comes back. The same sweep on 0d825d58 is red at exactly one place, the known one.
 Other places that ask for the ref twice, let stand: Record reads the commit before the content, so a move in between leaves an older lease and a refused push, never an overwrite; the merge of a refused write takes content and lease from one read; the view that merges file and ref reads the parent separately, which only affects what is shown. The probe is ~/.cache/jaira-go/crit.x8sd/r3/core/refsync/zz_sweep_test.go.
+- **2026-12-22 11:57 · Kinan** — bughunt: change: blocker: core/gitref/gitref.go:581 (with core/outbox/outbox.go:231 and core/refsync/refsync.go:228) - class: a delete inherits the queued write's 'no-base' lease, which never matches and has no merge path, so it can never be sent; example: offline, a ticket file whose stamp matches no state of its ref (updated-by edited by hand, or a file from a teammate's unpushed state), then 'jaira note', then 'jaira delete <id> --force' (exit 0, 'is gone'); back online the send says 'was not taken off the board: someone else wrote it first' although nobody wrote it, drops the entry, and the ticket is back on every board without the offline note. Confirmed by running the CLI in a scratch clone with an unreachable remote URL, then 'jaira fetch'. The same steps on the build before 0f328a2e delete the ref. Without the hand edit the delete works on both.
