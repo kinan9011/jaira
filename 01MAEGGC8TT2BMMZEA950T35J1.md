@@ -22,7 +22,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:29:58Z
+updated-at: 2026-12-22T15:30:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-2797326
 claimed-at: 2026-12-22T15:29:55Z
@@ -72,3 +72,8 @@ noteStart and not noteHead: Notes() splits with noteStart, so a hand-written dat
 The line is matched untrimmed: an indented dated line is no note for Notes() either.
 No change in internal/tui: view.go gets both through StripChecklistSections.
 Seen and left alone, older: SetItemProof looks only at the line right below the item, the parser takes the last proof line. With text between item and proof, jaira dod --proof writes a line that the older one below it then hides.
+- **2026-12-22 15:30 · Kinan** — critique and optimize, commit 3750204e: no finding. Both places use the existing noteStart on the untrimmed line, as Notes() does; no non-test change in internal/cli/web_*.go.
+Judged together with the 6XEGVB round-1 patch (/tmp/claude-1000/s/979885652024/scratchpad/6XEGVB-round1.patch): it applies on 3750204e, and both hold together: core/ticket green, 33 focused cli and 39 focused tui tests green (the once-each web panel test included).
+60000 generated bodies with that patch: every proof shows exactly once, on its item or as text.
+Seen, older, let stand: with a blank line or text between item and proof, jaira dod --proof writes a line that the older one below hides (planner's note).
+The condition heading-or-noteStart stands twice (schema.go:618, bodyview.go:78); let stand, one short line each.
