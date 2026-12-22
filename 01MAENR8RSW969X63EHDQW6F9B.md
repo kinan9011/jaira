@@ -22,7 +22,7 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T10:46:30Z
-updated-at: 2026-12-22T14:44:22Z
+updated-at: 2026-12-22T14:44:24Z
 updated-by: Kinan
 ---
 
@@ -32,6 +32,7 @@ updated-by: Kinan
 
 - [ ] Two-clone test: hand edit with a changed updated-at, one with a removed updated-at and one with another updated-by, ref deleted on the remote, then a set: the ref stays deleted and the write is reported as not sent
 - [ ] A ticket that never had a ref is still sent
+- [ ] Every write to a ticket taken off the remote is refused, however often it is tried, with a message naming the command that brings the ticket back; only that explicit restore does; the 10 rows skipped for this in the J4GSJ9 pair table run and pass (decision Kinan 2026-12-22)
 
 ## Options
 
