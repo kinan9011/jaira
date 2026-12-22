@@ -17,7 +17,7 @@ related: []
 follows: 01MAD5QEH5FJ8TPSK7X9KPGDZK
 commits: []
 created-at: 2026-12-22T10:00:27Z
-updated-at: 2026-12-22T14:51:21Z
+updated-at: 2026-12-22T14:51:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:43Z
@@ -52,3 +52,6 @@ claimed-at: 2026-12-22T14:42:43Z
 ## Progress
 - **2026-12-22 14:42 · Kinan** — parent session: Orca terminal term_e8a5dee8-1982-4ab6-8927-6afdda1e8b50 (teamlead), reached with orca orchestration send
 - **2026-12-22 14:49 · Kinan** — teamlead 2026-12-22: scope frozen. No change in internal/tui (a test there broken by a shared function may be adapted); a ticket that needs one stops with a question to the teamlead. Defects older than this branch: file only data loss or a security fault. Any other: one line in the review notes.
+- **2026-12-22 14:51 · Kinan** — What is worse than the wrong lanes: when no neighbour folder matches, ProjectLanesActive finds nothing and Load sets the board up anew on every start, over the lanes already there. The second item of the added definition of done covers that.
+An empty home folder path made Installable search the current folder; with ReadDir it finds nothing.
+The same fault outside core/lane, not touched here: core/session/session.go:45 and internal/cli/web_board.go:317 (session files), core/selfupdate/replace_windows.go:50 (left-over .old files beside the binary), core/release/cut.go:31 (release notes, only run by the release workflow).
