@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T08:13:38Z
+updated-at: 2026-12-22T08:13:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-832528
 claimed-at: 2026-12-22T08:08:18Z
@@ -46,7 +46,7 @@ back-count: 1
 - [x] Prose lines inside Plan, Definition of Done and After done show in the web panel beside their items
   proof: TestStripChecklistSectionsKeepsProse; TestWebPanelKeepsTypedProse
 - [x] Notes and checklist items still show once each; a Go test covers each case; the terminal detail view is checked for the same loss
-  proof: TestWebPanelKeepsTypedProse (notes and items once); TestDetailKeepsChecklistProse (terminal detail view)
+  proof: TestWebPanelKeepsTypedProse (notes and items once); TestDetailKeepsChecklistProse; TestDetailProseUnderLongLabelFits (widths 60, 80, 100)
 - [x] A fresh ticket's panel shows no template placeholder, no empty section and no bare heading, also with CRLF line endings and after steps were added under the placeholder
   proof: TestStripChecklistSectionsKeepsProse (fresh, fresh CRLF, placeholder above items, empty sections, section names in any case/dash/underscore); TestStripNotesKeepsProse (empty section, CRLF); TestWebPanelKeepsTypedProse (fresh ticket)
 - [x] Acceptance rule: showing a stray line is better than losing body text; only parsed items, their shown proof, notes and the exact template line are left out
