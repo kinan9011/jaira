@@ -24,7 +24,7 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:35:17Z
-updated-at: 2026-12-22T16:16:58Z
+updated-at: 2026-12-22T16:26:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-156634
 claimed-at: 2026-12-22T16:14:25Z
@@ -162,3 +162,4 @@ limit: two stray fence signs below Definition of Done count the Plan and Options
 - **2026-12-22 16:16 · Kinan** — limit: bughunt: core/ticket/checklist.go:341 (sectionHeadingLine) - class: with no Plan or Definition of Done items yet, AddItem inserts under the first '#' line that only names the section, wherever it stands; example: a progress note line '#79 blocks the plan', or a fenced shell comment '# plan the rollout', gets the new plan step inserted inside the note / code block instead of a new '## Plan'. Not new to the ticket: 265ff936 did the same; a14313e1 brought it back after 70c52da2. ran: AddItem(body, SectionPlan, ...) in a scratch copy
 - **2026-12-22 16:16 · Kinan** — hunt report: 2 findings (1 change blocker, 1 limit), noted on 6XEGVB | read as diff since 70c52da2: core/ticket, core/gate; read whole: core/gate/plan_test.go core/ticket/afterdone_test.go | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
 - **2026-12-22 16:16 · Kinan** — bughunt: done at 0794b3cd - 2 findings (1 change blocker, 1 limit), noted on 6XEGVB, 2 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/gate/plan_test.go core/release/notes/6XEGVB.md core/ticket/afterdone_test.go core/ticket/body.go core/ticket/bodyview.go core/ticket/bodyview_test.go core/ticket/checklist.go core/ticket/schema.go core/ticket/sections.go core/ticket/sections_test.go internal/tui/checklist_test.go
+- **2026-12-22 16:26 · Kinan** — hunt report: 0 findings | seam diff 0794b3cd..b2cd356e only: core/edit set.go and checklist.go (setReady against this branch's core/ticket and core/gate), core/edit/tags.go, core/milestone/write.go, core/web web.go and config.go, internal/cli web_write.go, web_config.go, web_config_test.go; no module read whole; merge had no conflicts, merged code adds no new call into core/lane, core/market or core/selfupdate; go vet clean, focused tests of ticket, lane, market, selfupdate, edit, gate, milestone, web and internal/cli TestWeb* pass; scratch probe of 15 odd bodies through edit.SetBody: answered, stored and re-read ready agree | not checked: the umbrella's own code (hunted on its branch), web UI and e2e, full suite, -race
