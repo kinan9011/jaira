@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T16:37:54Z
-updated-at: 2026-12-22T17:43:24Z
+updated-at: 2026-12-22T17:43:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-1303572
 claimed-at: 2026-12-22T16:58:44Z
@@ -54,7 +54,7 @@ review-gaps: |-
   Checked: npm test 495/0. Browser tests not run in this lane.
   The bare remote plus a server of its own is set up inline at e2e/move.e2e.ts:324 and again at :986. Two places, a few lines each: a helper is not worth it before a third.
 test-verdict: "pass at 6dc44dbb: go vet ok; go test -race 42 pkgs ok, 0 cached; npm 495/0; random 400000 177/0; e2e Chromium 144/0 (rerun alone; first run 143/1 on an untouched multi-select test under load), Firefox 144/0; dist equal; teammate reject after fetch and after pull in both browsers: off the board, Discard, next ticket saves, rejected ticket and ref unchanged; DoD 1-7 hold"
-hunt-verdict: "fail: bughunt done at e905a300, 1 change (blocker: rejection judged by folder only, reproduced), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 6dc44dbb, 0 change, 0 pre-existing"
 ---
 
 # Web: the new-ticket form cannot be dropped after a conflict on a deleted ticket
