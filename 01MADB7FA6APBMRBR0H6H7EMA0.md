@@ -20,7 +20,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:23:20Z
-updated-at: 2026-12-22T09:31:57Z
+updated-at: 2026-12-22T09:31:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-2324415
 claimed-at: 2026-12-22T09:05:07Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-22T09:05:07Z
   proof: followup_retry_test.go failedSave presses esc and lands in the editor with the typed goal
 - [x] the message after a failed second write names the ticket that already exists and says that its last changes are not written yet
   proof: failedSave checks the message for the handle and 'not written'; followup.go saveFollowUp
-- [ ] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
+- [x] the retry writes only fields the draft changed or whose write is in doubt: a change somebody else made to another field of the new ticket survives; test
+  proof: TestFollowUpRetryKeepsAnotherWritersField
 - [ ] a field emptied again before the retry is empty on the ticket, also when the failed write had in fact reached the file; test
 - [ ] acceptance rule: when both sides changed the same field, the text the person just saved wins, as in the normal field editor
 
