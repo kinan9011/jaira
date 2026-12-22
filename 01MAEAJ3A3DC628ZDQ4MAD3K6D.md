@@ -1,7 +1,7 @@
 ---
 id: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 title: "Web Settings page: a refused choice stays selected although it was not saved"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,14 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
-commits: []
+commits:
+  - 60f1f1e1a7be37f2de89558ca05241ca7d7cb3dd
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T07:30:54Z
-updated-at: 2026-12-22T14:25:35Z
+updated-at: 2026-12-22T14:25:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:58Z
