@@ -1,7 +1,7 @@
 ---
 id: 01MAEG7KVYBX3R375KJWBGP5QW
 title: Self upgrade follows a redirect from https to plain http
-status: optimize
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T15:10:19Z
+updated-at: 2026-12-22T15:10:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-1298829
 claimed-at: 2026-12-22T15:10:09Z
@@ -29,6 +29,10 @@ outcome-why: "net/http follows a redirect from https to plain http, and its erro
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
 review-summary: "none. Smaller, no send-back: core/market/market.go Fetch calls c.fetch and relies on List having checked the entry's URL, c.download would make it hold on its own; 'lanes market adopt' drops List's warnings (older), so a lane refused for a plain http download_url reads as 'no lane'; scripts/install.sh uses curl -L without --proto-redir, GitHub only, outside this ticket."
 review-gaps: "1 finding, sent back: core/market/market.go:181-196 download goes, its CheckStep moves into fetch (line 213), so Fetch (line 203) is checked too; 21 lines out, 13 in. Left: the two fetch functions of core/market and core/selfupdate (headers, size limit and status text differ, older than this ticket); no dead code."
+round: 2
+back-from: optimize
+back-by: lane
+back-count: 1
 ---
 
 # Self upgrade follows a redirect from https to plain http
