@@ -17,7 +17,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:00:11Z
-updated-at: 2026-12-22T16:16:47Z
+updated-at: 2026-12-22T16:16:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3956733
 claimed-at: 2026-12-22T15:52:43Z
@@ -94,3 +94,4 @@ Why the value is not shown: the variable name is enough to find it, and an addre
 - **2026-12-22 15:44 · Kinan** — bughunt: done at 70c52da2 - 1 finding (0 change, 1 pre-existing) in 3 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/635M0M.md core/selfupdate/override_test.go core/selfupdate/selfupdate.go docs/COMMANDS.md internal/cli/market.go internal/cli/override_warning_test.go internal/cli/self.go
 - **2026-12-22 15:53 · Kinan** — review: done at 70c52da2
 - **2026-12-22 16:16 · Kinan** — hunt report: 0 findings | read as diff since 70c52da2: core/market; read whole: none | only ran a scratch fuzz and AddItem repro in core/ticket; no suite, no -race
+- **2026-12-22 16:16 · Kinan** — bughunt: done at 0794b3cd - 0 findings, 2 modules, follow-up hunt since 70c52da2; concurrency, error paths, input, permissions checked; files: core/market/market.go core/market/market_test.go core/release/notes/635M0M.md core/selfupdate/override_test.go core/selfupdate/selfupdate.go docs/COMMANDS.md internal/cli/market.go internal/cli/override_warning_test.go internal/cli/self.go
