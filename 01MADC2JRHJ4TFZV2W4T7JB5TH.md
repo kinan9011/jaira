@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AB4MYB8N2TQ1GMJ8BKBNK
 commits: []
 created-at: 2026-12-21T22:38:08Z
-updated-at: 2026-12-22T09:25:17Z
+updated-at: 2026-12-22T14:24:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-941437
 claimed-at: 2026-12-22T08:12:41Z
@@ -115,3 +115,4 @@ Not run here: tests, build and e2e, that is testing's part.
 - **2026-12-22 09:13 · Kinan** — bughunt: done at e11249cf - 0 findings (0 change, 0 pre-existing) in 12 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/7JB5TH.md core/web/ui/dist/assets/index-2YDn6Sm-.js core/web/ui/dist/assets/index-71dv6kiU.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/features/edit-settings/index.ts core/web/ui/src/features/edit-settings/model/settings.test.ts core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/pages/settings/ui/SettingsPage.svelte core/web/ui/src/shared/lib/shown.test.ts core/web/ui/src/shared/lib/shown.ts
 - **2026-12-22 09:23 · Kinan** — testing: gates at e11249cf: npm test 468/468, build with no dist diff, go build/vet and go test ./... -race rc=0 (42 packages), e2e 77/77 on Chromium and Firefox with a fresh binary; check-ticket-commits red on 6e724f62 only (known); bughunt done at e11249cf, 0 findings.
 - **2026-12-22 09:25 · Kinan** — report: web roadmap drops late answers after a repo switch and closes dialog, drawer and notice; uses shown.ts from CF12T1 | signoff, gates and hunt at e11249cf, context 184k of 1000k, cache warm 60 min | open: nothing; follow-up YGCASV
+- **2026-12-22 14:24 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word
