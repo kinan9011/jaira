@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:50:38Z
+updated-at: 2026-12-22T09:50:40Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-226508
@@ -84,3 +84,8 @@ Edges: a symlink is only unlinked, not followed. Named boards (.jaira/boards) ar
 - **2026-12-22 09:23 · Kinan** — Checked: a second file or an order write failing halfway leaves at worst the file gone and the order line kept, which Load ignores; unreadable files hold no lane, as in Load; two writers unchanged from before. Full go test -race (item 3) is ticked only after the run over the head.
 - **2026-12-22 09:48 · Kinan** — critique: nothing to change in this diff. Left open: when two files hold the lane, the web board's remove answers with status 500 instead of 409, because RemoveLane in internal/cli/web_config.go:305 knows only the refusal for a lane that holds tickets. The text naming both files is still sent. That file is off limits on this branch, so it is reported and not sent back.
 - **2026-12-22 09:50 · Kinan** — Decision by the teamlead, 2026-12-22: internal/cli/web_config.go may be changed for this ticket. When two files hold the lane, the web lane editor must answer 409 with the text that names the files, not 500: RemoveLane also checks errors.Is(err, lane.ErrManyLaneFiles). One test.
+- **2026-12-22 09:50 · Kinan** — optimize: sent back. 1. Open item: the web lane editor must answer 409 with both files named when two files hold the lane. In internal/cli/web_config.go, RemoveLane, add errors.Is(err, lane.ErrManyLaneFiles) to the condition that already wraps web.ErrConflict, not a second block. One test.
+2. core/lane/remove_test.go: delete hasID. Every case in the table holds a human lane, so its check is always true; test only that human is still on the board.
+3. core/lane/remove_test.go: delete writeFile and use writeLane from lane_test.go in the same package; it also creates the lane directory. Write the order file with SaveOrder or writeLane.
+4. core/lane/order.go, comment on Remove: re-wrap the line that grew too long.
+Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see.
