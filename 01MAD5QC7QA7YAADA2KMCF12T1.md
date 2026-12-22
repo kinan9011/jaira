@@ -21,7 +21,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:10Z
-updated-at: 2026-12-22T07:38:53Z
+updated-at: 2026-12-22T07:38:55Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-3771844
@@ -39,7 +39,8 @@ claimed-at: 2026-12-22T07:25:42Z
 - [x] saving one row keeps unsaved values of other rows (logbook days, default-board ticks); test
   proof: tests 'unsaved default-board ticks lie over every answer', 'a board save lets go of what it sent'; e2e 'a save, landed or refused, keeps typed days and unsaved ticks' (Chromium, Firefox)
 - [ ] npm test and go test ./... -race green; dist rebuilt from source; release note line in core/release/notes/<ID>.md
-- [ ] switching repo empties the page at once: no row, typed value, tick, error or 'Saved' of the previous repo is shown while the new one loads; test
+- [x] switching repo empties the page at once: no row, typed value, tick, error or 'Saved' of the previous repo is shown while the new one loads; test
+  proof: e2e 'a settings answer of a repo left behind is dropped, and the switch empties the page' (core/web/ui/e2e/move.e2e.ts), Chromium and Firefox; red on the old page
 - [ ] a refused save resets nothing the person typed or ticked, in its own row or another; test
 
 ## Options
