@@ -20,7 +20,7 @@ related: []
 follows: 01MA7ACNACBM7N415J29095710
 commits: []
 created-at: 2026-12-21T20:47:12Z
-updated-at: 2026-12-22T09:54:29Z
+updated-at: 2026-12-22T09:58:06Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-288929
@@ -89,3 +89,4 @@ Edges: a symlink is only unlinked, not followed. Named boards (.jaira/boards) ar
 3. core/lane/remove_test.go: delete writeFile and use writeLane from lane_test.go in the same package; it also creates the lane directory. Write the order file with SaveOrder or writeLane.
 4. core/lane/order.go, comment on Remove: re-wrap the line that grew too long.
 Left alone: laneFiles reads lane files in a loop like readLaneDir, but readLaneDir drops the second file with the same id, which is the one Remove has to see.
+- **2026-12-22 09:58 · Kinan** — bughunt: change: blocker: core/lane/order.go:383 - Removing a lane can delete the lane file of a different project and leave its own file in place. The folder path is used as a search pattern, so characters like [ ] * ? in a folder name change which folder is searched. Example: projects in folders x1 and x[1] side by side; 'jaira lanes remove blocked' inside x[1] deletes x1/.jaira/lanes/blocked.md and reports success. Before this branch the file was addressed by its exact path. It needs two folders with such names, so it is rare. Ran it with the built binary in a fresh temporary folder: exit 0, x1 lost blocked.md, x[1] kept it. The same pattern search is older at core/lane/lane.go:570 and :751, where it makes x[1] show the lanes of x1.
