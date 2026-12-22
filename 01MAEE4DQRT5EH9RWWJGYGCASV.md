@@ -20,7 +20,7 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T14:17:34Z
+updated-at: 2026-12-22T14:17:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
@@ -33,8 +33,8 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
-  none to cut (read at ab54c23f). Considered and left: dialogWrite replaces three copies of the same turn check; refused beside notice and the not-queued lines, because each ends differently.
-  Round at ebb050a7: none worth a round. Considered and left: the send counter asked, still needed when the same change is sent twice and the older refusal comes late, and its repository in the key, since two checkouts can hold the same IDs; the test of Remove sent again after a rename, which still proves the key by ID; of the two rename tests either would prove the rule, the goal-only one is the case the bughunt found; heldWrites beside holdBack in move.e2e.ts, which releases all requests at once instead of one by one.
+  note: edge: the lines live in the page, so going from the roadmap to the board or Settings loses them, and a refusal that arrives while the person is there is told nowhere, although the same repository is still shown. The planning note accepts the late case; definition of done 3 names only dismiss, sending again and another repository as ends. Fix: keep them in a store per repository, as the not-queued warnings of 63W0N2 are (core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte refused, dialogWrite()). By reading, not run
+  note: limit: after a refused change and a corrected one that lands, the first line stays until it is dismissed; that is the rule of the note of 13:42
 test-verdict: "pass: ebb050a7, own clone: go vet ok, go test -race core/web and internal/cli ok, npm test 477/477, build leaves dist unchanged, e2e 123/123 Chromium and Firefox. By hand in both browsers with real server refusals: a refused rename stays through an edit with another name and an edit of only the goal; the same change sent again ends its own line only; a refused connect stays through a connect at another place and ends when sent again; Dismiss removes a line; two refused changes of one milestone stand as two lines; a repo switch clears them and a refusal arriving after the switch is not shown."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (2 found, fixed in 14c52ae4 and 8d110e52)"
 ---
