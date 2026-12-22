@@ -17,7 +17,7 @@ related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
 commits: []
 created-at: 2026-12-21T22:08:06Z
-updated-at: 2026-12-22T09:53:42Z
+updated-at: 2026-12-22T09:54:11Z
 assignee: Kinan
 updated-by: Kinan
 claimed-by: DZQ75T-379641
@@ -76,3 +76,4 @@ Edge left as it is: another process may add a reference between the check and th
 Nothing else to remove. Left alone: the command adds the --force hint by looking at the refusal's reason, because only the command has that flag.
 - **2026-12-22 09:53 · Kinan** — optimize finding not applied, on the teamlead's condition: origin/feat/tq4yrm (027e7524) still calls edit.ConfirmHandle in internal/tui/model.go:2273, so renaming it would break the build when the two branches meet unless that call goes. That branch did not change the call itself; it is the code from before this ticket. Rename it once no branch calls it.
 - **2026-12-22 09:53 · Kinan** — The rename of ConfirmHandle to confirmHandle is safe and is done now: feat/tq4yrm shows the old call in internal/tui/model.go only because it was cut from the same base. It does not change that file, so a merge keeps the removal made here.
+- **2026-12-22 09:54 · Kinan** — Rename applied after all, on the teamlead's correction: feat/tq4yrm does not change internal/tui/model.go, so its call to ConfirmHandle is only the code from before this ticket and goes away on merge.
