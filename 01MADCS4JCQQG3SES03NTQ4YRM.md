@@ -19,7 +19,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:50:27Z
-updated-at: 2026-12-22T07:30:04Z
+updated-at: 2026-12-22T07:30:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-3773596
 claimed-at: 2026-12-22T07:25:59Z
@@ -51,3 +51,11 @@ Run: a throwaway Go test in internal/cli (deleted), twoBoards + hubOver, a miles
 4. Same silence, 200 without push_error, on every roadmap write: create, PATCH, connect, colour, unplace (all through msDone, internal/cli/web_roadmap.go).
 5. A new milestone, which has no ref yet, is the one good case: publishUnsent queues it on the next fetch and grace gets it.
 WTHAEG changed what happens to a rejected push; this write never gets into the queue, so it does not help here.
+- **2026-12-22 07:30 · Kinan** — How to make the queue fail in the real test: create a DIRECTORY at the entry's own path, <outbox.At(s).Dir>/milestone-ids/<milestone ID>.json. The rename onto it fails at once, also as root, and outbox List skips directories, so the push itself stays silent as in real life. os.Remove repairs it. Do not use a directory at outbox/.lock (5 s wait per write, broken as stale after about 30 s) or chmod (no effect as root).
+Core of the throwaway test:
+  ada, grace := twoBoards(t); t.Setenv("JAIRA_USER", "ada"); b := hubOver(t, ada); id := b.create("One")
+  runAndSend(t, ada, "milestone", "create", "round")
+  s, _ := ticket.At(ada); entry := filepath.Join(outbox.At(s).Dir, "milestone-ids", mid+".json"); os.MkdirAll(entry, 0o755)
+  b.call("POST", "/"+id+"/milestones", {"add":["round"]})   // today: 200, no push_error, ticket in the file
+  os.Remove(entry); runAndSend(t, ada, "fetch", "--send-milestones-only")   // the ticket is gone from ada's file
+  the same POST again; runAndSend(t, grace, "fetch")   // now grace has it
