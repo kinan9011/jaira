@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:07:32Z
+updated-at: 2026-12-22T20:07:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-22T19:59:01Z
   proof: src/shared/lib/theme.test.ts 'the first-paint script of index.html picks the theme theme.ts picks'
 - [x] sw.js carries no listener the board does not need
   proof: core/web/ui/public/sw.js holds a comment only; TestStatic in core/web/web_test.go and e2e pass
-- [ ] core/web/ui/dist is what the sources build, and go test ./... and npm test pass
+- [x] core/web/ui/dist is what the sources build, and go test ./... and npm test pass
+  proof: npm run build leaves dist as committed; go test ./... 42 packages ok; npm test 496 pass; e2e 144 pass in Chromium and in Firefox
 
 ## Options
 
