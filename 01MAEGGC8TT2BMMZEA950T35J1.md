@@ -1,7 +1,7 @@
 ---
 id: 01MAEGGC8TT2BMMZEA950T35J1
 title: "A 'proof:' line inside a progress note replaces the proof of a checklist item above it"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,10 +22,13 @@ related: []
 follows: 01MADBY55XVA8Y9HAR2WG3FG8F
 commits: []
 created-at: 2026-12-22T09:14:49Z
-updated-at: 2026-12-22T15:21:56Z
+updated-at: 2026-12-22T15:21:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-199472
 claimed-at: 2026-12-22T14:42:32Z
+outcome-what: "A note's dated line ends the checklist item above it in checklistUnder and StripChecklistSections (core/ticket)."
+outcome-why: "A 'proof:' line inside a progress note was taken as the last item's proof, and the real proof vanished from the web panel."
+outcome-resolves: "The reported body parses with proof 'real' and both texts show once (TestProofInANoteIsNotTheItemsProof, TestWebPanelShowsAProofAndANotesProofOnce). Checked: CRLF, two notes, hand-written note shape; no concurrency, error-path or permission change."
 ---
 
 # A 'proof:' line inside a progress note replaces the proof of a checklist item above it
