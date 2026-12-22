@@ -21,7 +21,7 @@ related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
 commits: []
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T11:03:22Z
+updated-at: 2026-12-22T11:03:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2994734
 claimed-at: 2026-12-22T09:26:47Z
@@ -76,3 +76,4 @@ Checked in a scratch copy of 6517b0ef: the store, FileLane, edit.Logbook and Pul
 The waits in the tests are upper limits: a slow machine can hide the old fault, it cannot fail the fixed code.
 Other branches: feat/2x6dmr changes only the text of the 'referenced' refusal in edit.Delete, a few lines above. internal/cli/web_card_test.go (feat/tq4yrm) needs ', nil' in two Store.Logbook calls.
 - **2026-12-22 09:42 · Kinan** — Decision (dispatcher): the lock around the stale-file refresh of 'jaira pull' stays in this ticket, because its goal (never both on the board and in the archive) is broken without it. Release, restore and placing on a ref stay in 83CTAD. Before building: take in origin/feat/web-board if feat/2x6dmr is in it.
+- **2026-12-22 11:03 · Kinan** — Built as planned. Decided: a writer that waits while a pull renames the file (title changed on the ref) also gets 'not found' (a raw ENOENT before); running it again works. A sweep still runs prepare (commit stamp) on a ticket that left the lane before it is refused the move, and a ticket gone meanwhile is reported as before. The refsync test must not receive from its channel twice: the first version hung on the unfixed code.
