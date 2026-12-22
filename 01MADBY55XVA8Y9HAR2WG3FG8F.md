@@ -21,7 +21,7 @@ related: []
 follows: 01MA7AC5ZATBSKW5YFWB7VBM68
 commits: []
 created-at: 2026-12-21T22:35:43Z
-updated-at: 2026-12-22T10:01:47Z
+updated-at: 2026-12-22T10:01:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-951767
 claimed-at: 2026-12-22T10:01:36Z
@@ -33,7 +33,7 @@ round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none: read 1ee98695 and 87684229, nothing to cut. HeadingText and isOneOf already replace the copies in ReadsAsStructure and StripChecklistSections; the parsers' own '#' scan stays, it reads '#Plan' as a heading on purpose"
+review-gaps: "note: limit: criterion 6 (seen by a person) was struck out in favour of a rendering test and no person has looked yet; step 5 of the check covers it"
 test-verdict: "pass: 87684229: same gates green; DoD 1-5 and 7 verified, 6 left as it stood for the person; '#79', '#42' between items, '### Plan B' and prose after an emptied section show once in the panel answer and in the terminal at 60/80/120; fresh and CRLF tickets show no empty section; unknown ticket 404 / exit 5; the change writes nothing"
 hunt-verdict: "pass: bughunt done at 87684229, 1 change finding, not a blocker (release note wording), 1 pre-existing filed as 6XEGVB"
 review-verdict: "accept: criteria 1 to 5 hold, no text is lost in the web panel; no blocker. Criterion 6 is struck, not seen"
