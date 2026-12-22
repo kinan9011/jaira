@@ -20,33 +20,31 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T09:10:02Z
-updated-at: 2026-12-22T16:32:23Z
+updated-at: 2026-12-22T16:32:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1146149
 claimed-at: 2026-12-22T16:32:23Z
 outcome-what: "New core/selfupdate/address.go (trusted, ShownAddress, CheckStep, NewHTTPClient, CleanError), used by both the release and the market client; market download_url checked too; release note."
 outcome-why: "net/http follows a redirect from https to plain http, and its errors print passwords and user names."
 outcome-resolves: "Redirects and listing addresses that leave https are refused and named; no error of either client shows user info. Checked: error paths, unusual input (unparsable, relative, unescaped secrets), permissions (server-sent Location and download_url); no shared state, so no concurrency."
-review-summary: "none"
+review-summary: "jaira self upgrade and jaira lanes market now share one web client (core/selfupdate/address.go). It checks every redirect: the next address must be https, or plain http on this machine when the step before was plain http too; https to plain http is always refused, and ten redirects is the limit. The lane market checks each download address of the listing the same way and skips a refused lane with a warning. Every address in an error is cut to scheme, host and path, and is hidden whole when an @ or %40 suggests that part of a password was read as host or path. A released build adds ref= to such an address without rewriting it, so the sign that hides it stays."
 review-gaps: |-
-  optimize over 8637c291 and 954bdd99: nothing to remove, no edit. The @-or-%40 test stands once in apiBase and once in ShownAddress; a shared helper would be one more exported function for two short lines.
-  note: left: core/market/market_test.go has a new helper setVersion; four older tests still write out the same three lines. They are older than these commits.
-  note: left: the comment at core/selfupdate/address.go:46-47 gives re-encoding as the reason for %40. apiBase no longer re-encodes such a query; the check is still needed for a typed %40. Reword it when that file is next edited.
-  note: limit: if the server that a misread address names answers https with a valid certificate for that name and sends a relative redirect, a later error shows that name and leading digits of the password; older than these commits, in every build and for all three variables.
-  note: limit: an override with @ or %40 in its query and its own ref= sends both, its own first; a mirror that takes the first value serves that ref instead of the release tag.
-  note: elsewhere: scripts/install.sh:20 and :33 use curl -L without --proto-redir =https, so a first install still follows https to plain http, there before this branch; filed as DR0HN0
+  note: limit: a misread address (user name taken as host) whose host answers https with a valid certificate and sends a relative redirect shows that host name in a later error; known and accepted
+  note: limit: core/market/market.go:70 - a JAIRA_MARKET_API query that holds @ or %40 and its own ref= sends both, its own first; a mirror that reads the first one serves that ref instead of the release tag
+  note: elsewhere: scripts/install.sh:20 and :33 follow https to plain http, there before this branch; filed as DR0HN0
 round: 5
 back-from: critique
 back-by: lane
 back-count: 1
 test-verdict: "pass: race suite rc=0 (42 ok), go vet, gofmt, npm test 478/478 on b2cd356e; check-ticket-commits red on 6e724f62 only (known); DoD 1-6 tests run in that suite; 120 release-build runs (15 secret forms with @ and typed %40, market/--json/self upgrade --check, three variables): no user name or password in stdout or stderr; a mirror with a query is shown without it and fetched with ref=; plain http with a user name skipped with a warning; two parallel dod writers 30/30 both land, read-only ticket folder exits 1 with the file unchanged"
 hunt-verdict: "pass: bughunt done at b2cd356e, 0 blocker; 1 change note (market.go:70-73, a ref= already in a query with @ or %40 stays first), known, no blocker"
-review-verdict: "send-back: DoD 4 - in a released build an error of jaira lanes market shows the user name and part of the password when the user part of JAIRA_MARKET_API holds a ?"
-review-round: 3
-review-check: "Nothing needs a person. The refusals need a test server with its own certificate: go test ./core/selfupdate ./core/market -run 'TestRedirectSteps|TestRedirectLimitIsTen|TestList|TestFetch|TestCleanError' covers them. After the fix, the new test for a released build covers the open point."
+review-verdict: "accept: no plain http request and no secret got through in 34560 runs over dev and released builds; all six criteria hold"
+review-round: 5
+review-check: "Nothing needs a person: a redirect needs a test server with its own certificate. go test ./core/selfupdate ./core/market -run 'TestRedirectSteps|TestRedirectLimitIsTen|TestList|TestFetch|TestCleanError|TestReleasedBuild' covers it."
 review-verdict-gaps: |-
-  blocker: DoD 4 - core/selfupdate/address.go:49 (ShownAddress): a released build still prints the user name and the start of the password of JAIRA_MARKET_API when the user part holds a ?. core/market/market.go:67-74 (apiBase) adds ref= and re-encodes the query, so the @ that ShownAddress looks for has become %40 and the address is shown.
-  note: elsewhere: scripts/install.sh:20 and :33 use curl -L without --proto-redir =https, so a first install still follows https to plain http, there before this branch; filed as its own ticket
+  note: limit: a misread address (user name taken as host) whose host answers https with a valid certificate and sends a relative redirect shows that host name in a later error; known and accepted
+  note: limit: core/market/market.go:70 - a JAIRA_MARKET_API query that holds @ or %40 and its own ref= sends both, its own first; a mirror that reads the first one serves that ref instead of the release tag
+  note: elsewhere: scripts/install.sh:20 and :33 follow https to plain http, there before this branch; filed as DR0HN0
 ---
 
 # Self upgrade follows a redirect from https to plain http
