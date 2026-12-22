@@ -23,11 +23,11 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T10:05:10Z
+updated-at: 2026-12-22T10:05:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
-question: ""
+question: "Same-second unfetched write is still dropped with the decided fraction rule. Let the merge compare recency by whole second (tie: the sender's value wins, as in 0.6.13)?"
 ---
 
 # A ticket write in the same second as a teammate's change can still overwrite it
