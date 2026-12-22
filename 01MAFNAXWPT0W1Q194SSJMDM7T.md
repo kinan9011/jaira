@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:07:30Z
+updated-at: 2026-12-22T20:07:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-22T19:59:01Z
   proof: old and new plist, task XML and unit parsed and compared for one spec with special characters, with and without environment and user: equal; not installed on a real macOS or Windows machine
 - [x] index.html picks the first-paint theme by the same rule as shared/lib/theme.ts, for a saved, an unknown, a missing and an unreadable choice
   proof: src/shared/lib/theme.test.ts 'the first-paint script of index.html picks the theme theme.ts picks'
-- [ ] sw.js carries no listener the board does not need
+- [x] sw.js carries no listener the board does not need
+  proof: core/web/ui/public/sw.js holds a comment only; TestStatic in core/web/web_test.go and e2e pass
 - [ ] core/web/ui/dist is what the sources build, and go test ./... and npm test pass
 
 ## Options
