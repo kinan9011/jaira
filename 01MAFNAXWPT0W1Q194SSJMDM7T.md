@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T19:58:28Z
-updated-at: 2026-12-22T20:07:23.001Z
+updated-at: 2026-12-22T20:07:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-3435294
 claimed-at: 2026-12-22T19:59:01Z
@@ -29,7 +29,8 @@ claimed-at: 2026-12-22T19:59:01Z
 
 ## Definition of Done
 
-- [ ] The plist and the task XML are built from Go data, not from an XML text template, and every existing test in core/service passes
+- [x] The plist and the task XML are built from Go data, not from an XML text template, and every existing test in core/service passes
+  proof: core/service/service.go putPlist, Plist, taskDef, TaskXML; go test ./core/service passes with service_test.go unchanged
 - [ ] The installed service behaves as before: same command, port, environment, restart rule and log path on each system
 - [ ] index.html picks the first-paint theme by the same rule as shared/lib/theme.ts, for a saved, an unknown, a missing and an unreadable choice
 - [ ] sw.js carries no listener the board does not need
