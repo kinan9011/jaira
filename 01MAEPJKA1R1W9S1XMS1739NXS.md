@@ -1,7 +1,7 @@
 ---
 id: 01MAEPJKA1R1W9S1XMS1739NXS
 title: "Web Settings: an old refusal stays beside Saved when a newer save of the same row goes through"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ3A3DC628ZDQ4MAD3K6D
 commits: []
 created-at: 2026-12-22T11:00:53Z
-updated-at: 2026-12-22T16:04:57Z
+updated-at: 2026-12-22T16:05:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:08Z
@@ -28,8 +28,8 @@ outcome-what: "Web Settings: saves are numbered per row and only an answer newer
 outcome-why: "A late refusal of an older save stayed under the row after the newest save had gone through, so nobody could tell whether the choice was saved."
 outcome-resolves: "DoD 1 and 3 by browser tests for the four answer orders and the typed-value case, all red without the change; DoD 2 after the full e2e run."
 review-summary: "Each save of a settings row gets a number, counted per repository and row. Only an answer newer than the last one already told may set the error under the row or the word Saved. So a late answer to an older save says nothing. A days value that the page itself refuses counts as an attempt too. One case is missed: an answer that arrives while another repository is shown is not counted."
-round: 2
-back-from: critique
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
