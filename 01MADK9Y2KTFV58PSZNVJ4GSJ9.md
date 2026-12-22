@@ -23,7 +23,7 @@ related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
 commits: []
 created-at: 2026-12-22T00:44:29Z
-updated-at: 2026-12-22T09:51:29Z
+updated-at: 2026-12-22T09:54:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-289469
 claimed-at: 2026-12-22T09:51:27Z
@@ -51,7 +51,7 @@ claimed-at: 2026-12-22T09:51:27Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [~] Failing test first, core/refsync/samestamp_test.go TestAnEqualStampNeverPutsAnOldFileOverTheRef: table hand edit / second worktree (worktreeOf, needs one git commit first) / unsent copy from another worktree, times teammate's updated-by same or 'grace', times fetched or not; the teammate's write goes through onRef with the stamp unchanged. Expect TEAM on the remote, own edit there too unless held. Today the fetched rows report 'sent' and TEAM is gone. Leave out the row unsent copy + same updated-by (known limit, see note).
+- [x] Failing test first, core/refsync/samestamp_test.go TestAnEqualStampNeverPutsAnOldFileOverTheRef: table hand edit / second worktree (worktreeOf, needs one git commit first) / unsent copy from another worktree, times teammate's updated-by same or 'grace', times fetched or not; the teammate's write goes through onRef with the stamp unchanged. Expect TEAM on the remote, own edit there too unless held. Today the fetched rows report 'sent' and TEAM is gone. Leave out the row unsent copy + same updated-by (known limit, see note).
 - [ ] Failing test, core/ticket (beside the Mutate tests) TestEveryWriteMovesUpdatedAtForward: three Mutates in one second have three rising stamps; a last stamp up to one hour ahead gives last+1s; more than one hour ahead, missing or unreadable gives now. Fails today: the three stamps are equal.
 - [ ] Guard tests in samestamp_test.go, green today and to stay green: plain hand edit, and a hand edit of a field that two sent writes set in the same second, are sent unmerged and unheld, fetched or not. The second one is held as soon as the lookup exists without the Touch change.
 - [ ] core/ticket/schema.go Touch: whole seconds; where now is not after the stamp the document holds and that is less than one hour ahead, write that stamp plus one second. All stamping writers pass through it (Mutate, Pull, Release, Reject). Leave the merge's own stamp in ticketmerge.go alone.
