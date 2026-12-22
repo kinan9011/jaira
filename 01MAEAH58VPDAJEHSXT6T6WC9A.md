@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T14:17:01Z
+updated-at: 2026-12-22T14:18:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -37,7 +37,7 @@ review-gaps: |-
   note: edge: in a bulk move not_queued can still name a ticket that a later move of the same request queued, while unqueued no longer does; core/web/write.go Recorded.add. Fix: build the text from unqueued
   note: limit: reloading the page forgets the warnings, as for milestones
   note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
-  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; new ticket
+  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; filed as R0FRJ0
 test-verdict: "pass: ebb050a7 changed test code only (internal/cli/web_late_test.go) and the reject test is stable: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised 200 of 200 under -race, internal/cli whole package ok. Since 14c52ae4 the only product change is YGCASV's roadmap page; at ebb050a7 npm test 477/477 and e2e 123/123 Chromium and Firefox. By hand at 14c52ae4 with a second clone the new message delivers note, title and tag, and a refused single move reports not_queued."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (1 found at 65265fbc, fixed in fd20f159), 1 pre-existing filed as 8YD0P2"
 review-verdict: "accept: all five definition-of-done items hold; every ticket write answers its record, restore records nothing; confirmed with a queue that really cannot be written; the gaps are rare and lose no data"
@@ -47,7 +47,7 @@ review-verdict-gaps: |-
   note: edge: in a bulk move not_queued can still name a ticket that a later move of the same request queued, while unqueued no longer does; core/web/write.go Recorded.add. Fix: build the text from unqueued
   note: limit: reloading the page forgets the warnings, as for milestones
   note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
-  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; new ticket
+  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; filed as R0FRJ0
 review-check: |-
   Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
   1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
