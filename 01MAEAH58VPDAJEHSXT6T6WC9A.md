@@ -20,7 +20,7 @@ related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
 commits: []
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T12:05:22Z
+updated-at: 2026-12-22T12:05:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-22T10:08:01Z
 
 - [x] A ticket write that is saved but not queued answers 200 with the ticket and push_error, for every write in internal/cli/web_write.go and for single and bulk moves; a Go test makes the queueing fail
   proof: internal/cli/web_late_test.go TestWebReportsATicketWriteThatCouldNotBeQueued; web_move_test.go TestWebBulkMoveReportsWhatCouldNotBeQueued
-- [ ] It is checked by a run whether the change reaches a second clone later, and the message says what to do if it does not
+- [x] It is checked by a run whether the change reaches a second clone later, and the message says what to do if it does not
+  proof: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised (edit, reject, archive, delete with two clones); the texts in internal/cli/web_late.go
 - [ ] A write of several steps finishes although a step could not be queued: archive and logbook move the file, reject writes the reason and files it, delete removes it, a full lane still files its oldest tickets; a Go test covers each
 - [ ] The page shows the warning beside the saved result in the ticket panel, the new-ticket form and the move dialog, and a second press cannot write twice: the text box is empty and the ticket holds one note; browser tests cover each place
 - [ ] on the head that holds feat/2x6dmr: a web create whose queueing fails answers 200 with not_queued and leaves one ticket; a create that fails late for another reason does not answer as a plain success; pressing the button again makes no second ticket; Go test
