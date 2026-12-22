@@ -20,14 +20,14 @@ related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
 commits: []
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:51:38Z
+updated-at: 2026-12-22T13:51:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
 outcome-what: "Refusals are keyed by action and milestone ID instead of the shown label."
 outcome-why: "After a rename the same change sent again had another key, so its old refusal stayed."
 outcome-resolves: "Browser test with a rename in between passes in Chromium and Firefox; full run 116/116 other tests in both, npm test 476/476."
-review-summary: "must fix: RoadmapPage.svelte pick() keys a refusal connect/<id> without the predecessor, so a refused connect after a is dropped when the same milestone is connected after c; put plus.after into the key and plus.where into the text, with a browser test"
+review-summary: "none"
 round: 4
 back-from: critique
 back-by: lane
