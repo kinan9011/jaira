@@ -20,7 +20,7 @@ related: []
 follows: 01MAEAJ11SE2RQ4AN06D0Z7V07
 commits: []
 created-at: 2026-12-22T13:02:26Z
-updated-at: 2026-12-22T16:03:45Z
+updated-at: 2026-12-22T16:03:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:41:54Z
@@ -28,7 +28,12 @@ outcome-what: "Lane editor: the server marks only the changed-on-disk 409 with s
 outcome-why: "Typed lane text was thrown away by a Reload offered for any 409, a closed file opened again, and refusals arriving with no form open were dropped."
 outcome-resolves: "DoD 1-5, each proven by browser tests in core/web/ui/e2e/move.e2e.ts and the Go test of the 409 answers. Checked: concurrency (newest send per key decides), error paths (every write refusal ends under the file, in msg or in a line), unusual input (moved id, taken id), permissions (no new input trusted)."
 review-summary: "The server now marks one kind of refused lane save, the file changed on disk, with stale: true. Only then does the lane editor offer 'Reload from disk'. Any other refusal shows its reason under the text and leaves the text alone. A file closed while its save is out stays closed. A refusal that arrives after Close, or after switching to another repository and back, stands as a red line on the page; for a file save the line has 'Open again', which brings back the typed text and the reason. The red-line code was taken out of the roadmap page into one shared file that both pages use; the roadmap behaves as before."
-review-gaps: "Nothing removed. Checked: refusals.svelte.ts replaces the roadmap's own code and has two users; move.svelte.ts and edit-ticket/store.svelte.ts keep other kinds of refusals (batch results, per button), no second copy; every method and every field is used. Remark, not worth a round: LaneEditor.svelte:7 imports HttpError from '@/shared/api/http', the other 19 imports use '@/shared/api'."
+review-gaps: |-
+  note: limit: a lane save or action refused while another repository is shown is told nowhere, also not on coming back, and the typed text is gone; the goal sentence promises more, the definition of done and the notes accept this
+  note: limit: switching the repository clears a red line that still offers Open again, and its text with it (LaneEditor.svelte, refusals.clear() in the repo effect)
+  note: elsewhere: LaneEditor.svelte act() and save() - a refusal answered after the Settings page was left is told nowhere, there before this change
+  note: elsewhere: LaneEditor.svelte act() and save() - a lane write that landed with a warning (message_error, such as a catalogue copy that failed) says nothing after a switch away and back, there before this change
+  note: elsewhere: internal/cli/web_config.go SaveLaneFile - the version check and the write are guarded per repository only, so two repositories saving the same per-user lane file within milliseconds can overwrite each other; by reading, not reproduced, there before this change
 test-verdict: "pass: gates at adf71c7e green: go test -race -p 2 ./... 42 packages ok RC=0; e2e 136/136 Chromium and 136/136 Firefox; npm test 478/478; go vet, gofmt, windows cross vet+build clean; dist unchanged after npm run build; DoD 1-5 verified (named browser and Go tests run green); HTTP on a scratch board: stale lane save 409 with stale true, id change, taken id and existing id 409 without it, file unchanged by refusals, 20 rounds of two same-version saves each gave one 200 and one 409 stale; proof line numbers stale (note)"
 hunt-verdict: "pass: bughunt done at adf71c7e, 1 change (edge, no blocker: a repo switch drops the 'Open again' line), 2 pre-existing (notes, one a millisecond window between two repos saving the same per-user lane file)"
 ---
