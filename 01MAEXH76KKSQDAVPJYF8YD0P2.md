@@ -21,7 +21,7 @@ related: []
 follows: 01MAEAH58VPDAJEHSXT6T6WC9A
 commits: []
 created-at: 2026-12-22T13:02:28Z
-updated-at: 2026-12-22T14:49:18Z
+updated-at: 2026-12-22T14:49:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-199544
 claimed-at: 2026-12-22T14:42:22Z
@@ -53,4 +53,15 @@ claimed-at: 2026-12-22T14:42:22Z
 - [ ] core/release/notes/8YD0P2.md, one line: when the web board says a ticket has its tags but a later step failed, do not add the tag a second time, fix what it names (usually .jaira/tags) and take the tag off and on; the API answers 200 with that text in not_queued where it was 500. Then go vet and go test ./... -race.
 
 ## Progress
+- **2026-12-22 14:49 · Kinan** — Planned. The later step of three of the four writes is the ready flag: core/edit writes the file, then writes it a second time for 'ready' (refreshReady, refreshOwn). If the second write fails, the page hears 'failed' although the text is saved, and pressing again adds the item twice.
+Chosen: put the flag into the first write. Then an error always means nothing was written, and pressing again is right. A warning would have been the other way; it keeps a step that can fail and needs a 'written' result from three functions.
+So definition of done 1 is met for add items, tick and patch by there being no later step; the tests make the second step fail and show it no longer exists.
+Tag keeps two files (.jaira/tags beside the ticket), so there the warning is right. Registering the tag first is no way out: a broken .jaira/tags would then stop tagging altogether.
+core/edit/file.go and core/ticket/store.go are not needed.
 
+Every other web write, read for this:
+- note, claim, release, archive, delete: one write, nothing after it.
+- reject, logbook: stamp first, then file away. A failed filing is an error, rightly; pressing again repeats nothing.
+- milestones of a ticket: the second file can fail after the first was written; add and remove twice change nothing.
+- restore: reads the ticket after moving it. Only a file that vanishes in between hits it. file.go, not ours.
+- all of them: core/web/write.go answers 500 when the ticket cannot be read back for the answer (readErr). That needs the ticket or the lanes to vanish between write and read; pressing again then fails too, so nothing is doubled. Left.
