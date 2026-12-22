@@ -26,7 +26,7 @@ follows: 01MAFNAXWPT0W1Q194SSJMDM7T
 commits:
   - a752f308beb88a26fdb5100a02a929138aec8fbc
 created-at: 2026-12-22T20:41:48Z
-updated-at: 2026-12-22T21:04:18Z
+updated-at: 2026-12-22T21:04:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-490521
 claimed-at: 2026-12-22T20:45:34Z
@@ -83,3 +83,4 @@ stop-after-fix: "true"
 - **2026-12-22 20:59 · Kinan** — Round 2: Vite's build.license skips code a build tool injects, because it has a virtual id and no package folder. The modulepreload polyfill was the only such code. It is switched off instead of listed: the page is one chunk with nothing to preload, and Vite's LICENSE.md is mostly texts of tools that do not ship. The generator now stops on any rendered virtual module; with the polyfill on again it exits 1.
 - **2026-12-22 21:01 · Kinan** — hunt report: 0 findings | read as a diff since a752f308: scripts/third-party-notices.mjs; no change since then: ci.yaml, .goreleaser.yaml, README.md, THIRD_PARTY_NOTICES, the release note, the design spec; new and read whole: core/web/ui/vite.config.ts, core/web/ui/dist/index.html; the bundle core/web/ui/dist/assets/index-Cvw6YtCX.js was checked by rebuilding it (byte-identical), not read line by line. Ran in a copy: --check exits 0; the guard refused the Vite polyfill, the Rolldown runtime (CommonJS and namespace imports) and the oxc helpers (older targets), and passed the real page | not checked: the CI job itself, which runs Node 22 (hunted with Node 26.13.1 and Go 1.27.5), and the page in a browser
 - **2026-12-22 21:01 · Kinan** — bughunt: done at b4a98536 - 0 findings (0 change, 0 pre-existing) in 4 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .goreleaser.yaml README.md THIRD_PARTY_NOTICES core/release/notes/JPXRD7.md core/web/ui/dist/assets/index-Cvw6YtCX.js core/web/ui/dist/index.html core/web/ui/vite.config.ts docs/superpowers/specs/2026-12-19-web-board-design.md scripts/third-party-notices.mjs
+- **2026-12-22 21:04 · Kinan** — decision (Kinan, 2026-12-22): the README does not name Kanzo; the credit was courtesy, not a duty. DoD 6 is superseded. The licence texts and the web board spec stay as they are. stop-after-fix is set because this round changes only README prose.
