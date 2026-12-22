@@ -20,7 +20,7 @@ related: []
 follows: 01MADB7FA6APBMRBR0H6H7EMA0
 commits: []
 created-at: 2026-12-22T09:10:04Z
-updated-at: 2026-12-22T10:47:19Z
+updated-at: 2026-12-22T10:47:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054855
 claimed-at: 2026-12-22T10:40:50Z
@@ -98,3 +98,4 @@ Checked and fine: the only callers of edit.Create are 'jaira create', the web an
 - **2026-12-22 10:45 · Kinan** — blockTags keeps its unread return value: it shares the table type with blockOutbox, whose path the sync test needs.
 - **2026-12-22 10:47 · Kinan** — bughunt: pre-existing: internal/tui/model.go:2272 - The two-pane follow-up view is not cleared when another key leaves the detail view. Class: every exit from the detail view that sets the board mode without clearing m.follow. Deleting with X is the confirmed example; reject (model.go:2352 and 2377) and accept (signoff.go:203) look the same by reading. Example: save a follow-up, delete it with X, open an unrelated ticket. It is drawn beside the old source ticket, and esc shows the old source instead of the board. Since this branch esc also moves the cursor there (followup.go:127). openDetail (model.go:1859) never resets the split. Blame: the exits are older than these tickets. Ran: a temporary test in internal/tui with the X key, the split stayed set and esc showed the old source.
 - **2026-12-22 10:47 · Kinan** — hunt report: 1 finding, 0 change, noted on XKW1VW | read as a diff since a5d131d8: core/edit/create.go, internal/tui/followup.go and their callers, internal/cli/latecreate_test.go, internal/tui/followup_retry_test.go | reject and accept leaving the split open were read, not run. When the source card is hidden from the board, m still acts on another card; that is VHPKBJ and was not repeated.
+- **2026-12-22 10:47 · Kinan** — bughunt: done at 84e39066 - 1 finding (0 change, 1 pre-existing), follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/create.go core/edit/latecreate_test.go core/release/notes/XKW1VW.md core/ticket/store.go internal/cli/latecreate_test.go internal/cli/sync.go internal/tui/followup.go internal/tui/followup_retry_test.go internal/tui/latecreate_test.go internal/tui/model.go internal/tui/signoff.go
