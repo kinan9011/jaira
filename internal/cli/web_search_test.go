@@ -51,15 +51,6 @@ func TestWebBoardFilterHidesAndKeepsEveryTicket(t *testing.T) {
 	if len(board.Marks) != 1 || board.Marks[0].Field != "title" || board.Marks[0].Text != "login" {
 		t.Errorf("marks = %v", board.Marks)
 	}
-	defaults := 0
-	for _, l := range board.Lanes {
-		if l.Default {
-			defaults++
-		}
-	}
-	if defaults != 1 {
-		t.Errorf("%d default lanes", defaults)
-	}
 }
 
 // Search finds a filed ticket by a word of its body, on the board's filter.
@@ -96,41 +87,6 @@ func TestWebSearchFindsFiledTickets(t *testing.T) {
 	hubGet(t, b.h, "/api/search?q="+url.QueryEscape("zebracrossing"), &res)
 	if len(res.Results) != 3 || res.Results[0].Repo == "" || len(res.Errors) != 0 {
 		t.Errorf("api = %+v", res)
-	}
-}
-
-// The page takes back a ticket it just made. Anything written since, or a
-// milestone naming it, keeps it.
-func TestWebDeleteWithAVersionKeepsWhatHoldsAnything(t *testing.T) {
-	b := newWriteBoard(t)
-	del := func(id, version string) int {
-		code, _ := b.call("DELETE", "/"+id, `{"confirm":`+quote(id[len(id)-6:])+`,"version":`+quote(version)+`}`)
-		return code
-	}
-	src := b.follows()
-	create := func() (string, string) {
-		got := b.want(200, "POST", "", `{`+src+`,"title":"draft"}`)
-		return got["id"].(string), got["version"].(string)
-	}
-
-	id, v := create()
-	if code := del(id, v); code != 200 {
-		t.Fatalf("an untouched ticket: %d", code)
-	}
-
-	touch := map[string]func(id string){
-		"a CLI note":        func(id string) { cliOK(t, b.dir, "note", id, "mine now") },
-		"a title edit":      func(id string) { b.want(200, "PATCH", "/"+id, `{"title":"renamed"}`) },
-		"a milestone":       func(id string) { cliOK(t, b.dir, "milestone", "create", "m-"+id[len(id)-6:], id) },
-		"a follow-up (CLI)": func(id string) { cliOK(t, b.dir, "create", "next", "--follows", id) },
-	}
-	for name, change := range touch {
-		id, v := create()
-		change(id)
-		if code := del(id, v); code != 409 {
-			t.Errorf("%s: %d, want 409", name, code)
-		}
-		b.want(200, "GET", "/"+id, "")
 	}
 }
 

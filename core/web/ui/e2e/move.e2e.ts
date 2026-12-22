@@ -1166,7 +1166,7 @@ test('typing in the panel fires no board key, and a move of that ticket keeps th
   assert.equal(show(id).status, 'backlog', 'the save keeps the move');
 });
 
-// With the filter, the title box and the key map beside the drag.
+// With the filter and the key map beside the drag.
 const filterBox = () => page.getByLabel('Filter tickets');
 const filtered = async (q: string, gone: string) => {
   await filterBox().fill(q);

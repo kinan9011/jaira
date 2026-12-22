@@ -124,8 +124,6 @@
     tags: { key: 'tag', own: keyOf('tags'), title: 'Tags' },
   } as const;
   const picker = $derived(dialog === 'people' || dialog === 'milestone' || dialog === 'tags' ? PICKERS[dialog] : null);
-  const filterBy = (next: { q?: string; me?: boolean }) => go(next);
-
   // A person creates epics, not tickets: the form sits on the Epics view.
   function newEpic() {
     if (!live.repo || repoInfo?.error) return;
@@ -138,8 +136,8 @@
       const box = document.getElementById('board-filter') as HTMLInputElement | null;
       box?.focus();
       box?.select();
-    } else if (name === 'needs-me') filterBy({ me: !route.me });
-    else if (name === 'clear') filterBy({ q: '' });
+    } else if (name === 'needs-me') go({ me: !route.me });
+    else if (name === 'clear') go({ q: '' });
     else dialog = name;
   }
   function openHit(h: Hit) {
@@ -188,8 +186,8 @@
       q={route.q}
       scope={live.repo}
       needsMe={route.me}
-      onquery={(q) => filterBy({ q })}
-      onneeds={() => filterBy({ me: !route.me })}
+      onquery={(q) => go({ q })}
+      onneeds={() => go({ me: !route.me })}
       onnew={newEpic}
       onpick={(which) => (dialog = which)}
       onsearch={() => (dialog = 'search')}
@@ -310,7 +308,7 @@
     own={picker.own}
     rows={rows(live.data, picker.key)}
     picked={splitTerm(route.q, picker.key).values}
-    onapply={(values) => { filterBy({ q: setTerm(route.q, picker.key, values) }); dialog = ''; }}
+    onapply={(values) => { go({ q: setTerm(route.q, picker.key, values) }); dialog = ''; }}
     onclose={() => (dialog = '')}
   />
 {:else if dialog === 'search'}

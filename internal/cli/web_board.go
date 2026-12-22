@@ -136,10 +136,8 @@ func (w *webSource) Board(name, q string) (*web.Board, error) {
 	if board == "" {
 		b.Board = lane.DefaultBoardName
 	}
-	def := set.Default()
 	for _, l := range set.Columns(statuses) {
 		wl := webLane(l)
-		wl.Default = def != nil && l.ID == def.ID
 		b.Lanes = append(b.Lanes, wl)
 		b.Tickets[l.ID] = []map[string]any{}
 	}

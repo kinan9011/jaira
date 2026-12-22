@@ -14,8 +14,6 @@ export interface BoardLane {
   requires_human_exit?: boolean;
   // A lane the board has no file for: shown after the others, read-only.
   unknown?: boolean;
-  // The lane a new ticket enters.
-  default?: boolean;
 }
 
 export type Band = '' | 'agent' | 'review' | 'human';

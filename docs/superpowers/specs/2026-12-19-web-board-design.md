@@ -118,7 +118,7 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 | `POST tickets/{id}/archive` | `jaira archive`; **built** (V5CF3Y) |
 | `POST tickets/{id}/restore` | `jaira restore`; **built** (V5CF3Y), tickets only |
 | `POST tickets/{id}/logbook` | `jaira logbook`; **built** (V5CF3Y) |
-| `DELETE tickets/{id}` `{confirm: <handle>, version?}` | `jaira delete`, handle typed back; **built** (V5CF3Y). With `version`: 409 and the file stays when the ticket was written since, or a milestone or an epic lists it |
+| `DELETE tickets/{id}` `{confirm: <handle>}` | `jaira delete`, handle typed back; **built** (V5CF3Y). |
 | epics: `GET epics`, `POST epics`, `PATCH epics/{name}`, `POST epics/{name}/tickets`, `DELETE epics/{name}/tickets/{id}`, `POST epics/{name}/close`, `.../reopen`, `GET unassigned` | built, the old portal (D9) |
 | `GET lanes` | built (legacy shape: id, name, kind) |
 | `GET/PATCH settings` | the TUI settings screen (`S`): `logbook_days` (0..9999), `dispatch` (lanes\|worker), `chat_model` (the board's `.jaira/chat-model`), `language`, `default_board` `{lanes, options, version}` (a missing or stale `version` is 409 and nothing is written); unknown keys and out-of-range values 400, written through `settings.Update`; the theme is client-side; **built** (095710) |
