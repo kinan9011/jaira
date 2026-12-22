@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T18:31:46Z
-updated-at: 2026-12-22T19:10:02Z
+updated-at: 2026-12-22T19:11:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3105454
 claimed-at: 2026-12-22T19:02:48Z
@@ -82,3 +82,4 @@ review-check: |-
 - **2026-12-22 19:03 · Kinan** — review: done at 30c85665
 - **2026-12-22 19:03 · Kinan** — review: fix-now: core/web/ui/e2e/move.e2e.ts - no test that the move dialog stays open on a click beside it (DoD 3). Behaviour is right in Chromium and Firefox. In 'a retried note the server rejects keeps its field and text', call beside() after note.fill(bad) and assert the note still holds the text.
 - **2026-12-22 19:09 · Kinan** — review: done at 0e23c208
+- **2026-12-22 19:11 · Kinan** — hunt report: round 3, 0 findings | read as a diff since e8bb4ea1: core/web/ui/e2e/move.e2e.ts, the only file changed outside .jaira, with beside() and the Retry loop it relies on (MoveDialog, model/move.svelte.ts) | the test 'a retried note the server rejects keeps its field and text' passes in Chromium and Firefox; a scratch copy that makes the move dialog close on a click beside it fails in both, so the new lines do guard this. Not checked: the full e2e suite, Safari, a real touchscreen
