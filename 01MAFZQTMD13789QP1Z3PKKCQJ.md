@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:35:37.001Z
+updated-at: 2026-12-22T23:44:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -74,3 +74,4 @@ core/web/ui/src/app/App.svelte:127 filterBy now only forwards to go. Delete it a
 docs/COMMANDS.md:57 says n opens the epic form "from anywhere", but n is a board-scope key (keys.ts:50). Write: `n` on the board, or "New epic" in the header of any view
 core/web/ui/e2e/move.e2e.ts:1169 the comment still names the title box. Drop it
 - **2026-12-22 23:35 · Kinan** — critique round 2: all five round 1 findings are addressed in b296a7b3; nothing new
+- **2026-12-22 23:44 · Kinan** — bughunt: change: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:22 - class: a form instance that is already gone writes the open flag all instances now share (form.svelte.ts:2; it was local to the form before); example: press Create while the server is still pushing, go to Board, press "New epic" again and type: the answer to the first create closes the second form under the cursor, and the next keys land on the page shortcuts (S, L, r). Not a blocker: the first epic is written; the half-typed text is only hidden, "+ New epic" shows it again. ran: playwright against jaira web with the POST /epics answer held back: form open before the answer 1, after it 0
