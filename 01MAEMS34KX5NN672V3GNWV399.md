@@ -20,7 +20,7 @@ related: []
 follows: 01MAEDKPES3AWERYXATH2X6DMR
 commits: []
 created-at: 2026-12-22T10:29:29Z
-updated-at: 2026-12-22T15:04:49Z
+updated-at: 2026-12-22T15:04:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-918677
 claimed-at: 2026-12-22T15:00:58Z
@@ -34,7 +34,8 @@ claimed-at: 2026-12-22T15:00:58Z
   proof: TestOverrideWarningsHideThePassword (all three variables)
 - [x] The user info is hidden in every form: user only (often a token), user:password, percent-encoded, a password with @ / # ? : or a space; one table test over all of them
   proof: TestOverriddenHidesTheUserInfo, TestMarketOverriddenHidesTheUserInfo
-- [ ] Errors hide it as well: a 401 from the mirror, a refused connection, --version '1%zz'; tested
+- [x] Errors hide it as well: a 401 from the mirror, a refused connection, --version '1%zz'; tested
+  proof: TestOverrideErrorsHideThePassword (401, refused connection, --version 1%zz)
 - [ ] The mirror still receives the user name and password: a test server that asks for them is answered
 - [ ] Acceptance rule: hiding a harmless address is better than showing a secret
 
