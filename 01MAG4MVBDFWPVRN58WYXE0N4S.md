@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:11:51Z
+updated-at: 2026-12-23T08:11:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -78,7 +78,7 @@ claimed-at: 2026-12-23T07:28:34Z
 - [x] New widgets/board/ui/Flow.svelte above the scroller: one button per lane (board.css 126-143), jump scrolls the lane to the middle and the board to its top, takes the drop with the same handlers as the lanes and lights up with them, bar follows scroll, resize and lane changes (ResizeObserver)
 - [x] features/move-ticket/model/drag.ts: the drag image is a tilted copy of the card with the count badge (cloneNode, no innerHTML, content-visibility off on the copy, removed in the next task). setDragImage and the browser's own drag stay
 - [x] BoardPage.svelte: j/k and arrows scroll the whole card (li) into view, with a scroll margin so the sticky header never covers it
-- [ ] Phone (759px), reduced motion, forced colours: lanes min(300px, 82vw) with scroll snap, flow map scrolls sideways and has no bar, ring stands still, marks/ticks/dots keep their colour in forced colours
+- [x] Phone (759px), reduced motion, forced colours: lanes min(300px, 82vw) with scroll snap, flow map scrolls sideways and has no bar, ring stands still, marks/ticks/dots keep their colour in forced colours
 - [ ] e2e/move.e2e.ts: adapt selectors without dropping a check; new tests: flow map (mark per ticket, +n, jump at a narrow window, drop on a stage, bar moves), a drop low on a short and on a thin lane while the board is scrolled down, File away on the filtered and thin last lane, badges Pull / Read-only / Filed, dropped facts absent, 3 cards dragged
 - [ ] Spec 2026-12-19-web-board-design.md: rewrite 'Card spec', the Board bullet, the lanes row of the API table (agentic), the drag section (flow map takes drops, picked and current look) and the c key; core/release/notes/XE0N4S.md, with a '- !' line for the facts that moved to the ticket panel
 - [ ] Look at it in Chromium and Firefox, light and dark, 1440 with the panel open and closed, 390, against board.css; a board of 14 lanes and one lane of 200 cards. Rebuild dist, then the binary, then npm test, e2e in both browsers, go test ./...
