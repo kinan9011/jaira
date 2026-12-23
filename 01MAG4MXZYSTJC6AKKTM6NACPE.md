@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T11:23:40Z
+updated-at: 2026-12-23T11:23:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1484069
 claimed-at: 2026-12-23T10:40:56Z
@@ -47,8 +47,8 @@ review-gaps: |-
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
 test-verdict: "pass: at bf137b65 (feat/web-board 6F39PB merged, dist rebuilt): go vet and go test ./... -race -count=1 exit 0, npm test 339/339, e2e 190/190 Chromium and Firefox; DoD 1-8 and 10-17 hold, named tests exist and pass; scratch board: answer moves, notes and empties the question; two parallel answers give 200 and 409 with one note (5 runs); two parallel same-lane notes both land; stale move, note, reject, delete are 409 and read-only disk 500, ticket unchanged; epics page opens the panel and Create epic keeps panel keys and Escape off it; DoD 9 (seen by a person) left for the person"
-review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds. One small edge goes back first (fix-now). Item 9, seen by a person, is open as it should be"
-review-round: 5
+review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds at bf137b65. The full e2e was red once on an Epics page timeout and green on the rerun. Item 9, seen by a person, is open as it should be"
+review-round: 6
 review-check: |-
   1. In /home/rukawa/orca/workspaces/jaira/6nacpe build the binary: docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6nacpe ./cmd/jaira
   2. Go to a repository with a board you can play with and run: /home/rukawa/ai-tmp/jaira-6nacpe web --port 4801. The page opens.
@@ -62,8 +62,8 @@ review-check: |-
   10. Make the window 390 pixels wide (F12, phone view) and look at the same four again: the panel fills the screen, the buttons of steps 3 and 5 are in view without scrolling.
   11. Steps 3 to 10 are the definition-of-done item "seen by a person": tick it if they looked right.
 review-verdict-gaps: |-
-  note: edge: fix-now: core/web/ui/src/app/App.svelte:105 looks up "is this a parking lane" in the lanes of the board on screen, not of the ticket's own board; a ticket of another board parked in a lane only that board has (seen in the browser: lane "On hold") shows its badge but not the "blocked <reason>" line under the title. Use panel.ticket.panel.lanes, as panelLane just above it does, and add an e2e case
-  note: edge: the lane picked for an answer or in Give back goes back to in-progress when the dialog is closed or another ticket is opened, while the typed text stays; keep the lane with the text. The lane is visible before the press
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a picked lane is forgotten only when a send lands; after Discard, or when another question replaces the old one, the next answer or Give back starts on the old pick instead of in-progress. The lane is visible before the press. Fix: forget it when the text is discarded or the question changes
+  note: edge: core/web/ui/e2e/move.e2e.ts:1969 (came in with 6F39PB) - the Epics page test timed out once on its last drag in a full Chromium run under load; it then passed 6 of 6 alone and in a second full run (190 of 190). The cause is not known. Fix: let the step wait for the reload after the refused write before it drags
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 ---
