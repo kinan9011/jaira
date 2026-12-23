@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:26:32Z
+updated-at: 2026-12-23T01:26:34.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -42,6 +42,10 @@ review-summary: |-
   core/web/ui/src/app/styles.css:51 the old name --sidebar has no user left (Sidebar.svelte was the only one) - delete it from the old-names block
   core/web/ui/e2e/move.e2e.ts:2748 accepts b=two, board=two or /two; the last one also matches the second repository, which is called two as well, so a switch to the wrong thing passes. route.ts format() writes board=two and nothing else - assert that alone. Line 2729 guesses between two roles; use the existing filterBox() from line 1173, and wait for the card to go (filtered(), line 1174) instead of a fixed 500 ms
   core/release/notes/44VTZY.md lines 1, 2 and 4 record what changed; CLAUDE.md asks for an instruction to the reader - e.g. "Look for search and the views at the top of the web board sidebar, and for boards under their repository; the number beside Board is how many tickets wait for a person."
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
