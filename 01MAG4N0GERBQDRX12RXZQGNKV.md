@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T15:44:47Z
+updated-at: 2026-12-23T15:44:49.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2382543
 claimed-at: 2026-12-23T15:28:10Z
-outcome-what: "Ctrl K lists commands and recently touched tickets; new lane picker, refusal dialog and key list; every move ends in a toast or a dialog, File away and Archive offer Restore; E and B open Epics and Board. Merged 6NACPE and moved the toasts into its new panel files, with Answer and Give back added. Spec now names Accept, Answer and Give back toasts."
-outcome-why: "Search found tickets only and a move that worked said nothing."
-outcome-resolves: "DoD 1-6, 8, 10-14 ticked with proofs; 7 and 15 are for a person; 9 waits for the full e2e round on Chromium and Firefox. Last round changed spec text only, so no tests were rerun. Checked for the code: concurrency (toast text and ids are read before each write), error paths (toast only after a write succeeded; refusals stay where shown), unusual input (answer that stays in its lane says nothing), permissions (no new input trusted)."
+outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys. This round: a held Enter does nothing in dialogs, and a move of several cards names those it left out."
+outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found a held Enter could run an unseen row and left-out cards went unnamed."
+outcome-resolves: "heldPress swallows a repeating Enter on dialog buttons and inputs before any dialog sees it; cards that may not move become named rows in the move dialog, or a toast with handles when none could go. npm test 399/399, e2e 218/218, go test ./... green."
 review-summary: "none"
 round: 5
 back-from: review
