@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:13:13Z
+updated-at: 2026-12-23T14:13:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -234,3 +234,6 @@ Wording, for whoever commits next: docs/superpowers/specs/2026-12-19-web-board-d
 Known: the e2e test 'a popover whose button or data goes away' failed once in Firefox under stress and then passed 88 times. If it fails, keep the output and find the cause.
 This replaces the stop before testing: the ticket goes through to signoff.
 - **2026-12-23 14:11 · Kinan** — Merge round 2, in-progress: origin/feat/web-board 6f3e067a (S95K9J) merged. App/BoardPage: S95K9J's page states, with MoveHost kept (BoardPage takes no hold/refresh). e2e: the Epics drag step uses S95K9J's alert observer, which also covers our wait-for-reload fix. The panel's agent line had its own rule (any lane, quiet sessions too); it now uses workOf()/atWork() and ticketState, e2e red on the old panel first. The lane badge is the lane's name and kind, not a ticket state, so unchanged. Checked: npm test 385/385, go vet and go build ./... exit 0, go test core/web core/release core/filter ok, targeted e2e 65/65 Chromium and Firefox (the popover test passed in both). NOT run: full e2e, full Go suite (testing lane).
+- **2026-12-23 14:13 · Kinan** — critique round 8: none. Read only the four points of merge round 2 (note 14:05) and what merge 35d4f78a changed by hand (git show --remerge-diff), plus the auto-merged files point 2 names. All answered: S95K9J's page states and MoveHost both stay, Popover.svelte has the reopen fix and 'align', session.ts is the umbrella's own, no doubled top-level name or conflict marker is left, and the panel names an agent through workOf() and ticketState with no rule of its own. Checked at 35d4f78a: npm test 385/385, a fresh build equals the committed dist.
+Let stand: the panel no longer shows a quiet session or a second one on the same ticket. That follows from the one shared rule, that line was new with this ticket (0d41e07b), and the agents menu in the header still lists every session. The cast 'as unknown as BoardTicket' in TicketPanel.svelte: ticketState reads only 'filed' and the lane there, and the ticket's own shape has no 'filed'.
+Not run here: e2e and the Go suite. The claim is another shell's (DZQ75T-581878) and was not stolen.
