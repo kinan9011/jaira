@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T04:11:52Z
+updated-at: 2026-12-23T04:11:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-3643617
 claimed-at: 2026-12-23T04:11:18Z
@@ -132,3 +132,4 @@ Tabs stay mounted and are hidden, not removed: a half-typed field, an open picke
 - **2026-12-23 03:29 · Kinan** — critique round 1, let stand: the split into four mounted tabs, one dialog component for Give back, Reject and Delete, MoveHost in App, and m staying in BoardPage (pre-process note 'small points settled'), so the m on the Move button does nothing on Epics and Roadmap; the keys belong to ZQGNKV.
 For testing: the text of an answer or a give back is kept when the dialog closes or another ticket is opened, the chosen lane is not. It goes back to in-progress. After an answer landed the choice stays for the next question of the same open ticket. Check this against the acceptance rule (DoD 17).
 - **2026-12-23 04:10 · Kinan** — in-progress round 2: all seven critique findings fixed. New: POST /notes, /reject and DELETE take 'from'; /notes and /move take 'answers' (the question, emptied in the same write). Notes and Delete check 'from' inside the ticket lock. Reject checks it before Store.Reject, not inside: a CLI command in that window still wins (shortcut comment in web_write.go). A dedupe of a lost same-lane answer now also needs the question to read differently, so the same answer to the same question asked again is still written.
+- **2026-12-23 04:11 · Kinan** — critique round 2: none. Read only the seven findings of round 1 and commit 1405c063, which answers all seven. Let stand: Reject checks 'from' just before its write and not inside it (round 1 asked for no more; the shortcut comment in internal/cli/web_write.go names the gap).
