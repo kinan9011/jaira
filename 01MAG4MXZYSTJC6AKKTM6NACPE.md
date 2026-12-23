@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:18:47Z
+updated-at: 2026-12-23T14:33:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -47,7 +47,7 @@ review-gaps: |-
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
-test-verdict: "pass: at bf137b65 (feat/web-board 6F39PB merged, dist rebuilt): go vet and go test ./... -race -count=1 exit 0, npm test 339/339, e2e 190/190 Chromium and Firefox; DoD 1-8 and 10-17 hold, named tests exist and pass; scratch board: answer moves, notes and empties the question; two parallel answers give 200 and 409 with one note (5 runs); two parallel same-lane notes both land; stale move, note, reject, delete are 409 and read-only disk 500, ticket unchanged; epics page opens the panel and Create epic keeps panel keys and Escape off it; DoD 9 (seen by a person) left for the person"
+test-verdict: "pass: at 9d09fa26 go vet and go test -race -count=1 ./... exit 0 (42 packages), npm test 385/385, fresh dist equals the committed one, full e2e 208/208 Chromium and Firefox. Scratch board over HTTP: answer moves and empties the question; stale lane, wrong confirm, missing reject reason and read-only tickets dir are refused with nothing written; of two parallel answers one lands, one 409; answer after delete 404. DoD 1-8 and 10-17 hold; DoD 9 (seen by a person) left for the person"
 review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds at bf137b65. The full e2e was red once on an Epics page timeout and green on the rerun. Item 9, seen by a person, is open as it should be"
 review-round: 6
 review-check: |-
