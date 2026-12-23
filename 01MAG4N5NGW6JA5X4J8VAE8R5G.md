@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:00:03Z
+updated-at: 2026-12-23T03:00:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-23T00:43:28Z
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md, 'Roadmap view'
 - [ ] seen by a person: a roadmap with a branch and a join, and phone width
-- [ ] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
+- [x] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
+  proof: e2e 'the roadmap draws a branch and a join left to right, with every [+], and the arrows follow'
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] Every box holds its size and stays readable for any milestone: no goal, a very long goal, a long unbroken name, markup in a name, two milestones with one name (⚠ and the ID), 0 tickets, an unknown colour; the full name is in the side sheet and in the box's accessible name (e2e)
 - [ ] The meter never lies at the ends: 0 done is empty, all done is full, 1 of 400 is not empty and 399 of 400 is not full (unit test)
