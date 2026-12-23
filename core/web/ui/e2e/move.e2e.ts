@@ -8,7 +8,7 @@ import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:net';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { chromium, firefox, type Browser, type Locator, type Page, type Route } from 'playwright';
 
 const bin = resolve(process.env.JAIRA_BIN ?? assert.fail('JAIRA_BIN names the jaira binary under test'));
@@ -4076,6 +4076,24 @@ test('File away asks with the count, files all but a held one, and the logbook r
   await inLane(plain, 'done');
   assert.ok(page.url().includes(`ticket=${plain}`));
   await panel().getByText(show(plain).handle).first().waitFor();
+});
+
+test('a ticket in two logbook folders is one card on the board', async (t) => {
+  await home();
+  const id = ticket('filed twice');
+  jaira('move', id, '--to', 'done', '--force');
+  jaira('logbook', id);
+  const logbook = join(repo, '.jaira', 'logbook');
+  const found = readdirSync(logbook, { recursive: true, encoding: 'utf8' }).find((f) => f.includes(id))!;
+  const second = join(logbook, `zz-${/-(\d{8})[\\/]/.exec(found)![1]}`);
+  // Left behind, the copy would blank the board for every later test.
+  t.after(() => rmSync(second, { recursive: true, force: true }));
+  mkdirSync(second);
+  cpSync(join(logbook, found), join(second, basename(found)));
+
+  await page.reload();
+  await page.locator(`li[data-card="log:${id}"]`).waitFor();
+  assert.equal(await page.locator(`li[data-card="log:${id}"]`).count(), 1);
 });
 
 test('an empty logbook says so; a failed load too', async () => {

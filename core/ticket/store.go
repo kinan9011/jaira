@@ -780,6 +780,11 @@ type Logged struct {
 // no day has no "recently". Filed milestones, one level deeper, are not
 // tickets and are not read. A file that does not parse is skipped rather than
 // reported — the board's warnings are about the board, and this is history.
+//
+// A ticket is listed once however many files hold it: the web board keys its
+// cards by id and draws nothing on a repeat. The file shown is the one
+// FiledAwayIDs picks, so card and ticket panel agree — unless that one lies
+// outside the window or does not parse: an older copy beats a lost ticket.
 func (s *Store) LoggedSince(now time.Time, days int) []Logged {
 	if days <= 0 {
 		return nil
@@ -790,6 +795,7 @@ func (s *Store) LoggedSince(now time.Time, days int) []Logged {
 	}
 	start := LogbookWindowStart(now, days)
 	var out []Logged
+	at := map[string]int{} // ticket id to its index in out
 	for _, folder := range folders {
 		day, ok := LogbookFolderDay(filepath.Base(folder), now.Location())
 		if !ok || day.Before(start) {
@@ -807,6 +813,14 @@ func (s *Store) LoggedSince(now time.Time, days int) []Logged {
 			if err != nil {
 				continue
 			}
+			// Same order as FiledAwayIDs: a later file named for the id wins.
+			if i, ok := at[t.ID]; ok {
+				if IDFromFilename(e.Name()) == t.ID {
+					out[i] = Logged{Ticket: t, Day: day}
+				}
+				continue
+			}
+			at[t.ID] = len(out)
 			out = append(out, Logged{Ticket: t, Day: day})
 		}
 	}

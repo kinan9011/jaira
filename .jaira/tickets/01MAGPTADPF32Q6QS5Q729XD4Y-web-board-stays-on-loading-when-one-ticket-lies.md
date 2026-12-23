@@ -1,0 +1,75 @@
+---
+id: 01MAGPTADPF32Q6QS5Q729XD4Y
+title: Web board stays on Loading when one ticket lies in two logbook folders
+status: critique
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: The web board opens although one ticket was filed twice.
+context: |-
+  The Board page never loads: it shows "Loading..." for good, and the browser console says each_key_duplicate.
+  It happens when the same ticket lies in two logbook folders of the last days, for example after two people filed it and merged.
+  Cause: LoggedSince (core/ticket/store.go:783) returns both files, and the board keys its filed cards by ticket id (core/web/ui/src/entities/board/model/columns.ts:50), which must be unique.
+  Seen in Chromium by the review of JSB4P0. It was there before that ticket (commit 32aeea6c). JSB4P0 fixes the same mistake on the Logbook page only (internal/cli/web_logbook.go, Filed).
+definition-of-done: "A ticket that lies in two logbook folders is shown once on the board, pinned by a Go test, and the Board page loads"
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MAG4N7SSGPXX973DVXJSB4P0
+commits: []
+created-at: 2026-12-23T05:43:35Z
+updated-at: 2026-12-23T16:01:58.001Z
+updated-by: Kinan
+claimed-by: DZQ75T-2723295
+claimed-at: 2026-12-23T15:48:00Z
+outcome-what: "LoggedSince (core/ticket/store.go) returns one entry per ticket id: a later file named for the id replaces, any other repeat is skipped. Table test in core/ticket/logbook_test.go, one e2e test, release note."
+outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web board two cards with the same key; Svelte threw each_key_duplicate and the Board page stayed on Loading. The terminal board drew two cards."
+outcome-resolves: "One card per ticket, the file FiledAwayIDs picks; a copy inside the window is shown when that one is too old, undated or broken. Board page loads in Chromium for two folders and hand copy. Checked: concurrency (read only, no shared state added), error paths (broken file skipped as before, earlier copy stays), unusual input (hand copy either side, old folder name, undated, too old, broken, no id refused by Decode), permissions (nothing new trusted). Two files of one id in .jaira/tickets/ still blank the page: other source, follow-up ticket."
+---
+
+# Web board stays on Loading when one ticket lies in two logbook folders
+
+## Definition of Done
+
+- [x] A ticket that lies in two logbook folders is shown once on the board, pinned by a Go test, and the Board page loads
+  proof: TestLoggedSinceShowsATicketFiledTwiceOnce/two_folders (core/ticket/logbook_test.go); e2e 'a ticket in two logbook folders is one card on the board' (core/web/ui/e2e/move.e2e.ts)
+- [x] Of two files of one ticket the board shows the one the ticket panel and the Logbook page read (FiledAwayIDs): the later folder's, and a file named for the id before a hand copy, whichever is read first; one table-driven Go test on LoggedSince covers both, the old folder name .jaira/sync/ included, and compares with LoadAnywhere
+  proof: TestLoggedSinceShowsATicketFiledTwiceOnce: two_folders, later_folder, hand_copy_*, old_folder_name compare Path with LoadAnywhere
+- [x] Acceptance rule: showing the older of two copies is better than losing the ticket. A copy inside the logbook window is shown even when the other copy is older than the window, undated or does not parse (Go test)
+  proof: TestLoggedSinceShowsATicketFiledTwiceOnce: other_copy_too_old, other_copy_undated, other_copy_broken
+- [x] Seen in Chromium on a throwaway repo with the built binary: two folders and a hand copy each load the Board page with one filed card and no page error
+  proof: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts on built binary: filed-once, two-folders, hand-copy load with one filed card, errors []; /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/after/two-folders.png
+
+## Options
+
+- [ ] brainstorm
+- [x] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [x] Failing Go test first in core/ticket/logbook_test.go, next to TestLoggedSinceReadsTheWindowNewestFirst: one ticket filed in two folders, a hand copy sorted before and one sorted after the named file, a folder under .jaira/sync/, and the other copy outside the window, undated or broken. Expect one entry with the path LoadAnywhere gives; where that file is outside the window or unreadable, expect the copy inside. See it fail
+- [x] Fix LoggedSince in core/ticket/store.go as the note says, about six lines, and add the rule and its reason to its doc comment. Run the tests of core/ticket, internal/cli and internal/tui
+- [x] e2e test in core/web/ui/e2e/move.e2e.ts after 'File away asks with the count...', about twelve lines: file a ticket, copy its file to a second logbook folder of today, open the board, expect exactly one li[data-card="log:<id>"]; t.after removes the second folder, or a failure blanks every later test
+- [x] core/release/notes/29XD4Y.md: one line, the web board opens and the terminal board shows one card when a ticket was filed twice
+- [x] Build the binary without rebuilding dist, run browser.mts from the note into a new folder after/: filed-once, two-folders and hand-copy must load with one card and no error (twice-in-tickets still fails, see the follow-up). Look at the two-folders screenshot. Run the new e2e test with that binary, and check that git status shows nothing under core/web/ui/dist
+- [x] Commit code, tests, release note and ticket file by path as fix(29XD4Y), push feat/29xd4y
+
+## Progress
+- **2026-12-23 15:47 · Kinan** — decision (Kinan 2026-12-23, teamlead chat): start now, beside ZQGNKV and 815N4H, and merge into feat/web-board with the redesign, not as its own pull request.
+- **2026-12-23 15:50 · Kinan** — decision: which of the two files the board shows. The one FiledAwayIDs (core/ticket/store.go:1278) already picks: the last folder in folder order, and a file named for the ticket id before a hand copy ('copy of <id>-...md').
+Why this one: the ticket panel (LoadAnywhere), the Logbook page (Filed, JSB4P0) and Restore all take that file, so card, panel and Logbook page agree on text and filed day. 'Newest folder wins' was ruled out: it would be a second rule, and the card could show another version than the panel it opens.
+Cost, accepted: with aa-<today> and zz-<yesterday> the card says 'Filed yesterday'.
+Only files inside the logbook window are compared. If the FiledAwayIDs file is older than the window, the board shows the copy inside it: a ticket filed today must not vanish because an older copy exists. Then the panel can read the older file.
+- **2026-12-23 15:50 · Kinan** — how, no second rule and no extra read: LoggedSince walks the same folders in the same order as FiledAwayIDs, so 'a later file named for the id replaces, any other repeat is skipped' gives the same file. In the loop, before the append, with at := map[string]int{} (ticket id to index in out):
+  if i, ok := at[t.ID]; ok { if IDFromFilename(e.Name()) == t.ID { out[i] = Logged{Ticket: t, Day: day} }; continue }
+  at[t.ID] = len(out)
+Sorting stays after it. Do not call FiledAwayIDs there: it reads every folder of the history, and the terminal board runs LoggedSince on every reload.
+Callers of LoggedSince, all of them: internal/cli/web_board.go:170 (web board) and internal/tui/logbook.go:78 (terminal board, which draws two cards today). Both want one card per ticket, neither needs a change. No UI source and no core/web/ui/dist change: the key log:<id> is right once the list has no repeats.
+- **2026-12-23 15:50 · Kinan** — reproduced in Chromium on the unfixed build of 7d0f28a4: filed once loads; two folders, and a hand copy in one folder, both stay on the grey placeholder with each_key_duplicate. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts, run as 'node --experimental-strip-types /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts <binary> <outdir>'; it makes a throwaway HOME and repo per case and prints loads, the card text and page errors. Unfixed results: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/before.
+Its fourth case, twice-in-tickets (two files of one id in .jaira/tickets/), blanks the page as well. Other source (Store.List, not the logbook), so it is a follow-up ticket and will still fail after this fix.
+Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a hand copy as a second hit. LoggedPerDay (the launcher's activity count) counts files, so a ticket filed twice counts twice there; no page breaks on it.
+- **2026-12-23 15:50 · Kinan** — correction to the decision note: Restore does not pick a file here. It refuses a ticket that lies in two logbook folders and names both ('is in more than one logbook folder', RestoreFrom in core/ticket/store.go), and that stays so. The reason for the choice is unchanged: panel and Logbook page read the FiledAwayIDs file.
+- **2026-12-23 16:01 · Kinan** — in-progress: browser.mts prints cards:0 for the logbook cases because it counts li[data-card=<id>]; a filed card is keyed log:<id>. Its 'filed' list is the count (one entry each). Decode refuses a file without id, so the dedupe map in LoggedSince has no empty key. core/web/ui/dist untouched: no UI source changed.
