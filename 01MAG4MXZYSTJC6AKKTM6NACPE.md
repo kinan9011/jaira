@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:12:02Z
+updated-at: 2026-12-23T08:16:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1427758
 claimed-at: 2026-12-23T08:01:34Z
@@ -41,6 +41,7 @@ back-from: testing
 back-by: lane
 back-count: 2
 review-gaps: |-
+  Fourth pass, read in full: commits 2fc41b7e and 79f0d6a3, and the panel's side of merge 7f3259e2. Folded: panelKey in shared/lib/keys.ts wrote out the same guard as keyTaken and now calls it; the two event helpers in keys.test.ts are one. Reworded the last release note: Escape does close a dialog, only the page behind it stays quiet. Left: the closest('dialog') test in searchKey beside the new modal check, because a dialog that closes itself on that very key press is no longer modal when the page sees the key; the Escape hold in Ask.svelte, which keeps the dialog itself open while it writes, something the modal check does not do.
   Third pass, read in full: commits 713963ce and b7fb0b2c; the rest of the ticket's sources read again. Removed: the test 'is the person still on this ticket', written in both TicketPanel.svelte and FollowUp.svelte, is now one function in TicketPanel; a needless copy of a callback in Ask.svelte; the default of mkey, which no caller used; hand-written request holding and address change in two new e2e tests, now the existing holdBack and address helpers. Left: 'terminal or parking' stands in places.ts and panel.ts, because one says when a question is over and the other where an answer may go; Ask.svelte stops Escape by key and by the cancel event, because a phone's back gesture sends only the second; older request holding by hand in the epics e2e test and stall(), not from this ticket.
   Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
   First pass, folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress'.
