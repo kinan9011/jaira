@@ -1,3 +1,4 @@
+import type { Badge } from '@/entities/ticket';
 // The answers of GET /api/search. Pure.
 export interface Hit {
   repo: string;
@@ -8,6 +9,7 @@ export interface Hit {
   title: string;
   lane: string;
   place: string;
+  badge?: Badge | null; // only a ticket of the loaded board has one
 }
 
 export interface Command {

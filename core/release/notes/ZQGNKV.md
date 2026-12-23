@@ -2,3 +2,4 @@
 - Press E for Epics and B for the Board in 'jaira web'; ? lists them.
 - Look for the short message after a move in 'jaira web'; after File away or Archive press its Restore button to bring the tickets back.
 - ! In the refusal dialog of 'jaira web', press "Move it" (was Retry) after filling the fields, "Move anyway" or f (was Force) to override the rules, and "Leave it there" to give up.
+- Read the badge beside a ticket under "Recently touched" in Ctrl K (⌘K) in 'jaira web': it says, as its card does, why the ticket does not move.

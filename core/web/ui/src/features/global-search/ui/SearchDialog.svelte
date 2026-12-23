@@ -100,6 +100,7 @@
             {@const h = r.hit}
             <span class="handle">{h.handle}</span>
             <span class="title">{h.title}</span>
+            {#if h.badge}<span class="badge {h.badge.tone}" title={h.badge.title}>{h.badge.text}</span>{/if}
             <span class="where">{h.lane}{h.place === 'board' ? '' : ` · ${h.place}`}{h.board ? ` · ${h.board}` : ''}</span>
           {:else}
             <span class="title">{r.command!.text}</span>

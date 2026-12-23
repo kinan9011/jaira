@@ -13,8 +13,8 @@
   import { PanelSlot } from '@/widgets/panel-slot';
   import { TicketPanel } from '@/widgets/ticket-panel';
   import { SessionsStrip } from '@/widgets/sessions-strip';
-  import { isOpen, loadPanel, panel } from '@/entities/ticket';
-  import { columns, cursor, needsMe } from '@/entities/board';
+  import { isOpen, loadPanel, panel, stateBadge, workOf } from '@/entities/ticket';
+  import { columns, cursor, needsMe, ticketState } from '@/entities/board';
   import { addFresh, CreateEpicDialog } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
   import { recent, SearchDialog, type Command, type Hit } from '@/features/global-search';
@@ -175,9 +175,14 @@
   }
   const touched = (): Hit[] => {
     if (!repoInfo || repoInfo.error) return [];
-    return recent(Object.values(live.data?.tickets ?? {}).flat(), 4).map((t) => ({
-      repo: repoInfo.key, repo_name: repoInfo.name, board: live.board, id: t.id, handle: t.handle, title: t.title, lane: t.status, place: 'board',
-    }));
+    const data = live.data;
+    const work = workOf(data?.sessions ?? [], data?.stale_after_ms ?? 0);
+    return recent(Object.values(data?.tickets ?? {}).flat(), 4).map((t) => {
+      // The card's own badge; a hit the server finds carries no card facts.
+      const lane = data!.lanes.find((l) => l.id === t.status);
+      const badge = lane && stateBadge(t, lane, ticketState(t, lane, work.has(t.id)));
+      return { repo: repoInfo.key, repo_name: repoInfo.name, board: live.board, id: t.id, handle: t.handle, title: t.title, lane: t.status, place: 'board', badge };
+    });
   };
   function openHit(h: Hit) {
     dialog = '';

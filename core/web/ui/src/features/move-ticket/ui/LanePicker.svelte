@@ -38,7 +38,7 @@
   <h2 id="move-what">Move {what}</h2>
   {#each lanes.filter((l) => !l.unknown) as l (l.id)}
     <button aria-current={l.id === current ? 'true' : undefined} onclick={() => onpick(l.id)}>
-      <span class="icon" style:color={laneColour(l.id)}><Icon name={laneIcon(l.kind)} /></span>
+      <span class="icon" style:color={laneColour(l.id)}><Icon name={laneIcon(l)} /></span>
       <span class="name">{l.name}</span>
       {#if l.id === here}<span class="note" aria-hidden="true">it is here</span>{/if}
     </button>
