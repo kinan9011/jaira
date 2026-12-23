@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:36:56Z
+updated-at: 2026-12-23T02:36:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -42,7 +42,7 @@ back-by: lane
 back-count: 1
 review-gaps: none
 test-verdict: "pass: on 23beed8b npm test 319/319, npm run build leaves dist identical, go test ./... exit 0, -race on core/web and core/release exit 0, notices --check exit 0, e2e Chromium 153/153 and Firefox 153/153; scratch board: picture titles and a flag-emoji tile correct, only 127.0.0.1 asked, light/dark 1440/390 looked at; 'web --port nope' exits 2; change writes nothing, so no two-writer case; DoD 8 left for the person"
-hunt-verdict: "pass: bughunt done at 2c8641fd, 3 change (all edges, no blocker: refused picture without alt leaves nothing; picture title lost on link; multi-code-point tile initial), 0 pre-existing; notes for review and the person"
+hunt-verdict: "pass: stop-after-fix, no hunt in round 4 (change since 2c8641fd touches no lock and no file-format or command-output parser)"
 review-verdict: "accept: no blocker; at 2c8641fd npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, rebuilt dist equals the committed one; two small edges go back once as fix-now"
 review-round: 3
 review-verdict-gaps: |-
