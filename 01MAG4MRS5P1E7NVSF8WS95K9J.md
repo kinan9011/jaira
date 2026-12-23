@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:11Z
+updated-at: 2026-12-23T03:45:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -54,7 +54,8 @@ claimed-at: 2026-12-23T02:48:35Z
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
 - [x] Retry reconnects and re-reads the board; the notice shows how many changes wait and never says they were pushed (decision Kinan 2026-12-23)
   proof: live.test.ts 'reconnect during the backoff...'; e2e 'offline says how many changes wait and never that they were pushed; Retry now reads again'
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: e2e chromium: every earlier test passes with only selectors updated (162/162); search stays in the sidebar, warnings/to file/update are badges
 - [ ] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
 - [ ] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
 - [ ] every popover closes on Esc (one step per press, before the picked cards and the filter) and on a press beside it that presses nothing under it, gives the focus back, and stays inside the window at 390px and in a 500px high window
