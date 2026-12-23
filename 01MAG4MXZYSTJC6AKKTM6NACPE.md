@@ -28,26 +28,44 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:45:25Z
+updated-at: 2026-12-23T08:57:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-2558658
 claimed-at: 2026-12-23T08:45:25Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: no page key and no Escape acts while a modal dialog is open or while an answer is being sent."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; testing found that a disabled control dropped the focus to the page, so a key pressed during a write or after a refusal could accept, close or step the ticket behind the dialog."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. The key fault is covered by four e2e tests (each dialog and the answer box, held and refused) and one unit test. Checked: npm test 337, go test ./..., e2e 183/183 Chromium and Firefox. Four categories for this change: concurrency (keys during a held write) and error paths (refused write) tested; unusual input and permissions unchanged by it. Open: DoD 9, seen by a person."
-review-summary: none
+review-summary: "Full review of 2ed105e1. The ticket panel of the web board is rebuilt. Under the title stands a box: a ticket in sign-off shows the review verdict with Accept and Give back, a ticket with an open question shows the question, an answer field and a lane choice. Long text scrolls inside the box, so the buttons stay in view. Below it are four tabs (Overview, Review, Notes, Links) that all stay loaded, so typed text survives a change; a fixed foot holds Move and a ... menu. Give back, Reject and Delete are dialogs. An answer is one server write: note, new lane and emptied question together, and only the question that was shown is emptied. Every decision names the lane the person saw, and the server refuses it with nothing written when the ticket has moved. No page key acts behind an open dialog."
 round: 5
 back-from: testing
 back-by: lane
 back-count: 2
 review-gaps: |-
-  Fourth pass, read in full: commits 2fc41b7e and 79f0d6a3, and the panel's side of merge 7f3259e2. Folded: panelKey in shared/lib/keys.ts wrote out the same guard as keyTaken and now calls it; the two event helpers in keys.test.ts are one. Reworded the last release note: Escape does close a dialog, only the page behind it stays quiet. Left: the closest('dialog') test in searchKey beside the new modal check, because a dialog that closes itself on that very key press is no longer modal when the page sees the key; the Escape hold in Ask.svelte, which keeps the dialog itself open while it writes, something the modal check does not do.
-  Third pass, read in full: commits 713963ce and b7fb0b2c; the rest of the ticket's sources read again. Removed: the test 'is the person still on this ticket', written in both TicketPanel.svelte and FollowUp.svelte, is now one function in TicketPanel; a needless copy of a callback in Ask.svelte; the default of mkey, which no caller used; hand-written request holding and address change in two new e2e tests, now the existing holdBack and address helpers. Left: 'terminal or parking' stands in places.ts and panel.ts, because one says when a question is over and the other where an answer may go; Ask.svelte stops Escape by key and by the cancel event, because a phone's back gesture sends only the second; older request holding by hand in the epics e2e test and stall(), not from this ticket.
-  Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
-  First pass, folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress'.
-  Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies; 'l.depth * 1' in Links.svelte, older code that only moved file.
+  note: edge: fix-now: core/web/ui/src/app/App.svelte:105 looks up "is this a parking lane" in the lanes of the board on screen, not of the ticket's own board; a ticket of another board parked in a lane only that board has (seen in the browser: lane "On hold") shows its badge but not the "blocked <reason>" line under the title. Use panel.ticket.panel.lanes, as panelLane just above it does, and add an e2e case
+  note: edge: the lane picked for an answer or in Give back goes back to in-progress when the dialog is closed or another ticket is opened, while the typed text stays; keep the lane with the text. The lane is visible before the press
+  note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
+  note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at 2ed105e1, 0 change, 0 pre-existing"
 test-verdict: "pass: at 2ed105e1 go test ./... RC=0, npm test 337/337, rebuilt dist identical, e2e 183/183 Chromium and Firefox; DoD 1-8 and 10-17 verified, DoD 9 (seen by a person) left for the person. HTTP on a scratch repo: parallel answers give one 200 and one 409, parallel same-lane notes both land, stale lane 409 with nothing written, unwritable store 500 with file unchanged. 1 edge note (picked lane not kept)"
+review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds. One small edge goes back first (fix-now). Item 9, seen by a person, is open as it should be"
+review-round: 5
+review-check: |-
+  1. In /home/rukawa/orca/workspaces/jaira/6nacpe build the binary: docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6nacpe ./cmd/jaira
+  2. Go to a repository with a board you can play with and run: /home/rukawa/ai-tmp/jaira-6nacpe web --port 4801. The page opens.
+  3. Click a ticket in signoff. It opens on the Review tab; Accept and Give back stand under the title without scrolling.
+  4. Press Give back, type a note, press Escape. The dialog closes, the note is listed as unsaved text at the top and the ticket has not moved.
+  5. Open a ticket with a question (or type one under Overview, Question). The box "The agent asks" appears with an answer field and the lane in-progress chosen.
+  6. Type an answer and press "Answer and resume". The ticket moves to in-progress, the box is gone, and the Notes tab ends with your answer and "Question was: ...".
+  7. Open a ticket in blocked. The reason stands under the title beside a red "blocked" mark; no answer box.
+  8. Open a normal ticket. No box; press a checklist box twice: it goes to doing, then done.
+  9. Press "Theme" at the bottom left until the page is dark and look at the tickets of steps 3, 5, 7 and 8 again: all text is readable.
+  10. Make the window 390 pixels wide (F12, phone view) and look at the same four again: the panel fills the screen, the buttons of steps 3 and 5 are in view without scrolling.
+  11. Steps 3 to 10 are the definition-of-done item "seen by a person": tick it if they looked right.
+review-verdict-gaps: |-
+  note: edge: fix-now: core/web/ui/src/app/App.svelte:105 looks up "is this a parking lane" in the lanes of the board on screen, not of the ticket's own board; a ticket of another board parked in a lane only that board has (seen in the browser: lane "On hold") shows its badge but not the "blocked <reason>" line under the title. Use panel.ticket.panel.lanes, as panelLane just above it does, and add an e2e case
+  note: edge: the lane picked for an answer or in Give back goes back to in-progress when the dialog is closed or another ticket is opened, while the typed text stays; keep the lane with the text. The lane is visible before the press
+  note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
+  note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
