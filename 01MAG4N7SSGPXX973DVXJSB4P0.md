@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:43:11Z
+updated-at: 2026-12-23T05:43:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
@@ -53,6 +53,16 @@ review-verdict-gaps: |-
   note: limit: with fewer than ten finished tickets and a filter that hides all of them, the last lane is a thin strip and shows no File away button; clear the filter to get it back
   note: elsewhere: new ticket: the Board page does not load ("Loading..." for good, each_key_duplicate) when one ticket lies in two logbook folders of the last days, as after two people filed it and merged; core/web/ui/src/entities/board/model/columns.ts:50 keys the filed cards by id and core/ticket/store.go:783 LoggedSince returns both; there before this change (32aeea6c), seen in Chromium
   note: elsewhere: internal/cli/tickets.go:1503 filedAway does not report a ticket in the old .jaira/sync/<folder>/ as filed away, while the Logbook page lists it; the same before this change
+review-check: |-
+  1. In a terminal: cd /home/rukawa/orca/workspaces/jaira/jsb4p0, then build the program: docker run --rm -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-jsb4p0 ./cmd/jaira
+  2. Make a test board: mkdir -p ~/ai-tmp/logbook-try && cd ~/ai-tmp/logbook-try && git init && git commit --allow-empty -m start && ~/ai-tmp/jaira-jsb4p0 init
+  3. Make two finished tickets: run this twice with another title: ~/ai-tmp/jaira-jsb4p0 create "Try one" --goal g --context c --dod d ; then for each: ~/ai-tmp/jaira-jsb4p0 move <id> --to done --force
+  4. Start the board: ~/ai-tmp/jaira-jsb4p0 web --port 0 . The browser opens; choose logbook-try on the left. You see both tickets in Done and a File away button at the top of that lane.
+  5. Click File away. A question says "File away 2 finished tickets?" and that there is no undo. Click Cancel: both tickets are still there.
+  6. Click File away again and confirm. The dialog says "2 filed in the logbook". Click Open logbook.
+  7. (seen by a person: file all, open the logbook, restore one) Under Today you see both tickets with "Done, filed by <you>". Click Restore on one: a line says it is back on the board. Click Open: the board shows it in Done.
+  8. The blocker: in a second terminal, cd ~/ai-tmp/logbook-try/.jaira/logbook/*/ and copy the remaining file: f=$(ls 01*.md) && cp "$f" "copy of $f" . Open Logbook and reload. Good: the ticket is listed once. Broken, as now: the page is empty.
+  9. Stop the board with Ctrl-C.
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
