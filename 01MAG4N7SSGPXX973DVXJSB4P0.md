@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:18:32Z
+updated-at: 2026-12-23T05:35:49Z
 updated-by: Kinan
-claimed-by: DZQ75T-532299
-claimed-at: 2026-12-23T04:50:57Z
+claimed-by: DZQ75T-1800279
+claimed-at: 2026-12-23T05:35:49Z
 outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane; two API endpoints behind them. Round 3 fixes the bug hunt's findings: a filed ticket's place is read from its own folder (also in 'jaira show'), File away speaks of the asked tickets only and takes handles, its dialog stays while the request runs, a rejected leftover file is no longer 'not on this computer', the archive is watched"
 outcome-why: "A person had no way to see what was finished or rejected, or to file the last lane, without a terminal; testing found wrong days under a folder named archive and silent or foreign kept lines"
 outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names each one that stayed. Checked: concurrency (file and ref disagree both ways, filed by another process meanwhile, dialog during the request); error paths (unreadable asked file named with reason); unusual input (handles, duplicates, repository under archive/ or logbook/, unrelated broken files); permissions unchanged. Ran: go test for core/ticket, link, edit, lane, web, internal/cli; npm test 324/324; e2e File away/logbook subset 7/7 in Chromium; full suites and Firefox left to testing"
