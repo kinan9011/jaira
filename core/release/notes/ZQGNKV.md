@@ -5,3 +5,4 @@
 - Read the badge beside a ticket under "Recently touched" in Ctrl K (⌘K) in 'jaira web': it says, as its card does, why the ticket does not move.
 - Press Enter again in a dialog of 'jaira web' after holding it: a held Enter no longer runs a search row, picks a lane or presses a button.
 - Read the dialog after moving several cards in 'jaira web': it names each card that was not moved because the board changed meanwhile.
+- Read the lane picker and the refusal dialog of 'jaira web' as the board is now: if another session moved a card meanwhile, the move is refused and names the card's lane, never "already in".

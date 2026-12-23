@@ -187,7 +187,9 @@ what was read).
   is preselected, and a row chosen with the arrows stays chosen. A failed
   search and a failing repository are named beside the commands. A held,
   repeating Enter does nothing here or in any other dialog's button or field;
-  arrows may repeat.
+  arrows may repeat. Which recent rows are listed, and their order, is fixed
+  when the search opens; what a row of the shown board says follows the board,
+  and a ticket that left it drops out of "Recently touched".
 - **Header**: repo name, open-ticket count, badges (board warnings, tickets to
   file, a newer release), the agents button, the filter field (same syntax as
   the TUI `/`: `key:value`, comma for or, quotes), "Filters", "Needs me" with
@@ -393,6 +395,11 @@ cards have no mark.
 - Every move names the lane the person saw when they acted (drag start, `m`);
   "Move it" and "Move anyway" name the same one. A ticket that left it is refused and the
   board shows where it is; moving it from there is a new decision.
+- What the picker and the refusal dialog say and mark follows the board as it is
+  now: "it is here" moves with the cards, a refusal whose ticket left says where
+  it is. A card is "already in" a lane only if it was there when the person
+  looked and still is; any other card is sent with the lane seen, so the server
+  names where it is.
 - An answer that arrives after a repo or board switch is still shown, naming
   the ticket, with nothing to retry or force.
 - A ticket that is read-only (`on-ref-only`, `behind-ref`, in the logbook) is

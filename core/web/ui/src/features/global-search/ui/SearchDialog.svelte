@@ -13,9 +13,17 @@
     onclose: () => void;
   } = $props();
 
-  // Read once, so a live update does not shift rows under the cursor.
+  // Which rows and their order are read once, so a live update does not shift
+  // them under the cursor. What a row says follows the board; a ticket that
+  // left it drops out.
   // svelte-ignore state_referenced_locally
-  const touched = recent;
+  const touched = recent.slice(0, 4).map((h) => `${h.repo}/${h.id}`);
+  const onBoard = $derived(new Map(recent.map((h) => [`${h.repo}/${h.id}`, h])));
+  // A hit of the loaded board says what the board says now.
+  const live = (h: Hit): Hit => {
+    const now = h.place === 'board' ? onBoard.get(`${h.repo}/${h.id}`) : undefined;
+    return now ? { ...h, title: now.title, lane: now.lane, badge: now.badge } : h;
+  };
 
   let text = $state('');
   let answer = $state<Answer | null>(null);
@@ -35,8 +43,8 @@
   const q = $derived(text.trim());
   const groups = $derived.by(() => {
     const found = q
-      ? byRepo(answer?.results ?? []).map((g) => ({ id: g.hits[0].repo, name: g.name, rows: g.hits.map(hitRow) }))
-      : [{ id: 'recent', name: 'Recently touched', rows: touched.map(hitRow) }];
+      ? byRepo((answer?.results ?? []).map(live)).map((g) => ({ id: g.hits[0].repo, name: g.name, rows: g.hits.map(hitRow) }))
+      : [{ id: 'recent', name: 'Recently touched', rows: touched.flatMap((k) => onBoard.get(k) ?? []).map(hitRow) }];
     const cmds = matching(commands, q).map((c): Row => ({ key: `c:${c.text}`, command: c }));
     return [...found, { id: 'commands', name: 'Commands', rows: cmds }].filter((g) => g.rows.length);
   });

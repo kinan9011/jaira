@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText, split } from './moves.ts';
+import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText, split, there } from './moves.ts';
 
 const t = (id: string, status: string, at = '2026-01-01T10:00:00Z') => ({ id, handle: id, title: id, status, updated_at: at });
 const board = (...ts: ReturnType<typeof t>[]) => ({
@@ -126,6 +126,21 @@ test('what a move that needs no dialog says', () => {
 });
 
 test('a move leaves out the cards that may not go, not the ones already there', () => {
-  const from = { gone: 'todo', busy: 'todo', goes: 'todo', there: 'done' };
-  assert.deepEqual(split(from, 'done', new Set(['goes', 'there'])), { going: ['goes'], left: ['gone', 'busy'] });
+  // [lane when noted, lane on the board now, may move, what a move to done does]
+  const cases: [string, string, string | undefined, boolean, 'going' | 'left' | 'there'][] = [
+    ['still elsewhere', 'todo', 'todo', true, 'going'],
+    ['still in the target', 'done', 'done', true, 'there'],
+    ['in the target, read-only now', 'done', 'done', false, 'there'],
+    ['left the target meanwhile: sent, the server names its lane', 'done', 'todo', true, 'going'],
+    ['reached the target meanwhile: sent, the server names its lane', 'todo', 'done', true, 'going'],
+    ['moved between two other lanes', 'todo', 'human', true, 'going'],
+    ['gone from the board', 'todo', undefined, false, 'left'],
+    ['gone, noted in the target', 'done', undefined, false, 'left'],
+    ['left the target and a move of it is out', 'done', 'todo', false, 'left'],
+  ];
+  for (const [name, noted, now, free, want] of cases) {
+    const got = split({ a: noted }, now === undefined ? {} : { a: now }, 'done', new Set(free ? ['a'] : []));
+    assert.deepEqual(got, { going: want === 'going' ? ['a'] : [], left: want === 'left' ? ['a'] : [] }, name);
+    assert.equal(there({ a: noted }, now === undefined ? {} : { a: now }, 'done', 'a'), want === 'there', name);
+  }
 });

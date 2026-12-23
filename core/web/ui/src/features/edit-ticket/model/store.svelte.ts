@@ -95,16 +95,15 @@ export function offerRestore(repo: string, tickets: { id: string; handle: string
 
 // One ticket after the other: the server restores one at a time.
 async function restore(repo: string, tickets: { id: string; handle: string }[]) {
-  const back: string[] = [];
+  const back: typeof tickets = [];
   const stayed: { handle: string; why: string }[] = [];
-  const warnings: string[] = [];
   for (const t of tickets) {
-    if (await post(repo, t.id, 'restore', '/restore')) {
-      back.push(t.handle);
-      warnings.push(...[noticeOf(repo, t.id), ...unqueuedOf(repo, t.id).map(([, m]) => m)].filter(Boolean));
-    } else stayed.push({ handle: t.handle, why: refusalOf(repo, t.id, 'restore') || 'a restore of it is already running' });
+    if (await post(repo, t.id, 'restore', '/restore')) back.push(t);
+    else stayed.push({ handle: t.handle, why: refusalOf(repo, t.id, 'restore') || 'a restore of it is already running' });
   }
-  say(restoredText(back, stayed, warnings), [], stayed.length + warnings.length > 0);
+  // Read after the loop: a later push sends the whole queue and ends a warning.
+  const warnings = back.flatMap((t) => [noticeOf(repo, t.id), ...unqueuedOf(repo, t.id).map(([, m]) => m)]).filter(Boolean);
+  say(restoredText(back.map((t) => t.handle), stayed, warnings), [], stayed.length + warnings.length > 0);
 }
 
 export const busyOf = (repo: string, id: string, name: string) => !!under[`${at(repo, id)}/${name}`];

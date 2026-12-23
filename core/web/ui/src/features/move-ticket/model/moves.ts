@@ -134,10 +134,16 @@ export function retries(
 export const worthTelling = (results: MoveResult[], pushError = '') =>
   !!pushError || results.some((r) => r.refusal || r.error || r.trim_error || r.not_queued);
 
+// Nothing to do for this card: it was in the lane when the person looked and
+// still is. from is what they saw, now what the board shows.
+export const there = (from: Record<string, string>, now: Record<string, string>, to: string, id: string) =>
+  from[id] === to && now[id] === to;
+
 // The cards of a move that asks for another lane: those that may go, and those
-// that may not any more (gone, read-only, a move still out).
-export function split(from: Record<string, string>, to: string, free: Set<string>) {
-  const elsewhere = Object.keys(from).filter((id) => from[id] !== to);
+// that may not any more (gone, read-only, a move still out). A card that changed
+// lanes meanwhile goes too, naming the lane seen: the server refuses it.
+export function split(from: Record<string, string>, now: Record<string, string>, to: string, free: Set<string>) {
+  const elsewhere = Object.keys(from).filter((id) => !there(from, now, to, id));
   return { going: elsewhere.filter((id) => free.has(id)), left: elsewhere.filter((id) => !free.has(id)) };
 }
 

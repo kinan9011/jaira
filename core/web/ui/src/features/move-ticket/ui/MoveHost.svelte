@@ -6,7 +6,8 @@
   import { handleOf } from '@/entities/ticket';
   import { say } from '@/shared/lib/toast.svelte';
   import { move, moveTo, scope } from '../model/move.svelte';
-  import { movedText, overlay, settled } from '../model/moves';
+  import { movedText, overlay, settled, there } from '../model/moves';
+  import { lanesOf } from '../model/select';
   import LanePicker from './LanePicker.svelte';
   import MoveDialog from './MoveDialog.svelte';
 
@@ -34,22 +35,30 @@
   const movingName = (ids: string[]) => {
     if (ids.length > 1) return `${ids.length} cards`;
     const t = Object.values(shown.tickets).flat().find((t) => t.id === ids[0]);
-    return t ? `${t.handle} ${t.title}` : '';
+    return t ? `${t.handle} ${t.title}` : handleOf(ids[0] ?? '');
   };
+  // Where the picked cards are now, not where they were when m was pressed: the
+  // marks and the words follow the board. What is sent names the noted lanes.
+  const at = $derived(move.picking ? lanesOf(shown.tickets, Object.keys(move.picking)) : {});
+  const here = $derived.by(() => {
+    const lanes = Object.keys(move.picking ?? {}).map((id) => at[id]);
+    return new Set(lanes).size === 1 ? (lanes[0] ?? '') : '';
+  });
 </script>
 
 {#if move.picking}
   <LanePicker
     what={movingName(Object.keys(move.picking))}
     lanes={data.lanes}
-    current={Object.values(move.picking)[0]}
-    here={new Set(Object.values(move.picking)).size === 1 ? Object.values(move.picking)[0] : ''}
+    current={at[Object.keys(move.picking)[0]] ?? ''}
+    {here}
     onpick={(to) => {
       const from = move.picking ?? {};
+      const now = at;
       move.picking = null;
       // Picking the lane the cards are in moves nothing, and says so.
       const ids = Object.keys(from);
-      if (ids.length && Object.values(from).every((l) => l === to)) {
+      if (ids.length && ids.every((id) => there(from, now, to, id))) {
         const lane = data.lanes.find((l) => l.id === to)?.name ?? to;
         say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf));
       } else void moveTo(shown, from, to);
@@ -58,5 +67,5 @@
   />
 {/if}
 {#if move.dialogs[0]}
-  {#key move.dialogs[0]}<MoveDialog d={move.dialogs[0]} />{/key}
+  {#key move.dialogs[0]}<MoveDialog d={move.dialogs[0]} lanes={data.lanes} now={lanesOf(shown.tickets, move.dialogs[0].results.map((r) => r.id))} />{/key}
 {/if}

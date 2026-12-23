@@ -2,12 +2,24 @@
   import { neededFields, ready } from '../model/moves';
   import { close, retry, type Dialog } from '../model/move.svelte';
   import { handleOf } from '@/entities/ticket';
+  import type { BoardLane } from '@/entities/board';
   import Icon from '@/shared/ui/Icon.svelte';
 
   // What a move has to say: moved and refused tickets with their reasons, the
   // fields the refusals ask for, and the force behind a second confirm.
   // Everything of the ticket and the server is drawn as text.
-  let { d }: { d: Dialog } = $props();
+  let { d, lanes, now }: {
+    d: Dialog;
+    lanes: BoardLane[];
+    // Where the board shows each ticket now.
+    now: Record<string, string>;
+  } = $props();
+
+  // Said under a refusal whose ticket is no longer where the person saw it.
+  const since = (id: string) => {
+    if (d.stale || now[id] === d.from[id]) return '';
+    return now[id] ? `It is in ${lanes.find((l) => l.id === now[id])?.name ?? now[id]} now.` : 'It is not on the board now.';
+  };
 
   const LABELS: Record<string, string> = {
     question: 'Question for the person', reason: 'What it waits on', note: 'What is still open', what: 'What was done', why: 'Why',
@@ -62,6 +74,7 @@
         <!-- Not the refusal itself: what rejected the last retry of it. -->
         {#if r.rejected}<p role="alert">{r.rejected}</p>{/if}
         {#each r.refusal!.refused as v}<p>{v.message}</p>{/each}
+        {#if since(r.id)}<p role="status">{since(r.id)}</p>{/if}
         {#if r.not_queued}<p role="status">{r.not_queued}</p>{/if}
       </div>
     </div>

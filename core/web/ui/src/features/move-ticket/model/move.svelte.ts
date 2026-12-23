@@ -4,7 +4,7 @@ import { say } from '@/shared/lib/toast.svelte';
 import { noted, pushFailure } from '@/shared/lib/push';
 import { postMove } from '../api/move';
 import { merge, movedText, retries, split, worthTelling, type Group, type MoveResult, type Pendings, type Values } from './moves';
-import { draggable } from './select';
+import { draggable, lanesOf } from './select';
 
 // What one move still has to say, and what it was asked for so far.
 export interface Dialog {
@@ -79,7 +79,7 @@ export function endDrag() {
 export async function moveTo(data: BoardData, from: Record<string, string>, to: string) {
   const lane = data.lanes.find((l) => l.id === to);
   if (!lane || lane.unknown) return;
-  const { going, left } = split(from, to, draggable(data, move.pending));
+  const { going, left } = split(from, lanesOf(data.tickets, Object.keys(from)), to, draggable(data, move.pending));
   const why = 'Not moved: the board changed meanwhile';
   if (!going.length) {
     // Asked to go elsewhere, yet none may: a move of it is out, or it left.

@@ -1560,6 +1560,57 @@ test('the lane picker moves from the lane shown when m was pressed', async () =>
   await elsewhere(id, 'in-progress');
 });
 
+test('the lane picker judges by the board as it is now, and sends the lane seen', async () => {
+  const note = () => picker().getByRole('button').filter({ hasText: 'it is here' });
+  const open = async (id: string) => {
+    await card(id).getByRole('button').focus();
+    await page.keyboard.press('m');
+    await picker().waitFor();
+    assert.match(await note().innerText(), /Todo/);
+  };
+  // Moved away from the target, then to it: the mark follows, the pick is sent
+  // with the lane seen and the server says where the ticket is.
+  for (const [to, target] of [['backlog', 'Todo'], ['backlog', 'Backlog']]) {
+    const id = ticket(`moved under the picker, then ${target}`);
+    await inLane(id, 'todo');
+    await open(id);
+    jaira('move', id, '--to', to);
+    await inLane(id, to);
+    await until(async () => /Backlog/.test(await note().innerText()), 'the mark stayed in the old lane');
+    sent = [];
+    await picker().getByRole('button', { name: target }).click();
+    await elsewhere(id, 'backlog');
+    assert.deepEqual(sent.map((b) => b.from), [{ [id]: 'todo' }]);
+    assert.doesNotMatch(await page.locator('body').innerText(), /already in/);
+    await button('Close').click();
+  }
+  // Two cards, one moved out of the target: it is named, not dropped.
+  const out = ticket('left the target');
+  const goes = ticket('goes to the target', 'backlog');
+  await inLane(out, 'todo');
+  await pick(out);
+  await pick(goes);
+  await page.keyboard.press('m');
+  await picker().waitFor();
+  jaira('move', out, '--to', 'backlog');
+  await inLane(out, 'backlog');
+  await picker().getByRole('button', { name: 'Todo' }).click();
+  await onDisk(goes, 'todo');
+  await dialog().getByRole('listitem').filter({ hasText: 'left the target' }).filter({ hasText: 'it is in backlog now' }).waitFor();
+  assert.equal(show(out).status, 'backlog');
+});
+
+test('a refusal left open says where its ticket has gone', async () => {
+  const id = ticket('gone under the refusal');
+  await inLane(id, 'todo');
+  await drag(id, 'human');
+  await dialog().waitFor();
+  jaira('move', id, '--to', 'backlog');
+  await dialog().getByText('It is in Backlog now.').waitFor();
+  jaira('archive', id);
+  await dialog().getByText('It is not on the board now.').waitFor();
+});
+
 test('Retry after another session moved the ticket writes nothing', async () => {
   const id = ticket('retried late');
   await drag(id, 'human');
@@ -4399,6 +4450,42 @@ test('File away of one, of several, and Archive offer Restore; a refused one sta
   await toast().filter({ hasText: 'Not restored:' }).getByRole('button', { name: 'Close' }).click();
   await until(async () => (await toast().count()) === 0, 'the move message never went');
   assert.ok(!onBoard(gone));
+});
+
+test('a push warning a later Restore ended is not said', async () => {
+  await home();
+  const ids = [ticket('first restored'), ticket('second restored')];
+  for (const id of ids) {
+    jaira('move', id, '--to', 'done', '--force');
+    await inLane(id, 'done');
+  }
+  await lane('done').getByRole('button', { name: 'File away' }).click();
+  await filing().getByRole('button', { name: 'File away' }).click();
+  await filing().waitFor({ state: 'detached' });
+  let n = 0;
+  await page.route('**/tickets/*/restore', async (r) => {
+    const answer = await r.fetch();
+    const body = await answer.json();
+    if (n++ === 0) body.push_error = 'remote unreachable';
+    await r.fulfill({ response: answer, json: body });
+  });
+  await toast().getByRole('button', { name: 'Restore', exact: true }).click();
+  await toast().getByText(/tickets are back on the board/).waitFor();
+  assert.ok(!(await toast().innerText()).includes('remote unreachable'), 'an ended warning was said');
+});
+
+test('a recent row of Ctrl K follows the board while the search is open', async () => {
+  await home();
+  const id = ticket('watched in search');
+  const other = ticket('archived under search');
+  await inLane(other, 'todo');
+  await openSearch();
+  await option(/watched in search.*todo/).waitFor();
+  jaira('move', id, '--to', 'backlog');
+  await option(/watched in search.*backlog/).waitFor();
+  jaira('archive', other);
+  await option(/archived under search/).waitFor({ state: 'detached' });
+  await page.keyboard.press('Escape');
 });
 
 // The redesigned board. Last, as these fill lanes the tests above drag across.
