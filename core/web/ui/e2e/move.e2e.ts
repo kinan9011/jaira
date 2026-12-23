@@ -2734,6 +2734,8 @@ test('a picture in markdown keeps its address and alt text as a link would; a da
     '[![f &amp; g](http://h.invalid/f.png)](http://h.invalid/m)',
     '![script](javascript:alert(1))',
     '![page](data:text/html,x)',
+    '![s](http://h.invalid/t.png "the &amp; title")',
+    '[![g](http://h.invalid/g.png "inner")](http://h.invalid/n)',
   ].join(' '));
   await inLane(id, 'todo');
   await card(id).locator('.handle').click();
@@ -2746,6 +2748,12 @@ test('a picture in markdown keeps its address and alt text as a link would; a da
     ['e', q, '_blank'],
     ['', 'http://h.invalid/l', '_blank'], // holds the data: picture
     ['f & g', 'http://h.invalid/m', '_blank'],
+    ['s', 'http://h.invalid/t.png', '_blank'],
+    ['g', 'http://h.invalid/n', '_blank'],
+  ]);
+  // A picture's title stays what hovering the text shows.
+  assert.deepEqual(await note.locator('a').evaluateAll((all) => all.map((a) => a.getAttribute('title'))), [
+    null, null, null, null, null, 'the & title', 'inner',
   ]);
   assert.deepEqual(await note.locator('img').evaluateAll((all) => all.map((i) => [i.getAttribute('alt'), i.getAttribute('src')])), [
     ['dot', dot], ['', dot], ['linked dot', dot],
@@ -2754,13 +2762,18 @@ test('a picture in markdown keeps its address and alt text as a link would; a da
 });
 
 test('the tile of a repository starts with a whole character', async () => {
+  // A surrogate pair, a flag, a joined emoji and a letter with a combining accent.
+  const firsts = ['\u{1F680}', '\u{1F1E9}\u{1F1EA}', '\u{1F469}\u200D\u{1F4BB}', 'E\u0301'];
+  let first = '';
   await page.route('**/api/repos', async (route) => {
     const res = await route.fetch();
     const repos = (await res.json()) as { name: string }[];
-    await route.fulfill({ response: res, json: repos.map((r) => ({ ...r, name: `\u{1F680} ${r.name}` })) });
+    await route.fulfill({ response: res, json: repos.map((r) => ({ ...r, name: `${first} ${r.name}` })) });
   });
-  await home();
-  assert.equal(await sidebar().locator('.init').first().textContent(), '\u{1F680}');
+  for (first of firsts) {
+    await home();
+    assert.equal(await sidebar().locator('.init').first().textContent(), first);
+  }
 });
 
 test('the search button opens the search, and the count follows a ticket into signoff', async () => {

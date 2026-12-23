@@ -22,13 +22,15 @@ function unfetch(body: HTMLElement) {
     const src = img.getAttribute('src') ?? '';
     if (/^data:image\//i.test(src)) continue;
     // A link cannot hold a link, and the link must pass what any link passes.
-    const linked = img.closest('a');
-    if (src && !linked && DOMPurify.isValidAttribute('a', 'href', src)) {
-      const a = body.ownerDocument.createElement('a');
-      a.href = src;
-      a.textContent = img.alt || src;
-      img.replaceWith(a);
-    } else img.replaceWith(img.alt || (linked ? src : ''));
+    let link = img.closest('a');
+    if (src && !link && DOMPurify.isValidAttribute('a', 'href', src)) {
+      link = body.ownerDocument.createElement('a');
+      link.href = src;
+      link.textContent = img.alt || src;
+      img.replaceWith(link);
+    } else img.replaceWith(img.alt || (link ? src : ''));
+    // The picture's title stays on hover, unless the link brought its own.
+    if (link && img.title) link.title ||= img.title;
   }
 }
 
