@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:57:46.001Z
+updated-at: 2026-12-23T09:59:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-3795700
 claimed-at: 2026-12-23T09:34:30Z
@@ -37,7 +37,7 @@ round: 5
 back-from: testing
 back-by: lane
 back-count: 2
-review-gaps: "Removed: the condition identity was written three times (filterterm.ts, FilterChips, FiltersMenu), now conditionId(); splitTerm uses bare(); the paused-or-reload branch stood twice in live.ts, now reread(); the singular/plural of agents twice in AgentsMenu; the wrapper div around BoardPage, whose CSS only undid its own padding; CSS without effect in Hollow, Popover, Header and App; in e2e the add-a-repository call three times, now addRepo(), plus the sidebar locators. Two unsteady e2e tests repaired (see note). 36 views compared old and new (1440 and 390px, light and dark): no difference beyond capture noise. Left: the one-line keyframes 'rise' in both Hollow and Notice (sharing it means styles.css, which other tickets edit); splitTerm/setTerm beside addValue/conditions (they really differ: merge against keep apart); the setTerm/Set difference for a value ending in a colon (older, critique round 2); the .sr rule in Header beside the similar one in Sidebar. Round 4 removed: FiltersMenu spelled out the cleaned lower-case value that conditionId() already gives, and read the filter two ways (splitTerm for the ticks, conditions for unticking), now one lookup; conditions() cleaned each value twice; the nested else/if of the Logbook view and a second lanes expression in App. Compared old and new tick lookup over 7.3 million cases: no difference. Left: Popover calls onclose on close and again on teardown (needed, and harmless twice)."
+review-gaps: "Round 5, read the merge de84086e and everything the ticket holds against feat/web-board. Removed: the release note line on Create epic, 6F39PB.md says the same and more. Nothing dead found: tsc with unused checks over the e2e file shows only an older one (move.e2e.ts:2448, left), no caller-less export or CSS from the merge, dist rebuilds identical. Left: features/filter-board and features/filter-tickets each have a FiltersMenu and a chip row with the same focus rule after a removal (about 5 lines); they differ in data (typed q= text against a form with dates and places), labels and wrapping, so one component would change what the Epics page shows. Left: small CSS copies (.cnt in Header, Sidebar and filter-tickets; .sr; the rise keyframes) and BoardPage's .mark, now used by one line only: not worth a new UI build."
 test-verdict: "fail: DoD 2 and 12 unmet (removing a chip can change another condition, see testing note); gates green at f2533595: go vet + go test -race exit 0, npm test 356/356, rebuilt dist identical, e2e chromium 162/162 (TMPDIR outside home); Firefox not run; DoD 9 left for the person; own run: tick/chips/offline/Retry on a scratch board at 1440/900/390, board files unchanged (page only filters, no new write path)"
 hunt-verdict: "fail: bughunt done at f2533595, 3 change findings, 0 pre-existing; finding 3 (chip removal eats a word) breaks DoD 2/12; findings 1 and 2 are edge notes"
 ---
