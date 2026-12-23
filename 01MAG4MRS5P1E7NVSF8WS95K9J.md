@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:04Z
+updated-at: 2026-12-23T03:45:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -47,7 +47,8 @@ claimed-at: 2026-12-23T02:48:35Z
   proof: e2e 'loading, a failed first read, no match, an empty board and a broken repository each have their screen'; 'offline says how many changes wait'
 - [x] The update notice and the warnings are still reachable
   proof: e2e 'the warnings, to file and update badges open what they opened before'
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 344 pass; e2e chromium 162 pass, new tests firefox 15 pass; go test ./... all ok; dist rebuilt; core/release/notes/S95K9J.md
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
 - [ ] Retry reconnects and re-reads the board; the notice shows how many changes wait and never says they were pushed (decision Kinan 2026-12-23)
