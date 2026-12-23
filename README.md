@@ -63,7 +63,8 @@ mixes committed content with scratch state.
 - **Epics and `jaira web`.** `jaira epic create`, `add`, `ls` and `show` group
   tickets into features and count done X of Y, follow-ups included. `jaira web`
   opens the board on 127.0.0.1:4747; its Epics view drags tickets onto epics and
-  shows each epic's progress. Epics need a repository with a remote.
+  shows each epic's progress. Epics need a repository with a remote. You
+  create epics there, not tickets: the teamlead splits an epic into tickets.
   - Use case: sort a backlog into features with the mouse, then see how far
     each feature is.
 - **Lanes are agent steps.** A lane can carry a prompt, a model tier and the

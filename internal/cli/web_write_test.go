@@ -78,14 +78,25 @@ func (b *writeBoard) want(code int, method, path, body string) map[string]any {
 
 func quote(s string) string { j, _ := json.Marshal(s); return string(j) }
 
+// create makes a ticket with the command, the page's own create taking only
+// follow-ups, and pulls it where the board has a remote and it is on its ref.
 func (b *writeBoard) create(title string) string {
 	b.t.Helper()
-	return b.want(200, "POST", "", `{"title":`+quote(title)+`,"goal":"g","context":"c","dod":["first","second"],"assignee":"ada"}`)["id"].(string)
+	id := jsonOf(b.t, b.dir, "create", title, "--goal", "g", "--context", "c", "--dod", "first", "--dod", "second", "--assignee", "ada")["id"].(string)
+	_, _ = runCLI(b.t, b.dir, "pull", id) // refused where the file is there already
+	return id
+}
+
+// follows is the field that makes a create of the page's a follow-up.
+func (b *writeBoard) follows() string {
+	b.t.Helper()
+	return `"follows":` + quote(b.create("Source"))
 }
 
 func TestWebCreatesAndPatchesATicket(t *testing.T) {
 	b := newWriteBoard(t)
-	ans := b.want(200, "POST", "", `{"title":"Login form","goal":"sign in","context":"why","dod":["works","tested"],"tags":["My UI","backend"],"assignee":"ada","lane":"todo"}`)
+	src := b.follows()
+	ans := b.want(200, "POST", "", `{`+src+`,"title":"Login form","goal":"sign in","context":"why","dod":["works","tested"],"tags":["My UI","backend"],"assignee":"ada","lane":"todo"}`)
 	id := ans["id"].(string)
 	if ans["title"] != "Login form" || ans["status"] != "todo" || ans["assignee"] != "ada" || ans["ready"] != true {
 		t.Fatalf("created = %v", ans)
@@ -119,9 +130,9 @@ func TestWebCreatesAndPatchesATicket(t *testing.T) {
 	for _, body := range []string{`{"status":"done"}`, `{"id":"x"}`, `{"approved":"me"}`, `{"nope":1}`, `{"mode":"loud"}`, `{}`, `[]`} {
 		b.want(400, "PATCH", "/"+id, body)
 	}
-	b.want(400, "POST", "", `{"goal":"no title"}`)
-	b.want(400, "POST", "", `{"title":"x","lane":"no-such-lane"}`)
-	b.want(400, "POST", "", `{"title":"x","tags":["front/end"]}`)
+	b.want(400, "POST", "", `{`+src+`,"goal":"no title"}`)
+	b.want(400, "POST", "", `{`+src+`,"title":"x","lane":"no-such-lane"}`)
+	b.want(400, "POST", "", `{`+src+`,"title":"x","tags":["front/end"]}`)
 	b.want(404, "PATCH", "/ZZZZZZ", `{"goal":"x"}`)
 	b.want(400, "POST", "", ``)
 	if w := webDo(t, b.h, "PATCH", b.base+"/"+id, strings.Repeat("x", 2<<20)); w.Code != 400 {
@@ -346,8 +357,9 @@ func TestEveryWriteRefusesWhatATicketFileCannotHold(t *testing.T) {
 		web  func(text string) (method, path, body string)
 		cli  func(text string) []string
 	}
+	src := b.follows()
 	surfaces := []surface{
-		{"title", func(x string) (string, string, string) { return "POST", "", `{"title":` + quote(x) + `}` },
+		{"title", func(x string) (string, string, string) { return "POST", "", `{` + src + `,"title":` + quote(x) + `}` },
 			func(x string) []string { return []string{"create", x} }},
 		{"goal", func(x string) (string, string, string) { return "PATCH", "/" + id, `{"goal":` + quote(x) + `}` },
 			func(x string) []string { return []string{"set", id, "goal=" + x} }},
@@ -478,7 +490,7 @@ func TestALineBreakForgesNoChecklistItemOrSection(t *testing.T) {
 	forgedTitle := "t\n\n## Plan\n\n- [x] x"
 
 	// web: create, add an item
-	id := b.want(200, "POST", "", `{"title":`+quote(forgedTitle)+`,"goal":"g","context":"c","dod":[`+quote(forgedDoD)+`],"assignee":"ada"}`)["id"].(string)
+	id := b.want(200, "POST", "", `{`+b.follows()+`,"title":`+quote(forgedTitle)+`,"goal":"g","context":"c","dod":[`+quote(forgedDoD)+`],"assignee":"ada"}`)["id"].(string)
 	b.want(200, "POST", "/"+id+"/dod", `{"items":[`+quote(forgedDoD)+`]}`)
 	// cli: create, add an item
 	cid := jsonCLI(t, b.dir, "create", forgedTitle, "--dod", forgedDoD, "--goal", "g", "--context", "c", "--assignee", "ada")["id"].(string)
@@ -834,4 +846,21 @@ func TestWebRemovalNamesEveryMilestoneNotQueued(t *testing.T) {
 			t.Errorf("%s: unqueued = %v, not_queued = %q", name, rec.Unqueued, rec.NotQueued)
 		}
 	}
+}
+
+// A person creates epics on this board, so a ticket made through it has to
+// follow another one.
+func TestWebCreateNeedsATicketToFollow(t *testing.T) {
+	b := newWriteBoard(t)
+	src := b.follows()
+	before := len(ticketFiles(t, b.dir))
+	for _, body := range []string{`{"title":"x"}`, `{"title":"x","follows":" "}`} {
+		if ans := b.want(400, "POST", "", body); !strings.Contains(fmt.Sprint(ans["error"]), "epics, not tickets") {
+			t.Errorf("%s: %v", body, ans)
+		}
+	}
+	if n := len(ticketFiles(t, b.dir)); n != before {
+		t.Errorf("a refused create wrote a file: %d -> %d", before, n)
+	}
+	b.want(200, "POST", "", `{`+src+`,"title":"x"}`)
 }

@@ -19,6 +19,7 @@ jaira next --per-lane --json     # which lanes have work, which are yours
 jaira resume                     # what was already in flight
 jaira list --actionable --json   # what could start right now
 jaira boards                     # the boards of this repository, what each is for
+jaira epic ls --json             # the features; one with a total of 0 has no tickets yet
 ```
 
 `next` and `list` show one board, today's. When `jaira boards` lists more than
@@ -68,6 +69,19 @@ reads, `jaira list --json`, by the same rule:
 
 One table, `Handle | Lane | Title | who`, grouped by day. Nothing in the
 seven days: say so in one line.
+
+## An epic without tickets is yours to split
+
+The person describes features as epics; the tickets are yours to make. An open
+epic with a total of 0 in `jaira epic ls --json` is waiting for you.
+
+1. Read it: `jaira epic show <name>`. Too thin to split: ask the person, do not
+   guess.
+2. Read `jaira tags` and `jaira boards`, and shape tickets by the rules in
+   `jaira-role-brainstorm`.
+3. Show the list, one line each (title, goal, order), and wait for a yes. After
+   a no, do not propose that epic again in this session.
+4. After the yes: `jaira create` each one, then `jaira epic add <name> <id>...`.
 
 ## What you actually decide
 

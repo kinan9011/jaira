@@ -107,7 +107,7 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 |---|---|
 | `POST tickets/{id}/move` `{to, from?, force?, question?, reason?, note?, what?, why?, resolves?}` | `jaira move` as a person makes it; **built** (94ZZ46). Same gates and `move.Move` as the terminal board: a person's move (claims an unassigned ticket, a send-back is the person's), and a forward move out of a human-exit lane into the terminal lane is the board's accept. `question`, `reason` and the outcome are staged before the gate and kept by a refused move, as the CLI does. A refusal is 409 `{error, refused[{code, field, message}], force_allowed, needs[]}`, with `not_queued`, `queued` and `unqueued` beside it when text the move had saved was recorded; `needs` names the fields (`question`, `reason`, `note`, `what`, `why`, `resolves`) that would satisfy it. A send-back out of a person's lane without `note` is refused with `needs: [note]` and `force_allowed: false`; an unknown lane is 400 and cannot be forced; a move to the lane the ticket is in writes nothing. The move hook and plugins fire as for the CLI. `from` is the lane the client showed the ticket in: it is checked inside the write, under the ticket's lock, and a ticket that is elsewhere is 409 `{error}` naming its lane, with nothing written, no question, reason or note either. `force` does not override it, since it overrides gates and not another session's move; without `from` nothing is checked. The answer of a landed move carries `overrode[]` (what force switched off), `dod_unticked` (the size of a definition of done with no item ticked) and `trim_error` (the lane's trim or logbook filing failed after the write), each only when set. Any local request that reaches the page is a person: a bare JSON POST to loopback accepts signoff into done (decided, pinned by `TestWebAcceptIsAnyLocalRequests`) |
 | `POST tickets/move` `{ids[], to, from?{id: lane}, ...as above}` | bulk move (D10); **built** (94ZZ46). 200 `{results[{id, moved, unchanged?, refusal?, overrode?, dod_unticked?, trim_error?, error?, status?, elsewhere?, ticket?}]}` in request order, duplicates moved once (two spellings of one ticket are one result), each ticket on its own gates and its own board's lanes; `from` is per ticket, keyed by any spelling of its id (handle, full id, prefix, either letter case), and a ticket that left its lane is refused alone (`error`, `status: 409`, `elsewhere: true`, no `refusal`, so nothing offers a retry; no other 409 sets `elsewhere`, and the page keeps the typed text for those); a ticket whose `from` entries, under different spellings, name different lanes is refused alone too (`status: 400`); empty `ids` or a `from` key that names no ticket of `ids` is 400 for the whole request; one push after the batch. The answer and each of its results carry `not_queued`, `queued` and `unqueued` as above, the answer `push_error` too |
-| `POST tickets` `{title, goal, context, dod[], assignee, tags[], board?, lane?, follows?}` | `jaira create`; **built** (V5CF3Y), answers the ticket; `follows` since 7VBM68, one naming nothing is 409 |
+| `POST tickets` `{title, goal, context, dod[], assignee, tags[], board?, lane?, follows?}` | `jaira create`; **built** (V5CF3Y), answers the ticket; `follows` since 7VBM68, one naming nothing is 409. Since PKKCQJ a blank `follows` is 400: a person creates epics, only a follow-up is theirs to add |
 | `PATCH tickets/{id}` `{title?, goal?, context?, assignee?, tier?, question?, mode?, waiting_on?, body?, version?}` | `jaira set`; **built** (V5CF3Y). `waiting_on` is the `blocked-reason` field. `version` is the opaque token every ticket answer (`GET tickets/{id}`, each write) carries as `version`, derived from the file's bytes, so it changes with every write, within one second too; given and no longer current: 409, checked under the write's lock (`updated_at` has a resolution of one second and is not a guard). `status`, `id`, `approved` and any other key: 400 |
 | `POST tickets/{id}/notes` `{text}` | `jaira note`; **built** (V5CF3Y) |
 | `PATCH tickets/{id}/dod/{n}` `{section?: dod|plan|after-done, state?, text?, proof?, version?}`, `POST tickets/{id}/dod` `{section?, items[]}` | `jaira dod`, `jaira dod --add`; **built** (V5CF3Y). Out of range: 409. `version` as for `PATCH tickets/{id}` (7VBM68): a number read before another write cannot reach another item |
@@ -118,7 +118,7 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 | `POST tickets/{id}/archive` | `jaira archive`; **built** (V5CF3Y) |
 | `POST tickets/{id}/restore` | `jaira restore`; **built** (V5CF3Y), tickets only |
 | `POST tickets/{id}/logbook` | `jaira logbook`; **built** (V5CF3Y) |
-| `DELETE tickets/{id}` `{confirm: <handle>, version?}` | `jaira delete`, handle typed back; **built** (V5CF3Y). With `version` (YWGZM3, how the page takes back an empty new ticket): 409 and the file stays when the ticket was written since, or a milestone or an epic lists it |
+| `DELETE tickets/{id}` `{confirm: <handle>}` | `jaira delete`, handle typed back; **built** (V5CF3Y). |
 | epics: `GET epics`, `POST epics`, `PATCH epics/{name}`, `POST epics/{name}/tickets`, `DELETE epics/{name}/tickets/{id}`, `POST epics/{name}/close`, `.../reopen`, `GET unassigned` | built, the old portal (D9) |
 | `GET lanes` | built (legacy shape: id, name, kind) |
 | `GET/PATCH settings` | the TUI settings screen (`S`): `logbook_days` (0..9999), `dispatch` (lanes\|worker), `chat_model` (the board's `.jaira/chat-model`), `language`, `default_board` `{lanes, options, version}` (a missing or stale `version` is 409 and nothing is written); unknown keys and out-of-range values 400, written through `settings.Update`; the theme is client-side; **built** (095710) |
@@ -170,7 +170,7 @@ what was read).
   Milestone roadmap, Settings; "Install app" when the browser offers it.
 - **Header**: repo name, open-ticket count, the filter field (same syntax as the
   TUI `/`: `key:value`, comma for or, quotes), chips for active filters, the
-  milestone, person and tag pickers, search, "Needs me", "New ticket". The
+  milestone, person and tag pickers, search, "Needs me", "New epic". The
   address carries the filter as `q=` and "Needs me" as `me=1`; a repository
   switch clears both, a board switch keeps them.
 - **Board**: lanes left to right in the board's order, horizontal scroll. A lane
@@ -276,7 +276,7 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `j` `k` `↓` `↑` | next / previous card |
 | `g` `G` | first / last card in the lane |
 | `enter` | open the ticket in the drawer |
-| `esc` | one step per press: dialog, title box or picker, drawer, picked cards, filter |
+| `esc` | one step per press: dialog or picker, drawer, picked cards, filter |
 | `/` | focus the filter |
 | `M` | milestone picker |
 | `u` | people picker |
@@ -285,7 +285,7 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `Ctrl`/`Cmd`-`K` | search all repositories |
 | `z` | thin / wide empty lanes |
 | `c` | band on / off |
-| `n` | new ticket; in the drawer: a follow-up |
+| `n` | new epic; in the drawer: a follow-up |
 | `e` | edit fields in the drawer |
 | `m` | move the picked cards, else the open ticket, else the current card |
 | `f` | force a refused move, after confirming; in the refusal dialog only |

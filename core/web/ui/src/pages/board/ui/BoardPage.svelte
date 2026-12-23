@@ -6,13 +6,12 @@
   import { setLanes } from '@/entities/lane';
   import { Board } from '@/widgets/board';
   import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled } from '@/features/move-ticket';
-  import type { Draft } from '@/features/create-ticket';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
 
   // The lanes of the selected board with their cards. The last board stays on
   // screen when a refresh fails or the live stream drops, with a mark saying
   // so; the store refetches by itself when the stream is back.
-  let { data, repo, hold, refresh, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction, oncreated }: {
+  let { data, repo, hold, refresh, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction }: {
     data: BoardData;
     repo: string;
     hold: (on: boolean) => void;
@@ -26,7 +25,6 @@
     onopen: (id: string) => void;
     onboard: (name: string) => void;
     onaction: (name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') => void;
-    oncreated: (d: Draft) => void;
   } = $props();
 
   // Lane colours come from the board's order.
@@ -78,7 +76,7 @@
   };
 
   function key(e: KeyboardEvent) {
-    // Esc, after the dialog, the title box and the panel: the selection, then the filter.
+    // Esc, after the dialog and the panel: the selection, then the filter.
     if (closesPanel(e) && !ticket && (move.picked.length || filter)) {
       e.preventDefault();
       if (move.picked.length) move.picked = [];
@@ -117,7 +115,7 @@
 {#if data.lanes.length === 0}
   <p class="empty">No lanes are installed.</p>
 {:else}
-  <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} {oncreated} />
+  <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} />
 {/if}
 {#if move.picking}
   <LanePicker

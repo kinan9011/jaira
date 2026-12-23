@@ -315,33 +315,30 @@ func TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised(t *testing.T) {
 	})
 }
 
-// A new ticket that could not be queued is one ticket, answered as made, plain
-// and as a follow-up; its next write sends it.
+// A new follow-up that could not be queued is one ticket, answered as made; its
+// next write sends it.
 func TestWebCreateThatCouldNotBeQueuedMakesOneTicket(t *testing.T) {
 	ada, grace := twoBoards(t)
 	t.Setenv("JAIRA_USER", "ada")
 	b := hubOver(t, ada)
 	src := b.create("Source")
 	repair := breakQueue(t, ada, "tickets")
-	var ids []string
-	for _, body := range []string{`{"title":"Plain"}`, `{"title":"Follow-up: Source","follows":` + quote(ticket.Handle(src)) + `}`} {
-		ans := b.want(200, "POST", "", body)
-		id, _ := ans["id"].(string)
-		checkUnqueued(t, body, id, ans)
-		if n := len(filesOf(t, ada, id)); n != 1 {
-			t.Errorf("%s: %d files", body, n)
-		}
-		ids = append(ids, id)
+	body := `{"title":"Follow-up: Source","follows":` + quote(ticket.Handle(src)) + `}`
+	ans := b.want(200, "POST", "", body)
+	id, _ := ans["id"].(string)
+	checkUnqueued(t, body, id, ans)
+	if n := len(filesOf(t, ada, id)); n != 1 {
+		t.Errorf("%d files", n)
 	}
-	if n := len(ticketFiles(t, ada)); n != 3 {
-		t.Errorf("%d tickets, want the source and one each", n)
+	if n := len(ticketFiles(t, ada)); n != 2 {
+		t.Errorf("%d tickets, want the source and the new one", n)
 	}
 	repair()
-	b.want(200, "POST", "/"+ids[0]+"/notes", `{"text":"send it"}`)
+	b.want(200, "POST", "/"+id+"/notes", `{"text":"send it"}`)
 	if out, err := runAndSend(t, grace, "fetch"); err != nil {
 		t.Fatalf("fetch: %v\n%s", err, out)
 	}
-	if out, err := runCLI(t, grace, "show", ids[0]); err != nil || !strings.Contains(out, "Plain") {
+	if out, err := runCLI(t, grace, "show", id); err != nil || !strings.Contains(out, "Follow-up: Source") {
 		t.Errorf("grace lacks the new ticket: %v\n%s", err, out)
 	}
 }

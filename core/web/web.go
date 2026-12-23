@@ -144,8 +144,6 @@ type Lane struct {
 	RequiresQuestion  bool `json:"requires_question,omitempty"`
 	RequiresHumanExit bool `json:"requires_human_exit,omitempty"`
 	Unknown           bool `json:"unknown,omitempty"`
-	// Default is the lane a new ticket enters.
-	Default bool `json:"default,omitempty"`
 }
 
 // Card is what a card says that needs a rule the page must not repeat: the

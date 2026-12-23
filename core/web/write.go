@@ -264,8 +264,7 @@ type Writer interface {
 	// read. A key that names none of ids is ErrInvalid and nothing moves.
 	MoveMany(ids []string, in MoveInput, from map[string]string) ([]MoveResult, error)
 	// Delete removes the file for good; confirm must be the ticket's handle.
-	// A version refuses it when the ticket was written since that read.
-	Delete(id, confirm, version string) error
+	Delete(id, confirm string) error
 }
 
 // maxWrite bounds a request body: a ticket body is prose, and a megabyte is
@@ -310,6 +309,11 @@ func (h *Hub) writeRoutes(mux *http.ServeMux) {
 		var in TicketInput
 		if err := need(w, r, &in, `{"title": ..., "goal": ..., "context": ..., "dod": [...], "tags": [...], "assignee": ..., "board": ..., "lane": ..., "follows": ...}`); err != nil {
 			return "", MoveNotes{}, err
+		}
+		// A person creates epics on this board; only a follow-up of a ticket is
+		// theirs to add. This also stops a page still open from before.
+		if strings.TrimSpace(in.Follows) == "" {
+			return "", MoveNotes{}, fmt.Errorf("the web board creates epics, not tickets; a new ticket here must follow another one (follows): %w", ErrInvalid)
 		}
 		id, wrote, err := hd.Writer.CreateTicket(in)
 		return id, MoveNotes{Wrote: wrote}, err
@@ -404,13 +408,12 @@ func (h *Hub) writeRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("DELETE "+t+"/{id}", h.writes(func(hd *Handle, w http.ResponseWriter, r *http.Request, id string) (string, error) {
 		var b struct {
 			Confirm string `json:"confirm"`
-			Version string `json:"version"`
 		}
 		if err := need(w, r, &b, `{"confirm": "<the ticket's handle>"}`); err != nil {
 			return "", err
 		}
 		// No id back: there is no ticket left to answer with.
-		return "", hd.Writer.Delete(id, b.Confirm, b.Version)
+		return "", hd.Writer.Delete(id, b.Confirm)
 	}))
 }
 

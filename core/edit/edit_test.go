@@ -171,7 +171,7 @@ func TestDeleteReferencedRefusalOffersNoForce(t *testing.T) {
 	}, map[string][]string{ticket.FieldBlockedBy: {c.Ticket.ID}}, ""); err != nil {
 		t.Fatal(err)
 	}
-	_, _, err = Delete(s, c.Ticket.ID, "", false, func(*ticket.Ticket) string { return ticket.Handle(c.Ticket.ID) })
+	_, _, err = Delete(s, c.Ticket.ID, false, func(*ticket.Ticket) string { return ticket.Handle(c.Ticket.ID) })
 	var r *Refusal
 	if !errors.As(err, &r) || r.Reason != "referenced" {
 		t.Fatalf("Delete = %v, want a referenced refusal", err)
