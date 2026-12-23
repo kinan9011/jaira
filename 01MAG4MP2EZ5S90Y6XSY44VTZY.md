@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:31:40Z
+updated-at: 2026-12-23T01:31:42.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
-outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); markdown images are links; licence notices for Astryx and Figtree"
+outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); markdown images are links; licence notices for Astryx and Figtree. After critique: drawer closes in one place, needsMe has no flag, unused dot icon and --sidebar name gone, tighter e2e checks, release notes written as instructions"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
-outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count is derived from the shown board, null on repo switch), error paths (broken repo and loading give no count), unusual input (empty, nested-in-link, reference and javascript: images; very long repo name), permissions (remote content in markdown is never loaded)"
+outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count derived from the shown board), error paths (broken repo and loading give no count, e2e), unusual input (empty, nested-in-link and javascript: images; very long repo name), permissions (remote content in markdown never loaded)"
 review-summary: |-
   core/web/ui/src/app/App.svelte:109-189 closes the drawer in four places (pick, onrepo, onboard, onsearch); every sidebar step except search already goes through to() - put "layout.drawer = false" into to(), drop it from pick, and onrepo/onboard are one-liners again as before
   core/web/ui/src/entities/board/model/columns.ts:33 needsMe has a flag parameter "broken" whose only effect is to return 0, which null data already does - drop it, call needsMe(repoInfo?.error ? null : live.data) in App.svelte:71, and drop the flag case from columns.test.ts (the e2e broken-repo test can assert no .cnt when that repo is open)
