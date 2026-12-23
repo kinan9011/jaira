@@ -53,11 +53,10 @@
       // Read before the await: this dialog may be gone after it.
       const at = repo;
       const of = id;
-      const done = ongone;
       const { ok, gone } = await remove(at, of, from, handle);
       if (!ok) return;
       dlg?.close();
-      if (gone) done(at, of);
+      if (gone) ongone(at, of);
     } else if (await (kind === 'reject' ? reject(repo, id, from) : giveBack(repo, id, to, from))) dlg?.close();
   }
   function onkeydown(e: KeyboardEvent) {

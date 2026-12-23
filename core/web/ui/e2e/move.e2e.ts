@@ -767,19 +767,13 @@ test('a question left on a done or blocked ticket is not asked again', async () 
 test('Superseded pressed twice before the save lands ends where it started', async () => {
   const id = ticket('boxes pressed back');
   await openPanel(id);
-  let release = () => {};
-  const held = new Promise<void>((r) => (release = r));
-  await page.route('**/tickets/*/dod/1', async (r) => {
-    await held;
-    await r.continue();
-  });
+  const release = await holdBack('PATCH', /\/dod\/1$/);
   const over = panel().getByRole('button', { name: 'Superseded: Done when item 1' });
   await over.click();
   assert.equal(await over.getAttribute('aria-pressed'), 'true');
   await over.click();
   assert.equal(await over.getAttribute('aria-pressed'), 'false');
-  release();
-  await page.waitForTimeout(800);
+  await release();
   assert.equal(show(id).dod_items[0].state, 'todo');
 });
 
@@ -787,12 +781,7 @@ test('a dialog cannot be cancelled while it writes, and a delete never closes an
   const id = ticket('deleted slowly');
   const other = ticket('opened meanwhile');
   await openPanel(id);
-  let release = () => {};
-  const held = new Promise<void>((r) => (release = r));
-  await page.route(`**/tickets/${id}`, async (r) => {
-    if (r.request().method() === 'DELETE') await held;
-    await r.continue();
-  });
+  const release = await holdBack('DELETE', new RegExp(`/tickets/${id}$`));
   await more('Delete…');
   await asked('Delete').getByRole('textbox').fill(show(id).handle);
   await asked('Delete').getByRole('button', { name: 'Delete for good' }).click();
@@ -802,12 +791,9 @@ test('a dialog cannot be cancelled while it writes, and a delete never closes an
   await beside();
   assert.equal(await asked('Delete').count(), 1);
   // The address moves on under the dialog, as the Back button does.
-  await page.evaluate((o) => (location.hash = location.hash.replace(/ticket=[^&]*/, `ticket=${o}`)), show(other).handle);
+  await address(show(other).handle);
   await panel().getByRole('article', { name: 'opened meanwhile' }).waitFor();
-  const answered = page.waitForResponse((r) => r.request().method() === 'DELETE');
-  release();
-  await answered;
-  await page.waitForTimeout(500);
+  await release();
   assert.equal(await panel().count(), 1);
 });
 

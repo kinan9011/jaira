@@ -13,7 +13,7 @@
   import Overview from './Overview.svelte';
   import Review from './Review.svelte';
 
-  let { ticket, id, loading, notFound, error, parking = false, repo, data, sessions, staleAfterMs, onopen, onstep, onclose, mkey = false }: {
+  let { ticket, id, loading, notFound, error, parking = false, repo, data, sessions, staleAfterMs, onopen, onstep, onclose, mkey }: {
     repo: string;
     // The board on screen: its tags and milestones are the pickers' rows.
     data: BoardData | null;
@@ -32,7 +32,7 @@
     // j and k: the next or previous ticket of this one's lane.
     onstep: (dir: 1 | -1) => void;
     // The page on screen handles m, so Move may name it.
-    mkey?: boolean;
+    mkey: boolean;
   } = $props();
 
   let tab = $state<Tab>('overview');
@@ -109,10 +109,9 @@
 
   const ask = (kind: 'give-back' | 'reject' | 'delete') => ticket && (asked = { kind, from: ticket.status });
 
-  // A delete answered late closes the panel only while it still names that ticket.
-  function gone(at: string, of: string) {
-    if (repo === at && !!id && of.endsWith(id.toUpperCase())) onclose();
-  }
+  // Where the person is after an await: `id` is the address, an id or a handle,
+  // '' once the panel is closed. `ticket` may be gone by then.
+  const stillOn = (at: string, of: string) => repo === at && !!id && of.endsWith(id.toUpperCase());
 
   function key(e: KeyboardEvent) {
     const k = panelKey(e);
@@ -159,7 +158,7 @@
       {/each}
       {#if p && p.missing.length > 0}<p class="flag">Before this can start: {p.missing.join(', ')}</p>{/if}
       <Unsaved list={homeless} />
-      <FollowUp {repo} address={id} {ticket} {onopen} />
+      <FollowUp {repo} {stillOn} {ticket} {onopen} />
 
       <!-- svelte-ignore a11y_no_static_element_interactions, a11y_interactive_supports_focus -->
       <div class="tabs" role="tablist" aria-label="Ticket sections" bind:this={list} onkeydown={tabs}>
@@ -187,7 +186,7 @@
     <Foot {repo} {ticket} {data} {mkey} bind:open={menu} onask={ask} />
     {#key asked}
       {#if asked}
-        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={gone} />
+        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={(at, of) => stillOn(at, of) && onclose()} />
       {/if}
     {/key}
   </article>

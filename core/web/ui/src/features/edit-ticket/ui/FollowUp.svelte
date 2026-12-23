@@ -22,18 +22,15 @@
   import { takes } from '../model/places';
   import { draftOf } from '../model/store.svelte';
 
-  let { repo, address, ticket, onopen }: {
+  let { repo, stillOn, ticket, onopen }: {
     repo: string;
-    // The ticket the address names now, '' when the panel is closed: the id or
-    // the handle. After an await only this says where the person is; `ticket`
-    // is empty once a live update has taken it away.
-    address: string;
+    // Whether the panel still names that ticket: asked after an await.
+    stillOn: (repo: string, id: string) => boolean;
     ticket: FullTicket;
     onopen: (id: string) => void;
   } = $props();
 
   const id = $derived(ticket.id);
-  const stillOn = (at: string, of: string) => repo === at && !!address && of.endsWith(address.toUpperCase());
 
   const FIELDS = ['title', 'goal', 'context', 'assignee', 'dod'] as const;
   type Field = (typeof FIELDS)[number];
