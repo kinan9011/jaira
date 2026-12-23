@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:58Z
+updated-at: 2026-12-23T09:33:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -86,3 +86,4 @@ claimed-at: 2026-12-23T09:28:44Z
 - **2026-12-23 09:32 · Kinan** — plan 1, search. (a) Hits stay grouped by repository, the design has one group 'Tickets': grouping works today, so it stays. (b) Commands are known at once, tickets come 200 ms and a request later (up to 5 s with a slow repository). Preselecting the first row would make Enter run a command the person did not mean, or open a ticket that slid under the cursor. So nothing is preselected while the answer is out, and the selection follows the row, not its number. (c) Commands 'board', 'logbook' and 'release notes' are not in the design; the goal says Ctrl K reaches any page.
 - **2026-12-23 09:32 · Kinan** — plan 2, toast. The page behind an open modal dialog is inert: a toast there cannot be pressed and a screen reader does not read it. So the toast's time stands still while a dialog:modal is open and its text is given to the live region only afterwards. That also covers File away, whose dialog may stay open with the kept tickets. The move dialog lists moved tickets itself, so a partly refused move gets no toast.
 - **2026-12-23 09:32 · Kinan** — plan 3, File away (teamlead: bring JSB4P0's message to the shared toast if its behaviour stays). The dialog's result stays only when it has more to say than a count: tickets kept with their reason, a failed push, a write not queued. The plain case becomes the toast. Today's result offers 'Open logbook', the decision asks for 'Restore': give say() a list of actions and show both, 'Open logbook' then 'Restore'; no other toast has two. There is no bulk restore on the server, so several are restored one after the other; closing the page halfway leaves the rest in the logbook, nothing is lost.
+- **2026-12-23 09:33 · Kinan** — plan 4, kept as today where the design differs. Current lane in the picker stays pressable (design disables it: then the keyboard start is lost, and cards from several lanes could not go there). 'Move it' is there without fields too (a rule may have been met elsewhere meanwhile). Force stays possible for part of the tickets. 'f still asks twice' is read as: f asks, a separate press confirms; f f must not move, a held key repeats. Reject and Delete get no toast: the ticket allows Restore only after filing and archiving. The logbook page's own 'is back on the board' line with Open stays, it reports a restore, not a filing. Permissions do not apply: loopback page, one user. CRLF, Windows paths: no file or path is touched here.
