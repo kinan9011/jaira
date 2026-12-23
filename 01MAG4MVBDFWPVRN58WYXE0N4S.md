@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:52:40Z
+updated-at: 2026-12-23T06:52:43Z
 updated-by: Kinan
 ---
 
@@ -47,6 +47,7 @@ updated-by: Kinan
 - [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
 - [ ] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [ ] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
 
 ## Options
 
