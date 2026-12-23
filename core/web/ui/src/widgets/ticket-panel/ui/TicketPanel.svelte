@@ -178,9 +178,11 @@
       </div>
     </div>
     <Foot {repo} {ticket} {data} bind:open={menu} onask={ask} />
-    {#if asked}
-      <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={onclose} />
-    {/if}
+    {#key asked}
+      {#if asked}
+        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={onclose} />
+      {/if}
+    {/key}
   </article>
   {/key}
 {:else}

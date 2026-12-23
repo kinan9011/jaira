@@ -722,6 +722,23 @@ test('a accepts, R and X open their dialogs, and none of them from a field or th
   await onDisk(id, 'done');
 });
 
+test('a dialog asked for before the close event of the last one arrives still opens', async () => {
+  const id = ticket('asked again', 'signoff');
+  await openPanel(id);
+  for (const [first, firstName, next, nextName] of [['R', 'Reject', 'X', 'Delete'], ['X', 'Delete', 'R', 'Reject'], ['R', 'Reject', 'R', 'Reject']]) {
+    await page.keyboard.press(first);
+    await asked(firstName).waitFor();
+    // Close and the next key in one task: the close event is still on its way.
+    await page.evaluate((key) => {
+      document.querySelector<HTMLDialogElement>('dialog[open]')!.close();
+      window.dispatchEvent(new KeyboardEvent('keydown', { key }));
+    }, next);
+    await asked(nextName).waitFor();
+    await page.keyboard.press('Escape');
+    await until(async () => (await modal().count()) === 0, 'Escape left the dialog open');
+  }
+});
+
 test('a checklist box steps todo, doing, done; two fast presses end on done; superseded can be set', async () => {
   const id = ticket('boxes');
   await openPanel(id);

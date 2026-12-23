@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T04:35:23Z
+updated-at: 2026-12-23T05:03:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3643617
 claimed-at: 2026-12-23T04:11:18Z
@@ -143,3 +143,4 @@ Proof: X sent before the 'close' event gives 0 Delete dialogs, X sent 100 ms aft
 Fix to consider: a new Ask per opening ({#key asked}), whose onclose clears 'asked' only while it is still its own. Add an e2e check that presses the key before the 'close' event.
 Checked with the cleanup: npm test 328/328, go test ./... exit 0, full e2e in Chromium 164/165; the one failure was the test race fixed here, which passed in 3 reruns. Full e2e not rerun after that test edit, Firefox not run.
 Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gone.
+- **2026-12-23 05:03 · Kinan** — optimize round: fixed the lost dialog (close event arrives late). Each ask now gets a fresh Ask that drops its close listener when replaced; e2e closes and presses the next key in one task, since two keypresses do not hit the gap reliably. Same pattern (onclose resets shared state) is older code in App.svelte search/help and RoadmapPage, other tickets' pages, not touched.

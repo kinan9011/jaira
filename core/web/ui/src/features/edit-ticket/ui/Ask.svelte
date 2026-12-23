@@ -20,7 +20,15 @@
   } = $props();
 
   let dlg = $state<HTMLDialogElement>();
-  $effect(() => dlg?.showModal());
+  // The close event arrives late. An instance already replaced no longer
+  // listens, so it cannot close the dialog asked for after it.
+  $effect(() => {
+    const d = dlg!;
+    const closed = () => onclose();
+    d.showModal();
+    d.addEventListener('close', closed);
+    return () => d.removeEventListener('close', closed);
+  });
 
   const id = $derived(ticket.id);
   const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
@@ -57,7 +65,7 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" use:closeBeside bind:this={dlg} {onclose} aria-label="{TITLES[kind]} {ticket.handle}">
+<dialog class="modal" use:closeBeside bind:this={dlg} aria-label="{TITLES[kind]} {ticket.handle}">
   <h2>{TITLES[kind]} {ticket.handle}</h2>
   {#if kind === 'give-back'}
     <label>Move to
