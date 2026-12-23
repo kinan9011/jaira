@@ -65,10 +65,10 @@ export function dialogKey(e: Press, onHit: boolean): 'up' | 'down' | 'open' | 'k
   return (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' ? 'keep' : null;
 }
 
-// The n tickets written last, a ticket with no readable date after the rest.
-export function recent<T extends { updated_at?: unknown }>(tickets: T[], n: number): T[] {
+// The ticket written last first, a ticket with no readable date after the rest.
+export function recent<T extends { updated_at?: unknown }>(tickets: T[]): T[] {
   const at = (t: T) => Date.parse(String(t.updated_at)) || 0;
-  return [...tickets].sort((a, b) => at(b) - at(a)).slice(0, n);
+  return [...tickets].sort((a, b) => at(b) - at(a));
 }
 
 export function matching<T extends { text: string }>(commands: T[], q: string): T[] {

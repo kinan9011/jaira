@@ -204,9 +204,8 @@
     if (!repoInfo || repoInfo.error) return [];
     const data = live.data;
     const work = workOf(data?.sessions ?? [], data?.stale_after_ms ?? 0);
-    const all = Object.values(data?.tickets ?? {}).flat();
     // All of them, newest first: the dialog keeps the rows it opened with.
-    return recent(all, all.length).map((t) => {
+    return recent(Object.values(data?.tickets ?? {}).flat()).map((t) => {
       // The card's own badge; a hit the server finds carries no card facts.
       const lane = data!.lanes.find((l) => l.id === t.status);
       const badge = lane && stateBadge(t, lane, ticketState(t, lane, work.has(t.id)));

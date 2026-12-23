@@ -13,15 +13,16 @@
     onclose: () => void;
   } = $props();
 
+  const keyOf = (h: Hit) => `t:${h.repo}/${h.id}`;
   // Which rows and their order are read once, so a live update does not shift
   // them under the cursor. What a row says follows the board; a ticket that
   // left it drops out.
   // svelte-ignore state_referenced_locally
-  const touched = recent.slice(0, 4).map((h) => `${h.repo}/${h.id}`);
-  const onBoard = $derived(new Map(recent.map((h) => [`${h.repo}/${h.id}`, h])));
+  const touched = recent.slice(0, 4).map(keyOf);
+  const onBoard = $derived(new Map(recent.map((h) => [keyOf(h), h])));
   // A hit of the loaded board says what the board says now.
   const live = (h: Hit): Hit => {
-    const now = h.place === 'board' ? onBoard.get(`${h.repo}/${h.id}`) : undefined;
+    const now = h.place === 'board' ? onBoard.get(keyOf(h)) : undefined;
     return now ? { ...h, title: now.title, lane: now.lane, badge: now.badge } : h;
   };
 
@@ -39,7 +40,7 @@
   });
 
   type Row = { key: string; hit?: Hit; command?: Command };
-  const hitRow = (h: Hit): Row => ({ key: `t:${h.repo}/${h.id}`, hit: h });
+  const hitRow = (h: Hit): Row => ({ key: keyOf(h), hit: h });
   const q = $derived(text.trim());
   const groups = $derived.by(() => {
     const found = q

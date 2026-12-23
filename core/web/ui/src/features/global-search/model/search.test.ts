@@ -44,12 +44,11 @@ test('the keys of the dialog, and the ones it leaves alone', () => {
     assert.equal(dialogKey(press(key, { isComposing: true }), false), null);
 });
 
-test('recently touched: newest first, unreadable dates last, no more than asked', () => {
+test('recently touched: newest first, unreadable dates last', () => {
   const t = (id: string, updated_at?: unknown) => ({ id, updated_at });
   const list = [t('old', '2026-01-01T00:00:00Z'), t('none'), t('new', '2026-03-01T00:00:00Z'), t('junk', 'x'), t('mid', '2026-02-01T00:00:00Z')];
-  assert.deepEqual(recent(list, 3).map((x) => x.id), ['new', 'mid', 'old']);
-  assert.deepEqual(recent(list, 9).map((x) => x.id), ['new', 'mid', 'old', 'none', 'junk']);
-  assert.deepEqual(recent([], 4), []);
+  assert.deepEqual(recent(list).map((x) => x.id), ['new', 'mid', 'old', 'none', 'junk']);
+  assert.deepEqual(recent([]), []);
 });
 
 test('commands match anywhere in their text, any case, all for no text', () => {
