@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T22:03:07Z
+updated-at: 2026-12-23T22:08:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-976051
 claimed-at: 2026-12-23T22:03:07Z
@@ -146,3 +146,4 @@ test at e2e/move.e2e.ts:3745:1
 After the revert: targeted Go tests, critique and optimize as far as the lanes require, then stop in testing. No whole browser run. Once ZQGNKV is merged into feat/web-board, take the umbrella in, then the full round and the fresh review.
 The findings on hub.go in the notes above (lookAgain, short breaks) belong to ZQGNKV. The red Chromium test 'each chip removes one filter' is with ZQGNKV too; its cause must be known before this ticket is accepted.
 Firefox at a7ca3637 was stopped on order after 52 passed tests, no whole run, no verdict. Logs and scripts for ZQGNKV: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r3 and /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/flash
+- **2026-12-23 22:08 · Kinan** — in-progress round 4: a7ca3637 undone with git revert (hub.go, hub_test.go, three e2e waits); the ticket file keeps its notes. Outside .jaira the tree equals bdd7fa9c. ZQGNKV lands the hub.go change. go test core/ticket core/web internal/cli internal/tui pass (docker, 2 cpus); no e2e, no full suite. Outcome fields already describe only this ticket's own change, left as they are.
