@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:04:34Z
+updated-at: 2026-12-23T18:04:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
@@ -34,8 +34,8 @@ outcome-what: "Search and command palette, restyled move picker, refusal dialog 
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found that a refused Accept or Answer was silent once its panel was gone (DoD 11)."
 outcome-resolves: "Review blocker closed as a class for every panel write (one place: tellLost). Ctrl K early-open edge closed. npm test 401, build, 75 targeted e2e on Chromium, 16 on Firefox. Not run: full e2e, full Firefox, go test (no Go change). Push warning of a landed write stays per ticket, unchanged."
 review-summary: "core/web/ui/src/pages/logbook/ui/LogbookPage.svelte:41 calls act() for a row's Restore and draws the refusal in that row (line 78). Since e0956fbf act() also sends every refusal to tellLost(), and only the ticket panel and the Delete dialog register with showing(). So a refused Restore on the Logbook page is said twice: in the row and in a toast that stays. The spec (Toast bullet) and the release note say the toast is for writes started in the ticket panel and that a reason on screen is not said again, so DoD 6 is not met. Do instead: pass quiet (the last argument of act(), as restore() in store.svelte.ts does) in LogbookPage.svelte, and add an e2e test: Restore refused on the Logbook page shows the reason in the row and no toast."
-round: 10
-back-from: review
+round: 11
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
