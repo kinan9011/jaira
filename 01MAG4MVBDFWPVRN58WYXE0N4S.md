@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:42:54Z
+updated-at: 2026-12-23T09:44:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3963449
 claimed-at: 2026-12-23T09:42:54Z
@@ -154,3 +154,4 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 09:28 · Kinan** — decision (dispatcher 2026-12-23), answers the hunt finding on columns.ts:39 and replaces the "open question in any lane" part of the pre-process card rules and of critique point 1: card state (badge, ring, flow map mark, all from ticketState) says a person is waited for only by the LANE: a lane that requires a question = Asks you, a lane with a human exit = Sign off. The question field alone never makes a card wait, because no move clears it, so an answered one looks the same as an open one. That is what the card did before this ticket. needsMe, isShown and the h key keep their rule (lane or question): older than this ticket, and it still finds a question a worker left in a work lane, so nothing is lost. So waitsForPerson stays for those three and ticketState asks lane.kind human. Badge, ring and map stay on one shared state. Adjust columns.test.ts, card.test.ts, the ring e2e, spec and release note.
 - **2026-12-23 09:38 · Kinan** — for the next in-progress round (dispatcher): origin/feat/web-board moved to 408e9453 (6F39PB in it). Merge it, and S95K9J if it is there by then, BEFORE fixing, so one test round covers both. Fix every occurrence of the two testing classes at once. The leftover question field itself is VEA1MT, do not fix it here.
 - **2026-12-23 09:42 · Kinan** — testing: note: origin/feat/web-board moved during this round (6F39PB merged, 408e9453) and is not in this branch; merge it in with this fix, the testing round ran without it
+- **2026-12-23 09:44 · Kinan** — in-progress round 3: origin/feat/web-board merged (6F39PB, S95K9J and 6NACPE not in it yet). Card state takes the lane only; the agent line class is doing-line. npm test 333/333, tsc only the 4 old errors. Full e2e and go test running, merge commit follows.
