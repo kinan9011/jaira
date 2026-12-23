@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:26Z
+updated-at: 2026-12-23T03:53:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
@@ -102,3 +102,4 @@ claimed-at: 2026-12-23T02:43:07Z
 - ZQGNKV owns the toast. Until then the result shows in the File away dialog. S95K9J owns the header and XE0N4S the lanes: the change there is one button each.
 - **2026-12-23 00:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-3315255 held it for 2 minutes; that shell is gone and the ticket had no writes since the move into this lane, so it is most likely the dispatcher's own claim. Not stolen.
 - **2026-12-23 00:54 · Kinan** — Commit 1 (server, plan 1-8) is done; go test ./... green. Next: plan 9, wait for 44VTZY in origin/feat/web-board, then the page. For the page: POST /logbook takes full ticket ids; 'kept' also carries the board's unreadable and duplicate-file lines, as jaira logbook --all prints them, so a list of kept lines can be longer than count minus filed; place 'ref' means no Restore. Old quirk, not changed: POST tickets/{id}/restore on a ticket rejected on its ref answers 404 '. is not in the archive' (core/edit/file.go Restore: empty path equals the missing map entry).
+- **2026-12-23 03:53 · Kinan** — Page done. Looked at it in Chromium light/dark, 1440/390px against board.css. Small points for others: (1) the File away button sits in the lane header, so a filter that hides every card of Done turns the lane thin and the button goes with it; the chip (10+) still asks. (2) the header filter box shows on the Logbook page and does nothing there (as on Roadmap): S95K9J owns the header. (3) e2e: earlier tests register a second repository, so a new test must call home() first. (4) kept lines are the CLI's wording and name 'jaira dod' commands.
