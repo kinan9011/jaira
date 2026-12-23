@@ -28,14 +28,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:15:56Z
+updated-at: 2026-12-23T11:15:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
 outcome-what: "New web board cards, lanes and flow map. Round 3: origin/feat/web-board (6F39PB) merged; card and flow map take 'a person is waited for' from the lane alone; the card's agent line has its own class doing-line, so the doing tick keeps its size."
 outcome-why: "A card must show at a glance where a ticket stands. No move clears the question field, so answered tickets showed 'Asks you' in every later lane; one class name styled both the doing tick and the agent line."
 outcome-resolves: "Both send-back classes fixed at the cause (columns.ts ticketState, BoardCard.svelte class), covered by columns.test.ts, card.test.ts and two e2e tests in move.e2e.ts; spec and release note updated. npm test 333/333, e2e 173/173 in Chromium, go test ./... pass, dist rebuilt. Checked: unusual input (question left in work, parking, terminal, filed, person lane); the change adds no writes, concurrency, error paths or permissions. Siblings: no other class is used for two things in BoardCard, Board or Flow. Firefox not run this round. Items 9 and 18 are for a person."
-review-summary: none
+review-summary: "The web board has new cards, a new lane layout and a flow map. A card now shows one badge that says why it does not move (Asks you, Sign off, Waiting, After <ticket>, Blocked, Needs spec, Unworked), small badges for Pull, Read-only, Filed and Unsent, one tick per definition-of-done item with n/m, the round from 2 on, two tags and one milestone (+n for the rest), and at its foot what an agent is doing. Changed-by, commits, epic, last model and plan count are gone from the card. Above the lanes the flow map draws one mark per ticket (5, or 3 with more than 10 lanes, then +n), jumps to a lane on a click, takes a dropped card and shows which lanes are in sight. Card, ring and map read one shared rule (ticketState). All lanes now sit in one scroller and are as tall as the longest, so a drop low on a short or empty lane lands. The server adds one field, agentic, so agent and manual lanes get different icons. Checked here at fb056b5d, which contains the current umbrella: npm test 333/333, a fresh build equals the committed dist, go vet and the web tests of internal/cli pass; a 14-lane board with 203 cards in one lane, a 300-character word, 60 ticks, markup and an empty ticket in Chromium and Firefox, light, dark, 390px and forced colours: nothing cut off, no page error, the keyboard card never under a lane header. The full e2e and Go suites were not run again; the testing lane ran them on this same commit."
 round: 3
 back-from: testing
 back-by: lane
