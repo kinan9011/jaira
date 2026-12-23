@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:15:58Z
+updated-at: 2026-12-23T11:16:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -40,7 +40,9 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Round 3, over the repair in cad093cd. Removed: the second check of 'filed' in ticketState (a lane is terminal or a person's, never both, so finished can be asked first with the same answers); the '!filed' in the card's ring, which a finished state already rules out; the Band re-export in entities/board/index.ts, unused since the new card. Moved: 'no page error in any of it' to the end of move.e2e.ts, so it covers the two tests added after it. Rewrapped the overlong comment and spec line. Left: the colour tokens --blue, --indigo and --pink, which nothing reads but which belong to the token ticket 44VTZY. Round 2: Removed: cut() from card.ts, folded into shortAssignee in assignee.ts, its only caller left, with its own test gone (assignee.test.ts covers it); updated_by, executed_by, commits and epics from the page's BoardTicket type, which nothing reads since the card dropped those facts; two comment lines in Sidebar.svelte about the moved initial() helper; animation: none on the card ring, already set for everything in styles.css. Put back: the check that a blank goal gives no line, lost in the card.test.ts rewrite. Left: slots() returns up to three colours but every caller now asks for one - five callers, some in files other tickets own; updated_by_me, plan and DoD counts in CardInfo, because it mirrors the server's answer, which keeps them (pre-process note); workOf beside sessionLines in session.ts, because they differ on purpose for a session without a readable time; the second 30 s clock in Board.svelte, since S95K9J removes the strip that has the other one."
+review-gaps: |-
+  note: limit: DoD 13 says an open question counts as waiting for a person in any lane, but the code goes by the lane only (columns.ts ticketState): a question a worker leaves in a work lane shows no Asks you, no ring and no diamond, only the Needs me count and h find it. Decided by the dispatcher on 2026-12-23 09:28, not by Kinan, because no move clears an answered question and finished cards then said Asks you; accept it, or widen the rule again once VEA1MT is done
+  note: elsewhere: VEA1MT - an already answered question still counts in Needs me and under h (columns.ts waitsForPerson), there before this change
 hunt-verdict: "pass: bughunt done at fb056b5d, 0 change, 1 pre-existing (answered question still counts in Needs me and h; note left for the person)"
 test-verdict: "pass: at fb056b5d npm test 333/333, build leaves dist unchanged, go vet and go test -race ./... RC=0, e2e 173/173 in Chromium and in Firefox. DoD 1-8 and 10-17 covered by those suites and the tree; previous round's two classes fixed (e2e tick size and answered-question tests). Scratch board seen in Chromium: badges, ticks, agent line, flow map +5, markup as text, no page errors; a board read with one unreadable ticket file answered 200 with the lanes. The change adds no writes, so no two-writer run. DoD 9 and 18 left for a person."
 ---
