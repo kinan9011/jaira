@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T21:55:54Z
+updated-at: 2026-12-23T21:58:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-11626
 claimed-at: 2026-12-23T21:24:25Z
@@ -120,3 +120,19 @@ A momentary failed scan, for example a lane file an editor has only half saved, 
 2. With a ticket panel open and text typed (a note, an answer, a goal edit), an open dialog, or a drag under way: is anything typed lost, or the panel closed, when the error screen comes and goes?
 Lost text, or a screen that does not go away by itself, is a blocker. A short flash with everything kept is a 'note: edge:'.
 - **2026-12-23 21:55 · Kinan** — testing round 3 at a7ca3637: RED e2e in Chromium: 'each chip removes one filter, Clear all empties both, and the shown count counts the cards' (13 s). Load: 14.27 1-min at run start (22:40), up to 53 during the run (22:47), 15.12 at 22:55 when seen. New teamlead rule: finish the runs, wait for 1-min load below 15, repeat the whole Chromium run once on the same binary and head. Log: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r3/e2e-chromium.log
+- **2026-12-23 21:58 · Kinan** — testing round 3: Chromium run at a7ca3637 ended rc=1, 208/209, start load 14.27, end load 22.04. Exact error and stack (/home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r3/e2e-chromium.log), for ZQGNKV to find the cause:
+test at e2e/move.e2e.ts:3745:1
+✖ each chip removes one filter, Clear all empties both, and the shown count counts the cards (13013.868077ms)
+  AssertionError [ERR_ASSERTION]: 3 cards, the count disagrees; sent []; dialog 
+      at until (file:///home/rukawa/orca/workspaces/jaira/29xd4y/core/web/ui/e2e/move.e2e.ts:125:10)
+      at async counted (file:///home/rukawa/orca/workspaces/jaira/29xd4y/core/web/ui/e2e/move.e2e.ts:3759:5)
+      at async TestContext.<anonymous> (file:///home/rukawa/orca/workspaces/jaira/29xd4y/core/web/ui/e2e/move.e2e.ts:3792:16)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'fail',
+    diff: 'simple'
+  }
