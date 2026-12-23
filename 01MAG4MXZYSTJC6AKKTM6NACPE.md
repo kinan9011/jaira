@@ -20,12 +20,11 @@ context: |-
 definition-of-done: Four tabs with counts and arrow keys; the panel opens on Review for a ticket in signoff
 tags:
   - web
-blocked-by:
-  - 01MAG4MP2EZ5S90Y6XSY44VTZY
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:42:43Z
+updated-at: 2026-12-23T02:42:44Z
 updated-by: Kinan
 ---
 
