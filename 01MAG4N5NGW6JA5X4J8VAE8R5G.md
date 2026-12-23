@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:08:29Z
+updated-at: 2026-12-23T05:08:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-295194
 claimed-at: 2026-12-23T04:43:55Z
@@ -159,3 +159,4 @@ No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 04:44 · Kinan** — critique round 3 (only 1a688d9f against the review fix-now and bughunt change 2; 66 lines without dist, so optimize stays its own pass): both closed, nothing new. openSheet is the one place all three ways of opening use, and scrollIntoView with block nearest is what BoardPage, SearchDialog and LaneEditor do. The frame limit is the line the ticket had dropped (52f8e735), with .graph stretched so it has a height to count from. Let stand: the pre-existing box behind the sheet on desktop (note 03:54). Read only, no tests run in this lane.
 - **2026-12-23 04:46 · Kinan** — optimize round 3: one test cleanup in core/web/ui/e2e/move.e2e.ts, no app change, so dist and release note stay. Checked with a binary built from this tree: npm test 321/321, roadmap e2e 15/15 in Chromium and in Firefox. NOT run here: the full e2e suite and go test ./...; testing owes both.
 - **2026-12-23 05:08 · Kinan** — bughunt: change: core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte:25-28 (focusTarget, called from RoadmapPage.svelte:264 and :177) with the left-to-right geometry in model/geometry.ts:9,44 - class: a move of the selection onto a box that is already partly in the frame; focus() alone leaves it cut off at the edge, the browser scrolls only when the box is wholly outside. Example: 390x800, a chain of 6, Right arrow from the first box: every second box is selected with 23 of its 208px visible, name out of sight (360: 8px, 430: 43px, 600: 24px, 1000: 84px, 1280: 108px at worst). The build before the ticket (52f8e735) showed the whole box at every one of these widths in Chromium. Not a blocker: a strip of the box stays visible and Enter acts on the right milestone. ran: playwright probe with 500ms between keys, new build in Chromium and Firefox, old build in Chromium (exit 0)
+- **2026-12-23 05:08 · Kinan** — hunt report: 1 finding, 1 change, 0 blockers, a note on AE8R5G; the two change findings of the first hunt no longer reproduce | read whole: none, no new source file; read as a diff since 3d65362b: RoadmapPage.svelte, RoadmapGraph.svelte, move.e2e.ts, release note, spec; dist rebuilt from source and identical; npm test 321/321, e2e 158/158 in Chromium and in Firefox | not checked: go test (no Go file changed since 3d65362b), a real phone; one Firefox run of my own scratch probe failed and passed on the rerun, its cause was not looked into
