@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T16:01:48Z
+updated-at: 2026-12-23T16:01:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -52,7 +52,7 @@ claimed-at: 2026-12-23T15:48:00Z
 - [x] e2e test in core/web/ui/e2e/move.e2e.ts after 'File away asks with the count...', about twelve lines: file a ticket, copy its file to a second logbook folder of today, open the board, expect exactly one li[data-card="log:<id>"]; t.after removes the second folder, or a failure blanks every later test
 - [x] core/release/notes/29XD4Y.md: one line, the web board opens and the terminal board shows one card when a ticket was filed twice
 - [x] Build the binary without rebuilding dist, run browser.mts from the note into a new folder after/: filed-once, two-folders and hand-copy must load with one card and no error (twice-in-tickets still fails, see the follow-up). Look at the two-folders screenshot. Run the new e2e test with that binary, and check that git status shows nothing under core/web/ui/dist
-- [ ] Commit code, tests, release note and ticket file by path as fix(29XD4Y), push feat/29xd4y
+- [~] Commit code, tests, release note and ticket file by path as fix(29XD4Y), push feat/29xd4y
 
 ## Progress
 - **2026-12-23 15:47 · Kinan** — decision (Kinan 2026-12-23, teamlead chat): start now, beside ZQGNKV and 815N4H, and merge into feat/web-board with the redesign, not as its own pull request.
