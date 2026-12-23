@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T14:05:38Z
+updated-at: 2026-12-23T14:08:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-583446
 claimed-at: 2026-12-23T14:05:38Z
@@ -123,3 +123,10 @@ Let stand: hits grouped by repository and nothing preselected (plan 1); toast ti
 - **2026-12-23 11:25 · Kinan** — optimize: four small cleanups, no behaviour changed. Checked: npm test 345 pass, build, go build, 21 targeted e2e on Chromium (search, keys, toasts, file away, epics, picker). Not run: full e2e, Firefox, go test; the testing lane does that after taking in feat/web-board, which has moved by the 'filed away' merges up to 8af13605. The claim still named the critique session (DZQ75T-2362550), which had ended; it was not taken with --steal.
 - **2026-12-23 11:25 · Kinan** — dispatcher: stands in testing at 18bc96bd, testing not started. 6NACPE and S95K9J are both still in in-progress and not in feat/web-board. Next, once both are merged: merge origin/feat/web-board, give Answer and Give back their toast (DoD 11, plan step 14), rebuild dist, then testing with the full round on Chromium and Firefox, go test and the bug hunt. The merge needs source changes, so it goes through in-progress first.
 - **2026-12-23 14:05 · Kinan** — decision (teamlead 2026-12-23), brief for this in-progress round: S95K9J is merged, feat/web-board is 6f3e067a. (1) Merge origin/feat/web-board into feat/zqgnkv. Expected source conflicts: app/App.svelte, entities/ticket/index.ts, pages/board/ui/BoardPage.svelte, the web board design spec. Keep both sides; rebuild dist from source. (2) Run npm test, the build and the e2e tests of the touched parts, not the full round. Commit and push. (3) Prepare DoD 11 (toast for Answer and Give back): read origin/feat/6nacpe, do NOT merge it, and note the exact places and calls. (4) Then stop: leave the ticket in in-progress, do NOT move it to critique. End with a note that starts 'merge round done at <sha>'. The next round starts when 6NACPE is in feat/web-board. This way back is the teamlead's instruction for merges, not a defect found by testing.
+- **2026-12-23 14:08 · Kinan** — DoD 11 prep, read origin/feat/6nacpe at 4fed098d (not merged; re-check if it moved). Paths under core/web/ui/src/. 
+(a) Answer: features/edit-ticket/ui/Decide.svelte answer(). It does 'void sendAnswer(repo, ticket.id, to, ticket.status, ticket.question)'. Take handle, to, from, lane name (lanes.find(l => l.id === to)?.name ?? to) BEFORE the await; if it resolves true AND to !== from, say(`${handle} moved to ${name}`). Same lane = note only, no toast. 
+(b) Give back: features/edit-ticket/ui/Ask.svelte go(), branch giveBack(repo, id, to, from). Same: capture handle and lane name before the await, say on true (lane is always an earlier one). Reject shares that line and gets no toast. 
+Neither goes through act(): both use drafts.submit, so the older plan 'hook into act() by name' does not cover them. 
+(c) 6NACPE deletes edit-ticket/ui/Actions.svelte, which holds our Accept, File away and Archive toasts: move, not drop. Accept: say inside accept() in edit-ticket/model/actions.svelte.ts (covers the Decide button and the 'a' key in ticket-panel/ui/TicketPanel.svelte:129); name from t.panel.lanes + t.panel.accept_to. File away / Archive: widgets/ticket-panel/ui/Foot.svelte, after closing(...) resolves true call offerRestore(at, [{id, handle}], 'H is in the logbook' / 'H is archived'); export offerRestore from features/edit-ticket/index.ts. Foot's Restore button keeps post(). 
+(d) BoardPage.svelte onpick 'already in LANE' toast (movedText) moves to features/move-ticket/ui/MoveHost.svelte, which now owns LanePicker (also pass 'here'); keep movedText exported from move-ticket/index.ts. 
+Trial merge conflicts today: dist/index.html, e2e/move.e2e.ts, App.svelte, edit-ticket/index.ts, Actions.svelte (modify/delete), move-ticket/index.ts, BoardPage.svelte, shared/lib/keys.test.ts.
