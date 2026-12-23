@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:48:07.001Z
+updated-at: 2026-12-23T05:48:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
@@ -171,3 +171,4 @@ Read and let stand: one shared sweep with a filter (pre-process note), kept line
 - **2026-12-23 05:43 · Kinan** — review: done at 4bce9b91
 - **2026-12-23 05:43 · Kinan** — review: blocker: the Logbook page goes blank when two filed files carry one ticket id (a copy 'copy of <id>-title.md' in .jaira/archive/ or a logbook folder). internal/cli/web_logbook.go Filed: remove repeats by the id in the file (t.ID), not only by the one in the file name, and keep the file named after the id so Restore finds it. Go test: a copy of a filed ticket is listed once; a copy of a ticket on the board is not listed.
 - **2026-12-23 05:48 · Kinan** — Review blocker fixed: Filed() now dedupes on the id inside the file, and a file named for another id gives way to the properly named one (internal/cli/web_logbook.go Filed). Limit: a hand-renamed file with no properly named original (only 'copy of <id>-...md') is listed once, but Restore refuses it, as before this round: edit.Restore matches the file-name id (core/edit/file.go:217). Elsewhere, not changed: cards() (web_source.go:251) and search (web_search.go:56) still key filed files by file-name id, so a hand copy can give two cards or two hits with one id. No new release note: the blank page was never released.
+- **2026-12-23 05:48 · Kinan** — critique round 4: nothing to change. Read only 0533fb31 against the review blocker (two filed files with one ticket id blank the page). Answered in the right place: Filed() in internal/cli/web_logbook.go drops repeats by the id inside the file, and a file under another name gives way to the properly named one, which is the one edit.Restore takes; the page needed no change. Read, not run. Let stand: a lone hand copy is listed with Restore, and Restore refuses it, as the note of 05:48 records; if the properly named file does not parse, its copy is not listed either (files that do not parse are skipped, note of 00:46). The fix is 55 lines, so optimize stays its own pass.
