@@ -1,4 +1,5 @@
 // What the Logbook page says of the list the server sends.
+import { localDay } from '../../../shared/lib/time.ts';
 
 // One ticket off the board (GET /api/repos/{repo}/logbook). Place 'ref' is one
 // rejected on its ref: it has no file here, so no Restore.
@@ -13,14 +14,11 @@ export interface Entry {
   why: string;
 }
 
-const pad = (n: number) => String(n).padStart(2, '0');
-const local = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-
 // The day is a local date; new Date('2026-01-01') would read it as UTC.
 export function dayLabel(day: string, now = new Date()): string {
   if (!day) return 'No date';
-  if (day === local(now)) return 'Today';
-  if (day === local(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1))) return 'Yesterday';
+  if (day === localDay(now)) return 'Today';
+  if (day === localDay(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1))) return 'Yesterday';
   const [y, m, d] = day.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
 }

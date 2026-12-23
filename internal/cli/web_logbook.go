@@ -43,19 +43,14 @@ func (w *webSource) Filed() ([]web.LogbookEntry, error) {
 			continue
 		}
 		listed[id] = true
-		out = append(out, logbookEntry(t, path, who))
+		out = append(out, logbookEntry(t, link.PlaceOf(path), who))
 	}
 	for _, t := range w.s.RejectedOffBoard() {
 		if listed[t.ID] {
 			continue
 		}
 		listed[t.ID] = true
-		e := web.LogbookEntry{
-			ID: t.ID, Handle: ticket.Handle(t.ID), Title: t.Title, Place: string(link.PlaceRef),
-			By: who.Canonical(t.Rejected.By), Kind: t.Rejected.Kind, Why: t.Rejected.Why,
-		}
-		e.Day = dayOf(t.Rejected.At)
-		out = append(out, e)
+		out = append(out, logbookEntry(t, link.PlaceRef, who))
 	}
 	slices.SortFunc(out, func(a, b web.LogbookEntry) int {
 		return cmp.Or(strings.Compare(b.Day, a.Day), strings.Compare(b.ID, a.ID))
@@ -63,18 +58,18 @@ func (w *webSource) Filed() ([]web.LogbookEntry, error) {
 	return out, nil
 }
 
-// logbookEntry is a filed file as the page lists it. An archived ticket stores
+// logbookEntry is a ticket off the board as the page lists it. An archived ticket stores
 // no archive date and no archiver, so its last change stands in; a logbook
 // folder holds initials only, so the name is the last writer too.
-func logbookEntry(t *ticket.Ticket, path string, who *people.List) web.LogbookEntry {
+func logbookEntry(t *ticket.Ticket, place link.Place, who *people.List) web.LogbookEntry {
 	e := web.LogbookEntry{
 		ID: t.ID, Handle: ticket.Handle(t.ID), Title: t.Title,
-		Place: string(link.PlaceOf(path)), By: who.Canonical(t.UpdatedBy),
+		Place: string(place), By: who.Canonical(t.UpdatedBy),
 	}
-	if r := rejection(path, who); r != nil {
-		e.Kind, e.Why, e.By, e.Day = r.Kind, r.Why, r.By, dayOf(r.At)
-	} else if e.Place == string(link.PlaceLogbook) {
-		day, _ := ticket.LogbookFolderDay(filepath.Base(filepath.Dir(path)), time.Local)
+	if r := t.Rejected; r.Kind != "" {
+		e.Kind, e.Why, e.By, e.Day = r.Kind, r.Why, who.Canonical(r.By), dayOf(r.At)
+	} else if place == link.PlaceLogbook {
+		day, _ := ticket.LogbookFolderDay(filepath.Base(filepath.Dir(t.Path)), time.Local)
 		e.Day = dayOf(day)
 	} else {
 		e.Day = dayOf(t.UpdatedAt)

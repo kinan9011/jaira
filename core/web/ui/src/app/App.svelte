@@ -322,9 +322,7 @@
 </div>
 
 {#if fileAway.ask}
-  {#key fileAway.ask}
-    <FileAwayDialog onlogbook={(repo, board) => to({ repo, board: board === 'default' ? '' : board, view: 'logbook', ticket: '' })} ondone={refresh} />
-  {/key}
+  <FileAwayDialog onlogbook={(repo, board) => to({ repo, board: board === 'default' ? '' : board, view: 'logbook', ticket: '' })} ondone={refresh} />
 {/if}
 
 {#if picker && live.data}

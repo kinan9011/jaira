@@ -1,5 +1,6 @@
 <script lang="ts">
   // The question, then what was done. Everything of the server is drawn as text.
+  import { handleOf } from '@/entities/ticket';
   import { draftsOf } from '@/features/edit-ticket';
   import { message } from '@/shared/lib/message';
   import { pushFailure } from '@/shared/lib/push';
@@ -24,9 +25,8 @@
   });
 
   // Typed text would be left behind on a ticket that leaves the board.
-  const unsaved = $derived(q.ids.filter((id) => draftsOf(q.repo, id).length).map((id) => id.slice(-6)));
+  const unsaved = $derived(q.ids.filter((id) => draftsOf(q.repo, id).length).map(handleOf));
   const n = q.ids.length;
-  const tickets = (n: number) => `${n} finished ${n === 1 ? 'ticket' : 'tickets'}`;
 
   async function file() {
     busy = true;
@@ -40,13 +40,9 @@
       busy = false;
     }
   }
-
-  const close = () => {
-    if (fileAway.ask === q) fileAway.ask = null;
-  };
 </script>
 
-<dialog class="modal" bind:this={dlg} onclose={close} aria-labelledby="file-away-title">
+<dialog class="modal" bind:this={dlg} onclose={() => (fileAway.ask = null)} aria-labelledby="file-away-title">
   {#if done}
     <div role="status"><h2 id="file-away-title">{done.filed.length} filed in the logbook</h2></div>
     {#if done.kept.length}
@@ -60,7 +56,7 @@
       <button class="btn primary" onclick={() => { onlogbook(q.repo, q.board); dlg?.close(); }}>Open logbook</button>
     </div>
   {:else}
-    <h2 id="file-away-title">File away {tickets(n)}?</h2>
+    <h2 id="file-away-title">File away {n} finished {n === 1 ? 'ticket' : 'tickets'}?</h2>
     <p>They leave {q.name} for the logbook. There is no undo; the logbook restores one ticket at a time.</p>
     {#if q.hidden}<p class="muted">The filter hides {q.hidden} of them. They are filed too.</p>{/if}
     {#if unsaved.length}<p class="error" role="alert">Unsaved text on {unsaved.join(', ')}. Save or discard it first.</p>{/if}
@@ -74,7 +70,6 @@
 
 <style>
   dialog { width: min(28rem, calc(100vw - 2rem)); overflow-wrap: anywhere; }
-  h2 { margin: 0 0 0.6rem; }
   p { margin: 0 0 0.6rem; }
   ul { margin: 0 0 0.6rem; padding-left: 1.1rem; }
   .muted { color: var(--text2); }

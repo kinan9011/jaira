@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: in-progress
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,22 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:01:36Z
+updated-at: 2026-12-23T04:20:00.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
-outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them"
+outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them. Critique round 1 fixed: left tickets are found by asking the store, a reject reason keeps its commas, one shown rule for board and File away, one File away handler in App"
 outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
-outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names the kept ones; Go, unit and e2e tests cover it"
-review-summary: |-
-  1. internal/cli/web_logbook.go FileAway decides whether an asked ticket is named by searching its handle in the joined kept text. An open after-done step "close 4D5BRZ" on a held ticket hides that 4D5BRZ left the lane: it is neither filed nor named (breaks the "is named and not filed" criterion; proven with a throwaway test). Do not match prose: for each asked id not in res.Filed, load it from the store and add "is no longer in <lane>" when it is missing, has no file here, or its lane or board is another one.
-  2. core/web/ui/src/pages/logbook/model/list.ts how() runs .replace(/,(?=$|:)/, '') over the line with the person's reason in it: why "too big, slow," loses its last comma, "same as foo,: bar" loses one too. Build the head without a stray comma (add the comma after "won't fix" only when there is a name) and drop the regex.
-  3. core/web/ui/src/features/file-away/model/count.ts writes the shown/hidden rule of entities/board/model/columns.ts a second time, in a shorter form that holds only for a terminal lane. Take the rule out of columns() as one exported function (lane, ticket, show) and use it in both places.
-  4. core/web/ui/src/app/App.svelte has the same onfile lambda twice (Header and BoardPage). Make it one function, as newEpic is, and pass that.
+outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names every kept or left one, also when an after-done step names its handle. Checked: unusual input (handle in step text, commas in reason, unknown id, load error put into kept); concurrency (ticket left lane or board between question and answer is named); error paths and permissions unchanged by this round"
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: the second full read of every filed ticket on each logbook load (LoadHeader already decodes the rejection); the separate entry builder for a ticket rejected on its ref (logbookEntry takes the place now); a second copy of the yyyy-mm-dd day code (shared/lib/time.ts localDay, used by filter.ts and the logbook); a slice(-6) in place of handleOf; in the File away dialog a once-used text helper, an h2 rule equal to the global one, and the key and close guard for a second question that a modal dialog cannot get. Left: the sort in byDay, though the server already sorts, because it is pinned by a unit test; the logbook page's own .sheet/.set styles (critique let them stand); rejection() in web_source.go still reads the file twice for the epic list and the panel, which was there before; dayLabel beside filedDay in card.ts, which differ (relative day and year against a short badge)."
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
@@ -123,3 +120,5 @@ back-count: 1
 Test for 1: a held ticket whose after-done step names the handle of an asked ticket that left the lane. Test for 2: a won't-fix reason ending in a comma, with a name.
 Read and let stand: one shared sweep with a filter (pre-process note), kept lines in the CLI's wording and the board's unreadable files among them (note 00:54, 03:53), the button leaving with a thin lane (note 03:53), result in the dialog until ZQGNKV has the toast, file-away importing draftsOf from edit-ticket, the page's own .sheet/.set styles.
 - **2026-12-23 04:01 · Kinan** — critique round 1, all four fixed. (1) FileAway now asks the store about each asked id that was not filed, never the kept text; a load error other than not-found is put into kept with its text, so no id is silent even if that repeats a problem line. (2) how() builds the head without a stray comma, regex gone. (3) isShown() in entities/board columns is the one shown rule; count.ts imports the model file directly, because the slice index pulls view.svelte.ts, which node --test cannot load. (4) App.svelte askFile(). Claim was held by another shell (DZQ75T-3054497, moments old, likely the dispatcher's); not stolen.
+- **2026-12-23 04:02 · Kinan** — critique round 2: all four round 1 findings are answered in c5c578f4, nothing new. Read only that fix. Checked behind finding 1: Store.FileLane gives every ticket still in the lane a kept or problem line, so asking the store about the rest leaves no asked id silent; the new test step names the handles of both tickets that left.
+- **2026-12-23 04:19 · Kinan** — optimize: one edge differs after the single read: a rejected-at written by hand as a plain date is now read as that day, before it showed No date. jaira itself always writes a full time. Checks on this change: go test ./... exit 0, npm test 324/324, e2e 156/156 in Chromium; Firefox not run in this lane.
