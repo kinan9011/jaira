@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:23:57Z
+updated-at: 2026-12-23T04:23:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
@@ -127,3 +127,4 @@ Read and let stand: one shared sweep with a filter (pre-process note), kept line
 - **2026-12-23 04:23 · Kinan** — bughunt: change: internal/cli/web_logbook.go:109-111 (shown under "Kept on the board:" in FileAwayDialog.svelte:48) - class: every reading problem of the whole store is put into kept, also for tickets nobody asked about or that are on another board; example: one ticket asked and filed, kept still holds "01ARZ3...-broken.md: file does not begin with ---" and "KGANV4 is on the board as ... and also filed away ...", neither of them asked for; ran: scratch Go test, POST /logbook with one id
 - **2026-12-23 04:23 · Kinan** — bughunt: change: core/web/ui/src/features/file-away/ui/FileAwayDialog.svelte:45,65 - class: the dialog can be left while the request runs (Cancel stays enabled when busy, Esc closes too) and nothing is aborted; example: File away on many tickets, then Cancel before the answer: the server files them all the same, and the dialog that would show the kept tickets, a failed push or an error is unmounted, so the person believes it was cancelled; read: onclose sets fileAway.ask = null, App.svelte:324 unmounts, file() has no abort and writes only into the gone component. The wait is real: deriving commits costs about 0.1 s per ticket in this repository, plus the push
 - **2026-12-23 04:23 · Kinan** — bughunt: change: internal/cli/web_logbook.go:48-54 and core/web/ui/src/pages/logbook/ui/LogbookPage.svelte:71 - class: RejectedOffBoard also returns rejected tickets that do have a file under .jaira/tickets/ (store.go List: pulled in before the rejection came), and all of them are listed as place ref; example: a ticket file here carrying rejected-kind wontfix is shown with "Its file is not on this computer", which is false; ran: scratch Go test, listed as [Leftover|ref|2026-10-04|grace|wontfix|no] with the file in tickets/
+- **2026-12-23 04:23 · Kinan** — bughunt: change: internal/cli/web_board.go:47 (WatchDirs) and :257 (Scan) - class: .jaira/archive is neither watched nor in the fingerprint, though the new Logbook page lists it and rereads only on a change event; example: a git pull brings an archived ticket that was not on this board: the open Logbook page does not show it until something else changes or the page is opened again; ran: scratch Go test, Scan fingerprint the same before and after a file appeared in archive/ while GET /logbook listed it
