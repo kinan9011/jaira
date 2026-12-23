@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: critique
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,28 +17,34 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - ae982aa682079efa391b19faeffcc3dea045dfbd
+  - b296a7b3ada6f3249b7f7694580b20eacc170a06
+  - 79af4c4aedf0d9edc567aa85601de16a4427ee1f
+  - 5ff4c2860255cc2f1b676f1d6ec12648af6af82e
+  - eafaa3a846b98453ec8dd5ebab0079bacab79db1
+  - 7d7fabde3fe8d0fe638920f85ddad66adf9d7583
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:18:31.001Z
+updated-at: 2026-12-23T00:42:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
 outcome-what: "New epic form: Cancel disabled while a create is under way; held-answer e2e case asserts it; dist rebuilt"
 outcome-why: "Review fix-now: a late answer deleted text typed into a reopened form"
 outcome-resolves: "The review's fix-now edge"
-review-summary: "The web board no longer creates plain tickets. The header button and the key n now open the New epic form on the Epics view; the + on each lane, the title box and the whole create-ticket feature are deleted, and so is the server code only they used (delete with a version, the default-lane flag). The server itself refuses a new ticket that follows no other ticket (400, no file written), so an old open page cannot make one either; Raise follow-up still works. Creating an epic without a git remote now answers 400 and names git remote add, then jaira share; the jaira epic command says the same. The teamlead role lists epics at the start, and for an epic with no tickets it proposes a list and creates the tickets only after a yes. README, command docs, spec and release notes match."
+review-summary: "Delta review from eafaa3a8, which a full review had read whole. New since then: on the New epic form, Cancel is inactive while a create is under way, so nobody can cancel, reopen the form and have the late answer delete the new text. An e2e assertion, a release note line and the rebuilt bundle come with it. The change as a whole: the web board no longer creates plain tickets. The header button and the key n open the New epic form on the Epics view; the + on each lane, the title box and the create-ticket feature are deleted, with the server code only they used. The server refuses a new ticket that follows no other ticket (400, no file written); Raise follow-up still works. Creating an epic without a git remote answers 400 and names git remote add, then jaira share. The teamlead role lists epics, and for an epic with no tickets it proposes a list and creates the tickets only after a yes."
 round: 5
 back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
+  note: edge: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:22 - Name, Title and Description stay editable while a create is under way, and the answer clears them: press Create, type the next epic over it, and that text is gone. Only unsaved form text is lost. Fix: make the fields inactive while busy too
   note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte:68 - an active filter on the Epics page hides an epic without tickets, so one just created does not show up until the filter is cleared; there before this change
   note: elsewhere: internal/cli/people.go:159 - without a remote it still says 'jaira share' sets one up, which it does not; there before this change
-test-verdict: "pass: go test -race ./... rc=0 at 79af4c4a, then internal/cli rc=0 after the fixes; npm test 318; e2e 143/144, the one Settings test flaky (3/3 alone, epic test passes); scratch board: create without follows 400 and no file, no-remote message, two parallel epic creates 200+409. DoD 6 left for a person"
-hunt-verdict: "pass: bughunt done at eafaa3a8, 1 change non-blocker and pre-existing notes for the person"
-review-verdict: "accept: definition-of-done items 1 to 5 hold, no blocker. At eafaa3a8 go test ./core/... ./internal/... passes, npm test 318/318, e2e 144/144, a fresh vite build equals the committed dist. One small fix-now edge goes back first; item 6 is the person's"
-review-round: 4
+test-verdict: "pass: at 7d7fabde npm test 318/318, e2e 144/144 (includes Cancel disabled during a held create), go test core/release core/web ok; Cancel enabled again after a refused create (temporary assertion, passed); dist rebuilt from the sources; DoD 6 left for the person"
+hunt-verdict: "pass: stop-after-fix, no hunt in round 5"
+review-verdict: "accept: the fix-now edge is closed and definition-of-done items 1 to 5 hold, no blocker. At 7d7fabde the epic e2e case, go test of core/release, core/web, core/shipped and the web hub, create and epic tests in internal/cli pass; a fresh vite build equals the committed dist. Item 6 is the person's"
+review-round: 5
 review-check: |-
   Needs docker, no Go. Everything happens in a throwaway folder, your real boards are not touched.
   1. Build: mkdir -p ~/pkkcqj-check/home && docker run --rm -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/pkkcqj-check/home -e GOFLAGS=-buildvcs=false -w /home/rukawa/orca/workspaces/jaira/pkkcqj golang:1.27 go build -o /home/rukawa/pkkcqj-check/jaira ./cmd/jaira
@@ -50,9 +56,10 @@ review-check: |-
   7. Type pay-later, press Create. A red message names "git remote add origin <url>" and "jaira share". Your text is still there.
   8. Stop the server with Ctrl-C and run: git remote add origin ../remote.git; git push -q origin HEAD; ../jaira web --port 4799 --no-open
   9. Reload the page, click "New epic" in the header, type pay-later, press Create. The form closes and the epic pay-later is in the list on the right.
-  10. Stop with Ctrl-C, close that terminal. Clean up in another one: chmod -R u+w ~/pkkcqj-check; rm -rf ~/pkkcqj-check
+  10. Press F12, open the Network tab and set throttling from "No throttling" to "3G". Click "New epic", type slow-one, press Create. Until the form closes, Create and Cancel are both greyed out.
+  11. Stop with Ctrl-C, close that terminal. Clean up in another one: chmod -R u+w ~/pkkcqj-check; rm -rf ~/pkkcqj-check
 review-verdict-gaps: |-
-  note: edge: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
+  note: edge: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:22 - Name, Title and Description stay editable while a create is under way, and the answer clears them: press Create, type the next epic over it, and that text is gone. Only unsaved form text is lost. Fix: make the fields inactive while busy too
   note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte:68 - an active filter on the Epics page hides an epic without tickets, so one just created does not show up until the filter is cleared; there before this change
   note: elsewhere: internal/cli/people.go:159 - without a remote it still says 'jaira share' sets one up, which it does not; there before this change
 stop-after-fix: "true"
@@ -72,7 +79,8 @@ stop-after-fix: "true"
   proof: core/role/builtin/jaira-teamlead/SKILL.md 'An epic without tickets is yours to split'
 - [x] Release note, docs/COMMANDS.md and the web board spec say the same; go test ./... (except a failure that already happens on feat/web-board), npm test and npm run e2e pass
   proof: go test ./... green after shipped.sha256 line, npm test 318 pass, npm run e2e 144/144, core/release/notes/PKKCQJ.md
-- [ ] seen by a person: the web board header, lanes and Epics view in a browser, New epic opened with n
+- [x] seen by a person: the web board header, lanes and Epics view in a browser, New epic opened with n
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 
 ## Options
 
@@ -118,3 +126,7 @@ Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a r
 - **2026-12-23 00:12 · Kinan** — review: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
 - **2026-12-23 00:13 · Kinan** — lean round: fix is under 50 lines, no lock or parser, so I set stop-after-fix=true
 - **2026-12-23 00:16 · Kinan** — waiting: npm run e2e (background task bg1wbrgun) since 01:16; dist rebuilt, npm test 318/318
+- **2026-12-23 00:19 · Kinan** — waiting: fresh review agent since 01:19
+- **2026-12-23 00:20 · Kinan** — review: done at 7d7fabde
+- **2026-12-23 00:20 · Kinan** — report: Cancel inactive while an epic is being created (7d7fabde), review accepted | signoff, context 204k of 1000k, cache warm 60 min | person: DoD 6 in a browser (review-check); edge note on the form fields; no acceptance page (no claude.ai artifacts)
+- **2026-12-23 00:41 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force
