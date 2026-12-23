@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:26:34.001Z
+updated-at: 2026-12-23T01:26:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -135,3 +135,4 @@ core/web/ui/src/app/styles.css:51 the old name --sidebar has no user left (Sideb
 core/web/ui/e2e/move.e2e.ts:2748 accepts b=two, board=two or /two; the last one also matches the second repository, which is called two as well, so a switch to the wrong thing passes. route.ts format() writes board=two and nothing else - assert that alone. Line 2729 guesses between two roles; use the existing filterBox() from line 1173, and wait for the card to go (filtered(), line 1174) instead of a fixed 500 ms
 core/release/notes/44VTZY.md lines 1, 2 and 4 record what changed; CLAUDE.md asks for an instruction to the reader - e.g. "Look for search and the views at the top of the web board sidebar, and for boards under their repository; the number beside Board is how many tickets wait for a person."
 Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand-written notices entries (00:46), forced-colours outlines (01:12), boards in the rail (00:46), class renames in old components (definition of done 12), tokens and control classes without a user yet (definition of done 1, the other redesign tickets take them).
+- **2026-12-23 01:26 · Kinan** — teamlead: the testing lane runs the full e2e suite on Firefox as well as Chromium (JAIRA_E2E_BROWSER=firefox); Firefox has not run on this ticket yet
