@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T10:09:12.001Z
+updated-at: 2026-12-23T10:09:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3963449
 claimed-at: 2026-12-23T09:42:54Z
@@ -155,3 +155,4 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 09:38 · Kinan** — for the next in-progress round (dispatcher): origin/feat/web-board moved to 408e9453 (6F39PB in it). Merge it, and S95K9J if it is there by then, BEFORE fixing, so one test round covers both. Fix every occurrence of the two testing classes at once. The leftover question field itself is VEA1MT, do not fix it here.
 - **2026-12-23 09:42 · Kinan** — testing: note: origin/feat/web-board moved during this round (6F39PB merged, 408e9453) and is not in this branch; merge it in with this fix, the testing round ran without it
 - **2026-12-23 09:44 · Kinan** — in-progress round 3: origin/feat/web-board merged (6F39PB, S95K9J and 6NACPE not in it yet). Card state takes the lane only; the agent line class is doing-line. npm test 333/333, tsc only the 4 old errors. Full e2e and go test running, merge commit follows.
+- **2026-12-23 10:09 · Kinan** — critique: round 3, read only the repair in merge cad093cd (its --remerge-diff, dist not read) against the two testing findings: both answered at the cause, nothing left to say. ticketState and stateBadge take the lane alone; waitsForPerson stays for h and the count (dispatcher decision 09:28; VEA1MT owns the leftover question field). The agent line is doing-line, the name board.css uses, and no global rule hits either name. The spec conflict kept both sides. npm test 333 of 333. Not findings: (1) for optimize: the comment above ticketState in core/web/ui/src/entities/board/model/columns.ts has one overlong line, rewrap it. (2) for the reader at signoff: item 13 of the definition of done still says "person's lane or open question"; the 09:28 decision narrowed that to the lane, so the text and the code differ on purpose.
