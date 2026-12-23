@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:43:17Z
+updated-at: 2026-12-23T05:43:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
@@ -167,3 +167,4 @@ Read and let stand: one shared sweep with a filter (pre-process note), kept line
 - **2026-12-23 05:18 · Kinan** — testing: the hunter's two pre-existing notes sorted: trimNotes is another subject, filed as its own ticket (follows JSB4P0); filedAway missing the old .jaira/sync/ folders is the same subject, left here for the person.
 - **2026-12-23 05:43 · Kinan** — review: checked at 4bce9b91: go vet and go test for core/ticket, edit, link, lane, web, release and internal/cli (Web, Logbook, Filed, Archive, Restore) exit 0; npm test 324/324; core/web/ui/dist is byte for byte what the source builds; the 5 File away and logbook browser tests pass in Chromium; page looked at in light 1440 px and dark 390 px. Full e2e and the full Go suite not run again here (the e2e lock was held by another ticket); testing ran them on this commit. origin/feat/web-board has nothing newer.
 - **2026-12-23 05:43 · Kinan** — review: done at 4bce9b91
+- **2026-12-23 05:43 · Kinan** — review: blocker: the Logbook page goes blank when two filed files carry one ticket id (a copy 'copy of <id>-title.md' in .jaira/archive/ or a logbook folder). internal/cli/web_logbook.go Filed: remove repeats by the id in the file (t.ID), not only by the one in the file name, and keep the file named after the id so Restore finds it. Go test: a copy of a filed ticket is listed once; a copy of a ticket on the board is not listed.
