@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,13 +19,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:16:36Z
+updated-at: 2026-12-23T00:18:31.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
-outcome-what: "Hub test asserts jaira share too; release note for the changed jaira epic hint"
-outcome-why: DoD 3 proof and a shipped message changed
-outcome-resolves: "Both critique round 3 findings"
+outcome-what: "New epic form: Cancel disabled while a create is under way; held-answer e2e case asserts it; dist rebuilt"
+outcome-why: "Review fix-now: a late answer deleted text typed into a reopened form"
+outcome-resolves: "The review's fix-now edge"
 review-summary: "The web board no longer creates plain tickets. The header button and the key n now open the New epic form on the Epics view; the + on each lane, the title box and the whole create-ticket feature are deleted, and so is the server code only they used (delete with a version, the default-lane flag). The server itself refuses a new ticket that follows no other ticket (400, no file written), so an old open page cannot make one either; Raise follow-up still works. Creating an epic without a git remote now answers 400 and names git remote add, then jaira share; the jaira epic command says the same. The teamlead role lists epics at the start, and for an epic with no tickets it proposes a list and creates the tickets only after a yes. README, command docs, spec and release notes match."
 round: 5
 back-from: review
