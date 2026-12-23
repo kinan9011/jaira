@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:11:36Z
+updated-at: 2026-12-23T08:11:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -71,7 +71,7 @@ claimed-at: 2026-12-23T07:28:34Z
 - [x] entities/board: agentic on BoardLane and on lane/model/types.ts Lane; dod_items, round, question typed on BoardTicket; export waitsForPerson from columns.ts and use that one rule everywhere. laneColour: a work lane that is not agentic is var(--icon2), the agent lanes keep the hues by position
 - [x] entities/ticket/model/card.ts, tests first (card.test.ts): replace cardFlags by stateBadge(t, lane, working) = one or none, placeBadges(t, unsent) = Pull, Read-only, Filed <day>, Unsent, ticks(t), roundOf(t, lane), and tags (2) / milestone (1) each with the number left over. Order and wording: see the note 'card rules'
 - [x] entities/ticket/model/session.ts, tests first: workOf(sessions, staleAfterMs, now) = ticket id to {doing, model}, quiet sessions left out, the newest wins when two name one ticket. A 30 s clock in Board.svelte lets a silent agent go quiet, as SessionsStrip does
-- [ ] entities/board/model/flow.ts, tests first (flow.test.ts): marks(column, working, lanes) = kinds plus the rest as +n (cap 5, 3 with more than 10 lanes), and visibleRange(laneRects, stageRects, left, right) = start and width of the bar
+- [x] entities/board/model/flow.ts, tests first (flow.test.ts): marks(column, working, lanes) = kinds plus the rest as +n (cap 5, 3 with more than 10 lanes), and visibleRange(laneRects, stageRects, left, right) = start and width of the bar
 - [ ] Rewrite BoardCard.svelte to board.css 157-179: id, milestone dot and name, avatar / two-line title / goal / badge, Unsent, round, ticks with n/m, tags / doing line. Keep button.title, .handle, .card.selected, filter highlights and the ring; drop both colour bars. New icons bot, inbox in Icon.svelte
 - [ ] Rewrite the layout in Board.svelte to board.css 145-155: one scroller for both axes with an inner .lanes wrapper (see the note 'why a wrapper'), 288px lanes, sticky headers, 44px thin lanes, 'Nothing here' in a widened empty lane, no alternating shade, .cur ring, faded cards while they are dragged. Agent / manual icon with a title that says which
 - [ ] File away on the thin last lane: an icon button named 'File away' above the sideways name, whenever toFile.ids is not empty. The wide header keeps its text button
