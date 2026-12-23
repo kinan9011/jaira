@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:36:03.001Z
+updated-at: 2026-12-23T10:59:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1414759
 claimed-at: 2026-12-23T10:35:57Z
@@ -119,3 +119,4 @@ back-count: 1
 3. core/web/ui/src/app/App.svelte adds keyFor(name) 30 lines below keyOf(name), the same lookup in KEYS. keyFor also searches two scopes, and the name "board" now exists in both (B = go to board, b = next board): it is right only because the global rows stand first in the table, which the 6NACPE merge edits. Instead: one keyOf(scope, name), used by PICKERS and commands().
 4. core/web/ui/src/features/file-away/ui/FileAwayDialog.svelte file(): the "busy = false" before dlg?.close() does nothing; the close event comes as a later task, after finally has set it. Instead: delete that line and turn the if around: if (kept, push failure, not queued or nothing filed) done = answer; else dlg?.close().
 Let stand: hits grouped by repository and nothing preselected (plan 1); toast time frozen under a dialog (plan 2); two buttons on the File away toast and restores one after the other (plan 3); current lane pressable, Move it without fields, no toast for Reject and Delete, the logbook page's own line (plan 4); Accept only for DoD 11 until 6NACPE is merged. Accept with a warning is fine: the panel stays open and shows it.
+- **2026-12-23 10:59 · Kinan** — critique round 1: all four fixed, uncommitted until full e2e is through. Toasts are now a list: say() replaces only the self-ending one, staying ones remain (pure added() in shared/lib/toast.ts; toasts.newest feeds the live region, so closing a toast does not re-read an older one). movedText reused, keyOf(scope,name), FileAwayDialog if turned around. npm test 340 pass, build ok. e2e/go queued on the shared locks.
