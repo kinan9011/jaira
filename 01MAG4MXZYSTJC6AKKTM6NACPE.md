@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:47:09.001Z
+updated-at: 2026-12-23T02:48:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -61,7 +61,7 @@ claimed-at: 2026-12-23T02:43:12Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Server: internal/cli/web_panel.go adds panel.lanes, the lanes of the ticket's own board as web.Lane in board order, through the helper in web_source.go. Failing test first in web_panel_test.go: a ticket on a second board gets that board's lanes, one in an unknown lane still answers. Type it in entities/ticket/model/full.ts, with updated_by
+- [~] Server: internal/cli/web_panel.go adds panel.lanes, the lanes of the ticket's own board as web.Lane in board order, through the helper in web_source.go. Failing test first in web_panel_test.go: a ticket on a second board gets that board's lanes, one in an unknown lane still answers. Type it in entities/ticket/model/full.ts, with updated_by
 - [ ] Pure rules with unit tests first, new features/edit-ticket/model/panel.ts: firstTab(waiting), tabOf(slot), nextState(todo>doing>done>todo, superseded>todo), giveBackLanes (before the ticket's lane, no parking), answerLanes (no terminal, no parking, not a lane that itself waits for an answer), startLane (in-progress or ''), answerNote(answer, question on one line). Cases: board without in-progress, renamed lanes, empty question, CRLF, a question holding a heading
 - [ ] keys.ts: panel rows a accept, R reject, X delete, with tests in keys.test.ts: quiet while typing, with Ctrl/Alt/Meta, on key repeat and with a dialog or the menu open; r still reloads
 - [ ] MoveHost.svelte in features/move-ticket/ui: move the scope and settled effects, LanePicker and MoveDialog out of BoardPage, drawn by App while a board is loaded. The m key and the endDrag effect stay in BoardPage. Run the existing move e2e tests unchanged before going on
