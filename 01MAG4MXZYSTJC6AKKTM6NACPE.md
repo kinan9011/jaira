@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T09:19:56Z
+updated-at: 2026-12-23T09:20:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-2558658
 claimed-at: 2026-12-23T08:45:25Z
-outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: no page key and no Escape acts while a modal dialog is open or while an answer is being sent."
-outcome-why: "A person could not decide on a waiting ticket without scrolling; testing found that a disabled control dropped the focus to the page, so a key pressed during a write or after a refusal could accept, close or step the ticket behind the dialog."
-outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. The key fault is covered by four e2e tests (each dialog and the answer box, held and refused) and one unit test. Checked: npm test 337, go test ./..., e2e 183/183 Chromium and Firefox. Four categories for this change: concurrency (keys during a held write) and error paths (refused write) tested; unusual input and permissions unchanged by it. Open: DoD 9, seen by a person."
+outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: the blocked reason is looked up in the ticket's own board, and a lane picked for an answer or Give back stays with the typed text."
+outcome-why: "A person could not decide on a waiting ticket without scrolling; review found that a ticket of another board parked in that board's own lane lost its blocked reason, and that a picked lane fell back to in-progress while the text stayed."
+outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. Both review edges have an e2e test that failed before the fix. Checked: npm test 337, go test core/web and core/release, full e2e 185/185 Chromium and Firefox. Concurrency: a pick the ticket's lanes no longer offer is ignored. Error paths: a refused write keeps text and lane. Unusual input and permissions unchanged. Open: DoD 9, seen by a person."
 review-summary: "Full review of 2ed105e1. The ticket panel of the web board is rebuilt. Under the title stands a box: a ticket in sign-off shows the review verdict with Accept and Give back, a ticket with an open question shows the question, an answer field and a lane choice. Long text scrolls inside the box, so the buttons stay in view. Below it are four tabs (Overview, Review, Notes, Links) that all stay loaded, so typed text survives a change; a fixed foot holds Move and a ... menu. Give back, Reject and Delete are dialogs. An answer is one server write: note, new lane and emptied question together, and only the question that was shown is emptied. Every decision names the lane the person saw, and the server refuses it with nothing written when the ticket has moved. No page key acts behind an open dialog."
 round: 6
 back-from: review
