@@ -10,11 +10,12 @@ context: |-
   The sidebar links to a Logbook page that only says "is coming" (app/App.svelte:272), and the header tells people to run `jaira logbook --all` in a terminal (widgets/header/ui/Header.svelte:71).
   New: tickets grouped by day with how each ended and Restore, and a File away button on the last lane.
   Read Main 136, 199-201, 848-851.
+  Decided by Kinan (2026-12-23): File away asks once, with the count, because there is no Undo.
   Server: Restore and filing exist per ticket only (core/web/write.go). Needed: a list endpoint, and one that files the whole last lane.
   Reuse what `jaira logbook --all` does (internal/cli/logbook.go); do not write a second version of it.
-  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
   Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
-  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
   Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
   The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
 definition-of-done: "GET /api/repos/{repo}/logbook lists filed, archived and rejected tickets with day, who and reason (Go test)"
@@ -25,7 +26,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:36:28Z
+updated-at: 2026-12-23T00:36:30Z
 updated-by: Kinan
 ---
 
