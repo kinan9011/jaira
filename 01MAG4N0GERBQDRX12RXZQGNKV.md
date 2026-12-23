@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: signoff
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T19:19:28Z
+updated-at: 2026-12-23T19:21:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1639947
 claimed-at: 2026-12-23T18:54:06Z
@@ -34,9 +34,9 @@ outcome-what: "Search and command palette, restyled move picker, refusal dialog 
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found that a refused Accept or Answer was silent once its panel was gone (DoD 11)."
 outcome-resolves: "Review blocker closed as a class for every panel write (tellLost), and the critique round 10 finding (Logbook Restore said twice) fixed at d17cb1eb. npm test 401, build, 16 targeted e2e on Chromium; the new Logbook test was red before the fix. Checked: error paths (refusal in row and after panel closed), concurrency (a row gone on reload stays silent, pre-existing), unusual input and permissions unchanged by this line. Not run: full e2e, Firefox in this round, go test (no Go change)."
 review-summary: "Full review of the whole change at 543f88db. Ctrl K now lists the four tickets written last and the page's commands; typed text finds tickets in every repository and commands, and a row is only run when it is shown as selected. The lane picker, the refusal dialog and the key list have the new look; E and B open Epics and the Board. Every move (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a short message or a dialog. Filing and archiving offer Restore, and Restore says which tickets came back and which did not. New since the last review: when a write started in the ticket panel is refused and the panel is closed or shows another ticket, a message with the ticket and the reason stays until it is closed. That closes the last review's blocker. The recent tickets also appear when Ctrl K was opened before the board had loaded. A held Enter does nothing in a dialog."
-round: 11
-back-from: critique
-back-by: lane
+round: 12
+back-from: signoff
+back-by: person
 back-count: 1
 review-gaps: |-
   note: edge: core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:27 told() and widgets/ticket-panel/ui/Foot.svelte:37 leave() - a write that lands with a warning ("Moved, but not filed away", "not pushed yet", "could not be queued") tells the warning only in the panel. Accept, then close the panel before the answer: the toast says "moved to Done" and nothing of the warning; it shows again only when that ticket is reopened. The move itself did land, and it was silent before this ticket too. Fix: when the panel no longer shows the ticket, add noticeOf and unqueuedOf to the toast and let it stay, as Restore does.
