@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T06:42:16Z
+updated-at: 2026-12-23T06:42:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-3586082
 claimed-at: 2026-12-23T06:41:50Z
@@ -161,3 +161,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 06:01 · Kinan** — testing round 1: back to in-progress for the bughunt blocker of 05:14 (places.ts:31, a leftover answered question reads as open, also in done/blocked). The four other 'bughunt: change:' notes are edges of this change, fix them in the same round. Suites were all green, so no existing test covers any of the five: write a failing test first.
 - **2026-12-23 06:01 · Kinan** — dispatcher: origin/feat/web-board moved to 8271de52 (AE8R5G merged). Merge it into feat/6nacpe in this in-progress round, before the checks, as common.md 'Taking in the umbrella' says. Agents share one scratchpad and overwrite each other's files there: use your own mktemp -d under ~/ai-tmp for binaries and logs.
 - **2026-12-23 06:41 · Kinan** — in-progress round 3 (testing send-back): all five bughunt findings fixed; feat/web-board 8271de52 merged in its own commit. Blocker: asks() is false in terminal and parking lanes. A leftover question in a middle lane still shows the box on purpose: an agent may set a question and stay in its lane, and nothing on the ticket tells the two apart. Dialogs hold while busy via window keydown plus aria-busy (closeBeside honours it), because with every box disabled focus leaves the dialog and Chrome closes on a second Escape past oncancel. The new e2e tests were not run against the old build (the unit test was, and failed first).
+- **2026-12-23 06:42 · Kinan** — critique round 4: none. Read only the five bughunt findings of 05:14, commit b7fb0b2c that answers them, and the conflict part of merge 66d9e193. All five are answered in the source. Checked: switching the ticket under an open dialog removes the dialog (the ticket key and asked = null in TicketPanel.svelte), so a late answer cannot close another one. Let stand: gone() in TicketPanel.svelte repeats the one-line id test of stillOn in FollowUp.svelte:36 (no definition-of-done item broken); a blocked ticket with a question shows no answer box, as the bughunt note asked, though the needs-me filter still counts it, and the question stays editable in Overview; a dialog whose write never gets a reply stays shut in until the page is reloaded, because the writes have no time limit. No test was run in this lane.
