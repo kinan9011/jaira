@@ -28,8 +28,10 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:42:44Z
+updated-at: 2026-12-23T00:43:18Z
 updated-by: Kinan
+claimed-by: DZQ75T-3314183
+claimed-at: 2026-12-23T00:43:18Z
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
