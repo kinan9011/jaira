@@ -67,6 +67,11 @@ export function overlay<D extends Tickets>(data: D, pending: Pendings): D {
   return { ...data, tickets };
 }
 
+// The moves the server has answered. What the page says of a ticket's lane
+// counts these only: one still out may yet be refused or fail.
+export const answered = (pending: Pendings): Pendings =>
+  Object.fromEntries(Object.entries(pending).filter(([, p]) => p.at !== undefined));
+
 // Called once per new board answer. updated_at need not differ between two
 // lanes, so an equal time in another lane may be the old answer; one load is in flight at most,
 // so the second answer since the move is fresh whatever it says.
@@ -133,3 +138,27 @@ export function retries(
 
 export const worthTelling = (results: MoveResult[], pushError = '') =>
   !!pushError || results.some((r) => r.refusal || r.error || r.trim_error || r.not_queued);
+
+// Nothing to do for this card: it was in the lane when the person looked and
+// still is. from is what they saw, now what the board shows.
+export const there = (from: Record<string, string>, now: Record<string, string>, to: string, id: string) =>
+  from[id] === to && now[id] === to;
+
+// The cards of a move that asks for another lane: those that may go, and those
+// that may not any more (gone, read-only, a move still out). A card that changed
+// lanes meanwhile goes too, naming the lane seen: the server refuses it.
+export function split(from: Record<string, string>, now: Record<string, string>, to: string, free: Set<string>) {
+  const elsewhere = Object.keys(from).filter((id) => !there(from, now, to, id));
+  return { going: elsewhere.filter((id) => free.has(id)), left: elsewhere.filter((id) => !free.has(id)) };
+}
+
+// What the toast says of an answer that needs no dialog. Only a moved ticket is
+// ever counted as moved; '' when there is nothing true to say.
+export function movedText(results: MoveResult[], lane: string, name: (id: string) => string): string {
+  const moved = results.filter((r) => r.moved);
+  const list = moved.length ? moved : results.filter((r) => !r.error && !r.refusal);
+  if (!list.length) return '';
+  const what = list.length === 1 ? name(list[0].id) : `${list.length} tickets`;
+  if (moved.length) return `${what} moved to ${lane}`;
+  return `${what} ${list.length === 1 ? 'is' : 'are'} already in ${lane}`;
+}

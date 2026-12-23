@@ -42,7 +42,7 @@
       const t = await send(repo, e.id, 'POST', '/restore');
       board = t.board;
       return t;
-    });
+    }, true); // quiet: the row says the refusal itself
     if (ok) back = { id: e.id, handle: e.handle, board };
     void shown.load(repo);
   }

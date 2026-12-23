@@ -1,8 +1,10 @@
 import type { BoardData } from '@/entities/board';
+import { handleOf } from '@/entities/ticket';
+import { say } from '@/shared/lib/toast.svelte';
 import { noted, pushFailure } from '@/shared/lib/push';
 import { postMove } from '../api/move';
-import { merge, retries, worthTelling, type Group, type MoveResult, type Pendings, type Values } from './moves';
-import { draggable } from './select';
+import { merge, movedText, retries, split, worthTelling, type Group, type MoveResult, type Pendings, type Values } from './moves';
+import { draggable, lanesOf } from './select';
 
 // What one move still has to say, and what it was asked for so far.
 export interface Dialog {
@@ -14,6 +16,7 @@ export interface Dialog {
   stale: boolean;
   // Shown to the person since its last answer.
   seen: boolean;
+  // Handle and title; a card gone from the board has none.
   names: Record<string, string>;
   results: MoveResult[];
   asked: Record<string, string[]>;
@@ -76,12 +79,18 @@ export function endDrag() {
 export async function moveTo(data: BoardData, from: Record<string, string>, to: string) {
   const lane = data.lanes.find((l) => l.id === to);
   if (!lane || lane.unknown) return;
-  const free = draggable(data, move.pending);
-  const going = Object.keys(from).filter((id) => free.has(id) && from[id] !== to);
-  if (!going.length) return;
+  const { going, left } = split(from, lanesOf(data.tickets, Object.keys(from)), to, draggable(data, move.pending));
+  const why = 'Not moved: the board changed meanwhile';
+  if (!going.length) {
+    // Asked to go elsewhere, yet none may: a move of it is out, or it left.
+    if (left.length) say(`${why} (${left.map(handleOf).join(', ')})`);
+    return;
+  }
   const names: Record<string, string> = {};
-  for (const t of Object.values(data.tickets).flat()) if (going.includes(t.id)) names[t.id] = `${t.handle} ${t.title}`;
-  const d: Dialog = $state({ to, lane: lane.name, from, stale: false, seen: false, names, results: [], asked: {}, values: {}, pushError: '', failed: '', busy: false });
+  for (const t of Object.values(data.tickets).flat()) if (t.id in from) names[t.id] = `${t.handle} ${t.title}`;
+  // Those left out are answered already, so the dialog opens and names them.
+  const results = left.map((id) => ({ id, moved: false, error: why }));
+  const d: Dialog = $state({ to, lane: lane.name, from, stale: false, seen: false, names, results, asked: {}, values: {}, pushError: '', failed: '', busy: false });
   await send(d, [{ ids: going, body: {} }]);
 }
 
@@ -101,6 +110,7 @@ async function send(d: Dialog, groups: Group[]) {
   d.busy = true;
   d.failed = '';
   d.pushError = '';
+  const answered: MoveResult[] = [];
   for (const g of groups) for (const id of g.ids) move.pending[id] = { to: d.to, seen: 0 };
   for (const g of groups) {
     let results: MoveResult[];
@@ -111,7 +121,7 @@ async function send(d: Dialog, groups: Group[]) {
     } catch (e) {
       // A retry that never arrived keeps the refusals, to be tried again.
       d.failed = (e as Error).message;
-      results = d.results.length ? [] : g.ids.map((id) => ({ id, moved: false, error: d.failed }));
+      results = d.results.some((r) => g.ids.includes(r.id)) ? [] : g.ids.map((id) => ({ id, moved: false, error: d.failed }));
     }
     // After a switch the other groups are still sent and every answer is still
     // kept for the person; only the overlay is not this board's any more.
@@ -120,6 +130,7 @@ async function send(d: Dialog, groups: Group[]) {
       if (updated) move.pending[id] = { to: d.to, at: updated, seen: 0 };
       else delete move.pending[id];
     }
+    answered.push(...results);
     for (const r of results) {
       const i = d.results.findIndex((x) => x.id === r.id);
       if (i < 0) d.results.push(r);
@@ -129,7 +140,11 @@ async function send(d: Dialog, groups: Group[]) {
   d.busy = false;
   d.stale = gen !== generation;
   d.seen = false;
-  if (!worthTelling(d.results, d.pushError) && !d.failed) close(d);
+  if (!worthTelling(d.results, d.pushError) && !d.failed) {
+    close(d);
+    const text = movedText(answered, d.lane, handleOf);
+    if (text) say(text);
+  }
   else if (!move.dialogs.includes(d)) move.dialogs.push(d);
   at?.refresh();
 }
