@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:42:15Z
+updated-at: 2026-12-23T17:42:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -43,7 +43,7 @@ review-gaps: |-
   Left: the 'chosen !== null' guard in the focus effect of SearchDialog.svelte looks redundant but is not: Firefox lets the scrolling result list itself take the focus while the answer is out, and without the guard the focus would be pulled away. Left the same second import in older tests of keys.test.ts, there before this ticket.
   note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
   note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
-test-verdict: "pass: head 0ba3330f; npm test 400/400, e2e chromium 223/223, firefox 223/223, go test -race -count=1 ./... exit 0, build leaves dist unchanged. Probe on a scratch board: normal move toasts, read-only ticket dir shows an error dialog, no toast, file unchanged; 3 races of two pages: one lands, one refused by name. 'It is in Backlog now.' checked at 1440 and 390 px, light and dark, no overflow. DoD 7 and 15 (seen by a person) left open for the person."
+test-verdict: "pass: at 5a21e121 npm test 400/400, fresh build equals dist, e2e Chromium 225/225, Firefox 225/225, go test -race -count=1 ./... exit 0; DoD 1-6 and 8-14 held, 7 and 15 (seen by a person) left open; own probes: chosen or focused recent row that leaves (archived, other board) selects nothing; read-only tickets dir and dead server show an error, disk unchanged, CLI exit 1; two pages and CLI plus page write at once, both land or one is refused; screenshots 1440/390 light/dark"
 hunt-verdict: "pass: bughunt done at 0ba3330f, 2 change (both edges, noted for review and the person), 0 pre-existing, none filed"
 review-verdict: "accept: no blocker; the diff meets every item an agent can judge, two small search edges go back once as fix-now"
 review-round: 7
