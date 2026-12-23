@@ -1,0 +1,49 @@
+---
+id: 01MAH3TCPRK70AQCVR9NVEA1MT
+title: An answered question no longer counts as open once the ticket moves on
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The question field says one thing only: a question is open right now."
+context: |-
+  After a question is answered, the ticket still counts as waiting for a person, in every later lane up to done.
+  Example: 'jaira move <id> --to human --question "blue or red?"', then move it on to in-progress, signoff, done. 'jaira show <id> --json' still has question "blue or red?" in done.
+  Cause: no move clears the field, neither 'jaira move' (core/move/move.go) nor a move from the web board (internal/cli/web_move.go).
+  What a user sees: the count beside Board and the needs-me filter (key h) in the web board list tickets nobody has to answer. The rule is waitsForPerson in core/web/ui/src/entities/board/model/columns.ts.
+  Found by the bug hunt on XE0N4S (2026-12-23). The fault is older than XE0N4S. There the card was made to ask by its lane only, so the card is right without this ticket.
+  Known: a worker may also set the question field in a work lane and stop there; that question is open and must stay until it is answered. So clear the field when the ticket leaves the lane that requires a question, and keep the text as a note so the record is not lost.
+  ZWK0PF wants an open question to show in every lane; it needs this first.
+definition-of-done: "A ticket that leaves a lane requiring a question has an empty question field afterwards, from the CLI and from the web board (Go tests)"
+tags:
+  - web
+  - cli
+blocked-by: []
+related:
+  - 01M263PXWYJ9F6TG6EQSZWK0PF
+follows: 01MAG4MVBDFWPVRN58WYXE0N4S
+commits: []
+created-at: 2026-12-23T09:30:49Z
+updated-at: 2026-12-23T09:30:49.001Z
+updated-by: Kinan
+---
+
+# An answered question no longer counts as open once the ticket moves on
+
+## Definition of Done
+
+- [ ] A ticket that leaves a lane requiring a question has an empty question field afterwards, from the CLI and from the web board (Go tests)
+- [ ] The question text is still readable on the ticket after that move
+- [ ] A question set in a work lane stays until somebody clears it (Go test)
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
