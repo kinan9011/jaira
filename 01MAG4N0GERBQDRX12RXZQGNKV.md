@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T15:01:41Z
+updated-at: 2026-12-23T15:08:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1365948
 claimed-at: 2026-12-23T14:42:25Z
@@ -142,3 +142,4 @@ The check the teamlead asked for passes: each panel action has exactly one place
 Let stand, for optimize to weigh: accept() says its toast in actions.svelte.ts, while Answer and Give back say theirs in Decide.svelte and Ask.svelte. Saying it inside sendAnswer and giveBack would put all three in one file. It works as it is, so it is no finding here.
 - **2026-12-23 14:55 · Kinan** — critique round 4, on 24d248e0: read only the round 3 finding and the commit that answered it (spec text), checked against Decide.svelte, Ask.svelte and actions.svelte.ts; no code run. Answered: the moves bullet names Accept, Answer (when the lane changes) and Give back, and says that an answer that stays in its lane and a Reject say nothing. That is what the code does. No new finding. Still for optimize to weigh, from round 3: three toasts said in two layers (accept() in the model, Answer and Give back in the ui).
 - **2026-12-23 15:01 · Kinan** — optimize round 2, on 24d248e0: one cleanup, no behaviour changed. sendAnswer and giveBack take the ticket instead of its id and say the toast themselves. Checked: npm test 397, build, go build, 48 targeted e2e on Chromium (answer, Give back, Accept, Reject, toasts, Restore). Not run: full e2e, Firefox, go test; the testing lane does that once on the final head.
+- **2026-12-23 15:08 · Kinan** — bughunt: change: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:71 - class: the search dialog acts on a repeating (held) Enter, and a row is now preselected before anything is typed, so the key press that opened the dialog also runs a row nobody chose; example: focus the sidebar Search button, hold Enter until the key repeats: the dialog opens, closes and the newest ticket opens in the panel (with no tickets the first command runs, Create epic). Before the change the empty dialog had no rows and Enter did nothing. Edge, not a blocker: it opens something, it writes nothing. dialogKey (model/search.ts:59) does not look at e.repeat; ran: Playwright on the real page, button focused, keyboard.down(Enter) twice with 60, 100 and 500 ms between (3 of 3 end on board?ticket=<newest id>)
