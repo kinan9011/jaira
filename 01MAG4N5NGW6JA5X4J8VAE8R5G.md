@@ -25,14 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:51:42Z
+updated-at: 2026-12-23T05:51:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]. Opening a milestone scrolls the side sheet into view; a wide and tall picture keeps its horizontal scrollbar in the window."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it. Review found the sheet out of view at phone width."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+]; meter rule (ratio.test.ts); sheet in view at 390px and scrollbar in view at 1280x800 (two new e2e tests); e2e 158/158 Chromium and Firefox, npm test and go test ./... ok; dist, spec and release note updated. Checked: concurrency (a reload between tap and scroll leaves no sheet, the scroll is skipped), error paths (write paths unchanged), unusual input (many unplaced milestones, 9 swimlanes and depth 6), permissions (no server change). Left for a person: branch and join, and phone width."
-review-summary: "none"
+review-summary: "Full review of the whole change at 64fe273c. The web roadmap is now drawn left to right: a chain runs to the right, branches and swimlanes go down. The server is untouched; the page swaps the two axes of the same grid the terminal uses, so both show the same order. Each milestone is a 208x110 box with colour dot, name, done/total, two lines of goal and a progress meter, so order, goal and progress are readable without opening anything. Every last milestone has a Next button, the selected one a small + below it, and New swimlane stands under the picture. Extra joins are dashed lines that run in the gaps between boxes, never behind one. Milestones not on the roadmap are the same boxes under the picture. The side sheet has the new look with goal, meter, Edit and the ticket rows; opening a milestone scrolls the sheet into view on a phone, and a large roadmap keeps its sideways scrollbar in the window. The four milestone dialogs use the shared buttons and fields. Writes, refusals and live reload are unchanged."
 round: 3
 back-from: review
 back-by: lane
