@@ -26,7 +26,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-23T15:47:35Z
+updated-at: 2026-12-23T15:47:38Z
 updated-by: Kinan
 ---
 
@@ -48,4 +48,4 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-23 15:47 · Kinan** — decision (Kinan 2026-12-23, teamlead chat): start after ZQGNKV and 815N4H are merged, into feat/web-board. After the fix a card may show Asks you for an open question in every lane again, as Kinan first decided for XE0N4S (its definition-of-done item 13).
