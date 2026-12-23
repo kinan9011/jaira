@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { boardKey, closesPanel, panelKey } from './keys.ts';
+import { boardKey, closesPanel, globalKey, panelKey, searchKey } from './keys.ts';
 
 const inside = (sel: string) => ({ closest: (s: string) => (s.includes(sel) ? {} : null) });
 const key = (over: object = {}) => ({ key: 'Escape', defaultPrevented: false, target: inside('none'), ...over });
@@ -137,4 +137,19 @@ test('a, R and X accept, reject and delete: not while typing, held, modified or 
       assert.equal(panelKey(press(k, { target: inside(where) })), null, `${k} in ${where}`);
   }
   assert.equal(panelKey(press('j', { repeat: true })), 'j', 'stepping may repeat');
+});
+
+// A disabled box drops the focus to the page, so the target alone does not say
+// that a dialog stands over it.
+test('no page key is taken while a modal dialog is open, wherever the focus is', () => {
+  Object.assign(globalThis, { document: { querySelector: (s: string) => (s === 'dialog:modal' ? {} : null) } });
+  try {
+    assert.equal(closesPanel(press('Escape')), false);
+    for (const k of ['y', 'j', 'k', 'b', 'l', 'a', 'R', 'X']) assert.equal(panelKey(press(k)), null, k);
+    for (const k of ['z', 'm', 'j']) assert.equal(boardKey(press(k)), null, k);
+    for (const k of ['r', '?', 'S', 'L']) assert.equal(globalKey(press(k)), null, k);
+    assert.equal(searchKey(press('k', { ctrlKey: true })), false);
+  } finally {
+    Reflect.deleteProperty(globalThis, 'document');
+  }
 });

@@ -373,6 +373,10 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `r` | reload now |
 | `?` | this key map |
 
+While a modal dialog is open no page key acts, Escape included: the dialog has
+them, also while it writes. While an answer is being sent the focus stays in the
+answer field, so the keys are quiet there too.
+
 ## Out of scope for this spec's tickets
 
 - Authentication, accounts, remote access. Loopback only; the board does not

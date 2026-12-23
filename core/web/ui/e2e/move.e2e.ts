@@ -797,6 +797,66 @@ test('a dialog cannot be cancelled while it writes, and a delete never closes an
   assert.equal(await panel().count(), 1);
 });
 
+// Every key the page takes: none may act while a dialog stands or a write runs.
+async function panelKeys(id: string, what: string, dialogs: number, extra = ['Control+k']) {
+  const before = { status: show(id).status, tab: await selectedTab() };
+  for (const key of ['a', 'R', 'X', 'j', 'k', 'b', 'l', 'r', '?', 'S', 'L', ...extra]) await page.keyboard.press(key);
+  await page.waitForTimeout(300);
+  assert.equal(await page.getByRole('dialog').count(), dialogs, what);
+  assert.equal(await panel().getByRole('article', { name: show(id).title }).count(), 1, what);
+  assert.deepEqual({ status: show(id).status, tab: await selectedTab() }, before, what);
+}
+
+for (const [name, method, path, send] of [
+  ['Give back', 'POST', /\/move$/, async () => {
+    await asked('Give back').getByRole('textbox').fill('not yet');
+    await asked('Give back').getByRole('button', { name: 'Give back' }).click();
+  }],
+  ['Reject', 'POST', /\/reject$/, async () => {
+    await asked('Reject').getByLabel('Reason to reject').fill('not this');
+    await asked('Reject').getByRole('button', { name: 'Reject', exact: true }).click();
+  }],
+  ['Delete', 'DELETE', /\/tickets\/[^/]+$/, async (handle: string) => {
+    await asked('Delete').getByRole('textbox').fill(handle);
+    await asked('Delete').getByRole('button', { name: 'Delete for good' }).click();
+  }],
+] as const) {
+  test(`no page key acts behind the ${name} dialog, while it writes or after a refusal`, async () => {
+    const id = ticket(`keys behind ${name}`, 'signoff');
+    ticket(`beside ${name}`, 'signoff');
+    await openPanel(id);
+    const release = await holdBack(method, path, true);
+    if (name === 'Give back') await signoffBox().getByRole('button', { name }).click();
+    else await more(`${name}…`);
+    await send(show(id).handle);
+    await panelKeys(id, 'while writing', 1);
+    await page.keyboard.press('Escape');
+    assert.equal(await asked(name).count(), 1);
+    await release();
+    await asked(name).getByRole('alert').waitFor();
+    await panelKeys(id, 'after the refusal', 1);
+    await page.keyboard.press('Escape');
+    await asked(name).waitFor({ state: 'detached' });
+    assert.equal(await panel().count(), 1);
+  });
+}
+
+test('no page key acts while an answer is on its way or after it was refused', async () => {
+  const id = asking('keys during the answer');
+  asking('beside the answer');
+  await openPanel(id);
+  const release = await holdBack('POST', /\/move$/, true);
+  await answerField().fill('green');
+  await answerButton().click();
+  // The focus stays in the field, where Ctrl-K opens search on purpose.
+  await panelKeys(id, 'while writing', 0, []);
+  await page.keyboard.press('Escape');
+  assert.equal(await panel().count(), 1);
+  await release();
+  await questionBox().getByRole('alert').waitFor();
+  await panelKeys(id, 'after the refusal', 0, []);
+});
+
 test('the m hint stands only where m moves', async () => {
   const id = ticket('hint');
   await openPanel(id);

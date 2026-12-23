@@ -4,3 +4,4 @@
 - ! In the web board's ticket panel, open the "..." menu at the bottom for Raise follow-up, Restore, File away, Archive, Reject and Delete; Move is the button beside it.
 - Press a in an open ticket to accept it, R to reject it and X to delete it in the web board.
 - Press a checklist box in the web board to step it from todo to doing to done; use the cross beside it for superseded.
+- In the web board, the keys and Escape now stay quiet while a dialog is open and while an answer is being sent; close the dialog to use them again.

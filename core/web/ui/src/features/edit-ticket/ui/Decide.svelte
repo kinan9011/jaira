@@ -23,9 +23,13 @@
   const refused = $derived(refusalOf(repo, ticket.id, 'accept'));
   const accepts = $derived(p.lanes.find((l) => l.id === p.accept_to)?.name ?? p.accept_to);
 
+  // The pressed button goes disabled: with the focus on the page, its keys would
+  // act on the ticket while the answer is on its way. Read-only keeps the focus.
+  let field = $state<HTMLTextAreaElement>();
   const type = (v: string) => drafts.type(repo, ticket.id, { kind: 'new', name: 'answer' }, v, '');
   function answer() {
     if (!text.trim() || !to || sending) return;
+    field?.focus();
     void sendAnswer(repo, ticket.id, to, ticket.status, ticket.question);
   }
   function onkeydown(e: KeyboardEvent) {
@@ -48,7 +52,7 @@
       {:else}<p>{ticket.question}</p>{/if}
     </div>
     {#if question}
-      <textarea class="field" rows="2" aria-label="Your answer" placeholder="Your answer (Ctrl+Enter)" value={text} disabled={sending}
+      <textarea class="field" rows="2" aria-label="Your answer" placeholder="Your answer (Ctrl+Enter)" bind:this={field} value={text} readonly={sending}
         use:autogrow={text} oninput={(e) => type(e.currentTarget.value)} {onkeydown}></textarea>
       <div class="row">
         <label class="to">Move to
