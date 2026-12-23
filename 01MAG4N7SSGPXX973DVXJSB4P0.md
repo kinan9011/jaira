@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:54:50Z
+updated-at: 2026-12-23T00:54:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3315255
 claimed-at: 2026-12-23T00:43:23Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-23T00:43:23Z
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [x] File away files exactly the tickets its question counted: one that left the lane meanwhile is named and not filed, one that arrived meanwhile stays, tickets on their ref only and tickets of another board are never counted or filed, and a second identical request files nothing (Go test)
   proof: internal/cli/web_logbook_test.go TestWebFilesTheCountedTicketsOfTheLastLane, TestWebFilesAndRestoresOnASharedBoard
-- [ ] The list endpoint handles, each pinned by a Go test: an empty logbook, a folder without a date, a milestone file, a file that does not parse, the same ticket on the board and filed, a duplicate, an obsolete and a wontfix rejection, and a ticket rejected on its ref (listed, no Restore)
+- [x] The list endpoint handles, each pinned by a Go test: an empty logbook, a folder without a date, a milestone file, a file that does not parse, the same ticket on the board and filed, a duplicate, an obsolete and a wontfix rejection, and a ticket rejected on its ref (listed, no Restore)
+  proof: internal/cli/web_logbook_test.go TestWebListsTheLogbook, TestWebListsATicketRejectedOnItsRef
 - [ ] acceptance rule: leaving a ticket on the board is the lesser mistake than filing one the person was not asked about
 
 ## Options
