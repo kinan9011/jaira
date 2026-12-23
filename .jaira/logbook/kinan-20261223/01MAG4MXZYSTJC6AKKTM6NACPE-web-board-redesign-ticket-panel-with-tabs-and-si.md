@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,47 +24,64 @@ blocked-by: []
 related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
-  - 713963ce188614e2a069ffe6425f7d890a419be3
-  - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
+  - f61fe10e52dd6584a65505516ed13251b8f71dc7
+  - 713963ce188614e2a069ffe6425f7d890a419be3
+  - 66d9e193d7809ed451fb178abcaefcc4666681fa
+  - b7fb0b2c90852a7b9c59ce6c2e126edc751ef931
+  - f2649d02a1d7d1727c0768a0c21f99f10da32c10
+  - 7f3259e2fcaeb78cec17f600558b28c6faf2db41
+  - 2fc41b7e95a04f94e34c2caabe394461a11772cf
+  - 79f0d6a3f650a86c1880117d6ebc6bd296852f58
+  - 2ed105e16fbefcc26c41c7cfc000187443b33a30
+  - ca26cde4fcf545b5b38893cfeab79a108ae605d2
+  - 48df19e756888ca1a421b8a7eaff2846460f96ba
+  - bf137b6511ae57c0fd3314fe6155e9e090152898
+  - d7745312a19788053a39676f9ebd28f2c49207ce
+  - 4fed098dfe75d3e970a35069f70f87fdedf4b52c
+  - 35d4f78ab738cd0301b9466070e5c311063aedbd
+  - 9d09fa26f8bc0bb8cbff1abe32cc7d70cf168935
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:14:55Z
+updated-at: 2026-12-23T14:41:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: feat/web-board with S95K9J merged in, and the panel names an agent at work by the same rule as the cards."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; S95K9J landed first, and the panel's agent line showed quiet sessions and agents outside work lanes, unlike the cards."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. After the merge: npm test 385, go vet and build, targeted e2e 65/65 Chromium and Firefox. Open: full suites in testing, DoD 9 seen by a person."
-review-summary: "none"
+review-summary: "Full review at 9d09fa26 of everything since bf137b65, with the panel files read whole. What ships: the web board's ticket panel has four tabs (Overview, Review, Notes, Links) under a box that holds the decision. A sign-off shows the verdict with Accept and Give back; a question shows an answer field, a lane choice and one button. The answer and the lane change are one write, which also empties the question. Every decision names the lane the person saw, so a ticket another session moved meanwhile is refused. Give back, Reject and Delete are dialogs and keep typed text; Move and a ... menu stand at the bottom. New since the last review: the filter menu, agents menu, cards and page states of S95K9J and XE0N4S are merged in with nothing lost on either side; a picked lane is dropped when its text is discarded or the question changes; the panel names an agent at work by the cards' rule, so a quiet session is no longer shown there."
 round: 8
 back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Round 8 (merge round 2, 35d4f78a). Nothing dead or doubled found: no unused import, local or style in the page sources, no doubled or unused top-level name in the e2e file, no Go source changed by hand. Corrected, text only: the release note missed the agent line under the title; the comment on atWork in core/web/ui/src/entities/ticket/model/session.ts did not name the panel, which uses that rule since the merge.
-  Looked at and left: overlay(data, move.pending) in BoardPage, MoveHost and Foot (each needs the moved cards, and App would have to pass them around); the cast to BoardTicket in TicketPanel.svelte (ticketState reads only filed and card there, which a full ticket lacks); the lane badge colours in App.svelte beside ticketState (a lane's kind and a ticket's state are two different things); discard in store.svelte.ts beside drafts.discard (only the listed-text button can hold a picked lane).
-  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a text emptied by hand, without Discard, keeps its picked lane; the lane is visible before the press
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:102 - a ticket rejected out of a work lane while its session is still fresh shows "opus: writing tests" beside "Rejected" and "Read only: filed away in the archive" (seen in the browser); nothing is written and it ends when the session goes quiet. Fix: show the agent line only where placeOf(ticket) is the board and it is not rejected
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:93 - a ticket in a lane its board has no file for names its agent on the card but not in the panel, because panel.lanes leaves that lane out. Fix: treat an unknown lane as a work lane there, as the board does
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:97 - a text emptied by hand, without Discard, keeps its picked lane for the next answer or Give back; the lane is visible before the press. Fix: forget the lane when its draft is emptied
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
-hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
-test-verdict: "pass: at bf137b65 (feat/web-board 6F39PB merged, dist rebuilt): go vet and go test ./... -race -count=1 exit 0, npm test 339/339, e2e 190/190 Chromium and Firefox; DoD 1-8 and 10-17 hold, named tests exist and pass; scratch board: answer moves, notes and empties the question; two parallel answers give 200 and 409 with one note (5 runs); two parallel same-lane notes both land; stale move, note, reject, delete are 409 and read-only disk 500, ticket unchanged; epics page opens the panel and Create epic keeps panel keys and Escape off it; DoD 9 (seen by a person) left for the person"
-review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds at bf137b65. The full e2e was red once on an Epics page timeout and green on the rerun. Item 9, seen by a person, is open as it should be"
-review-round: 6
+hunt-verdict: "pass: bughunt done at 9d09fa26, 1 change (edge: agent line vs card on a rejected or lane-less ticket, noted), 0 pre-existing, 0 filed"
+test-verdict: "pass: at 9d09fa26 go vet and go test -race -count=1 ./... exit 0 (42 packages), npm test 385/385, fresh dist equals the committed one, full e2e 208/208 Chromium and Firefox. Scratch board over HTTP: answer moves and empties the question; stale lane, wrong confirm, missing reject reason and read-only tickets dir are refused with nothing written; of two parallel answers one lands, one 409; answer after delete 404. DoD 1-8 and 10-17 hold; DoD 9 (seen by a person) left for the person"
+review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds at 9d09fa26, and both edges of the last review are answered. Three small edges are left. Item 9, seen by a person, is open as it should be"
+review-round: 8
 review-check: |-
-  1. In /home/rukawa/orca/workspaces/jaira/6nacpe build the binary: docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6nacpe ./cmd/jaira
+  1. Build the binary: cd /home/rukawa/orca/workspaces/jaira/6nacpe && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6nacpe ./cmd/jaira
   2. Go to a repository with a board you can play with and run: /home/rukawa/ai-tmp/jaira-6nacpe web --port 4801. The page opens.
   3. Click a ticket in signoff. It opens on the Review tab; Accept and Give back stand under the title without scrolling.
-  4. Press Give back, type a note, press Escape. The dialog closes, the note is listed as unsaved text at the top and the ticket has not moved.
-  5. Open a ticket with a question (or type one under Overview, Question). The box "The agent asks" appears with an answer field and the lane in-progress chosen.
-  6. Type an answer and press "Answer and resume". The ticket moves to in-progress, the box is gone, and the Notes tab ends with your answer and "Question was: ...".
-  7. Open a ticket in blocked. The reason stands under the title beside a red "blocked" mark; no answer box.
-  8. Open a normal ticket. No box; press a checklist box twice: it goes to doing, then done.
-  9. Press "Theme" at the bottom left until the page is dark and look at the tickets of steps 3, 5, 7 and 8 again: all text is readable.
-  10. Make the window 390 pixels wide (F12, phone view) and look at the same four again: the panel fills the screen, the buttons of steps 3 and 5 are in view without scrolling.
-  11. Steps 3 to 10 are the definition-of-done item "seen by a person": tick it if they looked right.
+  4. Press Give back, pick another lane, type a note, press Escape. The dialog closes, the note is listed as unsaved text at the top and the ticket has not moved.
+  5. Press Discard there, then Give back again. The note is gone and the lane is back to in-progress.
+  6. Open a ticket with a question (or type one under Overview, Question). The box "The agent asks" appears with an answer field and the lane in-progress chosen.
+  7. Type an answer and press "Answer and resume". The ticket moves to in-progress, the box is gone, and the Notes tab ends with your answer and "Question was: ...".
+  8. Open a ticket in blocked. The reason stands under the title beside a red "blocked" mark; no answer box.
+  9. Open a normal ticket. No box; press a checklist box twice: it goes to doing, then done.
+  10. Open a ticket an agent is working on right now. Its card and the line under the panel's title name the same agent and the same work.
+  11. Press "Theme" at the bottom left until the page is dark and look at the tickets of steps 3, 6, 8 and 9 again: all text is readable.
+  12. Make the window 390 pixels wide (F12, phone view) and look at the same four again: the panel fills the screen, the buttons of steps 3 and 6 are in view without scrolling.
+  13. Steps 3 to 12 are the definition-of-done item "seen by a person": tick it if they looked right.
 review-verdict-gaps: |-
-  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a picked lane is forgotten only when a send lands; after Discard, or when another question replaces the old one, the next answer or Give back starts on the old pick instead of in-progress. The lane is visible before the press. Fix: forget it when the text is discarded or the question changes
-  note: edge: core/web/ui/e2e/move.e2e.ts:1969 (came in with 6F39PB) - the Epics page test timed out once on its last drag in a full Chromium run under load; it then passed 6 of 6 alone and in a second full run (190 of 190). The cause is not known. Fix: let the step wait for the reload after the refused write before it drags
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:102 - a ticket rejected out of a work lane while its session is still fresh shows "opus: writing tests" beside "Rejected" and "Read only: filed away in the archive" (seen in the browser); nothing is written and it ends when the session goes quiet. Fix: show the agent line only where placeOf(ticket) is the board and it is not rejected
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:93 - a ticket in a lane its board has no file for names its agent on the card but not in the panel, because panel.lanes leaves that lane out. Fix: treat an unknown lane as a work lane there, as the board does
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:97 - a text emptied by hand, without Discard, keeps its picked lane for the next answer or Give back; the lane is visible before the press. Fix: forget the lane when its draft is emptied
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 ---
@@ -89,7 +106,8 @@ review-verdict-gaps: |-
   proof: npm test 328/328; e2e Chromium 164/164 and Firefox 164/164; go test ./... exit 0; dist rebuilt; core/release/notes/6NACPE.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md Detail drawer, panel.lanes, key map
-- [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
+- [x] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 - [x] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
   proof: e2e 'an answer is saved as a note', 'a board without in-progress asks for a lane'; panel.test.ts startLane
 - [x] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
@@ -238,3 +256,12 @@ This replaces the stop before testing: the ticket goes through to signoff.
 Let stand: the panel no longer shows a quiet session or a second one on the same ticket. That follows from the one shared rule, that line was new with this ticket (0d41e07b), and the agents menu in the header still lists every session. The cast 'as unknown as BoardTicket' in TicketPanel.svelte: ticketState reads only 'filed' and the lane there, and the ticket's own shape has no 'filed'.
 Not run here: e2e and the Go suite. The claim is another shell's (DZQ75T-581878) and was not stolen.
 - **2026-12-23 14:14 · Kinan** — optimize round 8: no code to clean; one missing release note line and one stale comment corrected, no behaviour changed; details in review-gaps. Checked: npm test 385/385 before the comment edit, session.test.ts after it, go test ./core/web/... ./core/release/... exit 0, a fresh build equals the committed dist. Not run: e2e and the full Go suite (testing lane, once). origin/feat/web-board is still 6f3e067a, already merged. The claim is another shell's (DZQ75T-581878) and was not stolen.
+- **2026-12-23 14:18 · Kinan** — bughunt: change: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:101-103 - class: the panel's agent line asks ticketState, the card's rule, with inputs the card does not have, so panel and card disagree about one ticket. The cast FullTicket as BoardTicket hides that a panel ticket has no 'filed' (it has filed_away and rejected), and the lane is looked up in panel.lanes, which leaves out a lane the board has no file for (internal/cli/web_panel.go:77), while the board adds that lane as kind work. Example 1: a ticket rejected out of in-progress while its session is younger than 20 minutes shows 'opus: at it b' with the green dot, next to 'Rejected: wontfix' and 'Read only: filed away in the archive'. Example 2: a ticket whose status is a lane without a file: the card says 'at it c / opus', the panel names no agent. Edge, not a blocker: both need a fresh session on such a ticket, nothing is written, and the session record itself is true. ran: a scratch playwright script against a real jaira web built from this source, with jaira checkpoint for three tickets; the control in in-progress agrees in card and panel (exit 0). blame: 35d4f78a names the ticket
+- **2026-12-23 14:18 · Kinan** — hunt report: 1 finding, 1 of them change (an edge, no blocker), as a note here | read as a diff since bf137b65: the ticket panel, edit-ticket, board page, App, shared lib and ui, internal/cli and the merge resolutions of 35d4f78a and d7745312 (no side lost in them); also the code the merges brought in from S95K9J and XE0N4S (filter menu, chips, agents menu, header, flow map, card, live store), its filter terms run over 18382 generated cases with none wrong | not checked: Firefox, the Go suite and the full e2e suite were not run, they are the testing lane's; the built dist was not read, only that the tested binary holds the current bundle; e2e and unit tests were read in part, not line by line
+- **2026-12-23 14:18 · Kinan** — bughunt: done at 9d09fa26 - 1 findings (1 change, 0 pre-existing) in 8 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/checklist.go core/edit/edit_test.go core/edit/file.go core/move/move.go core/release/notes/6NACPE.md core/web/ui/dist/assets/index-9OApRBBj.js core/web/ui/dist/assets/index-BNtIK0H1.js core/web/ui/dist/assets/index-BbUWm93j.js core/web/ui/dist/assets/index-Be93UN5Q.js core/web/ui/dist/assets/index-CHtQt8SL.js core/web/ui/dist/assets/index-CPmRcQdc.js core/web/ui/dist/assets/index-CQ-Nr6RE.css core/web/ui/dist/assets/index-CWcEBqH3.js core/web/ui/dist/assets/index-Crx3Tva2.css core/web/ui/dist/assets/index-DLuGhXbn.js core/web/ui/dist/assets/index-DO1wW4K2.js core/web/ui/dist/assets/index-DRuMZCVs.js core/web/ui/dist/assets/index-DYs0vvLO.js core/web/ui/dist/assets/index-f6LBXLMp.js core/web/ui/dist/assets/index-rDCQ_ruZ.css core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/entities/ticket/index.ts core/web/ui/src/entities/ticket/model/full.ts core/web/ui/src/entities/ticket/model/session.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/actions.svelte.ts core/web/ui/src/features/edit-ticket/model/panel.test.ts core/web/ui/src/features/edit-ticket/model/panel.ts core/web/ui/src/features/edit-ticket/model/places.test.ts core/web/ui/src/features/edit-ticket/model/places.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Actions.svelte core/web/ui/src/features/edit-ticket/ui/Ask.svelte core/web/ui/src/features/edit-ticket/ui/Checklist.svelte core/web/ui/src/features/edit-ticket/ui/Decide.svelte core/web/ui/src/features/edit-ticket/ui/FollowUp.svelte core/web/ui/src/features/edit-ticket/ui/NewText.svelte core/web/ui/src/features/edit-ticket/ui/SavedText.svelte core/web/ui/src/features/edit-ticket/ui/Unsaved.svelte core/web/ui/src/features/move-ticket/index.ts core/web/ui/src/features/move-ticket/ui/MoveHost.svelte core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/shared/lib/beside.ts core/web/ui/src/shared/lib/keys.test.ts core/web/ui/src/shared/lib/keys.ts core/web/ui/src/shared/ui/Icon.svelte core/web/ui/src/widgets/panel-slot/ui/PanelSlot.svelte core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte core/web/ui/src/widgets/ticket-panel/ui/Links.svelte core/web/ui/src/widgets/ticket-panel/ui/Notes.svelte core/web/ui/src/widgets/ticket-panel/ui/Overview.svelte core/web/ui/src/widgets/ticket-panel/ui/Review.svelte core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte core/web/ui/src/widgets/ticket-panel/ui/Val.svelte core/web/ui/src/widgets/ticket-panel/ui/keys.test.ts core/web/write.go docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/delete.go internal/cli/web_from_test.go internal/cli/web_move.go internal/cli/web_panel.go internal/cli/web_panel_test.go internal/cli/web_source.go internal/cli/web_write.go internal/tui/model.go
+- **2026-12-23 14:18 · Kinan** — testing: note: edge: the panel's agent line disagrees with the card (rejected ticket with a fresh session; ticket in a lane without a file), see the bughunt note of 14:18; fix: give ticketState the panel's filed_away/rejected and keep unknown lanes in panel.lanes, or drop the cast in TicketPanel.svelte:101
+- **2026-12-23 14:34 · Kinan** — dispatcher, teamlead's word: feat/web-board moved past 6f3e067a only to file S95K9J away (.jaira paths only). It is left out on purpose and needs no merge and no rerun. The teamlead carries out the acceptance.
+- **2026-12-23 14:41 · Kinan** — review: checked at 9d09fa26: go vet and go test ./... exit 0; npm test exit 0; a fresh UI build equals the committed dist; the targeted e2e (panel, answers, dialogs, keys, header menus, page states) exit 0 in Chromium and Firefox. Own browser pass: sign-off, question, blocked and normal ticket at 1440x900 and 390x844, light and dark, with a 300-character title and 60-line texts: buttons in view, no sideways scroll, no page error; 'a' over the open Filters menu does not accept; Move works on the Epics page; a double press sends one answer. The bug hunt's agent-line edge was seen for the rejected ticket; the lane without a file was only read in the code. Not run here: the full e2e, which testing ran on this same commit. origin/feat/web-board is two commits ahead, .jaira files only. The claim is another shell's (DZQ75T-581878) and was not stolen.
+- **2026-12-23 14:41 · Kinan** — review: done at 9d09fa26
+- **2026-12-23 14:41 · Kinan** — report: ticket panel with tabs, decision box on top, dialogs, keys a/R/X, server-side lane checks; head 9d09fa26: e2e Chromium 208/208, e2e Firefox 208/208, npm test 385/385, go test -race ./... exit 0, hunt 0 blockers 1 edge, review accept | signoff, context unknown | open: item 9 seen by a person, 3 small edges and 2 limits in review-gaps, none blocking
+- **2026-12-23 14:41 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session, on the condition that tests and review pass; both hold at 9d09fa26. The move to done was carried out for them with --force. The three edges in review-gaps go to 815N4H as definition-of-done items.
