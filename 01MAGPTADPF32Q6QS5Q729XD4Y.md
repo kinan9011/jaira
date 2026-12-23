@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T15:50:34Z
+updated-at: 2026-12-23T15:50:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -46,3 +46,8 @@ claimed-at: 2026-12-23T15:48:00Z
 Why this one: the ticket panel (LoadAnywhere), the Logbook page (Filed, JSB4P0) and Restore all take that file, so card, panel and Logbook page agree on text and filed day. 'Newest folder wins' was ruled out: it would be a second rule, and the card could show another version than the panel it opens.
 Cost, accepted: with aa-<today> and zz-<yesterday> the card says 'Filed yesterday'.
 Only files inside the logbook window are compared. If the FiledAwayIDs file is older than the window, the board shows the copy inside it: a ticket filed today must not vanish because an older copy exists. Then the panel can read the older file.
+- **2026-12-23 15:50 · Kinan** — how, no second rule and no extra read: LoggedSince walks the same folders in the same order as FiledAwayIDs, so 'a later file named for the id replaces, any other repeat is skipped' gives the same file. In the loop, before the append, with at := map[string]int{} (ticket id to index in out):
+  if i, ok := at[t.ID]; ok { if IDFromFilename(e.Name()) == t.ID { out[i] = Logged{Ticket: t, Day: day} }; continue }
+  at[t.ID] = len(out)
+Sorting stays after it. Do not call FiledAwayIDs there: it reads every folder of the history, and the terminal board runs LoggedSince on every reload.
+Callers of LoggedSince, all of them: internal/cli/web_board.go:170 (web board) and internal/tui/logbook.go:78 (terminal board, which draws two cards today). Both want one card per ticket, neither needs a change. No UI source and no core/web/ui/dist change: the key log:<id> is right once the list has no repeats.
