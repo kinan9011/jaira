@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T21:34:36Z
+updated-at: 2026-12-23T21:55:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-11626
 claimed-at: 2026-12-23T21:24:25Z
@@ -119,3 +119,4 @@ A momentary failed scan, for example a lane file an editor has only half saved, 
 1. Does the error screen go away by itself at the next good scan, and how fast?
 2. With a ticket panel open and text typed (a note, an answer, a goal edit), an open dialog, or a drag under way: is anything typed lost, or the panel closed, when the error screen comes and goes?
 Lost text, or a screen that does not go away by itself, is a blocker. A short flash with everything kept is a 'note: edge:'.
+- **2026-12-23 21:55 · Kinan** — testing round 3 at a7ca3637: RED e2e in Chromium: 'each chip removes one filter, Clear all empties both, and the shown count counts the cards' (13 s). Load: 14.27 1-min at run start (22:40), up to 53 during the run (22:47), 15.12 at 22:55 when seen. New teamlead rule: finish the runs, wait for 1-min load below 15, repeat the whole Chromium run once on the same binary and head. Log: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r3/e2e-chromium.log
