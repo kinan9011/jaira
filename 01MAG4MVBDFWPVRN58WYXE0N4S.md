@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:56:37Z
+updated-at: 2026-12-23T06:56:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3846705
 claimed-at: 2026-12-23T06:53:02Z
@@ -106,3 +106,4 @@ Kept: the ring also for a fresh review and for a card that waits for a person, n
 More than two tags or one milestone: +n with all names in the tooltip.
 Left out: compact cards (815N4H), agents button (S95K9J, removes SessionsStrip), spring-back of a cancelled drag (the browser's own drag does not offer it).
 updated_by_me and plan_done/plan_total stay in the board answer; only the page's use on the card goes. blocker-rule and stop-after-fix are left at their defaults.
+- **2026-12-23 06:56 · Kinan** — pre-process worked while the ticket was claimed by DZQ75T-3846705 (06:53 UTC, that process is gone, no other process or changed file in this worktree). Taken to be the dispatcher that started this lane; the claim was not stolen.
