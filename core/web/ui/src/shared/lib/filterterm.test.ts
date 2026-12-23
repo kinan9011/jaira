@@ -22,6 +22,7 @@ const added: [string, string, string, string, string][] = [
   ['beside a name with a comma', 'user:"Doe, John"', 'user', 'sam', 'user:"Doe, John",sam'],
   ['a trailing comma', 'tag:a,', 'tag', 'b', 'tag:a,b'],
   ['an open quote stays open and last', 'x tag:a,"b c', 'tag', 'd', 'x tag:a,d,"b c'],
+  ['an open quote behind a space after the colon', 'tag: "b c', 'tag', 'd', 'tag:d,"b c'],
   ['a key without a value', 'fix tag:', 'tag', 'a', 'fix tag:a'],
   ['a value ending in a colon may not take the next word', 'tag:a fix', 'tag', 'x:', 'tag:a,"x:" fix'],
 ];

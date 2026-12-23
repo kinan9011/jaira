@@ -91,8 +91,10 @@ export function addValue(filter: string, key: string, value: string): string {
   const i = all.map((t) => parse(t).key).lastIndexOf(key);
   if (i < 0) return setTerm(filter, key, [value]);
   const { head, parts } = parse(all[i]);
-  // Before a value still open, which would take the new one as its own.
-  parts.splice(parts.length - (openQuote(all[i]) ? 1 : 0), 0, quote(value));
+  // Before a value still open, which would take the new one as its own; a
+  // space after the colon would then stand behind the comma and split the term.
+  if (openQuote(all[i])) parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart());
+  else parts.push(quote(value));
   all[i] = head + parts.join(',');
   return all.join(' ');
 }

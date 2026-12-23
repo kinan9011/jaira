@@ -25,23 +25,18 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:30:30.001Z
+updated-at: 2026-12-23T04:43:53.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-2807450
-claimed-at: 2026-12-23T03:45:46Z
-outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's."
+claimed-by: DZQ75T-29674
+claimed-at: 2026-12-23T04:31:38Z
+outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's. Critique round 2 fixed: a tick beside an open quote with a space after the colon no longer splits the typed condition."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
-outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (Scan keeps non-missing stat errors), unusual input (two terms of one key, commas, open quotes, duplicate chip text), permissions (no new input trusted)."
-review-summary: |-
-  1. core/web/ui/src/features/filter-board/ui/FiltersMenu.svelte pick() (blocker, DoD 13): a tick runs setTerm over all values of the key, so other conditions do not stay as typed. Run: "tag:a tag:b" plus tick c gives "tag:a,b,c" (both becomes either, the board widens); "Tag:UI fix" plus c gives "fix tag:ui,c". Untick is already right through conditions(). Instead: a small function beside conditions() in shared/lib/filterterm.ts that adds the value to the last term of that key and leaves every other term as typed ("tag:a tag:b,c", "Tag:UI,c fix"), and setTerm only when the key has no term yet. Unit tests: two terms of one key, upper case, a name with a comma, "tag:a,", a term with an open quote, a key without a value.
-  2. core/web/ui/src/features/filter-board/ui/FilterChips.svelte (blocker, DoD 12): the each block is keyed by c.text, which is not unique. The filter: tag:a "tag: a"  gives two chips with the text "tag: a", and so does the typed phrase "Needs me" with Needs me on; Svelte throws each_key_duplicate, in the production build too. Instead: key by what conditions() already keeps apart (key and lower-cased value, and an own key for the Needs me chip), not by the shown text. One e2e or unit check with that filter.
-  3. core/web/ui/src/app/App.svelte noBoard: the page matches operating system error wording (Linux and Windows) to learn that .jaira is gone. The place is Scan() in internal/cli/web_board.go: when os.Stat of TicketsDir fails with fs.ErrNotExist, wrap ticket.ErrNoStore instead of the raw error. Then one wording is left and the page tests only for "no .jaira directory".
-  4. core/web/ui/src/shared/lib/filterterm.ts KNOWN: a hand copy of the keys in matchField (core/filter/filter.go) that nothing compares; a key added in Go becomes a wrong chip in silence. The existing pattern is core/filter/testdata/terms.json, run by both sides. Instead: add a "keys" list there, have filter_test.go check that matchField knows each one, and filterterm.test.ts that KNOWN equals it.
-  5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
-round: 2
+outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (pure string function; Scan keeps non-missing stat errors), unusual input (814359 generated filters through addValue: 0 change an existing condition), permissions (no new input trusted)."
+review-summary: "1. core/web/ui/src/shared/lib/filterterm.ts addValue() (blocker, DoD 13, new in cc360a68): a space after the colon plus an open quote breaks the typed condition apart. Run: filter  tag: \"my ta  plus a tick on ui gives  tag:ui, \"my ta ; the space now stands outside quotes behind the comma, so the half-typed tag becomes a loose word that must also match (the old code gave  tag:\"my ta\",ui ). Without the space it is right:  tag:ui,\"my ta . Instead: when the term has an open quote, trim the start of that last part as the new value goes in before it, e.g. parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart()). Add one case to the \"added\" table in filterterm.test.ts: 'tag: \"b c' plus d gives 'tag:d,\"b c'."
+round: 3
 back-from: critique
 back-by: lane
-back-count: 1
+back-count: 2
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
@@ -61,7 +56,7 @@ back-count: 1
 - [x] The update notice and the warnings are still reachable
   proof: e2e 'the warnings, to file and update badges open what they opened before'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: npm test 344 pass; e2e chromium 162 pass, new tests firefox 15 pass; go test ./... all ok; dist rebuilt; core/release/notes/S95K9J.md
+  proof: at cc360a68: npm test 355 pass; e2e chromium 162 pass, 10 new tests firefox pass; go test ./... all ok; dist rebuilt; core/release/notes/S95K9J.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Header, Popovers, Chips, Picked bar, Page states, key map
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
@@ -72,7 +67,7 @@ back-count: 1
 - [x] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
   proof: filterterm.test.ts 'conditions: …'; chips keyed by key and value (FilterChips.svelte); e2e 'each chip removes one filter' last block
 - [x] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
-  proof: addValue in shared/lib/filterterm.ts; filterterm.test.ts 'add: …' (9 cases); e2e 'a tick filters at once … a word just typed stays'
+  proof: addValue in core/web/ui/src/shared/lib/filterterm.ts; filterterm.test.ts 'add: …' (10 cases, the space-after-colon open quote among them); e2e 'a tick filters at once … a word just typed stays'
 - [x] every popover closes on Esc (one step per press, before the picked cards and the filter) and on a press beside it that presses nothing under it, gives the focus back, and stays inside the window at 390px and in a 500px high window
   proof: e2e 'popovers stay inside a narrow and a low window' (fit, Esc, focus back), 'picked cards show a bar' (Esc order), 'a tap beside a popup closes it and presses nothing under it'
 - [x] Retry never leaves two event streams open, also when pressed twice or during the wait for the next automatic try; an event of a closed stream changes nothing; a page load that connects shows no offline notice
@@ -124,3 +119,10 @@ back-count: 1
 5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
 Let stand: native dialog as popover, chips for every condition, search button only in the sidebar, controls on the Board view only (pre-process notes 02:47); coalesced() returning a promise (in-progress note 03:24, point 4). The 'known limit' of ticks in the outcome is not let stand: it breaks DoD 13, so that item is not met until finding 1 is fixed.
 - **2026-12-23 04:30 · Kinan** — critique round 1: all five findings fixed. The Go side of the known-keys check reads matchField case lines from filter.go and demands equality, not only that each listed key is known: a key added in Go alone must fail too. addValue also quotes a value ending in ":" (setTerm now too), or it would swallow the next word. Full Go suite, npm test 355, e2e Chromium 162/162, Firefox 10/10 new tests.
+- **2026-12-23 04:31 · Kinan** — critique round 2, one finding. To change:
+1. core/web/ui/src/shared/lib/filterterm.ts addValue() (blocker, DoD 13, new in cc360a68): a space after the colon plus an open quote breaks the typed condition apart. Run: filter  tag: "my ta  plus a tick on ui gives  tag:ui, "my ta ; the space now stands outside quotes behind the comma, so the half-typed tag becomes a loose word that must also match (the old code gave  tag:"my ta",ui ). Without the space it is right:  tag:ui,"my ta . Instead: when the term has an open quote, trim the start of that last part as the new value goes in before it, e.g. parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart()). Add one case to the "added" table in filterterm.test.ts: 'tag: "b c' plus d gives 'tag:d,"b c'.
+
+Checked: the five findings of round 1 and the commit that answers them (cc360a68), nothing else. All five are answered: ticks go through addValue, chips have their own keys, Scan() returns ErrNoStore, the known keys are compared on both sides, the leftovers are gone.
+How the finding was found: 14592 made-up filters through addValue, comparing conditions() before and after. 102 were wrong, all of this one kind; with the trim above, 0 are wrong.
+Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in core/filter/filter.go does not, although the comment on top of filterterm.ts says both follow the same rules. No case in terms.json covers it. The terminal board's gap is older than this ticket.
+- **2026-12-23 04:43 · Kinan** — critique round 2: fixed with the trim named in the finding. A throwaway brute force over 814359 (filter, key, value) cases compared conditions() before and after addValue: 0 wrong. No new release note line: the fault was never released and the tick line in S95K9J.md already says it. At this tree: npm test 356, e2e Chromium 162/162, go test ./... ok, dist rebuilt. Firefox not rerun (pure string function change).
