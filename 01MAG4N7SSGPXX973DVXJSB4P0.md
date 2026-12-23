@@ -21,12 +21,11 @@ context: |-
 definition-of-done: "GET /api/repos/{repo}/logbook lists filed, archived and rejected tickets with day, who and reason (Go test)"
 tags:
   - web
-blocked-by:
-  - 01MAG4MVBDFWPVRN58WYXE0N4S
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:42:48Z
+updated-at: 2026-12-23T00:42:54Z
 updated-by: Kinan
 ---
 
