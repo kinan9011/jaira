@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T23:45:45Z
+updated-at: 2026-12-23T23:45:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1852080
 claimed-at: 2026-12-23T22:44:28Z
@@ -39,7 +39,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "a9a2bf23..61670fc2: hub_test.go only: events() calls client.take() instead of emptying the pending set itself; the setup three tests repeated is one helper brokenRepo(); one touch that listed(true) does itself is out. hub.go, move.e2e.ts, release note and spec left alone: nothing dead or doubled found there."
-test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
+test-verdict: "pass: at 812bc071 npm test 401/401, dist equal, go vet and go test -race ./... rc=0, e2e 240/240 in Chromium and in Firefox; DoD 1-6, 8-14 verified, failed move and two writers tried; 7 and 15 left for a person"
 hunt-verdict: "pass: bughunt done at 543f88db, 2 change (both edges, no blocker, notes for the person), 0 pre-existing, 0 filed"
 review-verdict: "accept: the definition of done is met and the last review's blocker is closed (a refused Accept, Answer, Give back or filing is told when its panel is gone, checked against the real server); no blocker found, three edges noted"
 review-round: 11
