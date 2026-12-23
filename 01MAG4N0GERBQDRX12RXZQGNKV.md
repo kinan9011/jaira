@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:49:26Z
+updated-at: 2026-12-23T17:12:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -201,3 +201,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 16:35 · Kinan** — testing: note: hunt sorted at 0ba3330f, both change findings are edges, no blocker. (1) SearchDialog.svelte:48, a chosen or focused 'Recently touched' row leaves the list by another session's write: the highlight moves to the first row and is visible, so what Enter runs is shown (DoD 10 held); a chosen row that is gone cannot stay chosen. A Tab-focused row that leaves drops focus to body until a click: needs Tab plus a concurrent archive, writes nothing (DoD 1 holds otherwise). Fix if wanted: keep the focus in the input when the focused row goes, and choose a neighbour or nothing. (2) SearchDialog.svelte:26, live() keeps the hit's old board, so a row can read 'backlog · two': take now.board too. Both for the review and the person.
 - **2026-12-23 16:48 · Kinan** — review: done at 0ba3330f. Read whole: every non-test source of the diff and its callers in move-ticket, global-search, edit-ticket model, file-away, toast, keys, App; tests and spec as a diff. Run by the reviewer: npm test 400/400, a fresh build equals dist, 17 targeted e2e on Chromium, own probes with an active board filter (search and refusal dialog stay right), screenshots 1440/390 light/dark, both open hunt edges reproduced. Not rerun: full e2e, Firefox, go test; taken from the test verdict on the same head.
 - **2026-12-23 16:49 · Kinan** — review: fix-now: (1) SearchDialog.svelte / search.ts selected(): a chosen or focused recent row that leaves the board makes the first row the choice and drops the focus to the page; select nothing instead and give the focus back to the input. (2) SearchDialog.svelte live(): take the board name of the shown board too, so no row reads 'backlog · two'. Each with a test, dist rebuilt. The verdict is accept; no blocker.
+- **2026-12-23 17:12 · Kinan** — in-progress round 9: both fix-now edges closed. selected() returns null for a chosen row that is gone; SearchDialog focuses the input in $effect.pre while the focused row is still in the DOM; live() takes now.board. npm test 400/400, e2e Chromium 225/225, Firefox 224/225 then the one new test was fixed (test bug: it pressed no key when the row was first by default) and rerun with the 8 search tests in both browsers. go test only core/web and core/release.
