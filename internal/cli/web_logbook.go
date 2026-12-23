@@ -34,15 +34,21 @@ func (w *webSource) Filed() ([]web.LogbookEntry, error) {
 		listed[t.ID] = true
 	}
 	var out []web.LogbookEntry
-	for id, path := range w.s.FiledAwayIDs() {
+	filed := w.s.FiledAwayIDs()
+	for id, path := range filed {
 		if listed[id] {
 			continue
 		}
 		t, err := ticket.LoadHeader(path)
-		if err != nil {
+		if err != nil || listed[t.ID] {
 			continue
 		}
-		listed[id] = true
+		// A file under another name, a hand copy, gives way to the properly
+		// named one: a row is one ticket, and Restore takes that file.
+		if _, ok := filed[t.ID]; ok && id != t.ID {
+			continue
+		}
+		listed[t.ID] = true
 		out = append(out, logbookEntry(t, link.PlaceOf(path), who))
 	}
 	for _, t := range w.s.RejectedOffBoard() {
