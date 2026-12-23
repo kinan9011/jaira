@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:57:11.001Z
+updated-at: 2026-12-23T09:19:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-2558658
 claimed-at: 2026-12-23T08:45:25Z
@@ -200,3 +200,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 08:57 · Kinan** — review: checked at 2ed105e1: go vet and go test ./... exit 0; npm test 337/337; a fresh build equals the committed dist; the 37 panel, answer, dialog and key e2e tests pass in Chromium and Firefox; own browser pass over sign-off, question (several lines), blocked and normal ticket, light, dark and 390px, no page error. Not run here: the full e2e, its lock was held by other tickets; the fix round has to run it.
 - **2026-12-23 08:57 · Kinan** — review: done at 2ed105e1
 - **2026-12-23 08:57 · Kinan** — review: fix-now: core/web/ui/src/app/App.svelte:105 - parking is looked up in the lanes of the board on screen; use the ticket's own (panel.ticket.panel.lanes, as panelLane above it). Example: ticket on board two in its lane 'On hold', opened from the default board: badge 'On hold', but the 'blocked <reason>' line is missing. Add an e2e case, rebuild dist, run the full e2e.
+- **2026-12-23 09:19 · Kinan** — in-progress round 6 (review send-back): fixed both edges. Parking is now derived in TicketPanel from the ticket's own panel.lanes (the 'parking' prop from App is gone). A picked Answer/Give back lane lives in the store beside the drafts and is forgotten once the text landed. Two new e2e tests failed on the old build first. Full e2e 185/185 Chromium and Firefox; go test only core/web and core/release (no Go file changed). The claim was held by another shell (DZQ75T-2558658) and was not stolen.
