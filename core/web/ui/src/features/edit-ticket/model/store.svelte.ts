@@ -1,7 +1,7 @@
 // The one draft store of the page, made reactive: every change bumps rev, and
 // a reader of draftOf or draftsOf is told. It lives as long as the page, so a
 // closed panel or another ticket keeps what was typed.
-import { putPanel } from '@/entities/ticket';
+import { handleOf, putPanel } from '@/entities/ticket';
 import { send, server, type Answer } from '../api/write';
 import { createDrafts, message, type Draft } from './drafts';
 import { pushFailure, watchSends, type Recorded } from '@/shared/lib/push';
@@ -47,7 +47,29 @@ function landed(repo: string, t: Answer) {
   putPanel(repo, t);
 }
 
-export const drafts = createDrafts(server, () => rev++, (repo, t, written) => (written ? landed : putPanel)(repo, t));
+// Where the page shows why a write failed: the panel its ticket's, the Delete
+// dialog its own. Returns the way out, for an $effect.
+const onScreen = new Set<string>();
+export function showing(repo: string, id: string, only: '' | 'delete' = '') {
+  const k = `${at(repo, id)}/${only}`;
+  onScreen.add(k);
+  return () => void onScreen.delete(k);
+}
+
+// What did not happen, by the button's name or the typed text's key.
+const LOST: Record<string, string> = {
+  accept: 'not accepted', 'new/answer': 'answer not sent', 'new/give-back': 'not given back', 'new/reject': 'not rejected',
+  delete: 'not deleted', logbook: 'not filed away', archive: 'not archived', restore: 'not restored',
+  'new/follow-up:open': 'follow-up not saved',
+};
+
+// A failure whose reason is not on screen is told in a toast that stays.
+function tellLost(repo: string, id: string, name: string, why: string) {
+  if (onScreen.has(`${at(repo, id)}/${name === 'delete' ? 'delete' : ''}`)) return;
+  say(`${handleOf(id)} ${LOST[name] ?? 'change not saved'}: ${why}`, [], true);
+}
+
+export const drafts = createDrafts(server, () => rev++, (repo, t, written) => (written ? landed : putPanel)(repo, t), tellLost);
 
 export function draftOf(repo: string, id: string, key: string): Draft | undefined {
   void rev;
@@ -61,8 +83,9 @@ export function draftsOf(repo: string, id: string): Draft[] {
 }
 
 // A button's write: in the ticket's line behind the saves, its refusal kept
-// beside the button, a second press while it runs ignored.
-export async function act(repo: string, id: string, name: string, fn: () => Promise<Answer | { push_error?: string; not_queued?: string }>): Promise<boolean> {
+// beside the button, a second press while it runs ignored. quiet: the caller
+// tells the refusal itself.
+export async function act(repo: string, id: string, name: string, fn: () => Promise<Answer | { push_error?: string; not_queued?: string }>, quiet = false): Promise<boolean> {
   const k = `${at(repo, id)}/${name}`;
   if (under[k]) return false;
   under[k] = true;
@@ -77,6 +100,7 @@ export async function act(repo: string, id: string, name: string, fn: () => Prom
     return true;
   } catch (e) {
     refusals[k] = message(e);
+    if (!quiet) tellLost(repo, id, name, refusals[k]);
     return false;
   } finally {
     under[k] = false;
@@ -98,7 +122,7 @@ async function restore(repo: string, tickets: { id: string; handle: string }[]) 
   const back: typeof tickets = [];
   const stayed: { handle: string; why: string }[] = [];
   for (const t of tickets) {
-    if (await post(repo, t.id, 'restore', '/restore')) back.push(t);
+    if (await act(repo, t.id, 'restore', () => send(repo, t.id, 'POST', '/restore'), true)) back.push(t);
     else stayed.push({ handle: t.handle, why: refusalOf(repo, t.id, 'restore') || 'a restore of it is already running' });
   }
   // Read after the loop: a later push sends the whole queue and ends a warning.

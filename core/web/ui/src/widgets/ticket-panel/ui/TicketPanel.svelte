@@ -4,7 +4,7 @@
   import { ticketState, type BoardData, type BoardSession, type BoardTicket } from '@/entities/board';
   import {
     Ask, Decide, FollowUp, SavedText, TABS, Unqueued, Unsaved, accept, draftsOf, firstTab, itemsOf, noticeOf,
-    readOnly, refusalOf, shownInRow, signsOff, asks, tabOf, takes, type Draft, type Tab,
+    readOnly, refusalOf, showing, shownInRow, signsOff, asks, tabOf, takes, type Draft, type Tab,
   } from '@/features/edit-ticket';
   import { panelKey } from '@/shared/lib/keys';
   import Foot from './Foot.svelte';
@@ -38,6 +38,9 @@
   let asked = $state<{ kind: 'give-back' | 'reject' | 'delete'; from: string } | null>(null);
   let menu = $state(false);
   let list: HTMLElement | undefined = $state();
+
+  // A failure of the ticket on screen is told here, of any other in a toast.
+  $effect(() => (ticket ? showing(repo, ticket.id) : undefined));
 
   // Chosen once per opened ticket, so a live update never switches the tab.
   let chosenFor = '';

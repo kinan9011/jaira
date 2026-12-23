@@ -1,6 +1,6 @@
 <script lang="ts">
   import { closeBeside } from '@/shared/lib/beside';
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { request } from '@/shared/api';
   import { byRepo, dialogKey, matching, newest, selected, stepped, type Answer, type Command, type Hit } from '../model/search';
 
@@ -14,11 +14,10 @@
   } = $props();
 
   const keyOf = (h: Hit) => `t:${h.repo}/${h.id}`;
-  // Which rows and their order are read once, so a live update does not shift
-  // them under the cursor. What a row says follows the board; a ticket that
-  // left it drops out.
-  // svelte-ignore state_referenced_locally
-  const touched = recent.slice(0, 4).map(keyOf);
+  // Which rows and their order are read once, from the first list that has any
+  // (the board may still be loading), so a live update does not shift them under
+  // the cursor. What a row says follows the board; a ticket that left it drops out.
+  let touched = $state.raw<string[]>([]);
   const onBoard = $derived(new Map(recent.map((h) => [keyOf(h), h])));
   // A hit of the loaded board says what the board says now.
   const live = (h: Hit): Hit => {
@@ -53,6 +52,18 @@
   const rows = $derived(groups.flatMap((g) => g.rows));
   const sel = $derived(selected(rows.map((r) => r.key), chosen, !!q && !answer));
   const run = (r: Row) => (r.hit ? onopen(r.hit) : onrun(r.command!));
+
+  // Rows that arrive late do not take the choice from the row that has it.
+  let late = false;
+  $effect.pre(() => {
+    if (untrack(() => touched.length)) return;
+    if (!recent.length) {
+      late = true;
+      return;
+    }
+    if (late) untrack(() => (chosen ??= sel));
+    touched = recent.slice(0, 4).map(keyOf);
+  });
 
   // The focused row is the chosen one. If it leaves, the focus would drop to
   // the page: hand it to the input while the row is still there.

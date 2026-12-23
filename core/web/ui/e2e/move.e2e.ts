@@ -4816,3 +4816,111 @@ test('every tick of a card has the same box, the doing one too', async () => {
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));
+
+// A write of the panel that is refused after its reason left the screen is told
+// in a toast that stays.
+async function refusedGone(id: string, method: string, path: RegExp, start: () => Promise<unknown>, leave: () => Promise<unknown>, said: string) {
+  const release = await holdBack(method, path, true);
+  await start();
+  await leave();
+  await release();
+  const told = toast().filter({ hasText: `${show(id).handle} ${said}: refused` });
+  await told.waitFor();
+  assert.equal(await told.count(), 1);
+  await told.getByRole('button', { name: 'Close' }).click();
+  await told.waitFor({ state: 'detached' });
+}
+// By the address, which a modal dialog cannot block.
+const closePanel = async () => {
+  await page.evaluate(() => (location.hash = location.hash.replace(/[?&]ticket=[^&]*/, '')));
+  await panel().waitFor({ state: 'detached' });
+};
+
+for (const [name, lane, method, path, start, said] of [
+  ['Accept', 'signoff', 'POST', /\/move$/, () => signoffBox().getByRole('button', { name: 'Accept', exact: true }).click(), 'not accepted'],
+  ['the a key', 'signoff', 'POST', /\/move$/, () => page.keyboard.press('a'), 'not accepted'],
+  ['Give back', 'signoff', 'POST', /\/move$/, async () => {
+    await signoffBox().getByRole('button', { name: 'Give back' }).click();
+    await asked('Give back').getByRole('textbox').fill('not yet');
+    await asked('Give back').getByRole('button', { name: 'Give back' }).click();
+  }, 'not given back'],
+  ['Reject', 'todo', 'POST', /\/reject$/, () => rejectWith('not this'), 'not rejected'],
+  ['Delete', 'todo', 'DELETE', /\/tickets\/[^/]+$/, async (handle: string) => {
+    await more('Delete…');
+    await asked('Delete').getByRole('textbox').fill(handle);
+    await asked('Delete').getByRole('button', { name: 'Delete for good' }).click();
+  }, 'not deleted'],
+  ['File away', 'done', 'POST', /\/logbook$/, () => more('File away'), 'not filed away'],
+  ['Archive', 'todo', 'POST', /\/archive$/, () => more('Archive'), 'not archived'],
+  ['Follow-up', 'signoff', 'POST', /\/tickets$/, async () => {
+    await more('Raise follow-up');
+    await panel().getByRole('button', { name: 'Save follow-up' }).click();
+  }, 'follow-up not saved'],
+] as const) {
+  test(`${name} refused with the panel closed is told in a toast that stays`, async () => {
+    await home();
+    const id = ticket(`unseen ${name}`, lane === 'done' ? 'signoff' : lane);
+    if (lane === 'done') jaira('move', id, '--to', 'done', '--force');
+    await openPanel(id);
+    await refusedGone(id, method, path, () => start(show(id).handle), closePanel, said);
+  });
+}
+
+for (const [name, to, path] of [['an answer', 'in-progress', /\/move$/], ['a note that answers', 'todo', /\/notes$/]] as const) {
+  test(`${name} refused with the panel closed is told in a toast that stays`, async () => {
+    await home();
+    // A question asked in todo: a lane an answer can stay in.
+    const id = ticket(`unseen ${name}`);
+    jaira('set', id, 'question=Blue or green?');
+    await openPanel(id);
+    await refusedGone(id, 'POST', path, async () => {
+      await answerField().fill('green');
+      await laneChoice().selectOption(to);
+      await answerButton().click();
+    }, closePanel, 'answer not sent');
+  });
+}
+
+test('Restore from the panel menu refused with the panel closed is told in a toast', async () => {
+  await home();
+  const id = ticket('unseen restore');
+  await openPanel(id);
+  jaira('archive', id);
+  await panel().getByRole('button', { name: 'More actions' }).waitFor();
+  await refusedGone(id, 'POST', /\/restore$/, () => more('Restore'), closePanel, 'not restored');
+});
+
+test('a refusal for a ticket the panel no longer shows is told, one on screen is not told twice', async () => {
+  await home();
+  const id = ticket('unseen under j', 'signoff');
+  const other = ticket('the next one', 'signoff');
+  await openPanel(id);
+  await refusedGone(id, 'POST', /\/move$/, () => page.keyboard.press('a'), () => openPanel(other), 'not accepted');
+  await page.unrouteAll();
+  await openPanel(id);
+  const release = await holdBack('POST', /\/move$/, true);
+  await signoffBox().getByRole('button', { name: 'Accept', exact: true }).click();
+  await release();
+  await panel().getByRole('alert').getByText('refused').waitFor();
+  assert.equal(await toast().count(), 0);
+});
+
+test('Ctrl K opened before the board has loaded lists the recent tickets when it arrives', async () => {
+  await home();
+  const id = ticket('late board');
+  await inLane(id, 'todo');
+  let release = () => {};
+  const gate = new Promise<void>((r) => (release = r));
+  await page.route((u) => u.pathname.endsWith('/board'), async (r) => {
+    await gate;
+    await r.continue();
+  });
+  await page.reload();
+  await page.getByRole('button', { name: 'Search', exact: true }).first().waitFor();
+  await openSearch();
+  await chosen().waitFor();
+  const before = await chosen().innerText();
+  release();
+  await option(/late board/).waitFor();
+  assert.equal(await chosen().innerText(), before, 'the rows that arrive do not take the choice');
+});

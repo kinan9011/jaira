@@ -98,7 +98,13 @@ const TRIES = 3;
 
 // saved is told the ticket as the server now has it; written is false where the
 // slot already held the typed text and it was only read.
-export function createDrafts(server: Server, changed: () => void, saved: (repo: string, t: FullTicket, written: boolean) => void) {
+// failed is told a save or a submit that did not go through, with why.
+export function createDrafts(
+  server: Server,
+  changed: () => void,
+  saved: (repo: string, t: FullTicket, written: boolean) => void,
+  failed: (repo: string, id: string, key: string, why: string) => void = () => {},
+) {
   const all = new Map<string, Draft>();
   const pending = new Map<Draft, number>();
   const queues = new Map<string, Promise<unknown>>();
@@ -230,9 +236,11 @@ export function createDrafts(server: Server, changed: () => void, saved: (repo: 
         d.error = '';
         changed();
         await write(d);
+        if ((d.status as Draft['status']) === 'conflict') failed(repo, id, d.key, 'it was changed meanwhile');
       } catch (e) {
         d.status = 'failed';
         d.error = message(e);
+        failed(repo, id, d.key, d.error);
       } finally {
         pending.set(d, pending.get(d)! - 1);
         changed();
@@ -298,6 +306,7 @@ export function createDrafts(server: Server, changed: () => void, saved: (repo: 
         } catch (e) {
           d.status = 'failed';
           d.error = message(e);
+          failed(repo, id, key, d.error);
           return false;
         } finally {
           changed();

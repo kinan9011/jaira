@@ -191,7 +191,9 @@ what was read).
   when the search opens; what a row of the shown board says follows the board,
   and a ticket that left it drops out of "Recently touched". If it was the chosen
   or focused row, nothing is selected until the person presses an arrow or types,
-  and the focus is in the search field.
+  and the focus is in the search field. Opened before the board has loaded, the
+  rows are those of the first list that has any, and they do not take the choice
+  from the row that has it.
 - **Header**: repo name, open-ticket count, badges (board warnings, tickets to
   file, a newer release), the agents button, the filter field (same syntax as
   the TUI `/`: `key:value`, comma for or, quotes), "Filters", "Needs me" with
@@ -243,7 +245,11 @@ what was read).
   something that did not work (a restore that failed or was not pushed) stays
   until closed, and newer ones show beside it. Filing and archiving offer
   "Restore", one ticket after the other. Nothing offers Undo: the server has none,
-  moving back is a new checked move and a delete is final.
+  moving back is a new checked move and a delete is final. A write started in the
+  ticket panel that is refused or fails while its reason is off screen (panel
+  closed, another ticket shown, a repository or page switched; for Delete, its
+  dialog gone) is told in a toast that stays, with the ticket's handle and the
+  reason. A reason on screen is not said again.
 - **Logbook view**: every ticket off the board (`GET logbook`), grouped by day
   (Today, Yesterday, the date; "No date" last), each with how it ended and
   Restore. A rejected ticket without a filed copy (on its ref, or its file still among

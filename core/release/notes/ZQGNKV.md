@@ -7,3 +7,5 @@
 - Read the dialog after moving several cards in 'jaira web': it names each card that was not moved because the board changed meanwhile.
 - Read the lane picker and the refusal dialog of 'jaira web' as the board is now: if another session moved a card meanwhile, the move is refused and names the card's lane, never "already in".
 - Choose a row again in Ctrl K (⌘K) in 'jaira web' when the one you were on leaves the board: nothing is selected then, and the cursor is back in the search field.
+- Read the message that stays in 'jaira web' when a change started in the ticket panel is refused after you closed the panel or opened another ticket: it names the ticket and the reason, and nothing was written.
+- Open Ctrl K (⌘K) in 'jaira web' before the board has loaded: the recently touched tickets appear once it has.

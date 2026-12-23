@@ -6,7 +6,7 @@
   import { giveBack, reject, remove } from '../model/actions.svelte';
   import { keyOf } from '../model/drafts';
   import { giveBackLanes, startLane } from '../model/panel';
-  import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf } from '../model/store.svelte';
+  import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf, showing } from '../model/store.svelte';
   import { autogrow } from './autogrow';
 
   let { repo, ticket, kind, from, onclose, ongone }: {
@@ -32,6 +32,8 @@
   });
 
   const id = $derived(ticket.id);
+  // Only this dialog says why a delete was refused.
+  $effect(() => (kind === 'delete' ? showing(repo, id, 'delete') : undefined));
   const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
   const to = $derived(startLane(lanes, pickedLane(repo, id, 'give-back', ticket.question)));
   const slot = $derived({ kind: 'new' as const, name: kind });
