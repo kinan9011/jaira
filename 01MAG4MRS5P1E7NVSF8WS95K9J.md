@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T06:30:30.001Z
+updated-at: 2026-12-23T06:30:53Z
 updated-by: Kinan
-claimed-by: DZQ75T-2245969
-claimed-at: 2026-12-23T05:51:05Z
+claimed-by: DZQ75T-3358324
+claimed-at: 2026-12-23T06:30:53Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's. Critique round 2 fixed: a tick beside an open quote with a space after the colon no longer splits the typed condition."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (pure string function; Scan keeps non-missing stat errors), unusual input (814359 generated filters through addValue: 0 change an existing condition), permissions (no new input trusted)."
