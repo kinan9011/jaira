@@ -675,6 +675,8 @@ test('a ticket parked in a lane only its own board has still shows why', async (
 test('the lane picked for an answer or a Give back stays with the text', async () => {
   const id = asking('picked lane');
   const other = ticket('picked lane, other', 'signoff');
+  // Its walk through In Progress widens and thins that lane: a card clicked meanwhile slides from under the pointer.
+  await inLane(other, 'signoff');
   await openPanel(id);
   await answerField().fill('later');
   await laneChoice().selectOption('todo');
@@ -830,7 +832,8 @@ test('Superseded pressed twice before the save lands ends where it started', asy
   await over.click();
   assert.equal(await over.getAttribute('aria-pressed'), 'false');
   await release();
-  assert.equal(show(id).dod_items[0].state, 'todo');
+  // The second save goes out only once the first is answered: wait for it to land.
+  await until(() => show(id).dod_items[0].state === 'todo', 'the second press never reached the disk');
 });
 
 test('a dialog cannot be cancelled while it writes, and a delete never closes another ticket', async () => {
@@ -879,7 +882,7 @@ for (const [name, method, path, send] of [
 ] as const) {
   test(`no page key acts behind the ${name} dialog, while it writes or after a refusal`, async () => {
     const id = ticket(`keys behind ${name}`, 'signoff');
-    ticket(`beside ${name}`, 'signoff');
+    await inLane(ticket(`beside ${name}`, 'signoff'), 'signoff'); // on screen before a card is clicked
     await openPanel(id);
     const release = await holdBack(method, path, true);
     if (name === 'Give back') await signoffBox().getByRole('button', { name }).click();
@@ -4416,9 +4419,26 @@ test('a toast stays while hovered and goes after', async () => {
   await home();
   const id = ticket('hovered');
   await drag(id, 'backlog');
-  await toast().hover();
+  // A mouse move straight after a drag may not reach the page: move until it says the pointer is on the toast.
+  await until(async () => {
+    await page.mouse.move(5, 500);
+    await toast().hover();
+    return toast().evaluate((t) => t.matches(':hover'));
+  }, 'the pointer never got onto the toast');
+  // Watched while the pointer rests, so a failure says why it left.
+  const box = (await toast().boundingBox())!;
+  await page.evaluate(([x, y]) => {
+    const beat = setInterval(() => {
+      const t = document.querySelector('.toast');
+      if (!t) return clearInterval(beat);
+      if (t.matches(':hover')) return;
+      const under = document.elementFromPoint(x, y);
+      (window as { lost?: string }).lost ??= `:hover lost, under the pointer ${under?.outerHTML.slice(0, 80) ?? 'nothing'}, toast at y ${t.getBoundingClientRect().y}`;
+    }, 100);
+  }, [box.x + box.width / 2, box.y + box.height / 2]);
   await page.waitForTimeout(6000);
-  assert.equal(await toast().count(), 1, 'it left under the pointer');
+  const lost = await page.evaluate(() => (window as { lost?: string }).lost ?? ':hover was not seen lost');
+  assert.equal(await toast().count(), 1, `it left under the pointer; ${lost}`);
   await page.mouse.move(5, 500);
   await toast().waitFor({ state: 'detached', timeout: 10000 });
 });
@@ -4903,6 +4923,7 @@ test('a refusal for a ticket the panel no longer shows is told, one on screen is
   await home();
   const id = ticket('unseen under j', 'signoff');
   const other = ticket('the next one', 'signoff');
+  await inLane(other, 'signoff'); // on screen before a card is clicked
   await openPanel(id);
   await refusedGone(id, 'POST', /\/move$/, () => page.keyboard.press('a'), () => openPanel(other), 'not accepted');
   await page.unrouteAll();
