@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:44:48Z
+updated-at: 2026-12-23T08:44:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-1427758
 claimed-at: 2026-12-23T08:01:34Z
@@ -46,7 +46,7 @@ review-gaps: |-
   Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
   First pass, folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress'.
   Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies; 'l.depth * 1' in Links.svelte, older code that only moved file.
-hunt-verdict: "fail: bughunt done at 7f3259e2, 2 change blockers (panel keys behind a busy dialog; duplicate 'asked' in move.e2e.ts, already fixed in the testing commit), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 2ed105e1, 0 change, 0 pre-existing"
 test-verdict: "pass: at 2ed105e1 go test ./... RC=0, npm test 337/337, rebuilt dist identical, e2e 183/183 Chromium and Firefox; DoD 1-8 and 10-17 verified, DoD 9 (seen by a person) left for the person. HTTP on a scratch repo: parallel answers give one 200 and one 409, parallel same-lane notes both land, stale lane 409 with nothing written, unwritable store 500 with file unchanged. 1 edge note (picked lane not kept)"
 ---
 
