@@ -6,3 +6,4 @@
 - Press a checklist box in the web board to step it from todo to doing to done; use the cross beside it for superseded.
 - Close an open dialog in the web board before you use the board's keys: they do nothing behind it, and none acts on the ticket while your answer is being sent.
 - Check the lane beside an unsent answer or give back in the web board: it stays as you picked it until the text is sent or discarded or the question changes, also after you close the dialog or open another ticket.
+- Look under the title of an open ticket in the web board to see which agent is working on it; an agent that has gone quiet is not shown there.
