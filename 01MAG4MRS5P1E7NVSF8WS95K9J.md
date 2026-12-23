@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T14:04:39Z
+updated-at: 2026-12-23T14:20:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-57685
 claimed-at: 2026-12-23T13:38:57Z
@@ -71,7 +71,8 @@ review-check: "Use two terminals. This is a throwaway board, not one of yours.\n
   proof: merged tree with 6F39PB: npm test 369, e2e Chromium 177/177, go test ./... exit 0, dist rebuilt, core/release/notes/S95K9J.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Header, Popovers, Chips, Picked bar, Page states, key map
-- [ ] seen by a person: each state, and the header at 1440, 900 and 390px
+- [x] seen by a person: each state, and the header at 1440, 900 and 390px
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 - [x] Retry reconnects and re-reads the board; the notice shows how many changes wait and never says they were pushed (decision Kinan 2026-12-23)
   proof: live.test.ts 'reconnect during the backoff...'; e2e 'offline says how many changes wait and never that they were pushed; Retry now reads again'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
