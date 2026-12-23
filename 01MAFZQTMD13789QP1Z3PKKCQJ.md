@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:20:59Z
+updated-at: 2026-12-23T00:41:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
@@ -73,7 +73,8 @@ stop-after-fix: "true"
   proof: core/role/builtin/jaira-teamlead/SKILL.md 'An epic without tickets is yours to split'
 - [x] Release note, docs/COMMANDS.md and the web board spec say the same; go test ./... (except a failure that already happens on feat/web-board), npm test and npm run e2e pass
   proof: go test ./... green after shipped.sha256 line, npm test 318 pass, npm run e2e 144/144, core/release/notes/PKKCQJ.md
-- [ ] seen by a person: the web board header, lanes and Epics view in a browser, New epic opened with n
+- [x] seen by a person: the web board header, lanes and Epics view in a browser, New epic opened with n
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 
 ## Options
 
