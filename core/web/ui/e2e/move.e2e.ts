@@ -1297,8 +1297,12 @@ const loose = () => page.locator('section').filter({ has: page.getByRole('headin
 const members = (name: string) => jaira('epic', 'show', name);
 // A drag that starts on the title, which takes no pointer itself: the row does.
 async function dragTitle(row: Locator, to: Locator) {
-  const [r, title] = [(await row.boundingBox())!, (await row.locator('.title').boundingBox())!];
-  await row.dragTo(to, { sourcePosition: { x: title.x - r.x + 4, y: title.y - r.y + title.height / 2 } });
+  // One read: a list that moves between two reads puts the point on the row beside.
+  const sourcePosition = await row.evaluate((li) => {
+    const [r, title] = [li.getBoundingClientRect(), li.querySelector('.title')!.getBoundingClientRect()];
+    return { x: title.x - r.x + 4, y: title.y - r.y + title.height / 2 };
+  });
+  await row.dragTo(to, { sourcePosition });
 }
 
 test('n and the header open Create epic, and nothing typed is lost', async (t) => {
@@ -1542,13 +1546,28 @@ test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t)
   assert.ok(!members('right-epic').includes(long));
 
   // A failed and a refused write leave the ticket where it really is.
-  for (const answer of [null, { status: 409, json: { error: 'refused by the server' } }]) {
+  // The page's next reread takes the message away again, under load within
+  // milliseconds: it is noted as it appears, not looked for afterwards.
+  for (const [answer, says] of [[null, 'fetch'], [{ status: 409, json: { error: 'refused by the server' } }, 'refused by the server']] as const) {
     await page.route(/\/epics\/[^/]+\/tickets$/, (r) => (answer ? r.fulfill(answer) : r.abort()));
+    await page.evaluate((says) => {
+      const w = window as { told?: boolean };
+      w.told = false;
+      new MutationObserver((_, o) => {
+        if (![...document.querySelectorAll('[role=alert]')].some((a) => a.textContent!.includes(says))) return;
+        w.told = true;
+        o.disconnect();
+      }).observe(document.body, { subtree: true, childList: true, characterData: true });
+    }, says);
     await dragTitle(inLoose, sheet('right-epic'));
-    await page.getByRole('alert').first().waitFor();
+    await until(() => page.evaluate(() => (window as { told?: boolean }).told === true), `no alert says ${says}`);
     await page.waitForTimeout(300);
     assert.equal(await inLoose.count(), 1);
     await page.unrouteAll();
+    // The message goes at a moment of its own and the list slides up under a
+    // drag that has just pressed: the next drag starts on a page without one.
+    await page.reload();
+    await inLoose.waitFor();
   }
 
   await dragTitle(inLoose, sheet('right-epic'));
@@ -3180,6 +3199,34 @@ const typedUrl = () => decodeURIComponent(page.url().replaceAll('+', ' '));
 const chip = (text: string) => page.getByRole('button', { name: `Remove filter ${text}`, exact: true });
 const notice = () => page.getByRole('status').filter({ hasText: /offline|could not be read/ });
 
+// The page reads again on any event: a ticket write, a repair on disk, the stream
+// coming back. A good answer then takes Retry or Try again away before the click,
+// so a test holds its failure until the button is pressed. watchPress before the
+// click; pressed() is false until then, also on a page that never watched.
+const watchPress = (name: string) =>
+  page.evaluate((name) => {
+    (window as { pressed?: boolean }).pressed = false;
+    addEventListener('click', (e) => {
+      if ((e.target as Element).closest('button')?.textContent?.trim() === name) (window as { pressed?: boolean }).pressed = true;
+    }, true);
+  }, name);
+const pressed = () => page.evaluate(() => (window as { pressed?: boolean }).pressed === true);
+
+// The repository list the server gives now is what the page keeps hearing until
+// the press, so a repair on disk shows only because of it. Call the returned
+// function with the broken screen up; the route is set before that, as one set
+// while the page still reads can hang that read.
+async function holdRepos(): Promise<(name: string) => Promise<void>> {
+  let held: unknown;
+  await page.route(/\/api\/repos$/, async (r) => (held && !(await pressed()) ? r.fulfill({ json: held }) : r.fallback()));
+  return async (name) => {
+    await watchPress(name);
+    const list = (await (await page.request.get(new URL('/api/repos', page.url()).href)).json()) as { error?: string }[];
+    assert.ok(list.some((r) => r.error), `no broken repository to hold: ${JSON.stringify(list)}`);
+    held = list;
+  };
+}
+
 // Changes what the board answers say from now on.
 async function boardSays(change: (board: Record<string, unknown>) => void, on: Page = page) {
   await on.route(/\/board\?/, async (r) => {
@@ -3368,6 +3415,7 @@ test('a popover whose button or data goes away stays closed when it comes back',
   await page.getByRole('button', { name: /warnings$/ }).waitFor();
   assert.equal(await page.getByRole('dialog').count(), 0, 'Warnings opened by itself');
   // Filters goes with the whole board, when the repository stops opening.
+  const hold = await holdRepos();
   const r = await freshRepo(t, 'gone-menu');
   await r.show();
   await page.getByRole('heading', { name: 'No tickets on this board yet' }).waitFor(); // not the board before it
@@ -3375,6 +3423,8 @@ test('a popover whose button or data goes away stays closed when it comes back',
   await menu().waitFor();
   rmSync(join(r.dir, '.jaira'), { recursive: true, force: true });
   await menu().waitFor({ state: 'detached' });
+  await page.getByRole('heading', { name: 'This repository cannot be opened' }).waitFor();
+  await hold('Try again');
   r.at(bin, 'init');
   await page.getByRole('button', { name: 'Try again' }).click();
   await page.getByRole('button', { name: /^Filters/ }).waitFor();
@@ -3386,20 +3436,20 @@ test('loading, a failed first read, no match, an empty board and a broken reposi
   await home();
   let release = () => {};
   const gate = new Promise<void>((done) => (release = done));
-  let fail = true;
+  let read = false; // once pressed, this one stays over: watchPress starts again below
   await page.route(/\/board\?/, async (r) => {
     await gate;
-    await (fail ? r.fulfill({ status: 500, json: { error: 'disk on fire' } }) : r.continue());
+    await ((read ||= await pressed()) ? r.continue() : r.fulfill({ status: 500, json: { error: 'disk on fire' } }));
   });
+  const hold = await holdRepos();
   await page.reload();
   await page.getByRole('status', { name: 'Loading the board' }).waitFor();
   release();
   const hollow = (title: string) => page.getByRole('heading', { name: title });
   await hollow('The board could not be read').waitFor();
-  fail = false;
+  await watchPress('Try again');
   await page.getByRole('button', { name: 'Try again' }).click();
   await page.locator('section.lane').first().waitFor();
-  await page.unrouteAll();
 
   await filterBox().fill('nothing matches this');
   await hollow('No ticket matches').waitFor();
@@ -3417,6 +3467,7 @@ test('loading, a failed first read, no match, an empty board and a broken reposi
   await hollow('This repository cannot be opened').waitFor();
   await page.getByText('there, then try again').waitFor();
   assert.ok(await page.getByRole('button', { name: 'Create epic' }).first().isDisabled());
+  await hold('Try again');
   r.at(bin, 'init');
   await page.getByRole('button', { name: 'Try again' }).click();
   await hollow('No tickets on this board yet').waitFor();
@@ -3479,9 +3530,13 @@ test('offline says how many changes wait and never that they were pushed; Retry 
   let [own, at] = await serve(port);
   t.after(() => own.kill());
   await boardSays((b) => (b.unsent = ['a', 'b']));
+  // The browser reconnects the stream by itself: held off until the press.
+  let down = false;
+  await page.route(/\/api\/events$/, async (r) => (down && !(await pressed()) ? r.abort() : r.fallback()));
   await page.goto(at);
   await page.locator('section.lane').first().waitFor();
   assert.equal(await notice().count(), 0, 'a page that connects is offline');
+  down = true;
   own.kill();
   await notice().filter({ hasText: 'Live updates are offline. 2 changes wait to be pushed.' }).waitFor();
   await page.getByRole('button', { name: 'Epics', exact: true }).click();
@@ -3489,6 +3544,7 @@ test('offline says how many changes wait and never that they were pushed; Retry 
   await boardButton().click();
   const id = ticket('made while offline');
   [own] = await serve(port);
+  await watchPress('Retry now');
   await page.getByRole('button', { name: 'Retry now' }).click();
   await notice().waitFor({ state: 'detached', timeout: 3000 });
   await card(id).waitFor();
@@ -3498,7 +3554,7 @@ test('offline says how many changes wait and never that they were pushed; Retry 
 test('a read that fails beside a board on screen says so on every view', async () => {
   let fail = false;
   // Before the page loads: a route set while it still reads can hang that read.
-  await page.route(/\/board\?/, (r) => (fail ? r.fulfill({ status: 500, json: { error: 'disk on fire' } }) : r.continue()));
+  await page.route(/\/board\?/, async (r) => (fail && !(await pressed()) ? r.fulfill({ status: 500, json: { error: 'disk on fire' } }) : r.continue()));
   await home();
   fail = true;
   await page.keyboard.press('r');
@@ -3506,7 +3562,7 @@ test('a read that fails beside a board on screen says so on every view', async (
   assert.ok(await page.locator('section.lane').count());
   await page.getByRole('button', { name: 'Settings', exact: true }).click();
   await notice().waitFor();
-  await page.unrouteAll();
+  await watchPress('Retry now');
   await page.getByRole('button', { name: 'Retry now' }).click();
   await notice().waitFor({ state: 'detached' });
 });
