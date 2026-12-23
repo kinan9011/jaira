@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:54:21Z
+updated-at: 2026-12-23T19:19:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-1639947
 claimed-at: 2026-12-23T18:54:06Z
@@ -236,3 +236,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 18:46 · Kinan** — testing: note: edge: said twice in two places: Restore refused from the panel menu, then the Logbook page opened before the answer (toast plus the row); Restore out of a toast refused while the panel shows that ticket (toast plus the panel line).
 - **2026-12-23 18:46 · Kinan** — testing: note: load flakes in the full e2e at 543f88db, both tests of other tickets, both pass 3 of 3 alone: Chromium 'Superseded pressed twice before the save lands ends where it started' (6NACPE), Firefox 'a popover whose button or data goes away stays closed when it comes back' (S95K9J).
 - **2026-12-23 18:54 · Kinan** — review: done at 543f88db. Full review (206 lines changed outside dist since 5a21e121). Run by the reviewer: npm test 401/401, a fresh build equals dist, 76 targeted e2e on Chromium, own probes (a refused Accept on the real server then Esc; an Accept that lands with a filing, push or queue warning; a lost answer; a late repository list), screenshots at 1440 and 390 px in light and dark with a very long title. Not rerun: full e2e, Firefox, go test; taken from the test verdict on the same head.
+- **2026-12-23 19:19 · Kinan** — dispatcher: signoff is not reached honestly yet, all checks on 543f88db are not green. Full e2e runs on this unchanged head: Chromium 238/239 twice, Firefox 238/239 and 237/239, five different tests: (1) 'Superseded pressed twice before the save lands' (read 'superseded', expected 'todo'; holdBack waits for the first PATCH plus a fixed 500 ms, the second PATCH only starts after it); (2) 'a popover whose button or data goes away' and (3) 'loading, a failed first read ... broken repository': both wait 8 s in vain for the heading 'This repository cannot be opened' after .jaira was deleted, although the server rescans every 2 s; S95K9J saw (2) once in Firefox before this change and never proved a cause; (4) 'the lane picked for an answer' (Firefox: the ticket panel did not open within 8 s, openPanel line 548); (5) 'a toast stays while hovered and goes after' (Firefox: it left under the pointer, DoD 3). Each passes alone; the five together pass 19 of 19 rounds beside the umbrella 7d0f28a4. Load average was 5 to 20. Now running: the full suite on 543f88db and on 7d0f28a4 at the same time. A failure in a full run needs its cause named before it is called timing.
