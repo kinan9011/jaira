@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:47:00Z
+updated-at: 2026-12-23T03:47:02.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2807450
 claimed-at: 2026-12-23T03:45:46Z
@@ -38,6 +38,10 @@ review-summary: |-
   3. core/web/ui/src/app/App.svelte noBoard: the page matches operating system error wording (Linux and Windows) to learn that .jaira is gone. The place is Scan() in internal/cli/web_board.go: when os.Stat of TicketsDir fails with fs.ErrNotExist, wrap ticket.ErrNoStore instead of the raw error. Then one wording is left and the page tests only for "no .jaira directory".
   4. core/web/ui/src/shared/lib/filterterm.ts KNOWN: a hand copy of the keys in matchField (core/filter/filter.go) that nothing compares; a key added in Go becomes a wrong chip in silence. The existing pattern is core/filter/testdata/terms.json, run by both sides. Instead: add a "keys" list there, have filter_test.go check that matchField knows each one, and filterterm.test.ts that KNOWN equals it.
   5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
