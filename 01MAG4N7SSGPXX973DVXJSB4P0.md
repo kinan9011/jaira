@@ -26,7 +26,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:36:34Z
+updated-at: 2026-12-23T00:36:41Z
 updated-by: Kinan
 ---
 
@@ -42,6 +42,7 @@ updated-by: Kinan
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: file all, open the logbook, restore one
 - [ ] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
+- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 
 ## Options
 
