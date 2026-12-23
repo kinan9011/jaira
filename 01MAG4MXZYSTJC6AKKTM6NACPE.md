@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:26:58Z
+updated-at: 2026-12-23T03:27:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-23T02:43:12Z
   proof: e2e 'a typed note and a refused save survive a tab change', 'typing in the panel ... text' (conflict across tabs), 'a milestone write that was not queued stays' (Notes tab)
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: npm test 328/328; e2e Chromium 164/164 and Firefox 164/164; go test ./... exit 0; dist rebuilt; core/release/notes/6NACPE.md
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md Detail drawer, panel.lanes, key map
 - [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
 - [ ] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
 - [ ] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
