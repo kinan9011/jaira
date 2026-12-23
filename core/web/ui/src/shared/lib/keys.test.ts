@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { boardKey, closesPanel, globalKey, panelKey, searchKey } from './keys.ts';
+import { boardKey, closesPanel, globalKey, panelKey, searchKey, heldPress } from './keys.ts';
 
 const inside = (sel: string) => ({ closest: (s: string) => (s.includes(sel) ? {} : null) });
 const key = (over: object = {}) => ({
@@ -128,6 +128,18 @@ test('z, c and b are quiet with focus inside the ticket panel; m is not, and out
   assert.deepEqual(['z', 'c', 'b', 'm'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', 'move']);
 });
 
+test('E and B go to Epics and Board; lowercase b stays the next board', () => {
+  assert.equal(globalKey(press('E')), 'epics');
+  assert.equal(globalKey(press('B')), 'board');
+  assert.equal(globalKey(press('b')), null);
+  assert.equal(boardKey(press('b')), 'board');
+  for (const k of ['E', 'B']) {
+    for (const where of ['input', 'textarea', '[contenteditable]', 'dialog']) assert.equal(globalKey(press(k, { target: inside(where) })), null, k);
+    for (const mod of ['ctrlKey', 'metaKey', 'altKey']) assert.equal(globalKey(press(k, { [mod]: true })), null, k);
+  }
+  assert.equal(searchKey(press('e')), false);
+});
+
 test('a, R and X accept, reject and delete: not while typing, held, modified or in a dialog; r still reloads', () => {
   assert.deepEqual(['a', 'R', 'X'].map((k) => panelKey(press(k))), ['accept', 'reject', 'delete']);
   for (const k of ['A', 'r', 'x']) assert.equal(panelKey(press(k)), null, k);
@@ -150,9 +162,17 @@ test('no page key is taken while a modal dialog is open, wherever the focus is',
     assert.equal(closesPanel(press('Escape')), false);
     for (const k of ['y', 'j', 'k', 'b', 'l', 'a', 'R', 'X']) assert.equal(panelKey(press(k)), null, k);
     for (const k of ['z', 'm', 'j']) assert.equal(boardKey(press(k)), null, k);
-    for (const k of ['r', '?', 'S', 'L']) assert.equal(globalKey(press(k)), null, k);
+    for (const k of ['r', '?', 'S', 'L', 'E', 'B']) assert.equal(globalKey(press(k)), null, k);
     assert.equal(searchKey(press('k', { ctrlKey: true })), false);
   } finally {
     Reflect.deleteProperty(globalThis, 'document');
   }
+});
+
+test('a held Enter presses nothing in a dialog', () => {
+  const enter = (over: object) => key({ key: 'Enter', repeat: true, target: inside('dialog'), ...over });
+  assert.equal(heldPress(enter({})), true);
+  assert.equal(heldPress(enter({ repeat: false })), false);
+  assert.equal(heldPress(enter({ key: 'ArrowDown' })), false); // arrows may repeat
+  assert.equal(heldPress(enter({ target: inside('none') })), false); // the page and a textarea's new line
 });

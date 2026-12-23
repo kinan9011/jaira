@@ -2,6 +2,7 @@
 // delete. Each names the lane the person was shown (from), and none goes while
 // typed text would be left behind.
 import type { FullTicket } from '@/entities/ticket';
+import { say } from '@/shared/lib/toast.svelte';
 import { send, server } from '../api/write';
 import { keyOf, norm } from './drafts';
 import { answerNote } from './panel';
@@ -18,8 +19,17 @@ export const closing = (repo: string, id: string, name: string, path: string, bo
     return send(repo, id, 'POST', path, body);
   });
 
+// The toast of a move, said only once the write landed. t is the ticket at the
+// click: the one on screen may be another, or gone, by then.
+const told = async (t: FullTicket, to: string, sent: Promise<boolean>) => {
+  const said = `${t.handle} moved to ${t.panel.lanes.find((l) => l.id === to)?.name ?? to}`;
+  const ok = await sent;
+  if (ok) say(said);
+  return ok;
+};
+
 export const accept = (repo: string, t: FullTicket) =>
-  closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status });
+  told(t, t.panel.accept_to, closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status }));
 
 // Once the text landed, its lane choice is spent.
 const spent = async (repo: string, id: string, name: string, sent: Promise<boolean>) => {
@@ -31,8 +41,9 @@ const spent = async (repo: string, id: string, name: string, sent: Promise<boole
 // The answer is one write: the move carries the note and empties the question it
 // answers. A lane the ticket stays in moves nothing, so there the note is posted
 // by itself, and not twice when an answer was lost on its way back.
-export function sendAnswer(repo: string, id: string, to: string, from: string, question: string) {
-  return spent(repo, id, 'answer', drafts.submit(repo, id, ANSWER, async (text) => {
+export function sendAnswer(repo: string, t: FullTicket, to: string) {
+  const { id, status: from, question } = t;
+  const sent = spent(repo, id, 'answer', drafts.submit(repo, id, ANSWER, async (text) => {
     drafts.requireSaved(repo, id, ANSWER);
     const note = answerNote(text, question);
     if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question });
@@ -41,13 +52,16 @@ export function sendAnswer(repo: string, id: string, to: string, from: string, q
     if (cur.question !== question && last && norm(last).trim() === note) return cur;
     return send(repo, id, 'POST', '/notes', { text: note, from, answers: question });
   }));
+  return to === from ? sent : told(t, to, sent);
 }
 
-export const giveBack = (repo: string, id: string, to: string, from: string) =>
-  spent(repo, id, 'give-back', drafts.submit(repo, id, GIVE_BACK, (note) => {
+export function giveBack(repo: string, t: FullTicket, to: string, from: string) {
+  const { id } = t;
+  return told(t, to, spent(repo, id, 'give-back', drafts.submit(repo, id, GIVE_BACK, (note) => {
     drafts.requireSaved(repo, id, GIVE_BACK);
     return send(repo, id, 'POST', '/move', { to, from, note });
-  }));
+  })));
+}
 
 export const reject = (repo: string, id: string, from: string) =>
   drafts.submit(repo, id, REJECT, (why) => {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult } from './moves.ts';
+import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText, split, there, answered } from './moves.ts';
 
 const t = (id: string, status: string, at = '2026-01-01T10:00:00Z') => ({ id, handle: id, title: id, status, updated_at: at });
 const board = (...ts: ReturnType<typeof t>[]) => ({
@@ -17,6 +17,13 @@ test('overlay puts a pending card on top of its target lane and leaves the data 
   assert.deepEqual(o.tickets.todo, []);
   assert.deepEqual(d.tickets.todo.map((x) => x.id), ['a']);
   assert.equal(overlay(d, { gone: { to: 'done', seen: 0 } }).tickets.done.length, 1);
+});
+
+test('answered: what the page says of a lane counts no move still out', () => {
+  const d = board(t('a', 'todo'), t('b', 'todo'));
+  const o = overlay(d, answered({ a: { to: 'done', seen: 0 }, b: { to: 'done', at: '2026-01-01T10:00:05Z', seen: 0 } }));
+  assert.deepEqual(o.tickets.todo.map((x) => x.id), ['a']);
+  assert.deepEqual(o.tickets.done.map((x) => x.id), ['b']);
 });
 
 test('settled: an older board answer keeps the overlay, the move or a later write drops it', () => {
@@ -110,4 +117,37 @@ test('worthTelling', () => {
 test('a move that could not be queued is worth telling', () => {
   assert.equal(worthTelling([{ id: 'T1', moved: true }]), false);
   assert.equal(worthTelling([{ id: 'T1', moved: true, not_queued: 'held here' }]), true);
+});
+
+test('what a move that needs no dialog says', () => {
+  const r = (id: string, moved: boolean) => ({ id, moved });
+  const name = (id: string) => `H-${id}`;
+  assert.equal(movedText([r('1', true)], 'Todo', name), 'H-1 moved to Todo');
+  assert.equal(movedText([r('1', true), r('2', true)], 'Todo', name), '2 tickets moved to Todo');
+  assert.equal(movedText([r('1', false)], 'Todo', name), 'H-1 is already in Todo');
+  assert.equal(movedText([r('1', false), r('2', false)], 'Todo', name), '2 tickets are already in Todo');
+  assert.equal(movedText([r('1', false), r('2', true)], 'Todo', name), 'H-2 moved to Todo');
+  // Never "moved" for what failed or was refused.
+  assert.equal(movedText([{ id: '1', moved: false, error: 'x' }, { id: '2', moved: false, refusal: { refused: [], needs: [], force_allowed: false } }], 'Todo', name), '');
+  assert.equal(movedText([], 'Todo', name), '');
+});
+
+test('a move leaves out the cards that may not go, not the ones already there', () => {
+  // [lane when noted, lane on the board now, may move, what a move to done does]
+  const cases: [string, string, string | undefined, boolean, 'going' | 'left' | 'there'][] = [
+    ['still elsewhere', 'todo', 'todo', true, 'going'],
+    ['still in the target', 'done', 'done', true, 'there'],
+    ['in the target, read-only now', 'done', 'done', false, 'there'],
+    ['left the target meanwhile: sent, the server names its lane', 'done', 'todo', true, 'going'],
+    ['reached the target meanwhile: sent, the server names its lane', 'todo', 'done', true, 'going'],
+    ['moved between two other lanes', 'todo', 'human', true, 'going'],
+    ['gone from the board', 'todo', undefined, false, 'left'],
+    ['gone, noted in the target', 'done', undefined, false, 'left'],
+    ['left the target and a move of it is out', 'done', 'todo', false, 'left'],
+  ];
+  for (const [name, noted, now, free, want] of cases) {
+    const got = split({ a: noted }, now === undefined ? {} : { a: now }, 'done', new Set(free ? ['a'] : []));
+    assert.deepEqual(got, { going: want === 'going' ? ['a'] : [], left: want === 'left' ? ['a'] : [] }, name);
+    assert.equal(there({ a: noted }, now === undefined ? {} : { a: now }, 'done', 'a'), want === 'there', name);
+  }
 });

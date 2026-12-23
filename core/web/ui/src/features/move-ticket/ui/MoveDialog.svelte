@@ -1,19 +1,39 @@
 <script lang="ts">
   import { neededFields, ready } from '../model/moves';
   import { close, retry, type Dialog } from '../model/move.svelte';
+  import { handleOf } from '@/entities/ticket';
+  import type { BoardLane } from '@/entities/board';
+  import Icon from '@/shared/ui/Icon.svelte';
 
   // What a move has to say: moved and refused tickets with their reasons, the
   // fields the refusals ask for, and the force behind a second confirm.
   // Everything of the ticket and the server is drawn as text.
-  let { d }: { d: Dialog } = $props();
+  let { d, lanes, now }: {
+    d: Dialog;
+    lanes: BoardLane[];
+    // Where the board shows each ticket now.
+    now: Record<string, string>;
+  } = $props();
+
+  // Said under a refusal whose ticket is no longer where the person saw it.
+  const since = (id: string) => {
+    if (d.stale || now[id] === d.from[id]) return '';
+    return now[id] ? `It is in ${lanes.find((l) => l.id === now[id])?.name ?? now[id]} now.` : 'It is not on the board now.';
+  };
 
   const LABELS: Record<string, string> = {
-    question: 'Question', reason: 'Reason', note: 'What is still open', what: 'What was done', why: 'Why', resolves: 'How it resolves the ticket',
+    question: 'Question for the person', reason: 'What it waits on', note: 'What is still open', what: 'What was done', why: 'Why',
+    resolves: 'How it resolves the ticket',
   };
   const refused = $derived(d.results.filter((r) => r.refusal));
   const needed = $derived(d.stale ? [] : neededFields(refused, d.asked));
   const forcible = $derived(d.stale ? [] : refused.filter((r) => r.refusal!.force_allowed));
   const reasons = $derived(forcible.reduce((n, r) => n + r.refusal!.refused.length, 0));
+  const rest = $derived(d.results.filter((r) => !r.refusal));
+  const title = $derived(
+    !refused.length ? `Move to ${d.lane}`
+      : `${refused.length === 1 ? handleOf(refused[0].id) : `${refused.length} tickets`} cannot move to ${d.lane} yet`,
+  );
   let confirming = $state(false);
   let dlg = $state<HTMLDialogElement>();
 
@@ -35,71 +55,81 @@
     if (e.key !== 'f' || e.ctrlKey || e.metaKey || e.altKey || !forcible.length || d.busy) return;
     if ((e.target as Element).closest('textarea')) return;
     e.preventDefault();
+    // It only asks: the override takes a press of its own.
     confirming = true;
   }
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <dialog class="modal" tabindex="-1" bind:this={dlg} onclose={() => close(d)} onkeydown={key} aria-label="Move to {d.lane}">
-  <h2>Move to {d.lane}</h2>
+  <h2>{title}</h2>
   {#if d.failed}<p class="error" role="alert">{d.failed}</p>{/if}
   {#if d.pushError}<p class="error" role="alert">Not pushed yet: {d.pushError}</p>{/if}
   {#if d.stale}<p class="muted">The repository or board was switched before you saw this. Go back there to move it again.</p>{/if}
-  <ul>
-    {#each d.results as r (r.id)}
-      <li>
-        <strong>{d.names[r.id] ?? r.id}</strong>
-        {#if r.refusal}
-          <span class="error">refused</span>
-          <!-- Not the refusal itself: what rejected the last retry of it. -->
-          {#if r.rejected}<p class="error" role="alert">{r.rejected}</p>{/if}
-          <ul>
-            {#each r.refusal.refused as v}<li>{v.message}</li>{/each}
-          </ul>
-        {:else if r.error}
-          <span class="error">{r.error}</span>
-        {:else}
-          <span class="muted">{r.moved ? 'moved' : 'already there'}</span>
-          {#if r.trim_error}<p class="error">{r.trim_error}</p>{/if}
-          {#if r.overrode?.length}<p class="muted">Overrode: {r.overrode.map((v) => v.message).join('; ')}</p>{/if}
-        {/if}
-        {#if r.not_queued}<p class="error" role="status">{r.not_queued}</p>{/if}
-      </li>
-    {/each}
-  </ul>
+  {#each refused as r (r.id)}
+    <div class="refuse">
+      <span class="warn"><Icon name="warn" /></span>
+      <div>
+        <strong>{d.names[r.id] ?? handleOf(r.id)}</strong>
+        <!-- Not the refusal itself: what rejected the last retry of it. -->
+        {#if r.rejected}<p role="alert">{r.rejected}</p>{/if}
+        {#each r.refusal!.refused as v}<p>{v.message}</p>{/each}
+        {#if since(r.id)}<p role="status">{since(r.id)}</p>{/if}
+        {#if r.not_queued}<p role="status">{r.not_queued}</p>{/if}
+      </div>
+    </div>
+  {/each}
+  {#if rest.length}
+    <ul>
+      {#each rest as r (r.id)}
+        <li>
+          <strong>{d.names[r.id] ?? handleOf(r.id)}</strong>
+          {#if r.error}
+            <span class="error">{r.error}</span>
+          {:else}
+            <span class="muted">{r.moved ? 'moved' : 'already there'}</span>
+            {#if r.trim_error}<p class="error">{r.trim_error}</p>{/if}
+            {#if r.overrode?.length}<p class="muted">Overrode: {r.overrode.map((v) => v.message).join('; ')}</p>{/if}
+          {/if}
+          {#if r.not_queued}<p class="error" role="status">{r.not_queued}</p>{/if}
+        </li>
+      {/each}
+    </ul>
+  {/if}
   {#each needed as name (name)}
-    <label>{LABELS[name] ?? name}<textarea rows="2" bind:value={d.values[name]}></textarea></label>
+    <label>{LABELS[name] ?? name}<textarea class="field" rows="2" bind:value={d.values[name]}></textarea></label>
   {/each}
   {#if confirming}
-    <p role="alert">Force {forcible.map((r) => d.names[r.id] ?? r.id).join(', ')} into {d.lane}? This overrides {reasons} {reasons === 1 ? 'refusal' : 'refusals'}.</p>
+    <p role="alert">Force {forcible.map((r) => d.names[r.id] ?? handleOf(r.id)).join(', ')} into {d.lane}? This overrides {reasons} {reasons === 1 ? 'refusal' : 'refusals'}.</p>
     <div class="actions">
-      <button class="danger" onclick={() => { confirming = false; retry(d, true); }}>Yes, force</button>
-      <button onclick={() => (confirming = false)}>No</button>
+      <button class="btn bad" onclick={() => { confirming = false; retry(d, true); }}>Yes, override {reasons === 1 ? 'the rule' : 'these rules'}</button>
+      <button class="btn" onclick={() => (confirming = false)}>No</button>
     </div>
   {:else}
     <div class="actions">
-      {#if refused.length && !d.stale}
-        <button disabled={d.busy || !ready(needed, d.values)} onclick={() => retry(d, false)}>Retry</button>
-      {/if}
+      <button class="btn ghost" onclick={() => dlg?.close()}>{refused.length && !d.stale ? 'Leave it there' : 'Close'}</button>
       {#if forcible.length}
-        <button class="danger" disabled={d.busy} onclick={() => (confirming = true)}>Force (f)</button>
+        <button class="btn bad" disabled={d.busy} aria-keyshortcuts="f" onclick={() => (confirming = true)}>Move anyway<span class="kbd" aria-hidden="true">f</span></button>
       {/if}
-      <button onclick={() => dlg?.close()}>Close</button>
+      {#if refused.length && !d.stale}
+        <button class="btn primary" disabled={d.busy || !ready(needed, d.values)} onclick={() => retry(d, false)}>Move it</button>
+      {/if}
     </div>
   {/if}
 </dialog>
 
 <style>
-  dialog { width: min(32rem, calc(100vw - 2rem)); overflow-wrap: anywhere; }
-  h2 { margin: 0 0 0.5rem; }
-  ul { margin: 0 0 0.7rem; padding-left: 1.1rem; }
-  p { margin: 0.2rem 0 0.5rem; }
-  label { display: flex; flex-direction: column; gap: 0.2rem; margin-bottom: 0.6rem; font-size: 0.85rem; }
-  textarea { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.5rem; resize: vertical; }
-  .error { color: var(--error); }
-  .muted { color: var(--muted); }
-  .actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
-  button { background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.9rem; }
-  button.danger { border-color: var(--error); color: var(--error); }
-  button:disabled { opacity: 0.5; cursor: default; }
+  dialog { width: min(520px, calc(100vw - 2rem)); padding: 20px; overflow-wrap: anywhere; }
+  h2 { margin: 0 0 16px; }
+  ul { margin: 0 0 16px; padding-left: 1.1rem; }
+  p { margin: 0 0 4px; }
+  .refuse { display: flex; gap: 10px; margin-bottom: 16px; padding: 12px; border-radius: var(--r-el); background: var(--b-red); color: var(--t-red); }
+  .refuse > div { min-width: 0; }
+  .warn { display: flex; flex: none; margin-top: 2px; }
+  label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 16px; font-weight: 500; }
+  textarea { width: 100%; font-weight: 400; resize: vertical; }
+  .error { color: var(--err-t); }
+  .muted { color: var(--text2); }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+  @media (forced-colors: active) { .refuse { outline: 1px solid transparent; } }
 </style>
