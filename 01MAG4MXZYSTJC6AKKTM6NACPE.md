@@ -28,10 +28,10 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T06:41:30.001Z
+updated-at: 2026-12-23T06:41:50Z
 updated-by: Kinan
-claimed-by: DZQ75T-2694754
-claimed-at: 2026-12-23T06:01:42Z
+claimed-by: DZQ75T-3586082
+claimed-at: 2026-12-23T06:41:50Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: no answer box for a question left on a done or blocked ticket; a late delete no longer closes another ticket's panel; dialogs cannot be cancelled while writing; the m hint shows only on the board page; Superseded toggles from the state shown."
 outcome-why: "A person could not decide on a waiting ticket without scrolling and had no answer field; testing and the bug hunt found one blocker and four edges in the new panel."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves; the five findings each have a test in places.test.ts or move.e2e.ts. Checked: npm test 331, go test ./..., e2e 175/175 Chromium and Firefox. Open: DoD 9, seen by a person."
