@@ -28,10 +28,10 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:37:02.001Z
+updated-at: 2026-12-23T02:41:54Z
 updated-by: Kinan
-claimed-by: DZQ75T-507652
-claimed-at: 2026-12-23T01:57:50Z
+claimed-by: DZQ75T-1379586
+claimed-at: 2026-12-23T02:41:54Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links that keep the picture's title, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page; after review: title kept, the sidebar tile takes a whole grapheme"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, titles, data:, javascript:, picture in a link, flag and emoji names, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
