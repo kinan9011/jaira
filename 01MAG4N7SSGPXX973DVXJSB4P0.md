@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:01:36Z
+updated-at: 2026-12-23T04:01:46.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
-outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them"
+outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them. Critique round 1 fixed: left tickets are found by asking the store, a reject reason keeps its commas, one shown rule for board and File away, one File away handler in App"
 outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
-outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names the kept ones; Go, unit and e2e tests cover it"
+outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names every kept or left one, also when an after-done step names its handle. Checked: unusual input (handle in step text, commas in reason, unknown id, load error put into kept); concurrency (ticket left lane or board between question and answer is named); error paths and permissions unchanged by this round"
 review-summary: |-
   1. internal/cli/web_logbook.go FileAway decides whether an asked ticket is named by searching its handle in the joined kept text. An open after-done step "close 4D5BRZ" on a held ticket hides that 4D5BRZ left the lane: it is neither filed nor named (breaks the "is named and not filed" criterion; proven with a throwaway test). Do not match prose: for each asked id not in res.Filed, load it from the store and add "is no longer in <lane>" when it is missing, has no file here, or its lane or board is another one.
   2. core/web/ui/src/pages/logbook/model/list.ts how() runs .replace(/,(?=$|:)/, '') over the line with the person's reason in it: why "too big, slow," loses its last comma, "same as foo,: bar" loses one too. Build the head without a stray comma (add the comma after "won't fix" only when there is a name) and drop the regex.
