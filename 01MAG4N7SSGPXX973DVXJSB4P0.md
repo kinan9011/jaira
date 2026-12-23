@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:46:33Z
+updated-at: 2026-12-23T00:46:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-3315255
 claimed-at: 2026-12-23T00:43:23Z
@@ -78,3 +78,14 @@ claimed-at: 2026-12-23T00:43:23Z
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. File away: there is no Undo and Restore works one ticket at a time, so the button asks first. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 00:42 · Kinan** — decision (teamlead 2026-12-23): started beside 44VTZY and before XE0N4S, because Kinan asked for parallel work. Server endpoints and Go tests first; the page is styled after 44VTZY is in feat/web-board. File away goes on the last lane's header as it is then; whoever merges second takes the other in.
+- **2026-12-23 00:46 · Kinan** — Why the plan looks like this (pre-process).
+- 'jaira logbook --all' files by lane id across every board: a ticket of board 'two' in done goes too. The page shows one board and asks with a count, and there is no undo. So the page sends the board and the counted ids, and the shared sweep gets a filter. The command itself keeps filing all boards.
+- Rejected: a loop over edit.Logbook per ticket. It would be the second version of the sweep the ticket forbids (order, after-done holds, leftovers).
+- Rejected: a skip signal returned by FileLane's prepare. The after-done check runs before prepare, so tickets of another board would be named as kept.
+- File away ignores the board filter and files the whole lane, as its name says; the question tells how many of them the filter hides.
+- An archived ticket stores no archive date and no archiver. updated_at and updated_by are what archiving stamps last, so they stand in. A logbook folder holds initials only, so the name comes from updated_by as well; old files without it show no name.
+- A ticket rejected on its ref has no file here, so edit.Restore refuses it: listed without Restore.
+- Filed milestones are left out of the list: the ticket asks for tickets, and the page has no restore for them. 'jaira logbook' still lists them.
+- A file that does not parse is skipped without a word, as the board, the search and the epic list do today.
+- The design has no way to open a ticket from the logbook page, so rows do not open one. The search and the board still do.
+- ZQGNKV owns the toast. Until then the result shows in the File away dialog. S95K9J owns the header and XE0N4S the lanes: the change there is one button each.
