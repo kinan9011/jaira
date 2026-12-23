@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:11:27Z
+updated-at: 2026-12-23T08:11:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -67,7 +67,7 @@ claimed-at: 2026-12-23T07:28:34Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] Merge origin/feat/web-board first and look whether S95K9J and 6NACPE are in it: both edit Board.svelte/BoardPage.svelte, session.ts, web_source.go and the spec. S95K9J's 'lead' snippet (page states) must stay, drawn inside the board scroller before the lanes
-- [ ] Go, test first: add Agentic (json agentic,omitempty) to web.Lane in core/web/web.go, fill it from l.Agentic in webLane (internal/cli/web_source.go). Extend TestWebListsLanesInBoardOrderWithKind (web_test.go) and one check on GET board: in-progress agentic, backlog/todo/human/done/blocked not
+- [x] Go, test first: add Agentic (json agentic,omitempty) to web.Lane in core/web/web.go, fill it from l.Agentic in webLane (internal/cli/web_source.go). Extend TestWebListsLanesInBoardOrderWithKind (web_test.go) and one check on GET board: in-progress agentic, backlog/todo/human/done/blocked not
 - [ ] entities/board: agentic on BoardLane and on lane/model/types.ts Lane; dod_items, round, question typed on BoardTicket; export waitsForPerson from columns.ts and use that one rule everywhere. laneColour: a work lane that is not agentic is var(--icon2), the agent lanes keep the hues by position
 - [ ] entities/ticket/model/card.ts, tests first (card.test.ts): replace cardFlags by stateBadge(t, lane, working) = one or none, placeBadges(t, unsent) = Pull, Read-only, Filed <day>, Unsent, ticks(t), roundOf(t, lane), and tags (2) / milestone (1) each with the number left over. Order and wording: see the note 'card rules'
 - [ ] entities/ticket/model/session.ts, tests first: workOf(sessions, staleAfterMs, now) = ticket id to {doing, model}, quiet sessions left out, the newest wins when two name one ticket. A 30 s clock in Board.svelte lets a silent agent go quiet, as SessionsStrip does
