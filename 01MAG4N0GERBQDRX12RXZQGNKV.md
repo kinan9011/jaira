@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:42Z
+updated-at: 2026-12-23T09:32:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -74,6 +74,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] MoveDialog.svelte: h2 '<HANDLE> cannot move to <Lane> yet' / '<n> tickets cannot move to <Lane> yet' when something was refused, else 'Move to <Lane>'; aria-label stays 'Move to <Lane>'. Refusals as .refuse boxes with the warn icon, moved and failed tickets as plain rows below, all of today's lines kept (rejected retry, trim_error, overrode, not_queued, pushError, stale, failed). Fields as .field with the design's labels. Buttons: 'Leave it there' (Close when nothing was refused), 'Move anyway' with kbd f, 'Move it' (always there when refused, off until the fields are filled). f or the button only asks; then the line that names tickets and count, 'Yes, override the rule/these rules' and 'No'. A second or held f must not confirm. Force still only for the tickets that allow it
 - [ ] KeyMap.svelte: h2 'Keys', class .kbd, groups side by side from 760 px, one below the other under it, arrows as signs and Escape as Esc (display only, KEYS unchanged), filter help and Close stay; aria-label stays 'Key map'. app/styles.css: dialog.modal gets the design's entry animation
 - [ ] Once 6NACPE is merged in: Accept, Answer (only when it changes the lane) and Give back say '<HANDLE> moved to <Lane>' after they succeed, lane name from the answer's panel.lanes. Their refusals stay where they are shown today. Follow-up, note, claim and tick writes get no toast
+- [ ] e2e/move.e2e.ts: change the selectors of Retry, Force (f), Yes, force, Reason and of the two File away tests, drop no check. New tests: Ctrl K then Enter on a command; arrows wrap; recent tickets shown before typing; a held search answer (Enter does nothing, chosen row stays); search error beside commands; E and B and their rows under ?; toast after a drag, after m, after a forced move, none beside a refusal; toast stays while hovered and goes after; Restore after File away of one, of several, after Archive, and a refused Restore; no text 'Undo' on the page; f twice moves nothing
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
