@@ -267,9 +267,9 @@ when empty.
 focus and model, or `Being worked on` for a claim without a session.
 
 **One state** for card and flow map, the first that applies: waits for a person
-(person's lane only: no move clears the question field), finished, an agent at work, stopped (parking
-or blocked). An agent is at work only in a work lane, with a claim
-(`card.band` agent or review) or a session that names the ticket and has
+(person's lane only: no move clears the question field), finished, an agent at
+work, stopped (parking or blocked). An agent is at work only in a work lane, with
+a claim (`card.band` agent or review) or a session that names the ticket and has
 checkpointed within `stale_after_ms`. A quiet session is never shown.
 
 **Ring.** A ring runs round a card an agent works or that waits for a person, in

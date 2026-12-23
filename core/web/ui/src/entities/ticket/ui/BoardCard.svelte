@@ -36,7 +36,7 @@
   const mine = $derived(ticket.card?.assignee_me ?? false);
   const hit = $derived(wordsFor(marks, 'assignee').some((w) => w && ticket.assignee?.toLowerCase().includes(w.toLowerCase())));
   // Round a card an agent works, or one that waits for a person.
-  const ring = $derived(band && !filed && (state === 'work' || state === 'wait'));
+  const ring = $derived(band && (state === 'work' || state === 'wait'));
 </script>
 
 {#snippet dot(colour: number | undefined, square = false)}

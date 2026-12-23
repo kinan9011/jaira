@@ -1,5 +1,5 @@
 export type {
-  Band, BoardData, BoardLane, BoardSession, BoardTicket, CardInfo, LaneKind, RepoInfo,
+  BoardData, BoardLane, BoardSession, BoardTicket, CardInfo, LaneKind, RepoInfo,
 } from './model/types';
 export { slots } from './model/colour';
 export { columns, needsMe, nextBoard, ticketState, type Card, type Shown, type TicketState } from './model/columns';

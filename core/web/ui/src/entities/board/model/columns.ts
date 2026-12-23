@@ -31,14 +31,14 @@ const waitsForPerson = (lane: BoardLane, t: BoardTicket) => lane.kind === 'human
 
 export type TicketState = '' | 'wait' | 'done' | 'work' | 'stop';
 
-// What card and flow map say about a ticket, the first that applies: a person is
-// waited for, finished, an agent at work, stopped. Only the lane says a person is
-// waited for: no move clears the question field, so an answered one looks open. A session that still names a
-// ticket never hides one of the first two, and nothing but a work lane has an
-// agent at work.
+// What card and flow map say about a ticket, the first that applies: finished, a
+// person is waited for, an agent at work, stopped. Only the lane says a person is
+// waited for: no move clears the question field, so an answered one looks open.
+// A session that still names a ticket never hides one of the first two, and
+// nothing but a work lane has an agent at work.
 export function ticketState(t: BoardTicket, lane: BoardLane, session: boolean): TicketState {
-  if (t.filed === undefined && lane.kind === 'human') return 'wait';
   if (t.filed !== undefined || lane.kind === 'terminal') return 'done';
+  if (lane.kind === 'human') return 'wait';
   if (lane.kind === 'work' && (session || t.card?.band === 'agent' || t.card?.band === 'review')) return 'work';
   return lane.kind === 'parking' || t.card?.blocked ? 'stop' : '';
 }

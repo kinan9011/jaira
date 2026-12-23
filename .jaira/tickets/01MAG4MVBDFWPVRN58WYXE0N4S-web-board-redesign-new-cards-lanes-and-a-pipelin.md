@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: in-progress
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,19 +28,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:44:16Z
+updated-at: 2026-12-23T10:22:36.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3963449
 claimed-at: 2026-12-23T09:42:54Z
-outcome-what: "New web board cards (one badge, ticks, round, agent line), flow map above the lanes, one-scroller 288px lanes with sticky headers, agent/manual lane icons from a new 'agentic' field, card-shaped drag image."
-outcome-why: Cards carried up to 13 flags and there was no overview once lanes scrolled off screen.
-outcome-resolves: "One look shows each ticket's place and state (card badge and flow map share ticketState); dropped facts stay in the ticket panel. Checked: concurrency (only timers and observers, cleaned up), error paths (no new writes), unusual input (unit tests and browser check), permissions (ticket text only as text nodes; drag image cloned, no innerHTML). Person still has to see: full board light/dark, drag of one and three cards, phone width, drag picture in Firefox and Chrome, edge scrolling."
+outcome-what: "New web board cards, lanes and flow map. Round 3: origin/feat/web-board (6F39PB) merged; card and flow map take 'a person is waited for' from the lane alone; the card's agent line has its own class doing-line, so the doing tick keeps its size."
+outcome-why: "A card must show at a glance where a ticket stands. No move clears the question field, so answered tickets showed 'Asks you' in every later lane; one class name styled both the doing tick and the agent line."
+outcome-resolves: "Both send-back classes fixed at the cause (columns.ts ticketState, BoardCard.svelte class), covered by columns.test.ts, card.test.ts and two e2e tests in move.e2e.ts; spec and release note updated. npm test 333/333, e2e 173/173 in Chromium, go test ./... pass, dist rebuilt. Checked: unusual input (question left in work, parking, terminal, filed, person lane); the change adds no writes, concurrency, error paths or permissions. Siblings: no other class is used for two things in BoardCard, Board or Flow. Firefox not run this round. Items 9 and 18 are for a person."
 review-summary: none
 round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Removed: cut() from card.ts, folded into shortAssignee in assignee.ts, its only caller left, with its own test gone (assignee.test.ts covers it); updated_by, executed_by, commits and epics from the page's BoardTicket type, which nothing reads since the card dropped those facts; two comment lines in Sidebar.svelte about the moved initial() helper; animation: none on the card ring, already set for everything in styles.css. Put back: the check that a blank goal gives no line, lost in the card.test.ts rewrite. Left: slots() returns up to three colours but every caller now asks for one - five callers, some in files other tickets own; updated_by_me, plan and DoD counts in CardInfo, because it mirrors the server's answer, which keeps them (pre-process note); workOf beside sessionLines in session.ts, because they differ on purpose for a session without a readable time; the second 30 s clock in Board.svelte, since S95K9J removes the strip that has the other one."
+review-gaps: "Round 3, over the repair in cad093cd. Removed: the second check of 'filed' in ticketState (a lane is terminal or a person's, never both, so finished can be asked first with the same answers); the '!filed' in the card's ring, which a finished state already rules out; the Band re-export in entities/board/index.ts, unused since the new card. Moved: 'no page error in any of it' to the end of move.e2e.ts, so it covers the two tests added after it. Rewrapped the overlong comment and spec line. Left: the colour tokens --blue, --indigo and --pink, which nothing reads but which belong to the token ticket 44VTZY. Round 2: Removed: cut() from card.ts, folded into shortAssignee in assignee.ts, its only caller left, with its own test gone (assignee.test.ts covers it); updated_by, executed_by, commits and epics from the page's BoardTicket type, which nothing reads since the card dropped those facts; two comment lines in Sidebar.svelte about the moved initial() helper; animation: none on the card ring, already set for everything in styles.css. Put back: the check that a blank goal gives no line, lost in the card.test.ts rewrite. Left: slots() returns up to three colours but every caller now asks for one - five callers, some in files other tickets own; updated_by_me, plan and DoD counts in CardInfo, because it mirrors the server's answer, which keeps them (pre-process note); workOf beside sessionLines in session.ts, because they differ on purpose for a session without a readable time; the second 30 s clock in Board.svelte, since S95K9J removes the strip that has the other one."
 hunt-verdict: "fail: bughunt done at 0a155f51, 1 change (blocker: an answered question keeps the card at Asks you, ring and orange mark, in every later lane up to Done, and hides Being worked on), 0 pre-existing"
 test-verdict: "fail: DoD 1 unmet (in-progress tick is a 24x15 blue block, shares class .doing with the agent line) and DoD 13 unmet (hunter: an answered question still reads Asks you); gates green at 0a155f51 (go vet, Windows vet, go test -race, npm test 331/331, dist fresh, e2e Chromium and Firefox 167/167); left for the person: DoD 9 and 18"
 ---
@@ -155,3 +155,5 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 09:38 · Kinan** — for the next in-progress round (dispatcher): origin/feat/web-board moved to 408e9453 (6F39PB in it). Merge it, and S95K9J if it is there by then, BEFORE fixing, so one test round covers both. Fix every occurrence of the two testing classes at once. The leftover question field itself is VEA1MT, do not fix it here.
 - **2026-12-23 09:42 · Kinan** — testing: note: origin/feat/web-board moved during this round (6F39PB merged, 408e9453) and is not in this branch; merge it in with this fix, the testing round ran without it
 - **2026-12-23 09:44 · Kinan** — in-progress round 3: origin/feat/web-board merged (6F39PB, S95K9J and 6NACPE not in it yet). Card state takes the lane only; the agent line class is doing-line. npm test 333/333, tsc only the 4 old errors. Full e2e and go test running, merge commit follows.
+- **2026-12-23 10:09 · Kinan** — critique: round 3, read only the repair in merge cad093cd (its --remerge-diff, dist not read) against the two testing findings: both answered at the cause, nothing left to say. ticketState and stateBadge take the lane alone; waitsForPerson stays for h and the count (dispatcher decision 09:28; VEA1MT owns the leftover question field). The agent line is doing-line, the name board.css uses, and no global rule hits either name. The spec conflict kept both sides. npm test 333 of 333. Not findings: (1) for optimize: the comment above ticketState in core/web/ui/src/entities/board/model/columns.ts has one overlong line, rewrap it. (2) for the reader at signoff: item 13 of the definition of done still says "person's lane or open question"; the 09:28 decision narrowed that to the lane, so the text and the code differ on purpose.
+- **2026-12-23 10:22 · Kinan** — optimize round 3: npm test 333 of 333, go test ./core/web/... and the Web tests of internal/cli pass, 16 board, ring, tick, drop and File away e2e tests pass in Chromium. The full e2e run was NOT done here: the shared lock was held by another ticket. Testing has to run it in both browsers; Firefox has not run since the round 3 repair.

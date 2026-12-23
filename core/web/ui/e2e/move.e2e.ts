@@ -3478,8 +3478,6 @@ test('a roadmap wider and taller than the window scrolls sideways within the win
   assert.ok(frame.bottom <= 800, `the horizontal scrollbar is below the window: ${frame.bottom}`);
 });
 
-test('no page error in any of it', () => assert.deepEqual(errors, []));
-
 test('a question left on a card neither rings nor asks; only the lane does', async () => {
   await home();
   const [left, asks] = [ticket('ring answered'), ticket('ring asks', 'signoff')];
@@ -3501,3 +3499,5 @@ test('every tick of a card has the same box, the doing one too', async () => {
   assert.equal(boxes.length, 3);
   assert.equal(new Set(boxes).size, 1, boxes.join(' | '));
 });
+
+test('no page error in any of it', () => assert.deepEqual(errors, []));
