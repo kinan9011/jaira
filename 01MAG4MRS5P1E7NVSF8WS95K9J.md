@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:44:54Z
+updated-at: 2026-12-23T03:44:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-23T02:48:35Z
 
 - [x] The Filters popover applies at once; u, t and M open it
   proof: e2e/move.e2e.ts 'a tick filters at once and again takes it out, u M t land in their group'; FiltersMenu.svelte
-- [ ] Each chip removes one filter; Clear all and the shown count are right
+- [x] Each chip removes one filter; Clear all and the shown count are right
+  proof: e2e 'each chip removes one filter, Clear all empties both, and the shown count counts the cards'
 - [ ] The agents popover lists sessions and opens their ticket; quiet ones are dimmed and not counted
 - [ ] Picked cards show a bar with count, Move and Clear
 - [ ] Loading, empty, no match, offline and broken repo match the design; Retry and Try again re-read the board
