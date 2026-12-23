@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:17:25Z
+updated-at: 2026-12-23T16:17:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
-outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. This round: picker, refusal dialog and search rows follow the board as it is now; a stale card is sent with the lane the person saw so the server refuses it by name; a push warning ended by a later Restore is no longer said."
-outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; the hunt at a356c32a found the picker reporting a lane the card had left."
-outcome-resolves: "moves.ts there()/split() count a card as already in a lane only if it was there when noted and still is. 985103b4: npm test 399, build, 87 targeted e2e on Chromium; 4 new e2e fail on a356c32a. Full e2e, Firefox and go test are the testing lane's."
+outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. This round: the refusal dialog and picker no longer name a lane from a move the server has not answered."
+outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; critique found the refusal dialog reading out the target lane before the server had answered."
+outcome-resolves: "moves.ts answered() drops unanswered moves from what MoveHost says about a ticket's lane. npm test 400, build, 74 targeted e2e on Chromium; the new unit and e2e tests were red before the fix. Full e2e, Firefox and go test are the testing lane's."
 review-summary: "core/web/ui/src/features/move-ticket/ui/MoveHost.svelte:70 gives MoveDialog its \"now\" from shown, the board with moves under way already drawn in their target lane; use data instead: now={lanesOf(data.tickets, ...)}. Otherwise Move it or Move anyway makes the refusal say \"It is in <target> now.\" (role=status, read out) before the server has answered, also when it then refuses or fails (DoD 13)."
 round: 7
 back-from: critique
