@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T15:04:00Z
+updated-at: 2026-12-23T15:04:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1627977
 claimed-at: 2026-12-23T14:48:56Z
@@ -137,3 +137,4 @@ Checked for 2: in Chromium the four kinds of control have the same place and wid
 Let stand, do not raise again: BoardCard reads boardView.compact itself although band is a prop (note 14:09, keeps Board.svelte free for ZQGNKV); the question before a lane goes off and the separate list of off lanes (note 14:09); '.page > .narrow' and the nth-child rule (note 14:44 and the design's own board.css); laneIcon taken from ZQGNKV; items 6, 21, 22 (note 14:42). The release note lines saying what Remove and left/right used to be follow the pattern of 6F39PB and AE8R5G.
 Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge) has ended.
 - **2026-12-23 15:03 · Kinan** — critique round 1, items 1-4 done: choiceRow snippet, dead style rules gone and .sw:disabled in app/styles.css, failed Edit answers at its row (new e2e, seen failing first), openStart() helper in move.e2e.ts. After the change: npm test 386/386, e2e Chromium 219/219, go test ./core/web/... ok. No release note line: no behaviour users had before changes. Firefox and full go test are left to testing.
+- **2026-12-23 15:04 · Kinan** — critique round 2, read at 3d2b9ef4 (only the four findings of round 1 and the commit that answered them): all four are addressed, nothing new. choiceRow renders the five rows with the same ids and texts; the start repository lookup exists once in move.e2e.ts; .sw:disabled stands only in app/styles.css and in the rebuilt dist; openEdit answers at its row. No tests were run in this pass. Items 6, 21 and 22 stay for the second round (note 14:42).
