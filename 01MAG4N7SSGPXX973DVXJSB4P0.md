@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T02:43:07Z
+updated-at: 2026-12-23T02:43:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
@@ -69,7 +69,7 @@ claimed-at: 2026-12-23T02:43:07Z
 - [x] internal/cli/web_logbook.go: filing under w.begin() through edit.LogbookLane with only = this board and these ids; kept holds the after-done refusals, the tickets left behind with their reason, and one line per asked id that is neither filed nor named there ('X is no longer in done')
 - [x] Test on a board with a remote: file the lane, then POST tickets/{id}/restore brings one back; go vet, go test for core/ticket, core/edit, core/lane, core/web, internal/cli, then the full suite under go.lock
 - [x] Two rows in the Writes and Board tables of docs/superpowers/specs/2026-12-19-web-board-design.md and core/release/notes/JSB4P0.md with the API line; commit 1 with code, tests, spec, note and ticket file; push
-- [ ] WAIT until 44VTZY is merged into origin/feat/web-board, then merge that into this branch and read its control classes in app/styles.css. Nothing below starts before; nothing is taken from origin/feat/44vtzy itself
+- [~] WAIT until 44VTZY is merged into origin/feat/web-board, then merge that into this branch and read its control classes in app/styles.css. Nothing below starts before; nothing is taken from origin/feat/44vtzy itself
 - [ ] COMMIT 2, page. Unit tests first for the pure parts: grouping by day with Today, Yesterday, date with year, 'No date' last (day strings read as local dates, never as UTC), the line that says how a ticket ended, and which tickets of the last lane File away counts
 - [ ] pages/logbook, wired into App.svelte in place of 'is coming': loading, error, empty and unopenable-repo states; createShown as in RoadmapPage, read again on every live board change; Main 199-201 with .page, .narrow, .sheet, .set. No Restore on a ticket rejected on its ref: say why instead
 - [ ] Restore through post() of features/edit-ticket (export it, busyOf and refusalOf), so queue warnings keep working; a refusal shows in its row; success says 'X is back on the board' with Open, which goes to the ticket's own board
