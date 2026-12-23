@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T23:26:57Z
+updated-at: 2026-12-23T23:30:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -151,3 +151,4 @@ Firefox at a7ca3637 was stopped on order after 52 passed tests, no whole run, no
 - **2026-12-23 23:26 · Kinan** — bughunt: pre-existing: internal/cli/web_search.go:70 - class: search looks a filed ticket up by the id in its file name, not by the id in the file, so a ticket with a hand copy under another name comes back twice, and the Ctrl K dialog keys its rows by ticket id (core/web/ui/src/features/global-search/ui/SearchDialog.svelte, keyOf). Reached with the original on the board, in the logbook or in the archive. Two logbook folders with the same file name are fine. Example: "copy of <id>-t.md" beside "<id>-t.md": /api/search gives the id twice, the page throws each_key_duplicate and the dialog shows no rows at all, commands included. blame: e33b6a976 (2026-12-21, before the ticket); before ZQGNKV the dialog was already keyed by h.id. ran: a Chromium probe on the binary of 2a36ac43 and on one built from the parent of 9661930d, copy in .jaira/archive: same error on both
 - **2026-12-23 23:26 · Kinan** — hunt report: 1 finding, 0 change, 1 pre-existing, noted on 29XD4Y; the merge itself brought no defect | nothing read whole; the ticket diff against 812bc071 read as a diff with its functions, and the ZQGNKV changes only where they meet a ticket filed twice (search dialog, Restore toast, File away, hub scan, e2e order). core/ticket and the note are unchanged since a7ca3637, dist equals 812bc071 and the ticket changes no UI source. Ran: targeted Go tests in core/ticket and core/web (pass), 16 e2e tests around the merged one in Chromium (16 pass), a Chromium probe: one filed card each for two folders, a hand copy and a ticket also on the board; Restore of a ticket in two folders is refused and says so in a toast | not checked: Firefox, Windows, the whole e2e suite (out of scope here), ZQGNKV on its own (has its own hunt)
 - **2026-12-23 23:26 · Kinan** — bughunt: done at 2a36ac437ba079effa73189885755e772afc899d - 1 finding (0 change, 1 pre-existing) in 4 changed files, follow-up hunt since a7ca3637; concurrency, error paths, input, permissions checked; files: core/release/notes/29XD4Y.md core/ticket/logbook_test.go core/ticket/store.go core/web/hub.go core/web/hub_test.go core/web/ui/e2e/move.e2e.ts
+- **2026-12-23 23:30 · Kinan** — testing round 5: bughunt's pre-existing finding (Ctrl K search, hand copy, internal/cli/web_search.go:70) filed as GJQGEG, follows this ticket; outside this ticket's pages
