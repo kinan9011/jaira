@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T22:44:36Z
+updated-at: 2026-12-23T22:45:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1852080
 claimed-at: 2026-12-23T22:44:28Z
@@ -38,7 +38,7 @@ round: 14
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Optimize of 543f88db..a9a2bf23: nothing removed. Left: ':hover' beside the pointer flag in Toast.svelte (removing it changes how a tapped toast behaves on a phone); the pointer-on-toast loop that stands twice in move.e2e.ts (one copy is frozen for 29XD4Y, fold both once that has landed); hub.go and hub_test.go (frozen, nothing superfluous seen). The gaps of the earlier review at 543f88db are in this field in commit a9a2bf23."
+review-gaps: "a9a2bf23..61670fc2: hub_test.go only: events() calls client.take() instead of emptying the pending set itself; the setup three tests repeated is one helper brokenRepo(); one touch that listed(true) does itself is out. hub.go, move.e2e.ts, release note and spec left alone: nothing dead or doubled found there."
 test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
 hunt-verdict: "pass: bughunt done at 543f88db, 2 change (both edges, no blocker, notes for the person), 0 pre-existing, 0 filed"
 review-verdict: "accept: the definition of done is met and the last review's blocker is closed (a refused Accept, Answer, Give back or filing is told when its panel is gone, checked against the real server); no blocker found, three edges noted"
