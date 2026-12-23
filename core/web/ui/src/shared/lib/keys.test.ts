@@ -11,7 +11,7 @@ test('an already handled Escape does not', () => assert.equal(closesPanel(key({ 
 for (const where of ['input', 'textarea', 'select', 'dialog', '[role="dialog"]', '[contenteditable]'])
   test(`Escape inside ${where} does not`, () => assert.equal(closesPanel(key({ target: inside(where) })), false));
 
-test('panel keys: the five letters, nothing else', () => {
+test('panel keys: the letters that step and copy, nothing else', () => {
   for (const k of ['y', 'j', 'k', 'b', 'l']) assert.equal(panelKey(key({ key: k })), k);
   assert.equal(panelKey(key({ key: 'x' })), null);
   assert.equal(panelKey(key({ key: 'Y' })), null);
@@ -122,4 +122,19 @@ test('z, c and b are quiet with focus inside the ticket panel; m is not, and out
   for (const k of ['z', 'c', 'b']) assert.equal(boardKey(press(k, { target: panel })), null, k);
   assert.equal(boardKey(press('m', { target: panel })), 'move');
   assert.deepEqual(['z', 'c', 'b', 'm'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', 'move']);
+});
+
+test('a, R and X accept, reject and delete: not while typing, held, modified or in a dialog; r still reloads', async () => {
+  const { globalKey } = await import('./keys.ts');
+  assert.deepEqual(['a', 'R', 'X'].map((k) => panelKey(press(k))), ['accept', 'reject', 'delete']);
+  for (const k of ['A', 'r', 'x']) assert.equal(panelKey(press(k)), null, k);
+  assert.equal(globalKey(press('r')), 'refresh');
+  assert.equal(globalKey(press('R')), null);
+  for (const k of ['a', 'R', 'X']) {
+    for (const over of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { repeat: true }, { defaultPrevented: true }])
+      assert.equal(panelKey(press(k, over)), null, `${k} ${JSON.stringify(over)}`);
+    for (const where of ['input', 'textarea', 'select', '[contenteditable]', 'dialog', '[role="dialog"]', '[role="menu"]'])
+      assert.equal(panelKey(press(k, { target: inside(where) })), null, `${k} in ${where}`);
+  }
+  assert.equal(panelKey(press('j', { repeat: true })), 'j', 'stepping may repeat');
 });

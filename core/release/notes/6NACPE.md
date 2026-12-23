@@ -1,0 +1,6 @@
+- ! In the web board's ticket panel, look for the fields under the tabs Overview, Review, Notes and Links; a ticket waiting for your sign-off opens on Review.
+- ! In the web board, use Accept or Give back in the box under the ticket's title; Give back asks for the lane and a note.
+- Answer an agent's question in the box under the ticket's title: the answer is saved as a note, the ticket moves to the lane you pick (in-progress where the board has it) and the question is emptied.
+- ! In the web board's ticket panel, open the "..." menu at the bottom for Raise follow-up, Restore, File away, Archive, Reject and Delete; Move is the button beside it.
+- Press a in an open ticket to accept it, R to reject it and X to delete it in the web board.
+- Press a checklist box in the web board to step it from todo to doing to done; use the cross beside it for superseded.

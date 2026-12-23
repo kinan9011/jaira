@@ -1,0 +1,114 @@
+---
+id: 01MAG4MXZYSTJC6AKKTM6NACPE
+title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
+status: in-progress
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: A person can decide on a waiting ticket without scrolling.
+context: |-
+  Accept sits far down one long scroll (widgets/ticket-panel, features/edit-ticket/ui/Actions.svelte), and an agent's question has no answer field.
+  New: tabs Overview, Review, Notes and Links; a box on top with either Accept and Give back or the question and an answer field; Move and a "..." menu at the bottom.
+  Read Main 229-270, 782-805, board.css 181-204, and Ticket.dc.html and PhoneTicket.dc.html for the states.
+  Fields the design leaves out: body, after-done, tier, mode, creator and waiting-on go in Overview; lane fields and executed-by in Review; follow-up, Restore, Reject, Archive, File away and Delete in "...".
+  Decided by Kinan (2026-12-23): "Answer and resume" in the design always moves to in-progress. Save the answer as a note, preselect in-progress if the board has that lane, otherwise ask for the lane.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: Four tabs with counts and arrow keys; the panel opens on Review for a ticket in signoff
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-23T00:26:04Z
+updated-at: 2026-12-23T03:27:20Z
+updated-by: Kinan
+claimed-by: DZQ75T-1389486
+claimed-at: 2026-12-23T02:43:12Z
+---
+
+# Web board redesign: ticket panel with tabs, and sign-off or answer on top
+
+## Definition of Done
+
+- [x] Four tabs with counts and arrow keys; the panel opens on Review for a ticket in signoff
+  proof: e2e 'tabs: a sign-off opens on Review, arrows, Home and End choose'; TicketPanel.svelte tablist
+- [x] Accept, Give back (asks for a note) and Answer work, and show a refusal in place
+  proof: e2e 'an answer is saved as a note', 'Give back keeps its text on Escape, shows a refusal in the dialog', 'Accept after another session sent the ticket back is refused'
+- [x] Checklist boxes step todo, doing, done; superseded and proof can still be set
+  proof: e2e 'a checklist box steps todo, doing, done'; panel.test.ts nextState; proof field in Checklist.svelte
+- [x] Every field editable today is still editable
+  proof: Overview.svelte keeps title, goal, context, assignee, tier, mode, question, waiting on, body, checklists, pickers; npm run e2e 164/164
+- [x] Reject, Delete and Give back are dialogs; a, R and X still work
+  proof: e2e 'a accepts, R and X open their dialogs', 'a delete that could not be queued'; Ask.svelte
+- [x] Drafts and the not-saved and not-queued warnings survive a tab change (e2e)
+  proof: e2e 'a typed note and a refused save survive a tab change', 'typing in the panel ... text' (conflict across tabs), 'a milestone write that was not queued stays' (Notes tab)
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 328/328; e2e Chromium 164/164 and Firefox 164/164; go test ./... exit 0; dist rebuilt; core/release/notes/6NACPE.md
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md Detail drawer, panel.lanes, key map
+- [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
+- [x] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
+  proof: e2e 'an answer is saved as a note', 'a board without in-progress asks for a lane'; panel.test.ts startLane
+- [x] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
+  proof: Overview.svelte changed by, Pickers epics; Review.svelte commits and Last model; Checklist.svelte plan n/m
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: npm run e2e 164/164 with every old assertion kept; fields placed per the in-progress note
+- [x] Accept, Give back and the answer field with its button are in view without scrolling at 1440x900 and 390x844, also with a 300-character title and a 60-line question or verdict (e2e)
+  proof: e2e 'the decision is in view without scrolling, on a screen and a phone'
+- [x] An answer is written once: a double press sends one, a refused or lost request keeps the text and the lane choice, a ticket another session moved meanwhile is refused and not moved; after it landed the question field is empty, unless somebody asked a new question meanwhile (e2e)
+  proof: e2e 'an answer is saved as a note' (double press), 'a lost answer keeps the text and the lane', 'a question asked while the answer was on its way stays'
+- [x] The box, Move, the menu and a, R, X offer only what the place takes (board, ref, behind, logbook, archive, unknown lane), and a ticket of another board gets its own board's lanes (unit test over places.json, Go test for panel.lanes)
+  proof: places.test.ts 'Accept, Give back and the answer field stand only where a move is taken'; web_panel_test.go TestWebPanelListsTheLanesOfTheTicketsBoard; Foot.svelte takes()
+- [x] Text typed for Give back, Reject or an answer stays when its dialog or tab is closed: it is listed as unsaved text at the top and can be discarded there; a tab with unsaved or refused text says so on the tab (e2e)
+  proof: e2e 'Give back keeps its text on Escape', 'Reject and Delete of a ticket moved ... discarded', 'a typed note and a refused save ... the tab says so'
+- [x] acceptance rule: a ticket left where it is with the typed text kept is the lesser mistake than a move, a rejection or a delete the person did not mean
+  proof: e2e 'a lost answer ...', 'Reject and Delete of a ticket moved while the dialog was open do nothing'; actions.svelte.ts stillIn
+
+## Options
+
+- [ ] brainstorm
+- [x] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [x] Server: internal/cli/web_panel.go adds panel.lanes, the lanes of the ticket's own board as web.Lane in board order, through the helper in web_source.go. Failing test first in web_panel_test.go: a ticket on a second board gets that board's lanes, one in an unknown lane still answers. Type it in entities/ticket/model/full.ts, with updated_by
+- [x] Pure rules with unit tests first, new features/edit-ticket/model/panel.ts: firstTab(waiting), tabOf(slot), nextState(todo>doing>done>todo, superseded>todo), giveBackLanes (before the ticket's lane, no parking), answerLanes (no terminal, no parking, not a lane that itself waits for an answer), startLane (in-progress or ''), answerNote(answer, question on one line). Cases: board without in-progress, renamed lanes, empty question, CRLF, a question holding a heading
+- [x] keys.ts: panel rows a accept, R reject, X delete, with tests in keys.test.ts: quiet while typing, with Ctrl/Alt/Meta, on key repeat and with a dialog or the menu open; r still reloads
+- [x] MoveHost.svelte in features/move-ticket/ui: move the scope and settled effects, LanePicker and MoveDialog out of BoardPage, drawn by App while a board is loaded. The m key and the endDrag effect stay in BoardPage. Run the existing move e2e tests unchanged before going on
+- [x] PanelSlot.svelte: bar as in Main 230 (copy id, lane badge, previous, next, wide, close), body as a scrolling part plus a fixed foot; keep the resize grip, the width, Esc and the full-width phone form. Add the missing icons (up, down, copy, more) to Icon.svelte
+- [x] Split TicketPanel.svelte into Overview, Review, Notes and Links beside it, all four mounted and hidden when not chosen, with role tablist, arrow keys, Home and End; the choice is made once per opened ticket, so a live update never switches the tab. l opens Links. Widen ui/keys.test.ts to the new files, so no each block there is keyed either
+- [x] Place every field, checked against today's panel: Overview has goal, plan, done when, context, body, after done, waiting on, question, assignee, claim, milestones, epics, tags, tier, mode, creator, changed by, dates, full id; Review has outcome, review, gaps, lane fields, last model (executed-by), commits; Links has blocked by with pull request and unknown entries, follows and all groups. Read-only, rejected, missing and not-pushed lines stay above the tabs. Write the list with its new places as a note
+- [x] Decide.svelte, the box under the title: sign-off with verdict, Accept and Give back, or the question with answer field, lane choice and button; long text scrolls inside the box. Below it the reason of a blocked ticket and the agent at work (data.sessions). e2e first: accept, give back, answer, each refusal shown in the box
+- [x] Answer write as the note 'how Answer works' says: drafts.submit with one move, or a note where the lane stays, then the question emptied with version. If emptying fails say so in the box and do not send the answer again. e2e: double press, lost request, moved by another session, new question meanwhile, a board without in-progress
+- [x] Dialogs for Give back, Reject and Delete on the dialog.modal frame, from the box, the menu and the keys; each names the lane shown when it opened (from), keeps its text as a draft on Esc and Cancel, and shows the refusal inside. The panel's list of homeless text shows that draft while the dialog is closed
+- [x] Foot: Move (off with a reason where the ticket is not on the board on screen) and the ... menu with Raise follow-up, Restore, File away, Archive, Reject, Delete; Esc closes the menu and not the panel, focus goes back to its button, refusals stand above the foot. The follow-up form stays inline, above the tabs
+- [x] Checklist: a box button that steps the state (role checkbox, mixed for doing) and a small Superseded button per item, both through the existing state draft so conflict and not-saved messages stay; SavedText takes the control in place of its select. Test two fast steps: the item ends on done, not on doing
+- [x] Styles from board.css 72-87, 117-122 and 181-204 on the existing tokens; phone targets of 44px, reduced motion, forced colours. Screenshots at 1440 and 390, light and dark, of a signoff, a question, a blocked, a normal and a filed ticket, compared with Ticket.dc.html and PhoneTicket.dc.html
+- [x] e2e/move.e2e.ts: move the helpers actions(), act() and onAccept() to the box, menu and dialogs, and the panel tests to the tab their field is on; keep every assertion. New: drafts, conflict, not-saved and not-queued survive a tab change; Accept in view at both sizes
+- [x] Spec 2026-12-19: Detail drawer, the panel row (lanes), Card facts now in the panel, key map (a, R, X), Answer and Give back. core/release/notes/6NACPE.md in the code commit, one instruction per line
+- [ ] npm test, npm run build, then the binary, npm run e2e on Chromium and Firefox, go test ./... under the locks named in common.md; commit code, dist, notes and the ticket file by path, push feat/6nacpe
+
+## Progress
+- **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Answer: boards can name lanes differently, so the design's fixed move to in-progress is only the preselected lane. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 02:42 · Kinan** — teamlead 2026-12-23: blocker 44VTZY is met, merged into feat/web-board at 52f8e735; it sits in signoff for Kinan's look.
+- **2026-12-23 02:43 · Kinan** — dispatcher: subagents transport, one agent per lane. Open decisions: none left. The answer lane and the fields the design drops are decided by Kinan above.
+- **2026-12-23 02:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-1389486 held it for moments; that shell is gone and it wrote nothing after the claim, so it is most likely the dispatcher's own. Not stolen.
+- **2026-12-23 02:46 · Kinan** — pre-process, how Answer works. One POST /tickets/{id}/move carries {to, from, note}: the server writes the note and the lane in the same write (core/move/move.go), so a failure halfway cannot lose or double the answer.
+A move to the lane the ticket is already in writes nothing, its note included (web_move.go, Unchanged). There the answer goes to POST /notes instead.
+Nothing in jaira clears 'question' on a move, and the page counts every ticket with a question under Needs me. So after the answer landed the page empties the field, as the dispatcher skill does with 'jaira set <id> question='. It sends the version the move answered and only when the question still reads as it did at the click: a newer question stays.
+The note ends with 'Question was: <question on one line>', so nothing is lost. On one line, because CleanNote refuses a later line that looks like a heading or a checklist item, and the question would then block every answer.
+- **2026-12-23 02:46 · Kinan** — pre-process, small points settled.
+Keys: a, R and X do not work on the page today. The spec's key map lists them, shared/lib/keys.ts never got them. This ticket adds them to the 'panel' rows; the look of the key list stays with ZQGNKV.
+Counts: Notes and Links carry a number, Overview and Review none, as in the design (Main 856).
+Lanes: Give back and Answer need the lanes of the ticket's OWN board, which may not be the board on screen. The server adds panel.lanes; accept_to is worked out the same way.
+Preselected lane: in-progress, for Give back too, by the rule Kinan set for Answer. No such lane: nothing is chosen and the button stays off until one is.
+Question outside the human lane (testing sets one at its round limit): the box shows it there too. In signoff the question is text above Accept and Give back.
+Move button: the lane picker and the refusal dialog are drawn by BoardPage only, so Move would do nothing on Epics or Roadmap. They go into one small MoveHost that App draws on every page. XE0N4S edits BoardPage and ZQGNKV the dialogs: keep that change small.
+Tabs stay mounted and are hidden, not removed: a half-typed field, an open picker and a warning survive without extra code.
+- **2026-12-23 03:07 · Kinan** — in-progress: panel built. Field places: above tabs = title, read-only/rejected/missing/not-pushed lines, decision box, blocked reason, agent at work, unsaved text, follow-up form; Overview = goal, plan, done when, context, body, after done, waiting on, question, assignee, claim/milestones/epics/tags, tier, mode, creator, changed by, when, id; Review = outcome, review, gaps, lane fields, last model, commits; Links = blocked by (PR/unknown too), follows, groups. Refused Accept shows below the box, not inside, so it stays once the ticket left signoff. a/R/X are quiet while the ... menu ([data-menu]) is open. e2e fixtures: move to human from todo, not in-progress (outcomes owed).

@@ -23,6 +23,15 @@ export interface LinkRef {
 // What the server works out for the panel beyond 'jaira show --json'
 // (GET /api/repos/{repo}/tickets/{id}, key panel).
 export interface PanelData {
+  // The lanes of the ticket's own board, which may not be the board on screen.
+  lanes: {
+    id: string;
+    name: string;
+    kind: 'work' | 'human' | 'terminal' | 'parking';
+    requires_question?: boolean;
+    requires_human_exit?: boolean;
+    unknown?: boolean;
+  }[];
   notes: Note[];
   rest: string;
   waiting: 'answer' | 'sign-off' | '';
@@ -61,6 +70,7 @@ export interface FullTicket {
   created_at: string;
   updated_at: string;
   executed_by: string;
+  updated_by: string;
   model_tier: string;
   mode: string;
   tags: string[] | null;

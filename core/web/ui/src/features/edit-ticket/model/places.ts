@@ -23,6 +23,13 @@ export function whereOf(t: Placed): Where {
 
 export const takes = (t: Placed, a: Action) => (table[whereOf(t)] as string[]).includes(a);
 
+type Waits = Placed & { question: string; panel: { waiting: string; accept_to: string } };
+
+// The box under the title offers Accept and Give back, or an answer field, only
+// where the ticket can be moved.
+export const signsOff = (t: Waits) => t.panel.waiting === 'sign-off' && !!t.panel.accept_to && takes(t, 'move');
+export const asks = (t: Waits) => t.panel.waiting !== 'sign-off' && !!t.question.trim() && takes(t, 'move');
+
 // Why the ticket cannot be edited here; '' where it can.
 export function readOnly(t: Placed): string {
   switch (whereOf(t)) {

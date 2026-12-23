@@ -72,6 +72,9 @@ export const KEYS = [
   { scope: 'panel', key: 'k', name: 'k', text: 'previous ticket of the lane' },
   { scope: 'panel', key: 'b', name: 'b', text: 'first blocker' },
   { scope: 'panel', key: 'l', name: 'l', text: 'links' },
+  { scope: 'panel', key: 'a', name: 'accept', text: 'accept the sign-off' },
+  { scope: 'panel', key: 'R', name: 'reject', text: 'reject the ticket' },
+  { scope: 'panel', key: 'X', name: 'delete', text: 'delete the ticket' },
 ] as const satisfies readonly KeyRow[];
 
 type Name<S extends Scope> = Extract<(typeof KEYS)[number], { scope: S }>['name'];
@@ -106,8 +109,12 @@ export const controlOwns = (e: KeyLike) =>
 // them.
 export type PanelKey = Name<'panel'>;
 
-export function panelKey(e: KeyLike & { ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean }): PanelKey | null {
+// The keys that decide about a ticket: never from a held key or the open menu.
+const DECIDES: readonly string[] = ['accept', 'reject', 'delete'];
+
+export function panelKey(e: KeyLike & { ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; repeat?: boolean }): PanelKey | null {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return null;
   if (e.target?.closest?.(EDITABLE)) return null;
-  return named('panel', e.key);
+  const name = named('panel', e.key);
+  return name && DECIDES.includes(name) && (e.repeat || e.target?.closest?.('[role="menu"]')) ? null : name;
 }

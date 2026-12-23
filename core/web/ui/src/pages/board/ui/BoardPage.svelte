@@ -5,17 +5,15 @@
   } from '@/entities/board';
   import { setLanes } from '@/entities/lane';
   import { Board } from '@/widgets/board';
-  import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled } from '@/features/move-ticket';
+  import { canDrag, draggable, endDrag, lanesOf, move, overlay, prune } from '@/features/move-ticket';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
 
   // The lanes of the selected board with their cards. The last board stays on
   // screen when a refresh fails or the live stream drops, with a mark saying
   // so; the store refetches by itself when the stream is back.
-  let { data, repo, hold, refresh, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction }: {
+  let { data, repo, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction }: {
     data: BoardData;
     repo: string;
-    hold: (on: boolean) => void;
-    refresh: () => void;
     // What the needs-me toggle and the just created ticket let through.
     show: Shown;
     filter?: string;
@@ -33,15 +31,6 @@
   // The cards as the page shows them: moved ones already in their new lane.
   const shown = $derived(overlay(data, move.pending));
 
-  $effect.pre(() => {
-    const next = { repo, board: data.board, hold, refresh };
-    untrack(() => scope(next));
-  });
-  // Each new board answer settles the overlay.
-  $effect(() => {
-    const d = data;
-    untrack(() => (move.pending = settled(move.pending, d)));
-  });
   const cols = $derived(columns(shown, boardView.widen, show));
   const none = $derived(!!(filter || show.needsMe) && cols.every((c) => c.cards.length === 0));
   // The cards a person can see and move: a filter hides, so it unpicks too.
@@ -67,13 +56,6 @@
       : ticket ? prune([ticket], draggable(shown, move.pending)) : prune([cursor.id], visible());
     if (ids.length) move.picking = lanesOf(shown.tickets, ids);
   }
-
-  // What the picker would move, so m never moves a card out of sight.
-  const movingName = (ids: string[]) => {
-    if (ids.length > 1) return `${ids.length} cards`;
-    const t = Object.values(shown.tickets).flat().find((t) => t.id === ids[0]);
-    return t ? `${t.handle} ${t.title}` : '';
-  };
 
   function key(e: KeyboardEvent) {
     // Esc, after the dialog and the panel: the selection, then the filter.
@@ -116,22 +98,6 @@
   <p class="empty">No lanes are installed.</p>
 {:else}
   <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} />
-{/if}
-{#if move.picking}
-  <LanePicker
-    what={movingName(Object.keys(move.picking))}
-    lanes={data.lanes}
-    current={Object.values(move.picking)[0]}
-    onpick={(to) => {
-      const from = move.picking ?? {};
-      move.picking = null;
-      void moveTo(shown, from, to);
-    }}
-    onclose={() => (move.picking = null)}
-  />
-{/if}
-{#if move.dialogs[0]}
-  {#key move.dialogs[0]}<MoveDialog d={move.dialogs[0]} />{/key}
 {/if}
 </div>
 

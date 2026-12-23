@@ -96,7 +96,7 @@ failed to open is retried on each.
 | Method, path | Status | Answer |
 |---|---|---|
 | `GET /api/repos/{repo}/board?board=&q=` | built | `{board, boards, lanes[{id,name,kind,default?}], marks[{field,text}], tickets{<lane>: [...]}, tags{name: ansi256}, milestones[{id,name,colour,status,members}], sessions, unsent[ids], warnings}`. `kind` is `work`, `human`, `terminal` or `parking`. Tickets per lane are the `jaira list --json` objects, sorted `updated_at` newest first. `q` is the terminal board's filter, evaluated by `core/filter`: the answer stays whole, a ticket or logbook card that does not match carries `card.hidden`, and `marks` lists the words a card may highlight (`field` empty for anywhere, else title, goal, id, assignee). Unknown board: 404. |
-| `GET /api/repos/{repo}/tickets/{id}` | built | The ticket as `jaira show --json` prints it, found wherever it lies (board, ref, logbook, archive), every key unchanged plus `version` and `assignee_names` (every name of the assignee, YWGZM3), plus one key, `panel`: `{notes[{at,author,text}], rest, waiting (answer\|sign-off\|""), owed{field: lane}, sources{field: [lane]}, lane_fields[{field,value}], missing[], commits{shas, source, stat}, links{<kind>: [...]}, accept_to (terminal lane of the ticket's own board, only in a human-exit lane), follow_up{title, context, assignee} (null outside a human-exit lane), claim{by, live, mine}, terminal, unknown_lane}` - the pieces the TUI detail and sign-off screens derive, computed by the same core helpers (`gitrepo.Stat`, `gate.LaneFields`, `validate.Missing`, `gate.OwedBy`, `ticket.DropLeadingTitle`/`StripChecklistSections`/`StripNotes`). `stat` is empty when git cannot produce it. Unknown id: 404. |
+| `GET /api/repos/{repo}/tickets/{id}` | built | The ticket as `jaira show --json` prints it, found wherever it lies (board, ref, logbook, archive), every key unchanged plus `version` and `assignee_names` (every name of the assignee, YWGZM3), plus one key, `panel`: `{notes[{at,author,text}], rest, waiting (answer\|sign-off\|""), owed{field: lane}, sources{field: [lane]}, lane_fields[{field,value}], missing[], commits{shas, source, stat}, links{<kind>: [...]}, accept_to (terminal lane of the ticket's own board, only in a human-exit lane), follow_up{title, context, assignee} (null outside a human-exit lane), claim{by, live, mine}, terminal, unknown_lane, lanes[{id,name,kind,requires_question,requires_human_exit}] (the ticket's own board, in board order)}` - the pieces the TUI detail and sign-off screens derive, computed by the same core helpers (`gitrepo.Stat`, `gate.LaneFields`, `validate.Missing`, `gate.OwedBy`, `ticket.DropLeadingTitle`/`StripChecklistSections`/`StripNotes`). `stat` is empty when git cannot produce it. Unknown id: 404. |
 
 ### Writes (`GET tags` planned; `move` built in 94ZZ46, the rest in V5CF3Y)
 
@@ -186,11 +186,45 @@ what was read).
   vertical strips with the name written sideways (D6); they take a drop. A
   lane colour follows `kind`: agent lanes by position, human amber, terminal
   green, parking red (the colours of the old portal's lane filter).
-- **Detail drawer** (right, opened by click or `enter`): title, flags,
-  lane, assignee, tags, goal, context, DoD / plan / after-done with state and
-  proof, notes newest last, markdown body, outcome, review, links
-  (blocked-by, follows, parent, children), commits, actions (claim, move,
-  reject, archive, file away, restore, delete).
+- **Detail drawer** (right, opened by click or `enter`). From the top: a bar
+  (copy id, lane badge, previous and next ticket of the lane, wide, close),
+  the title, the decision box, the tabs, and a fixed foot.
+  - **Decision box.** A sign-off shows the review verdict, **Accept** and
+    **Give back**. A ticket with an open question, in any lane, shows the
+    question, an answer field, a lane choice and one button. Long text scrolls
+    inside the box, so the buttons are in view without scrolling at 1440x900
+    and 390x844. Below it: a blocked ticket's reason and the agent at work on
+    it. Both decisions are offered only where the ticket takes a move.
+  - **Tabs** Overview, Review, Notes (with their number) and Links (with their
+    number), chosen with the arrow keys, Home and End. The panel opens on
+    Review for a ticket in sign-off, else on Overview, once per opened ticket;
+    a live update never switches it. All tabs stay mounted, so drafts and
+    warnings survive a change; a tab with unsaved or refused text says so.
+    - Overview: goal, plan, done when, context, body, after done, waiting on,
+      question, assignee, claim, milestones, epics, tags, tier, mode, creator,
+      changed by, dates, full id.
+    - Review: outcome, review, gaps, lane fields, last model (`executed_by`),
+      commits.
+    - Notes: oldest folded away, newest last, and the box for a new one.
+    - Links: blocked by (pull requests and unknown entries too), follows and
+      every link group.
+  - **Checklists** are boxes: a press steps todo, doing, done, todo. A second
+    button sets superseded (and takes it back). The proof stays a field.
+  - **Foot.** **Move** (off, with the reason, where the ticket is not on the
+    board on screen) and a **...** menu: Raise follow-up, Restore, File away,
+    Archive, Reject, Delete, each only where the place takes it.
+  - **Dialogs** for Give back (lane and note), Reject (reason) and Delete (type
+    the handle). Text typed for Give back, Reject or an answer is kept when the
+    dialog or the panel is closed, listed as unsaved text at the top, and can
+    be discarded there. Each write names the lane shown when the person acted:
+    a ticket another session moved meanwhile is refused and not moved.
+  - **Answer** is one write: `POST tickets/{id}/move {to, from, note}`, the
+    note ending `Question was: <question on one line>`. `in-progress` is
+    preselected where the board has it, else no lane and the button is off.
+    Where the ticket stays in its lane the note goes to `POST notes`. After it
+    landed the page empties `question`, unless it reads differently by then.
+  - **Give back** is the same move with the note alone; earlier lanes that
+    park nothing are offered, `in-progress` preselected.
 - **Epics view**: the old portal's two columns (epics with progress, tickets in
   none), filters unchanged.
 - **Roadmap view**: the TUI `L` milestone bubbles.
@@ -297,9 +331,10 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `e` | edit fields in the drawer |
 | `m` | move the picked cards, else the open ticket, else the current card |
 | `f` | force a refused move, after confirming; in the refusal dialog only |
-| `x` | archive; `R` reject with a reason (restore brings either back) |
-| `X` | delete, after typing the handle back |
-| `a` | accept (on a ticket awaiting sign-off) |
+| `x` | archive (restore brings it back) |
+| `R` | in an open ticket: reject with a reason, in a dialog |
+| `X` | in an open ticket: delete, after typing the handle back in a dialog |
+| `a` | in an open ticket: accept (on a ticket awaiting sign-off) |
 | `b` | on the board: next board; in an open ticket: its first blocker |
 | `l` | linked tickets |
 | `y` | copy the full id |

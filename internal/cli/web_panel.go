@@ -9,6 +9,7 @@ import (
 	"github.com/BeMuCa/jaira/core/session"
 	"github.com/BeMuCa/jaira/core/ticket"
 	"github.com/BeMuCa/jaira/core/validate"
+	"github.com/BeMuCa/jaira/core/web"
 )
 
 // panel is what the page's detail panel shows beyond 'jaira show --json': the
@@ -69,7 +70,13 @@ func (w *webSource) panel(t *ticket.Ticket, set *lane.Set, ix *link.Index) map[s
 	terminal := known && l.Terminal
 	// live: held by a claim that has not run out, whoever holds it.
 	_, live := session.ClaimActive(t, "")
+	// The lanes of the ticket's own board, for Give back and Answer.
+	lanes := []web.Lane{}
+	for _, ln := range set.Lanes {
+		lanes = append(lanes, webLane(ln))
+	}
 	return map[string]any{
+		"lanes":        lanes,
 		"accept_to":    acceptTo,
 		"terminal":     terminal,
 		"unknown_lane": !known && t.Status != "",

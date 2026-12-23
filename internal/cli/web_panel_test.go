@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -243,5 +244,46 @@ func TestWebPanelKeepsTypedProse(t *testing.T) {
 		if n := strings.Count(shown, w); n != 1 {
 			t.Errorf("%q shown %d times in %q", w, n, shown)
 		}
+	}
+}
+
+// Give back and Answer name a lane of the ticket's own board, which may not be
+// the board on screen: the panel lists that board's lanes, in board order, and
+// still answers for a ticket in a lane its board does not have.
+func TestWebPanelListsTheLanesOfTheTicketsBoard(t *testing.T) {
+	b := newWriteBoard(t)
+	two := filepath.Join(b.dir, ".jaira", "boards", "two", "lanes")
+	if err := os.CopyFS(two, os.DirFS(filepath.Join(b.dir, ".jaira", "lanes"))); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Remove(filepath.Join(two, "brainstorm.md")); err != nil {
+		t.Fatal(err)
+	}
+	id := b.create("On the second board")
+	ids := func() []string {
+		var d struct {
+			Panel struct {
+				Lanes []web.Lane `json:"lanes"`
+			} `json:"panel"`
+		}
+		webGet(t, b.h, b.base+"/"+id, &d)
+		var out []string
+		for _, l := range d.Panel.Lanes {
+			out = append(out, l.ID)
+		}
+		return out
+	}
+	all := ids()
+	if !slices.Contains(all, "brainstorm") || all[0] != "backlog" {
+		t.Fatalf("today's board: lanes = %v", all)
+	}
+	editTicketFile(t, webSrc(t, b.dir), id, "todo", "board: two\n", "")
+	want := slices.DeleteFunc(slices.Clone(all), func(l string) bool { return l == "brainstorm" })
+	if got := ids(); !slices.Equal(got, want) {
+		t.Errorf("board two: lanes = %v; want %v", got, want)
+	}
+	editTicketFile(t, webSrc(t, b.dir), id, "elsewhere", "", "")
+	if got := ids(); !slices.Equal(got, want) {
+		t.Errorf("unknown lane: lanes = %v; want %v", got, want)
 	}
 }

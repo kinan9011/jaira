@@ -1,0 +1,98 @@
+<script lang="ts">
+  // Give back, Reject and Delete ask in a dialog. Text typed for Give back or
+  // Reject is a draft: Escape and Cancel keep it.
+  import type { FullTicket } from '@/entities/ticket';
+  import { closeBeside } from '@/shared/lib/beside';
+  import { GIVE_BACK, giveBack, REJECT, reject, remove } from '../model/actions.svelte';
+  import { giveBackLanes, startLane } from '../model/panel';
+  import { busyOf, draftOf, drafts, refusalOf } from '../model/store.svelte';
+  import { autogrow } from './autogrow';
+
+  let { repo, ticket, kind, from, onclose, ongone }: {
+    repo: string;
+    ticket: FullTicket;
+    kind: 'give-back' | 'reject' | 'delete';
+    // The lane shown when the dialog opened: what the write names.
+    from: string;
+    onclose: () => void;
+    ongone: () => void;
+  } = $props();
+
+  let dlg = $state<HTMLDialogElement>();
+  $effect(() => dlg?.showModal());
+
+  const id = $derived(ticket.id);
+  const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
+  let chosen = $state<string | null>(null);
+  const to = $derived(chosen ?? startLane(lanes));
+  const draft = $derived(kind === 'delete' ? undefined : draftOf(repo, id, kind === 'reject' ? REJECT : GIVE_BACK));
+  const text = $derived(draft?.text ?? '');
+  const busy = $derived(draft?.status === 'saving' || (kind === 'delete' && busyOf(repo, id, 'delete')));
+  let handle = $state('');
+
+  const TITLES = { 'give-back': 'Give back', reject: 'Reject', delete: 'Delete' };
+  const type = (v: string) => drafts.type(repo, id, { kind: 'new', name: kind }, v, '');
+  const ready = $derived(
+    kind === 'delete' ? handle.trim().toUpperCase() === ticket.handle.toUpperCase() : !!text.trim() && (kind === 'reject' || !!to),
+  );
+
+  async function go() {
+    if (!ready || busy) return;
+    const at = repo;
+    const of = id;
+    if (kind === 'delete') {
+      const { ok, gone } = await remove(at, of, from, handle);
+      if (!ok) return;
+      dlg?.close();
+      if (gone) ongone();
+    } else if (await (kind === 'reject' ? reject(at, of, from) : giveBack(at, of, to, from))) dlg?.close();
+  }
+  function onkeydown(e: KeyboardEvent) {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    if (kind === 'give-back' && !e.ctrlKey && !e.metaKey) return; // Enter is a new line there
+    e.preventDefault();
+    void go();
+  }
+  const error = $derived(kind === 'delete' ? refusalOf(repo, id, 'delete') : draft?.status === 'failed' ? draft.error : '');
+</script>
+
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<dialog class="modal" use:closeBeside bind:this={dlg} {onclose} aria-label="{TITLES[kind]} {ticket.handle}">
+  <h2>{TITLES[kind]} {ticket.handle}</h2>
+  {#if kind === 'give-back'}
+    <label>Move to
+      <select class="field" value={to} disabled={busy} onchange={(e) => (chosen = e.currentTarget.value)}>
+        {#if !to}<option value="">choose a lane</option>{/if}
+        {#each lanes as l}<option value={l.id}>{l.name}</option>{/each}
+      </select>
+    </label>
+    <label>What is still open
+      <textarea class="field" rows="3" value={text} disabled={busy} use:autogrow={text} oninput={(e) => type(e.currentTarget.value)} {onkeydown}></textarea>
+    </label>
+  {:else if kind === 'reject'}
+    <label>Reason to reject
+      <input class="field" value={text} disabled={busy} placeholder="one line: why nobody will do this" oninput={(e) => type(e.currentTarget.value)} {onkeydown} />
+    </label>
+  {:else}
+    <p>This removes the ticket for good.</p>
+    <label>Type {ticket.handle} to delete
+      <input class="field" bind:value={handle} disabled={busy} {onkeydown} />
+    </label>
+  {/if}
+  {#if error}<p class="err" role="alert">{error}</p>{/if}
+  <div class="row">
+    <button class="btn ghost" onclick={() => dlg?.close()}>Cancel</button>
+    <button class="btn {kind === 'give-back' ? 'primary' : 'bad'}" disabled={!ready || busy} onclick={go}>
+      {kind === 'delete' ? 'Delete for good' : TITLES[kind]}
+    </button>
+  </div>
+</dialog>
+
+<style>
+  dialog { width: min(28rem, calc(100vw - 2rem)); overflow-wrap: anywhere; }
+  label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.6rem; font-weight: 500; }
+  textarea { resize: none; }
+  p { margin: 0 0 0.6rem; }
+  .err { color: var(--err-t); }
+  .row { display: flex; justify-content: flex-end; gap: 8px; }
+</style>

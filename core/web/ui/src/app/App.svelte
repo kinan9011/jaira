@@ -4,6 +4,7 @@
   import { BellButton, notify, toggle as toggleNotify, watch as watchNotify } from '@/features/notify';
   import { NotesPage, release, UpdatePill, watchRelease } from '@/features/release-notes';
   import { BoardPage } from '@/pages/board';
+  import { MoveHost } from '@/features/move-ticket';
   import { RoadmapPage, withMilestone } from '@/pages/roadmap';
   import { SettingsPage } from '@/pages/settings';
   import { Sidebar } from '@/widgets/sidebar';
@@ -11,7 +12,7 @@
   import { PanelSlot } from '@/widgets/panel-slot';
   import { TicketPanel } from '@/widgets/ticket-panel';
   import { SessionsStrip } from '@/widgets/sessions-strip';
-  import { isOpen, loadPanel, panel } from '@/entities/ticket';
+  import { isOpen, loadPanel, panel, placeOf } from '@/entities/ticket';
   import { columns, cursor, needsMe } from '@/entities/board';
   import { epicForm } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
@@ -90,6 +91,15 @@
     untrack(() => void loadPanel(broken ? '' : repo, id));
   });
   const panelError = $derived(repoInfo?.error || panel.error);
+  // The panel's badge: the open ticket's lane, named and tinted by its kind.
+  const panelLane = $derived.by(() => {
+    const t = panel.ticket;
+    if (!t) return { name: '', tint: '' as const };
+    if (placeOf(t) === 'logbook') return { name: 'archive', tint: '' as const };
+    const l = t.panel.lanes.find((l) => l.id === t.status);
+    const tint = l?.kind === 'human' ? 'orange' : l?.kind === 'terminal' ? 'green' : l?.kind === 'parking' ? 'red' : l ? 'blue' : '';
+    return { name: l?.name ?? t.status, tint: tint as '' | 'blue' | 'orange' | 'green' | 'red' };
+  });
   const parking = $derived(lanes.find((l) => l.id === panel.ticket?.status)?.kind === 'parking');
   // What the board shows besides the filter's answer: needs-me.
   const show = $derived({ needsMe: route.me });
@@ -237,8 +247,6 @@
             <BoardPage
               data={live.data}
               repo={live.repo}
-              hold={(on) => (on ? pause() : resume())}
-              {refresh}
               {show}
               filter={route.q}
               onaction={act}
@@ -283,6 +291,9 @@
     <PanelSlot
       id={route.ticket}
       ticket={panel.ticket ?? ticket}
+      lane={panelLane.name}
+      tint={panelLane.tint}
+      onstep={step}
       width={layout.panelW}
       narrow={layout.narrow}
       wide={route.wide}
@@ -302,10 +313,16 @@
         onclose={() => go({ ticket: '', wide: false })}
         onopen={(id) => go({ ticket: id })}
         onstep={step}
+        sessions={live.data?.sessions ?? []}
+        staleAfterMs={live.data?.stale_after_ms ?? 0}
       />
     </PanelSlot>
   {/if}
 </div>
+
+{#if live.data && !repoInfo?.error}
+  <MoveHost data={live.data} repo={live.repo} hold={(on) => (on ? pause() : resume())} {refresh} />
+{/if}
 
 {#if picker && live.data}
   <TickPicker

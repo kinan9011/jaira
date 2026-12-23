@@ -31,3 +31,22 @@ test('each place says so and offers only what the API takes there', () => {
   assert.match(readOnly(places.ref), /jaira pull ABC123/);
   assert.match(readOnly(places.behind), /jaira pull ABC123/);
 });
+
+test('Accept, Give back and the answer field stand only where a move is taken', async () => {
+  const { asks, signsOff } = await import('./places.ts');
+  const table = (await import('./places.json', { with: { type: 'json' } })).default as Record<string, string[]>;
+  const places: Record<string, object> = {
+    board: {}, ref: { 'on-ref-only': true }, behind: { 'behind-ref': true }, logbook: { filed_away: '/x/logbook/a/b.md' },
+    archive: { filed_away: '/x/archive/b.md' }, 'unknown-lane': { panel: { unknown_lane: true } },
+  };
+  assert.deepEqual(Object.keys(places), Object.keys(table));
+  for (const [where, over] of Object.entries(places)) {
+    const panel = { unknown_lane: false, accept_to: 'done', ...(over as { panel?: object }).panel };
+    const signoff = { ...on, question: 'q', ...over, panel: { ...panel, waiting: 'sign-off' } };
+    const asked = { ...on, question: 'q', ...over, panel: { ...panel, waiting: 'answer' } };
+    assert.equal(signsOff(signoff), table[where].includes('move'), `${where}: sign-off`);
+    assert.equal(asks(asked), table[where].includes('move'), `${where}: answer`);
+    assert.equal(asks(signoff), false, `${where}: a sign-off asks no answer`);
+    assert.equal(asks({ ...asked, question: ' ' }), false, `${where}: no question`);
+  }
+});
