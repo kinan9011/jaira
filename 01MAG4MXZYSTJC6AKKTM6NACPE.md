@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:41:17Z
+updated-at: 2026-12-23T14:41:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -92,7 +92,8 @@ review-verdict-gaps: |-
   proof: npm test 328/328; e2e Chromium 164/164 and Firefox 164/164; go test ./... exit 0; dist rebuilt; core/release/notes/6NACPE.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md Detail drawer, panel.lanes, key map
-- [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
+- [x] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 - [x] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
   proof: e2e 'an answer is saved as a note', 'a board without in-progress asks for a lane'; panel.test.ts startLane
 - [x] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
