@@ -4,3 +4,5 @@ export type {
 export {
   connectMilestone, createMilestone, editMilestone, fetchConnectable, fetchRoadmap, nextColour, unplaceMilestone,
 } from './api/roadmap';
+export { default as MilestoneBox } from './ui/MilestoneBox.svelte';
+export { default as MilestoneMeter } from './ui/MilestoneMeter.svelte';

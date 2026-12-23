@@ -42,30 +42,27 @@
 <form onsubmit={submit}>
   <h2>{mode === 'create' ? 'New milestone' : 'Edit milestone'}</h2>
   {#if mode === 'create' && where}<p class="hint">Goes {where}.</p>{/if}
-  <label>Name <input bind:value={name} required placeholder="q4" autocomplete="off" /></label>
-  <label>Goal <input bind:value={goal} placeholder="what this round of work is for" autocomplete="off" /></label>
+  <label>Name <input class="field" bind:value={name} required placeholder="q4" autocomplete="off" /></label>
+  <label>Goal <input class="field" bind:value={goal} placeholder="what this round of work is for" autocomplete="off" /></label>
   {#if mode === 'edit' && placed}
     <label>
-      After <input bind:value={after} placeholder="none: a swimlane of its own" autocomplete="off" />
+      After <input class="field" bind:value={after} placeholder="none: a swimlane of its own" autocomplete="off" />
       <span class="hint">Milestone names, comma separated.</span>
     </label>
   {/if}
   {#if error}<p class="error" role="alert">{error}</p>{/if}
   <div class="actions">
-    <button type="submit" class="primary" disabled={busy}>{mode === 'create' ? 'Create' : 'Save'}</button>
-    <button type="button" onclick={oncancel}>Cancel</button>
+    <button type="submit" class="btn primary" disabled={busy}>{mode === 'create' ? 'Create' : 'Save'}</button>
+    <button class="btn" type="button" onclick={oncancel}>Cancel</button>
   </div>
 </form>
 
 <style>
-  form { display: grid; gap: 0.6rem; }
+  form { display: grid; gap: 10px; }
   h2 { margin: 0; }
-  label { display: grid; gap: 0.2rem; font-size: 0.85rem; color: var(--muted); }
-  input { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.4rem 0.5rem; }
-  .hint { margin: 0; font-size: 0.8rem; color: var(--muted); }
-  .error { margin: 0; color: var(--error); overflow-wrap: anywhere; }
-  .actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
-  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.9rem; cursor: pointer; }
-  button.primary { border-color: var(--accent); color: var(--accent); }
-  button:disabled { opacity: 0.6; cursor: default; }
+  label { display: grid; gap: 4px; font-size: 12px; color: var(--text2); }
+  input { font-size: 14px; }
+  .hint { margin: 0; font-size: 12px; color: var(--text2); }
+  .error { margin: 0; color: var(--err-t); overflow-wrap: anywhere; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; }
 </style>
