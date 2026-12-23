@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T22:37:04Z
+updated-at: 2026-12-23T22:37:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
@@ -39,8 +39,8 @@ review-summary: |-
   core/web/ui/e2e/move.e2e.ts, 'a toast stays while hovered and goes after': remove the unproven comment and the :hover watcher
   core/web/ui/e2e/move.e2e.ts: one helper for the pointer loop that stands twice
   core/web/hub.go look(): record nothing if e.handle != hd, a late answer of a replaced handle lands on the new one (edge)
-round: 13
-back-from: testing
+round: 14
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Optimize of 543f88db..a9a2bf23: nothing removed. Left: ':hover' beside the pointer flag in Toast.svelte (removing it changes how a tapped toast behaves on a phone); the pointer-on-toast loop that stands twice in move.e2e.ts (one copy is frozen for 29XD4Y, fold both once that has landed); hub.go and hub_test.go (frozen, nothing superfluous seen). The gaps of the earlier review at 543f88db are in this field in commit a9a2bf23."
