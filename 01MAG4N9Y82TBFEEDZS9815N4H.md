@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:14:02Z
+updated-at: 2026-12-23T14:24:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-23T14:06:06Z
 
 ## Definition of Done
 
-- [ ] Segmented controls, plus switches for ring, empty lanes and notifications
+- [x] Segmented controls, plus switches for ring, empty lanes and notifications
+  proof: e2e 'up to four values are a segmented control...' and 'the ring and empty-lane switches...'; SettingsPage.svelte, shared/ui/Choice.svelte
 - [ ] Compact or detailed cards, remembered by the browser
 - [ ] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
 - [ ] The Default board section and lane edit, new, publish, refresh and adopt are still there
