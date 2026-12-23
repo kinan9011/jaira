@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:59:15.001Z
+updated-at: 2026-12-23T09:59:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3795700
 claimed-at: 2026-12-23T09:34:30Z
@@ -149,3 +149,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 09:56 · Kinan** — in-progress round 5: merged origin/feat/web-board 408e9453 (6F39PB). Popover.svelte = umbrella's file (align prop) plus our teardown onclose; 6F39PB's own user only sets open=false there. Header and spec header text ours, COMMANDS.md row theirs. Hidden break the auto-merge left: BoardPage's empty-board Create epic still called onaction('new'), which the umbrella removed; it would have set the Filters menu to 'new'. Now an onnew prop opens the Create epic dialog; e2e presses it. The empty/broken-repo e2e test now makes its own ticket (failed when run alone). After those two test edits only that test was rerun; full 177/177 was on the same sources. Not run: Firefox, new screenshots.
 - **2026-12-23 09:57 · Kinan** — critique round 5: nothing left. Read only the hand-made part of merge de84086e (git show --remerge-diff) against the brief for round 5. One Popover.svelte with the align prop and our teardown onclose; all four owners (Filters on Board and on Epics, Agents, Warnings) only reset a flag there. BoardPage's onnew prop is the right place: act() handles filter actions, and the header uses the same newEpic. No conflict marker, no TickPicker / epicForm / SessionsStrip left, no 'logbook --all' hint in the UI. One e2e test of our side is gone on purpose: it drove the old inline epic form, 6F39PB's dialog test replaces it. npm test 369 pass; e2e and Go not rerun here, dist not rebuilt or compared.
 - **2026-12-23 09:59 · Kinan** — optimize round 5: only a release note line went, no source or dist change since de84086e, so the 177/177 Chromium e2e of round 5 still speaks for the page. npm test 369/369, go test core/release core/web core/filter ok. e2e, Firefox and the full Go suite not run here; the testing lane owes them on this head.
+- **2026-12-23 09:59 · Kinan** — dispatcher: head for this testing round is e362f487. Owed on it: full e2e on Chromium and full e2e on Firefox (teamlead's order), go test ./..., npm test, dist equal to a fresh build, and a bug hunt.
