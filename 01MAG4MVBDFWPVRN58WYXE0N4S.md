@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:35Z
+updated-at: 2026-12-23T08:12:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -67,7 +67,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: card.test.ts 'two tags and one milestone...', 'odd text...', 'one tick per item...'; browser check: 14 lanes with panel open clipped [] for +197, 200 cards, ticket with no title/goal, 300-char word, emoji name, 60 ticks, markup as text
 - [x] A drop lands wherever the pointer is in a lane's column, also low on a short or empty lane while the board is scrolled down, and on the flow map; an unknown lane takes none on either (e2e)
   proof: core/web/ui/e2e/move.e2e.ts 'a drop low on a short or thin lane...', flow map drop, 'text, a file ... unknown lane is no target'
-- [ ] Without a mouse, with reduced motion and in forced colours: flow map buttons have a name with the ticket count, the current card is never under the sticky header, ring and marks stand still and stay visible
+- [x] Without a mouse, with reduced motion and in forced colours: flow map buttons have a name with the ticket count, the current card is never under the sticky header, ring and marks stand still and stay visible
+  proof: Flow.svelte aria-label with count; core/web/ui/e2e/move.e2e.ts 'a drop low ... no card hides under its header'; forced-colors + reduced-motion screenshot: marks and ticks visible, ring animation none
 - [ ] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
 - [ ] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
 
