@@ -3653,7 +3653,8 @@ test('every roadmap box holds its size and names its milestone, whatever its tex
   for (const x of placed) {
     const box = graph.getByRole('button', { name: `${x.label}, ${x.done} of ${x.total} tickets done`, exact: true });
     const { width, height } = await boxOf(box);
-    assert.deepEqual([width, height], [208, 110], x.label);
+    // Firefox reports 110.00003 for a 110px box.
+    assert.deepEqual([Math.round(width), Math.round(height)], [208, 110], x.label);
   }
   assert.equal(await graph.locator('b, img').count(), 0, 'markup was read as markup');
   assert.match(await graph.getByRole('button', { name: /^twin-01AAAA,/ }).innerText(), /⚠ twin-01AAAA/);
