@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T23:44:51Z
+updated-at: 2026-12-23T23:45:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1852080
 claimed-at: 2026-12-23T22:44:28Z
@@ -75,7 +75,7 @@ review-verdict-gaps: |-
 - [x] E and B open Epics and Board and are listed under ?
   proof: shared/lib/keys.ts rows E and B; keys.test.ts 'E and B go to Epics and Board'; e2e 'E and B open Epics and Board, and ? lists them'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: testing at 543f88db: npm test 401/401; fresh build equals dist; go vet and go test -race ./... exit 0; e2e chromium 238/239 and firefox 238/239, each failure 3/3 green alone; core/release/notes/ZQGNKV.md
+  proof: testing at 812bc071: npm test 401/401; vite build byte-equal to committed dist; go vet and go test -race ./... rc=0; e2e chromium 240/240 and firefox 240/240 rc=0; core/release/notes/ZQGNKV.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md 'moves' bullet: Accept, Answer, Give back toast; Search, Toast, File away, key map E and B
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
