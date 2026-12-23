@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N5NGW6JA5X4J8VAE8R5G
 title: "Web board redesign: roadmap drawn left to right with goals"
-status: todo
+status: pre-process
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:46:45Z
+updated-at: 2026-12-23T00:46:51.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
