@@ -19,23 +19,43 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:01:43.001Z
+updated-at: 2026-12-23T00:18:31.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-1546410
-claimed-at: 2026-12-22T23:00:27Z
-outcome-what: "Hub test asserts jaira share too; release note for the changed jaira epic hint"
-outcome-why: DoD 3 proof and a shipped message changed
-outcome-resolves: "Both critique round 3 findings"
-review-summary: |-
-  internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with git remote add, but definition-of-done item 3 asks for a Go test that the message names jaira share, and its recorded proof says this test asserts it. Assert both strings
-  core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
-round: 4
-back-from: critique
+claimed-by: DZQ75T-3087235
+claimed-at: 2026-12-23T00:13:03Z
+outcome-what: "New epic form: Cancel disabled while a create is under way; held-answer e2e case asserts it; dist rebuilt"
+outcome-why: "Review fix-now: a late answer deleted text typed into a reopened form"
+outcome-resolves: "The review's fix-now edge"
+review-summary: "The web board no longer creates plain tickets. The header button and the key n now open the New epic form on the Epics view; the + on each lane, the title box and the whole create-ticket feature are deleted, and so is the server code only they used (delete with a version, the default-lane flag). The server itself refuses a new ticket that follows no other ticket (400, no file written), so an old open page cannot make one either; Raise follow-up still works. Creating an epic without a git remote now answers 400 and names git remote add, then jaira share; the jaira epic command says the same. The teamlead role lists epics at the start, and for an epic with no tickets it proposes a list and creates the tickets only after a yes. README, command docs, spec and release notes match."
+round: 5
+back-from: review
 back-by: lane
 back-count: 1
-review-gaps: "No edits made: the session working this lane was told not to change source files. Two one-line leftovers remain, neither changes behaviour: internal/cli/web_board.go:140 wl is used once since Lane.Default went, inline webLane(l); internal/cli/web_late_test.go:327 the 'Plain' case now also follows Source and repeats the follow-up case, drop one case and lower the expected ticket count from 3 to 2. Left on purpose: the 'jaira share' hint in web_source.go:362 beside epics.go:67 (exit-code error and HTTP error differ); the check parameter of ticket.Store.Delete, nil in production, used by offboard_race_test.go. No unused exports, e2e helpers or CSS found from the deleted form."
-test-verdict: "fail: no-remote hint names only jaira share, which adds no remote"
-hunt-verdict: "fail: bughunt done at 79af4c4a, 2 change (form flag, share hint), 1 pre-existing note for the person"
+review-gaps: |-
+  note: edge: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
+  note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte:68 - an active filter on the Epics page hides an epic without tickets, so one just created does not show up until the filter is cleared; there before this change
+  note: elsewhere: internal/cli/people.go:159 - without a remote it still says 'jaira share' sets one up, which it does not; there before this change
+test-verdict: "pass: go test -race ./... rc=0 at 79af4c4a, then internal/cli rc=0 after the fixes; npm test 318; e2e 143/144, the one Settings test flaky (3/3 alone, epic test passes); scratch board: create without follows 400 and no file, no-remote message, two parallel epic creates 200+409. DoD 6 left for a person"
+hunt-verdict: "pass: bughunt done at eafaa3a8, 1 change non-blocker and pre-existing notes for the person"
+review-verdict: "accept: definition-of-done items 1 to 5 hold, no blocker. At eafaa3a8 go test ./core/... ./internal/... passes, npm test 318/318, e2e 144/144, a fresh vite build equals the committed dist. One small fix-now edge goes back first; item 6 is the person's"
+review-round: 4
+review-check: |-
+  Needs docker, no Go. Everything happens in a throwaway folder, your real boards are not touched.
+  1. Build: mkdir -p ~/pkkcqj-check/home && docker run --rm -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/pkkcqj-check/home -e GOFLAGS=-buildvcs=false -w /home/rukawa/orca/workspaces/jaira/pkkcqj golang:1.27 go build -o /home/rukawa/pkkcqj-check/jaira ./cmd/jaira
+  2. Open a new terminal and make a test board: export HOME=/home/rukawa/pkkcqj-check/home; cd ~/..; git config --global user.name check; git config --global user.email check@example.invalid; git init -q --bare remote.git; git init -q repo; cd repo; git commit -q --allow-empty -m init; ../jaira init
+  3. Start it: ../jaira web --port 4799 --no-open   then open http://127.0.0.1:4799/ in the browser.
+  4. seen by a person, header: the button top right says "New epic". There is no "New ticket" anywhere.
+  5. seen by a person, lanes: no lane has a + button.
+  6. seen by a person, Epics view: click an empty spot of the board, press n. The Epics view opens with the New epic form, the cursor is in Name.
+  7. Type pay-later, press Create. A red message names "git remote add origin <url>" and "jaira share". Your text is still there.
+  8. Stop the server with Ctrl-C and run: git remote add origin ../remote.git; git push -q origin HEAD; ../jaira web --port 4799 --no-open
+  9. Reload the page, click "New epic" in the header, type pay-later, press Create. The form closes and the epic pay-later is in the list on the right.
+  10. Stop with Ctrl-C, close that terminal. Clean up in another one: chmod -R u+w ~/pkkcqj-check; rm -rf ~/pkkcqj-check
+review-verdict-gaps: |-
+  note: edge: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
+  note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte:68 - an active filter on the Epics page hides an epic without tickets, so one just created does not show up until the filter is cleared; there before this change
+  note: elsewhere: internal/cli/people.go:159 - without a remote it still says 'jaira share' sets one up, which it does not; there before this change
+stop-after-fix: "true"
 ---
 
 # Web board: people create epics, the teamlead creates the tickets
@@ -88,3 +108,13 @@ core/web/ui/e2e/move.e2e.ts:1169 the comment still names the title box. Drop it
 internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with git remote add, but definition-of-done item 3 asks for a Go test that the message names jaira share, and its recorded proof says this test asserts it. Assert both strings
 core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
 Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a remote up; same wrong hint, older than this ticket and outside it.
+- **2026-12-23 00:02 · Kinan** — critique round 4: both round 3 findings are addressed in eafaa3a8; nothing new
+- **2026-12-23 00:03 · Kinan** — bughunt: change: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - class: the answer to a create clears and closes the form whatever was typed since; the gone check covers a form that was left, not the same form reused; example: Create "first" while the push is slow, Cancel, "New epic", type "second typed": when the answer comes the form closes and the text is gone for good. Not a blocker: only unsaved form text is lost, the first epic is written. Marked change because line 23 is from this ticket; the same steps on the "+ New epic" button did this before the ticket too, by reading the old code. ran: playwright with POST /epics held: form open before 1, after 0, reopened Name field ""
+- **2026-12-23 00:03 · Kinan** — bughunt: pre-existing: internal/cli/people.go:159 - class: the no-remote refusal names jaira share as what sets a remote up, the wording this round fixed in epics.go:67 and web_source.go:362; I missed this place in round one; example: jaira people rename in a repository without a remote says "jaira share sets one up", but share adds no remote. blame: 996c3e73 (DVPAPE, before the ticket). ran: jaira people rename x y (exit 3, that text)
+- **2026-12-23 00:03 · Kinan** — hunt report: round 2, 2 findings, 1 of them change, none a blocker, both as notes on PKKCQJ; the two change findings of round 1 are fixed as described there | read as a diff since 79af4c4a: CreateEpicForm, epics.go, web_source.go, web_hub_test.go, move.e2e.ts, the release note; new to the list and read whole: internal/cli/epics.go only in its error mapping and ls, not all of it; dist not read | ran: TestWebHubPicksUp, TestEpic, TestPeople (ok), the epic e2e test (ok), a fresh vite build equals the committed dist, git remote add then jaira epic create (exit 0). Not run: the rest of the e2e suite, the full Go suite, go test -race
+- **2026-12-23 00:03 · Kinan** — hunt report, correction to round 2: internal/cli/epics.go has since been read whole, no further finding
+- **2026-12-23 00:03 · Kinan** — bughunt: done at eafaa3a8 - 2 findings (1 change, 1 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: README.md core/edit/edit_test.go core/edit/file.go core/release/notes/4BJWPB.md core/release/notes/PKKCQJ.md core/release/notes/T6WC9A.md core/release/notes/YWGZM3.md core/role/builtin/jaira-teamlead/SKILL.md core/shipped/shipped.sha256 core/web/ui/dist/assets/index-BJGkymMn.css core/web/ui/dist/assets/index-CAX9cw87.js core/web/ui/dist/assets/index-Cvw6YtCX.js core/web/ui/dist/assets/index-DyeTs4zD.css core/web/ui/dist/assets/index-O02E235H.js core/web/ui/dist/assets/index-yuwEPJIw.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/entities/board/model/columns.test.ts core/web/ui/src/entities/board/model/columns.ts core/web/ui/src/entities/board/model/types.ts core/web/ui/src/features/create-epic/index.ts core/web/ui/src/features/create-epic/model/form.svelte.ts core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte core/web/ui/src/features/create-ticket/index.ts core/web/ui/src/features/create-ticket/model/draft.random.test.ts core/web/ui/src/features/create-ticket/model/draft.svelte.ts core/web/ui/src/features/create-ticket/model/draft.test.ts core/web/ui/src/features/create-ticket/model/draft.ts core/web/ui/src/features/create-ticket/ui/DraftForm.svelte core/web/ui/src/features/create-ticket/ui/TitleBox.svelte core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/shared/lib/keys.ts core/web/ui/src/widgets/board/ui/Board.svelte core/web/ui/src/widgets/header/ui/Header.svelte core/web/web.go core/web/write.go docs/COMMANDS.md docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/delete.go internal/cli/epics.go internal/cli/latecreate_test.go internal/cli/web_board.go internal/cli/web_hub_test.go internal/cli/web_late_test.go internal/cli/web_move_test.go internal/cli/web_search_test.go internal/cli/web_source.go internal/cli/web_write.go internal/cli/web_write_test.go internal/cli/web_written_test.go internal/tui/model.go
+- **2026-12-23 00:12 · Kinan** — review: done at eafaa3a8
+- **2026-12-23 00:12 · Kinan** — review: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
+- **2026-12-23 00:13 · Kinan** — lean round: fix is under 50 lines, no lock or parser, so I set stop-after-fix=true
+- **2026-12-23 00:16 · Kinan** — waiting: npm run e2e (background task bg1wbrgun) since 01:16; dist rebuilt, npm test 318/318

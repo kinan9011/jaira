@@ -1277,6 +1277,8 @@ test('a person creates an epic, not a ticket: n and the header open the form', a
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: 'New epic', exact: true }).click();
   await fill('slow-one');
+  // Cancel and reopen would reuse this form, and the late answer would clear it.
+  await until(() => page.getByRole('button', { name: 'Cancel', exact: true }).isDisabled(), 'Cancel is live during a create');
   await page.getByRole('button', { name: 'Board', exact: true }).click();
   await page.getByRole('button', { name: 'New epic', exact: true }).click();
   const answered = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/epics'));

@@ -47,7 +47,7 @@
     {#if error}<p class="error" role="alert">{error}</p>{/if}
     <div class="actions">
       <button class="btn primary" type="submit" disabled={busy}>Create</button>
-      <button class="btn" type="button" onclick={() => (epicForm.open = false)}>Cancel</button>
+      <button class="btn" type="button" disabled={busy} onclick={() => (epicForm.open = false)}>Cancel</button>
     </div>
   </form>
 {/if}
