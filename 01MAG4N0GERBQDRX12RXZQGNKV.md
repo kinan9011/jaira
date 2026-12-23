@@ -1,0 +1,56 @@
+---
+id: 01MAG4N0GERBQDRX12RXZQGNKV
+title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Ctrl K reaches any ticket or page, and a move says plainly what happened or what is missing."
+context: |-
+  Search finds tickets only and is empty until you type. A move that worked says nothing.
+  New: search also lists commands and recently touched tickets; the lane picker, the refusal dialog and the key list get the new look; a short message (toast) confirms a move.
+  Code: features/global-search, features/move-ticket/ui, widgets/key-map, shared/lib/keys.ts, app/App.svelte.
+  Read Main 225, 274-288, 808-820, 866 and board.css 245-259.
+  "Recently touched" comes from the board already loaded; the server's empty search stays empty.
+  Default taken when this was filed, Kinan has not confirmed it: the design's toast offers Undo, but the server has none: moving back is a new checked move and a delete is final. No Undo; only filing and archiving offer Restore.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: Search lists tickets and commands; arrows and Enter work; search errors are still shown
+tags:
+  - web
+blocked-by:
+  - 01MAG4MP2EZ5S90Y6XSY44VTZY
+  - 01MAG4MXZYSTJC6AKKTM6NACPE
+related: []
+commits: []
+created-at: 2026-12-23T00:26:07Z
+updated-at: 2026-12-23T00:26:07.001Z
+updated-by: Kinan
+---
+
+# Web board redesign: search with commands, clearer move dialogs, short confirmations
+
+## Definition of Done
+
+- [ ] Search lists tickets and commands; arrows and Enter work; search errors are still shown
+- [ ] Lane picker, refusal dialog and key list match the design; f still asks twice
+- [ ] A toast after a move is read out by screen readers and stays while hovered; it offers Restore only after filing or archiving
+- [ ] E and B open Epics and Board and are listed under ?
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
