@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:39:47.001Z
+updated-at: 2026-12-23T04:43:55Z
 updated-by: Kinan
-claimed-by: DZQ75T-3671228
-claimed-at: 2026-12-23T04:12:26Z
+claimed-by: DZQ75T-295194
+claimed-at: 2026-12-23T04:43:55Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]. Opening a milestone scrolls the side sheet into view; a wide and tall picture keeps its horizontal scrollbar in the window."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it. Review found the sheet out of view at phone width."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+]; meter rule (ratio.test.ts); sheet in view at 390px and scrollbar in view at 1280x800 (two new e2e tests); e2e 158/158 Chromium and Firefox, npm test and go test ./... ok; dist, spec and release note updated. Checked: concurrency (a reload between tap and scroll leaves no sheet, the scroll is skipped), error paths (write paths unchanged), unusual input (many unplaced milestones, 9 swimlanes and depth 6), permissions (no server change). Left for a person: branch and join, and phone width."
