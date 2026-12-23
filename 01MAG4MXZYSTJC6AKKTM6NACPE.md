@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:00Z
+updated-at: 2026-12-23T03:27:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -51,7 +51,8 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md Detail drawer, panel.lanes, key map
 - [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
-- [ ] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
+- [x] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
+  proof: e2e 'an answer is saved as a note', 'a board without in-progress asks for a lane'; panel.test.ts startLane
 - [ ] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] Accept, Give back and the answer field with its button are in view without scrolling at 1440x900 and 390x844, also with a 300-character title and a 60-line question or verdict (e2e)
