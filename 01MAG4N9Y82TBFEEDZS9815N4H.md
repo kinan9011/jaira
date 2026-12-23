@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:42:19Z
+updated-at: 2026-12-23T14:43:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -91,7 +91,7 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
 - [x] LaneEditor.svelte rows as the design: one .sheet, 48px rows with icon in the lane's colour, name, id, source, tier, drifted, description, then Edit, Publish, Refresh, up, down, switch; at 390px the controls go under the name. Lanes that are off follow under their own heading with Edit and a switch that is off. laneColour(id, lanes = board.lanes) takes the editor's lanes, so another board's colours stay. Take entities/lane/model/icon.ts and its index line byte for byte from origin/feat/zqgnkv, and the 'up' icon line from origin/feat/6nacpe, so the merges are clean
 - [x] LaneEditor.svelte behaviour: switch off opens the question that Remove opens today (Switch off / Keep), switch on is addLane; the answer of a write is shown under the row it is about, else on top; after a write the focus returns to the control pressed (busy disables it) or, when the row changed lists, to its switch. New lane, file form, shared, adopt, warnings, refusals in the new look with .btn, .badge, .field
-- [~] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
+- [x] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
 - [ ] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
 - [ ] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
 - [ ] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
