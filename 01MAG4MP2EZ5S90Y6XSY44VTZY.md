@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:26:40Z
+updated-at: 2026-12-23T01:31:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -112,7 +112,7 @@ back-count: 1
 - [x] e2e for the sidebar: search button opens the dialog, count follows a ticket into signoff, nested boards switch the board wide and in the rail, a synthetic beforeinstallprompt shows Install app and calls prompt(), a repo that cannot be opened shows the dot wide and in the rail. Update the selector { name: "Board", exact } near line 1282 to allow the count
 - [x] index.html theme-color and manifest.json colours from #0f0f0f to #1b1b1b
 - [x] npm run build, rebuild the binary, look at all pages in light and dark at 1440 and 390 plus the rail, compare with board.css and the baseline; check text contrast of --waiting, --error and button.ref on pages not redone
-- [ ] Spec: Sidebar paragraph and a short paragraph on tokens, font and "no outside request" in docs/superpowers/specs/2026-12-19-web-board-design.md. core/release/notes/44VTZY.md: new look, search in the sidebar, remote images are now links
+- [x] Spec: Sidebar paragraph and a short paragraph on tokens, font and "no outside request" in docs/superpowers/specs/2026-12-19-web-board-design.md. core/release/notes/44VTZY.md: new look, search in the sidebar, remote images are now links
 - [ ] npm test, third-party-notices --check, full e2e and go test ./... under their locks; commit code, dist and ticket file by path; push
 
 ## Progress
