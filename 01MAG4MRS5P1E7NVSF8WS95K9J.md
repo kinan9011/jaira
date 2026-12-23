@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:49:35Z
+updated-at: 2026-12-23T10:49:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-3795700
 claimed-at: 2026-12-23T09:34:30Z
@@ -155,3 +155,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 10:49 · Kinan** — testing: class: an e2e check compares boundingBox sizes as exact floats, so it goes red when something above moves by a fraction of a pixel; example: Firefox full run on e362f487 176/177, 'every roadmap box holds its size...' core/web/ui/e2e/move.e2e.ts:3656 actual [208,110.00003051757812] expected [208,110], fails 2/2 alone and passes 2/2 on origin/feat/web-board 408e9453; measured: the graph starts at y=123.15 here and 129.55 there (this ticket's shorter header), box is 110 in both, so no page defect; fix: in the test compare rounded sizes (Math.round width and height, at line 3655-3656); it is the only exact size compare on fractional values found beside line 769, which passes. Then rerun that test in Firefox and Chromium.
 - **2026-12-23 10:49 · Kinan** — testing: note: edge: at 390px with no live agent the header shows a bare '0' for the agents button (no dot, label hidden); example: empty scratch board, dark, 390px; fix if wanted: keep the dot or an icon in the narrow layout. For the person, not a blocker.
 - **2026-12-23 10:49 · Kinan** — dispatcher, stop after the third send-back from testing (back.count 3). Finding, verbatim: 'Firefox full run on e362f487 176/177, every roadmap box holds its size, move.e2e.ts:3656 actual [208,110.00003051757812] expected [208,110]; box is 110 in both builds, so no page defect; fix: compare rounded sizes.' Cause as I see it: neither a wrong definition of done nor an endless loop. Send-back 1 was a real defect (chip removal), 2 was my own move to take in 6F39PB with no testing finding, 3 is this rounding in a test. Options: 1. (recommended) one more in-progress round: round width and height in that test, rerun it in both browsers, then critique, optimize, testing, review. The board refuses a further send-back from testing, so a new finding there would come to you. 2. leave the test red in Firefox and go on to review.
+- **2026-12-23 10:49 · Kinan** — report: header, Filters menu, chips, agents menu, picked bar, page states built; 44VTZY, AE8R5G, JSB4P0, 6F39PB taken in | in-progress, waiting for the teamlead; context unknown | open: the one Firefox test above, review lane not run yet, DoD 9 for a person, bare '0' on the agents button at 390px with no agent
