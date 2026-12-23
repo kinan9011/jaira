@@ -28,10 +28,10 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:44:58Z
+updated-at: 2026-12-23T08:45:25Z
 updated-by: Kinan
-claimed-by: DZQ75T-1427758
-claimed-at: 2026-12-23T08:01:34Z
+claimed-by: DZQ75T-2558658
+claimed-at: 2026-12-23T08:45:25Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: no page key and no Escape acts while a modal dialog is open or while an answer is being sent."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; testing found that a disabled control dropped the focus to the page, so a key pressed during a write or after a refusal could accept, close or step the ticket behind the dialog."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. The key fault is covered by four e2e tests (each dialog and the answer box, held and refused) and one unit test. Checked: npm test 337, go test ./..., e2e 183/183 Chromium and Firefox. Four categories for this change: concurrency (keys during a held write) and error paths (refused write) tested; unusual input and permissions unchanged by it. Open: DoD 9, seen by a person."
