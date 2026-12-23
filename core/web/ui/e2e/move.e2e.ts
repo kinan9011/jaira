@@ -5,7 +5,7 @@
 import { after, before, beforeEach, test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
@@ -3057,6 +3057,40 @@ test('the warnings, to file and update badges open what they opened before', asy
   await page.keyboard.press('Escape');
   await page.getByRole('button', { name: /9\.0\.0/ }).click();
   await until(() => page.url().includes('/notes'), 'the update badge did not open the notes');
+});
+
+test('a popover whose button or data goes away stays closed when it comes back', async (t) => {
+  await home();
+  let gone = false;
+  await boardSays((b) => {
+    b.warnings = gone ? [] : ['ticket X is unreadable'];
+    b.to_file = gone ? 0 : 3;
+  });
+  await page.reload();
+  for (const [button, name] of [[/warnings$/, 'Warnings'], [/to file$/, 'To file']] as const) {
+    await page.getByRole('button', { name: button }).click();
+    const dlg = page.getByRole('dialog', { name });
+    await dlg.waitFor();
+    gone = true;
+    ticket(`${name} goes`); // the change makes the page read the board again
+    await dlg.waitFor({ state: 'detached' });
+    gone = false;
+    ticket(`${name} comes back`);
+    await page.getByRole('button', { name: button }).waitFor();
+    assert.equal(await page.getByRole('dialog').count(), 0, `${name} opened by itself`);
+  }
+  // Filters goes with the whole board, when the repository stops opening.
+  const { dir, show } = await freshRepo(t, 'gone-menu');
+  await show();
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  await menu().waitFor();
+  renameSync(join(dir, '.jaira'), join(dir, 'away'));
+  await page.evaluate(() => fetch('/api/repos'));
+  await menu().waitFor({ state: 'detached' });
+  renameSync(join(dir, 'away'), join(dir, '.jaira'));
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.getByRole('button', { name: /^Filters/ }).waitFor();
+  assert.equal(await page.getByRole('dialog').count(), 0, 'Filters opened by itself');
 });
 
 test('loading, a failed first read, no match, an empty board and a broken repository each have their screen', async (t) => {

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { addValue, conditions, KNOWN, setTerm, splitTerm } from './filterterm.ts';
+import { addValue, conditionId, conditions, KNOWN, setTerm, splitTerm } from './filterterm.ts';
 
 // The table Go's core/filter runs too, so page and server cannot drift.
 const table = JSON.parse(readFileSync(new URL('../../../../../filter/testdata/terms.json', import.meta.url), 'utf8'));
@@ -25,6 +25,8 @@ const added: [string, string, string, string, string][] = [
   ['an open quote behind a space after the colon', 'tag: "b c', 'tag', 'd', 'tag:d,"b c'],
   ['a key without a value', 'fix tag:', 'tag', 'a', 'fix tag:a'],
   ['a value ending in a colon may not take the next word', 'tag:a fix', 'tag', 'x:', 'tag:a,"x:" fix'],
+  ['a name with double quotes is written without them', 'fix', 'user', 'Sam "Bob" Doe', 'fix user:"Sam Bob Doe"'],
+  ['a single double quote may not open a quote', 'fix', 'tag', '5"', 'fix tag:5'],
 ];
 for (const [name, filter, key, value, want] of added)
   test(`add: ${name}`, () => assert.equal(addValue(filter, key, value), want));
@@ -51,3 +53,29 @@ const chips: [string, string, [string, string, string][]][] = [
 ];
 for (const [name, filter, want] of chips)
   test(`conditions: ${name}`, () => assert.deepEqual(conditions(filter).map((c) => [c.key, c.value, c.without]), want));
+
+test('a value with double quotes is found again in the filter it was ticked into', () => {
+  for (const value of ['Sam "Bob" Doe', '5"', '"x:"']) {
+    const [held] = conditions(addValue('', 'user', value));
+    assert.equal(held.id, conditionId('user', value), value);
+  }
+});
+
+// Every way a value ending in a colon can stand before a comma, blanks included:
+// removing one chip leaves exactly the others.
+test('removing a chip never changes another condition beside a value ending in a colon', () => {
+  const ends = ['x:', 'x: ', 'x:  ', ' x: ', 'user:x: '];
+  const filters = ['Tag:', 'title:', 'tag: '].flatMap((head) =>
+    ends.flatMap((v) => [`${head}${v},y aa`, `${head}y,${v},z aa`, `${head}${v},y,z tag:b`, `b ${head}y,${v},${v},z fix:`]),
+  );
+  filters.push('tag:a,",,"x:, user:', 'tag:a,x":" fix', 'tag:a,"x y": fix');
+  for (const filter of filters) {
+    const all = conditions(filter);
+    for (const c of all)
+      assert.deepEqual(
+        conditions(c.without).map((o) => o.id),
+        all.map((o) => o.id).filter((id) => id !== c.id),
+        `${JSON.stringify(filter)} minus ${JSON.stringify(c.value)} gave ${JSON.stringify(c.without)}`,
+      );
+  }
+});

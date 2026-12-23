@@ -46,8 +46,12 @@ export function splitTerm(filter: string, key: string): { rest: string[]; values
 }
 
 // Quoted where bare it would not stay one value: a blank or a comma splits it,
-// a closing colon takes the next word as its own.
-const quote = (v: string) => (/[\s,]|:$/.test(v) ? `"${v}"` : v);
+// a closing colon takes the next word as its own. A double quote cannot be part
+// of a value (the server drops them all), and one left in would open a quote.
+const quote = (value: string) => {
+  const v = bare(value);
+  return /[\s,]|:$/.test(v) ? `"${v}"` : v;
+};
 
 const openQuote = (term: string) => term.split('"').length % 2 === 0;
 
@@ -80,7 +84,7 @@ function parse(term: string) {
 }
 
 // What makes two conditions one: the same key and value, whatever the case.
-export const conditionId = (key: string, value: string) => `${key}\0${value.toLowerCase()}`;
+export const conditionId = (key: string, value: string) => `${key}\0${bare(value).toLowerCase()}`;
 
 // Add value as one more alternative to the last term of key; every other term
 // stays as typed. setTerm, which merges, only writes a key the filter lacks.
@@ -110,8 +114,9 @@ export function conditions(filter: string): { id: string; key: string; value: st
       const left = parts.filter((p) => conditionId(key, bare(p)) !== id);
       if (left.length === parts.length) return [term];
       if (!left.some(bare)) return [];
-      // A value ending in a colon would take the next word as its own.
-      const last = left[left.length - 1];
+      // A value ending in a colon, blanks behind it or not, would take the
+      // next word as its own.
+      const last = bare(left[left.length - 1]);
       if (i < all.length - 1 && last.endsWith(':')) left[left.length - 1] = `"${last}"`;
       return [head + left.join(',')];
     });

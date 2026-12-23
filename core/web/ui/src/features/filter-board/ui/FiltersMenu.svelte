@@ -72,7 +72,7 @@
         {#each rows(data, g.key) as r (r.value)}
           {@const colour = slots([r.colour])[0]}
           <label class="item">
-            <input type="checkbox" data-key={g.key} checked={on.includes(r.value.toLowerCase())} onchange={(e) => pick(g.key, r.value, e.currentTarget.checked)} />
+            <input type="checkbox" data-key={g.key} checked={on.includes(r.value.replaceAll('"', '').trim().toLowerCase())} onchange={(e) => pick(g.key, r.value, e.currentTarget.checked)} />
             <span class="box"><Icon name="check" size={12} /></span>
             {#if colour}<span class="dot" style:--d={colour.dark} style:--l={colour.light}></span>{/if}
             <span class="name">{r.value}</span>
