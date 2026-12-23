@@ -797,3 +797,83 @@ func TestASentButUnsettledWriteUndoesNothing(t *testing.T) {
 		}
 	}
 }
+
+// Somebody saves the file while the merge waits for the queue's lock: the merge
+// is not taken back over their text, and the next write passes.
+func TestAMergeThatIsNotTakenBackOverALaterEdit(t *testing.T) {
+	for name, c := range map[string]struct {
+		setup        func(t *testing.T) (side, string)
+		merged, then string
+	}{
+		"replace": {func(t *testing.T) (side, string) {
+			ada, grace, id := entryIn(t, "merged")
+			setField(t, grace, id, "context", "AGAIN")
+			sent(t, grace)
+			return ada, id
+		}, "context: AGAIN", "goal"},
+		"settle": {sameOnBothSides, "question: more", "context"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			ada, id := c.setup(t)
+			lock := filepath.Join(ada.syncer.Box.Dir, ".lock")
+			put(t, lock, "1\n") // held: settling the entry gives up after 5s
+			path := ticketPath(t, ada, id)
+			saved := make(chan error, 1)
+			go func() {
+				for range 1500 {
+					if b, err := os.ReadFile(path); err == nil && strings.Contains(string(b), c.merged) {
+						saved <- os.WriteFile(path, append(b, "- HAND EDIT\n"...), 0o644)
+						return
+					}
+					time.Sleep(2 * time.Millisecond)
+				}
+				saved <- errors.New("the merge was never written")
+			}()
+			if r := one(t, ada); r.Outcome != outbox.Failed {
+				t.Fatalf("want failed, got %+v", r)
+			}
+			if err := <-saved; err != nil {
+				t.Fatal(err)
+			}
+			has(t, "the file", fileOf(t, ada, id), c.merged, "- HAND EDIT")
+			if err := os.Remove(lock); err != nil {
+				t.Fatal(err)
+			}
+			setField(t, ada, id, c.then, "later")
+			flush(t, ada)
+			has(t, "the file", fileOf(t, ada, id), c.merged, "- HAND EDIT", c.then+": later")
+		})
+	}
+}
+
+// Once the entry is settled or replaced the merge stands: failing to record the
+// old file as past is said beside the outcome and does not stand in for it.
+func TestAMergeWhoseOldFileCannotBeRecordedSaysWhatHappened(t *testing.T) {
+	for name, field := range map[string]string{"sent": "", "merged": "context", "held": "goal"} {
+		t.Run(name, func(t *testing.T) {
+			ada, grace, id, _ := bothHold(t)
+			setField(t, ada, id, "goal", "SAME")
+			if field == "" {
+				setField(t, grace, id, "goal", "SAME")
+				setField(t, grace, id, "question", "more")
+			} else {
+				setField(t, grace, id, field, "TEAM")
+			}
+			sent(t, grace)
+			if err := os.MkdirAll(filepath.Join(ada.syncer.Box.Dir, "past"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			unwritableOutbox(t, ada, "past")
+			r := one(t, ada)
+			ok := map[string]bool{
+				"sent":   r.Outcome == outbox.Sent && !r.Merged,
+				"merged": r.Outcome != outbox.Failed && r.Outcome != outbox.Held && r.Merged,
+				"held":   r.Outcome == outbox.Held && slices.Contains(r.Fields, "goal"),
+			}[name]
+			if !ok {
+				t.Fatalf("got %+v", r)
+			}
+			has(t, "the report", r.TicketLine(), "could not be recorded")
+		})
+	}
+}

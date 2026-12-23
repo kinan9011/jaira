@@ -222,7 +222,8 @@ func (y *Syncer) unqueuedPath(id string) string {
 }
 
 // keepUnqueued records such a write outside the outbox, which may be what
-// could not be written. Best effort: without the record the next write is
+// could not be written; so does a merge that stays in the file beside the
+// entry it was made from. Best effort: without the record the next write is
 // refused as before, and nothing is lost.
 func (y *Syncer) keepUnqueued(over outbox.Entry, content []byte) {
 	if y.Store == nil || over.Op != outbox.OpWrite {

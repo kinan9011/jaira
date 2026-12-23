@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -202,12 +203,25 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	}
 	if err != nil {
 		if written {
-			// Never removed first: a file that is there is written over in one step.
-			var undo error
-			if file != nil {
+			// Taken back only while the file holds what was just written: an edit
+			// saved while the queue's lock was waited for stays. (An editor takes
+			// no lock, so a save between this read and the write is still lost.)
+			cur, undo := os.ReadFile(path)
+			switch {
+			case errors.Is(undo, fs.ErrNotExist):
+				undo = nil // taken away since: not brought back
+			case undo != nil:
+			case !bytes.Equal(cur, out):
+			case file != nil:
+				// Never removed first: a file that is there is written over in one step.
 				undo = ticket.WriteAtomic(path, file)
-			} else {
+			default:
 				undo = os.Remove(path)
+			}
+			// The merge left in the file is ours: recorded like an unqueued write,
+			// so the next write is not taken for a stranger's.
+			if now, rerr := os.ReadFile(path); rerr == nil && !bytes.Equal(now, file) {
+				y.keepUnqueued(e, out)
 			}
 			err = errors.Join(err, undo)
 		}
@@ -215,10 +229,10 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		return
 	}
 	// Last: it marks the old file as a past state, which it only is once
-	// nothing can put it back.
+	// nothing can put it back. The entry is changed by now, so a failure is
+	// said beside what happened, not instead of it.
 	if err := y.Box.Remember(id, out, file, []byte(e.Content)); err != nil {
-		fail(err)
-		return
+		rep.Notes = append(rep.Notes, fmt.Sprintf("the old file could not be recorded as a past state: %v", err))
 	}
 	for _, n := range res.Notes {
 		if !strings.HasPrefix(n, ticket.FieldUpdatedBy+":") && !strings.Contains(n, ": unioned") {
