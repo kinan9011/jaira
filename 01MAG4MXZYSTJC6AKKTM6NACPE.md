@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:29:51Z
+updated-at: 2026-12-23T03:29:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-2523181
 claimed-at: 2026-12-23T03:29:46Z
@@ -132,3 +132,5 @@ Tabs stay mounted and are hidden, not removed: a half-typed field, an open picke
 5. shared/lib/keys.ts panelKey(): the '[role="menu"]' test matches nothing in the page; the menu has data-menu, which nothing reads either, and TicketPanel.svelte already keeps a, R, X quiet through its 'menu' state. Drop the selector, its test case and data-menu; keep the state.
 6. features/edit-ticket/model/panel.ts Lane and the inline lanes type in entities/ticket/model/full.ts copy BoardLane of entities/board. Use BoardLane in both. Drop '!l.unknown' in panel.ts and its test row: panel.lanes comes from set.Lanes, which never holds an unknown lane (only lane.Columns adds them).
 7. widgets/ticket-panel/ui/Val.svelte imports PanelData from '@/entities/ticket/model/full', the only component reaching past an entity's index. Export the type from entities/ticket/index.ts and import it there. features/move-ticket/index.ts: drop the exports scope and settled, only MoveHost uses them now.
+- **2026-12-23 03:29 · Kinan** — critique round 1, let stand: the split into four mounted tabs, one dialog component for Give back, Reject and Delete, MoveHost in App, and m staying in BoardPage (pre-process note 'small points settled'), so the m on the Move button does nothing on Epics and Roadmap; the keys belong to ZQGNKV.
+For testing: the text of an answer or a give back is kept when the dialog closes or another ticket is opened, the chosen lane is not. It goes back to in-progress. After an answer landed the choice stays for the next question of the same open ticket. Check this against the acceptance rule (DoD 17).
