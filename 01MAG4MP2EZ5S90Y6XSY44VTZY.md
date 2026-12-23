@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:18:29Z
+updated-at: 2026-12-23T02:18:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -48,6 +48,14 @@ review-gaps: |-
   note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
 test-verdict: "pass: at 2c8641fd (umbrella in, pushed) npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and on Firefox, rebuilt dist equals committed, third-party-notices --check exit 0. Changed classes probed with neighbours on a scratch board in both browsers: picture addresses/alt keep entities, data: stays a picture, no outside request, no page error. Failure path: --check exits 1 on a missing licence file and on a tampered entry. The page change writes nothing, so no two-writer case. DoD 8 (seen by a person) left open for the person"
 hunt-verdict: "pass: bughunt done at 2c8641fd, 3 change (all edges, no blocker: refused picture without alt leaves nothing; picture title lost on link; multi-code-point tile initial), 0 pre-existing; notes for review and the person"
+review-verdict: "accept: no blocker; at 2c8641fd npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, rebuilt dist equals the committed one; two small edges go back once as fix-now"
+review-round: 3
+review-verdict-gaps: |-
+  note: edge: fix-now: class: attributes of a picture lost when it becomes a link - core/web/ui/src/shared/lib/markdown.ts unfetch() drops the title, so ![x](https://h.invalid/x.png "the title") has no tooltip any more; fix: copy img.title to the link when it is set, and add the case to the e2e picture test
+  note: edge: fix-now: class: first letter made of several code points - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial() cuts a flag or a joined emoji in half; fix: take the first segment of Intl.Segmenter instead of [...name][0], and use such a name in the e2e tile test
+  note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
+  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
+  note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
