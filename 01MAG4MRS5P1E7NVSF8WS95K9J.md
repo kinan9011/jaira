@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:44:58Z
+updated-at: 2026-12-23T03:45:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -41,7 +41,8 @@ claimed-at: 2026-12-23T02:48:35Z
   proof: e2e 'each chip removes one filter, Clear all empties both, and the shown count counts the cards'
 - [x] The agents popover lists sessions and opens their ticket; quiet ones are dimmed and not counted
   proof: e2e 'the agents menu counts the live sessions, dims a quiet one and opens a ticket'; session.test.ts
-- [ ] Picked cards show a bar with count, Move and Clear
+- [x] Picked cards show a bar with count, Move and Clear
+  proof: e2e 'picked cards show a bar with the count, Move and Clear'
 - [ ] Loading, empty, no match, offline and broken repo match the design; Retry and Try again re-read the board
 - [ ] The update notice and the warnings are still reachable
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
