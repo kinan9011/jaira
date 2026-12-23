@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,10 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:26Z
+updated-at: 2026-12-23T03:45:28.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
+outcome-what: "Web board header and page states redesigned: one Filters popover that applies at once (u/M/t), removable filter chips with a shown count, an agents popover replacing the strip, a picked-cards bar, header badges for warnings/to file/update, and screens for loading, empty, no match, unreadable and broken repository plus an offline notice with Retry now. live.ts has offline/retrying/reconnect; filterterm.ts has conditions()."
+outcome-why: "Filtering took three buttons and three modals, agents took a strip above the board, and the page states were single text lines; a failed first board read showed Loading for ever."
+outcome-resolves: "Every machine-checkable DoD item is ticked with its test. Four categories checked: concurrency (closed-stream events, double Retry, queued reads, quick ticks on a synchronous route), error paths (failed first read, failed reread, broken repo, offline), unusual input (quotes, commas, repeated keys, empty values, trailing colon, rowless values, 390px and 500px windows), permissions (filter and server text rendered as text only, nothing new is trusted or written). Known limit: a tick in a group that holds two separate terms (tag:a tag:b) merges them into either, as the old picker did. A person still has to look at each state and the header at 1440, 900 and 390px (DoD 9)."
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
