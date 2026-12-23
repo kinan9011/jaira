@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:46:45Z
+updated-at: 2026-12-23T00:46:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -88,3 +88,12 @@ claimed-at: 2026-12-23T00:43:18Z
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Font: Figtree in the binary, because the board is a local page that contacts no outside server and must still look like the design. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 00:46 · Kinan** — Why the plan looks like this.
+- Remote images: ticket markdown can load https images today (marked + DOMPurify allow <img>). That breaks 'no request outside 127.0.0.1', so they become links. The picture is no longer shown inline; Kinan's rule that the page contacts no outside server decides it.
+- light-dark(): Vite 8 rewrites it for older browsers into variables set where color-scheme is declared. Tried with the bundled lightningcss on our :root / [data-theme=dark] pair: works, custom properties included.
+- .gitattributes pins core/web/ui/** to text eol=lf. A .woff2 falls under it and would be damaged, so the binary line comes first.
+- Vite's licence list knows only JS modules, so font and tokens need entries of their own in the notices script.
+- Rejected: @fontsource as a dependency (no new dependency; two files, 30 KB, are enough).
+- Rejected: the design's automatic rail between 760 and 1180px. It would override the width the person chose; the rail stays as they left it.
+- The design hides boards in the rail. Today they are there, so they stay.
+- Header keeps its own search icon; S95K9J owns the header.
