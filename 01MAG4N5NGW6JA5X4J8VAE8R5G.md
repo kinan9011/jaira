@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:02:15Z
+updated-at: 2026-12-23T03:02:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1774295
 claimed-at: 2026-12-23T03:00:45Z
@@ -121,3 +121,4 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 2. core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts "no arrow between any two milestones goes behind a box": it checks boxes only. Check every [+] from targets() too, with each box selected in turn, edges included.
 3. core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte:39 repeats BW x BH as 208px/110px, and RoadmapPage.svelte:421 reaches into it with :global(.box) to undo the width. Give .box width: 100% (keep height: 110px), put width: 208px on .unplaced li in RoadmapPage and 100% there at phone width; the graph already passes its own size. The :global goes.
 4. core/web/ui/src/entities/milestone/index.ts:7 exports ratio, which only MilestoneMeter uses, by relative path. Drop the export.
+- **2026-12-23 03:02 · Kinan** — critique round 1, looked at and let stand: HTML buttons over an SVG (note 03:00), swapped axes with the server's slot names kept, hasChild counting parents only (the server's placement rule), two extra arrows sharing a stretch (shortcut comment in arrowPath), the dot and --c lines standing in both MilestoneBox and the side sheet, the meter's 4 % ends.
