@@ -28,10 +28,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:56:58.001Z
+updated-at: 2026-12-23T07:28:34Z
 updated-by: Kinan
-claimed-by: DZQ75T-3846705
-claimed-at: 2026-12-23T06:53:02Z
+claimed-by: DZQ75T-343424
+claimed-at: 2026-12-23T07:28:34Z
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
