@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T07:19:27Z
+updated-at: 2026-12-23T07:19:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3586082
 claimed-at: 2026-12-23T06:41:50Z
@@ -84,7 +84,7 @@ test-verdict: "fail: DoD 17 (acceptance rule) unmet, panel keys act behind a bus
   proof: places.test.ts 'Accept, Give back and the answer field stand only where a move is taken'; web_panel_test.go TestWebPanelListsTheLanesOfTheTicketsBoard; Foot.svelte takes()
 - [x] Text typed for Give back, Reject or an answer stays when its dialog or tab is closed: it is listed as unsaved text at the top and can be discarded there; a tab with unsaved or refused text says so on the tab (e2e)
   proof: e2e 'Give back keeps its text on Escape', 'Reject and Delete of a ticket moved ... discarded', 'a typed note and a refused save ... the tab says so'
-- [x] acceptance rule: a ticket left where it is with the typed text kept is the lesser mistake than a move, a rejection or a delete the person did not mean
+- [ ] acceptance rule: a ticket left where it is with the typed text kept is the lesser mistake than a move, a rejection or a delete the person did not mean
   proof: e2e 'a lost answer ...', 'Reject and Delete of a ticket moved while the dialog was open do nothing'; actions.svelte.ts stillIn
 
 ## Options
