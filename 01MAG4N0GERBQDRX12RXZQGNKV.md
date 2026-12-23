@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:49:01Z
+updated-at: 2026-12-23T16:49:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -33,8 +33,8 @@ outcome-what: "Search and command palette, restyled move picker, refusal dialog 
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; critique found the refusal dialog reading out the target lane before the server had answered."
 outcome-resolves: "moves.ts answered() drops unanswered moves from what MoveHost says about a ticket's lane. npm test 400, build, 74 targeted e2e on Chromium; the new unit and e2e tests were red before the fix. Full e2e, Firefox and go test are the testing lane's."
 review-summary: "Ctrl K in 'jaira web' now also lists commands (every page, Create epic, needs me, light or dark, the key list) and, before you type, the four tickets of the shown board written last. Nothing is preselected while the search answer is out, and a held Enter presses nothing in any dialog. The lane picker, the refusal dialog and the key list have the new look; Retry and Force are now 'Move it' and 'Move anyway', and overriding still takes a second press. Every move (drag, m, Move, forced, Accept, Answer, Give back) ends in a short message or a dialog, and cards left out of a move of several are named. The picker and the refusal dialog say where a card is now, while the lane the person saw is what is sent, so the server refuses a stale move. File away and Archive offer Restore, which reports what came back and what did not; a failure stays until closed. Keys E and B open Epics and Board. Only the web page changed, no Go code."
-round: 7
-back-from: critique
+round: 8
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
