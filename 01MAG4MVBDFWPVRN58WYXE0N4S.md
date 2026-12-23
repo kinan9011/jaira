@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:08Z
+updated-at: 2026-12-23T08:12:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -44,7 +44,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: card.ts placeBadges; core/web/ui/e2e/move.e2e.ts 'a card says pull, read-only and unsent...' and 'a filed card cannot be dragged or picked'
 - [x] Flow map shows one mark per ticket, capped as in the design with +n for the rest, jumps on click, takes drops and shows the visible range
   proof: core/web/ui/src/widgets/board/ui/Flow.svelte; flow.test.ts; core/web/ui/e2e/move.e2e.ts 'the flow map has a mark per ticket and +n...'
-- [ ] Agent and manual lanes have different icons, from `agentic` in the board answer (Go test)
+- [x] Agent and manual lanes have different icons, from `agentic` in the board answer (Go test)
+  proof: internal/cli/web_test.go TestWebListsLanesInBoardOrderWithKind; bot/inbox icons in Board.svelte
 - [ ] Empty lanes still take drops; z, c and dragging several cards still work
 - [ ] The Card spec section is rewritten to the new card
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
