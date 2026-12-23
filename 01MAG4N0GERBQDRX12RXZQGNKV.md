@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:32Z
+updated-at: 2026-12-23T09:32:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -70,6 +70,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] Search model, test first (features/global-search/model/search.ts): recent(tickets, n) newest updated_at first, unreadable dates last; matching(commands, q) case-insensitive on the text, all for an empty q; selected(keys, chosen, pending) => chosen while it is still listed, else null while pending, else the first key; stepped(keys, current, dir) wraps at both ends, down from nothing is the first, up from nothing the last
 - [ ] SearchDialog.svelte: props commands: {text, key, run}[] and recent: Hit[] (read once when it opens, so a live update does not shift rows under the cursor). Empty box: 'Recently touched' (4) then 'Commands'. Typed: today's repository groups, then 'Commands'. Failed search, errors per repository and 'Only the newest 50' stay shown, also beside matching commands; 'No ticket matches.' when only commands match, 'No ticket or command matches.' when nothing does. Look: .big-in, .hits, .item, width 640, margin-top 12vh. Keep aria-label 'Search all repositories', role option/listbox, closeBeside, the input-method guard
 - [ ] App.svelte: commands Create epic (n; only when the repository opens), Go to the board (B), epics (E), roadmap (L), logbook, settings (S), release notes, Show only what needs me (h; board view, me on), Switch between light and dark (opposite of resolve(theme.mode, ...) as shown now), Show the keys (?). Keys are read out of KEYS, not typed again. Running one closes the search first, then runs. recent from live.data of the shown repository, none when it cannot be opened; board: live.board, as openHit expects
+- [ ] LanePicker.svelte: rows after .item with the lane's icon and laneColour, 'it is here' on the lane that holds every picked card. It stays pressable and focused first, picking it still closes and moves nothing; with cards of several lanes the first one's lane is focused and stays a real target. Icon by kind: one shared map instead of a copy of the one in widgets/board/ui/Board.svelte. Arrows, j/k, Enter, Esc, a press beside: unchanged
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
