@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T13:40:18.001Z
+updated-at: 2026-12-23T13:45:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-57685
 claimed-at: 2026-12-23T13:38:57Z
@@ -183,3 +183,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 13:39 · Kinan** — critique round 8: nothing left. Read only a745dd26 (e2e/move.e2e.ts, 66 lines added, 10 removed, no page code) against testing's two findings of 12:16. (1) Retry / Try again: every one of the five clicks in the file now has its failure held until the press (lines 3427, 3450, 3470, 3547, 3565); the watcher listens in the capture phase, so the flag is set before the page's own read goes out. (2) Epics test: the alert is noted as it appears and by its own text, the drag point is read in one call, and the reload comes after the check that the ticket stayed where it was, so no assertion got weaker. The page cause stays in MGB4P5 (backlog, follows 6F39PB), as noted 13:38. Let stand: two helpers for the hold, because /repos needs a held answer and /board only an error. For testing: the one Firefox failure of 'a popover whose button...' has no proven cause (note 13:38), watch it in the full run. No test run here.
 - **2026-12-23 13:40 · Kinan** — optimize round 8: nothing to clean, no edit, no commit; head stays a745dd26. npm test 374/374. Not run here: go test, npm run build, e2e in either browser; testing owes both full e2e suites on the final head. origin/feat/web-board is still 8af13605, so 6NACPE is not in it yet.
 - **2026-12-23 13:40 · Kinan** — dispatcher, for testing at a745dd26: full e2e in Chromium and in Firefox, npm test, go test ./..., dist equal to a fresh build, follow-up hunt on this head (hunt-verdict on the ticket is for 2cf5c777). Watch 'a popover whose button or data goes away...': it failed once in Firefox without a proven cause. Any test that fails in a full run needs its cause named before it is called timing. Read the failure output first.
+- **2026-12-23 13:45 · Kinan** — hunt report: 0 findings | read as a diff since 2cf5c777: core/web/ui/e2e/move.e2e.ts, the only file that changed outside .jaira; no module read whole, no file is new | ran the 5 changed e2e tests against a binary built from a745dd26: Chromium 3x and Firefox 3x in sequence, then 2x each in parallel, 10 of 10 runs exit 0; not checked: the full e2e suite, and whether the changed tests still fail when Retry now or Try again does nothing (no mutation run)
