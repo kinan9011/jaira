@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T16:01:30Z
+updated-at: 2026-12-23T16:01:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-23T15:48:00Z
   proof: TestLoggedSinceShowsATicketFiledTwiceOnce: two_folders, later_folder, hand_copy_*, old_folder_name compare Path with LoadAnywhere
 - [x] Acceptance rule: showing the older of two copies is better than losing the ticket. A copy inside the logbook window is shown even when the other copy is older than the window, undated or does not parse (Go test)
   proof: TestLoggedSinceShowsATicketFiledTwiceOnce: other_copy_too_old, other_copy_undated, other_copy_broken
-- [ ] Seen in Chromium on a throwaway repo with the built binary: two folders and a hand copy each load the Board page with one filed card and no page error
+- [x] Seen in Chromium on a throwaway repo with the built binary: two folders and a hand copy each load the Board page with one filed card and no page error
+  proof: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts on built binary: filed-once, two-folders, hand-copy load with one filed card, errors []; /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/after/two-folders.png
 
 ## Options
 
