@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:16:43.001Z
+updated-at: 2026-12-23T08:22:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1427758
 claimed-at: 2026-12-23T08:01:34Z
@@ -176,3 +176,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 08:02 · Kinan** — critique round 5: none. Read only the two bughunt findings of 07:07, the testing note of 07:19, commits 2fc41b7e and 79f0d6a3, and the conflict part of merge 7f3259e2. Both are answered: the check sits in shared/lib/keys.ts, and every window key handler that acts on a ticket, board or page (App, BoardPage, RoadmapPage, PanelSlot, TicketPanel) goes through it; move.e2e.ts has no doubled top-level name left. Let stand: Decide.svelte keeps the focus by hand (field.focus() and readonly), because the answer box is no dialog, so the modal check cannot cover it; pressing the button on a phone may therefore open the on-screen keyboard, not tried; the disabled Accept button dropping the focus (note of 08:01). Wording only: core/release/notes/6NACPE.md, last line, says Escape stays quiet while a dialog is open; Escape still closes the dialog, only the panel behind it stays. No test was run in this lane.
 - **2026-12-23 08:12 · Kinan** — dispatcher: the last line of core/release/notes/6NACPE.md says Escape stays quiet while a dialog is open. It is not so: Escape closes the dialog, only the panel behind it stays open. Whoever commits next on this ticket corrects that line in the same commit.
 - **2026-12-23 08:16 · Kinan** — optimize round 4: one guard folded, no behaviour changed; details in review-gaps. Checked on the rebuilt dist: npm test 337/337, go test ./core/web/... ./core/release/... exit 0, full e2e in Chromium 183/183. Not run: Firefox and the full Go suite (no Go file changed).
+- **2026-12-23 08:22 · Kinan** — hunt report: 0 findings | read as a diff since 7f3259e2, with every caller of the key guards and every dialog: keys.ts, keys.test.ts, Decide.svelte, move.e2e.ts, the release note, the design spec; nothing read whole, the only new files are built dist bundles; ran in an own clone at 2ed105e1: 337 unit tests pass, a rebuild gives the committed dist byte for byte, 44 e2e tests on keys, dialogs, search and answers pass in Chromium and in Firefox | not checked: whether tapping Answer on a phone briefly opens the on-screen keyboard, because Decide.svelte now focuses the answer field on send (no real device here); the full e2e and Go suites were not run by the hunt
