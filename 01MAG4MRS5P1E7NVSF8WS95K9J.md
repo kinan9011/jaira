@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:30:28Z
+updated-at: 2026-12-23T04:30:30.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2807450
 claimed-at: 2026-12-23T03:45:46Z
-outcome-what: "Web board header and page states redesigned: one Filters popover that applies at once (u/M/t), removable filter chips with a shown count, an agents popover replacing the strip, a picked-cards bar, header badges for warnings/to file/update, and screens for loading, empty, no match, unreadable and broken repository plus an offline notice with Retry now. live.ts has offline/retrying/reconnect; filterterm.ts has conditions()."
-outcome-why: "Filtering took three buttons and three modals, agents took a strip above the board, and the page states were single text lines; a failed first board read showed Loading for ever."
-outcome-resolves: "Every machine-checkable DoD item is ticked with its test. Four categories checked: concurrency (closed-stream events, double Retry, queued reads, quick ticks on a synchronous route), error paths (failed first read, failed reread, broken repo, offline), unusual input (quotes, commas, repeated keys, empty values, trailing colon, rowless values, 390px and 500px windows), permissions (filter and server text rendered as text only, nothing new is trusted or written). Known limit: a tick in a group that holds two separate terms (tag:a tag:b) merges them into either, as the old picker did. A person still has to look at each state and the header at 1440, 900 and 390px (DoD 9)."
+outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's."
+outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
+outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (Scan keeps non-missing stat errors), unusual input (two terms of one key, commas, open quotes, duplicate chip text), permissions (no new input trusted)."
 review-summary: |-
   1. core/web/ui/src/features/filter-board/ui/FiltersMenu.svelte pick() (blocker, DoD 13): a tick runs setTerm over all values of the key, so other conditions do not stay as typed. Run: "tag:a tag:b" plus tick c gives "tag:a,b,c" (both becomes either, the board widens); "Tag:UI fix" plus c gives "fix tag:ui,c". Untick is already right through conditions(). Instead: a small function beside conditions() in shared/lib/filterterm.ts that adds the value to the last term of that key and leaves every other term as typed ("tag:a tag:b,c", "Tag:UI,c fix"), and setTerm only when the key has no term yet. Unit tests: two terms of one key, upper case, a name with a comma, "tag:a,", a term with an open quote, a key without a value.
   2. core/web/ui/src/features/filter-board/ui/FilterChips.svelte (blocker, DoD 12): the each block is keyed by c.text, which is not unique. The filter: tag:a "tag: a"  gives two chips with the text "tag: a", and so does the typed phrase "Needs me" with Needs me on; Svelte throws each_key_duplicate, in the production build too. Instead: key by what conditions() already keeps apart (key and lower-cased value, and an own key for the Needs me chip), not by the shown text. One e2e or unit check with that filter.
