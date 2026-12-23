@@ -19,16 +19,18 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:00:53.001Z
+updated-at: 2026-12-23T00:01:43.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
-outcome-what: "Both bughunt findings fixed: the form closes only its own instance; the no-remote hint names git remote add (web and CLI)"
-outcome-why: Hint did not cure the refusal; a late answer closed a newer form
-outcome-resolves: "Browser test for the late answer; hub test asserts git remote add"
-review-summary: none
-round: 3
-back-from: testing
+outcome-what: "Hub test asserts jaira share too; release note for the changed jaira epic hint"
+outcome-why: DoD 3 proof and a shipped message changed
+outcome-resolves: "Both critique round 3 findings"
+review-summary: |-
+  internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with git remote add, but definition-of-done item 3 asks for a Go test that the message names jaira share, and its recorded proof says this test asserts it. Assert both strings
+  core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
+round: 4
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "No edits made: the session working this lane was told not to change source files. Two one-line leftovers remain, neither changes behaviour: internal/cli/web_board.go:140 wl is used once since Lane.Default went, inline webLane(l); internal/cli/web_late_test.go:327 the 'Plain' case now also follows Source and repeats the follow-up case, drop one case and lower the expected ticket count from 3 to 2. Left on purpose: the 'jaira share' hint in web_source.go:362 beside epics.go:67 (exit-code error and HTTP error differ); the check parameter of ticket.Store.Delete, nil in production, used by offboard_race_test.go. No unused exports, e2e helpers or CSS found from the deleted form."
@@ -82,3 +84,7 @@ core/web/ui/e2e/move.e2e.ts:1169 the comment still names the title box. Drop it
 - **2026-12-22 23:44 · Kinan** — hunt report: 3 findings, 2 of them change, none a blocker, all as notes on PKKCQJ | read whole: core/web/write.go, internal/cli/web_write.go, web_source.go, web_board.go, web.go bar its package header, create-epic, EpicsPage, App, BoardPage, Board, Header, keys, columns, types, live store, core/edit/create.go; read in parts: core/edit/file.go, core/epic/epic.go, EpicList, jaira-teamlead SKILL; read only as a diff: README, docs, release notes, shipped.sha256, tests, e2e, internal/cli/delete.go, internal/tui/model.go (one dropped argument); not read: the deleted create-ticket files and the dist bundle | ran: go test of core/edit, core/web, core/shipped, core/role, core/release, internal/cli (all ok), a fresh vite build equals the committed dist, UI unit tests (green; filterterm needed the full repo and passes there). Not run: the whole e2e suite, internal/tui tests, go test -race
 - **2026-12-22 23:45 · Kinan** — bughunt: done at 79af4c4a - 3 findings (2 change, 1 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: README.md core/edit/edit_test.go core/edit/file.go core/release/notes/4BJWPB.md core/release/notes/PKKCQJ.md core/release/notes/T6WC9A.md core/release/notes/YWGZM3.md core/role/builtin/jaira-teamlead/SKILL.md core/shipped/shipped.sha256 core/web/ui/dist/assets/index-BJGkymMn.css core/web/ui/dist/assets/index-CAX9cw87.js core/web/ui/dist/assets/index-Cvw6YtCX.js core/web/ui/dist/assets/index-DyeTs4zD.css core/web/ui/dist/assets/index-O02E235H.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/entities/board/model/columns.test.ts core/web/ui/src/entities/board/model/columns.ts core/web/ui/src/entities/board/model/types.ts core/web/ui/src/features/create-epic/index.ts core/web/ui/src/features/create-epic/model/form.svelte.ts core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte core/web/ui/src/features/create-ticket/index.ts core/web/ui/src/features/create-ticket/model/draft.random.test.ts core/web/ui/src/features/create-ticket/model/draft.svelte.ts core/web/ui/src/features/create-ticket/model/draft.test.ts core/web/ui/src/features/create-ticket/model/draft.ts core/web/ui/src/features/create-ticket/ui/DraftForm.svelte core/web/ui/src/features/create-ticket/ui/TitleBox.svelte core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/shared/lib/keys.ts core/web/ui/src/widgets/board/ui/Board.svelte core/web/ui/src/widgets/header/ui/Header.svelte core/web/web.go core/web/write.go docs/COMMANDS.md docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/delete.go internal/cli/latecreate_test.go internal/cli/web_board.go internal/cli/web_hub_test.go internal/cli/web_late_test.go internal/cli/web_move_test.go internal/cli/web_search_test.go internal/cli/web_source.go internal/cli/web_write.go internal/cli/web_write_test.go internal/cli/web_written_test.go internal/tui/model.go
 - **2026-12-22 23:46 · Kinan** — testing: fix both bughunt change notes: form closes only its own instance; no-remote hint names git remote add (CLI sibling epics.go too). Race suite rc=0, scratch board behaved.
+- **2026-12-23 00:01 · Kinan** — critique round 3: both bughunt fixes in 5ff4c286 stand as built. Two gaps they left:
+internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with git remote add, but definition-of-done item 3 asks for a Go test that the message names jaira share, and its recorded proof says this test asserts it. Assert both strings
+core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
+Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a remote up; same wrong hint, older than this ticket and outside it.

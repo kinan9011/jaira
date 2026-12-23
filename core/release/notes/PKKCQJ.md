@@ -1,2 +1,3 @@
 - ! The web board creates epics, not tickets: use `n` or "New epic", and let the teamlead split the epic into tickets. A follow-up can still be raised from a ticket, and `POST /api/repos/{repo}/tickets` without `follows` is now refused.
 - Run `jaira update --roles` so your teamlead proposes tickets for an epic that has none.
+- When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
