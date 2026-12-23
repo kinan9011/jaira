@@ -1,0 +1,42 @@
+---
+id: 01MAGPTADPF32Q6QS5Q729XD4Y
+title: Web board stays on Loading when one ticket lies in two logbook folders
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: The web board opens although one ticket was filed twice.
+context: |-
+  The Board page never loads: it shows "Loading..." for good, and the browser console says each_key_duplicate.
+  It happens when the same ticket lies in two logbook folders of the last days, for example after two people filed it and merged.
+  Cause: LoggedSince (core/ticket/store.go:783) returns both files, and the board keys its filed cards by ticket id (core/web/ui/src/entities/board/model/columns.ts:50), which must be unique.
+  Seen in Chromium by the review of JSB4P0. It was there before that ticket (commit 32aeea6c). JSB4P0 fixes the same mistake on the Logbook page only (internal/cli/web_logbook.go, Filed).
+definition-of-done: "A ticket that lies in two logbook folders is shown once on the board, pinned by a Go test, and the Board page loads"
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MAG4N7SSGPXX973DVXJSB4P0
+commits: []
+created-at: 2026-12-23T05:43:35Z
+updated-at: 2026-12-23T05:43:35.001Z
+updated-by: Kinan
+---
+
+# Web board stays on Loading when one ticket lies in two logbook folders
+
+## Definition of Done
+
+- [ ] A ticket that lies in two logbook folders is shown once on the board, pinned by a Go test, and the Board page loads
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
