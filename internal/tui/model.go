@@ -2263,7 +2263,7 @@ func (m *Model) confirmDelete() {
 	m.input = ""
 	// Not forced: a ticket others point at is refused. The handle is already
 	// typed, so Delete checks that text instead of asking again.
-	_, path, err := edit.Delete(m.store, t.ID, false, func(*ticket.Ticket) string { return typed })
+	_, path, err := edit.Delete(m.store, t.ID, false, func(*ticket.Ticket) string { return typed }, nil)
 	if err != nil {
 		m.mode = modeDetail
 		m.notify(err.Error(), true)

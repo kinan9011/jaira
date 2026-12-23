@@ -1,9 +1,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { boardKey, closesPanel, panelKey } from './keys.ts';
+import { boardKey, closesPanel, globalKey, panelKey, searchKey } from './keys.ts';
 
 const inside = (sel: string) => ({ closest: (s: string) => (s.includes(sel) ? {} : null) });
-const key = (over: object = {}) => ({ key: 'Escape', defaultPrevented: false, target: inside('none'), ...over });
+const key = (over: object = {}) => ({
+  key: 'Escape', defaultPrevented: false, ctrlKey: false, metaKey: false, altKey: false, target: inside('none'), ...over,
+});
 
 test('plain Escape closes', () => assert.equal(closesPanel(key()), true));
 test('other keys do not', () => assert.equal(closesPanel(key({ key: 'Enter' })), false));
@@ -11,7 +13,7 @@ test('an already handled Escape does not', () => assert.equal(closesPanel(key({ 
 for (const where of ['input', 'textarea', 'select', 'dialog', '[role="dialog"]', '[contenteditable]'])
   test(`Escape inside ${where} does not`, () => assert.equal(closesPanel(key({ target: inside(where) })), false));
 
-test('panel keys: the five letters, nothing else', () => {
+test('panel keys: the letters that step and copy, nothing else', () => {
   for (const k of ['y', 'j', 'k', 'b', 'l']) assert.equal(panelKey(key({ key: k })), k);
   assert.equal(panelKey(key({ key: 'x' })), null);
   assert.equal(panelKey(key({ key: 'Y' })), null);
@@ -24,9 +26,7 @@ test('panel keys stay out of fields, modifiers and handled keys', () => {
   assert.equal(panelKey(key({ key: 'y', defaultPrevented: true })), null);
 });
 
-const press = (k: string, over: object = {}) => ({
-  key: k, defaultPrevented: false, ctrlKey: false, metaKey: false, altKey: false, target: inside('none'), ...over,
-});
+const press = (k: string, over: object = {}) => key({ key: k, ...over });
 
 test('z, c and b are the board keys', () => {
   assert.deepEqual(['z', 'c', 'b', 'x', 'Z'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', null, null]);
@@ -126,4 +126,33 @@ test('z, c and b are quiet with focus inside the ticket panel; m is not, and out
   for (const k of ['z', 'c', 'b']) assert.equal(boardKey(press(k, { target: panel })), null, k);
   assert.equal(boardKey(press('m', { target: panel })), 'move');
   assert.deepEqual(['z', 'c', 'b', 'm'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', 'move']);
+});
+
+test('a, R and X accept, reject and delete: not while typing, held, modified or in a dialog; r still reloads', () => {
+  assert.deepEqual(['a', 'R', 'X'].map((k) => panelKey(press(k))), ['accept', 'reject', 'delete']);
+  for (const k of ['A', 'r', 'x']) assert.equal(panelKey(press(k)), null, k);
+  assert.equal(globalKey(press('r')), 'refresh');
+  assert.equal(globalKey(press('R')), null);
+  for (const k of ['a', 'R', 'X']) {
+    for (const over of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { repeat: true }, { defaultPrevented: true }])
+      assert.equal(panelKey(press(k, over)), null, `${k} ${JSON.stringify(over)}`);
+    for (const where of ['input', 'textarea', 'select', '[contenteditable]', 'dialog', '[role="dialog"]'])
+      assert.equal(panelKey(press(k, { target: inside(where) })), null, `${k} in ${where}`);
+  }
+  assert.equal(panelKey(press('j', { repeat: true })), 'j', 'stepping may repeat');
+});
+
+// A disabled box drops the focus to the page, so the target alone does not say
+// that a dialog stands over it.
+test('no page key is taken while a modal dialog is open, wherever the focus is', () => {
+  Object.assign(globalThis, { document: { querySelector: (s: string) => (s === 'dialog:modal' ? {} : null) } });
+  try {
+    assert.equal(closesPanel(press('Escape')), false);
+    for (const k of ['y', 'j', 'k', 'b', 'l', 'a', 'R', 'X']) assert.equal(panelKey(press(k)), null, k);
+    for (const k of ['z', 'm', 'j']) assert.equal(boardKey(press(k)), null, k);
+    for (const k of ['r', '?', 'S', 'L']) assert.equal(globalKey(press(k)), null, k);
+    assert.equal(searchKey(press('k', { ctrlKey: true })), false);
+  } finally {
+    Reflect.deleteProperty(globalThis, 'document');
+  }
 });

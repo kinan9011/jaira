@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,10 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:44:00Z
+updated-at: 2026-12-23T14:46:42.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
+outcome-what: "Settings has segmented controls and switches, compact cards and lane rows with up, down and on/off; release notes are all on one page; fixed the roadmap arrow keys, long epic short names and ticket rows at phone width."
+outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, and three phone-width faults came from earlier reviews."
+outcome-resolves: "DoD 1-5, 7, 8, 10-19 met with tests. Checked: concurrency (refused switch-off after another session moved a ticket in, newest pick wins), error paths (refusals at the row, notes load failure), unusual input (hand-written values, 200-letter names, 28 mark combinations), permissions (notifications blocked, unsupported, dismissed). Open: 6 (aliases, second round), 9 and 20 (person), 21 and 22 (after ZQGNKV). Only Chromium was run."
 ---
 
 # Web board redesign: settings and release notes in the new look
@@ -46,7 +49,8 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] All release notes are on one page, unread ones marked
   proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: head 8347cea7: npm test 375/375, e2e 194/194 Chromium, go test ./... exit 0, dist equals a fresh build, core/release/notes/815N4H.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
@@ -98,7 +102,7 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
 - [x] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
 - [x] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
-- [~] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
+- [x] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
 - [ ] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
 
 ## Progress
@@ -118,3 +122,4 @@ claimed-at: 2026-12-23T14:06:06Z
 - **2026-12-23 14:09 · Kinan** — pre-process: input classes. Empty: no lanes, no notes in the build, no epic name beside the title. Large: about 45 releases on one page, a 200-letter lane or epic name, a hand-written model name (dropdown). Special characters: Cyrillic in the languages; notes, lane and epic texts stay text, never markup. Two at once: another session moves a ticket into the lane being switched off (server refuses), quick double picks (the newest answer speaks for its row, tests exist), a repo switch while a write is out (tests exist). Halfway failure: a lost answer keeps what was typed (tests exist). Permissions: browser notifications blocked, unsupported or dismissed; storage switched off, where compact cards only last for the visit. CRLF, Windows and paths: not touched. Blocker rule: default.
 - **2026-12-23 14:11 · Kinan** — in-progress: the roadmap arrow failure reproduced as guessed: focus() alone leaves the box partly outside the .frame at 390px; preventScroll + scrollIntoView(nearest) fixes it. All three edges reproduced by failing e2e before the fix.
 - **2026-12-23 14:42 · Kinan** — teamlead 2026-12-23, through the dispatcher: definition-of-done items 21 and 22 (from the review of 6NACPE) are done in the second round, together with item 6, after ZQGNKV is merged into feat/web-board, because ZQGNKV changes TicketPanel.svelte too. Open items 6, 21 and 22 are no finding in the first critique and optimize round. 6NACPE is in feat/web-board (7d0f28a4): it is merged into this branch once the first round's in-progress work is committed. Stop before testing until ZQGNKV is in. The final report names the head sha and, for that head, e2e Chromium, e2e Firefox, npm test, go test, hunt and review verdict. The items 'seen by a person' stay open; the teamlead carries out the acceptance.
+- **2026-12-23 14:44 · Kinan** — in-progress round 1 done (head 8347cea7); open: item 6 and plan step 17 (aliases, second round), items 9, 20 (person), 21, 22 (wait for ZQGNKV). Findings: (1) shared sheet/row styles are scoped '.page > .narrow' because PanelSlot has its own .narrow class; a page overriding them needs higher specificity (LogbookPage). (2) Icon.svelte gets only the 'up' line; 6NACPE adds up/down/copy/more at the same anchor and the base already has a 'down' further below, so check for a duplicate 'down' key when merging. (3) No screenshot comparison of epics/roadmap: their changes are checked by geometry e2e only.

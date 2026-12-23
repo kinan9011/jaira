@@ -10,5 +10,6 @@ export function closeBeside(dlg: HTMLDialogElement) {
   };
   let from = false;
   dlg.addEventListener('pointerdown', (e) => (from = beside(e)));
-  dlg.addEventListener('click', (e) => from && beside(e) && dlg.close());
+  // A dialog that says aria-busy is writing and stays.
+  dlg.addEventListener('click', (e) => from && beside(e) && dlg.getAttribute('aria-busy') !== 'true' && dlg.close());
 }

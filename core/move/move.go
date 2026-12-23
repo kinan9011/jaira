@@ -53,6 +53,9 @@ type Request struct {
 	// the move, so a person's send-back and the reason for it land together
 	// or not at all. Empty writes none.
 	Note string
+	// Answers is the question Note answers: the same write empties it, unless it
+	// reads differently by then. Empty empties none.
+	Answers string
 	// Stage is applied and PERSISTED before the gate runs — the CLI stages
 	// outcome, question and commits this way, and a refused move keeps them:
 	// requiring two commands to satisfy one move would be a poor contract for
@@ -81,6 +84,19 @@ func CheckFrom(t *ticket.Ticket, from string) error {
 	if from != "" && t.Status != from {
 		return fmt.Errorf("%w: it is in %s now, not %s; nothing was written", ErrElsewhere, t.Status, from)
 	}
+	return nil
+}
+
+// Answered empties t's question where it still reads as the one answered: a
+// newer one stays.
+func Answered(t *ticket.Ticket, question string) error {
+	if question == "" || t.Question != question {
+		return nil
+	}
+	if err := t.Doc().SetScalar(ticket.FieldQuestion, ""); err != nil {
+		return err
+	}
+	t.Question = ""
 	return nil
 }
 
@@ -240,6 +256,9 @@ func Move(s *ticket.Store, env gate.Env, id string, req Request) (*Result, error
 			}
 		}
 		if err := t.Doc().SetScalar(ticket.FieldStatus, req.To); err != nil {
+			return err
+		}
+		if err := Answered(t, req.Answers); err != nil {
 			return err
 		}
 		if note := strings.TrimSpace(req.Note); note != "" {

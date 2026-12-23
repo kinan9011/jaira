@@ -5,7 +5,7 @@ export { handleOf, isOpen } from './model/handle';
 export { behindRef } from './model/behind';
 export { default as TicketCard } from './ui/TicketCard.svelte';
 export { default as NoteItem } from './ui/NoteItem.svelte';
-export type { FullTicket, Item } from './model/full';
+export type { FullTicket, Item, PanelData } from './model/full';
 export { fetchFull } from './api/full';
 export { blockers, linkFor, firstBlocker, commitsLabel, placeOf } from './model/full';
 export { panel, loadPanel, putPanel } from './model/panel.svelte';
