@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:24Z
+updated-at: 2026-12-23T03:53:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
@@ -56,7 +56,8 @@ claimed-at: 2026-12-23T02:43:07Z
   proof: internal/cli/web_logbook_test.go TestWebFilesTheCountedTicketsOfTheLastLane, TestWebFilesAndRestoresOnASharedBoard
 - [x] The list endpoint handles, each pinned by a Go test: an empty logbook, a folder without a date, a milestone file, a file that does not parse, the same ticket on the board and filed, a duplicate, an obsolete and a wontfix rejection, and a ticket rejected on its ref (listed, no Restore)
   proof: internal/cli/web_logbook_test.go TestWebListsTheLogbook, TestWebListsATicketRejectedOnItsRef
-- [ ] acceptance rule: leaving a ticket on the board is the lesser mistake than filing one the person was not asked about
+- [x] acceptance rule: leaving a ticket on the board is the lesser mistake than filing one the person was not asked about
+  proof: files only the ids counted at the question (features/file-away/model/form.svelte.ts snapshot; TestWebFilesTheCountedTicketsOfTheLastLane)
 
 ## Options
 
