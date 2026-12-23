@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:43:49Z
+updated-at: 2026-12-23T04:43:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
@@ -125,3 +125,4 @@ Let stand: native dialog as popover, chips for every condition, search button on
 Checked: the five findings of round 1 and the commit that answers them (cc360a68), nothing else. All five are answered: ticks go through addValue, chips have their own keys, Scan() returns ErrNoStore, the known keys are compared on both sides, the leftovers are gone.
 How the finding was found: 14592 made-up filters through addValue, comparing conditions() before and after. 102 were wrong, all of this one kind; with the trim above, 0 are wrong.
 Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in core/filter/filter.go does not, although the comment on top of filterterm.ts says both follow the same rules. No case in terms.json covers it. The terminal board's gap is older than this ticket.
+- **2026-12-23 04:43 · Kinan** — critique round 2: fixed with the trim named in the finding. A throwaway brute force over 814359 (filter, key, value) cases compared conditions() before and after addValue: 0 wrong. No new release note line: the fault was never released and the tick line in S95K9J.md already says it. At this tree: npm test 356, e2e Chromium 162/162, go test ./... ok, dist rebuilt. Firefox not rerun (pure string function change).
