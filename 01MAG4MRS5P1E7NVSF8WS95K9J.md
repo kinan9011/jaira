@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:50:16Z
+updated-at: 2026-12-23T10:50:30Z
 updated-by: Kinan
-claimed-by: DZQ75T-3795700
-claimed-at: 2026-12-23T09:34:30Z
+claimed-by: DZQ75T-1693588
+claimed-at: 2026-12-23T10:50:30Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 5 merged feat/web-board (6F39PB): the header and empty board open the new Create epic dialog, one shared Popover."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked for the merge: concurrency (no new shared state), error paths (popover teardown still resets its owner's flag), unusual input (none new), permissions (no new input trusted). npm test 369, e2e Chromium 177/177, go test ./... exit 0, go vet and gofmt clean. Firefox not run on the merged head."
