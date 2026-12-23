@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:56:35Z
+updated-at: 2026-12-23T06:56:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-3846705
 claimed-at: 2026-12-23T06:53:02Z
@@ -101,3 +101,8 @@ A lane lit by a drag needs a solid header background (hover tint over var(--body
 Flow map: at 14 lanes with the panel open a stage is under 50px and +n would be cut. Give stages a minimum width (about 96px with cap 5, 72px with cap 3), let the map scroll sideways in an inner row, and measure the bar against that row.
 Playwright: lane(x).hover() aims at the middle of the section, which is now as tall as the longest lane. If hold() gets flaky, hover the header or the sideways name instead.
 Tag and milestone dots: slots() already gives a dark and a light value; light-dark(l, d) works since color-scheme is set. slots() stays, five other places use it.
+- **2026-12-23 06:56 · Kinan** — Kept although the design leaves it out (rule Kinan 2026-12-23), and left out on purpose (pre-process 2026-12-23).
+Kept: the ring also for a fresh review and for a card that waits for a person, now in the lane's colour, c turns it off; the filter highlight in title, goal, id and, as a frame round the avatar, in the assignee's name (whole name in the tooltip and as accessible name); the read-only mark on a lane without a file; logbook cards under the last lane (no mark in the flow map, not counted, as today).
+More than two tags or one milestone: +n with all names in the tooltip.
+Left out: compact cards (815N4H), agents button (S95K9J, removes SessionsStrip), spring-back of a cancelled drag (the browser's own drag does not offer it).
+updated_by_me and plan_done/plan_total stay in the board answer; only the page's use on the card goes. blocker-rule and stop-after-fix are left at their defaults.
