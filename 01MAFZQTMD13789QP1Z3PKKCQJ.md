@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:13:26Z
+updated-at: 2026-12-23T00:16:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
@@ -117,3 +117,4 @@ Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a r
 - **2026-12-23 00:12 · Kinan** — review: done at eafaa3a8
 - **2026-12-23 00:12 · Kinan** — review: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
 - **2026-12-23 00:13 · Kinan** — lean round: fix is under 50 lines, no lock or parser, so I set stop-after-fix=true
+- **2026-12-23 00:16 · Kinan** — waiting: npm run e2e (background task bg1wbrgun) since 01:16; dist rebuilt, npm test 318/318
