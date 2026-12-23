@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,10 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:54:54Z
+updated-at: 2026-12-23T03:53:35.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-3315255
-claimed-at: 2026-12-23T00:43:23Z
+claimed-by: DZQ75T-1388515
+claimed-at: 2026-12-23T02:43:07Z
+outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them"
+outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
+outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names the kept ones; Go, unit and e2e tests cover it"
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
@@ -39,18 +42,25 @@ claimed-at: 2026-12-23T00:43:23Z
   proof: internal/cli/web_logbook_test.go TestWebListsTheLogbook, TestWebListsATicketRejectedOnItsRef
 - [x] One endpoint files the last lane as jaira logbook --all does and names the tickets it kept (Go test)
   proof: internal/cli/web_logbook_test.go TestWebFilesTheCountedTicketsOfTheLastLane; core/edit/file.go LogbookLane shared with internal/cli/logbook.go
-- [ ] The page is grouped by day, Restore works, and an empty logbook says so
-- [ ] File away is on the last lane; the terminal hint in the header is gone
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] The page is grouped by day, Restore works, and an empty logbook says so
+  proof: core/web/ui/src/pages/logbook/ui/LogbookPage.svelte; model/list.test.ts; e2e 'File away asks with the count...' and 'an empty logbook says so'
+- [x] File away is on the last lane; the terminal hint in the header is gone
+  proof: widgets/board/ui/Board.svelte File away button, Header.svelte chip; e2e 'the "to file" chip asks the same question and names no command'
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 324/324; e2e 156/156 Chromium and Firefox; go test ./... exit 0; dist rebuilt; core/release/notes/JSB4P0.md
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md Header, Board and Logbook view paragraphs, API tables
 - [ ] seen by a person: file all, open the logbook, restore one
-- [ ] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [x] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
+  proof: features/file-away/ui/FileAwayDialog.svelte; e2e 'File away asks with the count, files all but a held one, and the logbook restores'
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: e2e 156/156 Chromium and Firefox, no existing check dropped; header chip and filed cards under Done stay
 - [x] File away files exactly the tickets its question counted: one that left the lane meanwhile is named and not filed, one that arrived meanwhile stays, tickets on their ref only and tickets of another board are never counted or filed, and a second identical request files nothing (Go test)
   proof: internal/cli/web_logbook_test.go TestWebFilesTheCountedTicketsOfTheLastLane, TestWebFilesAndRestoresOnASharedBoard
 - [x] The list endpoint handles, each pinned by a Go test: an empty logbook, a folder without a date, a milestone file, a file that does not parse, the same ticket on the board and filed, a duplicate, an obsolete and a wontfix rejection, and a ticket rejected on its ref (listed, no Restore)
   proof: internal/cli/web_logbook_test.go TestWebListsTheLogbook, TestWebListsATicketRejectedOnItsRef
-- [ ] acceptance rule: leaving a ticket on the board is the lesser mistake than filing one the person was not asked about
+- [x] acceptance rule: leaving a ticket on the board is the lesser mistake than filing one the person was not asked about
+  proof: files only the ids counted at the question (features/file-away/model/form.svelte.ts snapshot; TestWebFilesTheCountedTicketsOfTheLastLane)
 
 ## Options
 
@@ -69,15 +79,15 @@ claimed-at: 2026-12-23T00:43:23Z
 - [x] internal/cli/web_logbook.go: filing under w.begin() through edit.LogbookLane with only = this board and these ids; kept holds the after-done refusals, the tickets left behind with their reason, and one line per asked id that is neither filed nor named there ('X is no longer in done')
 - [x] Test on a board with a remote: file the lane, then POST tickets/{id}/restore brings one back; go vet, go test for core/ticket, core/edit, core/lane, core/web, internal/cli, then the full suite under go.lock
 - [x] Two rows in the Writes and Board tables of docs/superpowers/specs/2026-12-19-web-board-design.md and core/release/notes/JSB4P0.md with the API line; commit 1 with code, tests, spec, note and ticket file; push
-- [ ] WAIT until 44VTZY is merged into origin/feat/web-board, then merge that into this branch and read its control classes in app/styles.css. Nothing below starts before; nothing is taken from origin/feat/44vtzy itself
-- [ ] COMMIT 2, page. Unit tests first for the pure parts: grouping by day with Today, Yesterday, date with year, 'No date' last (day strings read as local dates, never as UTC), the line that says how a ticket ended, and which tickets of the last lane File away counts
-- [ ] pages/logbook, wired into App.svelte in place of 'is coming': loading, error, empty and unopenable-repo states; createShown as in RoadmapPage, read again on every live board change; Main 199-201 with .page, .narrow, .sheet, .set. No Restore on a ticket rejected on its ref: say why instead
-- [ ] Restore through post() of features/edit-ticket (export it, busyOf and refusalOf), so queue warnings keep working; a refusal shows in its row; success says 'X is back on the board' with Open, which goes to the ticket's own board
-- [ ] features/file-away: one dialog, opened by module state as epicForm is, holding a snapshot of repo, board, lane and ids. It asks 'File away N finished tickets?', says how many of them the filter hides, and that there is no undo; the button is off while a ticket in it has unsaved text, naming it. The same dialog then shows N filed, the kept tickets with their reasons, a push failure, and a link to the logbook
-- [ ] widgets/board/ui/Board.svelte: File away in the header of the first terminal lane while it holds a ticket this clone can file. Header.svelte: the 'N to file' chip stays from ten tickets on, but opens the same question instead of naming the terminal command
-- [ ] e2e in e2e/move.e2e.ts: cancel files nothing; confirm files all but one with an open after-done step and names it; the link opens the logbook; Restore puts the ticket back; empty logbook; the chip opens the question and no 'jaira logbook --all' is on the page; a reason holding HTML is drawn as text
-- [ ] Look at it with playwright against a throwaway board, light and dark, 1440 and 390px, beside board.css; keyboard and focus in the dialog
-- [ ] Spec: Header, Board, sidebar links and a new Logbook view paragraph; user lines in core/release/notes/JSB4P0.md; rebuild core/web/ui/dist, then the binary; npm test, npm run e2e in Chromium and Firefox, go test ./...; commit 2; push
+- [x] WAIT until 44VTZY is merged into origin/feat/web-board, then merge that into this branch and read its control classes in app/styles.css. Nothing below starts before; nothing is taken from origin/feat/44vtzy itself
+- [x] COMMIT 2, page. Unit tests first for the pure parts: grouping by day with Today, Yesterday, date with year, 'No date' last (day strings read as local dates, never as UTC), the line that says how a ticket ended, and which tickets of the last lane File away counts
+- [x] pages/logbook, wired into App.svelte in place of 'is coming': loading, error, empty and unopenable-repo states; createShown as in RoadmapPage, read again on every live board change; Main 199-201 with .page, .narrow, .sheet, .set. No Restore on a ticket rejected on its ref: say why instead
+- [x] Restore through post() of features/edit-ticket (export it, busyOf and refusalOf), so queue warnings keep working; a refusal shows in its row; success says 'X is back on the board' with Open, which goes to the ticket's own board
+- [x] features/file-away: one dialog, opened by module state as epicForm is, holding a snapshot of repo, board, lane and ids. It asks 'File away N finished tickets?', says how many of them the filter hides, and that there is no undo; the button is off while a ticket in it has unsaved text, naming it. The same dialog then shows N filed, the kept tickets with their reasons, a push failure, and a link to the logbook
+- [x] widgets/board/ui/Board.svelte: File away in the header of the first terminal lane while it holds a ticket this clone can file. Header.svelte: the 'N to file' chip stays from ten tickets on, but opens the same question instead of naming the terminal command
+- [x] e2e in e2e/move.e2e.ts: cancel files nothing; confirm files all but one with an open after-done step and names it; the link opens the logbook; Restore puts the ticket back; empty logbook; the chip opens the question and no 'jaira logbook --all' is on the page; a reason holding HTML is drawn as text
+- [x] Look at it with playwright against a throwaway board, light and dark, 1440 and 390px, beside board.css; keyboard and focus in the dialog
+- [x] Spec: Header, Board, sidebar links and a new Logbook view paragraph; user lines in core/release/notes/JSB4P0.md; rebuild core/web/ui/dist, then the binary; npm test, npm run e2e in Chromium and Firefox, go test ./...; commit 2; push
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. File away: there is no Undo and Restore works one ticket at a time, so the button asks first. Features the design leaves out stay, in the new look: nothing that works today is lost.
@@ -95,3 +105,4 @@ claimed-at: 2026-12-23T00:43:23Z
 - ZQGNKV owns the toast. Until then the result shows in the File away dialog. S95K9J owns the header and XE0N4S the lanes: the change there is one button each.
 - **2026-12-23 00:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-3315255 held it for 2 minutes; that shell is gone and the ticket had no writes since the move into this lane, so it is most likely the dispatcher's own claim. Not stolen.
 - **2026-12-23 00:54 · Kinan** — Commit 1 (server, plan 1-8) is done; go test ./... green. Next: plan 9, wait for 44VTZY in origin/feat/web-board, then the page. For the page: POST /logbook takes full ticket ids; 'kept' also carries the board's unreadable and duplicate-file lines, as jaira logbook --all prints them, so a list of kept lines can be longer than count minus filed; place 'ref' means no Restore. Old quirk, not changed: POST tickets/{id}/restore on a ticket rejected on its ref answers 404 '. is not in the archive' (core/edit/file.go Restore: empty path equals the missing map entry).
+- **2026-12-23 03:53 · Kinan** — Page done. Looked at it in Chromium light/dark, 1440/390px against board.css. Small points for others: (1) the File away button sits in the lane header, so a filter that hides every card of Done turns the lane thin and the button goes with it; the chip (10+) still asks. (2) the header filter box shows on the Logbook page and does nothing there (as on Roadmap): S95K9J owns the header. (3) e2e: earlier tests register a second repository, so a new test must call home() first. (4) kept lines are the CLI's wording and name 'jaira dod' commands.

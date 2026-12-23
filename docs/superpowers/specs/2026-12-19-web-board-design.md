@@ -182,12 +182,23 @@ what was read).
   TUI `/`: `key:value`, comma for or, quotes), chips for active filters, the
   milestone, person and tag pickers, search, "Needs me", "New epic". The
   address carries the filter as `q=` and "Needs me" as `me=1`; a repository
-  switch clears both, a board switch keeps them.
+  switch clears both, a board switch keeps them. From ten finished tickets on
+  an "N to file" chip opens the File away question.
 - **Board**: lanes left to right in the board's order, horizontal scroll. A lane
   has its name, kind icon and count, and its cards. Empty lanes are thin
   vertical strips with the name written sideways (D6); they take a drop. A
   lane colour follows `kind`: agent lanes by position, human amber, terminal
-  green, parking red (the colours of the old portal's lane filter).
+  green, parking red (the colours of the old portal's lane filter). The header
+  of the first terminal lane carries File away while the lane holds a ticket
+  this clone has a file for. It asks once, with the count of the whole lane
+  (and how many of them the filter hides) and that there is no undo; it is off
+  while one of them has unsaved text. The same dialog then says how many were
+  filed, why the others stayed, and links to the logbook (JSB4P0).
+- **Logbook view**: every ticket off the board (`GET logbook`), grouped by day
+  (Today, Yesterday, the date; "No date" last), each with how it ended and
+  Restore. A ticket rejected on its ref says instead why it cannot be restored
+  here. A restore offers Open, on the ticket's own board. An empty logbook says
+  so (JSB4P0).
 - **Detail drawer** (right, opened by click or `enter`): title, flags,
   lane, assignee, tags, goal, context, DoD / plan / after-done with state and
   proof, notes newest last, markdown body, outcome, review, links

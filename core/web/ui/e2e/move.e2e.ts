@@ -2872,6 +2872,78 @@ test('at 759px the sidebar is a drawer, at 760px it is not', async () => {
   }
 });
 
+const asked = () => page.getByRole('dialog', { name: /^File away \d+ finished|filed in the logbook$/ });
+const toView = (v: string) => page.evaluate((v) => (location.hash = location.hash.replace(/^(#\/[^/]+)\/.*$/, `$1/${v}`)), v);
+
+test('File away asks with the count, files all but a held one, and the logbook restores', async () => {
+  await home();
+  jaira('logbook', '--all');
+  const plain = ticket('file me', 'signoff');
+  const rest = ticket('file me too', 'signoff');
+  const held = ticket('held by a step', 'signoff');
+  jaira('dod', held, '--after-done', '--add', 'upload it');
+  for (const id of [plain, rest, held]) jaira('move', id, '--to', 'done', '--force');
+  const gone = ticket('never to be');
+  jaira('reject', gone, '--why', '<img src=x onerror=alert(1)>', '--force');
+  await inLane(held, 'done');
+
+  const open = lane('done').getByRole('button', { name: 'File away' });
+  await open.click();
+  await asked().getByRole('heading', { name: 'File away 3 finished tickets?' }).waitFor();
+  await asked().getByText('There is no undo').waitFor();
+  await asked().getByRole('button', { name: 'Cancel' }).click();
+  await asked().waitFor({ state: 'detached' });
+  assert.ok(onBoard(plain) && onBoard(rest) && onBoard(held));
+
+  await open.click();
+  await asked().getByRole('button', { name: 'File away' }).click();
+  await asked().getByRole('heading', { name: '2 filed in the logbook' }).waitFor();
+  await asked().getByRole('listitem').filter({ hasText: show(held).handle }).waitFor();
+  assert.ok(!onBoard(plain) && !onBoard(rest) && onBoard(held));
+
+  await asked().getByRole('button', { name: 'Open logbook' }).click();
+  const today = page.getByRole('region', { name: 'Today' });
+  await today.getByRole('listitem').filter({ hasText: 'file me too' }).getByText(/^Done, filed/).waitFor();
+  await page.getByText('<img src=x onerror=alert(1)>').waitFor();
+  assert.equal(await page.locator('main img').count(), 0);
+  assert.equal(await page.getByRole('button', { name: `Restore ${show(plain).handle}` }).count(), 1);
+  await page.getByRole('button', { name: `Restore ${show(plain).handle}` }).click();
+  await page.getByText(`${show(plain).handle} is back on the board`).waitFor();
+  assert.ok(onBoard(plain));
+  await page.getByRole('button', { name: 'Open', exact: true }).click();
+  await inLane(plain, 'done');
+  assert.ok(page.url().includes(`ticket=${plain}`));
+  await panel().getByText(show(plain).handle).first().waitFor();
+});
+
+test('an empty logbook says so; a failed load too', async () => {
+  await home();
+  await page.route('**/api/repos/*/logbook', (r) => r.fulfill({ json: { tickets: [] } }));
+  await toView('logbook');
+  await page.getByText('The logbook is empty.').waitFor();
+  await page.unrouteAll();
+  await page.route('**/api/repos/*/logbook', (r) => r.fulfill({ status: 500, json: { error: 'disk gone' } }));
+  await page.reload();
+  await page.getByRole('alert').getByText('disk gone').waitFor();
+});
+
+test('the "to file" chip asks the same question and names no command', async () => {
+  await home();
+  const id = ticket('one to file', 'signoff');
+  jaira('move', id, '--to', 'done', '--force');
+  await page.route('**/api/repos/*/board?*', async (r) => {
+    const res = await r.fetch();
+    await r.fulfill({ response: res, json: { ...(await res.json()), to_file: 10 } });
+  });
+  await page.reload();
+  await page.getByRole('button', { name: '10 to file' }).click();
+  await asked().waitFor();
+  assert.ok(!(await page.locator('body').innerText()).includes('jaira logbook'));
+  await page.keyboard.press('Escape');
+  await asked().waitFor({ state: 'detached' });
+  assert.ok(onBoard(id));
+});
+
 test('nothing was asked of any other host', () => assert.deepEqual([...hosts], ['127.0.0.1']));
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));
