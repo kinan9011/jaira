@@ -4890,6 +4890,17 @@ test('Restore from the panel menu refused with the panel closed is told in a toa
   await refusedGone(id, 'POST', /\/restore$/, () => more('Restore'), closePanel, 'not restored');
 });
 
+test('Restore refused on the Logbook page says why in its row, not in a toast too', async () => {
+  await home();
+  const id = ticket('stays filed');
+  jaira('archive', id);
+  await page.route((u) => u.pathname.endsWith('/restore'), (r) => r.fulfill({ status: 409, json: { error: 'refused' } }));
+  await toView('logbook');
+  await page.getByRole('button', { name: `Restore ${show(id).handle}` }).click();
+  await page.getByRole('alert').getByText('refused').waitFor();
+  assert.equal(await toast().count(), 0);
+});
+
 test('a refusal for a ticket the panel no longer shows is told, one on screen is not told twice', async () => {
   await home();
   const id = ticket('unseen under j', 'signoff');
