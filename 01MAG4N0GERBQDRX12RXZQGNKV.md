@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:20:21Z
+updated-at: 2026-12-23T16:20:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -173,3 +173,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 16:17 · Kinan** — in-progress, critique round 6 finding. Class: what the page says of a ticket's lane must not count a move still out. Fix: moves.ts answered() keeps only answered moves; MoveHost reads the refusal dialog's 'It is in X now' and the picker's marks and 'already in' from that. Not plain data (as the finding suggested): data is stale right after an answered move and would name the old lane. Cards, header and MoveDialog rows stay as they were. New unit test and e2e were red before the fix; npm test 400, 74 targeted e2e on Chromium. Not run: full e2e, Firefox, go test (no Go change). No release note line: the wrong text never shipped.
 - **2026-12-23 16:18 · Kinan** — critique round 7, on bcd87e0e: read only the round 6 finding and the commit that answers it; no code run. Answered: MoveHost gives MoveDialog and the picker the lanes from known, the board plus answered moves only, so a held retry no longer says 'It is in X now'. Leaving out plain data, as the finding had suggested, is right: it is old until the next board answer. Checked by reading: onpick judges by known and moveTo by shown, but a card whose move is still out cannot be picked (canDrag, in m and in the panel's Move), so the two agree for every card in the picker and no pick ends in silence (DoD 11). No new finding. Not done in one pass with optimize: there is no 'review: done at' commit, so the whole diff counts, over 50 lines.
 - **2026-12-23 16:20 · Kinan** — optimize round 4, on bcd87e0e: two small cleanups in search, no behaviour changed. Read closely: the two commits since a356c32a; the rest of the diff read once more. Checked: npm test 400, build, go build, 17 targeted e2e on Chromium (search, recent rows, picker, refusal dialog, held Enter). Not run: full e2e, Firefox, go test; the testing lane does that on the final head.
+- **2026-12-23 16:20 · Kinan** — dispatcher, for this testing round: head 0ba3330f. Full round and hunt run whole on it; results of 53a905c3 and a356c32a do not count, logs get the head in their name. Before a change finding is called an edge, hold it against every definition-of-done item: an unmet item is a blocker under blocker_rule. When the hunt reports a blocker while suites still run, stop the suites and send back at once. Look at the new line 'It is in X now' of the refusal dialog at 390 and 1440 px, light and dark.
