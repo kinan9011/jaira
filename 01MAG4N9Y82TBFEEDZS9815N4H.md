@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T23:57:54Z
+updated-at: 2026-12-23T23:58:49Z
 updated-by: Kinan
-claimed-by: DZQ75T-1627977
-claimed-at: 2026-12-23T14:48:56Z
+claimed-by: DZQ75T-3875516
+claimed-at: 2026-12-23T23:58:49Z
 outcome-what: "Settings has segmented controls and switches, compact cards and lane rows with up, down and on/off; release notes are all on one page; fixed the roadmap arrow keys, long epic short names and ticket rows at phone width. After critique: setting rows share one snippet, dead style rules removed, a failed lane Edit answers at its row."
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, and three phone-width faults came from earlier reviews."
 outcome-resolves: "DoD 1-5, 7, 8, 10-19 met with tests; npm test 386/386, e2e Chromium 219/219. Checked: concurrency (refused switch-off after another session moved a ticket in, newest pick wins), error paths (refusals at the row, notes load failure), unusual input (hand-written values, 200-letter names, 28 mark combinations), permissions (notifications blocked, unsupported, dismissed). Open: 6 (aliases, second round), 9 and 20 (person), 21 and 22 (after ZQGNKV). Only Chromium was run."
