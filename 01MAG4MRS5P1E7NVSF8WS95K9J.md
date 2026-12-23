@@ -26,7 +26,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T00:35:54Z
+updated-at: 2026-12-23T00:35:58Z
 updated-by: Kinan
 ---
 
@@ -56,4 +56,4 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
