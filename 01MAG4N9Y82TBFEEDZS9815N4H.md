@@ -25,8 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:05:37Z
+updated-at: 2026-12-23T14:06:06Z
 updated-by: Kinan
+claimed-by: DZQ75T-588637
+claimed-at: 2026-12-23T14:06:06Z
 ---
 
 # Web board redesign: settings and release notes in the new look
