@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:28:23Z
+updated-at: 2026-12-23T09:28:27Z
 updated-by: Kinan
 ---
 
@@ -54,3 +54,4 @@ updated-by: Kinan
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 09:28 · Kinan** — decision (teamlead 2026-12-23): started before 6NACPE is merged, because Kinan asked for parallel work. 6NACPE owns the ticket panel and its keys (shared/lib/keys.ts is touched by both); take it in from feat/web-board when it is there, at the latest before signoff.
