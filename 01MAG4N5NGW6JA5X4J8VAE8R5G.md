@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:46:53Z
+updated-at: 2026-12-23T04:46:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-295194
 claimed-at: 2026-12-23T04:43:55Z
@@ -157,3 +157,4 @@ No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 04:12 · Kinan** — review: done at 3d65362b
 - **2026-12-23 04:39 · Kinan** — Review fix-now closed: openSheet() in RoadmapPage scrolls the sheet into view (box, unplaced box, Enter; also when the same milestone is tapped again). Bughunt change 2 closed too: .graph is stretched again so .frame's max-height binds and its horizontal scrollbar stays in the window. Left: the pre-existing hunt finding (box hidden behind the sheet on desktop). Both new e2e checks were red on 3d65362b. Screenshots not retaken; the e2e measures positions at 390 and 1280.
 - **2026-12-23 04:44 · Kinan** — critique round 3 (only 1a688d9f against the review fix-now and bughunt change 2; 66 lines without dist, so optimize stays its own pass): both closed, nothing new. openSheet is the one place all three ways of opening use, and scrollIntoView with block nearest is what BoardPage, SearchDialog and LaneEditor do. The frame limit is the line the ticket had dropped (52f8e735), with .graph stretched so it has a height to count from. Let stand: the pre-existing box behind the sheet on desktop (note 03:54). Read only, no tests run in this lane.
+- **2026-12-23 04:46 · Kinan** — optimize round 3: one test cleanup in core/web/ui/e2e/move.e2e.ts, no app change, so dist and release note stay. Checked with a binary built from this tree: npm test 321/321, roadmap e2e 15/15 in Chromium and in Firefox. NOT run here: the full e2e suite and go test ./...; testing owes both.
