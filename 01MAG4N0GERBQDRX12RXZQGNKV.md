@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:02:33Z
+updated-at: 2026-12-23T16:02:48Z
 updated-by: Kinan
-claimed-by: DZQ75T-2382543
-claimed-at: 2026-12-23T15:28:10Z
+claimed-by: DZQ75T-3227750
+claimed-at: 2026-12-23T16:02:48Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys. This round: a held Enter does nothing in dialogs, and a move of several cards names those it left out."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found a held Enter could run an unseen row and left-out cards went unnamed."
 outcome-resolves: "heldPress swallows a repeating Enter on dialog buttons and inputs before any dialog sees it; cards that may not move become named rows in the move dialog, or a toast with handles when none could go. npm test 399/399, e2e 218/218, go test ./... green."
