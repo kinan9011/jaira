@@ -99,7 +99,7 @@
 
   const open = (dlg: HTMLDialogElement) => {
     dlg.showModal();
-    dlg.querySelector('input')?.focus();
+    input.focus();
   };
 </script>
 

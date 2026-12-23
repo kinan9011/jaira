@@ -4515,8 +4515,7 @@ test('a recent row of Ctrl K follows the board while the search is open', async 
 });
 
 test('a chosen or focused recent row that leaves the board selects nothing and the input takes over', async () => {
-  const input = () => search().getByRole('textbox');
-  const focused = () => input().evaluate((el) => el === document.activeElement);
+  const focused = () => searchBox().evaluate((el) => el === document.activeElement);
   for (const focus of [false, true]) {
     await home();
     ticket(`stays ${focus}`);

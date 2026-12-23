@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: in-progress
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,23 +26,23 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:14:05Z
+updated-at: 2026-12-23T17:16:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
-outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. The dialog and picker name no lane from an unanswered move. This round: a chosen or focused recent search row that leaves the board selects nothing and the focus returns to the input; a hit moved to the shown board takes its board name."
+outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. The dialog and picker name no lane from an unanswered move. This round: a chosen or focused recent search row that leaves the board selects nothing and the focus returns to the input; a hit moved to the shown board takes its board name. Then the spec's Search bullet was brought up to that behaviour."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found Enter could open another ticket after a row left, and a row naming its old board."
-outcome-resolves: "Search lists tickets and commands with arrows and Enter, errors shown. Both review fix-now lines closed: npm test 400/400; e2e Chromium 225/225; Firefox 224/225 with the one failure a fault in the new test, fixed and rerun with the 8 search tests in both browsers. Checked for the change: concurrency (row removed or moved by another writer), error and input cases unchanged, no new trusted input. Not run: full go test (core/web and core/release only)."
-review-summary: "docs/superpowers/specs/2026-12-19-web-board-design.md:192 (Search bullet) does not describe what bd254bb0 changed, so DoD 6 is not met: it still ends at \"a ticket that left it drops out of Recently touched\". Add to that sentence: if it was the chosen or focused row, nothing is selected until the person presses an arrow, and the focus is in the search field. Nothing else to change."
+outcome-resolves: "Search lists tickets and commands with arrows and Enter, errors shown. Both review fix-now lines closed: npm test 400/400; e2e Chromium 225/225; Firefox 224/225 with the one failure a fault in the new test, fixed and rerun with the 8 search tests in both browsers. Checked for the change: concurrency (row removed or moved by another writer), error and input cases unchanged, no new trusted input. Not run: full go test (core/web and core/release only). After that only the design spec changed (DoD 6, critique round 8): no dist rebuild, no suite run."
+review-summary: "none"
 round: 9
 back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:48 and model/search.ts selected() - a chosen or focused row of Recently touched that leaves the board while the search is open: the choice jumps to the first row, so the next Enter opens another ticket, and a focused row drops the focus to the page, so arrows and typing do nothing. Fix: a chosen row that is gone selects nothing, and the focus goes back to the input; change the selected() unit test and add the case to the e2e "a recent row of Ctrl K follows the board".
-  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:26 - live() takes title, lane and badge from the shown board but keeps the old board name, so a ticket moved from board two to this one reads "backlog · two" and the click opens board two without its card. Fix: take now.board as well, with an e2e case.
+  optimize round 5, on de88e497: three leftovers of bd254bb0 and an older test removed, no behaviour changed. SearchDialog.svelte focuses its bound input when it opens instead of looking it up a second way; the e2e test for a row that leaves uses the existing searchBox() instead of its own copy; the E and B unit test no longer imports keys.ts a second time.
+  Left: the 'chosen !== null' guard in the focus effect of SearchDialog.svelte looks redundant but is not: Firefox lets the scrolling result list itself take the focus while the answer is out, and without the guard the focus would be pulled away. Left the same second import in older tests of keys.test.ts, there before this ticket.
   note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
-  note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change, new ticket.
+  note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
 test-verdict: "pass: head 0ba3330f; npm test 400/400, e2e chromium 223/223, firefox 223/223, go test -race -count=1 ./... exit 0, build leaves dist unchanged. Probe on a scratch board: normal move toasts, read-only ticket dir shows an error dialog, no toast, file unchanged; 3 races of two pages: one lands, one refused by name. 'It is in Backlog now.' checked at 1440 and 390 px, light and dark, no overflow. DoD 7 and 15 (seen by a person) left open for the person."
 hunt-verdict: "pass: bughunt done at 0ba3330f, 2 change (both edges, noted for review and the person), 0 pre-existing, none filed"
 review-verdict: "accept: no blocker; the diff meets every item an agent can judge, two small search edges go back once as fix-now"
@@ -205,3 +205,5 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 17:12 · Kinan** — in-progress round 9: both fix-now edges closed. selected() returns null for a chosen row that is gone; SearchDialog focuses the input in $effect.pre while the focused row is still in the DOM; live() takes now.board. npm test 400/400, e2e Chromium 225/225, Firefox 224/225 then the one new test was fixed (test bug: it pressed no key when the row was first by default) and rerun with the 8 search tests in both browsers. go test only core/web and core/release.
 - **2026-12-23 17:13 · Kinan** — critique round 8, on bd254bb0: read only the two fix-now points of the review at 0ba3330f and the commit that answers them; no code run. Both are answered in the code, and in the right place: selected() in model/search.ts returns null for a chosen row that is gone (the pure rule, unit tested), SearchDialog hands the focus to the input in one $effect.pre before the row leaves the DOM, live() takes now.board, which is the shown board's name. One finding, left by the fix: docs/superpowers/specs/2026-12-19-web-board-design.md:192 (Search bullet) does not describe what bd254bb0 changed, so DoD 6 is not met: it still ends at "a ticket that left it drops out of Recently touched". Add to that sentence: if it was the chosen or focused row, nothing is selected until the person presses an arrow, and the focus is in the search field. Nothing else to change. Text only: no dist rebuild and no e2e run is needed for it. Not done in one pass with optimize: 63 lines added since 0ba3330f, over 50.
 - **2026-12-23 17:14 · Kinan** — in-progress, critique round 8 finding: spec Search bullet now describes bd254bb0 (a chosen or focused row that leaves: nothing selected until an arrow or typing, focus in the search field). Text only: no dist rebuild, no suite run.
+- **2026-12-23 17:14 · Kinan** — critique round 9, on de88e497: read only the round 8 finding and the commit that answers it (spec text), checked against selected(), typed() and the focus effect in SearchDialog.svelte; no code run. Answered: the Search bullet says that a chosen or focused row that leaves selects nothing until an arrow or typing, with the focus in the search field, and that is what the code does. No new finding. Not done in one pass with optimize: over 50 lines changed since the review at 0ba3330f.
+- **2026-12-23 17:16 · Kinan** — optimize round 5, on de88e497: three small cleanups, no behaviour changed. Read closely: the two commits since 0ba3330f; the rest of the diff read once more. Checked: npm test 400, build, go build, 10 targeted search e2e on Chromium and on Firefox. Not run: full e2e, go test (no Go change); the testing lane does that on the final head. origin/feat/web-board has not moved. The claim still names an ended session (DZQ75T-35456); it was not taken with --steal.
