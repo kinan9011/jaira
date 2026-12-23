@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:18:47.001Z
+updated-at: 2026-12-23T00:19:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
@@ -32,8 +32,8 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: "none: fix is one disabled attribute copied from the Create button, its e2e assertion and a release note line"
-test-verdict: "pass: go test -race ./... rc=0 at 79af4c4a, then internal/cli rc=0 after the fixes; npm test 318; e2e 143/144, the one Settings test flaky (3/3 alone, epic test passes); scratch board: create without follows 400 and no file, no-remote message, two parallel epic creates 200+409. DoD 6 left for a person"
-hunt-verdict: "pass: bughunt done at eafaa3a8, 1 change non-blocker and pre-existing notes for the person"
+test-verdict: "pass: at 7d7fabde npm test 318/318, e2e 144/144 (includes Cancel disabled during a held create), go test core/release core/web ok; Cancel enabled again after a refused create (temporary assertion, passed); dist rebuilt from the sources; DoD 6 left for the person"
+hunt-verdict: "pass: stop-after-fix, no hunt in round 5"
 review-verdict: "accept: definition-of-done items 1 to 5 hold, no blocker. At eafaa3a8 go test ./core/... ./internal/... passes, npm test 318/318, e2e 144/144, a fresh vite build equals the committed dist. One small fix-now edge goes back first; item 6 is the person's"
 review-round: 4
 review-check: |-
