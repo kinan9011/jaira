@@ -21,13 +21,11 @@ context: |-
 definition-of-done: Search lists tickets and commands; arrows and Enter work; search errors are still shown
 tags:
   - web
-blocked-by:
-  - 01MAG4MP2EZ5S90Y6XSY44VTZY
-  - 01MAG4MXZYSTJC6AKKTM6NACPE
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:28:14Z
+updated-at: 2026-12-23T09:28:17Z
 updated-by: Kinan
 ---
 
