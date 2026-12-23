@@ -58,7 +58,7 @@
     <div class="refuse">
       <span class="warn"><Icon name="warn" /></span>
       <div>
-        <strong>{d.names[r.id] ?? r.id}</strong>
+        <strong>{d.names[r.id] ?? handleOf(r.id)}</strong>
         <!-- Not the refusal itself: what rejected the last retry of it. -->
         {#if r.rejected}<p role="alert">{r.rejected}</p>{/if}
         {#each r.refusal!.refused as v}<p>{v.message}</p>{/each}
@@ -70,7 +70,7 @@
     <ul>
       {#each rest as r (r.id)}
         <li>
-          <strong>{d.names[r.id] ?? r.id}</strong>
+          <strong>{d.names[r.id] ?? handleOf(r.id)}</strong>
           {#if r.error}
             <span class="error">{r.error}</span>
           {:else}
@@ -87,7 +87,7 @@
     <label>{LABELS[name] ?? name}<textarea class="field" rows="2" bind:value={d.values[name]}></textarea></label>
   {/each}
   {#if confirming}
-    <p role="alert">Force {forcible.map((r) => d.names[r.id] ?? r.id).join(', ')} into {d.lane}? This overrides {reasons} {reasons === 1 ? 'refusal' : 'refusals'}.</p>
+    <p role="alert">Force {forcible.map((r) => d.names[r.id] ?? handleOf(r.id)).join(', ')} into {d.lane}? This overrides {reasons} {reasons === 1 ? 'refusal' : 'refusals'}.</p>
     <div class="actions">
       <button class="btn bad" onclick={() => { confirming = false; retry(d, true); }}>Yes, override {reasons === 1 ? 'the rule' : 'these rules'}</button>
       <button class="btn" onclick={() => (confirming = false)}>No</button>

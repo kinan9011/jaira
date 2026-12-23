@@ -181,7 +181,7 @@
     else if (name === 'clear') go({ q: '' });
     else menu = name === 'people' ? 'user' : name === 'tags' ? 'tag' : name;
   }
-  // What Ctrl K offers beside tickets; the keys shown are the table's.
+  // What Ctrl K offers beside tickets.
   function commands(): Command[] {
     const page = (view: View, text: string, key?: string): Command => ({ text, key, run: () => pick(view) });
     return [

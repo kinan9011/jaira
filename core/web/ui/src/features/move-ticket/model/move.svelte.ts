@@ -16,6 +16,7 @@ export interface Dialog {
   stale: boolean;
   // Shown to the person since its last answer.
   seen: boolean;
+  // Handle and title; a card gone from the board has none.
   names: Record<string, string>;
   results: MoveResult[];
   asked: Record<string, string[]>;
@@ -85,9 +86,8 @@ export async function moveTo(data: BoardData, from: Record<string, string>, to: 
     if (left.length) say(`${why} (${left.map(handleOf).join(', ')})`);
     return;
   }
-  // A card that is gone from the board has no title left to show.
-  const names: Record<string, string> = Object.fromEntries(left.map((id) => [id, handleOf(id)]));
-  for (const t of Object.values(data.tickets).flat()) if (going.includes(t.id) || left.includes(t.id)) names[t.id] = `${t.handle} ${t.title}`;
+  const names: Record<string, string> = {};
+  for (const t of Object.values(data.tickets).flat()) if (t.id in from) names[t.id] = `${t.handle} ${t.title}`;
   // Those left out are answered already, so the dialog opens and names them.
   const results = left.map((id) => ({ id, moved: false, error: why }));
   const d: Dialog = $state({ to, lane: lane.name, from, stale: false, seen: false, names, results, asked: {}, values: {}, pushError: '', failed: '', busy: false });
