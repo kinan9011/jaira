@@ -25,8 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:28:27Z
+updated-at: 2026-12-23T09:28:44Z
 updated-by: Kinan
+claimed-by: DZQ75T-3727671
+claimed-at: 2026-12-23T09:28:44Z
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
