@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:03Z
+updated-at: 2026-12-23T03:27:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -53,7 +53,8 @@ claimed-at: 2026-12-23T02:43:12Z
 - [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
 - [x] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
   proof: e2e 'an answer is saved as a note', 'a board without in-progress asks for a lane'; panel.test.ts startLane
-- [ ] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
+- [x] Changed-by, commits, epic, last model and plan count are in the panel, because the new card drops them (decision Kinan 2026-12-23)
+  proof: Overview.svelte changed by, Pickers epics; Review.svelte commits and Last model; Checklist.svelte plan n/m
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] Accept, Give back and the answer field with its button are in view without scrolling at 1440x900 and 390x844, also with a 300-character title and a 60-line question or verdict (e2e)
 - [ ] An answer is written once: a double press sends one, a refused or lost request keeps the text and the lane choice, a ticket another session moved meanwhile is refused and not moved; after it landed the question field is empty, unless somebody asked a new question meanwhile (e2e)
