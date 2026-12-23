@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:28:56Z
+updated-at: 2026-12-23T17:28:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -209,3 +209,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 17:16 · Kinan** — optimize round 5, on de88e497: three small cleanups, no behaviour changed. Read closely: the two commits since 0ba3330f; the rest of the diff read once more. Checked: npm test 400, build, go build, 10 targeted search e2e on Chromium and on Firefox. Not run: full e2e, go test (no Go change); the testing lane does that on the final head. origin/feat/web-board has not moved. The claim still names an ended session (DZQ75T-35456); it was not taken with --steal.
 - **2026-12-23 17:16 · Kinan** — dispatcher, for this testing round: head 5a21e121, meant as the final one. Full round and hunt run whole on it: npm test, build, e2e on Chromium and Firefox, go test -race ./..., hunt. Results of earlier heads do not count, logs get the head in their name. Hold a change finding against every definition-of-done item before you call it an edge; a blocker sends back at once. The review's fix-now round is used up: anything smaller than a blocker is a plain note for the person.
 - **2026-12-23 17:28 · Kinan** — bughunt: change: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:21 - class: Ctrl K opened while the shown board has no data yet (page load, repo or board switch, slow read) fixes the recent rows from an empty list, so "Recently touched" never appears until the dialog is closed and opened again; example: board answer takes 1.5 s, Ctrl K after 0.5 s shows only Commands, and still does after the cards are drawn, a second Ctrl K lists the three tickets. An edge, not a blocker: no wrong row, no data lost, typing searches as usual; ran: playwright probe with a delayed /board answer
+- **2026-12-23 17:28 · Kinan** — bughunt: pre-existing: core/web/ui/src/features/move-ticket/ui/MoveDialog.svelte:56 - class: the f key shown on the override button does nothing in every refusal that asks for a text, because showModal puts the focus in the first textarea and the handler leaves textareas alone; example: a move from Todo to Done is refused, f types an "f" into "What was done" and no override question appears; it works only once the focus is out of the field; blame: d7bebbf (before the ticket; the button said "Force (f)" then); ran: playwright probe (focus TEXTAREA, value "f")
