@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T14:52:04Z
+updated-at: 2026-12-23T14:52:06.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1365948
 claimed-at: 2026-12-23T14:42:25Z
-outcome-what: "Ctrl K lists commands and recent tickets (with the card's state badge); restyled lane picker, refusal dialog and key list; toast after moves with Restore after filing/archiving; E and B keys. Critique round 1 fixed: a staying failure message is no longer overwritten, one movedText and keyOf, FileAwayDialog condition. XE0N4S merged."
-outcome-why: "Search found tickets only and was empty until typing; a successful move said nothing."
-outcome-resolves: "DoD 1-6, 8, 10, 12-14 ticked with proof. Open: 9 (needs the full e2e round after all merges), 11 (Answer/Give back need 6NACPE), 7 and 15 seen by a person. Checked: concurrency (say replaces only self-ending toasts), error paths (failed restore stays), long names unchanged, no new input trusted."
+outcome-what: "Ctrl K lists commands and recently touched tickets; new lane picker, refusal dialog and key list; every move ends in a toast or a dialog, File away and Archive offer Restore; E and B open Epics and Board. Merged 6NACPE and moved the toasts into its new panel files, with Answer and Give back added."
+outcome-why: "Search found tickets only and a move that worked said nothing."
+outcome-resolves: "DoD 1-6, 8, 10-14 ticked with proofs; 7 and 15 are for a person; 9 waits for the full e2e round on Chromium and Firefox. Checked: concurrency (toast text and ids are read before each write), error paths (toast only after a write succeeded; refusals stay where shown), unusual input (answer that stays in its lane says nothing), permissions (no new input trusted)."
 review-summary: none
 round: 3
 back-from: testing
