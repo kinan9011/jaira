@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T11:24:28Z
+updated-at: 2026-12-23T12:02:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-2408978
 claimed-at: 2026-12-23T11:24:27Z
@@ -217,3 +217,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 5. On the final head: npm test, go test ./..., full e2e in Chromium and Firefox.
 Then the lanes run on as usual; hunt and review cover everything since bf137b65.
 Scratch files: only in a subfolder named 6nacpe of the shared scratchpad.
+- **2026-12-23 12:02 · Kinan** — dispatcher, teamlead's order: S95K9J lands in feat/web-board before this ticket. Finish the merge round, commit, push, then critique and optimize. Stop before testing: no full test round, no hunt, no review until the teamlead says S95K9J is in feat/web-board. Then merge feat/web-board (never feat/s95k9j itself) and run the full round once. Conflicts to expect: App.svelte, BoardPage.svelte, move.e2e.ts, the web board design spec. Popover.svelte there has the reopen fix and 'align': keep both.
