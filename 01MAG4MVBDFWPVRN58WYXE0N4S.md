@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:17Z
+updated-at: 2026-12-23T08:12:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -52,7 +52,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md 'Card spec'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: npm test 330/330; e2e Firefox 166/166, Chromium 165/166 with 'a note asked first...' passing alone; go test ./... exit 0; dist rebuilt; core/release/notes/XE0N4S.md
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: spec: Card spec, Flow map, Board bullet, API table (agentic), drag and key sections
 - [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
 - [ ] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
