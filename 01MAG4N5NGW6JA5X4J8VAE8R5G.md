@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T02:59:41Z
+updated-at: 2026-12-23T02:59:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -65,7 +65,7 @@ claimed-at: 2026-12-23T00:43:28Z
 - [x] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
 - [x] entities/milestone: model/ratio.ts with its failing test first, ui/MilestoneMeter.svelte, ui/MilestoneBox.svelte (dot, name, n/m, two-line goal, meter); export them from index.ts
 - [x] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
-- [ ] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
+- [x] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
 - [ ] features/edit-milestone/ui: the four dialogs use the shared .btn and .field classes instead of their own button and input styles
 - [ ] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
 - [ ] Look at it in Chromium, light and dark, 1440 and 390px, with a branch, a join, a skipping join, two swimlanes and an unplaced milestone; compare with board.css 203-227; the page itself never scrolls sideways
