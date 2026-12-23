@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:50:03Z
+updated-at: 2026-12-23T10:50:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-3795700
 claimed-at: 2026-12-23T09:34:30Z
@@ -36,7 +36,7 @@ review-summary: "none"
 round: 6
 back-from: testing
 back-by: lane
-back-count: 3
+back-count: "0"
 review-gaps: "Round 5, read the merge de84086e and everything the ticket holds against feat/web-board. Removed: the release note line on Create epic, 6F39PB.md says the same and more. Nothing dead found: tsc with unused checks over the e2e file shows only an older one (move.e2e.ts:2448, left), no caller-less export or CSS from the merge, dist rebuilds identical. Left: features/filter-board and features/filter-tickets each have a FiltersMenu and a chip row with the same focus rule after a removal (about 5 lines); they differ in data (typed q= text against a form with dates and places), labels and wrapping, so one component would change what the Epics page shows. Left: small CSS copies (.cnt in Header, Sidebar and filter-tickets; .sr; the rise keyframes) and BoardPage's .mark, now used by one line only: not worth a new UI build."
 test-verdict: "fail: Firefox e2e 176/177 on e362f487, roadmap box test compares 110.00003 to 110 exactly (passes on feat/web-board); green: npm test 369, go test -race ./..., vet, Chromium e2e 177/177, dist as built, scratch board empty/broken/recover; left for the person: seen by a person"
 hunt-verdict: "pass: bughunt done at e362f487, 0 change, 0 pre-existing"
