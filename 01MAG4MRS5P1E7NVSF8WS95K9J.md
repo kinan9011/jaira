@@ -25,13 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:46Z
+updated-at: 2026-12-23T03:46:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-2807450
 claimed-at: 2026-12-23T03:45:46Z
 outcome-what: "Web board header and page states redesigned: one Filters popover that applies at once (u/M/t), removable filter chips with a shown count, an agents popover replacing the strip, a picked-cards bar, header badges for warnings/to file/update, and screens for loading, empty, no match, unreadable and broken repository plus an offline notice with Retry now. live.ts has offline/retrying/reconnect; filterterm.ts has conditions()."
 outcome-why: "Filtering took three buttons and three modals, agents took a strip above the board, and the page states were single text lines; a failed first board read showed Loading for ever."
 outcome-resolves: "Every machine-checkable DoD item is ticked with its test. Four categories checked: concurrency (closed-stream events, double Retry, queued reads, quick ticks on a synchronous route), error paths (failed first read, failed reread, broken repo, offline), unusual input (quotes, commas, repeated keys, empty values, trailing colon, rowless values, 390px and 500px windows), permissions (filter and server text rendered as text only, nothing new is trusted or written). Known limit: a tick in a group that holds two separate terms (tag:a tag:b) merges them into either, as the old picker did. A person still has to look at each state and the header at 1440, 900 and 390px (DoD 9)."
+review-summary: |-
+  1. core/web/ui/src/features/filter-board/ui/FiltersMenu.svelte pick() (blocker, DoD 13): a tick runs setTerm over all values of the key, so other conditions do not stay as typed. Run: "tag:a tag:b" plus tick c gives "tag:a,b,c" (both becomes either, the board widens); "Tag:UI fix" plus c gives "fix tag:ui,c". Untick is already right through conditions(). Instead: a small function beside conditions() in shared/lib/filterterm.ts that adds the value to the last term of that key and leaves every other term as typed ("tag:a tag:b,c", "Tag:UI,c fix"), and setTerm only when the key has no term yet. Unit tests: two terms of one key, upper case, a name with a comma, "tag:a,", a term with an open quote, a key without a value.
+  2. core/web/ui/src/features/filter-board/ui/FilterChips.svelte (blocker, DoD 12): the each block is keyed by c.text, which is not unique. The filter: tag:a "tag: a"  gives two chips with the text "tag: a", and so does the typed phrase "Needs me" with Needs me on; Svelte throws each_key_duplicate, in the production build too. Instead: key by what conditions() already keeps apart (key and lower-cased value, and an own key for the Needs me chip), not by the shown text. One e2e or unit check with that filter.
+  3. core/web/ui/src/app/App.svelte noBoard: the page matches operating system error wording (Linux and Windows) to learn that .jaira is gone. The place is Scan() in internal/cli/web_board.go: when os.Stat of TicketsDir fails with fs.ErrNotExist, wrap ticket.ErrNoStore instead of the raw error. Then one wording is left and the page tests only for "no .jaira directory".
+  4. core/web/ui/src/shared/lib/filterterm.ts KNOWN: a hand copy of the keys in matchField (core/filter/filter.go) that nothing compares; a key added in Go becomes a wrong chip in silence. The existing pattern is core/filter/testdata/terms.json, run by both sides. Instead: add a "keys" list there, have filter_test.go check that matchField knows each one, and filterterm.test.ts that KNOWN equals it.
+  5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
