@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,22 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T15:03:12.001Z
+updated-at: 2026-12-23T15:35:02.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1627977
 claimed-at: 2026-12-23T14:48:56Z
 outcome-what: "Settings has segmented controls and switches, compact cards and lane rows with up, down and on/off; release notes are all on one page; fixed the roadmap arrow keys, long epic short names and ticket rows at phone width. After critique: setting rows share one snippet, dead style rules removed, a failed lane Edit answers at its row."
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, and three phone-width faults came from earlier reviews."
 outcome-resolves: "DoD 1-5, 7, 8, 10-19 met with tests; npm test 386/386, e2e Chromium 219/219. Checked: concurrency (refused switch-off after another session moved a ticket in, newest pick wins), error paths (refusals at the row, notes load failure), unusual input (hand-written values, 200-letter names, 28 mark combinations), permissions (notifications blocked, unsupported, dismissed). Open: 6 (aliases, second round), 9 and 20 (person), 21 and 22 (after ZQGNKV). Only Chromium was run."
-review-summary: |-
-  1. pages/settings/ui/SettingsPage.svelte: five rows (theme, cards, agents per ticket, chat model, notes language) repeat the same block of label, Choice, hint and refusal, while the switches beside them share the snippet toggleRow. Write one snippet choiceRow(id, name, options, value, onpick, hint, error = '') and render the five rows with it; ids and texts stay.
-  2. Style rules that do nothing or stand twice. Delete justify-self in shared/ui/Choice.svelte (then the class choice too) and for .days and .sw in SettingsPage.svelte, the phone ones included: the auto column is as wide as the control, and at phone width app/styles.css '.set > :nth-child(2):not(.sub)' already says start. Move '.sw:disabled' out of SettingsPage.svelte and LaneEditor.svelte to the .sw rules in app/styles.css. Delete '.sub' in LaneEditor.svelte: '.page > .narrow .sub' in app/styles.css covers it.
-  3. widgets/lane-editor/ui/LaneEditor.svelte openEdit: a failed Edit sets msg without lane, so it shows above the whole list while every other row button answers at its row. Set lane: l.id there.
-  4. core/web/ui/e2e/move.e2e.ts: epicsAnswer, settings and notesAnswer each copy the lookup of the start repository that home() already has. Use one helper that opens a view of it (view, on = page) in all four. In the release notes test drop h.replace('New release', ''): no heading reads that.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: the page padding and the section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter (on implies granted, so never blocked); one stranded and three badly wrapped comments. Left: the lane icon rule stands in entities/lane/model/icon.ts and in widgets/board/ui/Board.svelte until ZQGNKV is merged, whose branch makes Board.svelte use laneIcon; the .muted and .error rules each page has, as everywhere in this UI; EpicsPage keeps its own padding, its phone value differs. Items 6, 21 and 22 wait for the second round."
 ---
 
 # Web board redesign: settings and release notes in the new look
@@ -141,3 +138,5 @@ Checked for 2: in Chromium the four kinds of control have the same place and wid
 Let stand, do not raise again: BoardCard reads boardView.compact itself although band is a prop (note 14:09, keeps Board.svelte free for ZQGNKV); the question before a lane goes off and the separate list of off lanes (note 14:09); '.page > .narrow' and the nth-child rule (note 14:44 and the design's own board.css); laneIcon taken from ZQGNKV; items 6, 21, 22 (note 14:42). The release note lines saying what Remove and left/right used to be follow the pattern of 6F39PB and AE8R5G.
 Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge) has ended.
 - **2026-12-23 15:03 · Kinan** — critique round 1, items 1-4 done: choiceRow snippet, dead style rules gone and .sw:disabled in app/styles.css, failed Edit answers at its row (new e2e, seen failing first), openStart() helper in move.e2e.ts. After the change: npm test 386/386, e2e Chromium 219/219, go test ./core/web/... ok. No release note line: no behaviour users had before changes. Firefox and full go test are left to testing.
+- **2026-12-23 15:04 · Kinan** — critique round 2, read at 3d2b9ef4 (only the four findings of round 1 and the commit that answered them): all four are addressed, nothing new. choiceRow renders the five rows with the same ids and texts; the start repository lookup exists once in move.e2e.ts; .sw:disabled stands only in app/styles.css and in the rebuilt dist; openEdit answers at its row. No tests were run in this pass. Items 6, 21 and 22 stay for the second round (note 14:42).
+- **2026-12-23 15:35 · Kinan** — optimize: no behaviour changed. Screenshots of settings and release notes before and after are byte-identical (light, dark, 1440 and 390px); the logbook was only looked at, at 390px light, as its ticket ids are random. npm test 386/386, e2e Chromium 219/219, go test ./core/web/... ok. After merging ZQGNKV check that Board.svelte has no KIND map of its own any more. Testing was not started: it waits for ZQGNKV (note 14:42).

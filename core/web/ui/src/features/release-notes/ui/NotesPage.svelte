@@ -3,8 +3,8 @@
 
   let { repo }: { repo: string } = $props();
 
-  const info = $derived(release.info);
   // The newest is first; the first release.unread of them are new.
+  const info = $derived(release.info);
   let root: HTMLElement;
   // The version the arrows are on.
   let at = 0;
@@ -77,9 +77,7 @@
 </div>
 
 <style>
-  .page { padding: 4px 20px 40px; }
   p { margin: 0; }
-  section { display: flex; flex-direction: column; gap: 8px; }
   .head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   h2 { margin: 0; scroll-margin-top: 8px; }
   ul { list-style: none; margin: 0; padding: 0; }
@@ -91,5 +89,4 @@
   .bang { flex: none; width: 1ch; text-align: center; }
   code { font-family: var(--mono); font-size: 12px; background: var(--neutral); padding: 0 4px; border-radius: 4px; }
   .muted { color: var(--text2); }
-  @media (max-width: 759px) { .page { padding: 4px 12px 32px; } }
 </style>

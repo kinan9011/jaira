@@ -6,8 +6,8 @@
   import { initial } from '@/shared/lib/initial';
 
   // One card of the board: handle, milestone and assignee; the title; the goal
-  // (not on compact cards);
-  // why it does not move, how far it is and its tags; what an agent is doing.
+  // (not on compact cards); why it does not move, how far it is and its tags;
+  // what an agent is doing.
   // Everything of the ticket is drawn as text, never as markup.
   let { ticket, lane, state, agent, unsent, tags, milestones, band = false, selected = false, filed = false, marks = [], onopen }: {
     ticket: BoardTicket;

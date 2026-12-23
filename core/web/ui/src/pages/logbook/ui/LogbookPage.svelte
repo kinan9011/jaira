@@ -85,9 +85,7 @@
 </div>
 
 <style>
-  .page { padding: 4px 20px 40px; }
   .narrow > p { margin: 0; }
-  section { display: flex; flex-direction: column; gap: 8px; }
   h3 { margin: 0; }
   .narrow ul.sheet { list-style: none; margin: 0; padding: 4px 16px; }
   .narrow .sheet li.set { padding: 10px 0; }
@@ -97,7 +95,4 @@
   .muted { color: var(--text2); }
   .error, .sub.error { color: var(--err-t); }
   .back { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-  @media (max-width: 759px) {
-    .page { padding: 4px 12px 32px; }
-  }
 </style>

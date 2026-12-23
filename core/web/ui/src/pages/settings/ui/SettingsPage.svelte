@@ -229,8 +229,6 @@
 </div>
 
 <style>
-  .page { padding: 4px 20px 40px; }
-  section { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
   h2 { margin: 0; }
   p { margin: 0; }
   .head { display: flex; align-items: baseline; gap: 12px; }
@@ -249,7 +247,4 @@
   .box { display: flex; align-items: center; gap: 8px; padding: 3px 0; overflow-wrap: anywhere; }
   .box span { min-width: 0; }
   code { font-family: var(--mono); font-size: 12px; color: var(--text2); }
-  @media (max-width: 759px) {
-    .page { padding: 4px 12px 32px; }
-  }
 </style>

@@ -3463,7 +3463,6 @@ test('with a milestone open, c after connecting another through a [+] acts on th
 const sidebar = () => page.getByRole('complementary', { name: 'Navigation' });
 const boardButton = () => sidebar().getByRole('button', { name: /^Board(, |$)/ });
 const rail = () => sidebar().getByRole('button', { name: /(Collapse|Expand) sidebar/ }).click();
-// Earlier tests leave other repositories behind: go to the one the server was started in.
 // A view of the repository the server was started in.
 const openStart = (view: string, on: Page = page) =>
   on.evaluate(async (view) => {
@@ -3471,6 +3470,7 @@ const openStart = (view: string, on: Page = page) =>
     location.hash = `#/${repos.find((r) => r.start)!.key}/${view}`;
   }, view);
 
+// Earlier tests leave other repositories behind: go to the one the server was started in.
 async function home() {
   await openStart('board');
   await page.evaluate(() => localStorage.removeItem('jaira-rail'));

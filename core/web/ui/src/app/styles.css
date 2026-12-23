@@ -125,7 +125,9 @@ dialog.modal::backdrop { background: var(--overlay); }
 .sw:disabled { opacity: 0.5; cursor: default; }
 /* A page of sheets and setting rows (Settings, Release notes, Logbook). Under
    .page, as the ticket panel has a .narrow of its own. */
+.page:has(> .narrow) { padding: 4px 20px 40px; }
 .page > .narrow { max-width: 720px; display: flex; flex-direction: column; gap: 28px; }
+.page > .narrow > section { display: flex; flex-direction: column; gap: 8px; }
 .page > .narrow .sheet { background: var(--surface); border-radius: var(--r-box); box-shadow: 0 0 0 1px var(--line); padding: 16px; }
 .page > .narrow .set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
 .page > .narrow .set:first-child { padding-top: 0; }
@@ -140,6 +142,7 @@ dialog.modal::backdrop { background: var(--overlay); }
   .btn:not(.sm) { min-height: 44px; }
   .btn.ico:not(.sm) { min-width: 44px; }
   .chip button::after { inset: -10px; }
+  .page:has(> .narrow) { padding: 4px 12px 32px; }
   .page > .narrow .set { grid-template-columns: minmax(0, 1fr); }
   .page > .narrow .set > :nth-child(2):not(.sub) { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
 }

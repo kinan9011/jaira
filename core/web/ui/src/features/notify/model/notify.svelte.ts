@@ -25,7 +25,7 @@ export function notifyState(wanted: boolean, permission: Permission) {
         : on
           ? 'Notifications on: a ticket that needs you raises one. Click to turn off'
           : 'Notify me when a ticket needs me. Click to turn on';
-  return { on, disabled: blocked && !on, title };
+  return { on, disabled: blocked, title };
 }
 
 export async function toggle() {

@@ -10,10 +10,11 @@
   import Icon from '@/shared/ui/Icon.svelte';
 
   // The terminal's lane screen, in the browser: reorder, switch off (remove),
-  // switch on (add from the catalogue), make a lane, edit its file, publish, pull a drifted lane back from
-  // the catalogue and adopt a teammate's. Every action names a lane by id; the
-  // server resolves it and refuses what the CLI would refuse, and its message is
-  // shown as it said it. Lane edits work on the default board's lanes.
+  // switch on (add from the catalogue), make a lane, edit its file, publish,
+  // pull a drifted lane back from the catalogue and adopt a teammate's. Every
+  // action names a lane by id; the server resolves it and refuses what the CLI
+  // would refuse, and its message is shown as it said it. Lane edits work on
+  // the default board's lanes.
   let { repo, board = '', onwrite }: {
     repo: string;
     board?: string; // the board the page shows; '' is the default
