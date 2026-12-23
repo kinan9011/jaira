@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:31:43Z
+updated-at: 2026-12-23T04:31:45.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
@@ -33,10 +33,10 @@ outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and 
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (Scan keeps non-missing stat errors), unusual input (two terms of one key, commas, open quotes, duplicate chip text), permissions (no new input trusted)."
 review-summary: "1. core/web/ui/src/shared/lib/filterterm.ts addValue() (blocker, DoD 13, new in cc360a68): a space after the colon plus an open quote breaks the typed condition apart. Run: filter  tag: \"my ta  plus a tick on ui gives  tag:ui, \"my ta ; the space now stands outside quotes behind the comma, so the half-typed tag becomes a loose word that must also match (the old code gave  tag:\"my ta\",ui ). Without the space it is right:  tag:ui,\"my ta . Instead: when the term has an open quote, trim the start of that last part as the new value goes in before it, e.g. parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart()). Add one case to the \"added\" table in filterterm.test.ts: 'tag: \"b c' plus d gives 'tag:d,\"b c'."
-round: 2
+round: 3
 back-from: critique
 back-by: lane
-back-count: 1
+back-count: 2
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
