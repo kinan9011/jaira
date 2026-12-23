@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:34:47Z
+updated-at: 2026-12-23T09:43:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -88,3 +88,4 @@ claimed-at: 2026-12-23T09:28:44Z
 - **2026-12-23 09:32 · Kinan** — plan 3, File away (teamlead: bring JSB4P0's message to the shared toast if its behaviour stays). The dialog's result stays only when it has more to say than a count: tickets kept with their reason, a failed push, a write not queued. The plain case becomes the toast. Today's result offers 'Open logbook', the decision asks for 'Restore': give say() a list of actions and show both, 'Open logbook' then 'Restore'; no other toast has two. There is no bulk restore on the server, so several are restored one after the other; closing the page halfway leaves the rest in the logbook, nothing is lost.
 - **2026-12-23 09:33 · Kinan** — plan 4, kept as today where the design differs. Current lane in the picker stays pressable (design disables it: then the keyboard start is lost, and cards from several lanes could not go there). 'Move it' is there without fields too (a rule may have been met elsewhere meanwhile). Force stays possible for part of the tickets. 'f still asks twice' is read as: f asks, a separate press confirms; f f must not move, a held key repeats. Reject and Delete get no toast: the ticket allows Restore only after filing and archiving. The logbook page's own 'is back on the board' line with Open stays, it reports a restore, not a filing. Permissions do not apply: loopback page, one user. CRLF, Windows paths: no file or path is touched here.
 - **2026-12-23 09:33 · Kinan** — for the merge: 6NACPE deletes edit-ticket/ui/Actions.svelte and moves LanePicker and MoveDialog from BoardPage.svelte to move-ticket/ui/MoveHost.svelte; it changes keys.ts next to our two rows and keyTaken now looks for dialog:modal itself. S95K9J rewrites App.svelte's dialog state and drops TickPicker. XE0N4S changes the icon map in Board.svelte (agent and manual lanes differ). Hook the panel's toasts into the success of act() in edit-ticket/model/store.svelte.ts by its name ('logbook', 'archive', 'accept'): both versions of the panel go through it.
+- **2026-12-23 09:43 · Kinan** — in-progress: source, unit tests, spec, release note done; e2e updated+new tests running. Deviations: toast sits at top (not bottom) under 760px so it never covers panel actions; failed/warned Restore toast stays until Close (say(...,stay)); 6NACPE not on umbrella yet, so plan step 14 is done for Accept only - Answer/Give back need say() when merged; move-dialog 'refused' word replaced by .refuse boxes.
