@@ -27,7 +27,9 @@ export const giveBackLanes = (lanes: BoardLane[], status: string) =>
   answerLanes(lanes.slice(0, Math.max(0, lanes.findIndex((l) => l.id === status))));
 
 // Kinan 2026-12-23: in-progress is only preselected; boards name lanes differently.
-export const startLane = (lanes: BoardLane[]) => (lanes.some((l) => l.id === 'in-progress') ? 'in-progress' : '');
+// A picked lane counts only while it is still offered.
+export const startLane = (lanes: BoardLane[], picked?: string) =>
+  [picked, 'in-progress'].find((id) => lanes.some((l) => l.id === id)) ?? '';
 
 // The question on one line: the server refuses a note whose later line reads
 // like a heading or a checklist item.

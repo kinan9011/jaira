@@ -33,9 +33,7 @@
 
   const id = $derived(ticket.id);
   const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
-  // A pick the ticket has since moved past is not offered any more.
-  const picked = $derived(pickedLane(repo, id, 'give-back'));
-  const to = $derived(lanes.some((l) => l.id === picked) ? picked! : startLane(lanes));
+  const to = $derived(startLane(lanes, pickedLane(repo, id, 'give-back')));
   const slot = $derived({ kind: 'new' as const, name: kind });
   const draft = $derived(draftOf(repo, id, keyOf(slot))); // none for delete
   const text = $derived(draft?.text ?? '');

@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,21 +28,20 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T09:20:00Z
+updated-at: 2026-12-23T09:49:02.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-2558658
-claimed-at: 2026-12-23T08:45:25Z
+claimed-by: DZQ75T-3439900
+claimed-at: 2026-12-23T09:20:44Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: the blocked reason is looked up in the ticket's own board, and a lane picked for an answer or Give back stays with the typed text."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; review found that a ticket of another board parked in that board's own lane lost its blocked reason, and that a picked lane fell back to in-progress while the text stayed."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. Both review edges have an e2e test that failed before the fix. Checked: npm test 337, go test core/web and core/release, full e2e 185/185 Chromium and Firefox. Concurrency: a pick the ticket's lanes no longer offer is ignored. Error paths: a refused write keeps text and lane. Unusual input and permissions unchanged. Open: DoD 9, seen by a person."
-review-summary: "Full review of 2ed105e1. The ticket panel of the web board is rebuilt. Under the title stands a box: a ticket in sign-off shows the review verdict with Accept and Give back, a ticket with an open question shows the question, an answer field and a lane choice. Long text scrolls inside the box, so the buttons stay in view. Below it are four tabs (Overview, Review, Notes, Links) that all stay loaded, so typed text survives a change; a fixed foot holds Move and a ... menu. Give back, Reject and Delete are dialogs. An answer is one server write: note, new lane and emptied question together, and only the question that was shown is emptied. Every decision names the lane the person saw, and the server refuses it with nothing written when the ticket has moved. No page key acts behind an open dialog."
+review-summary: "none"
 round: 6
 back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/app/App.svelte:105 looks up "is this a parking lane" in the lanes of the board on screen, not of the ticket's own board; a ticket of another board parked in a lane only that board has (seen in the browser: lane "On hold") shows its badge but not the "blocked <reason>" line under the title. Use panel.ticket.panel.lanes, as panelLane just above it does, and add an e2e case
-  note: edge: the lane picked for an answer or in Give back goes back to in-progress when the dialog is closed or another ticket is opened, while the typed text stays; keep the lane with the text. The lane is visible before the press
+  round 6, only ca26cde4 is new since the last optimize. Folded: the rule 'the picked lane while it is still offered, else in-progress' stood twice, in Ask.svelte and Decide.svelte; it now sits once in startLane (features/edit-ticket/model/panel.ts) with two unit checks. Left: 'parking' in TicketPanel.svelte and panelLane in App.svelte both look up the ticket's lane, but App leaves the logbook out and needs name and tint, so they differ. Left: picks are a map of their own beside the drafts, because a lane can be picked before any text exists. Nothing dead found: the parking prop is gone everywhere. Still open from the review:
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at 2ed105e1, 0 change, 0 pre-existing"
@@ -201,3 +200,5 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 08:57 · Kinan** — review: done at 2ed105e1
 - **2026-12-23 08:57 · Kinan** — review: fix-now: core/web/ui/src/app/App.svelte:105 - parking is looked up in the lanes of the board on screen; use the ticket's own (panel.ticket.panel.lanes, as panelLane above it). Example: ticket on board two in its lane 'On hold', opened from the default board: badge 'On hold', but the 'blocked <reason>' line is missing. Add an e2e case, rebuild dist, run the full e2e.
 - **2026-12-23 09:19 · Kinan** — in-progress round 6 (review send-back): fixed both edges. Parking is now derived in TicketPanel from the ticket's own panel.lanes (the 'parking' prop from App is gone). A picked Answer/Give back lane lives in the store beside the drafts and is forgotten once the text landed. Two new e2e tests failed on the old build first. Full e2e 185/185 Chromium and Firefox; go test only core/web and core/release (no Go file changed). The claim was held by another shell (DZQ75T-2558658) and was not stolen.
+- **2026-12-23 09:20 · Kinan** — critique round 6: none. Read only the two edges of the review at 2ed105e1 (App.svelte:105 parking, picked lane) and commit ca26cde4 that answers them. Both are answered: parking is derived in TicketPanel.svelte from the ticket's own panel.lanes and the prop from App.svelte is gone; the picked lane lives in store.svelte.ts and is dropped after a landed write. A refused write or an ignored second press returns false from drafts.submit, so it keeps the pick. Let stand: the pick is a map of its own and not a field of the draft, because a lane can be picked before any text exists; pressing Discard on the text leaves the pick, which stays visible beside the next answer until the page is reloaded. No test was run in this lane. The fix is about 100 changed lines outside .jaira, so optimize is its own lane.
+- **2026-12-23 09:49 · Kinan** — optimize round 6: one duplicate folded into startLane, no behaviour changed; details in review-gaps. Checked on the rebuilt dist: npm test 337/337, go test ./core/web/... ./core/release/... exit 0, full e2e in Chromium 185/185. Not run: Firefox and the full Go suite (no Go file changed). For testing: origin/feat/web-board is 7 commits ahead; merge it and rebuild core/web/ui/dist before the checks.

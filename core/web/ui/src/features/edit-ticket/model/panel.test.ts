@@ -43,6 +43,8 @@ test('in-progress is preselected where the board has it, else nothing', () => {
   assert.equal(startLane(answerLanes(board)), 'in-progress');
   assert.equal(startLane([lane('doing'), lane('build')]), '');
   assert.equal(startLane([]), '');
+  assert.equal(startLane(answerLanes(board), 'todo'), 'todo');
+  assert.equal(startLane(answerLanes(board), 'done'), 'in-progress');
 });
 
 test('the note keeps the question on one line', () => {
