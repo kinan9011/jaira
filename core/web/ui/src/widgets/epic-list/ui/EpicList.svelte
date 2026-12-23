@@ -3,12 +3,12 @@
   import { TicketCard } from '@/entities/ticket';
   import { DropTarget, startTicketDrag } from '@/features/assign-to-epic';
   import { addQuestion, closeQuestion, visible } from '@/features/close-epic';
-  import { CreateEpicForm } from '@/features/create-epic';
   import { EditEpicForm, type EpicEdit } from '@/features/edit-epic';
   import { renderMarkdown } from '@/shared/lib';
 
-  let { epics, expanded = false, onassign, onremove, onclose, onreopen, oncreate, onedit, onopen }: {
-    epics: Epic[];
+  let { epics, expanded = false, onassign, onremove, onclose, onreopen, onedit, onopen }: {
+    // hidden counts the tickets of an epic the filter keeps out of the list.
+    epics: (Epic & { hidden: number })[];
     // Open every epic's ticket list: a filter's matches must not hide folded.
     // Unset again, each epic is back as the person left it.
     expanded?: boolean;
@@ -18,17 +18,16 @@
     // force is set only after the person confirmed closing with unfinished tickets.
     onclose: (epic: string, force: boolean) => void;
     onreopen: (epic: string) => void;
-    // Takes a member out of the epic: the Remove button, a tap with no drag.
+    // Takes a member out of the epic: the x button, a tap with no drag.
     onremove: (epic: string, id: string) => void;
-    oncreate: (name: string, title: string, description: string) => Promise<void>;
     // Resolves when the edit is written; throws with the server's message.
     onedit: (name: string, edit: EpicEdit) => Promise<void>;
     onopen: (id: string) => void;
   } = $props();
 
-  // Which epics the person unfolded by hand, by name. Only a toggle made
-  // while nothing is forced open counts: the page's own opening is not theirs.
-  let unfolded = $state<Record<string, boolean>>({});
+  // Which epics the person folded, by name. Only a toggle made while nothing
+  // is forced open counts.
+  let folded = $state<Record<string, boolean>>({});
   // The one epic whose editor is open, by name.
   let editing = $state('');
   // Closed epics are finished features: hidden unless the person asks.
@@ -53,20 +52,34 @@
 </script>
 
 <section>
-  <h2>Epics <small>{listed.length}</small></h2>
-  {#if closedCount > 0}
-    <label class="closed-toggle"><input type="checkbox" bind:checked={showClosed} /> Show closed ({closedCount})</label>
-  {/if}
-  <CreateEpicForm {oncreate} />
+  <div class="head">
+    <h2>Epics</h2>
+    <span class="count">{listed.length}</span>
+    <span class="grow"></span>
+    {#if closedCount > 0}
+      <button class="btn ghost sm" aria-pressed={showClosed} onclick={() => (showClosed = !showClosed)}>{showClosed ? 'Hide closed' : `Show closed (${closedCount})`}</button>
+    {/if}
+  </div>
   {#if listed.length === 0}
-    <p class="empty">{closedCount > 0 ? 'No open epics.' : 'No epics yet.'}</p>
+    <p class="drophint">{closedCount > 0 ? 'No open epics.' : 'No epics yet.'}</p>
   {/if}
   {#each listed as epic (epic.name)}
     <DropTarget ondropticket={(t) => drop(epic, t.id, t.from)}>
-      <article class:closed={epic.closed}>
+      <article class:closed={epic.closed} data-epic={epic.name}>
         <header>
-          <h3>{epic.title}{#if nameBeside(epic)} <small class="name" title="the name to type into 'jaira epic …'">{nameBeside(epic)}</small>{/if}{#if epic.closed} <span class="closed-mark">closed</span>{/if}</h3>
-          <EpicProgress done={epic.done} signoff={epic.signoff} total={epic.total} />
+          <div class="names">
+            <h3 title={epic.title}>{epic.title}</h3>
+            {#if nameBeside(epic)}<small class="name" title="the name to type into 'jaira epic …'">{nameBeside(epic)}</small>{/if}
+          </div>
+          {#if epic.closed}<span class="badge">Closed</span>{/if}
+          {#if editing !== epic.name}
+            <button class="btn ghost sm" onclick={() => (editing = epic.name)}>Edit</button>
+            {#if epic.closed}
+              <button class="btn ghost sm" onclick={() => onreopen(epic.name)}>Reopen</button>
+            {:else}
+              <button class="btn ghost sm" onclick={() => close(epic)}>Close</button>
+            {/if}
+          {/if}
         </header>
         {#if editing === epic.name}
           <EditEpicForm
@@ -83,7 +96,7 @@
             <p class="keys">
               {#each epic.external as x (x.key)}
                 <!-- link is set by the server only for an http(s) url. -->
-                {#if x.link}<a href={x.link} target="_blank" rel="noopener noreferrer">{x.key}</a>{:else}<span title={x.url}>{x.key}</span>{/if}
+                {#if x.link}<a class="badge" href={x.link} target="_blank" rel="noopener noreferrer">{x.key}</a>{:else}<span class="badge" title={x.url}>{x.key}</span>{/if}
               {/each}
             </p>
           {/if}
@@ -95,61 +108,60 @@
               <div class="md">{@html renderMarkdown(epic.text)}</div>
             </details>
           {/if}
-          <div class="actions">
-            <button class="btn" onclick={() => (editing = epic.name)}>Edit</button>
-            {#if epic.closed}
-              <button class="btn" onclick={() => onreopen(epic.name)}>Reopen</button>
-            {:else}
-              <button class="btn" onclick={() => close(epic)}>Close</button>
-            {/if}
-          </div>
         {/if}
-        <details
-          open={expanded || !!unfolded[epic.name]}
-          ontoggle={(e) => !expanded && (unfolded[epic.name] = e.currentTarget.open)}
-        >
-          <summary>{epic.tickets.length} tickets</summary>
-          <ul>
-            {#each epic.tickets as ticket (ticket.id)}
-              <!-- Only a member line can be dragged or removed: a follow-up has none
-                   to move, and its card names the member that brings it in. -->
-              <TicketCard
-                {ticket}
-                {onopen}
-                draggable={ticket.direct}
-                ondragstart={ticket.direct ? (e) => startTicketDrag(e, ticket.id, epic.name) : undefined}
-                onremove={ticket.direct ? () => onremove(epic.name, ticket.id) : undefined}
-                removeLabel={`Take ${ticket.handle} out of ${epic.title}`}
-              />
-            {/each}
-          </ul>
-        </details>
+        <EpicProgress done={epic.done} signoff={epic.signoff} total={epic.total} />
+        {#if epic.tickets.length === 0}
+          <p class="drophint">
+            {#if epic.hidden > 0}No ticket of this epic matches the filter.{:else if epic.closed}No tickets.{:else}No tickets yet. Your teamlead proposes them.{/if}
+          </p>
+        {:else}
+          <details
+            open={expanded || !folded[epic.name]}
+            ontoggle={(e) => !expanded && (folded[epic.name] = !e.currentTarget.open)}
+          >
+            <summary>{epic.tickets.length} {epic.tickets.length === 1 ? 'ticket' : 'tickets'}</summary>
+            <ul>
+              {#each epic.tickets as ticket (ticket.id)}
+                <!-- Only a member line can be dragged or removed: a follow-up has none
+                     to move, and its row names the member that brings it in. -->
+                <TicketCard
+                  {ticket}
+                  {onopen}
+                  draggable={ticket.direct}
+                  ondragstart={ticket.direct ? (e) => startTicketDrag(e, ticket.id, epic.name) : undefined}
+                  onremove={ticket.direct ? () => onremove(epic.name, ticket.id) : undefined}
+                  removeLabel={`Take ${ticket.handle} out of ${epic.title}`}
+                />
+              {/each}
+            </ul>
+          </details>
+        {/if}
       </article>
     </DropTarget>
   {/each}
 </section>
 
 <style>
-  section { display: grid; gap: 0.6rem; align-content: start; padding: 0.75rem; border-radius: 16px; background: var(--well); }
-  h2 { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.1rem 0.25rem 0; font-size: 0.95rem; font-weight: 600; }
-  article { padding: 0.8rem 0.9rem; border-radius: 12px; background: var(--card); }
-  header { display: grid; gap: 0.45rem; }
-  h3 { margin: 0; font-size: 1rem; font-weight: 600; }
-  .desc { margin: 0.5rem 0; color: var(--muted); white-space: pre-line; }
-  .keys { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0; font-size: 0.8rem; }
-  .keys > * { background: var(--well); border-radius: 999px; padding: 0 0.55rem; }
-  ul { display: grid; gap: 0.4rem; padding: 0; margin: 0.5rem 0 0; }
-  ul :global(.card) { background: var(--well); border-color: transparent; }
-  .text { margin: 0.4rem 0; }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; min-width: 0; }
+  .head { display: flex; align-items: center; gap: 8px; height: 32px; }
+  h2 { margin: 0; }
+  .count { font-size: 12px; color: var(--text2); font-variant-numeric: tabular-nums; }
+  .grow { flex: 1; }
+  article { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 16px; border-radius: var(--r-box); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+  header { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+  .names { flex: 1 1 12rem; display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+  h3 { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .desc { margin: 0; color: var(--text2); white-space: pre-line; overflow-wrap: anywhere; }
+  .keys { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+  ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; margin: 8px 0 0; }
   .md { margin-top: 0.3rem; overflow-wrap: anywhere; }
   .md :global(:is(h1, h2, h3)) { font-size: 0.95rem; margin: 0.6rem 0 0.3rem; }
   .md :global(p) { margin: 0.3rem 0; }
-  .actions { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
   .closed { opacity: 0.7; }
-  .closed-mark { font-size: 0.75rem; font-weight: normal; color: var(--muted); background: var(--well); border-radius: 999px; padding: 0 0.5rem; }
-  .closed-toggle { margin-left: 0.25rem; color: var(--muted); font-size: 0.85rem; }
-  summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
-  small { color: var(--muted); font-weight: normal; }
-  .name { margin-left: 0.4rem; font-family: var(--mono); font-size: 0.75rem; }
-  .empty { margin: 0.25rem; color: var(--muted); }
+  summary { cursor: pointer; color: var(--text2); font-size: 12px; }
+  small { color: var(--text2); }
+  .name { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12px; }
+  /* The short name is what a person types: on a phone it goes under a long title. */
+  @media (max-width: 759px) { .names { flex-wrap: wrap; row-gap: 0; } .names .name { max-width: 100%; } }
+  @media (forced-colors: active) { article { outline: 1px solid transparent; } }
 </style>

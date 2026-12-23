@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { onMount, untrack } from 'svelte';
+  import { onMount, tick, untrack } from 'svelte';
   import { fetchEpics, type Epic } from '@/entities/epic';
   import { fetchUnassigned, type Ticket } from '@/entities/ticket';
   import { fetchSync, type SyncState } from '@/entities/sync';
   import { fetchLanes, setLanes } from '@/entities/lane';
   import { assignToEpic, removeFromEpic } from '@/features/assign-to-epic';
   import { closeEpic, reopenEpic } from '@/features/close-epic';
-  import { createEpic } from '@/features/create-epic';
+  import { forgetFresh, fresh } from '@/features/create-epic';
   import { setEpic, type EpicEdit } from '@/features/edit-epic';
-  import { FilterBar, choices, epicPasses, fromQuery, matches, narrows, toQuery, wantsFiled } from '@/features/filter-tickets';
+  import { FiltersMenu, choices, epicPasses, fromQuery, matches, narrows, toQuery, wantsFiled } from '@/features/filter-tickets';
   import { EpicList } from '@/widgets/epic-list';
   import { UnassignedList } from '@/widgets/unassigned-list';
   import { SyncStatus } from '@/widgets/sync-status';
@@ -58,16 +58,24 @@
   // An epic none of whose tickets match has nothing to show while a filter
   // narrows the page; unfiltered, every epic stays, empty ones too. A key
   // filter shows the epics carrying the key, not every epic sharing a ticket
-  // with one.
+  // with one. An epic just created stays whatever the filter says.
+  const isFresh = (name: string) => fresh.made.some((m) => m.repo === repo && m.name === name);
   const shownEpics = $derived(
     epics
-      .filter((e) => epicPasses((e.external ?? []).map((x) => x.key), filter))
-      .map((e) => ({ ...e, tickets: e.tickets.filter((t) => matches(t, filter, keysOf.get(t.id))) }))
-      .filter((e) => !narrows(filter) || e.tickets.length > 0),
+      .filter((e) => isFresh(e.name) || epicPasses((e.external ?? []).map((x) => x.key), filter))
+      .map((e) => {
+        const tickets = e.tickets.filter((t) => matches(t, filter, keysOf.get(t.id)));
+        return { ...e, tickets, hidden: e.tickets.length - tickets.length };
+      })
+      .filter((e) => isFresh(e.name) || !narrows(filter) || e.tickets.length > 0),
   );
 
+  // The filter as this page last saw it: a change from here on is the person's.
+  let seen = untrack(() => toQuery(filter));
   $effect(() => {
     const q = toQuery(filter);
+    if (q !== seen) untrack(forgetFresh);
+    seen = q;
     if (q !== location.search) history.replaceState(null, '', location.pathname + q + location.hash);
   });
 
@@ -80,6 +88,10 @@
     void filed;
     void rev;
     untrack(load);
+  });
+  // An epic was just created here; load() clears the mark, which reads nothing.
+  $effect(() => {
+    if (fresh.scroll) untrack(load);
   });
 
   // Loads overlap — the place filter, the minute's reload, a drop — and they need
@@ -97,6 +109,13 @@
       [epics, unassigned, sync] = answers;
       setLanes(answers[3]);
       error = '';
+      if (fresh.scroll?.repo === repo) {
+        const { name } = fresh.scroll;
+        await tick();
+        const el = document.querySelector(`[data-epic="${CSS.escape(name)}"]`);
+        el?.scrollIntoView({ block: 'nearest' });
+        if (el) fresh.scroll = null;
+      }
     } catch (e) {
       if (n === loads && !gone) error = (e as Error).message;
     }
@@ -113,11 +132,6 @@
     }
     await load();
     if (failed) error = failed;
-  }
-
-  async function create(name: string, title: string, description: string) {
-    sync = await createEpic(repo, name, title, description);
-    await load();
   }
 
   // A refused edit reloads as well: a 409 means somebody else changed the
@@ -183,7 +197,7 @@
 
 <div class="page">
   <div class="bar">
-    <FilterBar bind:filter lanes={options.lanes} tags={options.tags} people={options.people} keys={keyOptions} />
+    <FiltersMenu bind:filter lanes={options.lanes} tags={options.tags} people={options.people} keys={keyOptions} />
     <SyncStatus {sync} />
   </div>
   {#if lostSince}
@@ -203,7 +217,6 @@
       epics={shownEpics}
       expanded={narrows(filter)}
       {onopen}
-      oncreate={create}
       onedit={edit}
       onassign={(epic, id, from, force) => change(() => assignToEpic(repo, epic, id, from, force))}
       onclose={(epic, force) => change(() => closeEpic(repo, epic, force))}
@@ -214,11 +227,11 @@
 </div>
 
 <style>
-  .page { padding: 0 1.25rem 1.25rem; }
-  .bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.9rem; }
-  .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.9rem; align-items: start; }
-  @media (max-width: 899px) { .cols { grid-template-columns: 1fr; } }
-  @media (max-width: 759px) { .page { padding: 0 0.75rem 1rem; } }
+  .page { padding: 4px 20px 40px; }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+  @media (max-width: 1179px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 759px) { .page { padding: 4px 12px 24px; } }
   .error { color: var(--error); }
   .lost {
     margin: 0 0 0.9rem;

@@ -29,6 +29,7 @@
 </div>
 
 <style>
-  .target { border-radius: 8px; outline: 2px dashed transparent; outline-offset: 2px; }
-  .over { outline-color: var(--accent); }
+  .target { min-width: 0; border-radius: var(--r-box); transition: background-color var(--fast); }
+  .over { background: var(--hover); box-shadow: 0 0 0 2px var(--info); }
+  @media (forced-colors: active) { .over { outline: 2px solid Highlight; } }
 </style>

@@ -277,7 +277,9 @@
   }
 </script>
 
-<svelte:window onkeydown={key} />
+<!-- n at a [+] is this page's new milestone, not the app's Create epic: claimed
+     in the capture phase, before the app's handler looks. -->
+<svelte:window onkeydown={key} onkeydowncapture={(e) => e.key === 'n' && key(e)} />
 
 <div class="page">
   <header>
