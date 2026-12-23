@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:42:59Z
+updated-at: 2026-12-23T00:43:01Z
 updated-by: Kinan
 ---
 
@@ -54,3 +54,4 @@ updated-by: Kinan
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 00:43 · Kinan** — decision (teamlead 2026-12-23): started beside 44VTZY, because Kinan asked for parallel work. Left-to-right geometry, joins and arrow keys with their tests first; the design's look follows after 44VTZY is in feat/web-board.
