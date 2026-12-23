@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:43:20Z
+updated-at: 2026-12-23T16:43:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -61,8 +61,8 @@ hunt-verdict: "fail: bughunt done at a356c32a, 2 change (1 blocker MoveHost.svel
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
 - [x] No message offers Undo; filing and archiving offer Restore (decision Kinan 2026-12-23)
   proof: features/edit-ticket/model/store.svelte.ts offerRestore; e2e 'File away of one, of several, and Archive offer Restore' asserts no Undo
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
-  proof: testing at 53a905c3: e2e chromium 216/216 and firefox 216/216, no test name of origin/feat/web-board dropped (151 to 159); critique round 3 found each panel action once
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: testing at 0ba3330f: e2e 223/223 on chromium and firefox; no test name of origin/feat/web-board's move.e2e.ts missing (170 to 185)
 - [x] Search never runs a row the person did not see selected: while the tickets are still being asked for nothing is preselected and Enter does nothing; a row chosen with the arrows stays chosen when the answer lands (unit test and e2e with a held answer)
   proof: e2e 'a held Enter runs no search row and picks no lane'; keys.test.ts 'a held Enter presses nothing in a dialog'; existing held-answer search tests
 - [x] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
