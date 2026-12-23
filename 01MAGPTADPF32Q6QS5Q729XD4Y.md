@@ -1,7 +1,7 @@
 ---
 id: 01MAGPTADPF32Q6QS5Q729XD4Y
 title: Web board stays on Loading when one ticket lies in two logbook folders
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,13 +19,13 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:42:40Z
+updated-at: 2026-12-23T20:42:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-2925358
 claimed-at: 2026-12-23T20:35:17Z
-outcome-what: "LoggedSince (core/ticket/store.go) returns one entry per ticket id: a later file named for the id replaces, any other repeat is skipped. Table test in core/ticket/logbook_test.go, one e2e test, release note."
-outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web board two cards with the same key; Svelte threw each_key_duplicate and the Board page stayed on Loading. The terminal board drew two cards."
-outcome-resolves: "One card per ticket, the file FiledAwayIDs picks; a copy inside the window is shown when that one is too old, undated or broken. Board page loads in Chromium for two folders and hand copy. Checked: concurrency (read only, no shared state added), error paths (broken file skipped as before, earlier copy stays), unusual input (hand copy either side, old folder name, undated, too old, broken, no id refused by Decode), permissions (nothing new trusted). Two files of one id in .jaira/tickets/ still blank the page: other source, follow-up ticket."
+outcome-what: "LoggedSince (core/ticket/store.go) returns one entry per ticket id: the later file wins, except that a file named otherwise never replaces one named for the id. Table test in core/ticket/logbook_test.go, one e2e test, release note."
+outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web board two cards with the same key and the Board page stayed on Loading; after the first fix, two copies not named for the id still showed the older one."
+outcome-resolves: "One card per ticket, the file the panel and Logbook page read, also when no copy is named for the id; a copy inside the window is shown when that one is too old, undated or broken. Checked: concurrency (read only), error paths (broken file skipped, earlier copy stays), unusual input (only hand copies, hand-named, both orders), permissions (nothing new trusted). Round 2: go vet and tests of core/ticket, internal/cli, internal/tui pass; no e2e run."
 review-summary: none
 review-gaps: "Simplified, same behaviour: LoggedSince (core/ticket/store.go) is one if/else instead of a nested if with continue; the Go table's want index, only ever 0 or -1, is now a bool; the e2e test takes the filed path from 'jaira show' instead of scanning the logbook folder. Left: Filed in internal/cli/web_logbook.go also drops repeats, but over the whole history plus rejected tickets and without a window, so the two do not share code; FiledAwayIDs is not called from LoggedSince because it reads every folder of the history. No dead code, no extra file reads."
 round: 2
