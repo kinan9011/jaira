@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:24:48Z
+updated-at: 2026-12-23T02:24:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -175,3 +175,4 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 Rebuild dist. Checked in this review: old and new page side by side in Chromium, light and dark, 1440 and 390px. Not run here: Firefox (testing ran it at the same commit).
 - **2026-12-23 02:23 · Kinan** — Review send-back fixed: picture title goes onto the replacement link (and onto an outer link without its own title); sidebar tile uses Intl.Segmenter. Sibling: roadmap-graph geometry.ts:182 cuts labels by code point, not this ticket's page. Checked: unusual input (entity in title, title inside a link, surrogate pair, flag, joined emoji, combining accent) by e2e; no new writes or trust. No new release-note line: titles showed before this ticket too. Chromium e2e 153/153, npm test 319/319, go test ./... exit 0. Firefox not run here. origin/feat/web-board unmoved.
 - **2026-12-23 02:24 · Kinan** — dispatcher: stop-after-fix set by me for the round on 23beed8b: under 50 changed lines, no lock, no parser. Testing still runs the full e2e on Chromium and Firefox once on this head, because signoff needs all checks green on the head commit.
+- **2026-12-23 02:24 · Kinan** — critique round 4 and optimize in one pass (30+/14- lines since 2c8641fd, no lock, no parser), read only review's two fix-now points and commit 23beed8b: both addressed, no new finding, nothing to clean up. Title: set in one place for a new and an outer link, the outer link's own title wins. Tile: the first Intl.Segmenter segment; an empty name still gives '?'. No second helper for a first letter in core/web/ui/src. npm test 319/319; a fresh vite build is identical to the committed dist. Not run here: e2e, go test, Firefox (testing does).
