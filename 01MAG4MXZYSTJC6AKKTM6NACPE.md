@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:01:11Z
+updated-at: 2026-12-23T08:01:14.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-236725
 claimed-at: 2026-12-23T07:20:03Z
-outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: no answer box for a question left on a done or blocked ticket; a late delete no longer closes another ticket's panel; dialogs cannot be cancelled while writing; the m hint shows only on the board page; Superseded toggles from the state shown."
-outcome-why: "A person could not decide on a waiting ticket without scrolling and had no answer field; testing and the bug hunt found one blocker and four edges in the new panel."
-outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves; the five findings each have a test in places.test.ts or move.e2e.ts. Checked: npm test 331, go test ./..., e2e 175/175 Chromium and Firefox. Open: DoD 9, seen by a person."
+outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: no page key and no Escape acts while a modal dialog is open or while an answer is being sent."
+outcome-why: "A person could not decide on a waiting ticket without scrolling; testing found that a disabled control dropped the focus to the page, so a key pressed during a write or after a refusal could accept, close or step the ticket behind the dialog."
+outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. The key fault is covered by four e2e tests (each dialog and the answer box, held and refused) and one unit test. Checked: npm test 337, go test ./..., e2e 183/183 Chromium and Firefox. Four categories for this change: concurrency (keys during a held write) and error paths (refused write) tested; unusual input and permissions unchanged by it. Open: DoD 9, seen by a person."
 review-summary: none
 round: 5
 back-from: testing
