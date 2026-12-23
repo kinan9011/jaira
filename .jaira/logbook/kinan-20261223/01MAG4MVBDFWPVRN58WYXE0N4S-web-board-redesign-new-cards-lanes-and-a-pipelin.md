@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,23 +26,50 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 6860ce60a6d65fc68f7bcf161fd32e5369a3c085
+  - efb0c64dcd13b13b1cc9ad9cd64eda4be7849f25
+  - 0a155f51b0b25cbfe161f6c7fae88a014ae9ecb4
+  - cad093cd27c3e046a741bfa8722ec3f4bb723ec3
+  - fb056b5d4771d8bb6d132db5d087f70216804cd1
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T10:22:36.001Z
+updated-at: 2026-12-23T11:19:57Z
 updated-by: Kinan
-claimed-by: DZQ75T-3963449
-claimed-at: 2026-12-23T09:42:54Z
+claimed-by: DZQ75T-2272198
+claimed-at: 2026-12-23T11:15:56Z
 outcome-what: "New web board cards, lanes and flow map. Round 3: origin/feat/web-board (6F39PB) merged; card and flow map take 'a person is waited for' from the lane alone; the card's agent line has its own class doing-line, so the doing tick keeps its size."
 outcome-why: "A card must show at a glance where a ticket stands. No move clears the question field, so answered tickets showed 'Asks you' in every later lane; one class name styled both the doing tick and the agent line."
 outcome-resolves: "Both send-back classes fixed at the cause (columns.ts ticketState, BoardCard.svelte class), covered by columns.test.ts, card.test.ts and two e2e tests in move.e2e.ts; spec and release note updated. npm test 333/333, e2e 173/173 in Chromium, go test ./... pass, dist rebuilt. Checked: unusual input (question left in work, parking, terminal, filed, person lane); the change adds no writes, concurrency, error paths or permissions. Siblings: no other class is used for two things in BoardCard, Board or Flow. Firefox not run this round. Items 9 and 18 are for a person."
-review-summary: none
+review-summary: "The web board has new cards, a new lane layout and a flow map. A card now shows one badge that says why it does not move (Asks you, Sign off, Waiting, After <ticket>, Blocked, Needs spec, Unworked), small badges for Pull, Read-only, Filed and Unsent, one tick per definition-of-done item with n/m, the round from 2 on, two tags and one milestone (+n for the rest), and at its foot what an agent is doing. Changed-by, commits, epic, last model and plan count are gone from the card. Above the lanes the flow map draws one mark per ticket (5, or 3 with more than 10 lanes, then +n), jumps to a lane on a click, takes a dropped card and shows which lanes are in sight. Card, ring and map read one shared rule (ticketState). All lanes now sit in one scroller and are as tall as the longest, so a drop low on a short or empty lane lands. The server adds one field, agentic, so agent and manual lanes get different icons. Checked here at fb056b5d, which contains the current umbrella: npm test 333/333, a fresh build equals the committed dist, go vet and the web tests of internal/cli pass; a 14-lane board with 203 cards in one lane, a 300-character word, 60 ticks, markup and an empty ticket in Chromium and Firefox, light, dark, 390px and forced colours: nothing cut off, no page error, the keyboard card never under a lane header. The full e2e and Go suites were not run again; the testing lane ran them on this same commit."
 round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Round 3, over the repair in cad093cd. Removed: the second check of 'filed' in ticketState (a lane is terminal or a person's, never both, so finished can be asked first with the same answers); the '!filed' in the card's ring, which a finished state already rules out; the Band re-export in entities/board/index.ts, unused since the new card. Moved: 'no page error in any of it' to the end of move.e2e.ts, so it covers the two tests added after it. Rewrapped the overlong comment and spec line. Left: the colour tokens --blue, --indigo and --pink, which nothing reads but which belong to the token ticket 44VTZY. Round 2: Removed: cut() from card.ts, folded into shortAssignee in assignee.ts, its only caller left, with its own test gone (assignee.test.ts covers it); updated_by, executed_by, commits and epics from the page's BoardTicket type, which nothing reads since the card dropped those facts; two comment lines in Sidebar.svelte about the moved initial() helper; animation: none on the card ring, already set for everything in styles.css. Put back: the check that a blank goal gives no line, lost in the card.test.ts rewrite. Left: slots() returns up to three colours but every caller now asks for one - five callers, some in files other tickets own; updated_by_me, plan and DoD counts in CardInfo, because it mirrors the server's answer, which keeps them (pre-process note); workOf beside sessionLines in session.ts, because they differ on purpose for a session without a readable time; the second 30 s clock in Board.svelte, since S95K9J removes the strip that has the other one."
-hunt-verdict: "fail: bughunt done at 0a155f51, 1 change (blocker: an answered question keeps the card at Asks you, ring and orange mark, in every later lane up to Done, and hides Being worked on), 0 pre-existing"
-test-verdict: "fail: DoD 1 unmet (in-progress tick is a 24x15 blue block, shares class .doing with the agent line) and DoD 13 unmet (hunter: an answered question still reads Asks you); gates green at 0a155f51 (go vet, Windows vet, go test -race, npm test 331/331, dist fresh, e2e Chromium and Firefox 167/167); left for the person: DoD 9 and 18"
+review-gaps: |-
+  note: limit: DoD 13 says an open question counts as waiting for a person in any lane, but the code goes by the lane only (columns.ts ticketState): a question a worker leaves in a work lane shows no Asks you, no ring and no diamond, only the Needs me count and h find it. Decided by the dispatcher on 2026-12-23 09:28, not by Kinan, because no move clears an answered question and finished cards then said Asks you; accept it, or widen the rule again once VEA1MT is done
+  note: elsewhere: VEA1MT - an already answered question still counts in Needs me and under h (columns.ts waitsForPerson), there before this change
+hunt-verdict: "pass: bughunt done at fb056b5d, 0 change, 1 pre-existing (answered question still counts in Needs me and h; note left for the person)"
+test-verdict: "pass: at fb056b5d npm test 333/333, build leaves dist unchanged, go vet and go test -race ./... RC=0, e2e 173/173 in Chromium and in Firefox. DoD 1-8 and 10-17 covered by those suites and the tree; previous round's two classes fixed (e2e tick size and answered-question tests). Scratch board seen in Chromium: badges, ticks, agent line, flow map +5, markup as text, no page errors; a board read with one unreadable ticket file answered 200 with the lanes. The change adds no writes, so no two-writer run. DoD 9 and 18 left for a person."
+review-verdict: "accept: no blocker and no defect found; the one place where the code is narrower than the text (DoD 13, open question in a work lane) is a recorded decision for the person to confirm"
+review-round: 3
+review-verdict-gaps: |-
+  note: limit: DoD 13 says an open question counts as waiting for a person in any lane, but the code goes by the lane only (columns.ts ticketState): a question a worker leaves in a work lane shows no Asks you, no ring and no diamond, only the Needs me count and h find it. Decided by the dispatcher on 2026-12-23 09:28, not by Kinan, because no move clears an answered question and finished cards then said Asks you; accept it, or widen the rule again once VEA1MT is done
+  note: elsewhere: VEA1MT - an already answered question still counts in Needs me and under h (columns.ts waitsForPerson), there before this change
+review-check: |-
+  1. Build it: cd /home/rukawa/orca/workspaces/jaira/xe0n4s && mkdir -p ~/ai-tmp/xe0n4s-check && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/xe0n4s-check/jaira ./cmd/jaira
+  2. Make a throwaway board. Paste this in a new terminal (it changes HOME there, so your own boards stay untouched): J=$HOME/ai-tmp/xe0n4s-check/jaira; T=$(mktemp -d $HOME/ai-tmp/xe0n4s-check/try-XXXX); export HOME=$T JAIRA_HOME=$T/.jaira; cd $T; git init -q; git config user.name me; git config user.email me@example.invalid; git commit -q --allow-empty -m i; $J init; for i in $(seq 1 30); do $J create "Card $i" --goal g --context c --dod one --dod two --assignee me; done; ids=($($J list --json | grep -o "\"handle\": *\"[A-Z0-9]*\"" | cut -d"\"" -f4)); for i in ${ids[@]:0:12}; do $J move $i --to todo; done; for i in ${ids[@]:0:3}; do $J move $i --to in-progress; $J claim $i; done; $J move ${ids[3]} --to human --question "blue or red?"
+  3. Start it: $J web --port 4799 --no-open and open http://127.0.0.1:4799/ in Chrome.
+  4. Look at the board (DoD 9): three cards in the implementing lane have a moving ring and say Being worked on; the card in HITL says Asks you and has an orange ring; Backlog has a tray icon, agent lanes a robot icon.
+  5. Click Theme at the bottom left until it is light, then dark: every card, badge and tick stays readable in both.
+  6. Look at the marks above the lanes, then click Done there: the board scrolls to Done and the bar under the marks moves along.
+  7. Drag one card from Backlog to Todo (DoD 9 and 18): a tilted copy of the card follows the pointer, Todo lights up, the card lands there.
+  8. Ctrl-click three cards in Backlog and drag one of them to Todo: the tilted copy carries a blue 3, all three land.
+  9. Make the window narrow so not all lanes fit. Drag a card and hold it at the right edge: the board scrolls on (DoD 18).
+  10. Drag a card onto Backlog in the marks above the lanes: it moves to Backlog.
+  11. Make the window as narrow as a phone, or use the phone view of the developer tools at 390px (DoD 9): one lane fills most of the width, swiping stops at a lane, nothing sticks out sideways.
+  12. Open the same address in Firefox and repeat steps 7 to 9: same picture, same result.
+  13. Decide on DoD 13: run $J set <a handle from Todo> question="which one?" and look at that card: it shows no Asks you, only the Needs me button finds it. Fine, or send it back.
+  14. Press Ctrl-C in the terminal and close it.
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
@@ -65,14 +92,15 @@ test-verdict: "fail: DoD 1 unmet (in-progress tick is a 24x15 blue block, shares
   proof: npm test 330/330; e2e Firefox 166/166, Chromium 165/166 with 'a note asked first...' passing alone; go test ./... exit 0; dist rebuilt; core/release/notes/XE0N4S.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: spec: Card spec, Flow map, Board bullet, API table (agentic), drag and key sections
-- [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
+- [x] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
   proof: core/web/ui/e2e/move.e2e.ts 'a card says pull... and leaves the panel its other facts'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: existing e2e tests unchanged and passing; ring, filter highlight, File away, logbook cards kept in BoardCard.svelte/Board.svelte
 - [x] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
   proof: core/web/ui/e2e/move.e2e.ts 'File away stays on the thin last lane when Needs me hides all its cards'
-- [x] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane or open question) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
+- [x] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane; an open question in another lane shows only in Needs me and under h until VEA1MT is done) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
   proof: entities/board/model/columns.ts ticketState; card.test.ts 'one state by one rule...'
 - [x] Odd content does not break a card or the map: no title, goal, assignee, tags, milestone or checklist; a 300-character word; a name that starts with an emoji; 0, 12 and 60 checklist items, superseded ones counted as settled; markup shown as text; 0 and 200 tickets in a lane; 14 lanes with the ticket panel open, +n never cut off
   proof: card.test.ts 'two tags and one milestone...', 'odd text...', 'one tick per item...'; browser check: 14 lanes with panel open clipped [] for +197, 200 cards, ticket with no title/goal, 300-char word, emoji name, 60 ticks, markup as text
@@ -82,7 +110,8 @@ test-verdict: "fail: DoD 1 unmet (in-progress tick is a 24x15 blue block, shares
   proof: Flow.svelte aria-label with count; core/web/ui/e2e/move.e2e.ts 'a drop low ... no card hides under its header'; forced-colors + reduced-motion screenshot: marks and ticks visible, ring animation none
 - [x] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
   proof: session.test.ts 'work by ticket...' (quiet/undated session names no agent); card.ts stateBadge 'Blocked' when several blockers
-- [ ] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
+- [x] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 
 ## Options
 
@@ -157,3 +186,10 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 09:44 · Kinan** — in-progress round 3: origin/feat/web-board merged (6F39PB, S95K9J and 6NACPE not in it yet). Card state takes the lane only; the agent line class is doing-line. npm test 333/333, tsc only the 4 old errors. Full e2e and go test running, merge commit follows.
 - **2026-12-23 10:09 · Kinan** — critique: round 3, read only the repair in merge cad093cd (its --remerge-diff, dist not read) against the two testing findings: both answered at the cause, nothing left to say. ticketState and stateBadge take the lane alone; waitsForPerson stays for h and the count (dispatcher decision 09:28; VEA1MT owns the leftover question field). The agent line is doing-line, the name board.css uses, and no global rule hits either name. The spec conflict kept both sides. npm test 333 of 333. Not findings: (1) for optimize: the comment above ticketState in core/web/ui/src/entities/board/model/columns.ts has one overlong line, rewrap it. (2) for the reader at signoff: item 13 of the definition of done still says "person's lane or open question"; the 09:28 decision narrowed that to the lane, so the text and the code differ on purpose.
 - **2026-12-23 10:22 · Kinan** — optimize round 3: npm test 333 of 333, go test ./core/web/... and the Web tests of internal/cli pass, 16 board, ring, tick, drop and File away e2e tests pass in Chromium. The full e2e run was NOT done here: the shared lock was held by another ticket. Testing has to run it in both browsers; Firefox has not run since the round 3 repair.
+- **2026-12-23 10:25 · Kinan** — bughunt: pre-existing: core/web/ui/src/entities/board/model/columns.ts:30 - class: a question that was already answered still counts as waiting for a person, in every non-human lane (the count beside Board, columns.ts:48, and the h view, columns.ts:53), because no move clears the question field; example: a ticket moved to human with --question "which?" and then on to done keeps the question, so Needs me counts it (1) and h shows it until it is filed away; blame: b4befd4a, 3fe636c8, c5c578f4 (before the ticket); ran: jaira move <id> --to human --question "which?" --force, then --to done --force (status done, question still set), and needsMe()/columns() on that ticket (count 1, shown 1)
+- **2026-12-23 10:25 · Kinan** — hunt report: 1 finding, 0 of them change, as a bughunt note on XE0N4S | none read whole; read as a diff since 0a155f51: board state rule, card badge and card component, BoardPage, Icon, styles.css, release note, design spec, move.e2e.ts (own tests and merge result); unit tests 333 of 333 pass, a fresh vite build equals the committed dist, 7 matching e2e tests pass in Chromium | not checked: the full e2e suite, Firefox, the Go suite, and the code of 6F39PB that came with the merge outside this file list
+- **2026-12-23 10:25 · Kinan** — bughunt: done at fb056b5d - 1 finding (0 change, 1 pre-existing) in 8 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/XE0N4S.md core/web/ui/dist/assets/index-Ba3Hu9ML.css core/web/ui/dist/assets/index-BvD0QgmP.js core/web/ui/dist/assets/index-C-AHoKIl.css core/web/ui/dist/assets/index-C8-73wSi.css core/web/ui/dist/assets/index-DGENKlVs.js core/web/ui/dist/assets/index-DbKWQ5tu.js core/web/ui/dist/assets/index-kQSSYb1m.js core/web/ui/dist/assets/index-lamZVnNN.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/styles.css core/web/ui/src/entities/board/index.ts core/web/ui/src/entities/board/model/columns.test.ts core/web/ui/src/entities/board/model/columns.ts core/web/ui/src/entities/board/model/flow.test.ts core/web/ui/src/entities/board/model/flow.ts core/web/ui/src/entities/board/model/types.ts core/web/ui/src/entities/lane/model/colour.svelte.ts core/web/ui/src/entities/lane/model/types.ts core/web/ui/src/entities/ticket/index.ts core/web/ui/src/entities/ticket/model/assignee.ts core/web/ui/src/entities/ticket/model/card.test.ts core/web/ui/src/entities/ticket/model/card.ts core/web/ui/src/entities/ticket/model/full.ts core/web/ui/src/entities/ticket/model/session.test.ts core/web/ui/src/entities/ticket/model/session.ts core/web/ui/src/entities/ticket/ui/BoardCard.svelte core/web/ui/src/entities/ticket/ui/boardcard.test.ts core/web/ui/src/features/move-ticket/model/drag.ts core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/shared/lib/initial.test.ts core/web/ui/src/shared/lib/initial.ts core/web/ui/src/shared/ui/Icon.svelte core/web/ui/src/widgets/board/ui/Board.svelte core/web/ui/src/widgets/board/ui/Flow.svelte core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte core/web/web.go docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web_source.go internal/cli/web_test.go
+- **2026-12-23 11:16 · Kinan** — review: done at fb056b5d
+- **2026-12-23 11:16 · Kinan** — report: new cards, 288px lanes in one scroller, flow map and agentic lane icons, pushed at fb056b5d with 6F39PB taken in; S95K9J was not in feat/web-board yet, so whoever merges second resolves Board.svelte, BoardPage.svelte, session.ts and the spec, and rebuilds dist | signoff, context 100k of 1000k, cache warm 60 min after the last answer | open for a person: DoD 9 and 18 (look and drag), and DoD 13: the card asks by its lane only, an open question in a work lane shows only in Needs me and h (follow-up VEA1MT)
+- **2026-12-23 11:18 · Kinan** — decision (Kinan 2026-12-23, by accepting the ticket): definition-of-done item 13 holds in its narrower form. A card says Asks you only in a person's lane; an open question in a work lane shows only in Needs me and under h, until VEA1MT is done.
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force
