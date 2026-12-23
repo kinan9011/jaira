@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T06:43:41.001Z
+updated-at: 2026-12-23T06:51:46Z
 updated-by: Kinan
-claimed-by: DZQ75T-1800279
-claimed-at: 2026-12-23T05:35:49Z
+claimed-by: DZQ75T-3825585
+claimed-at: 2026-12-23T06:51:46Z
 outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane; two API endpoints behind them. Round 4 fixes the review blocker: a second file carrying the same ticket id is no longer listed as a second row, which blanked the page"
 outcome-why: "A person had no way to see what was finished or rejected, or to file the last lane, without a terminal; review found one hand copy blanking the whole Logbook page"
 outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count and files exactly the counted tickets. The list answers each ticket id once: copy of a filed ticket, copy of a board ticket and a lone copy, pinned by TestWebListsEachTicketOnceWhateverItsFilesAreNamed. Ran: go test internal/cli -run TestWeb, go vet, gofmt, npm test 324/324, e2e logbook/File away 5/5 in Chromium; full suites left to testing"
