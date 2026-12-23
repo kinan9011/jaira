@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:03:25Z
+updated-at: 2026-12-23T00:03:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -90,3 +90,4 @@ Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a r
 - **2026-12-23 00:03 · Kinan** — bughunt: change: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - class: the answer to a create clears and closes the form whatever was typed since; the gone check covers a form that was left, not the same form reused; example: Create "first" while the push is slow, Cancel, "New epic", type "second typed": when the answer comes the form closes and the text is gone for good. Not a blocker: only unsaved form text is lost, the first epic is written. Marked change because line 23 is from this ticket; the same steps on the "+ New epic" button did this before the ticket too, by reading the old code. ran: playwright with POST /epics held: form open before 1, after 0, reopened Name field ""
 - **2026-12-23 00:03 · Kinan** — bughunt: pre-existing: internal/cli/people.go:159 - class: the no-remote refusal names jaira share as what sets a remote up, the wording this round fixed in epics.go:67 and web_source.go:362; I missed this place in round one; example: jaira people rename in a repository without a remote says "jaira share sets one up", but share adds no remote. blame: 996c3e73 (DVPAPE, before the ticket). ran: jaira people rename x y (exit 3, that text)
 - **2026-12-23 00:03 · Kinan** — hunt report: round 2, 2 findings, 1 of them change, none a blocker, both as notes on PKKCQJ; the two change findings of round 1 are fixed as described there | read as a diff since 79af4c4a: CreateEpicForm, epics.go, web_source.go, web_hub_test.go, move.e2e.ts, the release note; new to the list and read whole: internal/cli/epics.go only in its error mapping and ls, not all of it; dist not read | ran: TestWebHubPicksUp, TestEpic, TestPeople (ok), the epic e2e test (ok), a fresh vite build equals the committed dist, git remote add then jaira epic create (exit 0). Not run: the rest of the e2e suite, the full Go suite, go test -race
+- **2026-12-23 00:03 · Kinan** — hunt report, correction to round 2: internal/cli/epics.go has since been read whole, no further finding
