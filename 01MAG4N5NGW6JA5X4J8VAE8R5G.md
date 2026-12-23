@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:00:12Z
+updated-at: 2026-12-23T03:00:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -58,7 +58,8 @@ claimed-at: 2026-12-23T00:43:28Z
   proof: core/web/ui/src/entities/milestone/model/ratio.test.ts 'the meter never lies at the ends'
 - [x] Every arrow the server sends can be seen: a join that skips a milestone on the same line runs below the boxes, not behind them (geometry test)
   proof: geometry.test.ts: 'no arrow between any two milestones goes behind a box or out of the picture', 'a join that skips a milestone on its line runs below the boxes'
-- [ ] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
+- [x] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
+  proof: e2e 'the roadmap keeps selection, focus and the side sheet over a live reload'; geometry.test.ts 'an empty roadmap has the far [+] and nothing else'
 
 ## Options
 
