@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:15Z
+updated-at: 2026-12-23T03:53:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-23T02:43:07Z
   proof: core/web/ui/src/pages/logbook/ui/LogbookPage.svelte; model/list.test.ts; e2e 'File away asks with the count...' and 'an empty logbook says so'
 - [x] File away is on the last lane; the terminal hint in the header is gone
   proof: widgets/board/ui/Board.svelte File away button, Header.svelte chip; e2e 'the "to file" chip asks the same question and names no command'
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 324/324; e2e 156/156 Chromium and Firefox; go test ./... exit 0; dist rebuilt; core/release/notes/JSB4P0.md
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: file all, open the logbook, restore one
 - [ ] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
