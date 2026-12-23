@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T07:19:25Z
+updated-at: 2026-12-23T07:19:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-3586082
 claimed-at: 2026-12-23T06:41:50Z
@@ -45,7 +45,7 @@ review-gaps: |-
   Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
   First pass, folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress'.
   Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies; 'l.depth * 1' in Links.svelte, older code that only moved file.
-hunt-verdict: "fail: bughunt done at 713963ce, 5 change (1 blocker: a leftover, already answered question still shows as 'The agent asks', and answering it pulled a done ticket back to in-progress, places.ts:31; 4 edges: panel closed by another ticket's late answer, Cancel during a write stops nothing, dead 'm' on Epics/Roadmap, superseded toggle reads the old state), 0 pre-existing"
+hunt-verdict: "fail: bughunt done at 7f3259e2, 2 change blockers (panel keys behind a busy dialog; duplicate 'asked' in move.e2e.ts, already fixed in the testing commit), 0 pre-existing"
 test-verdict: "fail: DoD 17 (acceptance rule) unmet, panel keys act behind a busy or refused dialog (a accepts during a delete). Otherwise at 7f3259e2 plus the e2e rename: go vet/test rc=0, npm test 336/336, e2e 179/179 Chromium and Firefox; HTTP probes: stale from 409, failed write leaves nothing, parallel answers one 200 one 409, 10 CLI and 10 web notes all land; 'seen by a person' left open"
 ---
 
