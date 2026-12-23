@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:44:16Z
+updated-at: 2026-12-23T10:09:12.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3963449
 claimed-at: 2026-12-23T09:42:54Z
-outcome-what: "New web board cards (one badge, ticks, round, agent line), flow map above the lanes, one-scroller 288px lanes with sticky headers, agent/manual lane icons from a new 'agentic' field, card-shaped drag image."
-outcome-why: Cards carried up to 13 flags and there was no overview once lanes scrolled off screen.
-outcome-resolves: "One look shows each ticket's place and state (card badge and flow map share ticketState); dropped facts stay in the ticket panel. Checked: concurrency (only timers and observers, cleaned up), error paths (no new writes), unusual input (unit tests and browser check), permissions (ticket text only as text nodes; drag image cloned, no innerHTML). Person still has to see: full board light/dark, drag of one and three cards, phone width, drag picture in Firefox and Chrome, edge scrolling."
+outcome-what: "New web board cards, lanes and flow map. Round 3: origin/feat/web-board (6F39PB) merged; card and flow map take 'a person is waited for' from the lane alone; the card's agent line has its own class doing-line, so the doing tick keeps its size."
+outcome-why: "A card must show at a glance where a ticket stands. No move clears the question field, so answered tickets showed 'Asks you' in every later lane; one class name styled both the doing tick and the agent line."
+outcome-resolves: "Both send-back classes fixed at the cause (columns.ts ticketState, BoardCard.svelte class), covered by columns.test.ts, card.test.ts and two e2e tests in move.e2e.ts; spec and release note updated. npm test 333/333, e2e 173/173 in Chromium, go test ./... pass, dist rebuilt. Checked: unusual input (question left in work, parking, terminal, filed, person lane); the change adds no writes, concurrency, error paths or permissions. Siblings: no other class is used for two things in BoardCard, Board or Flow. Firefox not run this round. Items 9 and 18 are for a person."
 review-summary: none
 round: 3
 back-from: testing
