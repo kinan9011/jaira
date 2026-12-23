@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:49:02Z
+updated-at: 2026-12-23T14:49:05.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1627977
 claimed-at: 2026-12-23T14:48:56Z
@@ -37,6 +37,10 @@ review-summary: |-
   2. Style rules that do nothing or stand twice. Delete justify-self in shared/ui/Choice.svelte (then the class choice too) and for .days and .sw in SettingsPage.svelte, the phone ones included: the auto column is as wide as the control, and at phone width app/styles.css '.set > :nth-child(2):not(.sub)' already says start. Move '.sw:disabled' out of SettingsPage.svelte and LaneEditor.svelte to the .sw rules in app/styles.css. Delete '.sub' in LaneEditor.svelte: '.page > .narrow .sub' in app/styles.css covers it.
   3. widgets/lane-editor/ui/LaneEditor.svelte openEdit: a failed Edit sets msg without lane, so it shows above the whole list while every other row button answers at its row. Set lane: l.id there.
   4. core/web/ui/e2e/move.e2e.ts: epicsAnswer, settings and notesAnswer each copy the lookup of the start repository that home() already has. Use one helper that opens a view of it (view, on = page) in all four. In the release notes test drop h.replace('New release', ''): no heading reads that.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: settings and release notes in the new look
