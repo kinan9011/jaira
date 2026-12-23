@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:06Z
+updated-at: 2026-12-23T02:47:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -62,3 +62,4 @@ claimed-at: 2026-12-23T02:43:09Z
 - **2026-12-23 02:47 · Kinan** — pre-process, why the plan looks like this. Popover = a native <dialog> opened with showModal and placed under its button, not the design's "away" button: Esc, focus return, "a press beside it closes it and presses nothing under it" and "no board key fires over it" already work for dialogs (shared/lib/beside.ts, EDITABLE in shared/lib/keys.ts) and stay tested by e2e. Rejected: the popover attribute with CSS anchors (Firefox support not verified) and an absolute div (would need all four behaviours again).
 - **2026-12-23 02:47 · Kinan** — pre-process, chips. The whole filter lives in q=, so chips cover every condition in it, typed words and epic:/lane: too, not only people, milestones and tags as in the design. A chip must cut only its own value out of its own term: setTerm merges "tag:a tag:b tag:c" (all of them) into "tag:a,b" (either), so removing a chip with setTerm would widen the filter. That is why conditions() is a new function in filterterm.ts. "N shown" counts the cards drawn, logbook cards included; it can differ from the sum of the lane numbers, which leave the logbook out.
 - **2026-12-23 02:47 · Kinan** — pre-process, small points settled. (1) The second search button in the header goes: the sidebar has the same button (44VTZY) and Ctrl/Cmd-K stays. (2) Filter controls and agents show on the Board view only, as in the design; on other views they changed nothing on screen. (3) The header title stays the repository name: Roadmap, Settings and Release notes already have headings of their own. (4) The bell and the agents stay on the phone although the design hides them there. (5) "Esc leaves the filter as it was" ends, because ticks now apply at once; x clears one group. (6) Update pill, warnings and "to file" become badges in the header.
+- **2026-12-23 02:47 · Kinan** — pre-process, found in the code. When the board read fails with no board on screen, App.svelte falls through to "Loading…" for ever (last else of the board branch); it needs its own state with Try again. "live.connected" is false until the stream first opens, so an offline notice built on it would flash on every page load; the plan replaces it with "offline", set only by a stream error. board.unsent (internal/cli/web_board.go) lists tickets of the whole repository with a queued write, one entry per ticket.
