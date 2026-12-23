@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:37:37.001Z
+updated-at: 2026-12-23T01:41:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -133,3 +133,4 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 - **2026-12-23 01:26 · Kinan** — teamlead: the testing lane runs the full e2e suite on Firefox as well as Chromium (JAIRA_E2E_BROWSER=firefox); Firefox has not run on this ticket yet
 - **2026-12-23 01:31 · Kinan** — Critique round 1: all six points fixed. Drawer now closes in to(), so every navigation closes it; onsearch keeps its own close. Re-checked after the fix: npm test 319/319, Chromium e2e 151/151, go test ./... exit 0. No new orphan icon or old CSS name (grep). Firefox e2e still for testing; umbrella not merged in yet.
 - **2026-12-23 01:32 · Kinan** — critique round 2, read only the six findings of round 1 and commit 3fe636c8 that answers them: all six are addressed, no new finding. Checked: every caller of to() in App.svelte may close the drawer; no user left of the dot icon, --sidebar or the needsMe flag; a fresh vite build is identical to the committed dist; npm test 319/319. e2e and go test were not rerun here. What round 1 let stand stays closed.
+- **2026-12-23 01:41 · Kinan** — bughunt: change: blocker: core/web/ui/src/shared/lib/markdown.ts:25 (same pattern in unimage, line 10) - class: the image renderer puts marked's raw href and alt through escapeHTML, which escapes an & that already starts an entity, and it uses the raw alt source instead of its rendered text; so every character entity in an image address is escaped twice and the link points at another address, and entities, backslash escapes and emphasis in an alt show as source. The default renderer, and the link renderer beside it, do not do this. example: ![a &amp; b](http://h.invalid/?a=1&amp;b=2) gives href "http://h.invalid/?a=1&amp;b=2" with a literal "amp;b" parameter, while [l](http://h.invalid/?a=1&amp;b=2) gives "?a=1&b=2"; ![c \* d](x) shows "c \* d", ![**b**](x) shows "**b**". Blocker because the link leads to the wrong address and the picture is no longer loaded, so there is no other way to it; addresses with a plain & are fine. blame: b4befd4a (this ticket). ran: built dist in Chromium, read the href attributes of a note
