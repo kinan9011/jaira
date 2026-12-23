@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:07Z
+updated-at: 2026-12-23T01:12:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -53,7 +53,8 @@ claimed-at: 2026-12-23T00:43:18Z
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Sidebar bullet and section 'Look'
 - [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
-- [ ] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
+- [x] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
+  proof: core/web/ui/src/app/styles.css @font-face, core/web/ui/src/app/fonts/*.woff2; e2e 'a picture in markdown is a link...; the font is our own'
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] Edge, ticket text: a remote image in markdown (note, body, epic text) is shown as a link and never fetched; one e2e test with a note holding ![x](https://example.invalid/x.png)
 - [ ] Edge, old pages: no component of another page inherits a new global class by accident (.chip, .badge, .seg, .kbd, .sw), and old variable names keep their old meaning (--muted is a text colour, --ease a duration plus curve, --track a fill)
