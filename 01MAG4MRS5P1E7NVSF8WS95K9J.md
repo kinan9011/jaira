@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:30:25Z
+updated-at: 2026-12-23T04:30:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-2807450
 claimed-at: 2026-12-23T03:45:46Z
@@ -123,3 +123,4 @@ back-count: 1
 4. core/web/ui/src/shared/lib/filterterm.ts KNOWN: a hand copy of the keys in matchField (core/filter/filter.go) that nothing compares; a key added in Go becomes a wrong chip in silence. The existing pattern is core/filter/testdata/terms.json, run by both sides. Instead: add a "keys" list there, have filter_test.go check that matchField knows each one, and filterterm.test.ts that KNOWN equals it.
 5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
 Let stand: native dialog as popover, chips for every condition, search button only in the sidebar, controls on the Board view only (pre-process notes 02:47); coalesced() returning a promise (in-progress note 03:24, point 4). The 'known limit' of ticks in the outcome is not let stand: it breaks DoD 13, so that item is not met until finding 1 is fixed.
+- **2026-12-23 04:30 · Kinan** — critique round 1: all five findings fixed. The Go side of the known-keys check reads matchField case lines from filter.go and demands equality, not only that each listed key is known: a key added in Go alone must fail too. addValue also quotes a value ending in ":" (setTerm now too), or it would swallow the next word. Full Go suite, npm test 355, e2e Chromium 162/162, Firefox 10/10 new tests.
