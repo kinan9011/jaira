@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T06:30:27Z
+updated-at: 2026-12-23T06:30:30.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2245969
 claimed-at: 2026-12-23T05:51:05Z
@@ -33,10 +33,10 @@ outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and 
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (pure string function; Scan keeps non-missing stat errors), unusual input (814359 generated filters through addValue: 0 change an existing condition), permissions (no new input trusted)."
 review-summary: "none"
-round: 3
-back-from: critique
+round: 4
+back-from: testing
 back-by: lane
-back-count: 2
+back-count: 1
 review-gaps: "Removed: the condition identity was written three times (filterterm.ts, FilterChips, FiltersMenu), now conditionId(); splitTerm uses bare(); the paused-or-reload branch stood twice in live.ts, now reread(); the singular/plural of agents twice in AgentsMenu; the wrapper div around BoardPage, whose CSS only undid its own padding; CSS without effect in Hollow, Popover, Header and App; in e2e the add-a-repository call three times, now addRepo(), plus the sidebar locators. Two unsteady e2e tests repaired (see note). 36 views compared old and new (1440 and 390px, light and dark): no difference beyond capture noise. Left: the one-line keyframes 'rise' in both Hollow and Notice (sharing it means styles.css, which other tickets edit); splitTerm/setTerm beside addValue/conditions (they really differ: merge against keep apart); the setTerm/Set difference for a value ending in a colon (older, critique round 2); the .sr rule in Header beside the similar one in Sidebar."
 test-verdict: "fail: DoD 2 and 12 unmet (removing a chip can change another condition, see testing note); gates green at f2533595: go vet + go test -race exit 0, npm test 356/356, rebuilt dist identical, e2e chromium 162/162 (TMPDIR outside home); Firefox not run; DoD 9 left for the person; own run: tick/chips/offline/Retry on a scratch board at 1440/900/390, board files unchanged (page only filters, no new write path)"
 hunt-verdict: "fail: bughunt done at f2533595, 3 change findings, 0 pre-existing; finding 3 (chip removal eats a word) breaks DoD 2/12; findings 1 and 2 are edge notes"
