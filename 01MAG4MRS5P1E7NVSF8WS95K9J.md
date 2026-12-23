@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:28Z
+updated-at: 2026-12-23T02:47:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -69,6 +69,7 @@ claimed-at: 2026-12-23T02:43:09Z
 - [ ] New features/filter-board/ui/FilterChips.svelte: props q, needsMe, shown, onquery, onneeds, onclear. Row under the header (Main 112-115): chip "Needs me" first, then one .chip per conditions(q) with text "key: value" or the word, a remove button labelled "Remove filter <text>", then "Clear all" (q "" and me false) and "<n> shown" with role=status. After a removal the focus goes to the next chip, else to Clear all. Nothing drawn without a filter. BoardPage renders it; shown = the number of cards in cols, logbook cards included.
 - [ ] entities/ticket/model/session.ts: add ticket (the whole ticket_id) to a line; add live(lines) = number not quiet; tests. New widgets/agents-menu/ui/AgentsMenu.svelte in place of widgets/sessions-strip (delete it). Props sessions, staleAfterMs, lanes, tickets, onopen(id). Button: pulsing dot when live > 0, then "<live> agents" ("1 agent"). Popover labelled "Agents", heading "Working in this repository", live sessions first; row = focus (else ticket title, else handle), then handle, model, lane name when the ticket is on this board, reasoning, "quiet 25m". A row with a ticket is a button that closes the menu and opens it; one without is plain text. Quiet rows are dimmed, dot hollow, not counted. None: "No agent is working right now." Keep the 30 s clock.
 - [ ] widgets/header/ui/Header.svelte, order as Main 83-109: menu, repository name, "<n> open", badges (warnings, to file, update pill), space, agents, filter box with "/" hint, Filters, "Needs me" with orange count, bell, "Create epic" (disabled for a broken repository). Warnings and to-file open a Popover with today's content. Snippets agents, filters, bell, update come from App. Filter controls only on the Board view when repositories are loaded and this one opens; they stay while another board loads. The box sends pending text on blur. Remove the header search button and the error text. Restyle BellButton and UpdatePill with .btn/.badge. Narrow layout by a container query on a wrapper around the header only (980px: icon-only labels, 168px box); below 760px two rows as board.css, badges on their own line, bell and agents kept.
+- [ ] BoardPage.svelte: picked bar under the chips (Main 116-118): "<n> picked", Move with kbd m (calls the existing pick()), Clear, and "Drag one to move them all" (hidden below 760px). Keep the correction notice in the new .notice look and "No lanes are installed."; drop the stale line and "No ticket matches.".
 
 ## Progress
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
