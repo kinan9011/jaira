@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:01:54Z
+updated-at: 2026-12-23T16:01:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-2382543
 claimed-at: 2026-12-23T15:28:10Z
@@ -54,7 +54,7 @@ hunt-verdict: "pass: bughunt done at 53a905c3, 2 change (edges, noted), 1 pre-ex
   proof: shared/ui/Toast.svelte (role=status region, held by :hover/:focus-within); e2e 'a toast stays while hovered and goes after', 'File away of one, of several, and Archive offer Restore'
 - [x] E and B open Epics and Board and are listed under ?
   proof: shared/lib/keys.ts rows E and B; keys.test.ts 'E and B go to Epics and Board'; e2e 'E and B open Epics and Board, and ? lists them'
-- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: testing at 53a905c3: npm test 397/397; e2e chromium 216/216, firefox 216/216; go test -race ./... exit 0; npm run build leaves dist unchanged; core/release/notes/ZQGNKV.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md 'moves' bullet: Accept, Answer, Give back toast; Search, Toast, File away, key map E and B
