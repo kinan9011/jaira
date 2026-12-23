@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T15:27:51Z
+updated-at: 2026-12-23T15:27:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1365948
 claimed-at: 2026-12-23T14:42:25Z
@@ -33,8 +33,8 @@ outcome-what: "Ctrl K lists commands and recently touched tickets; new lane pick
 outcome-why: "Search found tickets only and a move that worked said nothing."
 outcome-resolves: "DoD 1-6, 8, 10-14 ticked with proofs; 7 and 15 are for a person; 9 waits for the full e2e round on Chromium and Firefox. Last round changed spec text only, so no tests were rerun. Checked for the code: concurrency (toast text and ids are read before each write), error paths (toast only after a write succeeded; refusals stay where shown), unusual input (answer that stays in its lane says nothing), permissions (no new input trusted)."
 review-summary: "none"
-round: 4
-back-from: critique
+round: 5
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: "Round 2, after the merges of S95K9J and 6NACPE. Removed: the toast of a move out of the panel was written three times (accept, Decide.svelte, Ask.svelte); told() in edit-ticket/model/actions.svelte.ts now says it for Accept, Answer and Give back, and the two dialogs only call the write. Left: Decide.svelte's hint looks up the Accept lane's name with the same short expression, and MoveHost.svelte checks twice whether all cards are in one lane, joining either saves nothing; the hidden-text CSS stands in five components (Toast is this ticket's), a shared class would touch other tickets' files. Round 1: Removed: the light/dark command worked out the theme again with its own matchMedia, it now reads the theme already set on the page (app/model/theme.svelte.ts); the rule 'repository is usable' stood twice in App.svelte (newEpic, commands), now once; SearchDialog: a counter used once and a condition that was always true; KeyMap: a kbd style .kbd already sets. Added an e2e check of the light/dark command, which had none. Left: the 'all cards are in this lane' check stands twice in BoardPage (here, onpick), joining it costs more lines than it saves; movedText's guard for failed or refused tickets cannot be reached from its callers today, kept because of DoD 13 and its unit test; the hidden-text CSS now stands in four components (Toast, TicketCard, Header, Sidebar), the other three are older and belong to other tickets; LogbookPage and restoredText share the words 'is back on the board' but do different things (row with Open, toast for several)."
