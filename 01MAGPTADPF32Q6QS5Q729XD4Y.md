@@ -19,10 +19,10 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T22:08:37Z
+updated-at: 2026-12-23T23:22:39Z
 updated-by: Kinan
-claimed-by: DZQ75T-976051
-claimed-at: 2026-12-23T22:03:07Z
+claimed-by: DZQ75T-2765379
+claimed-at: 2026-12-23T23:22:39Z
 outcome-what: "LoggedSince (core/ticket/store.go) returns one entry per ticket id: the later file wins, except that a file named otherwise never replaces one named for the id. Table test in core/ticket/logbook_test.go, one e2e test, release note."
 outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web board two cards with the same key and the Board page stayed on Loading; after the first fix, two copies not named for the id still showed the older one."
 outcome-resolves: "One card per ticket, the file the panel and Logbook page read, also when no copy is named for the id; a copy inside the window is shown when that one is too old, undated or broken. Checked: concurrency (read only), error paths (broken file skipped, earlier copy stays), unusual input (only hand copies, hand-named, both orders), permissions (nothing new trusted). Round 2: go vet and tests of core/ticket, internal/cli, internal/tui pass; no e2e run."
