@@ -21,12 +21,11 @@ context: |-
 definition-of-done: "The Filters popover applies at once; u, t and M open it"
 tags:
   - web
-blocked-by:
-  - 01MAG4MP2EZ5S90Y6XSY44VTZY
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:42:34Z
+updated-at: 2026-12-23T02:42:36Z
 updated-by: Kinan
 ---
 
