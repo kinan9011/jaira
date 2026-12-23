@@ -26,7 +26,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T00:35:51Z
+updated-at: 2026-12-23T00:35:54Z
 updated-by: Kinan
 ---
 
@@ -44,6 +44,7 @@ updated-by: Kinan
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
 - [ ] Retry reconnects and re-reads the board; the notice shows how many changes wait and never says they were pushed (decision Kinan 2026-12-23)
+- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 
 ## Options
 
