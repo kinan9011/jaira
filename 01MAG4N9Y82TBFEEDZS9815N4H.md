@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:43:48Z
+updated-at: 2026-12-23T14:43:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -94,7 +94,7 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
 - [x] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
 - [x] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
-- [ ] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
+- [~] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
 - [ ] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
 
 ## Progress
