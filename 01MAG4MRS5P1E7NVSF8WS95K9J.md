@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T05:36:15Z
+updated-at: 2026-12-23T05:36:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
@@ -37,6 +37,7 @@ round: 3
 back-from: critique
 back-by: lane
 back-count: 2
+review-gaps: "Removed: the condition identity was written three times (filterterm.ts, FilterChips, FiltersMenu), now conditionId(); splitTerm uses bare(); the paused-or-reload branch stood twice in live.ts, now reread(); the singular/plural of agents twice in AgentsMenu; the wrapper div around BoardPage, whose CSS only undid its own padding; CSS without effect in Hollow, Popover, Header and App; in e2e the add-a-repository call three times, now addRepo(), plus the sidebar locators. Two unsteady e2e tests repaired (see note). 36 views compared old and new (1440 and 390px, light and dark): no difference beyond capture noise. Left: the one-line keyframes 'rise' in both Hollow and Notice (sharing it means styles.css, which other tickets edit); splitTerm/setTerm beside addValue/conditions (they really differ: merge against keep apart); the setTerm/Set difference for a value ending in a colon (older, critique round 2); the .sr rule in Header beside the similar one in Sidebar."
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
