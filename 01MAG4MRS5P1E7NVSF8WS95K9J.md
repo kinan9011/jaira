@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:29:15Z
+updated-at: 2026-12-23T11:45:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-2396748
 claimed-at: 2026-12-23T11:23:40Z
@@ -169,3 +169,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 11:23 · Kinan** — dispatcher, for critique and review: this is a real merge with hand-resolved conflicts. Read the resolutions with git show --remerge-diff on every merge commit made after d7200ba1. The hunt has to cover the final head.
 - **2026-12-23 11:24 · Kinan** — in-progress round 7, merge of origin/feat/web-board 8af13605: one rule for an agent at work, atWork() in entities/ticket/model/session.ts, used by workOf (cards, flow map) and sessionLines (agents menu count). A session with an unreadable time now counts as quiet in the menu too, note 'quiet' with no age; the old test 'an unreadable time is not quiet' was turned round on purpose. The server writes updated_at itself, so this needs a hand-broken session file to happen. The page-state lead (empty / no match) sits inside .board > .lanes.
 - **2026-12-23 11:29 · Kinan** — dispatcher, for testing: the hunt-verdict now on the ticket covers d7200ba1 only, before the XE0N4S merge. Hunt the merged head and overwrite it.
+- **2026-12-23 11:45 · Kinan** — in-progress round 7 done at 2cf5c777. Break the auto-merge hid: XE0N4S's lane snap kept the first lane in place, so at 390px 'No ticket matches' sat off screen (x=-344); Board.svelte now scrolls to 0 when a page state appears, new e2e 'at phone width the no-match message is on screen'. e2e trap: freshRepo leaves a repository 'two' that opens first, go through home(). Ran: npm test 374, go vet, gofmt and go test ./... exit 0, targeted Chromium e2e 52/52. 'a read that fails beside a board' failed once (notice gone before the Retry now click), passes alone and in the rerun; a timing race in that test. NOT run on this head: full e2e in either browser (testing owes both; 6NACPE is taken in first).
