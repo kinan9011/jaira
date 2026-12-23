@@ -30,7 +30,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T00:35:57Z
+updated-at: 2026-12-23T00:36:01Z
 updated-by: Kinan
 ---
 
@@ -48,6 +48,7 @@ updated-by: Kinan
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
 - [ ] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
+- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 
 ## Options
 
