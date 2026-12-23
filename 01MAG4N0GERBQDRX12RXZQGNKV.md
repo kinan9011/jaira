@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T21:49:04Z
+updated-at: 2026-12-23T21:56:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
@@ -252,3 +252,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 21:46 · Kinan** — frozen part: core/web/ui/e2e/move.e2e.ts, 'a toast stays while hovered and goes after' (8cb1de04), edge: its comment 'a mouse move straight after a drag may not reach the page' was never proven, and the watcher that records why :hover was lost (about 10 lines) was for finding cause (5), which is found. Both can go once 29XD4Y has landed. The other waits and TestHubListsABreakAndARepairWhileTheRescanIsBusyElsewhere are right. No blocker in the frozen parts.
 - **2026-12-23 21:48 · Kinan** — optimize of 543f88db..a9a2bf23: no code changed. Kept ':hover' beside t.pointed in Toast.svelte: without it a toast tapped on a phone runs out instead of staying until a tap elsewhere (critique's finding), so taking it out changes behaviour and is no cleanup. Kept role=presentation on the toast: Svelte's rule a11y_no_static_element_interactions covers pointerenter and pointerleave. Kept the 50 to 57 s e2e test and its three rounds: the fault shows in round 1 or 2, and leaving Chromium out would check less.
 - **2026-12-23 21:48 · Kinan** — frozen part: core/web/ui/e2e/move.e2e.ts, the loop 'move until the pointer is on the toast' stands twice, once in 'a toast stays while hovered and goes after' (8cb1de04, frozen) and once in the newer 'a toast stays under a resting pointer while the board changes after a drag'. One helper can hold it once 29XD4Y has landed. Nothing superfluous found in core/web/hub.go and hub_test.go: look() has three callers, lookAgain() one, and no other scan-and-record code is left beside them.
+- **2026-12-23 21:56 · Kinan** — decision (teamlead 2026-12-23): a sixth flaky test joins this ticket under the same rule: 'each chip removes one filter, Clear all empties both, and the shown count counts the cards' failed in 29XD4Y's full Chromium run at a7ca3637, load up to 53. Guess, not tested: counted() counts the cards once and then waits for the text of that number; a filter that takes effect in between makes it wait for a number that never comes, and the outer until() cannot retry because the inner one throws. Fixed on feat/zqgnkv only. After the umbrella is taken in, this ticket also fixes two edges of core/web/hub.go that critique found: lookAgain drops the 'change' event, and GET /api/repos waits for a hanging scan. This replaces 'hub.go stays as it is' for that later round; until the merge hub.go stays frozen.
