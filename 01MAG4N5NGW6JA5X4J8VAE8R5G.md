@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:52:49Z
+updated-at: 2026-12-23T00:52:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -94,3 +94,4 @@ E2E: a milestone taken off the roadmap is now a box too, with the same accessibl
 3. Swimlanes are 64px apart instead of the design's 40px, to leave room for the sibling [+] and for skipping joins.
 4. The sheet's heading wraps instead of being cut: it is the one place that shows a long name in full.
 Edges checked: CRLF, Windows paths and file permissions do not apply, the server and the files are untouched. Two writers: the page only re-reads, as today. Blocker rule stays the default.
+- **2026-12-23 00:52 · Kinan** — Phase 1 done in code. Extra arrows: the pre-process curve (+100px control points) still ran behind the skipped box, so dropped: every extra arrow not going to the next column is routed through the box-free gaps (arrowPath; test tries all pairs). PAD_X is 24, not 8, so an arrow entering a first box has room. Lane lines stay between swimlanes only, as before. For phase 2: plan step 3 still owes dropping fillWidth/filledCells/shortName (the SVG box uses them until MilestoneBox); step 5 (HTML boxes) still open; e2e already uses ArrowRight for the successor; dist not rebuilt yet, release note written (extend it).
