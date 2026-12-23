@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T06:17:14Z
+updated-at: 2026-12-23T06:17:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-2245969
 claimed-at: 2026-12-23T05:51:05Z
@@ -65,7 +65,7 @@ review-gaps: "Removed: the condition identity was written three times (filterter
   proof: live.test.ts 'reconnect during the backoff...'; e2e 'offline says how many changes wait and never that they were pushed; Retry now reads again'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: e2e chromium: every earlier test passes with only selectors updated (162/162); search stays in the sidebar, warnings/to file/update are badges
-- [x] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
+- [ ] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
   proof: filterterm.test.ts 'conditions: …'; chips keyed by key and value (FilterChips.svelte); e2e 'each chip removes one filter' last block
 - [x] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
   proof: addValue in core/web/ui/src/shared/lib/filterterm.ts; filterterm.test.ts 'add: …' (10 cases, the space-after-colon open quote among them); e2e 'a tick filters at once … a word just typed stays'
