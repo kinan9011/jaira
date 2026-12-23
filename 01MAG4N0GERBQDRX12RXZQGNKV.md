@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:11:57Z
+updated-at: 2026-12-23T16:17:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -170,3 +170,4 @@ One new defect, made by this repair, found by reading: core/web/ui/src/features/
 Why: send() in model/move.svelte.ts sets move.pending[id] before it posts, overlay() then puts the card in the target, and since() in MoveDialog.svelte compares that lane with d.from.
 Test: e2e with a held answer to a retry (Move it, and Move anyway): while it is held the dialog does not say 'It is in'; after a refusal neither. The existing test 'a refusal left open says where its ticket has gone' must stay green. The picker keeps using shown: there the noted lanes come from the same view.
 Nothing else raised; the server naming a lane by its id in an error row is as before.
+- **2026-12-23 16:17 · Kinan** — in-progress, critique round 6 finding. Class: what the page says of a ticket's lane must not count a move still out. Fix: moves.ts answered() keeps only answered moves; MoveHost reads the refusal dialog's 'It is in X now' and the picker's marks and 'already in' from that. Not plain data (as the finding suggested): data is stale right after an answered move and would name the old lane. Cards, header and MoveDialog rows stay as they were. New unit test and e2e were red before the fix; npm test 400, 74 targeted e2e on Chromium. Not run: full e2e, Firefox, go test (no Go change). No release note line: the wrong text never shipped.
