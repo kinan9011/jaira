@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:13:03Z
+updated-at: 2026-12-23T00:13:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
@@ -55,6 +55,7 @@ review-verdict-gaps: |-
   note: edge: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
   note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte:68 - an active filter on the Epics page hides an epic without tickets, so one just created does not show up until the filter is cleared; there before this change
   note: elsewhere: internal/cli/people.go:159 - without a remote it still says 'jaira share' sets one up, which it does not; there before this change
+stop-after-fix: "true"
 ---
 
 # Web board: people create epics, the teamlead creates the tickets
