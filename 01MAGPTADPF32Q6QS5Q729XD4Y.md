@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:44:40Z
+updated-at: 2026-12-23T20:44:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-2925358
 claimed-at: 2026-12-23T20:35:17Z
@@ -91,3 +91,4 @@ Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a
 - **2026-12-23 20:34 · Kinan** — bughunt: done at 618f00a38f1fb8dfbccf1870b786e6665f2d27f0 - 6 findings (1 change, 5 pre-existing) in 4 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/29XD4Y.md core/ticket/logbook_test.go core/ticket/store.go core/web/ui/e2e/move.e2e.ts
 - **2026-12-23 20:42 · Kinan** — in-progress round 2: fixed the bughunt blocker. A repeat now replaces the kept file unless the kept one is named for the id and the new one is not. Hand-named my-<id>-t.md has no LoadAnywhere to compare with (pre-existing lookup note), so that table case expects the later folder by index. Two differently named non-id copies: the later read wins; the panel calls them ambiguous anyway. No e2e run this round (teamlead order); no UI source changed.
 - **2026-12-23 20:43 · Kinan** — critique round 2 at bdd7fa9c: no findings. Read only the bughunt blocker and the change that answered it (store.go LoggedSince, two table cases). Answered: when no copy is named for the id, the later file now replaces the kept one, as in FiledAwayIDs; a file named for the id is still never replaced by one that is not. The hand-named case compares by index because LoadAnywhere cannot find such a file (pre-existing, see the bughunt note). Judged by reading, no test run in this lane. The whole diff is over 50 lines and there is no review note yet, so optimize stays its own lane.
+- **2026-12-23 20:44 · Kinan** — optimize round 2 at bdd7fa9c: no code changed, so no commit. Checked: gofmt, go vet and go test on core/ticket pass; internal/cli, internal/tui and e2e not run in this lane. Claim of DZQ75T-2925358 was still live, so this lane worked without its own and did not steal it. feat/web-board not merged in: the teamlead says when, and testing waits for that too.
