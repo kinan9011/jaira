@@ -108,6 +108,7 @@ beforeEach(async () => {
 // Not the inert twin a crossfade leaves behind for a moment.
 const card = (id: string) => page.locator(`li[data-card="${id}"]:not([inert])`);
 const lane = (id: string) => page.locator(`section[data-lane="${id}"]`);
+const stage = (id: string) => page.locator(`button[data-stage="${id}"]`);
 const inLane = (id: string, l: string) => lane(l).locator(`li[data-card="${id}"]`).waitFor();
 const dialog = () => page.getByRole('dialog', { name: /^Move to/ });
 const picker = () => page.getByRole('dialog', { name: 'Move to lane' });
@@ -692,6 +693,22 @@ test('the lane picked for an answer or a Give back stays with the text', async (
   jaira('set', id, 'question=and now?');
   await questionBox().getByText('and now?').waitFor();
   assert.equal(await laneChoice().inputValue(), 'in-progress');
+  // Another question in place of the old one starts afresh, the text stays.
+  await answerField().fill('not yet');
+  await laneChoice().selectOption('todo');
+  jaira('set', id, 'question=or this?');
+  await questionBox().getByText('or this?').waitFor();
+  assert.equal(await laneChoice().inputValue(), 'in-progress');
+  assert.equal(await answerField().inputValue(), 'not yet');
+  // A discarded text takes its lane with it.
+  await openPanel(other);
+  await giveBack();
+  await asked('Give back').getByRole('textbox', { name: 'What is still open' }).fill('dropped');
+  await closeAsked('Give back');
+  await panel().getByRole('region', { name: 'Unsaved text' }).getByRole('button', { name: 'Discard' }).click();
+  await giveBack();
+  assert.equal(await choice().inputValue(), 'in-progress');
+  await closeAsked('Give back');
 });
 
 test('Give back keeps its text on Escape, shows a refusal in the dialog and moves with the note', async () => {
@@ -1207,6 +1224,13 @@ test('text, a file or an epic-page ticket is no drop; an unknown lane is no targ
   await drag(id, 'nowhere');
   await page.waitForTimeout(500);
   assert.equal(sent.length, 0);
+  await card(id).hover();
+  await page.mouse.down();
+  await stage('nowhere').hover();
+  await stage('nowhere').hover();
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+  assert.equal(sent.length, 0);
 });
 
 test('a filed card cannot be dragged or picked', async () => {
@@ -1216,6 +1240,7 @@ test('a filed card cannot be dragged or picked', async () => {
   jaira('logbook', id);
   const filed = lane('done').locator('li', { hasText: 'filed away' });
   await card(id).waitFor({ state: 'detached' });
+  await filed.getByText(/^Filed \d/).waitFor();
   assert.equal(await filed.getAttribute('draggable'), 'false');
   await filed.click({ modifiers: ['Control'] });
   assert.equal(await picked().count(), 0);
@@ -1959,7 +1984,9 @@ test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t)
   for (const answer of [null, { status: 409, json: { error: 'refused by the server' } }]) {
     await page.route(/\/epics\/[^/]+\/tickets$/, (r) => (answer ? r.fulfill(answer) : r.abort()));
     await dragTitle(inLoose, sheet('right-epic'));
-    await page.getByRole('alert').first().waitFor();
+    // The message comes after the reload, and the one before it is still up:
+    // wait for this answer's own, or the next drag runs into that reload.
+    await page.getByRole('alert').filter({ hasText: answer ? 'refused by the server' : /./ }).first().waitFor();
     await page.waitForTimeout(300);
     assert.equal(await inLoose.count(), 1);
     await page.unrouteAll();
@@ -3681,6 +3708,116 @@ test('File away cannot be left while the server files', async () => {
   assert.ok(!onBoard(id));
 });
 
+// The redesigned board. Last, as these fill lanes the tests above drag across.
+const many = (n: number, lane = 'todo') => Array.from({ length: n }, (_, i) => ticket(`${lane} filler ${i}`, lane));
+const inTodo = () => (JSON.parse(jaira('list', '--json')).tickets as { status: string }[]).filter((t) => t.status === 'todo').length;
+
+test('the flow map has a mark per ticket and +n, jumps to a lane, takes a drop and follows the scroll', async (t) => {
+  await home();
+  const id = many(6)[0];
+  await inLane(id, 'todo');
+  const n = inTodo();
+  const cap = (await page.locator('button[data-stage]').count()) > 10 ? 3 : 5;
+  await until(async () => (await stage('todo').getAttribute('aria-label')) === `Todo: ${n} tickets`, 'the stage never counted them');
+  assert.equal(await stage('todo').locator('.pip').count(), cap);
+  assert.equal(await stage('todo').locator('.plusn').innerText(), `+${n - cap}`);
+
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 900, height: 700 });
+  const bar = () => page.locator('.flow .bar').getAttribute('style');
+  const before = await bar();
+  const last = (await page.locator('button[data-stage]').last().getAttribute('data-stage'))!;
+  await stage(last).click();
+  await until(async () => {
+    const l = await boxOf(lane(last));
+    return l.x >= 0 && l.x + l.width <= 901;
+  }, `${last} never came into view`);
+  await until(async () => (await bar()) !== before, 'the bar stayed');
+
+  await stage('todo').click();
+  await card(id).hover();
+  await page.mouse.down();
+  await stage('backlog').hover();
+  await stage('backlog').hover();
+  assert.match((await stage('backlog').getAttribute('class'))!, /over/);
+  await page.mouse.up();
+  await onDisk(id, 'backlog');
+});
+
+test('a drop low on a short or thin lane lands while the board is scrolled down, and no card hides under its header', async (t) => {
+  await home();
+  const ids = many(10);
+  // Newest first: once the last made is there, none arrives to shift the others.
+  await inLane(ids[9], 'todo');
+  await page.waitForTimeout(500);
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 4200, height: 500 });
+  const down = () => page.locator('.board').evaluate((b) => (b.scrollTop = b.scrollHeight));
+  const thin = (await page.locator('section.lane.thin').first().getAttribute('data-lane'))!;
+  for (const [i, to] of ['backlog', thin].entries()) {
+    await down();
+    await card(ids[i]).hover();
+    const l = await boxOf(lane(to));
+    await page.mouse.down();
+    await page.mouse.move(l.x + l.width / 2, 480);
+    await page.mouse.move(l.x + l.width / 2, 481);
+    await page.mouse.up();
+    // The move asked for names the lane; whether its gate lets it through is not this test's.
+    await until(() => sent.some((m) => m.to === to && m.ids[0] === ids[i]), `no drop on ${to}`);
+    // A refusal dialog opens after the request: closed only once it is there, or it swallows the g below.
+    await until(async () => show(ids[i]).status === to || (await dialog().count()) > 0, `no answer on ${to}`);
+    if ((await dialog().count()) > 0) await page.keyboard.press('Escape');
+    await dialog().waitFor({ state: 'detached' });
+  }
+  await down();
+  await lane('todo').locator('button.title').last().focus();
+  await page.keyboard.press('g');
+  const first = lane('todo').locator('li').first();
+  const header = await boxOf(lane('todo').locator('header'));
+  await until(async () => (await boxOf(first)).y >= header.y + header.height - 1, 'the first card stayed under the header');
+});
+
+test('File away stays on the thin last lane when Needs me hides all its cards', async () => {
+  await home();
+  const id = ticket('finished and hidden', 'signoff');
+  jaira('move', id, '--to', 'done', '--force');
+  // Earlier tests leave finished tickets that still carry a question, and Needs
+  // me keeps those: none of them may stand in the last lane here.
+  await page.route('**/api/repos/*/board?*', async (r) => {
+    const res = await r.fetch();
+    const json = await res.json();
+    for (const t of [...json.tickets.done, ...(json.logbook ?? [])]) delete t.question;
+    await r.fulfill({ response: res, json });
+  });
+  await page.reload();
+  await inLane(id, 'done');
+  await page.keyboard.press('h');
+  await page.locator('section[data-lane="done"].thin').waitFor();
+  await lane('done').getByRole('button', { name: 'File away' }).click();
+  await filing().waitFor();
+  await page.keyboard.press('Escape');
+  await filing().waitFor({ state: 'detached' });
+  await page.keyboard.press('h');
+  await page.unrouteAll({ behavior: 'ignoreErrors' });
+});
+
+test('a card says pull, read-only and unsent, and leaves the panel its other facts', async () => {
+  await home();
+  const id = ticket('facts on a card');
+  await page.route('**/api/repos/*/board?*', async (r) => {
+    const res = await r.fetch();
+    const json = await res.json();
+    Object.assign(json.tickets.todo.find((t: { id: string }) => t.id === id), {
+      'behind-ref': true, 'on-ref-only': true, updated_by: 'somebody', executed_by: 'some-model', commits: ['abc'], epics: ['some-epic'],
+    });
+    await r.fulfill({ response: res, json: { ...json, unsent: [id] } });
+  });
+  await page.reload();
+  for (const badge of ['Pull', 'Read-only', 'Unsent']) await card(id).getByText(badge, { exact: true }).waitFor();
+  assert.doesNotMatch(await card(id).innerText(), /somebody|some-model|some-epic|Plan \d|✓/);
+  assert.equal(await card(id).getAttribute('draggable'), 'false');
+});
+
 test('nothing was asked of any other host', () => assert.deepEqual([...hosts], ['127.0.0.1']));
 
 // a has the successors c and e (a branch), d comes after c and joins a again,
@@ -3802,6 +3939,28 @@ test('a roadmap wider and taller than the window scrolls sideways within the win
   }));
   assert.ok(frame.wide && frame.tall, JSON.stringify(frame));
   assert.ok(frame.bottom <= 800, `the horizontal scrollbar is below the window: ${frame.bottom}`);
+});
+
+test('a question left on a card neither rings nor asks; only the lane does', async () => {
+  await home();
+  const [left, asks] = [ticket('ring answered'), ticket('ring asks', 'signoff')];
+  jaira('set', left, 'question=which one?');
+  await inLane(left, 'todo');
+  await card(asks).locator('.ring').waitFor();
+  assert.equal(await card(left).locator('.ring').count(), 0);
+  assert.equal(await card(left).getByText('Asks you').count(), 0);
+});
+
+test('every tick of a card has the same box, the doing one too', async () => {
+  await home();
+  const id = ticket('ticks in one size');
+  for (const item of ['two', 'three']) jaira('dod', id, '--add', item);
+  jaira('dod', id, '1', '--done', '--proof', 'x');
+  jaira('dod', id, '2', '--doing');
+  await card(id).locator('.ticks i.doing').waitFor();
+  const boxes = await card(id).locator('.ticks i').evaluateAll((all) => all.map((i) => `${(i as HTMLElement).offsetWidth}x${(i as HTMLElement).offsetHeight} ${getComputedStyle(i).margin}`));
+  assert.equal(boxes.length, 3);
+  assert.equal(new Set(boxes).size, 1, boxes.join(' | '));
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

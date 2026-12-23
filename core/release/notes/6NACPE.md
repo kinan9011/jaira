@@ -5,4 +5,4 @@
 - Press a in an open ticket to accept it, R to reject it and X to delete it in the web board.
 - Press a checklist box in the web board to step it from todo to doing to done; use the cross beside it for superseded.
 - Close an open dialog in the web board before you use the board's keys: they do nothing behind it, and none acts on the ticket while your answer is being sent.
-- Check the lane beside an unsent answer or give back in the web board: it stays as you picked it until the text is sent, also after you close the dialog or open another ticket.
+- Check the lane beside an unsent answer or give back in the web board: it stays as you picked it until the text is sent or discarded or the question changes, also after you close the dialog or open another ticket.

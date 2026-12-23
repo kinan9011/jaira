@@ -25,6 +25,8 @@ export function laneColour(id: string): string {
   for (const l of board.lanes) {
     if (l.id === id) {
       if (l.kind !== 'work') return oklch(KIND_HUES[l.kind]);
+      // A work lane no agent runs has no hue of its own.
+      if (!l.agentic) return 'var(--icon2)';
       // Past the palette a tenth lane is grey, then the hues come round again.
       const slot = work % (WORK_HUES.length + 1);
       return slot === WORK_HUES.length ? oklch(250, '0.02') : oklch(WORK_HUES[slot]);

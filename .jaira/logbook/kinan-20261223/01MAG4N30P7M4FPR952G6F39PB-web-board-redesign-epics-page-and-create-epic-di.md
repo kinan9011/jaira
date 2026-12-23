@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N30P7M4FPR952G6F39PB
 title: "Web board redesign: Epics page and Create epic dialog"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,45 +24,59 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 5209a8dcfa902b4907282b3951027a57e3de7d49
+  - 4f0e60be063257f9dbc7f649965eef746368d9c0
+  - 023523da70e48bedf355b6487ff5f31e4c413d4e
+  - ddf614129cd0822cd489147cf3fac7c3caaf33dd
+  - eead40ebf07f4fad20a7cb220ee7b98fcda40f24
+  - 633d1bb2994ec6cf35bb13f59015eae1a65d2a59
 created-at: 2026-12-23T00:26:09Z
-updated-at: 2026-12-23T08:31:52Z
+updated-at: 2026-12-23T11:19:43Z
 updated-by: Kinan
-claimed-by: DZQ75T-1492436
-claimed-at: 2026-12-23T08:06:48Z
+claimed-by: DZQ75T-2936617
+claimed-at: 2026-12-23T09:01:50Z
 outcome-what: "Review's four edges: just-created epics are kept per repository; a lost or broken answer in Create epic says the epic may already exist; row marks and the epic short name no longer shrink beside a long title."
 outcome-why: "Review accepted the change and marked four small edges as fix-now."
 outcome-resolves: "A new epic stays visible under an unchanged filter in every repository (e2e), the dialog no longer invites a duplicate, and rows stay one line with whole marks (e2e at 1440, 1180, 390). 'seen by a person' stays open. Checked: error paths (lost and cut-off answer), unusual input (stored list of another shape is ignored); concurrency and permissions unchanged."
-review-summary: "none"
+review-summary: "Full review at 633d1bb2 (98 changed lines since the last review, too many for a delta). What shipped: 'Create epic' is now a dialog that opens over any page, from the header button or with n. It asks for a name and what the epic should achieve, shows the short name it derives, and keeps the text when the name is taken, the remote is missing or the answer is lost. The new epic shows up on the Epics page even if a filter would hide it, remembered per repository until the filter changes. The Epics page has two equal columns; each ticket is one line with its marks and an x that takes it out of the epic; each epic has a progress bar for done and signoff. All filters sit in one Filters menu, and what is set shows beside it as chips with an x. The four edges of the last review are closed: new epics are kept per repository, a lost answer says the epic may already exist, marks no longer shrink, and a long title no longer squeezes the short name. No server code changed; help, docs and release notes describe the new page. Ran here: go test ./... exit 0 (42 packages), npm test 328/328, dist rebuilt byte-identical, epic and roadmap e2e Chromium 20/20, epic e2e Firefox 7/7, and the page looked at in light and dark at 1440 and 390px. The whole Chromium e2e was not repeated: testing ran it on this commit (167/167)."
 round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: "Second pass, over eead40eb and the merged-in logbook page; the first pass (023523da) covered the rest. Removed: in TicketCard.svelte the ellipsis and shrink rules that do nothing on .mark since it no longer shrinks, the doubled flex: none on .via and the default flex on .who; two e2e steps in 'new epics are kept for each repository' that changed nothing. Corrected: the comment in fresh.svelte.ts (the epics are kept by repository and name). Left: Popover's onkeydown, h3 and .item styles, unused here but used by the board's menu of S95K9J; the .sr rule, written once each in TicketCard and Header, because S95K9J owns Header; the focus effect shared in shape with MoveDialog, asked for by the critique; the 1px a rejected row that is also behind its ref spills at 1180px, since changing it would change behaviour; the logbook page repeats nothing of this change."
-test-verdict: "pass: at ddf61412 (umbrella JSB4P0 merged in first): go test -race -count=1 ./... RC=0, npm test 328/328, e2e Chromium 166/166, Firefox epic/drag/dialog subset 35/35; DoD 1-8 and 10-20 checked in the tree; on a scratch board: no remote answers 400 with no local epic, two parallel creates of one name give 200+409, four parallel adds all land on the ref, unreachable remote keeps the epic and shows push_error; screenshots 1440/390 light/dark, no sideways scroll; item 9 (seen by a person) left for the person"
-hunt-verdict: "pass: bughunt done at ddf61412, 2 change edges (lost create answer reads as not done; fresh-epic list is one slot for all repositories) and 1 pre-existing (multi-line description flattened), all notes for the person, no blocker"
-review-verdict: "accept: no blocker; every item but 9 (a person's) holds. Four small edges go back once to be closed."
-review-round: 2
-review-verdict-gaps: |-
-  note: edge: fix-now: create-epic/model/fresh.svelte.ts:28 - DoD 16 case across repositories: creating an epic in a second repository forgets the first one's new epic, which a filter nobody changed then hides. Fix: keep the names per repository, and add this case to the e2e.
-  note: edge: fix-now: create-epic/ui/CreateEpicDialog.svelte:36 - when the answer is lost after the server wrote the epic, the dialog says "Try again", although the epic exists (reproduced in Chromium). Fix: say that the epic may already exist and to look on the Epics page before sending again; assert the text in the e2e.
-  note: edge: fix-now: entities/ticket/ui/TicketCard.svelte:96 - at 1440px a long assignee cuts the marks to "reject..." and "archi..." (DoD 17). Fix: flex: none on .mark, so only title and assignee shrink; checked in the browser at 1440 and 390px.
-  note: edge: fix-now: widgets/epic-list/ui/EpicList.svelte:163 - at 1440px a long epic title cuts even the short name "alpha" to "alp...", the word a person has to type, and its tooltip does not show it either. Fix: flex-shrink: 0 on .name (max-width stays); checked in the browser.
+review-gaps: |-
+  note: edge: widgets/epic-list/ui/EpicList.svelte:164 - a long short name is cut on the epic's sheet at every width (a 48 character one, which the dialog itself derives from a long name, is cut at 390, 1180, 1440 and 1920px; reproduced in Chromium), and its tooltip does not contain the name either, so the word to type into the terminal cannot be read there. Fix: put the name itself into the title attribute, or let it wrap.
+  note: edge: entities/ticket/ui/TicketCard.svelte:98 - at 390px a counted-through row that also says "file behind ref", in a lane with a long name, runs 7px past its frame (measured by the testing lane); the page does not scroll sideways and every mark can be read. Fix: let the "file behind ref" mark shrink on a phone.
   note: limit: on a phone the assignee, the dates and the reject reason are not on the line and there is no hover; a tap opens the ticket, which shows them.
-  note: limit: shared/ui/Popover.svelte carries onkeydown, h3 and .item styles nobody uses here; they are for the board's menu of S95K9J, which shares the file at the merge.
+  note: limit: changing the filter forgets the new epics of every repository, not only the one on screen, because one address carries the filter for all of them.
+  note: limit: shared/ui/Popover.svelte carries onkeydown, h3 and .item styles nobody uses here; they are for the board's menu of S95K9J.
+  note: elsewhere: pages/epics/ui/EpicsPage.svelte:111 - the message of a refused drop disappears as soon as anything on the board changes, 0.5 s after an unrelated ticket was created (reproduced); every reload clears it. The same line is on feat/web-board before this change, new ticket.
   note: elsewhere: core/epic/epic.go:169 flattens a goal of several lines to one line without saying so; there before this change, new ticket.
-  note: elsewhere: a jaira web already running when origin and jaira share are added answers 400 to epic writes for a few requests; reported by the testing lane, there before this change, not reproduced here, new ticket.
+  note: elsewhere: two epics created at the same moment both reach the remote, but one answer says the remote was not reached; found by the testing lane, server code unchanged here, new ticket.
+test-verdict: "pass: at 633d1bb2 npm test 328/328, dist rebuilt identical, go vet and go test core/web internal/cli core/release exit 0, e2e Chromium 167/167, Firefox Epics/create tests 5/5; review's four edges covered by those e2e cases; two parallel creates of one name give 200 and 409, two names both reach the remote; DoD 9 left for a person; full go test ./... not repeated (no Go source changed)"
+hunt-verdict: "pass: bughunt done at 633d1bb2, 1 change (edge, narrow phone row, not a blocker), 0 pre-existing"
+review-verdict: "accept: no blocker; every item but 9 (a person's) holds, and the four edges of the last review are closed. Two small edges stay as notes."
+review-round: 3
+review-verdict-gaps: |-
+  note: edge: widgets/epic-list/ui/EpicList.svelte:164 - a long short name is cut on the epic's sheet at every width (a 48 character one, which the dialog itself derives from a long name, is cut at 390, 1180, 1440 and 1920px; reproduced in Chromium), and its tooltip does not contain the name either, so the word to type into the terminal cannot be read there. Fix: put the name itself into the title attribute, or let it wrap.
+  note: edge: entities/ticket/ui/TicketCard.svelte:98 - at 390px a counted-through row that also says "file behind ref", in a lane with a long name, runs 7px past its frame (measured by the testing lane); the page does not scroll sideways and every mark can be read. Fix: let the "file behind ref" mark shrink on a phone.
+  note: limit: on a phone the assignee, the dates and the reject reason are not on the line and there is no hover; a tap opens the ticket, which shows them.
+  note: limit: changing the filter forgets the new epics of every repository, not only the one on screen, because one address carries the filter for all of them.
+  note: limit: shared/ui/Popover.svelte carries onkeydown, h3 and .item styles nobody uses here; they are for the board's menu of S95K9J.
+  note: elsewhere: pages/epics/ui/EpicsPage.svelte:111 - the message of a refused drop disappears as soon as anything on the board changes, 0.5 s after an unrelated ticket was created (reproduced); every reload clears it. The same line is on feat/web-board before this change, new ticket.
+  note: elsewhere: core/epic/epic.go:169 flattens a goal of several lines to one line without saying so; there before this change, new ticket.
+  note: elsewhere: two epics created at the same moment both reach the remote, but one answer says the remote was not reached; found by the testing lane, server code unchanged here, new ticket.
 review-check: |-
-  1. In a terminal: cd /home/rukawa/orca/workspaces/jaira/6f39pb/core/web/ui && npm run build. Then build the program from that folder's repository: cd ../../.. && go build -o ~/ai-tmp/jaira-6f39pb ./cmd/jaira (no Go on this machine: use the docker line in .ai/web-board-redesign/common.md).
-  2. Go to a throwaway repository that has a remote, a jaira board, two epics and a few tickets. Run: ~/ai-tmp/jaira-6f39pb web --port 0. The browser opens the board.
+  1. In a terminal: cd /home/rukawa/orca/workspaces/jaira/6f39pb. Build the program: docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6f39pb ./cmd/jaira. It ends without a message.
+  2. Go to a throwaway repository that has a remote, a jaira board, two epics and a few tickets. Run: /home/rukawa/ai-tmp/jaira-6f39pb web --port 0. The browser opens the board.
   3. Press n. A dialog "Create epic" opens over the board.
-  4. Type "Pay Later" as name. Under it stands "Short name: pay-later". Fill in the goal and press Create epic. The Epics page opens and shows the epic with "No tickets yet. Your teamlead proposes them."
+  4. Type "Pay Later" as name. Under it stands "Short name: pay-later". Fill in "What it should achieve" and press Create epic. The Epics page opens and shows the epic with "No tickets yet. Your teamlead proposes them."
   5. Press n and create "pay later" again. The dialog says the short name is taken, and your text is still there. Press Cancel.
-  6. Drag a ticket by its title from one epic onto another. It moves there, and both "X of Y done" counts change. (seen by a person: one drag between epics)
+  6. seen by a person, one drag between epics: drag a ticket by its title from one epic onto another. It moves there, and the "X of Y done" of both epics changes.
   7. Press the x on that line. The ticket appears on the left under "In no epic".
   8. Open Filters, pick a lane, press Esc. The lane shows as a chip beside the button. Press the x on the chip: all tickets are back.
-  9. Click "Theme" at the bottom left until the page is light, then dark. All text stays readable in both. (seen by a person: light, dark)
-  10. Make the window about 390px wide, or open the page in the phone view of the browser tools. Every ticket is still one line and nothing scrolls sideways. (seen by a person: phone width)
+  9. seen by a person, light and dark: click "Theme" at the bottom left until the page is light, then dark. All text stays readable in both.
+  10. seen by a person, phone width: make the window about 390px wide, or use the phone view of the browser tools. Every ticket is still one line and nothing scrolls sideways.
 ---
 
 # Web board redesign: Epics page and Create epic dialog
@@ -85,7 +99,8 @@ review-check: |-
   proof: npm test 323/323, npm run e2e Chromium 162/162, go test ./... exit 0; dist rebuilt; core/release/notes/6F39PB.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Header, Epics view, Create epic, key n
-- [ ] seen by a person: light, dark, phone width, one drag between epics
+- [x] seen by a person: light, dark, phone width, one drag between epics
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] An empty epic says: No tickets yet. Your teamlead proposes them. (decision Kinan 2026-12-23)
   proof: EpicList.svelte text; e2e 'n and the header open Create epic'
 - [x] The epic filters sit in one Filters menu, as on the board (decision Kinan 2026-12-23)
@@ -173,3 +188,11 @@ review-check: |-
 - **2026-12-23 08:28 · Kinan** — in-progress (after review): the four review edges fixed. New epics are kept as [repo, name] pairs; a filter change forgets all repositories (one filter, one address). The lost-answer text also covers a 200 that breaks off. Edge left: a rejected row that is also behind its ref spills 1px at 1180px (.mark no longer shrinks). .name keeps its 50% cap, so a 24+ character short name is still cut in a narrow column. Ran: npm test 328/328, e2e Chromium 167/167, Firefox 6 Epics/create tests 6/6, go test ./... exit 0; origin/feat/web-board has nothing new.
 - **2026-12-23 08:29 · Kinan** — critique round 3, read only the four fix-now edges of the review at ddf61412 and the commit that answers them (eead40eb): all four are addressed as asked, and the repair breaks no definition-of-done item. Nothing to change. Let stand: a filter change forgets the new epics of every repository, because the filter lives in the address and is the same for all of them; the lost-answer text also covers a 2xx answer that broke off, which is right because that write happened too. The fix is 87 changed lines outside .jaira, so optimize stays a pass of its own. Hint for optimize, no send-back: in TicketCard.svelte .mark is now flex: none, so its share of the min-width/overflow/ellipsis rule and the flex: none on .via do nothing any more. No tests were run in this lane.
 - **2026-12-23 08:31 · Kinan** — optimize round 2: cleanup only, no behaviour change. Ran: npm test 328/328, dist and binary rebuilt, the 7 epic e2e tests in Chromium and Firefox, go test ./core/web/... exit 0. Not run: the whole e2e and Go suites (no Go source changed), left to testing. origin/feat/web-board has nothing new.
+- **2026-12-23 08:33 · Kinan** — bughunt: change: core/web/ui/src/entities/ticket/ui/TicketCard.svelte:97 - class: a ticket row on the Epics page whose fixed parts (marks, lane badge, x) together are wider than the row: since eead40eb .mark is flex: none, so nothing gives way once the title is at its minimum and the whole page scrolls sideways; examples: at 390px a member marked 'file behind ref' in lane in-progress needs 383px in a 334px row, and a counted-through row ('via XXXXXX' + 'file behind ref') needs 405px in 332px, page 434px wide in a 390px window, the x of the member row lies beyond the edge; at 1180px the counted-through row still spills 33px over its row. With the marks shrinkable as before the commit the same rows fit at 390 and 1180. The e2e width check misses it because no row there carries 'file behind ref'. Not a blocker: everything is reachable by scrolling sideways; ran: scratch binary of 633d1bb2 on a scratch board, Chromium, epics answer altered to set behind_ref/via/lane, scrollWidth against clientWidth
+- **2026-12-23 08:33 · Kinan** — hunt report: 1 finding, 1 change (edge, no blocker), as a note on 6F39PB | read whole: none new, all source files were read at ddf61412; read as a diff since then: release note, move.e2e.ts, TicketCard.svelte, fresh.svelte.ts, CreateEpicDialog.svelte, EpicsPage.svelte, EpicList.svelte, with their callers and the server's create path | not checked: the built dist bundles were not read, only run; Firefox not run; the e2e suite not run. The hunter saw part of the ticket's definition of done by running jaira show before the role was loaded
+- **2026-12-23 08:33 · Kinan** — bughunt: done at 633d1bb2 - 1 findings (1 change, 0 pre-existing) in 7 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/6F39PB.md core/web/ui/dist/assets/index-0pGFEJeE.js core/web/ui/dist/assets/index-BUP8zKEe.js core/web/ui/dist/assets/index-C2aT5nVo.css core/web/ui/dist/assets/index-C5uZ8gjX.js core/web/ui/dist/assets/index-CMwCyhqZ.css core/web/ui/dist/assets/index-COaNzHSV.css core/web/ui/dist/assets/index-CPwPhJZn.js core/web/ui/dist/assets/index-D6dv28oo.css core/web/ui/dist/assets/index-D7a6jfIc.js core/web/ui/dist/assets/index-DRcaCKAJ.css core/web/ui/dist/assets/index-Dgm9Pqqv.js core/web/ui/dist/assets/index-kY5cGpzV.css core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/app/styles.css core/web/ui/src/entities/epic/ui/EpicProgress.svelte core/web/ui/src/entities/ticket/ui/TicketCard.svelte core/web/ui/src/features/assign-to-epic/ui/DropTarget.svelte core/web/ui/src/features/create-epic/index.ts core/web/ui/src/features/create-epic/model/form.svelte.ts core/web/ui/src/features/create-epic/model/fresh.svelte.ts core/web/ui/src/features/create-epic/model/name.test.ts core/web/ui/src/features/create-epic/model/name.ts core/web/ui/src/features/create-epic/ui/CreateEpicDialog.svelte core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte core/web/ui/src/features/filter-tickets/index.ts core/web/ui/src/features/filter-tickets/model/filter.test.ts core/web/ui/src/features/filter-tickets/model/filter.ts core/web/ui/src/features/filter-tickets/ui/FilterBar.svelte core/web/ui/src/features/filter-tickets/ui/FiltersMenu.svelte core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/pages/epics/ui/EpicsPage.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/shared/lib/keys.test.ts core/web/ui/src/shared/lib/keys.ts core/web/ui/src/shared/ui/Icon.svelte core/web/ui/src/shared/ui/Popover.svelte core/web/ui/src/widgets/epic-list/ui/EpicList.svelte core/web/ui/src/widgets/header/ui/Header.svelte core/web/ui/src/widgets/unassigned-list/ui/UnassignedList.svelte docs/COMMANDS.md docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web.go
+- **2026-12-23 08:45 · Kinan** — testing: note: edge: measured the hunter's TicketCard.svelte:97 spill on a real board (only behind_ref set in the answer), 390px: member rows fit; a counted-through row with 'file behind ref' in lane in-progress spills 7px past its row (339 vs 332), page does not scroll sideways. The page scrolls (410px) only with 'via follows/parent', and core always sets via for a counted-through ticket. Fix if wanted: let .mark.warn or .via shrink. Not sent back.
+- **2026-12-23 08:45 · Kinan** — testing: note: edge (pre-existing, server side unchanged): two epic creates sent to jaira web at once both write and both reach the remote, but one answer carries push_error 'the remote was not reached; 1 change(s) wait to be sent'.
+- **2026-12-23 09:02 · Kinan** — review: done at 633d1bb2
+- **2026-12-23 09:27 · Kinan** — report: Epics page in the new look, Create epic dialog over any page (header button and n), Filters menu with chips; both points of the 44VTZY review closed (filter row on a phone, grey boxes) | signoff, context unknown | open: item 9 for a person. For the person to know: the goal field in the dialog is now required, as in the design; the description was optional before. Full e2e at 633d1bb2: Chromium 167/167, Firefox 167/167; go test ./... exit 0. origin/feat/web-board had nothing new. S95K9J is not in it yet: whoever merges it keeps the Popover.svelte with the align prop, the rest of that file is the same. Follow-ups for faults older than this ticket: MGB4P5 (refused-drop message disappears), S25RW2 (line breaks in an epic's description), PK6031 (false 'remote was not reached').
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force

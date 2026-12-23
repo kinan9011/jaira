@@ -15,7 +15,7 @@
   const signoff = $derived(signsOff(ticket));
   const question = $derived(asks(ticket));
   const lanes = $derived(answerLanes(p.lanes));
-  const to = $derived(startLane(lanes, pickedLane(repo, ticket.id, 'answer')));
+  const to = $derived(startLane(lanes, pickedLane(repo, ticket.id, 'answer', ticket.question)));
   const draft = $derived(draftOf(repo, ticket.id, ANSWER));
   const text = $derived(draft?.text ?? '');
   const sending = $derived(draft?.status === 'saving');
@@ -55,7 +55,7 @@
         use:autogrow={text} oninput={(e) => type(e.currentTarget.value)} {onkeydown}></textarea>
       <div class="row">
         <label class="to">Move to
-          <select class="field" value={to} disabled={sending} onchange={(e) => pickLane(repo, ticket.id, 'answer', e.currentTarget.value)}>
+          <select class="field" value={to} disabled={sending} onchange={(e) => pickLane(repo, ticket.id, 'answer', ticket.question, e.currentTarget.value)}>
             {#if !to}<option value="">choose a lane</option>{/if}
             {#each lanes as l}<option value={l.id}>{l.name}{l.id === ticket.status ? ' (stays)' : ''}</option>{/each}
           </select>

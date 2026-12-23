@@ -33,7 +33,7 @@
 
   const id = $derived(ticket.id);
   const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
-  const to = $derived(startLane(lanes, pickedLane(repo, id, 'give-back')));
+  const to = $derived(startLane(lanes, pickedLane(repo, id, 'give-back', ticket.question)));
   const slot = $derived({ kind: 'new' as const, name: kind });
   const draft = $derived(draftOf(repo, id, keyOf(slot))); // none for delete
   const text = $derived(draft?.text ?? '');
@@ -79,7 +79,7 @@
   <h2>{TITLES[kind]} {ticket.handle}</h2>
   {#if kind === 'give-back'}
     <label>Move to
-      <select class="field" value={to} disabled={busy} onchange={(e) => pickLane(repo, id, 'give-back', e.currentTarget.value)}>
+      <select class="field" value={to} disabled={busy} onchange={(e) => pickLane(repo, id, 'give-back', ticket.question, e.currentTarget.value)}>
         {#if !to}<option value="">choose a lane</option>{/if}
         {#each lanes as l}<option value={l.id}>{l.name}</option>{/each}
       </select>

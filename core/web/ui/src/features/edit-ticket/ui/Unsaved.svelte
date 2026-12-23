@@ -2,7 +2,7 @@
   // Text that has no box to sit in: the item or the ticket it was typed for is
   // gone, read only or not loaded. It stays here until discarded.
   import type { Draft } from '../model/drafts';
-  import { drafts } from '../model/store.svelte';
+  import { discard } from '../model/store.svelte';
 
   let { list }: { list: Draft[] } = $props();
 
@@ -17,7 +17,7 @@
     {#each list as d (d.key)}
       <p class="what">{what(d)}{d.error ? `: ${d.error}` : ''}</p>
       <textarea readonly rows="3" aria-label="Unsaved {what(d)}" value={d.text}></textarea>
-      <button onclick={() => drafts.discard(d.repo, d.id, d.key)}>Discard</button>
+      <button onclick={() => discard(d)}>Discard</button>
     {/each}
   </section>
 {/if}

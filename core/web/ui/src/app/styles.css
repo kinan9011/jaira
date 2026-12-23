@@ -69,12 +69,12 @@ dialog.modal {
 }
 dialog.modal::backdrop { background: var(--overlay); }
 /* What follows the pointer in a move drag; built off screen (features/move-ticket). */
-.drag-image {
-  position: fixed; top: -100px; left: 0; display: flex; align-items: center; gap: 0.5rem; max-width: 18rem;
-  padding: 0.4rem 0.6rem; background: var(--surface); color: var(--text); border: 1px solid var(--accent); border-radius: var(--r-el);
+.drag-image { position: fixed; top: -2000px; left: 0; padding: 12px; box-sizing: content-box; }
+.drag-image > :first-child { transform: rotate(1.6deg); box-shadow: var(--sh-high); }
+.drag-image b {
+  position: absolute; top: 2px; right: 2px; min-width: 24px; height: 24px; padding: 0 6px; line-height: 24px;
+  text-align: center; border-radius: 99px; background: var(--info); color: light-dark(#fff, #111); font-size: 12px;
 }
-.drag-image span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.drag-image b { flex: none; min-width: 1.5rem; text-align: center; border-radius: 99px; background: var(--accent); color: var(--on-accent); }
 
 /* Shared controls: button, badge, chip, kbd, field, segmented control, switch. */
 .btn {

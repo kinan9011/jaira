@@ -9,6 +9,8 @@ import { readFileSync } from 'node:fs';
 const files = [
   'entities/ticket/ui/BoardCard.svelte',
   'widgets/board/ui/Board.svelte',
+  'widgets/board/ui/Flow.svelte',
+  'features/move-ticket/model/drag.ts',
   'widgets/sessions-strip/ui/SessionsStrip.svelte',
   'widgets/header/ui/Header.svelte',
   'pages/board/ui/BoardPage.svelte',
