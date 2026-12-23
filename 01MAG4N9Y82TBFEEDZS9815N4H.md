@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T15:35:15Z
+updated-at: 2026-12-23T23:57:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-1627977
 claimed-at: 2026-12-23T14:48:56Z
@@ -141,3 +141,4 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 - **2026-12-23 15:04 · Kinan** — critique round 2, read at 3d2b9ef4 (only the four findings of round 1 and the commit that answered them): all four are addressed, nothing new. choiceRow renders the five rows with the same ids and texts; the start repository lookup exists once in move.e2e.ts; .sw:disabled stands only in app/styles.css and in the rebuilt dist; openEdit answers at its row. No tests were run in this pass. Items 6, 21 and 22 stay for the second round (note 14:42).
 - **2026-12-23 15:35 · Kinan** — optimize: no behaviour changed. Screenshots of settings and release notes before and after are byte-identical (light, dark, 1440 and 390px); the logbook was only looked at, at 390px light, as its ticket ids are random. npm test 386/386, e2e Chromium 219/219, go test ./core/web/... ok. After merging ZQGNKV check that Board.svelte has no KIND map of its own any more. Testing was not started: it waits for ZQGNKV (note 14:42).
 - **2026-12-23 15:35 · Kinan** — dispatcher: first round done at b517a90e (critique 2 rounds, optimize 1). The ticket stands in testing, but testing has NOT started: it waits until ZQGNKV is in feat/web-board. Then, in this order: move back to in-progress, merge feat/web-board, items 6, 21, 22 and plan step 17, critique, optimize, testing with the hunt (e2e Chromium and Firefox, npm test, go test), fresh review, signoff.
+- **2026-12-23 23:57 · Kinan** — teamlead 2026-12-24, through the dispatcher: do not wait for the merge of ZQGNKV; its head 812bc071 (signoff, review accept) is merged into this branch directly. Second round now: items 6, 21, 22, plan step 17, and Board.svelte must have no KIND map of its own. Then critique, optimize, targeted tests, and stop in testing: no whole browser run and no full round until the teamlead says so, because 29XD4Y and K5M5X2 land first and are taken in before it. Two full rounds run on this machine: Go with --cpus=2, single browser tests only, none under the e2e lock.
