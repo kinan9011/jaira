@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:23:50Z
+updated-at: 2026-12-23T04:23:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
@@ -124,3 +124,4 @@ Read and let stand: one shared sweep with a filter (pre-process note), kept line
 - **2026-12-23 04:19 · Kinan** — optimize: one edge differs after the single read: a rejected-at written by hand as a plain date is now read as that day, before it showed No date. jaira itself always writes a full time. Checks on this change: go test ./... exit 0, npm test 324/324, e2e 156/156 in Chromium; Firefox not run in this lane.
 - **2026-12-23 04:23 · Kinan** — bughunt: change: blocker: internal/cli/web_logbook.go:46 (link.PlaceOf, core/link/link.go:209) - class: the place is read by looking for "/archive/" anywhere in the absolute path, so on a board whose repository lies under any folder named archive every logbook ticket counts as archived; example: repo at <x>/archive/board, ticket in .jaira/logbook/al-20261001/ is listed as place archive, day 2026-12-23 (its last change) instead of 2026-10-01, and the page says "Archived by ada" instead of "Done, filed by ada". Same helper, older callers: core/link/link.go:299, internal/cli/web_source.go:259, internal/cli/web_search.go:78. PlaceOf itself is older; the wrong day and wording on the Logbook page come from this new call; ran: scratch Go test, GET /logbook answered [Old|archive|2026-12-23|ada]
 - **2026-12-23 04:23 · Kinan** — bughunt: change: internal/cli/web_logbook.go:121-132 - class: the check after the sweep judges a ticket by another view than the sweep did, so kept is silent or false; example 1: the file here says done but its ref was moved back to todo and fetched while the question was open: List uses the ref (not in the lane), Load uses the file (still done), so the answer is filed [] kept [] and the dialog says "0 filed" with no word about the ticket; example 2: ids given as handle (the short id, which the ticket routes accept) are compared with == to the full id: the answer is "0FRMBM is no longer in done" while it stands in done; ran: scratch Go tests with two clones and with a handle
+- **2026-12-23 04:23 · Kinan** — bughunt: change: internal/cli/web_logbook.go:109-111 (shown under "Kept on the board:" in FileAwayDialog.svelte:48) - class: every reading problem of the whole store is put into kept, also for tickets nobody asked about or that are on another board; example: one ticket asked and filed, kept still holds "01ARZ3...-broken.md: file does not begin with ---" and "KGANV4 is on the board as ... and also filed away ...", neither of them asked for; ran: scratch Go test, POST /logbook with one id
