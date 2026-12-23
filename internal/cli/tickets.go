@@ -1504,11 +1504,7 @@ func filedAway(t *ticket.Ticket, path string) string {
 	if t == nil || path == "" {
 		return ""
 	}
-	dir := filepath.Base(filepath.Dir(path))
-	switch {
-	case strings.Contains(filepath.ToSlash(path), "/"+ticket.ArchiveSubdir+"/"):
-		return path
-	case strings.Contains(filepath.ToSlash(path), "/"+ticket.LogbookSubdir+"/"+dir+"/"):
+	if ticket.InArchive(path) || ticket.InLogbook(path) {
 		return path
 	}
 	return ""

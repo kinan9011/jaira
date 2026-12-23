@@ -29,7 +29,12 @@ type writeBoard struct {
 
 func newWriteBoard(t *testing.T) *writeBoard {
 	t.Helper()
-	root := t.TempDir()
+	return newWriteBoardIn(t, t.TempDir())
+}
+
+// newWriteBoardIn is newWriteBoard with the board and jaira's home under root.
+func newWriteBoardIn(t *testing.T, root string) *writeBoard {
+	t.Helper()
 	t.Setenv("JAIRA_USER", "ada")
 	t.Setenv("JAIRA_HOME", filepath.Join(root, "home"))
 	t.Setenv("JAIRA_LANES_DIR", filepath.Join(root, "no-lanes"))

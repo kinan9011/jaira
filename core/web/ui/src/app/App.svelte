@@ -4,6 +4,8 @@
   import { BellButton, notify, toggle as toggleNotify, watch as watchNotify } from '@/features/notify';
   import { NotesPage, release, UpdatePill, watchRelease } from '@/features/release-notes';
   import { BoardPage } from '@/pages/board';
+  import { LogbookPage } from '@/pages/logbook';
+  import { askFileAway, fileAway, FileAwayDialog } from '@/features/file-away';
   import { RoadmapPage, withMilestone } from '@/pages/roadmap';
   import { SettingsPage } from '@/pages/settings';
   import { Sidebar } from '@/widgets/sidebar';
@@ -106,7 +108,7 @@
   // The board and epics views show what is wrong themselves while they have
   // nothing else to show; beside data, and on every other view, the notice does.
   const hollow = $derived(
-    route.view === 'board' ? !opens || !live.data : route.view === 'epics' && !!repoInfo?.error,
+    route.view === 'board' ? !opens || !live.data : (route.view === 'epics' || route.view === 'logbook') && !!repoInfo?.error,
   );
   const readError = $derived(hollow ? '' : live.reposError || live.boardError);
   // "Run jaira init there" only for what it mends: no board, as opening says it
@@ -145,6 +147,9 @@
     if (!live.repo || repoInfo?.error) return;
     epicForm.open = true;
     to({ view: 'epics', ticket: '' });
+  }
+  function askFile() {
+    if (live.data) askFileAway(live.repo, live.data, route.me);
   }
   function act(name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
     if (name === 'new') newEpic();
@@ -216,6 +221,7 @@
       onnew={newEpic}
       warnings={live.data?.warnings ?? []}
       toFile={live.data?.to_file ?? 0}
+      onfile={askFile}
       onmenu={() => (layout.drawer = true)}
     >
       {#snippet agents()}
@@ -277,6 +283,7 @@
             onquery={(q) => go({ q })}
             onclear={() => go({ q: '', me: false })}
             onaction={act}
+            onfile={askFile}
             notice={shell.notice}
             ticket={ticket?.id ?? route.ticket}
             onopen={(id) => go({ ticket: id })}
@@ -302,6 +309,19 @@
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}
+      {:else if route.view === 'logbook'}
+        {#if live.repo && !repoInfo?.error}
+          <!-- Keyed on the repo, as the Epics view. -->
+          {#key live.repo}
+            <LogbookPage repo={live.repo} refresh={live.data} onopen={(b, id) => to({ view: 'board', board: b, ticket: id, q: '', me: false })} />
+          {/key}
+        {:else}
+          {#if repoInfo}
+            {@render cannotOpen()}
+          {:else}
+            <div class="state"><p class="muted">Select a repository.</p></div>
+          {/if}
+        {/if}
       {:else if route.view === 'notes'}
         <NotesPage repo={live.repo} />
       {:else if route.view === 'settings'}
@@ -310,8 +330,6 @@
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}
-      {:else}
-        <div class="state"><p class="muted">The {route.view} view is coming.</p></div>
       {/if}
     </main>
   </div>
@@ -350,6 +368,10 @@
     </PanelSlot>
   {/if}
 </div>
+
+{#if fileAway.ask}
+  <FileAwayDialog onlogbook={(repo, board) => to({ repo, board: board === 'default' ? '' : board, view: 'logbook', ticket: '' })} ondone={refresh} />
+{/if}
 
 {#if dialog === 'search'}
   <SearchDialog onopen={openHit} onclose={() => (dialog = '')} />

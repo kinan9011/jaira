@@ -5,7 +5,7 @@
 
   let {
     title, open, q, scope, controls, needsMe, needs, broken, onmenu, agents, filters, update, bell, warnings = [], toFile = 0,
-    onquery, onneeds, onnew,
+    onquery, onneeds, onnew, onfile,
   }: {
     title: string;
     open: number | null;
@@ -19,6 +19,7 @@
     onquery: (q: string) => void;
     onneeds: () => void;
     onnew: () => void;
+    onfile: () => void; // the File away question
     onmenu: () => void;
     agents: Snippet;
     filters: Snippet;
@@ -69,8 +70,7 @@
   }
 
   let warnButton = $state<HTMLButtonElement>();
-  let fileButton = $state<HTMLButtonElement>();
-  let shown = $state<'' | 'warnings' | 'file'>('');
+  let shown = $state(false);
 </script>
 
 <div class="wrap">
@@ -80,12 +80,12 @@
     {#if open !== null && controls}<span class="open">{open} open</span>{/if}
     <span class="badges">
       {#if warnings.length > 0}
-        <button bind:this={warnButton} class="badge orange" title="Problems reading the board's files" onclick={() => (shown = 'warnings')}>
+        <button bind:this={warnButton} class="badge orange" title="Problems reading the board's files" onclick={() => (shown = true)}>
           <Icon name="warn" size={12} />{warnings.length}<span class="sr"> warnings</span>
         </button>
       {/if}
       {#if toFile > 0}
-        <button bind:this={fileButton} class="badge" title="Finished tickets waiting in the terminal lane" onclick={() => (shown = 'file')}>
+        <button class="badge" title="File away the finished tickets" onclick={onfile}>
           <Icon name="file" size={12} />{toFile} to file
         </button>
       {/if}
@@ -112,13 +112,9 @@
   </header>
 </div>
 
-{#if shown === 'warnings' && warnButton}
-  <Popover label="Warnings" anchor={warnButton} width={480} onclose={() => (shown = '')}>
+{#if shown && warnButton}
+  <Popover label="Warnings" anchor={warnButton} width={480} onclose={() => (shown = false)}>
     <ul class="list">{#each warnings as w}<li>{w}</li>{/each}</ul>
-  </Popover>
-{:else if shown === 'file' && fileButton}
-  <Popover label="To file" anchor={fileButton} onclose={() => (shown = '')}>
-    <p class="list">Run <code>jaira logbook --all</code> to file them.</p>
   </Popover>
 {/if}
 
@@ -147,7 +143,6 @@
   .list { margin: 0; padding: 4px 8px; list-style: none; overflow-wrap: anywhere; }
   .list li + li { margin-top: 6px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  code { font-family: var(--mono); }
 
   @container head (max-width: 980px) {
     .head :global(.txt), .open, .kbd { display: none; }

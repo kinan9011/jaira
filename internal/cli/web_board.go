@@ -42,15 +42,15 @@ func openWebRepo(root string) (*web.Handle, error) {
 		srv.Fetch = func() error { return fetchInChild(src.root) }
 		srv.Push = src.push
 	}
-	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Config: src, Search: src.Search, Root: src.root, StateDir: src.s.StateDir()}, nil
+	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Logbook: src, Config: src, Search: src.Search, Root: src.root, StateDir: src.s.StateDir()}, nil
 }
 
 // WatchDirs are the directories a change in which the page shows live: the
 // tickets and sessions, .jaira itself, where the tag registry is rewritten,
-// the logbook, where a day's folder appears, and the milestone and lane
-// directories.
+// the logbook, where a day's folder appears, the archive, and the milestone and
+// lane directories.
 func (w *webSource) WatchDirs() []string {
-	return append([]string{w.s.TicketsDir(), w.s.SessionsDir(), w.s.LogbookDir(), filepath.Dir(tag.Path(w.root))}, w.mdDirs()...)
+	return append([]string{w.s.TicketsDir(), w.s.SessionsDir(), w.s.LogbookDir(), w.s.ArchiveDir(), filepath.Dir(tag.Path(w.root))}, w.mdDirs()...)
 }
 
 // mdDirs are the directories of markdown files besides the tickets that Board
@@ -330,6 +330,10 @@ func (w *webSource) Scan() (web.Scanned, error) {
 				fmt.Fprintf(h, "logbook|%s|%d\n", e.Name(), fi.ModTime().UnixNano())
 			}
 		}
+	}
+	// The Logbook page lists the archive too.
+	if fi, err := os.Stat(w.s.ArchiveDir()); err == nil {
+		fmt.Fprintf(h, "archive|%d\n", fi.ModTime().UnixNano())
 	}
 	// The PR cache 'jaira list' and 'next' fill: a merge there lifts the pr# flag.
 	if w.prFile == "" {

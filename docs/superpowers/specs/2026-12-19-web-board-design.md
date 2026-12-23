@@ -97,6 +97,7 @@ failed to open is retried on each.
 |---|---|---|
 | `GET /api/repos/{repo}/board?board=&q=` | built | `{board, boards, lanes[{id,name,kind,default?}], marks[{field,text}], tickets{<lane>: [...]}, tags{name: ansi256}, milestones[{id,name,colour,status,members}], sessions, unsent[ids], warnings}`. `kind` is `work`, `human`, `terminal` or `parking`. Tickets per lane are the `jaira list --json` objects, sorted `updated_at` newest first. `q` is the terminal board's filter, evaluated by `core/filter`: the answer stays whole, a ticket or logbook card that does not match carries `card.hidden`, and `marks` lists the words a card may highlight (`field` empty for anywhere, else title, goal, id, assignee). Unknown board: 404. |
 | `GET /api/repos/{repo}/tickets/{id}` | built | The ticket as `jaira show --json` prints it, found wherever it lies (board, ref, logbook, archive), every key unchanged plus `version` and `assignee_names` (every name of the assignee, YWGZM3), plus one key, `panel`: `{notes[{at,author,text}], rest, waiting (answer\|sign-off\|""), owed{field: lane}, sources{field: [lane]}, lane_fields[{field,value}], missing[], commits{shas, source, stat}, links{<kind>: [...]}, accept_to (terminal lane of the ticket's own board, only in a human-exit lane), follow_up{title, context, assignee} (null outside a human-exit lane), claim{by, live, mine}, terminal, unknown_lane}` - the pieces the TUI detail and sign-off screens derive, computed by the same core helpers (`gitrepo.Stat`, `gate.LaneFields`, `validate.Missing`, `gate.OwedBy`, `ticket.DropLeadingTitle`/`StripChecklistSections`/`StripNotes`). `stat` is empty when git cannot produce it. Unknown id: 404. |
+| `GET /api/repos/{repo}/logbook` | built (JSB4P0) | `{tickets[{id, handle, title, place, day, by, kind, why}]}`: every ticket off the board, newest `day` (`YYYY-MM-DD`) first, one without a day last, `[]` when none. `place` is `logbook` or `archive` (where the file lies), `ref` (rejected on its ref, no file here) or `board` (rejected, its file still in `.jaira/tickets/`); the last two have no restore. `day` and `by`: a logged ticket takes the folder's date and `updated_by`, a rejected one `rejected-at` and `rejected-by` (with `kind` and `why`), an archived one `updated_at` and `updated_by`. A ticket the board shows, a filed milestone and a file that does not parse are not listed. |
 
 ### Writes (`GET tags` planned; `move` built in 94ZZ46, the rest in V5CF3Y)
 
@@ -118,6 +119,7 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 | `POST tickets/{id}/archive` | `jaira archive`; **built** (V5CF3Y) |
 | `POST tickets/{id}/restore` | `jaira restore`; **built** (V5CF3Y), tickets only |
 | `POST tickets/{id}/logbook` | `jaira logbook`; **built** (V5CF3Y) |
+| `POST logbook` `{board, ids[]}` | `jaira logbook --all`, narrowed to the listed tickets of one board; **built** (JSB4P0). Files those of `ids` (full ids) that stand in the last lane of `board` and have a file here, nothing else: 200 `{lane, filed[{id, handle, title}], kept[text]}`, with `queued`, `unqueued`, `not_queued` and `push_error` as above and one push after the batch. `kept` speaks of the asked tickets only and says why one stayed: an open after-done step, a file that could not be filed or read, or `<handle> is no longer in <lane>` for one that is not there any more. Empty `ids` is 400, an unknown board 404, a board without a terminal lane 409 |
 | `DELETE tickets/{id}` `{confirm: <handle>}` | `jaira delete`, handle typed back; **built** (V5CF3Y). |
 | epics: `GET epics`, `POST epics`, `PATCH epics/{name}`, `POST epics/{name}/tickets`, `DELETE epics/{name}/tickets/{id}`, `POST epics/{name}/close`, `.../reopen`, `GET unassigned` | built, the old portal (D9) |
 | `GET lanes` | built (legacy shape: id, name, kind) |
@@ -184,8 +186,9 @@ what was read).
   Board view only. Search is in the sidebar and on `Ctrl`/`Cmd`-`K`. Below 760px
   the controls take a second row. The address carries the filter as `q=` and
   "Needs me" as `me=1`; a repository switch clears both, a board switch keeps
-  them.
-- **Popovers**: "Filters", agents, warnings and to file open under their button.
+  them. From ten finished tickets on an "N to file" badge opens the File away
+  question.
+- **Popovers**: "Filters", agents and warnings open under their button.
   `Esc` or a press beside one closes it, presses nothing under it and gives the
   focus back.
   "Filters" holds People, Milestones and Tags; a tick applies at once, joins the
@@ -207,7 +210,18 @@ what was read).
   has its name, kind icon and count, and its cards. Empty lanes are thin
   vertical strips with the name written sideways (D6); they take a drop. A
   lane colour follows `kind`: agent lanes by position, human amber, terminal
-  green, parking red (the colours of the old portal's lane filter).
+  green, parking red (the colours of the old portal's lane filter). The header
+  of the first terminal lane carries File away while the lane holds a ticket
+  this clone has a file for. It asks once, with the count of the whole lane
+  (and how many of them the filter hides) and that there is no undo; it is off
+  while one of them has unsaved text. The same dialog then says how many were
+  filed, why the others stayed, and links to the logbook. While the request runs
+  it cannot be left (JSB4P0).
+- **Logbook view**: every ticket off the board (`GET logbook`), grouped by day
+  (Today, Yesterday, the date; "No date" last), each with how it ended and
+  Restore. A rejected ticket without a filed copy (on its ref, or its file still among
+  the tickets) says instead why it cannot be restored here. A restore offers Open, on the ticket's own board. An empty logbook says
+  so (JSB4P0).
 - **Detail drawer** (right, opened by click or `enter`): title, flags,
   lane, assignee, tags, goal, context, DoD / plan / after-done with state and
   proof, notes newest last, markdown body, outcome, review, links

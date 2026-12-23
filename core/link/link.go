@@ -23,7 +23,6 @@
 package link
 
 import (
-	"path/filepath"
 	"sort"
 	"strings"
 
@@ -205,9 +204,10 @@ func (ix *Index) terminal(laneID string) bool {
 	return ok && l.Terminal
 }
 
-// PlaceOf reads the place out of a filed ticket's path.
+// PlaceOf reads the place out of a filed ticket's path: the folder that holds
+// the file, not what the repository itself happens to lie under.
 func PlaceOf(path string) Place {
-	if strings.Contains(filepath.ToSlash(path), "/"+ticket.ArchiveSubdir+"/") {
+	if ticket.InArchive(path) {
 		return PlaceArchive
 	}
 	return PlaceLogbook
