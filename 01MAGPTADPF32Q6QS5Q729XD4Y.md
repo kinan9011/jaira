@@ -19,13 +19,14 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T16:02:46Z
+updated-at: 2026-12-23T16:02:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
 outcome-what: "LoggedSince (core/ticket/store.go) returns one entry per ticket id: a later file named for the id replaces, any other repeat is skipped. Table test in core/ticket/logbook_test.go, one e2e test, release note."
 outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web board two cards with the same key; Svelte threw each_key_duplicate and the Board page stayed on Loading. The terminal board drew two cards."
 outcome-resolves: "One card per ticket, the file FiledAwayIDs picks; a copy inside the window is shown when that one is too old, undated or broken. Board page loads in Chromium for two folders and hand copy. Checked: concurrency (read only, no shared state added), error paths (broken file skipped as before, earlier copy stays), unusual input (hand copy either side, old folder name, undated, too old, broken, no id refused by Decode), permissions (nothing new trusted). Two files of one id in .jaira/tickets/ still blank the page: other source, follow-up ticket."
+review-summary: none
 ---
 
 # Web board stays on Loading when one ticket lies in two logbook folders
