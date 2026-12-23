@@ -202,9 +202,12 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	}
 	if err != nil {
 		if written {
-			undo := os.Remove(path)
+			// Never removed first: a file that is there is written over in one step.
+			var undo error
 			if file != nil {
 				undo = ticket.WriteAtomic(path, file)
+			} else {
+				undo = os.Remove(path)
 			}
 			err = errors.Join(err, undo)
 		}

@@ -643,6 +643,34 @@ func TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite(t *testing.T) 
 	has(t, "ada's file", fileOf(t, ada, id), "context: AGAIN", "goal: later")
 }
 
+// The undo writes the old bytes over the merged ones and never takes the file
+// away first: a ticket that is a symlink stays one, and its target gets them.
+func TestAMergeThatIsTakenBackKeepsTheFileInPlace(t *testing.T) {
+	ada, grace, id := entryIn(t, "merged")
+	setField(t, grace, id, "context", "AGAIN")
+	sent(t, grace)
+	path := ticketPath(t, ada, id)
+	before := fileOf(t, ada, id)
+	target := filepath.Join(t.TempDir(), "real.md")
+	put(t, target, before)
+	if err := os.Remove(path); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(target, path); err != nil {
+		t.Skipf("no symlinks here: %v", err)
+	}
+	unwritableOutbox(t, ada, "tickets")
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if fi, err := os.Lstat(path); err != nil || fi.Mode()&os.ModeSymlink == 0 {
+		t.Errorf("the link was replaced: %v %v", fi, err)
+	}
+	if b, err := os.ReadFile(target); err != nil || string(b) != before {
+		t.Errorf("the target keeps the merge that was taken back: %v\n%s", err, b)
+	}
+}
+
 // sameOnBothSides leaves ada a waiting write whose merge is exactly grace's
 // text. Ada writes first, so grace's stamp is never the older one.
 func sameOnBothSides(t *testing.T) (ada side, id string) {

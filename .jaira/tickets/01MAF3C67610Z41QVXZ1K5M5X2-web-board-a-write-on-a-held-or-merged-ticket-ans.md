@@ -22,19 +22,19 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T14:44:35Z
-updated-at: 2026-12-23T21:59:05Z
+updated-at: 2026-12-23T22:18:12Z
 updated-by: Kinan
-claimed-by: DZQ75T-3923766
-claimed-at: 2026-12-23T21:12:25Z
-outcome-what: "refsync records a write of ours that could not be queued (state dir, unqueued/<id>.json) and detached lets a file with that write's stamp and author through over the same waiting entry; same record when a merge rewrites the file but cannot replace the entry; a merge that ends at the teammate's text settles the entry before it touches the file; web not_queued text corrected; release note added"
-outcome-why: "the first unqueued write moved the file's stamp past a merged or held entry, so the next write was refused with 409 and told the person to run 'jaira pull', which replaced the saved text"
-outcome-resolves: "DoD 1: the second write answers 200 with not_queued for merged and held. DoD 2: the text says the next change queues all of it and can be held although nobody else wrote. DoD 3: foreign files and changed entries are still refused with StaleError. DoD 4: holds after a new web process, after jaira pull, after a failed entry replace and after a failed settle. Checked: concurrency (settle and write under the ticket lock), error paths (failed settle leaves file and entry untouched; a failure after it loses nothing, the ref holds the write), unusual input and permissions as in round 1. Targeted tests only, no full suite, per scope note."
+claimed-by: DZQ75T-934368
+claimed-at: 2026-12-23T22:00:49Z
+outcome-what: "refsync records a write of ours that could not be queued, so the next write is not taken for a stranger's; a refused write is merged from the newest ref state that is this entry or one it superseded (outbox Entry 'over'), and taken as is when the ref still equals that state; mergeRefusedTicket writes the file, then settles or replaces the entry and puts the file back if that fails, then remembers; web not_queued text corrected; release notes"
+outcome-why: "the first unqueued write made the next one a 409 naming 'jaira pull', which replaced the saved text; the hunt then showed that a push which landed unsettled undid a later change, and that a failed file write after settling was never retried"
+outcome-resolves: "DoD 1-4 as before. DoD 5: a value put back, a lane moved back and a removed tag stay, merged and plain, unqueued and after repair (with a teammate on top the removed tag returns, as core/merge does with a healthy outbox too). DoD 6: a failed step leaves file and entry as they were. DoD 7: -race -count=20 green, also with a forced 1.1s gap. Checked: concurrency (all steps under the ticket lock, entry changes under the box lock), error paths (file, Settle, Replace fail; Remember failing last reports failed, nothing lost), unusual input (CRLF, over capped at 500, old entries without over keep the old rule), permissions (chmod cases). No full Go suite, npm or e2e, per teamlead order."
 review-summary: "none"
-round: 4
-back-from: in-progress
+round: 5
+back-from: optimize
 back-by: lane
 back-count: 1
-review-gaps: "Removed: test helper putFile in core/refsync/ticketmerge_test.go, a second copy of put + ticketPath in ticketstates_test.go; a hoisted variable in the same test. Left: production code unchanged, nothing dead or duplicated found; the two 'if same' blocks in mergeRefusedTicket (settle must come before the file write, the Sent report after it); the Store nil checks (the package does this elsewhere, a Syncer without a Store exists in tests); unwritableOutbox and denyQueue (two test packages, sharing needs a new one); older inline copies of put in ticketmerge_test.go, there before this change."
+review-gaps: "Round 4: nothing removed. Sent back for one behaviour change: the undo in mergeRefusedTicket removes the ticket file before it puts the old bytes back (note of this round). Left: the d != digest(content) check in queueKind (not needed, harmless); builtOn and mergeBase both walk Repo.States but match on different things (stamp and author, content); unwritableOutbox and denyQueue (two test packages). Round 2: test helper putFile and a hoisted variable removed."
 test-verdict: "fail: full go test -race RC=1 (own test TestAMergeThatCannotSettleTheEntry... is timing-dependent; TestWebTagWithABrokenTagList... flaked in cleanup); npm test and dist green, Chromium e2e stopped at 170 pass 0 fail, Firefox not run"
 hunt-verdict: "fail: bughunt done at 0bc1e13f, 2 change (1 blocker: a saved revert, lane move back or list removal is undone after a sent but unsettled merged entry), 2 pre-existing (notes for the person)"
 ---
@@ -54,7 +54,7 @@ hunt-verdict: "fail: bughunt done at 0bc1e13f, 2 change (1 blocker: a saved reve
 - [x] A saved change is not undone by our own sent write: when the push lands but the queue entry cannot be settled, a field put back, a lane moved back and a removed tag are still in the file and on the remote after the outbox is repaired; Go test for a merged and a plain entry, for the change saved unqueued and saved after the repair, with no teammate; with a teammate's write on top the field, the lane and the teammate's text are kept
   proof: TestASentButUnsettledWriteUndoesNothing, 8 cases, core/refsync/ticketmerge_test.go; mergeBase in ticketmerge.go, Entry.Over in core/outbox/outbox.go
 - [x] A merge of a refused push that fails at any step (ticket file, queue entry) leaves the ticket file and the queue entry as they were: the next write passes and the next flush finishes the merge; Go test for an unwritable tickets folder and an unwritable outbox/tickets, for a merge with something left to send and one without
-  proof: TestAMergeThatCannotWriteTheFileIsTriedAgain, TestAMergeThatCannotReplaceTheEntry..., TestAMergeThatCannotSettleTheEntry... (core/refsync/ticketmerge_test.go); mergeRefusedTicket order in ticketmerge.go
+  proof: TestAMergeThatCannotWriteTheFileIsTriedAgain, TestAMergeThatCannotReplaceTheEntry..., TestAMergeThatCannotSettleTheEntry..., TestAMergeThatIsTakenBackKeepsTheFileInPlace (core/refsync/ticketmerge_test.go); mergeRefusedTicket order and undo in ticketmerge.go
 - [x] The Go tests of this change pass whichever second their writes fall in: no test needs two writes with the same or a later stamp by luck; run with -race -count=20
   proof: go test -race -count=20 green for core/outbox -run Superseded, core/refsync and internal/cli tests of this change; also green with a forced 1.1s gap before every Mutate
 
@@ -85,6 +85,7 @@ hunt-verdict: "fail: bughunt done at 0bc1e13f, 2 change (1 blocker: a saved reve
 - [x] TestAMergeThatCannotSettleTheEntryDoesNotRefuseTheNextWrite: ada writes goal SAME before grace's two writes, so grace's stamp is never the older one. Look through the other tests of this change for the same assumption; check with a forced 1.1 s gap on a copy.
 - [x] core/release/notes/K5M5X2.md: a second line, as an instruction, for a change that was undone after 'could not be queued' (check tickets where you put a value or a lane back while the outbox could not be written).
 - [x] Refresh the proof of definition-of-done item 4 (the replace test changed). Targeted run: go test -race ./core/refsync ./core/outbox, the new tests with -count=20, go test ./internal/cli -run 'Web|Merge|Held|Pull', go vet, gofmt on the changed files. No whole e2e run, per the teamlead's order. Commit code, note and ticket file together, push.
+- [x] Round 5 (optimize finding): failing symlink test, then the undo in mergeRefusedTicket writes the old bytes over the file and removes only a file it created
 
 ## Progress
 - **2026-12-23 15:47 · Kinan** — decision (Kinan 2026-12-23, teamlead chat): start now, beside ZQGNKV and 815N4H, and merge into feat/web-board with the redesign, not as its own pull request.
@@ -167,3 +168,21 @@ Seen, there before this ticket, left alone:
 - After our own unsettled push the report still says 'someone else wrote it first'.
 - **2026-12-23 21:47 · Kinan** — Teamlead, load rules for every lane until the teamlead says 29XD4Y is merged: Go tests with docker --cpus=2, one container at a time (also the hunter: never two at once on this ticket). A timing-dependent test that goes red: note the load average with it and run it again when the load is below 15 before drawing a conclusion. Never call it green on a guess.
 - **2026-12-23 21:59 · Kinan** — in-progress, round 4: both 'bughunt: change' findings fixed (plan 11-18), the planned design held. Green on this head: go test -race core/outbox core/refsync; internal/cli -run 'Web|Merge|Held|Pull|Flush|Refs' (no -race); the change's tests -race -count=20 (load about 17-30, nothing red); vet, gofmt. Hunter's scratch cases pass on a copy except TestHuntSentThenTeammate, the pre-existing finding left out. Not run: full Go suite, npm, e2e (teamlead order). Limit: an entry queued by an older build has no 'over' and keeps the old rule. CLI and terminal board share this path (EDH4T7 area), their messages not looked at.
+- **2026-12-23 22:00 · Kinan** — critique, round 4: nothing left. Read: the change since 0bc1e13f (b7b0f204) against the two 'bughunt: change' findings and the timing-dependent test. All three are answered.
+- Sent but not settled: mergeBase now starts from the ref state that is this entry or one it superseded. Entry.over goes with Base in all three places that set Base (queueKind, settle, Replace). A ref that still is the base takes ours as it is.
+- Entry settled before the file: the file is written first and put back when Settle or Replace fails, so the entry stays and the next flush tries again. The doc comment is true again.
+- Timing: ada writes first now. The foreign-file test needs no luck either: ticket.Touch always stamps later than the file it changes.
+- Let stand, on the pre-process round 4 notes: 'over' beside outbox/past (past also lists states this entry was not built on), and the report that says 'someone else wrote it first' after our own unsettled push.
+- Let stand: Remember comes last and can still report failed after the entry was changed (only outbox/past unwritable). File and entry agree then, nothing is lost.
+- No tests run in this lane, read only.
+- **2026-12-23 22:05 · Kinan** — optimize, round 4: one finding, a behaviour change and so not a cleanup. Breaks definition of done 6.
+- What: core/refsync/ticketmerge.go, mergeRefusedTicket, the undo after a failed Settle or Replace. It calls os.Remove(path) always, also when there are old bytes to put back, and only then WriteAtomic.
+- Why it matters: between the two the ticket file does not exist. Killed there, or when WriteAtomic fails too (a full disk is a likely cause of both failures), the ticket file is gone and with it text that was saved and never queued. A board that reads in that moment misses the ticket.
+- Also: a ticket file that is a symlink becomes a plain file, and the link's target keeps the merge that was taken back. An error of os.Remove is dropped when there are old bytes.
+- Reproduced on a copy of b7b0f204, outbox/tickets unwritable: a second goroutine saw the file missing; the symlink was replaced.
+- Change: if file != nil only ticket.WriteAtomic(path, file), else only os.Remove(path); join that error. Tried on the copy: both cases pass 5 of 5, go test ./core/refsync ./core/outbox green (load 9-20). The disk-full case is read from the code, not run.
+- Tests to take over: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/k5m5x2/opt4_test.go.txt (the symlink case is deterministic, the missing-file case polls).
+- Rest of the four passes: nothing to remove. Production code of this round has no duplicate and nothing dead. Let stand: in queueKind the check d != digest(content) is not needed, since Continues compares the content too; it only keeps the stored list shorter.
+- No code changed in this worktree.
+- **2026-12-23 22:05 · Kinan** — Teamlead, order changed: ZQGNKV lands first, K5M5X2 and 29XD4Y after it. Where older notes say 'until 29XD4Y is merged', read 'until ZQGNKV is merged'. Go on with fix, critique, optimize, targeted Go tests with -race and the hunt on the new head, then stop in testing. No whole browser run before the teamlead says ZQGNKV is merged. Go runs stay at docker --cpus=2, one container at a time.
+- **2026-12-23 22:18 · Kinan** — in-progress, round 5: the undo after a failed Settle or Replace now writes the old bytes over the file (one atomic rename) and removes only a file it created itself. Test is optimize's symlink case (deterministic); its polling missing-file case is not taken over, the symlink case already fails on any remove. Left, read not run: if Settle/Replace fails and then writing the old bytes fails too (full disk), the file keeps the merged bytes beside the old entry; nothing is lost, the next write may be refused. No release note: the fault never shipped. Green: go test -race core/refsync core/outbox, merge tests -race -count=20, internal/cli -run 'Web|Merge|Held|Pull|Flush|Refs', vet, gofmt (docker --cpus=2, load 8-21). No full suite, npm or e2e, per teamlead order.
