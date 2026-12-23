@@ -95,7 +95,7 @@ failed to open is retried on each.
 
 | Method, path | Status | Answer |
 |---|---|---|
-| `GET /api/repos/{repo}/board?board=&q=` | built | `{board, boards, lanes[{id,name,kind,default?}], marks[{field,text}], tickets{<lane>: [...]}, tags{name: ansi256}, milestones[{id,name,colour,status,members}], sessions, unsent[ids], warnings}`. `kind` is `work`, `human`, `terminal` or `parking`. Tickets per lane are the `jaira list --json` objects, sorted `updated_at` newest first. `q` is the terminal board's filter, evaluated by `core/filter`: the answer stays whole, a ticket or logbook card that does not match carries `card.hidden`, and `marks` lists the words a card may highlight (`field` empty for anywhere, else title, goal, id, assignee). Unknown board: 404. |
+| `GET /api/repos/{repo}/board?board=&q=` | built | `{board, boards, lanes[{id,name,kind,agentic?,default?}], marks[{field,text}], tickets{<lane>: [...]}, tags{name: ansi256}, milestones[{id,name,colour,status,members}], sessions, unsent[ids], warnings}`. `kind` is `work`, `human`, `terminal` or `parking`. Tickets per lane are the `jaira list --json` objects, sorted `updated_at` newest first. `q` is the terminal board's filter, evaluated by `core/filter`: the answer stays whole, a ticket or logbook card that does not match carries `card.hidden`, and `marks` lists the words a card may highlight (`field` empty for anywhere, else title, goal, id, assignee). Unknown board: 404. |
 | `GET /api/repos/{repo}/tickets/{id}` | built | The ticket as `jaira show --json` prints it, found wherever it lies (board, ref, logbook, archive), every key unchanged plus `version` and `assignee_names` (every name of the assignee, YWGZM3), plus one key, `panel`: `{notes[{at,author,text}], rest, waiting (answer\|sign-off\|""), owed{field: lane}, sources{field: [lane]}, lane_fields[{field,value}], missing[], commits{shas, source, stat}, links{<kind>: [...]}, accept_to (terminal lane of the ticket's own board, only in a human-exit lane), follow_up{title, context, assignee} (null outside a human-exit lane), claim{by, live, mine}, terminal, unknown_lane}` - the pieces the TUI detail and sign-off screens derive, computed by the same core helpers (`gitrepo.Stat`, `gate.LaneFields`, `validate.Missing`, `gate.OwedBy`, `ticket.DropLeadingTitle`/`StripChecklistSections`/`StripNotes`). `stat` is empty when git cannot produce it. Unknown id: 404. |
 | `GET /api/repos/{repo}/logbook` | built (JSB4P0) | `{tickets[{id, handle, title, place, day, by, kind, why}]}`: every ticket off the board, newest `day` (`YYYY-MM-DD`) first, one without a day last, `[]` when none. `place` is `logbook` or `archive` (where the file lies), `ref` (rejected on its ref, no file here) or `board` (rejected, its file still in `.jaira/tickets/`); the last two have no restore. `day` and `by`: a logged ticket takes the folder's date and `updated_by`, a rejected one `rejected-at` and `rejected-by` (with `kind` and `why`), an archived one `updated_at` and `updated_by`. A ticket the board shows, a filed milestone and a file that does not parse are not listed. |
 
@@ -184,13 +184,16 @@ what was read).
   address carries the filter as `q=` and "Needs me" as `me=1`; a repository
   switch clears both, a board switch keeps them. From ten finished tickets on
   an "N to file" chip opens the File away question.
-- **Board**: lanes left to right in the board's order, horizontal scroll. A lane
-  has its name, kind icon and count, and its cards. Empty lanes are thin
-  vertical strips with the name written sideways (D6); they take a drop. A
-  lane colour follows `kind`: agent lanes by position, human amber, terminal
+- **Board**: lanes left to right in the board's order, 288px each, in one
+  scroller for both directions with sticky headers, the flow map above. A lane
+  has its name, kind icon (agent and manual lanes differ) and count, and its
+  cards. Empty lanes are thin vertical strips with the name written sideways
+  (D6); `z` widens them ("Nothing here"). A drop lands anywhere in a lane's
+  column. A lane colour follows `kind`: agent lanes by position, manual lanes
+  grey, human amber, terminal
   green, parking red (the colours of the old portal's lane filter). The header
-  of the first terminal lane carries File away while the lane holds a ticket
-  this clone has a file for. It asks once, with the count of the whole lane
+  of the first terminal lane (the thin strip too, as an icon) carries File away
+  while the lane holds a ticket this clone has a file for. It asks once, with the count of the whole lane
   (and how many of them the filter hides) and that there is no undo; it is off
   while one of them has unsaved text. The same dialog then says how many were
   filed, why the others stayed, and links to the logbook. While the request runs
@@ -235,54 +238,63 @@ what was read).
 
 ## Card spec
 
-A card has the three content rows of the TUI card
-(`internal/tui/view.go:renderCard`, drawn by `renderCardBlock`). The web draws
-the same facts, as text plus glyph, never colour alone.
+The web card follows the redesign, not the terminal card
+(`internal/tui/view.go:renderCard`): changed-by, commits, epic, the model that
+last ran a lane and the plan count are in the ticket panel only. State is always
+a word or a shape, never colour alone.
 
-**Bars.** A bar of tag colour down the left edge in three slots: the first,
-second and third tag in the order on the ticket (more are on the ticket, not on
-the card). A bar of milestone colour down the right edge, the same three slots:
-the first three milestones that hold the ticket, in file order. A slot with no
-colour (a tag without a registry line, an absent tag) draws the card's own
-shade. Colours are the ANSI-256 values from `board.tags` and
-`board.milestones`, mapped to the theme's palette.
+**Row 1.** The handle; the first milestone that holds the ticket, with its dot,
+and `+n` for the others; the assignee as an avatar with their first letter, in
+another colour when it is not me, the whole name as tooltip and accessible name.
 
-**Row 1: title**, one line, truncated; bold when selected.
+**Title**, two lines at most; bold when selected. **Goal**, one line, left out
+when empty.
 
-**Row 2: meta.** The handle (six characters). If assigned: the assignee name
-(through the repo's people list); `@name` in the warning colour when it is not
-me.
+**Row of facts**, wrapping:
 
-**Row 3: flags**, in this order, joined by spaces:
+- one badge, the first that applies: `Asks you` (a person's lane), `Sign off`
+  (a person's lane that requires a human exit and no question),
+  `Waiting` (parking lane), `After <handle>` / `After PR #n` / `Blocked` with
+  several blockers (`card.blocked`), `Needs spec` (`ready == false`), `Unworked`
+  (`card.unworked`). A finished card and one an agent works carry none
+- `Pull` (`behind-ref`), `Read-only` (`on-ref-only`), `Filed <date>` (logbook),
+  `Unsent` (`board.unsent`)
+- `Round n` from the second round on, not on a finished card
+- one tick per definition-of-done item and `n/m`; superseded counts as settled
+- the first two tags with their dots, `+n` for the others
 
-| Flag | When | Source field |
-|---|---|---|
-| `⇣ pull` (first) | the file here is older than its ref | `behind-ref` |
-| `⎙ filed <date>` | the ticket is in the logbook; read-only | logbook place |
-| `○ spec` | goal, DoD, context or assignee missing | `ready == false` |
-| `■ blocked` | `blocked_by` holds a ticket not done and the ticket is not actionable | `blocked_by` + the link index |
-| `▲ asks` | the lane requires a question (answer it) | lane `RequiresQuestion` |
-| `◆ sign off` | the lane requires a human exit (accept it) | lane `RequiresHumanExit` |
-| `◇ unworked` | an agentic lane whose declared output the ticket still owes | lane + `gate.OutputOwed` |
-| `✎ <name>` | `updated_by` is somebody else (name cut at 10) | `updated_by` |
-| `⇢ pull` | the ticket exists on its ref only | `on-ref-only` |
-| `⇅ unsent` | a write waits in the outbox | `board.unsent` (ids with a write in the outbox) |
-| `Plan n/m` | the plan checklist has items; n = settled | `plan_items` |
-| `DoD n/m` | the DoD checklist has items; `[-]` counts as settled | `dod_items` |
-| `✓ n` | commits recorded | `commits` |
-| `<model>` | the model that last ran a lane (cut at 8) | `executed_by` |
+**What the agent does**, at the foot of a card an agent works: the session's
+focus and model, or `Being worked on` for a claim without a session.
 
-**Band.** A band runs round a card that is being worked: an agent works it, a
-fresh agent reviews it, or it waits for a person. It comes from `sessions` and
-the lane's kind, can be switched off like TUI `c`, and is skipped under
-`prefers-reduced-motion`.
+**One state** for card and flow map, the first that applies: waits for a person
+(person's lane only: no move clears the question field), finished, an agent at
+work, stopped (parking or blocked). An agent is at work only in a work lane, with
+a claim (`card.band` agent or review) or a session that names the ticket and has
+checkpointed within `stale_after_ms`. A quiet session is never shown.
 
-**Selection** is the card's fill; the title goes bold. Alternating shades tell
-two stacked cards apart in place of a frame.
+**Ring.** A ring runs round a card an agent works or that waits for a person, in
+the lane's colour. `c` switches it off; under `prefers-reduced-motion` it stands
+still.
+
+**Selection**: the open card has a heavy ring, the current card (keyboard
+cursor) a thin one, a picked card is tinted with a blue ring, a dragged card is
+faded.
+
+## Flow map
+
+Above the lanes, one stage per lane with one mark per ticket: an agent (filled,
+lane colour), waiting for a person (orange diamond), finished (green), stopped
+(red square), else hollow. At most 5 marks (3 with more than 10 lanes), then
+`+n`. A stage's name for a screen reader carries the count. A click scrolls the
+board to the lane, a card dropped on a stage moves as if dropped on the lane,
+and a bar under the stages shows the lanes in sight. A stage never gets narrower
+than its marks: the map scrolls sideways. Under 760px it has no bar. Logbook
+cards have no mark.
 
 ## Drag and drop
 
-- A card drags to any lane, including a thin empty strip, and to the Epics
+- A card drags to any lane, including a thin empty strip, to a stage of the
+  flow map, and to the Epics
   view's epic list. Dropping on its own lane does nothing.
 - A drop is a move with the same gate as `jaira move`. Refused: the card jumps
   back and the reason is shown, naming the rule; a person can retry with
@@ -300,7 +312,7 @@ two stacked cards apart in place of a frame.
   not draggable; its card says why.
 - Multi-select (D10): Ctrl/Cmd-click toggles a card, Shift-click selects a range
   in the lane from the last picked card, Esc clears. A picking click opens
-  nothing; a picked card is filled, the current card (keyboard cursor) ringed.
+  nothing; a picked card is tinted, the current card (keyboard cursor) ringed.
   A card the filter hides is no longer picked. Dragging any selected card drags all of them. The
   bulk move is gated per ticket; the result is a list of moved and refused
   tickets with a reason each. The refused stay where they were.
@@ -329,7 +341,7 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `h` | needs me: only tickets in a person's lane or with an open question |
 | `Ctrl`/`Cmd`-`K` | search all repositories |
 | `z` | thin / wide empty lanes |
-| `c` | band on / off |
+| `c` | ring on / off |
 | `n` | create epic, on every page (on the Roadmap, with a `[+]` selected, it is a new milestone there); in the drawer: a follow-up |
 | `e` | edit fields in the drawer |
 | `m` | move the picked cards, else the open ticket, else the current card |

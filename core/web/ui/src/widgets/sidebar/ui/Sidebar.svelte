@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { initial } from '@/shared/lib/initial';
   import type { RepoInfo } from '@/entities/board';
   import type { View } from '@/shared/lib/route';
   import type { Mode } from '@/shared/lib/theme';
@@ -39,9 +40,6 @@
   const MODE_ICON: Record<Mode, IconName> = { system: 'system', dark: 'moon', light: 'sun' };
 
   const isBoard = (b: string) => (b === 'default' ? board === '' : b === board);
-  // A repository is a tile with its first letter; in the rail a board is too.
-  // A segment, not a code point: a flag or a joined emoji is several.
-  const initial = (name: string) => (new Intl.Segmenter().segment(name.trim()).containing(0)?.segment ?? '?').toUpperCase();
   const MOD_K = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
   const railName = $derived(rail ? 'Expand sidebar' : 'Collapse sidebar');
   const nested = $derived(boards.length > 1);
@@ -82,13 +80,13 @@
       {#each repos as r (r.key)}
         {@const open = r.key === repo}
         <button class="nav" class:on={open && !nested} class:at={open} onclick={() => onrepo(r.key)} title={r.error ? `${r.name}: ${r.error}` : r.name} aria-current={open ? 'true' : undefined}>
-          <span class="init" aria-hidden="true">{initial(r.name)}</span><span class="label">{r.name}</span>
+          <span class="init" aria-hidden="true">{initial(r.name) || '?'}</span><span class="label">{r.name}</span>
           {#if r.error}<span class="err" role="img" aria-label="cannot be opened"></span>{:else}<span class="count">{r.open}</span>{/if}
         </button>
         {#if open && nested}
           {#each boards as b (b)}
             <button class="nav in" class:on={isBoard(b)} onclick={() => onboard(b === 'default' ? '' : b)} title={b} aria-current={isBoard(b) ? 'true' : undefined}>
-              <span class="init tile" aria-hidden="true">{initial(b)}</span><span class="label">{b}</span>
+              <span class="init tile" aria-hidden="true">{initial(b) || '?'}</span><span class="label">{b}</span>
             </button>
           {/each}
         {/if}
