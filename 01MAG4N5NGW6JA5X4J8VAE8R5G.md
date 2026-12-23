@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:00:26.001Z
+updated-at: 2026-12-23T03:00:45Z
 updated-by: Kinan
-claimed-by: DZQ75T-3316139
-claimed-at: 2026-12-23T00:43:28Z
+claimed-by: DZQ75T-1774295
+claimed-at: 2026-12-23T03:00:45Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run through the gaps between boxes."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no arrow goes behind a box (all-pairs test); meter rule (ratio.test.ts); e2e 156/156 Chromium and Firefox, npm test 321/321, go test ./... ok; dist, spec and release note updated. Checked: concurrency (live reload e2e), error paths (write paths unchanged), unusual input (long, markup, twin names, unknown colour, 0 and 399 of 400), permissions (no server change, text is escaped). Left for a person: branch and join, and phone width."
