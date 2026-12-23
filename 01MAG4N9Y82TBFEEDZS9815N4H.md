@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:06:15.001Z
+updated-at: 2026-12-23T14:09:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -48,6 +48,13 @@ claimed-at: 2026-12-23T14:06:06Z
 - [ ] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
 - [ ] A long epic short name can be read in full on the epic's sheet (EpicList.svelte), also without a mouse
 - [ ] At 390px an epic's ticket row that counts through another ticket and says its file is behind the ref stays inside its frame (TicketCard.svelte; checked in a browser)
+- [ ] a choice of up to four values is a segmented control, a longer one (also when the file holds a hand-written value) a dropdown; the value the file holds is always shown, and a refused pick goes back to it with the server's words under its row; unit test and e2e
+- [ ] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
+- [ ] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
+- [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
+- [ ] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
+- [ ] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
+- [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
 
 ## Options
 
