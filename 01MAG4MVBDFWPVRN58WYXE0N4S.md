@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:06Z
+updated-at: 2026-12-23T08:12:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -42,7 +42,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: core/web/ui/src/entities/ticket/ui/BoardCard.svelte; card.test.ts 'one badge...', 'one tick per item...', 'the round shows from 2 on...'
 - [x] Pull, filed and read-only cards still say so on the card
   proof: card.ts placeBadges; core/web/ui/e2e/move.e2e.ts 'a card says pull, read-only and unsent...' and 'a filed card cannot be dragged or picked'
-- [ ] Flow map shows one mark per ticket, capped as in the design with +n for the rest, jumps on click, takes drops and shows the visible range
+- [x] Flow map shows one mark per ticket, capped as in the design with +n for the rest, jumps on click, takes drops and shows the visible range
+  proof: core/web/ui/src/widgets/board/ui/Flow.svelte; flow.test.ts; core/web/ui/e2e/move.e2e.ts 'the flow map has a mark per ticket and +n...'
 - [ ] Agent and manual lanes have different icons, from `agentic` in the board answer (Go test)
 - [ ] Empty lanes still take drops; z, c and dragging several cards still work
 - [ ] The Card spec section is rewritten to the new card
