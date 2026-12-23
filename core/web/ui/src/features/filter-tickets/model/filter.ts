@@ -168,3 +168,28 @@ export function choices(tickets: Ticket[]) {
   const sorted = (s: Set<string>) => [...s].sort((a, b) => a.localeCompare(b));
   return { lanes: sorted(lanes), tags: sorted(tags), people: sorted(people) };
 }
+
+export const DATE_WORDS: Record<DateField, string> = { created: 'created', updated: 'last changed', filed: 'filed away' };
+
+// One thing that narrows the page, and the filter without it: what the chips
+// beside the closed Filters menu show and take away.
+export interface Condition {
+  id: string;
+  text: string;
+  without: Filter;
+}
+
+export function conditions(f: Filter): Condition[] {
+  const out: Condition[] = [];
+  if (f.q) out.push({ id: 'q', text: `search: ${f.q}`, without: { ...f, q: '' } });
+  for (const k of CHIPPED) {
+    for (const c of f[k]) {
+      out.push({ id: `${k}=${c.value}`, text: `${c.not ? 'not ' : ''}${k}: ${c.value}`, without: { ...f, [k]: removeChip(f[k], c.value) } });
+    }
+  }
+  if (f.from || f.to) {
+    const range = [f.from && `from ${f.from}`, f.to && `to ${f.to}`].filter(Boolean).join(' ');
+    out.push({ id: 'date', text: `${DATE_WORDS[f.date]}: ${range}`, without: { ...f, date: 'created', from: '', to: '' } });
+  }
+  return out;
+}

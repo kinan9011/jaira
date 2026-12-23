@@ -25,18 +25,19 @@ export interface Shown {
   open?: string; // the ticket in the panel, for stepping from it
 }
 
-// The one rule for "waits for a person": the h key, the count beside Board and
-// the card's state.
+// The rule of the h key and the count beside Board. Wider than the card's state:
+// it also finds a question a worker left in a work lane.
 const waitsForPerson = (lane: BoardLane, t: BoardTicket) => lane.kind === 'human' || !!t.question;
 
 export type TicketState = '' | 'wait' | 'done' | 'work' | 'stop';
 
 // What card and flow map say about a ticket, the first that applies: a person is
-// waited for, finished, an agent at work, stopped. A session that still names a
+// waited for, finished, an agent at work, stopped. Only the lane says a person is
+// waited for: no move clears the question field, so an answered one looks open. A session that still names a
 // ticket never hides one of the first two, and nothing but a work lane has an
 // agent at work.
 export function ticketState(t: BoardTicket, lane: BoardLane, session: boolean): TicketState {
-  if (t.filed === undefined && waitsForPerson(lane, t)) return 'wait';
+  if (t.filed === undefined && lane.kind === 'human') return 'wait';
   if (t.filed !== undefined || lane.kind === 'terminal') return 'done';
   if (lane.kind === 'work' && (session || t.card?.band === 'agent' || t.card?.band === 'review')) return 'work';
   return lane.kind === 'parking' || t.card?.blocked ? 'stop' : '';

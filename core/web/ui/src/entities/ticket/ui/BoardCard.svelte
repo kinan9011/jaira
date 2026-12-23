@@ -72,7 +72,7 @@
     {#if tagged.rest.length}<span class="sub" title={[...tagged.shown.map((g) => g.name), ...tagged.rest].join(', ')}>+{tagged.rest.length}</span>{/if}
   </div>
   {#if state === 'work'}
-    <div class="doing">
+    <div class="doing-line">
       <span class="live" aria-hidden="true"></span>
       <span class="cut grow" title={agent?.doing}>{agent?.doing || 'Being worked on'}</span>
       {#if agent?.model}<span class="model cut">{agent.model}</span>{/if}
@@ -117,7 +117,7 @@
   .tag { display: inline-flex; align-items: center; gap: 5px; min-width: 0; max-width: 100%; }
   .dot { width: 8px; height: 8px; border-radius: 99px; background: var(--gray); flex: none; }
   .dot.square { border-radius: 2px; }
-  .doing { display: flex; align-items: center; gap: 8px; margin: 2px -12px -12px; padding: 7px 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text2); }
+  .doing-line { display: flex; align-items: center; gap: 8px; margin: 2px -12px -12px; padding: 7px 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--text2); }
   .grow { flex: 1; }
   .model { flex: none; max-width: 40%; }
   .live { width: 8px; height: 8px; border-radius: 99px; background: var(--lane, var(--info)); flex: none; }

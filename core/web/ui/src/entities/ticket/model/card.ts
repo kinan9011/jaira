@@ -29,7 +29,7 @@ export function goalLine(goal: string | undefined): string {
 export function stateBadge(t: BoardTicket, lane: BoardLane, state: TicketState): Badge | null {
   const b = (text: string, tone: Badge['tone'], title: string) => ({ text, tone, title });
   if (state === 'wait') {
-    return lane.requires_human_exit && !t.question && !lane.requires_question
+    return lane.requires_human_exit && !lane.requires_question
       ? b('Sign off', 'orange', 'Waits for a person to accept it.')
       : b('Asks you', 'orange', t.question || 'Waits for an answer.');
   }

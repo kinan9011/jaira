@@ -26,6 +26,8 @@
     bot: 'M6 8h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2zM12 4v4M12 3.5h0M9 13h0M15 13h0M9 17h6',
     inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1.5 3h3L15 13h5',
     user: 'M12 4a4 4 0 100 8 4 4 0 000-8zM5 20a7 7 0 0114 0',
+    filter: 'M4 5h16l-6 7.5V19l-4-2v-4.5z',
+    down: 'M6 9l6 6 6-6',
   } as const;
   export type IconName = keyof typeof PATHS;
 
