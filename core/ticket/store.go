@@ -814,14 +814,12 @@ func (s *Store) LoggedSince(now time.Time, days int) []Logged {
 				continue
 			}
 			// Same order as FiledAwayIDs: a later file named for the id wins.
-			if i, ok := at[t.ID]; ok {
-				if IDFromFilename(e.Name()) == t.ID {
-					out[i] = Logged{Ticket: t, Day: day}
-				}
-				continue
+			if i, ok := at[t.ID]; !ok {
+				at[t.ID] = len(out)
+				out = append(out, Logged{Ticket: t, Day: day})
+			} else if IDFromFilename(e.Name()) == t.ID {
+				out[i] = Logged{Ticket: t, Day: day}
 			}
-			at[t.ID] = len(out)
-			out = append(out, Logged{Ticket: t, Day: day})
 		}
 	}
 	sort.SliceStable(out, func(i, j int) bool {
