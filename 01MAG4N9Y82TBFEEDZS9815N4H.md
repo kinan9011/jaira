@@ -21,18 +21,11 @@ context: |-
 definition-of-done: "Segmented controls, plus switches for ring, empty lanes and notifications"
 tags:
   - web
-blocked-by:
-  - 01MAG4MRS5P1E7NVSF8WS95K9J
-  - 01MAG4MVBDFWPVRN58WYXE0N4S
-  - 01MAG4MXZYSTJC6AKKTM6NACPE
-  - 01MAG4N0GERBQDRX12RXZQGNKV
-  - 01MAG4N30P7M4FPR952G6F39PB
-  - 01MAG4N5NGW6JA5X4J8VAE8R5G
-  - 01MAG4N7SSGPXX973DVXJSB4P0
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:05:24Z
+updated-at: 2026-12-23T14:05:26Z
 updated-by: Kinan
 ---
 
