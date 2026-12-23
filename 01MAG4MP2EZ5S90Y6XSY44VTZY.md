@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:55:12Z
+updated-at: 2026-12-23T01:11:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -64,7 +64,7 @@ claimed-at: 2026-12-23T00:43:18Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Baseline: build the binary from this worktree, run npm test and the full e2e once, take screenshots of all pages (light, dark, 1440, 390) in a throwaway HOME for the later comparison
+- [x] Baseline: build the binary from this worktree, run npm test and the full e2e once, take screenshots of all pages (light, dark, 1440, 390) in a throwaway HOME for the later comparison
 - [x] .gitattributes FIRST: add "core/web/ui/**/*.woff2 binary" beside the png line, before any font file is staged
 - [x] Font files: npm pack @fontsource-variable/figtree@5.3.1 into a temp dir; copy files/figtree-latin-wght-normal.woff2 and figtree-latin-ext-wght-normal.woff2 to core/web/ui/src/app/fonts/. No package.json entry. Italic stays synthetic
 - [x] Licences: core/web/ui/licences/figtree.txt (LICENSE of that package) and core/web/ui/licences/astryx-theme-neutral.txt (LICENSE of github.com/meta/astryx, MIT, Copyright (c) 2026 Meta Platforms, Inc.; the npm package has none). scripts/third-party-notices.mjs gets vendoredEntries() with the two names "Astryx theme-neutral 0.7.33" and "Figtree 5.3.1 (font)" through the existing entry(); run --write, then --check
