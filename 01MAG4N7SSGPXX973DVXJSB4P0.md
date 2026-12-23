@@ -26,7 +26,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:42:47Z
+updated-at: 2026-12-23T00:42:48Z
 updated-by: Kinan
 ---
 
@@ -47,7 +47,7 @@ updated-by: Kinan
 ## Options
 
 - [ ] brainstorm
-- [ ] planning
+- [x] planning
 
 ## Plan
 
