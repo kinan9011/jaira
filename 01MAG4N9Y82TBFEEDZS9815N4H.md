@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:43:51Z
+updated-at: 2026-12-23T14:43:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'switching a lane off asks once...'; LaneEditor.svelte; core/lane/order.go Remove
 - [x] The Default board section and lane edit, new, publish, refresh and adopt are still there
   proof: e2e lane editor and default board tests; SettingsPage.svelte Default board, LaneEditor.svelte Edit/New/Publish/Refresh/Adopt
-- [ ] All release notes are on one page, unread ones marked
+- [x] All release notes are on one page, unread ones marked
+  proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
