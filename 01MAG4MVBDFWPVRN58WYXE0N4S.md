@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:56:21Z
+updated-at: 2026-12-23T06:56:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3846705
 claimed-at: 2026-12-23T06:53:02Z
@@ -50,6 +50,12 @@ claimed-at: 2026-12-23T06:53:02Z
 - [ ] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
+- [ ] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane or open question) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
+- [ ] Odd content does not break a card or the map: no title, goal, assignee, tags, milestone or checklist; a 300-character word; a name that starts with an emoji; 0, 12 and 60 checklist items, superseded ones counted as settled; markup shown as text; 0 and 200 tickets in a lane; 14 lanes with the ticket panel open, +n never cut off
+- [ ] A drop lands wherever the pointer is in a lane's column, also low on a short or empty lane while the board is scrolled down, and on the flow map; an unknown lane takes none on either (e2e)
+- [ ] Without a mouse, with reduced motion and in forced colours: flow map buttons have a name with the ticket count, the current card is never under the sticky header, ring and marks stand still and stay visible
+- [ ] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
+- [ ] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
 
 ## Options
 
