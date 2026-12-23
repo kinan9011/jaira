@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:10:47Z
+updated-at: 2026-12-23T16:10:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -69,8 +69,8 @@ hunt-verdict: "fail: bughunt done at a356c32a, 2 change (1 blocker MoveHost.svel
   proof: move.svelte.ts send()/moveTo, actions.svelte.ts told(); e2e 'the lane picker judges by the board as it is now', 'a move of several cards names those it left out'
 - [x] Restore out of a toast tells its result: back on the board, or which ticket stayed and why, for one ticket and for several of which some fail; a 'not pushed' or 'not queued' warning is still shown
   proof: store.svelte.ts restore() (noticeOf/unqueuedOf, stays until Close); restore.test.ts; e2e refused Restore
-- [ ] Acceptance rule: showing a refused or failed write as done is worse than showing one message too many
-  proof: moves.test.ts 'what a move that needs no dialog says' (never moved for failed or refused); say() only after a landed write
+- [x] Acceptance rule: showing a refused or failed write as done is worse than showing one message too many
+  proof: moves.ts there()/split(): stale lane is sent and refused, never 'already in'; e2e 'the lane picker judges by the board...', 'a restore of a refused one stays said'
 - [x] Ticket, lane and repository names in search, picker, refusal and toast are drawn as text and cut or wrapped when very long, checked at 1440 and 390 px, light and dark; the toast does not cover the open ticket's action buttons at 390 px
   proof: cut/wrapped in SearchDialog, LanePicker, MoveDialog, Toast; screenshots at 1440 and 390 px light and dark; toast at top under 760px, clear of panel actions
 - [ ] seen by a person: a screen reader (NVDA, VoiceOver or Orca) reads the toast out after a move
