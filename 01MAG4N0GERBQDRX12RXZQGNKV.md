@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:54:16Z
+updated-at: 2026-12-23T18:54:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1639947
 claimed-at: 2026-12-23T18:54:06Z
@@ -235,3 +235,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 18:46 · Kinan** — testing: note: edge: a write that landed but whose answer was lost is reported as not done ('<H> not archived: Failed to fetch', same for Accept, Answer, Give back, Reject, Delete, File away, Restore) although the disk has it. Seen with a forced abort after the server wrote; on a local server this needs the connection to die in between. It errs the way item 13 prefers. Fix if wanted: on a network error (no HTTP status) say 'may not have been <done>' for the class.
 - **2026-12-23 18:46 · Kinan** — testing: note: edge: said twice in two places: Restore refused from the panel menu, then the Logbook page opened before the answer (toast plus the row); Restore out of a toast refused while the panel shows that ticket (toast plus the panel line).
 - **2026-12-23 18:46 · Kinan** — testing: note: load flakes in the full e2e at 543f88db, both tests of other tickets, both pass 3 of 3 alone: Chromium 'Superseded pressed twice before the save lands ends where it started' (6NACPE), Firefox 'a popover whose button or data goes away stays closed when it comes back' (S95K9J).
+- **2026-12-23 18:54 · Kinan** — review: done at 543f88db. Full review (206 lines changed outside dist since 5a21e121). Run by the reviewer: npm test 401/401, a fresh build equals dist, 76 targeted e2e on Chromium, own probes (a refused Accept on the real server then Esc; an Accept that lands with a filing, push or queue warning; a lost answer; a late repository list), screenshots at 1440 and 390 px in light and dark with a very long title. Not rerun: full e2e, Firefox, go test; taken from the test verdict on the same head.
