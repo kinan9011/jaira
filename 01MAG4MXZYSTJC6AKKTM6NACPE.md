@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:46:55Z
+updated-at: 2026-12-23T02:46:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -61,3 +61,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - **2026-12-23 02:42 · Kinan** — teamlead 2026-12-23: blocker 44VTZY is met, merged into feat/web-board at 52f8e735; it sits in signoff for Kinan's look.
 - **2026-12-23 02:43 · Kinan** — dispatcher: subagents transport, one agent per lane. Open decisions: none left. The answer lane and the fields the design drops are decided by Kinan above.
 - **2026-12-23 02:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-1389486 held it for moments; that shell is gone and it wrote nothing after the claim, so it is most likely the dispatcher's own. Not stolen.
+- **2026-12-23 02:46 · Kinan** — pre-process, how Answer works. One POST /tickets/{id}/move carries {to, from, note}: the server writes the note and the lane in the same write (core/move/move.go), so a failure halfway cannot lose or double the answer.
+A move to the lane the ticket is already in writes nothing, its note included (web_move.go, Unchanged). There the answer goes to POST /notes instead.
+Nothing in jaira clears 'question' on a move, and the page counts every ticket with a question under Needs me. So after the answer landed the page empties the field, as the dispatcher skill does with 'jaira set <id> question='. It sends the version the move answered and only when the question still reads as it did at the click: a newer question stays.
+The note ends with 'Question was: <question on one line>', so nothing is lost. On one line, because CleanNote refuses a later line that looks like a heading or a checklist item, and the question would then block every answer.
