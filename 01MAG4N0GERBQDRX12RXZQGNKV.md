@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:54:09Z
+updated-at: 2026-12-23T18:54:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1639947
 claimed-at: 2026-12-23T18:54:06Z
@@ -38,7 +38,13 @@ round: 11
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "optimize round 6, at d17cb1eb. Removed: the constant 'empty' in SearchDialog.svelte (one use left, now written there); a hand-built request gate in the Ctrl K e2e test (holdBack does it). Moved: the e2e check 'no page error in any of it' back to the end of move.e2e.ts, because the 14 newest tests ran after it and a page error in them was not reported. Left: tellLost, showing and the quiet argument of act() (each has more than one user, no second copy of the idea found); the 'late' flag in SearchDialog (without it the first command, not the newest ticket, would be selected on opening). Still open for the person, not cleanups: at 390 px a toast covers part of the ticket title; f does nothing while the refusal dialog's text field has the focus (pre-existing); a board move drops the warning dod_unticked (pre-existing)."
+review-gaps: |-
+  note: edge: core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:27 told() and widgets/ticket-panel/ui/Foot.svelte:37 leave() - a write that lands with a warning ("Moved, but not filed away", "not pushed yet", "could not be queued") tells the warning only in the panel. Accept, then close the panel before the answer: the toast says "moved to Done" and nothing of the warning; it shows again only when that ticket is reopened. The move itself did land, and it was silent before this ticket too. Fix: when the panel no longer shows the ticket, add noticeOf and unqueuedOf to the toast and let it stay, as Restore does.
+  note: edge: core/web/ui/src/pages/logbook/ui/LogbookPage.svelte:45 - Restore pressed on the Logbook page, then another page opened, then the server refuses: no message until the Logbook is opened again. Fix: tell it in a toast when the page is no longer shown.
+  note: edge: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:52 - Ctrl K pressed before the repository list has answered: "Create epic" arrives on top and takes the selection from "Go to the board". The new row is drawn as selected and nothing is written. Fix: keep the row that had the selection, as for the late recent tickets.
+  note: limit: when the answer of a write is lost on the way (connection cut), the message says "not accepted: Failed to fetch" although the server may have done it; the board shows the true lane.
+  note: limit: at 390 px a message that stays covers most of the open ticket's title until it is closed; it stays clear of the action buttons and the tabs.
+  note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:10 - a drag or m drops the server's warning that no definition-of-done item is ticked; there before this change, new ticket
 test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
 hunt-verdict: "pass: bughunt done at 543f88db, 2 change (both edges, no blocker, notes for the person), 0 pre-existing, 0 filed"
 review-verdict: "send-back: DoD 11 - a refused Accept or Answer ends in silence once the panel is closed or shows another ticket"
