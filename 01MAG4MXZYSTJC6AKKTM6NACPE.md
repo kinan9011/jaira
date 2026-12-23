@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T07:19:31Z
+updated-at: 2026-12-23T07:19:36.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3586082
 claimed-at: 2026-12-23T06:41:50Z
@@ -36,10 +36,10 @@ outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decis
 outcome-why: "A person could not decide on a waiting ticket without scrolling and had no answer field; testing and the bug hunt found one blocker and four edges in the new panel."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves; the five findings each have a test in places.test.ts or move.e2e.ts. Checked: npm test 331, go test ./..., e2e 175/175 Chromium and Firefox. Open: DoD 9, seen by a person."
 review-summary: none
-round: 4
+round: 5
 back-from: testing
 back-by: lane
-back-count: 1
+back-count: 2
 review-gaps: |-
   Third pass, read in full: commits 713963ce and b7fb0b2c; the rest of the ticket's sources read again. Removed: the test 'is the person still on this ticket', written in both TicketPanel.svelte and FollowUp.svelte, is now one function in TicketPanel; a needless copy of a callback in Ask.svelte; the default of mkey, which no caller used; hand-written request holding and address change in two new e2e tests, now the existing holdBack and address helpers. Left: 'terminal or parking' stands in places.ts and panel.ts, because one says when a question is over and the other where an answer may go; Ask.svelte stops Escape by key and by the cancel event, because a phone's back gesture sends only the second; older request holding by hand in the epics e2e test and stall(), not from this ticket.
   Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
