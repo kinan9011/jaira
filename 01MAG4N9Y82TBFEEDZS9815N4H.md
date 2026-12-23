@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:48:59Z
+updated-at: 2026-12-23T14:49:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-1627977
 claimed-at: 2026-12-23T14:48:56Z
@@ -128,3 +128,11 @@ review-summary: |-
 - **2026-12-23 14:11 · Kinan** — in-progress: the roadmap arrow failure reproduced as guessed: focus() alone leaves the box partly outside the .frame at 390px; preventScroll + scrollIntoView(nearest) fixes it. All three edges reproduced by failing e2e before the fix.
 - **2026-12-23 14:42 · Kinan** — teamlead 2026-12-23, through the dispatcher: definition-of-done items 21 and 22 (from the review of 6NACPE) are done in the second round, together with item 6, after ZQGNKV is merged into feat/web-board, because ZQGNKV changes TicketPanel.svelte too. Open items 6, 21 and 22 are no finding in the first critique and optimize round. 6NACPE is in feat/web-board (7d0f28a4): it is merged into this branch once the first round's in-progress work is committed. Stop before testing until ZQGNKV is in. The final report names the head sha and, for that head, e2e Chromium, e2e Firefox, npm test, go test, hunt and review verdict. The items 'seen by a person' stay open; the teamlead carries out the acceptance.
 - **2026-12-23 14:44 · Kinan** — in-progress round 1 done (head 8347cea7); open: item 6 and plan step 17 (aliases, second round), items 9, 20 (person), 21, 22 (wait for ZQGNKV). Findings: (1) shared sheet/row styles are scoped '.page > .narrow' because PanelSlot has its own .narrow class; a page overriding them needs higher specificity (LogbookPage). (2) Icon.svelte gets only the 'up' line; 6NACPE adds up/down/copy/more at the same anchor and the base already has a 'down' further below, so check for a duplicate 'down' key when merging. (3) No screenshot comparison of epics/roadmap: their changes are checked by geometry e2e only.
+- **2026-12-23 14:49 · Kinan** — critique round 1, read at 8df7b870 (the four commits and the merge, dist left out). To change:
+1. pages/settings/ui/SettingsPage.svelte: five rows (theme, cards, agents per ticket, chat model, notes language) repeat the same block of label, Choice, hint and refusal, while the switches beside them share the snippet toggleRow. Write one snippet choiceRow(id, name, options, value, onpick, hint, error = '') and render the five rows with it; ids and texts stay.
+2. Style rules that do nothing or stand twice. Delete justify-self in shared/ui/Choice.svelte (then the class choice too) and for .days and .sw in SettingsPage.svelte, the phone ones included: the auto column is as wide as the control, and at phone width app/styles.css '.set > :nth-child(2):not(.sub)' already says start. Move '.sw:disabled' out of SettingsPage.svelte and LaneEditor.svelte to the .sw rules in app/styles.css. Delete '.sub' in LaneEditor.svelte: '.page > .narrow .sub' in app/styles.css covers it.
+3. widgets/lane-editor/ui/LaneEditor.svelte openEdit: a failed Edit sets msg without lane, so it shows above the whole list while every other row button answers at its row. Set lane: l.id there.
+4. core/web/ui/e2e/move.e2e.ts: epicsAnswer, settings and notesAnswer each copy the lookup of the start repository that home() already has. Use one helper that opens a view of it (view, on = page) in all four. In the release notes test drop h.replace('New release', ''): no heading reads that.
+Checked for 2: in Chromium the four kinds of control have the same place and width with and without justify-self: end (desktop grid, rebuilt from the CSS).
+Let stand, do not raise again: BoardCard reads boardView.compact itself although band is a prop (note 14:09, keeps Board.svelte free for ZQGNKV); the question before a lane goes off and the separate list of off lanes (note 14:09); '.page > .narrow' and the nth-child rule (note 14:44 and the design's own board.css); laneIcon taken from ZQGNKV; items 6, 21, 22 (note 14:42). The release note lines saying what Remove and left/right used to be follow the pattern of 6F39PB and AE8R5G.
+Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge) has ended.
