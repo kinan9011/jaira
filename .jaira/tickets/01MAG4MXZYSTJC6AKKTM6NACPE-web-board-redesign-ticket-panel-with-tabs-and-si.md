@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,21 +28,22 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:16:19.001Z
+updated-at: 2026-12-23T12:18:55.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-2408978
-claimed-at: 2026-12-23T11:24:27Z
+claimed-by: DZQ75T-3450718
+claimed-at: 2026-12-23T12:16:41Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: the blocked reason is looked up in the ticket's own board, and a lane picked for an answer or Give back stays with the typed text."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; review found that a ticket of another board parked in that board's own lane lost its blocked reason, and that a picked lane fell back to in-progress while the text stayed."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. Both review edges have an e2e test that failed before the fix. Checked: npm test 337, go test core/web and core/release, full e2e 185/185 Chromium and Firefox. Concurrency: a pick the ticket's lanes no longer offer is ignored. Error paths: a refused write keeps text and lane. Unusual input and permissions unchanged. Open: DoD 9, seen by a person."
-review-summary: "Full review at bf137b65. The ticket panel now has a bar (copy id, lane badge, previous/next, wide, close), the title, a decision box, four tabs and a fixed foot. The box shows the review verdict with Accept and Give back for a sign-off, or the agent's question with an answer field and a lane choice; long text scrolls inside it, so the buttons stay in view. An answer is one write: it moves the ticket, saves the answer as a note and empties the question, unless a newer question was asked. Give back, Reject and Delete are dialogs. Each decision names the lane the person saw, and the server refuses it when the ticket has left that lane. Checklists became boxes with a separate superseded button. All tabs stay mounted and typed text is kept, listed and marked on its tab. While a dialog is open no page key acts. The last fix round took the parking reason from the ticket's own board and keeps a picked lane with the text; both earlier edges are answered."
+review-summary: "none"
 round: 7
 back-from: signoff
 back-by: person
 back-count: 1
 review-gaps: |-
-  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a picked lane is forgotten only when a send lands; after Discard, or when another question replaces the old one, the next answer or Give back starts on the old pick instead of in-progress. The lane is visible before the press. Fix: forget it when the text is discarded or the question changes
-  note: edge: core/web/ui/e2e/move.e2e.ts:1969 (came in with 6F39PB) - the Epics page test timed out once on its last drag in a full Chromium run under load; it then passed 6 of 6 alone and in a second full run (190 of 190). The cause is not known. Fix: let the step wait for the reload after the refused write before it drags
+  Round 7 (merge round since bf137b65). Removed: a second import of globalKey in core/web/ui/src/shared/lib/keys.test.ts, already imported at the top. Corrected: the panel.lanes row in docs/superpowers/specs/2026-12-19-web-board-design.md, which missed agentic and showed optional keys as always there.
+  Looked at and left: the lane badge colours in App.svelte beside ticketState (a lane's kind and a ticket's state are two different things); discard in store.svelte.ts beside drafts.discard (only the listed-text button can hold a picked lane); l.depth * 1 in Links.svelte (older than this ticket, only moved).
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a text emptied by hand, without Discard, keeps its picked lane; the lane is visible before the press
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
@@ -220,3 +221,7 @@ Scratch files: only in a subfolder named 6nacpe of the shared scratchpad.
 - **2026-12-23 12:02 · Kinan** — dispatcher, teamlead's order: S95K9J lands in feat/web-board before this ticket. Finish the merge round, commit, push, then critique and optimize. Stop before testing: no full test round, no hunt, no review until the teamlead says S95K9J is in feat/web-board. Then merge feat/web-board (never feat/s95k9j itself) and run the full round once. Conflicts to expect: App.svelte, BoardPage.svelte, move.e2e.ts, the web board design spec. Popover.svelte there has the reopen fix and 'align': keep both.
 - **2026-12-23 12:16 · Kinan** — Merge round, in-progress: origin/feat/web-board (8af13605) merged. Lane pick is dropped on Discard or another question (e2e red before, green after). Epics drag step waits for the refused write's own message, which comes after the reload. XE0N4S's 'thin last lane' test was red only after earlier tests: a done ticket that still has a question (from 'not asked again') is kept by Needs me, so the lane is not thin; the test now blanks those in the board answer. Its asked() call is now filing(). Panel shows no state of its own beside lane badge and parking reason, so ticketState is not used there.
 Suites on the committed head: npm test 344/344. go test ./... exit 0, run before the last e2e test edit and two text edits (no Go or UI source changed since). NOT run on the committed head: full e2e, Chromium and Firefox. The last full runs were 195/196, red only on the test fixed here; after the fix 11 targeted tests pass in both browsers.
+- **2026-12-23 12:17 · Kinan** — critique round 7: none. Read only the merge round's five points (note 11:24) and what merge d7745312 changed by hand (git show --remerge-diff), plus the auto-merged files point 2 names. All answered: Discard in Unsaved.svelte drops the picked lane, a pick counts only for the question it was made for, the Epics step waits for the refused write's own message, no doubled top-level name or conflict marker is left, and no second state rule stands beside ticketState (note 12:16). Checked at d7745312: npm test 344/344, a fresh build equals the committed dist.
+Let stand: a text emptied by hand, without Discard, keeps its picked lane (third case of the 09:51 hunt; the round asked only for discard and a changed question, and the lane is visible before the press). Not run here: e2e and the Go suite.
+Wording, for whoever commits next: docs/superpowers/specs/2026-12-19-web-board-design.md, row 'GET tickets/{id}', panel.lanes misses 'agentic?'; since XE0N4S webLane fills it there too.
+- **2026-12-23 12:18 · Kinan** — optimize round 7: two leftovers cleaned (a doubled import in a test, a stale row in the design spec), no behaviour changed, no built source touched; details in review-gaps. Checked: npm test 344/344, go test ./core/web/... ./core/release/... exit 0, a fresh build equals the committed dist. Not run, by the teamlead's order: e2e, the full Go suite. Testing waits for S95K9J in feat/web-board. The claim is still the critique shell's (DZQ75T-3450718) and was not stolen.

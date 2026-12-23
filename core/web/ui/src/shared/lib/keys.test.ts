@@ -128,8 +128,7 @@ test('z, c and b are quiet with focus inside the ticket panel; m is not, and out
   assert.deepEqual(['z', 'c', 'b', 'm'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', 'move']);
 });
 
-test('a, R and X accept, reject and delete: not while typing, held, modified or in a dialog; r still reloads', async () => {
-  const { globalKey } = await import('./keys.ts');
+test('a, R and X accept, reject and delete: not while typing, held, modified or in a dialog; r still reloads', () => {
   assert.deepEqual(['a', 'R', 'X'].map((k) => panelKey(press(k))), ['accept', 'reject', 'delete']);
   for (const k of ['A', 'r', 'x']) assert.equal(panelKey(press(k)), null, k);
   assert.equal(globalKey(press('r')), 'refresh');
