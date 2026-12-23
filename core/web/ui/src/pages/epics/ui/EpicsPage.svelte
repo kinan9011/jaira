@@ -59,7 +59,7 @@
   // narrows the page; unfiltered, every epic stays, empty ones too. A key
   // filter shows the epics carrying the key, not every epic sharing a ticket
   // with one. An epic just created stays whatever the filter says.
-  const isFresh = (name: string) => fresh.repo === repo && fresh.names.includes(name);
+  const isFresh = (name: string) => fresh.made.some((m) => m.repo === repo && m.name === name);
   const shownEpics = $derived(
     epics
       .filter((e) => isFresh(e.name) || epicPasses((e.external ?? []).map((x) => x.key), filter))
@@ -109,12 +109,12 @@
       [epics, unassigned, sync] = answers;
       setLanes(answers[3]);
       error = '';
-      if (fresh.scroll && fresh.repo === repo) {
-        const name = fresh.scroll;
+      if (fresh.scroll?.repo === repo) {
+        const { name } = fresh.scroll;
         await tick();
         const el = document.querySelector(`[data-epic="${CSS.escape(name)}"]`);
         el?.scrollIntoView({ block: 'nearest' });
-        if (el) fresh.scroll = '';
+        if (el) fresh.scroll = null;
       }
     } catch (e) {
       if (n === loads && !gone) error = (e as Error).message;

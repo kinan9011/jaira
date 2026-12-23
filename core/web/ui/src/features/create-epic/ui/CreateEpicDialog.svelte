@@ -33,7 +33,11 @@
       oncreated(sent);
     } catch (err) {
       const e = err as Error;
-      if (!(e instanceof HttpError)) error = `jaira web did not answer (${e.message}). Try again.`;
+      // No answer, or a success that broke off: the write may have happened.
+      if (!(e instanceof HttpError) || e.status < 300) {
+        const what = e instanceof HttpError ? e.message : `jaira web did not answer (${e.message})`;
+        error = `${what}. The epic may already exist: look on the Epics page before you try again.`;
+      }
       else if (e.status === 409) error = `The short name ${sent} is taken. Choose another name.`;
       else error = e.message;
     } finally {

@@ -3,31 +3,33 @@
 // reload of the page does not hide them.
 const KEY = 'jaira.fresh-epics';
 
-function read(): { repo: string; names: string[] } {
+type Made = { repo: string; name: string };
+
+function read(): Made[] {
   try {
     const f = JSON.parse(sessionStorage.getItem(KEY) ?? '');
-    if (typeof f?.repo === 'string' && Array.isArray(f.names)) return f;
+    if (Array.isArray(f)) return f.filter((m) => typeof m?.repo === 'string' && typeof m?.name === 'string');
   } catch {
     // nothing kept
   }
-  return { repo: '', names: [] };
+  return [];
 }
 
-export const fresh = $state({ ...read(), scroll: '' });
+// scroll: the epic the Epics view has yet to bring into sight.
+export const fresh = $state({ made: read(), scroll: null as Made | null });
 
-function keep(repo: string, names: string[]) {
-  fresh.repo = repo;
-  fresh.names = names;
+function keep(made: Made[]) {
+  fresh.made = made;
   try {
-    sessionStorage.setItem(KEY, JSON.stringify({ repo, names }));
+    sessionStorage.setItem(KEY, JSON.stringify(made));
   } catch {
     // private mode: the list lives as long as the page
   }
 }
 
 export function addFresh(repo: string, name: string) {
-  keep(repo, [...(fresh.repo === repo ? fresh.names : []), name]);
-  fresh.scroll = name;
+  keep([...fresh.made, { repo, name }]);
+  fresh.scroll = { repo, name };
 }
 
-export const forgetFresh = () => keep('', []);
+export const forgetFresh = () => keep([]);

@@ -1321,7 +1321,12 @@ test('n and the header open Create epic, and nothing typed is lost', async (t) =
   await page.route(/\/epics$/, (r) => (r.request().method() === 'POST' ? r.abort() : r.continue()));
   await send().click();
   await create().getByRole('alert').filter({ hasText: 'jaira web did not answer' }).waitFor();
+  await create().getByRole('alert').filter({ hasText: 'may already exist' }).waitFor();
   assert.equal(await goalBox().inputValue(), 'again');
+  await page.unrouteAll();
+  await page.route(/\/epics$/, (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 200, body: '{"cut' }) : r.continue()));
+  await send().click();
+  await create().getByRole('alert').filter({ hasText: /broke off.*may already exist/ }).waitFor();
   await page.unrouteAll();
   await page.keyboard.press('Escape');
   await create().waitFor({ state: 'detached' });
@@ -1402,6 +1407,26 @@ test('a created epic stays under a filter until the person changes it', async (t
   await sheet('second-fresh').waitFor({ state: 'detached' });
 });
 
+test('new epics are kept for each repository until the filter changes', async (t) => {
+  await withRemote(t);
+  const bare = mkdtempSync(join(root, 'remote-two-'));
+  run('git', 'init', '-q', '--bare', bare);
+  const { toOne, toTwo, one, two } = await repoTwo(bare);
+  const epics = (key: string) => page.evaluate((k) => (location.hash = `#/${k}/epics`), key);
+  await toOne();
+  await page.goto(`${new URL(page.url()).origin}/?q=nothing-matches-this#/${one}/epics`);
+  await createNamed('kept in one');
+  await sheet('kept-in-one').waitFor();
+  await epics(two);
+  await createNamed('kept in two');
+  await sheet('kept-in-two').waitFor();
+  await epics(one);
+  await sheet('kept-in-one').waitFor();
+  await toTwo();
+  await epics(two);
+  await sheet('kept-in-two').waitFor();
+});
+
 test('the Filters menu narrows the Epics page, and its chips take each filter away', async (t) => {
   const id = ticket('filter me');
   jaira('tag', id, 'filtertag');
@@ -1453,8 +1478,9 @@ test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t)
   const long = 'sorted by hand '.repeat(20).trim().slice(0, 300);
   const id = ticket(long);
   jaira('create', 'follows the long one', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e', '--follows', id);
-  const gone = ticket('never to be done');
+  const gone = ticket('never to be done '.repeat(10).trim());
   await withRemote(t);
+  jaira('epic', 'create', 'rather-long-name', '--title', 'A very long epic title '.repeat(8).trim(), '--description', 'd');
   jaira('epic', 'create', 'left-epic', '--title', 'Left epic', '--description', 'what left is for');
   jaira('epic', 'create', 'right-epic', '--external', 'JIRA-9 https://example.invalid/9');
   jaira('epic', 'set', 'right-epic', '--body', 'the long text');
@@ -1474,11 +1500,15 @@ test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t)
   await dragTitle(inLoose, sheet('left-epic'));
   await epicRow('left-epic', 'sorted by hand').waitFor();
   assert.ok(members('left-epic').includes(long));
-  for (const width of [1440, 390]) {
+  for (const width of [1440, 1180, 390]) {
     await page.setViewportSize({ width, height: 900 });
     const box = (await epicRow('left-epic', 'sorted by hand').boundingBox())!;
     assert.ok(box.height <= 46, `a row is ${box.height}px at ${width}`);
     assert.equal(await page.evaluate(() => document.querySelector('main.view')!.scrollWidth <= document.querySelector('main.view')!.clientWidth), true, `sideways scroll at ${width}`);
+    // Titles give way: no mark and no short name is cut off, no row spills over.
+    const cut = await page.evaluate(() => [...document.querySelectorAll('.mini, .mini .mark, article .name')]
+      .filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.textContent!.trim().slice(0, 40)));
+    assert.deepEqual(cut, [], `cut off at ${width}`);
   }
   await page.setViewportSize({ width: 4200, height: 8000 });
   // The follow-up is counted through it: no x, no drag, and its member named.
@@ -1583,11 +1613,12 @@ test('z and c are quiet with focus in the panel, and work from the board beside 
 
 // A second repository, served beside the first and told apart by its chat
 // model, and the first one's settings page to leave it from.
-async function repoTwo() {
+async function repoTwo(remote?: string) {
   const two = join(root, 'two');
   mkdirSync(join(two, '.jaira'), { recursive: true });
   for (const [cmd, ...args] of [['git', 'init', '-q'], [bin, 'init']]) execFileSync(cmd, args, { cwd: two, env, stdio: 'ignore' });
   writeFileSync(join(two, '.jaira', 'chat-model'), 'model-of-two\n');
+  if (remote) execFileSync('git', ['remote', 'add', 'origin', remote], { cwd: two, env, stdio: 'ignore' });
   const key = await page.evaluate(async (root) => {
     const res = await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
     return (await res.json()).key as string;

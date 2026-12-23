@@ -94,6 +94,7 @@
   .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
   .title { all: unset; pointer-events: none; flex: 1 1 8rem; min-width: 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mark, .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text2); }
+  .mark { flex: none; }
   .who { flex: 0 1 auto; }
   .lane { flex: none; display: inline-flex; }
   .via { flex: none; padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }

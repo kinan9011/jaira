@@ -160,7 +160,7 @@
   .closed { opacity: 0.7; }
   summary { cursor: pointer; color: var(--text2); font-size: 12px; }
   small { color: var(--text2); }
-  .name { flex: 0 1 auto; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12px; }
+  .name { flex: none; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12px; }
   /* The short name is what a person types: on a phone it goes under a long title. */
   @media (max-width: 759px) { .names { flex-wrap: wrap; row-gap: 0; } .names .name { max-width: 100%; } }
   @media (forced-colors: active) { article { outline: 1px solid transparent; } }
