@@ -1,7 +1,7 @@
 ---
 id: 01MAF3C67610Z41QVXZ1K5M5X2
 title: "Web board: a write on a held or merged ticket answers 409 when the outbox cannot be written"
-status: in-progress
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,19 +23,19 @@ follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits:
   - 905ab12842169278a415a0e56f717539a7be49c1
 created-at: 2026-12-22T14:44:35Z
-updated-at: 2026-12-23T23:27:17Z
+updated-at: 2026-12-23T23:34:05Z
 updated-by: Kinan
-claimed-by: DZQ75T-1843289
-claimed-at: 2026-12-23T22:43:11Z
-outcome-what: "refsync records a write of ours that could not be queued, so the next write is not taken for a stranger's; a refused write is merged from the newest ref state that is this entry or one it superseded (outbox Entry 'over'), and taken as is when the ref still equals that state; mergeRefusedTicket writes the file, then settles or replaces the entry; if that fails it takes the merge back only while the file still holds what it wrote, else records it like an unqueued write; a later Remember failure is a note on the report; web not_queued text corrected; release notes"
-outcome-why: "the first unqueued write made the next one a 409 naming 'jaira pull', which replaced the saved text; the hunts then showed that a push which landed unsettled undid a later change, that a failed file write after settling was never retried, that the undo could drop a hand edit saved while the queue lock was waited for, and that a Remember failure reported a finished merge as failed"
-outcome-resolves: "DoD 1-4 as before. DoD 5: a value put back, a lane moved back and a removed tag stay, merged and plain (with a teammate on top the removed tag returns, as core/merge does with a healthy outbox too). DoD 6: a failed step leaves file and entry as they were unless somebody else saved the file meanwhile, then their save stays and the next write passes; a failure after the entry is changed reports the outcome. DoD 7: -race -count=20 green. Checked: concurrency (later save kept; a save between the read and the write of the undo is still lost), error paths (file, Settle, Replace, Remember, undo), unusual input (CRLF, symlink, file taken away), permissions (chmod cases). No full Go suite, npm or e2e, per teamlead order."
+claimed-by: DZQ75T-3008525
+claimed-at: 2026-12-23T23:28:36Z
+outcome-what: "refsync records a write of ours that could not be queued, so the next write is not taken for a stranger's; a refused write is merged from the newest ref state that is this entry or one it superseded (outbox Entry 'over'), and taken as is when the ref still equals that state; mergeRefusedTicket holds the queue lock over file and entry (new outbox.Box.Exchange), reads the file again under it and writes nothing if it changed, and puts the old bytes back when the entry cannot be changed; a later Remember failure is a note on the report; web not_queued text corrected; release notes"
+outcome-why: "the first unqueued write made the next one a 409 naming 'jaira pull', which replaced the saved text; the hunts then showed that a push which landed unsettled undid a later change, and that waiting for the queue lock between the file write and the entry write could leave a merge in the file beside an entry that did not know it, so a later flush wrote old values over a teammate's"
+outcome-resolves: "DoD 1-5 and 7 as before. DoD 6: a failed step leaves file and entry as they were. DoD 8: the lock is taken before the file is written, so a timeout touches neither. Limits: a kill or a failed undo between the two writes, and an editor save in the moment around them, are still open. Checked: concurrency (save during the wait is kept and merged; lock order is ticket then queue), error paths (lock timeout, file write, entry write, undo, Remember), unusual input (symlink, missing file, CRLF unchanged), permissions (chmod cases; Windows not checked). No full Go suite, npm or e2e, per teamlead order."
 review-summary: "none"
 round: 7
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "none. Round 6: no duplicate, nothing dead, no code changed. Left alone: the second read of the file after the undo (it protects the record of an earlier unqueued write), and four setup writes repeated in one test case"
+review-gaps: "folded the two setup functions of TestAMergeWaitsForTheQueueBeforeItWritesTheFile into one; production code unchanged: no duplicate, nothing dead. Left: unwritable/denyQueue are alike but in two test packages; the extra digest check in queueKind keeps the stored list short"
 test-verdict: "fail: full go test -race RC=1 (own test TestAMergeThatCannotSettleTheEntry... is timing-dependent; TestWebTagWithABrokenTagList... flaked in cleanup); npm test and dist green, Chromium e2e stopped at 170 pass 0 fail, Firefox not run"
 hunt-verdict: "fail: bughunt done at 0bc1e13f, 2 change (1 blocker: a saved revert, lane move back or list removal is undone after a sent but unsettled merged entry), 2 pre-existing (notes for the person)"
 question: ""
@@ -275,3 +275,18 @@ Patch to compare with (write the tests first, do not just apply it): /home/rukaw
 limit: killed between the file write and the entry write, or the undo itself fails: the merge stays in the file beside the old entry, and beside a plain waiting entry the next merge can put values over a teammate's newer ones.
 limit: an edit saved between the read under the lock and the file write, or between the file write and a failed entry write, is lost (an editor takes no lock).
 Not checked: Windows.
+- **2026-12-23 23:28 · Kinan** — critique, round 7: nothing to send back. Read: the last hunt's blocker, the teamlead's decision (option 1) and the change that answers them (7b72a889).
+- The wait is gone from between the two writes: mergeRefusedTicket takes the queue lock in outbox.Box.Exchange before it writes the ticket file and holds it until the entry is changed. A lock timeout returns before either is touched.
+- The teamlead's three checks, read again in the code: the held part calls only os.ReadFile, ticket.WriteAtomic, os.Remove and the entry write; none of them takes a lock, and there is no git, network or scan in it. The ticket's lock is taken before the queue's.
+- The file is read again under the lock. Changed since: nothing is written, the entry stays, the report says unsent, the next flush merges again.
+- What the old window needed is out: the comparison before the undo, the second read after it, the record for a merge left in the file. The undo for a failed entry write stays, as ordered.
+- Let stand: Exchange has one caller. Settle and Replace take the lock themselves, so the step needs a method in core/outbox; Replace is still used by the epic merge and shares its entry through replacing().
+- Let stand, on the in-progress round 7 note: the two limits (a kill or a failed undo between the two writes; an editor save in that moment).
+- No tests run in this lane, read only.
+- **2026-12-23 23:34 · Kinan** — optimize, round 7: one test shortened, production code unchanged.
+- Read: 7b72a889 in full, and the production code and tests of the whole change since feat/web-board.
+- Changed: TestAMergeWaitsForTheQueueBeforeItWritesTheFile had two setup functions that differed in one line; it is one setup with an if now. Same cases, same names, same checks.
+- Duplication: none in the production code. Exchange and Replace share the entry through replacing(). They are not one function: Replace writes the entry also when none waits, Exchange then does nothing.
+- Dead code: none. What the lock window needed is out since 7b72a889. The comment above mergeRefusedTicket (file left as it is on a failure), marked wrong in round 6, is right again apart from the noted limit of an undo that fails.
+- Let stand: unwritable (core/refsync) and denyQueue (internal/cli) are alike, but are test helpers of two packages. In queueKind the check d != digest(content) only keeps the stored list shorter.
+- Green: gofmt, vet, go test -race core/refsync core/outbox, the changed test -race -count=5 (docker --cpus=2, load 9 to 16). No full suite, npm or e2e, per the teamlead's order. The internal/cli tests were not rerun: nothing they use changed.

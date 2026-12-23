@@ -804,24 +804,15 @@ func TestASentButUnsettledWriteUndoesNothing(t *testing.T) {
 // a lock that never comes free leaves both as they were, so a teammate's later
 // change is not written over.
 func TestAMergeWaitsForTheQueueBeforeItWritesTheFile(t *testing.T) {
-	for name, setup := range map[string]func(t *testing.T) (side, side, string, string){
-		"replace": func(t *testing.T) (side, side, string, string) {
-			ada, grace, id, remote := bothHold(t)
-			setField(t, ada, id, "question", "MINE")
-			setField(t, grace, id, "context", "TEAM")
-			return ada, grace, id, remote
-		},
-		"settle": func(t *testing.T) (side, side, string, string) {
-			ada, grace, id, remote := bothHold(t)
-			setField(t, ada, id, "question", "MINE")
-			setField(t, grace, id, "question", "MINE")
-			setField(t, grace, id, "context", "TEAM")
-			return ada, grace, id, remote
-		},
-	} {
+	for _, name := range []string{"replace", "settle"} {
 		for _, timeout := range []bool{false, true} {
 			t.Run(fmt.Sprintf("%s/timeout=%v", name, timeout), func(t *testing.T) {
-				ada, grace, id, remote := setup(t)
+				ada, grace, id, remote := bothHold(t)
+				setField(t, ada, id, "question", "MINE")
+				if name == "settle" { // grace's text says it already
+					setField(t, grace, id, "question", "MINE")
+				}
+				setField(t, grace, id, "context", "TEAM")
 				setField(t, grace, id, "status", "in-progress")
 				sent(t, grace)
 				lock := filepath.Join(ada.syncer.Box.Dir, ".lock")
