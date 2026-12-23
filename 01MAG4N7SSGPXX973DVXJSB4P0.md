@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:54:45Z
+updated-at: 2026-12-23T00:54:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3315255
 claimed-at: 2026-12-23T00:43:23Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-23T00:43:23Z
 
 - [x] GET /api/repos/{repo}/logbook lists filed, archived and rejected tickets with day, who and reason (Go test)
   proof: internal/cli/web_logbook_test.go TestWebListsTheLogbook, TestWebListsATicketRejectedOnItsRef
-- [ ] One endpoint files the last lane as jaira logbook --all does and names the tickets it kept (Go test)
+- [x] One endpoint files the last lane as jaira logbook --all does and names the tickets it kept (Go test)
+  proof: internal/cli/web_logbook_test.go TestWebFilesTheCountedTicketsOfTheLastLane; core/edit/file.go LogbookLane shared with internal/cli/logbook.go
 - [ ] The page is grouped by day, Restore works, and an empty logbook says so
 - [ ] File away is on the last lane; the terminal hint in the header is gone
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
