@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:45:23Z
+updated-at: 2026-12-23T11:45:26.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2396748
 claimed-at: 2026-12-23T11:23:40Z
-outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 5 merged feat/web-board (6F39PB). Round 6 changes one e2e test: the roadmap box size is rounded before comparing; no page code."
-outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. Firefox reports 110.00003 for a 110px box, so the test failed on a correct page."
-outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Round 6: the roadmap box test passes in Chromium and Firefox. Concurrency, error paths, unusual input, permissions: a test-only change touches none of them. Full e2e on both browsers, npm test and go test are owed by testing on this head."
+outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 7 merges feat/web-board (XE0N4S cards, lanes, flow map): one rule for an agent at work for cards and agents menu, and the empty and no-match screens stay on screen under the new phone lane snap (merge 2cf5c777)."
+outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. The other redesign tickets have to live on one board with this one."
+outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Merged head: npm test 374/374, go test ./... exit 0, targeted Chromium e2e 52/52, dist rebuilt. Unusual input: a session with an unreadable time is now no agent in both places. Concurrency, error paths, permissions: the merge resolution adds no new write or trust path. Full e2e on both browsers is owed by testing."
 review-summary: "none"
 round: 7
 back-from: testing
