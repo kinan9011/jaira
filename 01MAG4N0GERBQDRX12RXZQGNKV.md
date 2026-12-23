@@ -26,10 +26,10 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T23:45:57Z
+updated-at: 2026-12-23T23:46:52Z
 updated-by: Kinan
-claimed-by: DZQ75T-1852080
-claimed-at: 2026-12-23T22:44:28Z
+claimed-by: DZQ75T-3525027
+claimed-at: 2026-12-23T23:46:51Z
 outcome-what: "The four findings of the 22:37 critique and the replaced-handle edge in look() are fixed: release note line, design spec, toast e2e test trimmed, one pointer helper, hub.go records no answer for a replaced handle."
 outcome-why: "Critique sent the round back: the note claimed more than measured, the spec lacked the new behaviour, the test carried unproven code, and a late scan of an old handle could list an error again."
 outcome-resolves: "go vet and go test -race ./core/web pass; TestHubDropsTheAnswerForAReplacedHandle was red before the fix; both toast tests pass in Chromium and Firefox. Not run: full Go suite, full e2e, npm test."
