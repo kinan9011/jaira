@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:42:08Z
+updated-at: 2026-12-23T11:19:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1379586
 claimed-at: 2026-12-23T02:41:54Z
@@ -86,7 +86,8 @@ stop-after-fix: "true"
   proof: npm test 319/319, npm run e2e 153/153 (Chromium), go test ./... exit 0; dist rebuilt; core/release/notes/44VTZY.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Sidebar bullet and section 'Look'
-- [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
+- [x] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
   proof: core/web/ui/src/app/styles.css @font-face, core/web/ui/src/app/fonts/*.woff2; e2e 'a picture in markdown is a link...; the font is our own'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
