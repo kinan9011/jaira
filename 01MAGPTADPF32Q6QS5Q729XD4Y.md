@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T16:08:56Z
+updated-at: 2026-12-23T16:08:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -76,3 +76,4 @@ Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a
 - **2026-12-23 15:50 · Kinan** — correction to the decision note: Restore does not pick a file here. It refuses a ticket that lies in two logbook folders and names both ('is in more than one logbook folder', RestoreFrom in core/ticket/store.go), and that stays so. The reason for the choice is unchanged: panel and Logbook page read the FiledAwayIDs file.
 - **2026-12-23 16:01 · Kinan** — in-progress: browser.mts prints cards:0 for the logbook cases because it counts li[data-card=<id>]; a filed card is keyed log:<id>. Its 'filed' list is the count (one entry each). Decode refuses a file without id, so the dedupe map in LoggedSince has no empty key. core/web/ui/dist untouched: no UI source changed.
 - **2026-12-23 16:02 · Kinan** — critique round 1 at 9661930d: no findings. Right place: LoggedSince is the one reader behind both boards (internal/cli/web_board.go:170, internal/tui/logbook.go:78), so no filter in either caller. Looked for a simpler shape: asking FiledAwayIDs which file to show would read the folders a second time and still need a fallback for a copy that is too old, undated or broken, so the map in the loop is the smaller one. Let stand: nine table cases (items 2 and 3 ask for them) and the e2e test (the Go test cannot see that the page loads). Two files in .jaira/tickets/ is S2QKCK, not this ticket.
+- **2026-12-23 16:08 · Kinan** — optimize: checked after the cleanup: core/ticket, internal/cli and internal/tui pass; the e2e test passes on the new build and times out on the unfixed one; without the 'later file named for the id wins' branch four of the nine table cases fail. Full e2e not run here. The claim of DZQ75T-2723295 was still live though its process is gone, so this lane worked without a claim of its own and did not steal it.
