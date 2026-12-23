@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:44Z
+updated-at: 2026-12-23T09:32:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -75,6 +75,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] KeyMap.svelte: h2 'Keys', class .kbd, groups side by side from 760 px, one below the other under it, arrows as signs and Escape as Esc (display only, KEYS unchanged), filter help and Close stay; aria-label stays 'Key map'. app/styles.css: dialog.modal gets the design's entry animation
 - [ ] Once 6NACPE is merged in: Accept, Answer (only when it changes the lane) and Give back say '<HANDLE> moved to <Lane>' after they succeed, lane name from the answer's panel.lanes. Their refusals stay where they are shown today. Follow-up, note, claim and tick writes get no toast
 - [ ] e2e/move.e2e.ts: change the selectors of Retry, Force (f), Yes, force, Reason and of the two File away tests, drop no check. New tests: Ctrl K then Enter on a command; arrows wrap; recent tickets shown before typing; a held search answer (Enter does nothing, chosen row stays); search error beside commands; E and B and their rows under ?; toast after a drag, after m, after a forced move, none beside a refusal; toast stays while hovered and goes after; Restore after File away of one, of several, after Archive, and a refused Restore; no text 'Undo' on the page; f twice moves nothing
+- [ ] Docs and notes: docs/superpowers/specs/2026-12-19-web-board-design.md (search paragraph, moves section 'no dialog opens', File away, key map rows E and B), core/release/notes/ZQGNKV.md with one '- ' instruction per change (search commands, E and B, toast with Restore, new button names in the refusal dialog)
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
