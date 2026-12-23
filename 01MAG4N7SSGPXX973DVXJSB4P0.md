@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:48:03Z
+updated-at: 2026-12-23T05:48:07.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
-outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane; two API endpoints behind them. Round 3 fixes the bug hunt's findings: a filed ticket's place is read from its own folder (also in 'jaira show'), File away speaks of the asked tickets only and takes handles, its dialog stays while the request runs, a rejected leftover file is no longer 'not on this computer', the archive is watched"
-outcome-why: "A person had no way to see what was finished or rejected, or to file the last lane, without a terminal; testing found wrong days under a folder named archive and silent or foreign kept lines"
-outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names each one that stayed. Checked: concurrency (file and ref disagree both ways, filed by another process meanwhile, dialog during the request); error paths (unreadable asked file named with reason); unusual input (handles, duplicates, repository under archive/ or logbook/, unrelated broken files); permissions unchanged. Ran: go test for core/ticket, link, edit, lane, web, internal/cli; npm test 324/324; e2e File away/logbook subset 7/7 in Chromium; full suites and Firefox left to testing"
+outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane; two API endpoints behind them. Round 4 fixes the review blocker: a second file carrying the same ticket id is no longer listed as a second row, which blanked the page"
+outcome-why: "A person had no way to see what was finished or rejected, or to file the last lane, without a terminal; review found one hand copy blanking the whole Logbook page"
+outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count and files exactly the counted tickets. The list answers each ticket id once: copy of a filed ticket, copy of a board ticket and a lone copy, pinned by TestWebListsEachTicketOnceWhateverItsFilesAreNamed. Ran: go test internal/cli -run TestWeb, go vet, gofmt, npm test 324/324, e2e logbook/File away 5/5 in Chromium; full suites left to testing"
 review-summary: "Full review of all commits up to 4bce9b91. The web board has a working Logbook page: it lists finished, archived and rejected tickets by day, says who and why, and brings one back with Restore. The last lane has a File away button, and from ten finished tickets on the header chip opens the same question. It asks once with the count, then files exactly the tickets it counted; a ticket that moved on, still owes a step, belongs to another board or could not be read stays and is named with the reason. The terminal hint in the header is gone. 'jaira logbook --all' and the web now share one filing function. Whether a ticket counts as archived or filed is now read from the folder that holds it, so a repository lying under a folder named archive no longer confuses the board or 'jaira show'."
 round: 4
 back-from: review
