@@ -13,6 +13,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/BeMuCa/jaira/core/outbox"
 	"github.com/BeMuCa/jaira/core/ticket"
 )
 
@@ -445,6 +446,142 @@ func TestWebItemAndPatchWritesAreOneStep(t *testing.T) {
 			if err := c.do(src, id); err != nil && !errors.As(err, &rec) || strings.Count(read(), c.mark) != 1 {
 				t.Errorf("%s again: err = %v\n%s", c.what, err, read())
 			}
+		}
+	}
+}
+
+// waitsAs brings the ticket into state on ada's board: her goal edit merged into
+// a teammate's write ("merged") or held against it ("held").
+func waitsAs(t *testing.T, b *writeBoard, grace, id, state string) {
+	t.Helper()
+	jsonOf(t, grace, "pull", id)
+	field := map[string]string{"merged": "context", "held": "goal"}[state]
+	say(t, grace, "set", id, field+"=TEAM")
+	b.want(200, "PATCH", "/"+id, `{"goal":"MINE"}`)
+	s, err := ticket.At(b.dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e, ok := outbox.At(s).Pending(id)
+	if !ok || (state == "merged") != (e.Merged && len(e.Held()) == 0) || (state == "held") != (len(e.Held()) > 0) {
+		t.Fatalf("%s: waiting entry = %+v, %v", state, e, ok)
+	}
+}
+
+// A write whose text is saved and cannot be queued is answered as made, also
+// over a ticket whose waiting write was merged or is held: the first such write
+// moves the file's stamp on, and the next one must not take that for a
+// stranger's.
+func TestWebUnqueuedWriteOverAMergedOrHeldEntry(t *testing.T) {
+	writes := []struct{ what, method, path, body string }{
+		{"edit", "PATCH", "", `{"context":"again"}`},
+		{"tick", "PATCH", "/dod/1", `{"section":"dod","state":"done","proof":"seen"}`},
+		{"archive", "POST", "/archive", ""},
+		{"logbook", "POST", "/logbook", ""},
+		{"reject", "POST", "/reject", `{"why":"not worth it"}`},
+		{"move", "POST", "/move", `{"to":"todo"}`},
+	}
+	for _, state := range []string{"merged", "held"} {
+		for _, sub := range []string{"", "tickets"} {
+			t.Run(state+"/outbox/"+sub, func(t *testing.T) {
+				t.Setenv("JAIRA_USER", "ada")
+				ada, grace := twoBoards(t)
+				keepDone(t, ada, 10)
+				b := hubOver(t, ada)
+				ids := make([]string, len(writes))
+				for i, w := range writes {
+					ids[i] = b.create(w.what)
+					if w.what == "logbook" {
+						b.want(200, "POST", "/"+ids[i]+"/move", `{"to":"done","force":true}`)
+					}
+					waitsAs(t, b, grace, ids[i], state)
+				}
+				denyQueue(t, ada, sub)
+				for i, w := range writes {
+					checkUnqueued(t, w.what+": first", ids[i], b.want(200, "PATCH", "/"+ids[i], `{"goal":"saved"}`))
+				}
+				// A new 'jaira web' and a 'jaira pull' in between change nothing.
+				b = hubOver(t, ada)
+				for i, w := range writes {
+					_, _ = runCLI(t, ada, "pull", ids[i]) // may refuse: a write is unsent
+					if got := b.load(ids[i]).Goal; got != "saved" {
+						t.Errorf("%s: goal after pull = %q", w.what, got)
+					}
+					checkUnqueued(t, w.what, ids[i], b.want(200, w.method, "/"+ids[i]+w.path, w.body))
+				}
+			})
+		}
+	}
+}
+
+// The warning of a write that could not be queued, followed to the end: change
+// the ticket once more, and take ours if it is held, which it can be although
+// nobody else wrote. For a filed ticket: restore, pull, file it again.
+func TestWebNotQueuedAdviceOverAWaitingEntry(t *testing.T) {
+	for _, state := range []string{"nothing", "merged", "held"} {
+		for _, what := range []string{"note", "reject"} {
+			if state == "nothing" && what == "reject" {
+				continue // TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised
+			}
+			t.Run(state+"/"+what, func(t *testing.T) {
+				t.Setenv("JAIRA_USER", "ada")
+				ada, grace := twoBoards(t)
+				b := hubOver(t, ada)
+				id := b.create("One")
+				h := ticket.Handle(id)
+				if state != "nothing" {
+					waitsAs(t, b, grace, id, state)
+				}
+				repair := denyQueue(t, ada, "")
+				method, path, body := "PATCH", "", `{"goal":"the new goal"}`
+				if what == "reject" {
+					method, path, body = "POST", "/reject", `{"why":"superseded by events"}`
+				}
+				ans := b.want(200, method, "/"+id+path, body)
+				checkUnqueued(t, what, id, ans)
+				repair()
+				time.Sleep(1100 * time.Millisecond) // the stamp has second resolution: equal stamps hide a held write
+				want := "superseded by events"
+				if what == "note" {
+					text := fmt.Sprint(ans["not_queued"])
+					if !strings.Contains(text, "that queues all of it. It is then sent or held, and it can be held although nobody else wrote.") {
+						t.Errorf("not_queued = %q", text)
+					}
+					ans = b.want(200, "POST", "/"+id+"/notes", `{"text":"one more"}`)
+					held := strings.Contains(fmt.Sprint(ans["push_error"]), "held")
+					if state == "nothing" && !held {
+						t.Errorf("push_error = %v; the text says it can be held", ans["push_error"])
+					}
+					if held {
+						say(t, ada, "resolve", id, "--take-ours")
+					}
+					want = "one more"
+				} else {
+					b.want(200, "POST", "/"+id+"/restore", "")
+					say(t, ada, "pull", h)
+					ans = b.want(200, "POST", "/"+id+"/reject", `{"why":"superseded by events"}`)
+					// Still held: the held line's own steps lead on.
+					if said := fmt.Sprint(ans["push_error"]); state == "held" {
+						if !strings.Contains(said, "is held") {
+							t.Errorf("push_error = %q", said)
+						}
+						b.want(200, "POST", "/"+id+"/restore", "")
+						say(t, ada, "resolve", id, "--take-ours")
+						b.want(200, "POST", "/"+id+"/reject", `{"why":"superseded by events"}`)
+					}
+				}
+				// A push that found the ref moved only merged: the next one sends.
+				b.create("Next send")
+				if what == "note" {
+					say(t, grace, "fetch")
+					out := say(t, grace, "show", id)
+					if !strings.Contains(out, "the new goal") || !strings.Contains(out, want) {
+						t.Errorf("grace lacks the edit:\n%s", out)
+					}
+				} else if got := remoteTicket(t, grace, id); got.Rejected.Why != want {
+					t.Errorf("the ref holds no rejection: %+v", got)
+				}
+			})
 		}
 	}
 }

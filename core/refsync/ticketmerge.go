@@ -207,6 +207,9 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		return
 	}
 	if err := y.Box.Replace(e, out, sha, e.By); err != nil {
+		if path != "" {
+			y.keepUnqueued(e, out) // the file has moved on from the entry
+		}
 		fail(err)
 		return
 	}

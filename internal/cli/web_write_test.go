@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
@@ -690,6 +691,29 @@ func breakQueue(t *testing.T, dir, folder string) (repair func()) {
 			t.Fatal(err)
 		}
 	}
+}
+
+// denyQueue makes the outbox folder sub of the board at dir unwritable until
+// the returned repair runs. What waits there stays readable, which breakQueue
+// cannot do.
+func denyQueue(t *testing.T, dir, sub string) (repair func()) {
+	t.Helper()
+	if runtime.GOOS == "windows" || os.Getuid() == 0 {
+		t.Skip("chmod does not make a folder unwritable here")
+	}
+	s, err := ticket.At(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	q := filepath.Join(outbox.At(s).Dir, sub)
+	chmod := func(mode os.FileMode) {
+		if err := os.Chmod(q, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	chmod(0o555)
+	t.Cleanup(func() { _ = os.Chmod(q, 0o755) })
+	return func() { chmod(0o755) }
 }
 
 // Every milestone write of the page that cannot be queued is answered as

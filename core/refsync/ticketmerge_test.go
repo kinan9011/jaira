@@ -1,12 +1,16 @@
 package refsync_test
 
 import (
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/BeMuCa/jaira/core/outbox"
 	"github.com/BeMuCa/jaira/core/refsync"
@@ -498,4 +502,142 @@ func TestPullAndReleaseLeaveAQueuedWriteAlone(t *testing.T) {
 		t.Fatalf("pull: %+v %v", got, err)
 	}
 	has(t, "ada's file", fileOf(t, ada, id), "goal: X")
+}
+
+// unwritableOutbox makes the outbox folder sub of s unwritable until the
+// returned repair runs; what waits there stays readable.
+func unwritableOutbox(t *testing.T, s side, sub string) (repair func()) {
+	t.Helper()
+	if runtime.GOOS == "windows" || os.Getuid() == 0 {
+		t.Skip("chmod does not make a folder unwritable here")
+	}
+	q := filepath.Join(s.syncer.Box.Dir, sub)
+	chmod := func(mode os.FileMode) {
+		if err := os.Chmod(q, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	chmod(0o555)
+	t.Cleanup(func() { _ = os.Chmod(q, 0o755) })
+	return func() { chmod(0o755) }
+}
+
+// entryIn is bothHold with ada's waiting write merged into grace's or held
+// against it.
+func entryIn(t *testing.T, state string) (ada, grace side, id string) {
+	t.Helper()
+	ada, grace, id, _ = bothHold(t)
+	setField(t, grace, id, map[string]string{"merged": "context", "held": "goal"}[state], "TEAM")
+	sent(t, grace)
+	setField(t, ada, id, "goal", "MINE")
+	if r := one(t, ada); state == "merged" && (!r.Merged || r.Outcome == outbox.Held) || state == "held" && r.Outcome != outbox.Held {
+		t.Fatalf("%s: got %+v", state, r)
+	}
+	return ada, grace, id
+}
+
+// unqueued writes and wants the write saved but not queued: the queue's error,
+// not a refusal.
+func unqueued(t *testing.T, s side, id, val string) {
+	t.Helper()
+	_, err := s.store.Mutate(id, func(tk *ticket.Ticket) error { return tk.Doc().SetScalar("question", val) })
+	var stale *refsync.StaleError
+	if err == nil || errors.As(err, &stale) {
+		t.Fatalf("write %q = %v; want the queue's error", val, err)
+	}
+	has(t, "the file", fileOf(t, s, id), "question: "+val)
+}
+
+func putFile(t *testing.T, s side, id, content string) {
+	t.Helper()
+	paths, _ := filepath.Glob(filepath.Join(s.store.TicketsDir(), id+"*.md"))
+	if len(paths) != 1 {
+		t.Fatalf("files for %s: %v", id, paths)
+	}
+	if err := os.WriteFile(paths[0], []byte(content), 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// Our own unqueued write moves the file's stamp past a merged or held entry.
+// That is no stranger's file: not to the next write, not to a new process and
+// not to 'jaira pull'.
+func TestAnUnqueuedWriteIsNotTakenForAStrangers(t *testing.T) {
+	for _, state := range []string{"merged", "held"} {
+		for _, sub := range []string{"", "tickets"} {
+			t.Run(state+"/outbox/"+sub, func(t *testing.T) {
+				ada, _, id := entryIn(t, state)
+				unwritableOutbox(t, ada, sub)
+				unqueued(t, ada, id, "one")
+				unqueued(t, ada, id, "two")
+				restarted := sideAt(t, ada.dir, "ada")
+				unqueued(t, restarted, id, "three")
+				if _, err := restarted.syncer.Pull(id, false); err != nil && !errors.Is(err, refsync.ErrUnsent) {
+					t.Fatalf("pull: %v", err)
+				}
+				has(t, "the file after pull", fileOf(t, ada, id), "question: three")
+				unqueued(t, ada, id, "four")
+			})
+		}
+	}
+}
+
+// What is somebody else's stays refused, whether or not an unqueued write of
+// ours is remembered.
+func TestAForeignFileStaysRefusedBesideAnUnqueuedWrite(t *testing.T) {
+	for _, state := range []string{"merged", "held"} {
+		for _, remembered := range []bool{true, false} {
+			for name, foreign := range map[string]func(t *testing.T, ada, grace side, id, ours string){
+				"a teammate's newer file": func(t *testing.T, ada, grace side, id, ours string) {
+					time.Sleep(1100 * time.Millisecond) // the stamp has second resolution
+					setField(t, grace, id, "question", "graces")
+					putFile(t, ada, id, fileOf(t, grace, id))
+				},
+				"ours over a changed entry": func(t *testing.T, ada, grace side, id, ours string) {
+					e, ok := ada.syncer.Box.Pending(id)
+					if !ok {
+						t.Fatal("nothing waits")
+					}
+					if err := ada.syncer.Box.Replace(e, []byte(e.Content+"- more\n"), e.Lease, e.By); err != nil {
+						t.Fatal(err)
+					}
+					putFile(t, ada, id, ours)
+				},
+			} {
+				t.Run(fmt.Sprintf("%s/remembered=%v/%s", state, remembered, name), func(t *testing.T) {
+					ada, grace, id := entryIn(t, state)
+					var repair func()
+					if remembered {
+						repair = unwritableOutbox(t, ada, "")
+						unqueued(t, ada, id, "mine")
+						repair()
+					} else {
+						ada.store.Recorder = nil
+						setField(t, ada, id, "question", "mine")
+						ada.store.Recorder = ada.syncer
+					}
+					foreign(t, ada, grace, id, fileOf(t, ada, id))
+					_, err := ada.store.Mutate(id, func(tk *ticket.Ticket) error { return tk.Doc().SetScalar("context", "over it") })
+					var stale *refsync.StaleError
+					if !errors.As(err, &stale) {
+						t.Fatalf("write over a foreign file = %v; want StaleError", err)
+					}
+				})
+			}
+		}
+	}
+}
+
+// A push that rewrites the file and cannot replace the queue entry leaves our
+// own merge in the file: the next write goes over it.
+func TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
+	ada, grace, id := entryIn(t, "merged")
+	setField(t, grace, id, "context", "AGAIN")
+	sent(t, grace)
+	unwritableOutbox(t, ada, "tickets")
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	has(t, "ada's file", fileOf(t, ada, id), "context: AGAIN")
+	unqueued(t, ada, id, "after")
 }
