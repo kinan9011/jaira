@@ -5,7 +5,7 @@
   import Icon, { type IconName } from '@/shared/ui/Icon.svelte';
 
   let {
-    repos, failed = false, repo, boards, board, view, rail, drawer, mode, needs = 0, version = '', oninstall = null,
+    repos, failed = false, repo, boards, board, view, rail, drawer, mode, needs, version, oninstall = null,
     onrepo, onboard, onsearch, onview, onmode, onrail, onclose,
   }: {
     repos: RepoInfo[];
@@ -17,7 +17,7 @@
     rail: boolean;
     drawer: boolean;
     mode: Mode;
-    needs?: number; // tickets of the shown board that wait for a person
+    needs: number; // tickets of the shown board that wait for a person
     version?: string; // of jaira, once the server said
     oninstall?: (() => void) | null; // set while the browser offers to install the page
     onrepo: (key: string) => void;
@@ -42,7 +42,6 @@
   // A repository is a tile with its first letter; in the rail a board is too.
   const initial = (name: string) => (name.trim()[0] ?? '?').toUpperCase();
   const MOD_K = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
-  const waiting = $derived(needs ? `Board, ${needs} ${needs === 1 ? 'needs' : 'need'} a person` : undefined);
   const railName = $derived(rail ? 'Expand sidebar' : 'Collapse sidebar');
   const nested = $derived(boards.length > 1);
 </script>
@@ -69,10 +68,10 @@
   <nav class="scroll">
     <div class="group">
       {#each VIEWS as v (v.id)}
-        {@const name = v.id === 'board' ? waiting : undefined}
+        {@const name = v.id === 'board' && needs ? `Board, ${needs} ${needs === 1 ? 'needs' : 'need'} a person` : undefined}
         <button class="nav" class:on={view === v.id} onclick={() => onview(v.id)} title={name ?? v.label} aria-label={name} aria-current={view === v.id ? 'page' : undefined}>
           <Icon name={v.icon} /><span class="label">{v.label}</span>
-          {#if v.id === 'board' && needs}<span class="cnt">{needs}</span>{/if}
+          {#if name}<span class="cnt">{needs}</span>{/if}
         </button>
       {/each}
     </div>

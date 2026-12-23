@@ -2737,7 +2737,6 @@ test('the search button opens the search, and the count follows a ticket into si
 
 test('boards nest under the open repository and switch, wide and in the rail', async (t) => {
   boardTwo(t);
-  await page.reload();
   await home();
   // '.in': a board row. The second repository is called 'two' as well.
   const two = () => sidebar().locator('.nav.in[title="two"]');
@@ -2774,7 +2773,6 @@ test('a broken repository keeps its dot in the rail, and long names do not widen
   }, dir);
   rmSync(join(dir, '.jaira'), { recursive: true, force: true });
   t.after(() => rmSync(dir, { recursive: true, force: true }));
-  await page.reload();
   await home();
   const dot = sidebar().getByRole('img', { name: 'cannot be opened' });
   await dot.waitFor();

@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,24 +28,19 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:31:42.001Z
+updated-at: 2026-12-23T01:37:37.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); markdown images are links; licence notices for Astryx and Figtree. After critique: drawer closes in one place, needsMe has no flag, unused dot icon and --sidebar name gone, tighter e2e checks, release notes written as instructions"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count derived from the shown board), error paths (broken repo and loading give no count, e2e), unusual input (empty, nested-in-link and javascript: images; very long repo name), permissions (remote content in markdown never loaded)"
-review-summary: |-
-  core/web/ui/src/app/App.svelte:109-189 closes the drawer in four places (pick, onrepo, onboard, onsearch); every sidebar step except search already goes through to() - put "layout.drawer = false" into to(), drop it from pick, and onrepo/onboard are one-liners again as before
-  core/web/ui/src/entities/board/model/columns.ts:33 needsMe has a flag parameter "broken" whose only effect is to return 0, which null data already does - drop it, call needsMe(repoInfo?.error ? null : live.data) in App.svelte:71, and drop the flag case from columns.test.ts (the e2e broken-repo test can assert no .cnt when that repo is open)
-  core/web/ui/src/shared/ui/Icon.svelte:17 icon "dot" has no user left since the theme button uses "system" - delete it
-  core/web/ui/src/app/styles.css:51 the old name --sidebar has no user left (Sidebar.svelte was the only one) - delete it from the old-names block
-  core/web/ui/e2e/move.e2e.ts:2748 accepts b=two, board=two or /two; the last one also matches the second repository, which is called two as well, so a switch to the wrong thing passes. route.ts format() writes board=two and nothing else - assert that alone. Line 2729 guesses between two roles; use the existing filterBox() from line 1173, and wait for the card to go (filtered(), line 1174) instead of a fixed 500 ms
-  core/release/notes/44VTZY.md lines 1, 2 and 4 record what changed; CLAUDE.md asks for an instruction to the reader - e.g. "Look for search and the views at the top of the web board sidebar, and for boards under their repository; the number beside Board is how many tickets wait for a person."
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: Sidebar's once-used 'waiting' value (folded into the loop) and the defaults of 'needs' and 'version', which App always passes; two doubled page reloads in the e2e suite. Rewrapped one long comment in third-party-notices.mjs. Looked for a second copy of the needs-a-person rule: features/notify/model/arrivals.ts tests the same two things, but per event and with the lane name, so it stays its own. Left alone: size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats the colours of .btn.primary, because merging the rules would change which one wins beside .ghost and .bad; .side.rail in the sidebar's phone rule can never match, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens. No dead icon, no unused old name, no costly path found."
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
@@ -137,3 +132,4 @@ core/release/notes/44VTZY.md lines 1, 2 and 4 record what changed; CLAUDE.md ask
 Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand-written notices entries (00:46), forced-colours outlines (01:12), boards in the rail (00:46), class renames in old components (definition of done 12), tokens and control classes without a user yet (definition of done 1, the other redesign tickets take them).
 - **2026-12-23 01:26 · Kinan** — teamlead: the testing lane runs the full e2e suite on Firefox as well as Chromium (JAIRA_E2E_BROWSER=firefox); Firefox has not run on this ticket yet
 - **2026-12-23 01:31 · Kinan** — Critique round 1: all six points fixed. Drawer now closes in to(), so every navigation closes it; onsearch keeps its own close. Re-checked after the fix: npm test 319/319, Chromium e2e 151/151, go test ./... exit 0. No new orphan icon or old CSS name (grep). Firefox e2e still for testing; umbrella not merged in yet.
+- **2026-12-23 01:32 · Kinan** — critique round 2, read only the six findings of round 1 and commit 3fe636c8 that answers them: all six are addressed, no new finding. Checked: every caller of to() in App.svelte may close the drawer; no user left of the dot icon, --sidebar or the needsMe flag; a fresh vite build is identical to the committed dist; npm test 319/319. e2e and go test were not rerun here. What round 1 let stand stays closed.

@@ -7,7 +7,8 @@
 //
 // The list is read from the builds, not from go.mod or package.json: the Go
 // packages linked on each released platform, and what Vite really bundles into
-// the page, plus what was copied into it by hand (vendoredEntries). Needs go, and 'npm ci' run in core/web/ui.
+// the page, plus what was copied into it by hand (vendoredEntries). Needs go,
+// and 'npm ci' run in core/web/ui.
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
