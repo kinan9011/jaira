@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:46:41Z
+updated-at: 2026-12-23T00:46:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -74,3 +74,17 @@ claimed-at: 2026-12-23T00:43:28Z
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 00:43 · Kinan** — decision (teamlead 2026-12-23): started beside 44VTZY, because Kinan asked for parallel work. Left-to-right geometry, joins and arrow keys with their tests first; the design's look follows after 44VTZY is in feat/web-board.
 - **2026-12-23 00:43 · Kinan** — dispatcher: in-progress runs in two phases. Phase 1: geometry, branches, joins, every [+] and arrow keys, tests first, committed. Then the worker reports and stops in the lane without moving the ticket. The dispatcher waits for 'merge: feat/44vtzy' in origin/feat/web-board (at most 4 h). Phase 2: merge origin/feat/web-board into feat/ae8r5g (never feat/44vtzy itself), then the design's look with 44VTZY's tokens and controls, dist, docs, release note, e2e, and the move.
+- **2026-12-23 00:46 · Kinan** — Pre-process: how the roadmap turns, and why.
+SERVER: unchanged. Layout keeps row = depth, col = branch. The page swaps the axes: x from row, y from col plus lane. The slot names right/below/far are the server's (connectable?kind=) and stay, although "below" (successor) is now drawn to the right and "right" (sibling) below. Say so in a comment in geometry.ts.
+NUMBERS (px): BW 208, BH 110 (14 padding, 20 name, 8, 40 goal, 8, 6 meter, 14), CELL_X 256 (box + 48 wire), CELL_Y 154, LANE_GAP 20, PAD 8.
+- box: x = PAD + row*CELL_X, y = PAD + col*CELL_Y + lane*LANE_GAP.
+- Next (kind below): x = box right + 16, 84 x 36, centred on the box. Offered by EVERY leaf, always, as the design draws it; today only the selected one has it. settle() is unchanged.
+- sibling (kind right): 36 x 28, icon only, 8 under the selected box, centred. Only the selected box that has a parent, as today.
+- far: "New swimlane", 148 x 36, x = PAD, y = PAD + cols*CELL_Y + lanes*LANE_GAP. Dashed lane line after every lane at PAD + (col+width)*CELL_Y + i*LANE_GAP + LANE_GAP/2.
+- canvas wide enough for Next of the deepest leaf and for the far button.
+WIRES: 1.5px, round, colour --muted, open chevron head, 6px clear of both boxes. Parent arrow: elbow with its bend in the middle of the 48px gap; that gap never holds a box, and a subtree owns its rows, so it crosses nothing. Extra arrow: dashed curve that ends 28px under the middle of the target's left side. Control length max(40, dx/2) forwards, fixed 48 backwards (dx/2 would swing out of the picture on the left). When both boxes are on the same line and more than one step apart, push both control points down by 100: the curve then passes about 75px below the middle, in the gap between the rows. Straight, it would be hidden behind the boxes between.
+STEP: keep the score (along + 2*across, in cells) but a candidate counts only when it lies wholly past the cursor's edge in that direction (gap >= 0). Without it, Left from a swimlane top jumps to the narrower far button, whose centre is further left.
+HTML OVER SVG: a goal of two lines with an ellipsis cannot be done in SVG text. Buttons also give Enter and Space for free: remove the onkeydown handlers, or a press acts twice.
+METER: ratio = done/total, and for work in between kept within 0.04..0.96. Replaces the terminal's 14 cells, keeps its promise. Same component in the box and the sheet.
+TOKENS: 44VTZY runs at the same time and is not merged. Use today's variable names (it keeps them as aliases) and the shared .btn, .btn.primary, .field; do not edit app/styles.css here. After taking in the umbrella compare with the design again.
+E2E: a milestone taken off the roadmap is now a box too, with the same accessible name. bubble() must be scoped to [data-graph] or its count()==0 checks fail.
