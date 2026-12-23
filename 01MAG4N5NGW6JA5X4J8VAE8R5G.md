@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T02:59:55Z
+updated-at: 2026-12-23T02:59:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-23T00:43:28Z
   proof: core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte; e2e 'every roadmap box holds its size and names its milestone'
 - [x] Branches, joins and every [+] still work; arrow keys follow the picture (geometry tests)
   proof: core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts: 'arrow keys follow the picture', 'the arrow keys reach every box and every [+]', 'every leaf offers Next'; e2e 144/144
-- [ ] The side sheet matches the design and keeps Edit
+- [x] The side sheet matches the design and keeps Edit
+  proof: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte aside.detail with Edit; e2e saveEdit tests; screenshots light/dark 1440 and 390
 - [ ] Milestones not placed on the roadmap are shown as boxes too
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
