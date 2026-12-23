@@ -28,14 +28,14 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T09:20:44Z
+updated-at: 2026-12-23T09:20:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3439900
 claimed-at: 2026-12-23T09:20:44Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: the blocked reason is looked up in the ticket's own board, and a lane picked for an answer or Give back stays with the typed text."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; review found that a ticket of another board parked in that board's own lane lost its blocked reason, and that a picked lane fell back to in-progress while the text stayed."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. Both review edges have an e2e test that failed before the fix. Checked: npm test 337, go test core/web and core/release, full e2e 185/185 Chromium and Firefox. Concurrency: a pick the ticket's lanes no longer offer is ignored. Error paths: a refused write keeps text and lane. Unusual input and permissions unchanged. Open: DoD 9, seen by a person."
-review-summary: "Full review of 2ed105e1. The ticket panel of the web board is rebuilt. Under the title stands a box: a ticket in sign-off shows the review verdict with Accept and Give back, a ticket with an open question shows the question, an answer field and a lane choice. Long text scrolls inside the box, so the buttons stay in view. Below it are four tabs (Overview, Review, Notes, Links) that all stay loaded, so typed text survives a change; a fixed foot holds Move and a ... menu. Give back, Reject and Delete are dialogs. An answer is one server write: note, new lane and emptied question together, and only the question that was shown is emptied. Every decision names the lane the person saw, and the server refuses it with nothing written when the ticket has moved. No page key acts behind an open dialog."
+review-summary: "none"
 round: 6
 back-from: review
 back-by: lane
