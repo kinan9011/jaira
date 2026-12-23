@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T21:24:03Z
+updated-at: 2026-12-23T21:24:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-2925358
 claimed-at: 2026-12-23T20:35:17Z
@@ -102,3 +102,7 @@ Firefox: stopped by the teamlead's order while it ran, no result.
 Green: go test -race ./..., npm test 385 of 385.
 Cause, proven by ZQGNKV: a server fault in core/web/hub.go, already in feat/web-board, not from this ticket. Fixed on feat/zqgnkv in 18e3dccd.
 Decision (teamlead): bdd7fa9c is not accepted with this red test, the fix comes in here.
+- **2026-12-23 21:24 · Kinan** — in-progress round 3, order of the teamlead. Bring over from feat/zqgnkv, text unchanged:
+1. core/web/hub.go and core/web/hub_test.go from 18e3dccd (checked: applies cleanly).
+2. From 8cb1de04 the waits in core/web/ui/e2e/move.e2e.ts for tests that exist here. Leave out a hunk whose test or helper is not on this branch ('a toast stays while hovered' does not apply).
+Not the ZQGNKV ticket file, not its release note: that lands with ZQGNKV. The text stays identical so that ZQGNKV merges without a conflict. Name both source commits in the commit message.
