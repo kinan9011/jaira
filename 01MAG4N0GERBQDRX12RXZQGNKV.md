@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:42:17Z
+updated-at: 2026-12-23T17:42:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -44,7 +44,7 @@ review-gaps: |-
   note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
   note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
 test-verdict: "pass: at 5a21e121 npm test 400/400, fresh build equals dist, e2e Chromium 225/225, Firefox 225/225, go test -race -count=1 ./... exit 0; DoD 1-6 and 8-14 held, 7 and 15 (seen by a person) left open; own probes: chosen or focused recent row that leaves (archived, other board) selects nothing; read-only tickets dir and dead server show an error, disk unchanged, CLI exit 1; two pages and CLI plus page write at once, both land or one is refused; screenshots 1440/390 light/dark"
-hunt-verdict: "pass: bughunt done at 0ba3330f, 2 change (both edges, noted for review and the person), 0 pre-existing, none filed"
+hunt-verdict: "pass: bughunt done at 5a21e121 (whole), 1 change edge (note), 1 pre-existing (note for the person), 0 filed"
 review-verdict: "accept: no blocker; the diff meets every item an agent can judge, two small search edges go back once as fix-now"
 review-round: 7
 review-check: |-
