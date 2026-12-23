@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:47:33Z
+updated-at: 2026-12-23T17:47:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
@@ -54,10 +54,11 @@ review-check: |-
   2. seen by a person, search: press Ctrl K. "Recently touched" shows up to four tickets, below it the commands. Press the up arrow: the last row is marked. Type "logbook", wait until a row is marked, press Enter: the logbook opens.
   3. seen by a person, a refused move: press B, drag a Todo card to the lane HITL. A dialog says "<ID> cannot move to HITL yet" with the reason in a red box and a field "Question for the person". "Move it" is grey until you type.
   4. seen by a person, a forced move: press Tab until you are out of the text field, press f twice. Nothing moves; the dialog asks. Press "Yes, override the rule": the card moves and a message at the bottom says so.
-  5. seen by a person, a toast: drag a card to Backlog. "<ID> moved to Backlog" shows for about 5 seconds; hold the pointer on it and it stays.
-  6. Open a card, press "..." and Archive. The message has a Restore button; press it: "<ID> is back on the board".
-  7. seen by a person, the key list: press ?. Three columns: Everywhere, Board, Open ticket; E and B are listed under Everywhere. Repeat 2 to 7 in dark mode and in a narrow window.
-  8. seen by a person, screen reader: start NVDA, VoiceOver or Orca and move a card. The reader speaks "<ID> moved to <lane>" once.
+  5. The card in HITL still needs its sign-off work, so an Accept of it is refused. Force the card into "Human Review" the same way, open it, press a, then at once Esc. Wanted: a message says that the ticket was not accepted and why. At 5a21e121 nothing appears; that is the blocker.
+  6. seen by a person, a toast: drag a card to Backlog. "<ID> moved to Backlog" shows for about 5 seconds; hold the pointer on it and it stays.
+  7. Open a card, press "..." and Archive. The message has a Restore button; press it: "<ID> is back on the board".
+  8. seen by a person, the key list: press ?. Three columns: Everywhere, Board, Open ticket; E and B are listed under Everywhere. Repeat 2 to 8 in dark mode and in a narrow window.
+  9. seen by a person, screen reader: start NVDA, VoiceOver or Orca and move a card. The reader speaks "<ID> moved to <lane>" once.
 review-verdict-gaps: |-
   blocker: DoD 11 - core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:24 told() says nothing when the write is refused; the reason is drawn only in that ticket's panel. Press a on a sign-off ticket that the server refuses, then Esc or j: HTTP 409, the ticket stays in signoff, and the page shows no toast, no dialog and no message. Answer and resume does the same when the panel is closed before the reply. Reproduced on Chromium, Accept without any added delay.
   note: edge: core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte:34 leave() - the same silence for File away and Archive from the panel: it fails, the panel is closed, nothing is said. DoD 11 does not name them. Fix: the same failure toast.
