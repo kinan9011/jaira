@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T06:56:44Z
+updated-at: 2026-12-23T06:56:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3586082
 claimed-at: 2026-12-23T06:41:50Z
@@ -40,7 +40,11 @@ round: 4
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Round 3, read in full: commits 713963ce and b7fb0b2c; the rest of the ticket's sources read again. Removed: the test 'is the person still on this ticket', written in both TicketPanel.svelte and FollowUp.svelte, is now one function in TicketPanel; a needless copy of a callback in Ask.svelte; the default of mkey, which no caller used; hand-written request holding and address change in two new e2e tests, now the existing holdBack and address helpers. Left: 'terminal or parking' stands in places.ts and panel.ts, because one says when a question is over and the other where an answer may go; Ask.svelte stops Escape by key and by the cancel event, because a phone's back gesture sends only the second; older request holding by hand in the epics e2e test and stall(), not from this ticket."
+review-gaps: |-
+  Third pass, read in full: commits 713963ce and b7fb0b2c; the rest of the ticket's sources read again. Removed: the test 'is the person still on this ticket', written in both TicketPanel.svelte and FollowUp.svelte, is now one function in TicketPanel; a needless copy of a callback in Ask.svelte; the default of mkey, which no caller used; hand-written request holding and address change in two new e2e tests, now the existing holdBack and address helpers. Left: 'terminal or parking' stands in places.ts and panel.ts, because one says when a question is over and the other where an answer may go; Ask.svelte stops Escape by key and by the cancel event, because a phone's back gesture sends only the second; older request holding by hand in the epics e2e test and stall(), not from this ticket.
+  Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
+  First pass, folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress'.
+  Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies; 'l.depth * 1' in Links.svelte, older code that only moved file.
 hunt-verdict: "fail: bughunt done at 713963ce, 5 change (1 blocker: a leftover, already answered question still shows as 'The agent asks', and answering it pulled a done ticket back to in-progress, places.ts:31; 4 edges: panel closed by another ticket's late answer, Cancel during a write stops nothing, dead 'm' on Epics/Roadmap, superseded toggle reads the old state), 0 pre-existing"
 test-verdict: "fail: hunt blocker (see hunt-verdict); gates green on 713963ce: go vet (linux+windows) clean, go test -race -count=1 ./... all packages ok, npm test 328/328, fresh dist equals committed, e2e Chromium 166/166 and Firefox 166/166 (both rc=0). DoD 1-8 and 10-17: proof-named tests exist and pass in those runs. Scratch board by HTTP: answer lands once and empties the question; stale 'from' on move/notes/reject/delete gives 409, nothing written; unwritable store gives 500, ticket file unchanged; parallel answers give one 200 one 409 with one note; 5 parallel web+CLI note pairs all land. Not run: third-party-notices check (no go on host; no new dependency). DoD 9 (seen by a person) left open."
 ---
