@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:12:33Z
+updated-at: 2026-12-23T04:12:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3671228
 claimed-at: 2026-12-23T04:12:26Z
@@ -53,6 +53,16 @@ review-verdict-gaps: |-
   note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join (pre-process note).
   note: limit: two extra joins that use the same gap share a stretch of line (shortcut comment in geometry.ts arrowPath).
   note: elsewhere: RoadmapPage.svelte onopen - opening the side sheet narrows the picture, and a clicked box near the right edge can end up out of view; the same before this ticket.
+review-check: |-
+  1. cd /home/rukawa/orca/workspaces/jaira/ae8r5g && go build -o ~/ai-tmp/jaira-ae8r5g ./cmd/jaira (without Go on the host use the docker line in .ai/web-board-redesign/common.md)
+  2. Make a throwaway board: mkdir ~/ai-tmp/road && cd ~/ai-tmp/road && export HOME=$PWD/home JAIRA_HOME=$PWD/home/.jaira && mkdir -p home && git init && git config user.name me && git config user.email me@example.invalid && git commit --allow-empty -m init && ../jaira-ae8r5g init
+  3. Run: J=../jaira-ae8r5g; $J milestone create alpha --goal "first round" --after ""; $J milestone create beta --goal "second" --after alpha; $J milestone create gamma --goal "third" --after beta; $J milestone create delta --goal "joins" --after gamma,alpha; $J milestone create eps --goal "branch" --after alpha; $J milestone create loose --goal "not placed"
+  4. Run: $J web --port 0. Open the address it prints and click Roadmap on the left.
+  5. Seen by a person, branch and join: alpha, beta, gamma, delta stand in one line from left to right; eps stands under beta with a solid arrow from alpha; a dashed arrow runs from alpha below beta and gamma to delta, never behind a box.
+  6. Click beta. A dark ring is round it, a small + is under it, and the sheet on the right shows its goal, progress and Edit.
+  7. Press Right, then Left. The ring goes to gamma and back to beta. Press Down twice. It goes to the small +, then to eps.
+  8. Look under the picture: loose is a box under "Not on the roadmap".
+  9. Seen by a person, phone width: make the window 390px wide (F12, device view). The picture scrolls sideways, the page does not. Tap beta: its sheet must come into view.
 ---
 
 # Web board redesign: roadmap drawn left to right with goals
