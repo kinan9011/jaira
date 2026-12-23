@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:09Z
+updated-at: 2026-12-23T03:45:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -52,7 +52,8 @@ claimed-at: 2026-12-23T02:48:35Z
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Header, Popovers, Chips, Picked bar, Page states, key map
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
-- [ ] Retry reconnects and re-reads the board; the notice shows how many changes wait and never says they were pushed (decision Kinan 2026-12-23)
+- [x] Retry reconnects and re-reads the board; the notice shows how many changes wait and never says they were pushed (decision Kinan 2026-12-23)
+  proof: live.test.ts 'reconnect during the backoff...'; e2e 'offline says how many changes wait and never that they were pushed; Retry now reads again'
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
 - [ ] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
