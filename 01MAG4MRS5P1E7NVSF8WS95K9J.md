@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:51:05Z
+updated-at: 2026-12-23T10:51:08.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1693588
 claimed-at: 2026-12-23T10:50:30Z
-outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 5 merged feat/web-board (6F39PB): the header and empty board open the new Create epic dialog, one shared Popover."
-outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
-outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked for the merge: concurrency (no new shared state), error paths (popover teardown still resets its owner's flag), unusual input (none new), permissions (no new input trusted). npm test 369, e2e Chromium 177/177, go test ./... exit 0, go vet and gofmt clean. Firefox not run on the merged head."
+outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 5 merged feat/web-board (6F39PB). Round 6 changes one e2e test: the roadmap box size is rounded before comparing; no page code."
+outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. Firefox reports 110.00003 for a 110px box, so the test failed on a correct page."
+outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Round 6: the roadmap box test passes in Chromium and Firefox. Concurrency, error paths, unusual input, permissions: a test-only change touches none of them. Full e2e on both browsers, npm test and go test are owed by testing on this head."
 review-summary: "none"
 round: 6
 back-from: testing
