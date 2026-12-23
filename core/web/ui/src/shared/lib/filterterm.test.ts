@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { conditions, setTerm, splitTerm } from './filterterm.ts';
+import { addValue, conditions, KNOWN, setTerm, splitTerm } from './filterterm.ts';
 
 // The table Go's core/filter runs too, so page and server cannot drift.
 const table = JSON.parse(readFileSync(new URL('../../../../../filter/testdata/terms.json', import.meta.url), 'utf8'));
@@ -11,9 +11,27 @@ for (const c of table.split)
 for (const c of table.set)
   test(`set: ${c.name}`, () => assert.equal(setTerm(c.filter, c.key, c.values), c.out));
 
+test('the chips know the keys the server matches', () => assert.deepEqual(KNOWN, table.keys));
+
+// Ticking a value: [name, filter, key, value, the filter after].
+const added: [string, string, string, string, string][] = [
+  ['two terms of one key stay two', 'tag:a tag:b', 'tag', 'c', 'tag:a tag:b,c'],
+  ['the others stay as typed', 'Tag:UI,c  fix', 'tag', 'd', 'Tag:UI,c,d fix'],
+  ['no term of the key yet', 'fix user:', 'tag', 'a', 'fix tag:a user:'],
+  ['a name with a comma', 'user:sam', 'user', 'Doe, John', 'user:sam,"Doe, John"'],
+  ['beside a name with a comma', 'user:"Doe, John"', 'user', 'sam', 'user:"Doe, John",sam'],
+  ['a trailing comma', 'tag:a,', 'tag', 'b', 'tag:a,b'],
+  ['an open quote stays open and last', 'x tag:a,"b c', 'tag', 'd', 'x tag:a,d,"b c'],
+  ['a key without a value', 'fix tag:', 'tag', 'a', 'fix tag:a'],
+  ['a value ending in a colon may not take the next word', 'tag:a fix', 'tag', 'x:', 'tag:a,"x:" fix'],
+];
+for (const [name, filter, key, value, want] of added)
+  test(`add: ${name}`, () => assert.equal(addValue(filter, key, value), want));
+
 // One chip per entry: [key, value, the filter once that chip is removed].
 const chips: [string, string, [string, string, string][]][] = [
   ['nothing', '  ', []],
+  ['a word that reads like a chip is still another condition', 'tag:a "tag: a"', [['tag', 'a', '"tag: a"'], ['', 'tag: a', 'tag:a']]],
   ['several words', 'export  csv', [['', 'export', 'csv'], ['', 'csv', 'export']]],
   ['a quoted phrase', '"two words" tag:ui', [['', 'two words', 'tag:ui'], ['tag', 'ui', '"two words"']]],
   ['alternatives', 'user:a,b', [['user', 'a', 'user:b'], ['user', 'b', 'user:a']]],

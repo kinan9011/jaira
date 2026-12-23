@@ -46,23 +46,30 @@ export function splitTerm(filter: string, key: string): { rest: string[]; values
   return { rest, values };
 }
 
+// Quoted where bare it would not stay one value: a blank or a comma splits it,
+// a closing colon takes the next word as its own.
+const quote = (v: string) => (/[\s,]|:$/.test(v) ? `"${v}"` : v);
+
+const openQuote = (term: string) => term.split('"').length % 2 === 0;
+
 // Put key's condition into filter with values as its alternatives, or take it
 // out when there are none; every other condition stays as typed.
 export function setTerm(filter: string, key: string, values: string[]): string {
   const { rest } = splitTerm(filter, key);
-  const quoted = values.map((v) => (/[\s,]/.test(v) ? `"${v}"` : v));
+  const quoted = values.map(quote);
   if (quoted.length) {
     // Before a last condition still waiting for its value or its closing
     // quote, which would take anything behind it as its own.
     const last = rest.at(-1) ?? '';
-    const open = last.endsWith(':') || last.split('"').length % 2 === 0;
+    const open = last.endsWith(':') || openQuote(last);
     rest.splice(rest.length - (open ? 1 : 0), 0, `${key}:${quoted.join(',')}`);
   }
   return rest.join(' ');
 }
 
-// The keys core/filter's matchField knows; any other "a:b" is a word.
-const KNOWN = ['id', 'ticket', 'title', 'goal', 'context', 'assignee', 'user', 'tag', 'tags', 'milestone', 'epic', 'lane', 'status', 'body'];
+// The keys core/filter's matchField knows; any other "a:b" is a word. Held
+// equal to it by core/filter/testdata/terms.json.
+export const KNOWN = ['id', 'ticket', 'title', 'goal', 'context', 'assignee', 'user', 'tag', 'tags', 'milestone', 'epic', 'lane', 'status', 'body'];
 
 const bare = (s: string) => s.replaceAll('"', '').trim();
 
@@ -76,6 +83,19 @@ function parse(term: string) {
 }
 
 const same = (key: string, value: string) => `${key}\0${value.toLowerCase()}`;
+
+// Add value as one more alternative to the last term of key; every other term
+// stays as typed. setTerm, which merges, only writes a key the filter lacks.
+export function addValue(filter: string, key: string, value: string): string {
+  const all = terms(filter);
+  const i = all.map((t) => parse(t).key).lastIndexOf(key);
+  if (i < 0) return setTerm(filter, key, [value]);
+  const { head, parts } = parse(all[i]);
+  // Before a value still open, which would take the new one as its own.
+  parts.splice(parts.length - (openQuote(all[i]) ? 1 : 0), 0, quote(value));
+  all[i] = head + parts.join(',');
+  return all.join(' ');
+}
 
 // Every condition the filter holds, one per chip, and the filter without it.
 // Unlike setTerm it never merges terms: "tag:a tag:b" asks for both.

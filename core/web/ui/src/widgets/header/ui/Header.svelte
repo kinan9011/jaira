@@ -78,21 +78,19 @@
     <button class="btn ghost ico menu" onclick={onmenu} aria-label="Open menu"><Icon name="menu" /></button>
     <h1>{title}</h1>
     {#if open !== null && controls}<span class="open">{open} open</span>{/if}
-    {#if warnings.length > 0 || toFile > 0 || update}
-      <span class="badges">
-        {#if warnings.length > 0}
-          <button bind:this={warnButton} class="badge orange" title="Problems reading the board's files" onclick={() => (shown = 'warnings')}>
-            <Icon name="warn" size={12} />{warnings.length}<span class="sr"> warnings</span>
-          </button>
-        {/if}
-        {#if toFile > 0}
-          <button bind:this={fileButton} class="badge" title="Finished tickets waiting in the terminal lane" onclick={() => (shown = 'file')}>
-            <Icon name="file" size={12} />{toFile} to file
-          </button>
-        {/if}
-        {@render update()}
-      </span>
-    {/if}
+    <span class="badges">
+      {#if warnings.length > 0}
+        <button bind:this={warnButton} class="badge orange" title="Problems reading the board's files" onclick={() => (shown = 'warnings')}>
+          <Icon name="warn" size={12} />{warnings.length}<span class="sr"> warnings</span>
+        </button>
+      {/if}
+      {#if toFile > 0}
+        <button bind:this={fileButton} class="badge" title="Finished tickets waiting in the terminal lane" onclick={() => (shown = 'file')}>
+          <Icon name="file" size={12} />{toFile} to file
+        </button>
+      {/if}
+      {@render update()}
+    </span>
     <span class="grow"></span>
     <span class="break"></span>
     {#if controls}

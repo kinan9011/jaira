@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -188,6 +189,19 @@ func TestWebScanSeesTheLogbook(t *testing.T) {
 	}
 	if fp() == before {
 		t.Error("a new logbook folder did not move the fingerprint")
+	}
+}
+
+// A repository whose .jaira went away is named as one without a board, in the
+// one wording the page knows, not in the operating system's.
+func TestWebScanSaysAGoneBoardIsNoBoard(t *testing.T) {
+	dir, _ := twoBoards(t)
+	src := webSrc(t, dir)
+	if err := os.RemoveAll(src.s.TicketsDir()); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := src.Scan(); !errors.Is(err, ticket.ErrNoStore) {
+		t.Errorf("Scan = %v, want ErrNoStore", err)
 	}
 }
 

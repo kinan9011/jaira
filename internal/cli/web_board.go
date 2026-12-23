@@ -5,6 +5,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"io/fs"
 	"maps"
 	"os"
 	"path/filepath"
@@ -261,6 +262,9 @@ func (w *webSource) Scan() (web.Scanned, error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if _, err := os.Stat(w.s.TicketsDir()); err != nil {
+		if errors.Is(err, fs.ErrNotExist) {
+			err = ticket.ErrNoStore // one wording for the page, on every system
+		}
 		return web.Scanned{}, fmt.Errorf("the board is not readable: %w", err)
 	}
 	if _, err := lane.Load(w.root); err != nil {

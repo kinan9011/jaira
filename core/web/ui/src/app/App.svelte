@@ -110,8 +110,8 @@
   );
   const readError = $derived(hollow ? '' : live.reposError || live.boardError);
   // "Run jaira init there" only for what it mends: no board, as opening says it
-  // (ErrNoStore) or as the rescan finds it gone (Linux and Windows wording).
-  const noBoard = $derived(/no \.jaira directory|\.jaira[\\/]tickets: (no such|the system cannot find)/i.test(repoInfo?.error ?? ''));
+  // (ErrNoStore), on opening and on the rescan alike.
+  const noBoard = $derived(/no \.jaira directory/.test(repoInfo?.error ?? ''));
 
   // Try again stays busy until both reads have answered.
   let trying = $state(false);

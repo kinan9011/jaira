@@ -2909,9 +2909,8 @@ async function freshRepo(t: TestContext, name: string) {
   at('git', 'config', 'user.email', 'e2e@example.invalid');
   at(bin, 'init');
   const key = await page.evaluate(async (root) => {
-    await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
-    const repos = (await (await fetch('/api/repos')).json()) as { key: string; root: string }[];
-    return repos.find((r) => r.root.endsWith(root.split('/').at(-1)!))!.key;
+    const res = await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
+    return ((await res.json()) as { key: string }).key;
   }, dir);
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return { dir, key, at, show: () => page.evaluate((k) => (location.hash = `#/${k}/board`), key) };
@@ -2979,6 +2978,13 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   await page.getByRole('button', { name: 'Clear all' }).click();
   await until(() => !address_().includes('q=') && !address_().includes('me=1'), address_());
   assert.equal(await page.getByRole('button', { name: /^Remove filter/ }).count(), 0);
+
+  // Typed words that read like another chip draw their own chip.
+  await page.getByRole('button', { name: 'Needs me' }).click();
+  await filterBox().fill('tag:x "tag: x" "Needs me"');
+  await until(async () => (await page.getByRole('button', { name: /^Remove filter/ }).count()) === 4, 'four conditions, not four chips');
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await until(() => !address_().includes('q=') && !address_().includes('me=1'), address_());
 
   // A logbook card is a card drawn.
   r.at(bin, 'move', a, '--to', 'in-progress');

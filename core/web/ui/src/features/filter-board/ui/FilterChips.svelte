@@ -14,8 +14,9 @@
   } = $props();
 
   const chips = $derived([
-    ...(needsMe ? [{ text: 'Needs me', drop: onneeds }] : []),
-    ...conditions(q).map((c) => ({ text: c.key ? `${c.key}: ${c.value}` : c.value, drop: () => onquery(c.without) })),
+    ...(needsMe ? [{ id: 'needs-me', text: 'Needs me', drop: onneeds }] : []),
+    // Keyed by what conditions() keeps apart: two chips may read the same.
+    ...conditions(q).map((c) => ({ id: `${c.key}\0${c.value.toLowerCase()}`, text: c.key ? `${c.key}: ${c.value}` : c.value, drop: () => onquery(c.without) })),
   ]);
 
   let row = $state<HTMLElement>();
@@ -30,7 +31,7 @@
 
 {#if chips.length}
   <div class="chips" bind:this={row}>
-    {#each chips as c, i (c.text)}
+    {#each chips as c, i (c.id)}
       <span class="chip"><span class="text">{c.text}</span><button aria-label="Remove filter {c.text}" onclick={() => remove(i)}><Icon name="close" size={12} /></button></span>
     {/each}
     <button class="btn ghost sm clear" onclick={onclear}>Clear all</button>

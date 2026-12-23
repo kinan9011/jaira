@@ -117,7 +117,7 @@
 
 <style>
   .board { display: flex; gap: 0.75rem; align-items: stretch; flex: 1; min-height: 0; padding: 0.25rem 1.25rem 1rem; overflow-x: auto; }
-  .lead { order: -1; flex: 0 1 360px; min-width: 200px; align-self: flex-start; }
+  .lead { flex: 0 1 360px; min-width: 200px; align-self: flex-start; }
   .lane {
     flex: 1 0 17rem; max-width: 26rem; min-width: 0; display: flex; flex-direction: column;
     background: var(--well); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;

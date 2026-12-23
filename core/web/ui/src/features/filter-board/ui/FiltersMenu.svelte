@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { slots, type BoardData } from '@/entities/board';
-  import { conditions, setTerm, splitTerm } from '@/shared/lib/filterterm';
+  import { addValue, conditions, setTerm, splitTerm } from '@/shared/lib/filterterm';
   import { KEYS } from '@/shared/lib/keys';
   import Icon from '@/shared/ui/Icon.svelte';
   import Popover from '@/shared/ui/Popover.svelte';
@@ -34,9 +34,9 @@
     if (group) void tick().then(() => (boxes().find((b) => b.dataset.key === group) ?? boxes()[0])?.focus());
   });
 
-  // Unticking takes out that one value; every other condition stays as typed.
+  // A tick adds or takes out that one value; every other condition stays as typed.
   function pick(key: PickerKey, value: string, on: boolean) {
-    if (on) return onquery(setTerm(q, key, [...splitTerm(q, key).values, value]));
+    if (on) return onquery(addValue(q, key, value));
     const held = conditions(q).find((c) => c.key === key && c.value.toLowerCase() === value.toLowerCase());
     if (held) onquery(held.without);
   }

@@ -188,8 +188,8 @@ what was read).
 - **Popovers**: "Filters", agents, warnings and to file open under their button.
   `Esc` or a press beside one closes it, presses nothing under it and gives the
   focus back.
-  "Filters" holds People, Milestones and Tags; a tick applies at once and keeps
-  the other conditions. The agents button counts the sessions at work; its list
+  "Filters" holds People, Milestones and Tags; a tick applies at once, joins the
+  group's last condition as one more alternative and keeps the others. The agents button counts the sessions at work; its list
   shows them live first, quiet ones dimmed and not counted, and a row with a
   ticket opens it.
 - **Chips**: a row under the header, one per condition of the filter (and one for
