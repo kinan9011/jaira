@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,25 +28,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:05:54.001Z
+updated-at: 2026-12-23T09:13:54.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-1586687
-claimed-at: 2026-12-23T08:13:12Z
+claimed-by: DZQ75T-3052701
+claimed-at: 2026-12-23T09:06:19Z
 outcome-what: "New web board cards (one badge, ticks, round, agent line), flow map above the lanes, one-scroller 288px lanes with sticky headers, agent/manual lane icons from a new 'agentic' field, card-shaped drag image."
 outcome-why: Cards carried up to 13 flags and there was no overview once lanes scrolled off screen.
 outcome-resolves: "One look shows each ticket's place and state (card badge and flow map share ticketState); dropped facts stay in the ticket panel. Checked: concurrency (only timers and observers, cleaned up), error paths (no new writes), unusual input (unit tests and browser check), permissions (ticket text only as text nodes; drag image cloned, no innerHTML). Person still has to see: full board light/dark, drag of one and three cards, phone width, drag picture in Firefox and Chrome, edge scrolling."
-review-summary: |-
-  core/web/ui/src/entities/ticket/ui/BoardCard.svelte:38 (ring): asks ticket.card.band a second time beside the shared state, so an open question in a work lane is "wait" on the badge and the map but has no ring, against the pre-process note (ring also for a card that waits for a person). Use state === "work" || state === "wait" and drop the band check; the spec sentence about the ring then says "an agent works or that waits for a person".
-  core/web/ui/src/entities/ticket/model/card.ts:45 (stateBadge): writes the PR test and the last-six rule again. Export isPR from ./full.ts and use it with handleOf from ./handle.ts, both in the same folder.
-  core/web/ui/src/entities/ticket/model/card.ts:92 (initial): the same Intl.Segmenter line is in widgets/sidebar/ui/Sidebar.svelte:44. Keep one, in shared/lib/initial.ts, and import it in both; the sidebar keeps its "?" for an empty name (initial(name) || "?").
-  core/web/ui/src/entities/ticket/model/card.ts:1-2, session.ts:1, card.test.ts:4-5: reach into another entity by ../../board/model/. Type imports are erased, so go back to import type from "@/entities/board" as every other model file does. Move the ticketState table test to entities/board/model/columns.test.ts, where the rule lives; the badge test in card.test.ts passes the state in as a literal.
-  core/web/ui/src/entities/ticket/index.ts:12: exports tagChips and milestoneChips, which only BoardCard.svelte uses, by a relative import. Delete the line.
-  core/web/ui/src/widgets/board/ui/Flow.svelte (min-width, "cols.length > 10 ? 80 : 96"): repeats the threshold of entities/board/model/flow.ts:6; if one changes, +n is cut off. Export the cap from flow.ts (markCap(lanes)) and pick the width from it.
-  core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot and inbox replaced it. Delete it.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: cut() from card.ts, folded into shortAssignee in assignee.ts, its only caller left, with its own test gone (assignee.test.ts covers it); updated_by, executed_by, commits and epics from the page's BoardTicket type, which nothing reads since the card dropped those facts; two comment lines in Sidebar.svelte about the moved initial() helper; animation: none on the card ring, already set for everything in styles.css. Put back: the check that a blank goal gives no line, lost in the card.test.ts rewrite. Left: slots() returns up to three colours but every caller now asks for one - five callers, some in files other tickets own; updated_by_me, plan and DoD counts in CardInfo, because it mirrors the server's answer, which keeps them (pre-process note); workOf beside sessionLines in session.ts, because they differ on purpose for a session without a readable time; the second 30 s clock in Board.svelte, since S95K9J removes the strip that has the other one."
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
@@ -149,3 +143,5 @@ core/web/ui/src/widgets/board/ui/Flow.svelte (min-width, "cols.length > 10 ? 80 
 core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot and inbox replaced it. Delete it.
 Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9J removes the strip); slots() for a single dot (pre-process note: slots stays); the first marks per lane without agents first (the design does the same); a live claim without a session shown as 'Being worked on' (pre-process card rules).
 - **2026-12-23 09:05 · Kinan** — in-progress round 2: all seven critique points done. The ring now follows ticketState (work or wait), so an open question in a work lane rings; new e2e test covers it, release note and spec say so. Also fixed a race in this ticket's own e2e test 'a drop low ...': Escape went out before the refusal dialog opened.
+- **2026-12-23 09:06 · Kinan** — critique: round 2, read only efb0c64d against the seven findings of round 1: all seven are answered, nothing left to say. npm test 332 of 332. Not a finding, for optimize: core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte:43-44 keeps two comment lines about the initial() helper that moved to shared/lib/initial.ts; they now sit above MOD_K and describe nothing there. Delete them.
+- **2026-12-23 09:13 · Kinan** — optimize: npm test 331 of 331, go test ./core/web/... and the Web tests of internal/cli pass, 24 board, drag, ring and sidebar e2e tests pass in Chromium. The full e2e run was NOT done here: three runs of other tickets were waiting for the shared lock. Testing has to run it. The four tsc errors in markdown.ts and vite.config.ts were there before.

@@ -40,8 +40,6 @@
   const MODE_ICON: Record<Mode, IconName> = { system: 'system', dark: 'moon', light: 'sun' };
 
   const isBoard = (b: string) => (b === 'default' ? board === '' : b === board);
-  // A repository is a tile with its first letter; in the rail a board is too.
-  // A segment, not a code point: a flag or a joined emoji is several.
   const MOD_K = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
   const railName = $derived(rail ? 'Expand sidebar' : 'Collapse sidebar');
   const nested = $derived(boards.length > 1);

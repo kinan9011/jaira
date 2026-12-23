@@ -8,12 +8,6 @@ export interface Badge {
   title: string;
 }
 
-// Cut to n characters, the ellipsis counted, by code point.
-export function cut(s: string, n: number): string {
-  const chars = Array.from(s);
-  return chars.length <= n ? s : chars.slice(0, n - 1).join('') + '…';
-}
-
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 // "2 Jan" from '2026-01-02', as the terminal board says it; the text itself

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cut, filedDay, goalLine, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from './card.ts';
+import { filedDay, goalLine, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from './card.ts';
 import type { BoardLane, BoardTicket, CardInfo, TicketState } from '@/entities/board';
 
 const card: CardInfo = {
@@ -76,10 +76,6 @@ test('two tags and one milestone, the rest named', () => {
 test('odd text stays one line and whole characters', () => {
   assert.equal(goalLine('first line\r\nsecond\n\n  third'), 'first line second third');
   assert.equal(goalLine(undefined), '');
+  assert.equal(goalLine('  \n '), '');
   assert.equal(goalLine('x'.repeat(1000)).length, 300);
-});
-
-test('cut counts code points', () => {
-  assert.equal(cut('Ünïcödé😀name', 5), 'Ünïc…');
-  assert.equal(cut('short', 10), 'short');
 });

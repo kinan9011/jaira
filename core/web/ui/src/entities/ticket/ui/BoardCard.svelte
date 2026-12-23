@@ -134,7 +134,7 @@
   @keyframes run { to { --a: 360deg; } }
   /* No motion asked for: the ring stays, still, so the state is not lost. */
   @media (prefers-reduced-motion: reduce) {
-    .card.ring::before { animation: none; background: var(--lane, var(--info)); }
+    .card.ring::before { background: var(--lane, var(--info)); }
   }
   /* Forced colours drop shadows and fills: the states keep an edge, the marks their colour. */
   @media (forced-colors: active) {

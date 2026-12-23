@@ -75,6 +75,7 @@ dialog.modal::backdrop { background: var(--overlay); }
   position: absolute; top: 2px; right: 2px; min-width: 24px; height: 24px; padding: 0 6px; line-height: 24px;
   text-align: center; border-radius: 99px; background: var(--info); color: light-dark(#fff, #111); font-size: 12px;
 }
+
 /* Shared controls: button, badge, chip, kbd, field, segmented control, switch. */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 12px;
