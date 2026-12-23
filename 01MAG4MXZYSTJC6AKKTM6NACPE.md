@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:43:18.001Z
+updated-at: 2026-12-23T02:46:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -60,3 +60,4 @@ claimed-at: 2026-12-23T02:43:12Z
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Answer: boards can name lanes differently, so the design's fixed move to in-progress is only the preselected lane. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 02:42 · Kinan** — teamlead 2026-12-23: blocker 44VTZY is met, merged into feat/web-board at 52f8e735; it sits in signoff for Kinan's look.
 - **2026-12-23 02:43 · Kinan** — dispatcher: subagents transport, one agent per lane. Open decisions: none left. The answer lane and the fields the design drops are decided by Kinan above.
+- **2026-12-23 02:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-1389486 held it for moments; that shell is gone and it wrote nothing after the claim, so it is most likely the dispatcher's own. Not stolen.
