@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:43:53Z
+updated-at: 2026-12-23T14:43:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -62,7 +62,8 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'switching a lane off asks once, switching on is one click, and a lane with tickets stays on...'
 - [x] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
   proof: e2e 'the Notify me switch is the header's bell...'; notify.svelte.ts notifyState
-- [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
+- [x] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
+  proof: e2e 'the release notes are all on one page...' and 'the release notes say loading, a failed load and no notes'
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
   proof: same e2e, 28 combinations; TicketCard.svelte
 - [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
