@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:13:49Z
+updated-at: 2026-12-23T09:13:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-3052701
 claimed-at: 2026-12-23T09:06:19Z
@@ -144,3 +144,4 @@ core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot 
 Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9J removes the strip); slots() for a single dot (pre-process note: slots stays); the first marks per lane without agents first (the design does the same); a live claim without a session shown as 'Being worked on' (pre-process card rules).
 - **2026-12-23 09:05 · Kinan** — in-progress round 2: all seven critique points done. The ring now follows ticketState (work or wait), so an open question in a work lane rings; new e2e test covers it, release note and spec say so. Also fixed a race in this ticket's own e2e test 'a drop low ...': Escape went out before the refusal dialog opened.
 - **2026-12-23 09:06 · Kinan** — critique: round 2, read only efb0c64d against the seven findings of round 1: all seven are answered, nothing left to say. npm test 332 of 332. Not a finding, for optimize: core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte:43-44 keeps two comment lines about the initial() helper that moved to shared/lib/initial.ts; they now sit above MOD_K and describe nothing there. Delete them.
+- **2026-12-23 09:13 · Kinan** — optimize: npm test 331 of 331, go test ./core/web/... and the Web tests of internal/cli pass, 24 board, drag, ring and sidebar e2e tests pass in Chromium. The full e2e run was NOT done here: three runs of other tickets were waiting for the shared lock. Testing has to run it. The four tsc errors in markdown.ts and vite.config.ts were there before.
