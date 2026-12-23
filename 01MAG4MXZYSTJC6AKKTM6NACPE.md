@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,14 +24,17 @@ blocked-by: []
 related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
+  - 713963ce188614e2a069ffe6425f7d890a419be3
+  - f61fe10e52dd6584a65505516ed13251b8f71dc7
+  - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T05:03:57Z
+updated-at: 2026-12-23T05:04:06.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3643617
 claimed-at: 2026-12-23T04:11:18Z
-outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. The server adds panel.lanes, takes 'from' on notes, reject and delete, and 'answers' on notes and move, which empties the answered question in the same write. The lane picker and move dialog are drawn by App on every page."
+outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. The server adds panel.lanes, takes 'from' on notes, reject and delete, and 'answers' on notes and move, which empties the answered question in the same write. The lane picker and move dialog are drawn by App on every page. Last round: a dialog asked for right after closing another now opens (fresh Ask per ask, old close listener removed)."
 outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
-outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium and Firefox 165/165), npm test 328/328, go test ./... exit 0. Checked: concurrency (from-lane on every decision, inside the write for move, notes and delete, before it for reject; answer and emptied question are one write), error paths (refused and lost requests keep text; a same-lane answer is not noted twice), unusual input (CRLF, multi-line question, 300-char title, 60-line verdict, board without in-progress, waiting lane with empty question), permissions (actions offered only per places.json; server gates unchanged). DoD 9 (seen by a person) is left open."
+outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium 166/166, Firefox 166/166), npm test 328/328, go test ./... exit 0. Checked for the last fix: concurrency (late close event against a new dialog, also same kind twice), error paths (refusal still shows in the dialog), unusual input and permissions unchanged by it. DoD 9 (seen by a person) is left open."
 review-summary: none
 round: 3
 back-from: optimize
