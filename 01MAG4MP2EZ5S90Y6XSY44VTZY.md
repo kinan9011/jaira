@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:48:30Z
+updated-at: 2026-12-23T01:48:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -41,6 +41,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Removed: Sidebar's once-used 'waiting' value (folded into the loop) and the defaults of 'needs' and 'version', which App always passes; two doubled page reloads in the e2e suite. Rewrapped one long comment in third-party-notices.mjs. Looked for a second copy of the needs-a-person rule: features/notify/model/arrivals.ts tests the same two things, but per event and with the lane name, so it stays its own. Left alone: size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats the colours of .btn.primary, because merging the rules would change which one wins beside .ghost and .bad; .side.rail in the sidebar's phone rule can never match, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens. No dead icon, no unused old name, no costly path found."
+test-verdict: "fail: definition of done 10 - inline data:image pictures, shown before, are now neither shown nor clickable. Rest green at d3ee4b47: go vet + go test -race RC=0, npm test 319/319, e2e 151/151 Chromium and Firefox, dist rebuilt identical, notices --check RC=0; scratch board: image neighbours in note, body and epic text give 0 img and only 127.0.0.1, broken repo has no count (e2e), change writes nothing so no two-writer pass"
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
