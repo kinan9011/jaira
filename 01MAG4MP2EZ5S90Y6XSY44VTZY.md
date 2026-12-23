@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:05:58Z
+updated-at: 2026-12-23T02:13:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -41,8 +41,8 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Second pass (after testing's send-back, commit 9f14cf66): in shared/lib/markdown.ts folded the doubled lookup of the surrounding link and the early continue into one if/else, and undid a reformatting of the renderer line; same behaviour. No second copy of the picture swap or of the first-character rule in the UI sources; the two picture tests check different things (nothing fetched; address and alt text) and stay. First pass: removed Sidebar's once-used 'waiting' value and the defaults of 'needs' and 'version', two doubled page reloads in e2e; rewrapped a comment in third-party-notices.mjs. Left alone: features/notify/model/arrivals.ts has a similar needs-a-person test, but per event; size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats .btn.primary's colours, merging would change which rule wins; .side.rail in the sidebar's phone rule never matches, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens."
-test-verdict: "fail: definition of done 10 - inline data:image pictures, shown before, are now neither shown nor clickable. Rest green at d3ee4b47: go vet + go test -race RC=0, npm test 319/319, e2e 151/151 Chromium and Firefox, dist rebuilt identical, notices --check RC=0; scratch board: image neighbours in note, body and epic text give 0 img and only 127.0.0.1, broken repo has no count (e2e), change writes nothing so no two-writer pass"
-hunt-verdict: "fail: bughunt done at d3ee4b47, 3 change (blocker: entities in a picture address are escaped twice, the link goes elsewhere; edges: data: pictures, emoji initial), 0 pre-existing"
+test-verdict: "pass: at 2c8641fd (umbrella in, pushed) npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and on Firefox, rebuilt dist equals committed, third-party-notices --check exit 0. Changed classes probed with neighbours on a scratch board in both browsers: picture addresses/alt keep entities, data: stays a picture, no outside request, no page error. Failure path: --check exits 1 on a missing licence file and on a tampered entry. The page change writes nothing, so no two-writer case. DoD 8 (seen by a person) left open for the person"
+hunt-verdict: "pass: bughunt done at 2c8641fd, 3 change (all edges, no blocker: refused picture without alt leaves nothing; picture title lost on link; multi-code-point tile initial), 0 pre-existing; notes for review and the person"
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
