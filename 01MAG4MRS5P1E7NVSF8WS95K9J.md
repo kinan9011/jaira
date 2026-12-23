@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:23:19Z
+updated-at: 2026-12-23T11:23:21.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1693588
 claimed-at: 2026-12-23T10:50:30Z
@@ -33,10 +33,10 @@ outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and 
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. Firefox reports 110.00003 for a 110px box, so the test failed on a correct page."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Round 6: the roadmap box test passes in Chromium and Firefox. Concurrency, error paths, unusual input, permissions: a test-only change touches none of them. Full e2e on both browsers, npm test and go test are owed by testing on this head."
 review-summary: "none"
-round: 6
+round: 7
 back-from: testing
 back-by: lane
-back-count: "0"
+back-count: 1
 review-gaps: "Round 6: none. The only change since round 5 is two lines in one e2e test (d7200ba1, the roadmap box size is rounded); no helper in the e2e file rounds a box already, so nothing is duplicated, and the comment says why it rounds. Page code and dist are the same as at e362f487. Left, as judged in round 5: features/filter-board and features/filter-tickets each have a FiltersMenu and a chip row with the same focus rule after a removal (about 5 lines); they differ in data, labels and wrapping, so one component would change what the Epics page shows. Left: small CSS copies (.cnt in Header, Sidebar and filter-tickets; .sr; the rise keyframes) and BoardPage's .mark, now used by one line only; an older unused spot at move.e2e.ts:2448."
 test-verdict: "fail: Firefox e2e 176/177 on e362f487, roadmap box test compares 110.00003 to 110 exactly (passes on feat/web-board); green: npm test 369, go test -race ./..., vet, Chromium e2e 177/177, dist as built, scratch board empty/broken/recover; left for the person: seen by a person"
 hunt-verdict: "pass: bughunt done at d7200ba1, 0 change, 0 pre-existing (follow-up over the one test change since e362f487; hunter read the test, did not run it)"
