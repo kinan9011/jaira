@@ -12,10 +12,10 @@ context: |-
   Code: features/global-search, features/move-ticket/ui, widgets/key-map, shared/lib/keys.ts, app/App.svelte.
   Read Main 225, 274-288, 808-820, 866 and board.css 245-259.
   "Recently touched" comes from the board already loaded; the server's empty search stays empty.
-  Default taken when this was filed, Kinan has not confirmed it: the design's toast offers Undo, but the server has none: moving back is a new checked move and a delete is final. No Undo; only filing and archiving offer Restore.
-  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Decided by Kinan (2026-12-23): the design's toast offers Undo, but the server has none: moving back is a new checked move and a delete is final. No Undo; only filing and archiving offer Restore.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
   Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
-  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
   Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
   The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
 definition-of-done: Search lists tickets and commands; arrows and Enter work; search errors are still shown
@@ -27,7 +27,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T00:36:05Z
+updated-at: 2026-12-23T00:36:06Z
 updated-by: Kinan
 ---
 
