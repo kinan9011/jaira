@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:02:16Z
+updated-at: 2026-12-23T16:02:18.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2382543
 claimed-at: 2026-12-23T15:28:10Z
@@ -33,8 +33,8 @@ outcome-what: "Search and command palette, restyled move picker, refusal dialog 
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found a held Enter could run an unseen row and left-out cards went unnamed."
 outcome-resolves: "heldPress swallows a repeating Enter on dialog buttons and inputs before any dialog sees it; cards that may not move become named rows in the move dialog, or a toast with handles when none could go. npm test 399/399, e2e 218/218, go test ./... green."
 review-summary: "none"
-round: 5
-back-from: review
+round: 6
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Round 3, on 2c2c47c6. Removed: moveTo filled in handles for left-out cards, which made the dialog's own fallback name unreachable, and searched two lists per ticket; now the dialog falls back to the handle and one lookup is enough. A comment in App.svelte that said the same as the one above it. Left: MoveHost.svelte answers 'already in LANE' before it calls moveTo; saying it in moveTo would also toast a drag dropped on its own lane, which is a change of behaviour. heldPress and the repeat check in panelKey (keys.ts) look alike but differ: one is Enter on any dialog control, the other the keys a, reject and delete on the page. Round 2, after the merges of S95K9J and 6NACPE. Removed: the toast of a move out of the panel was written three times (accept, Decide.svelte, Ask.svelte); told() in edit-ticket/model/actions.svelte.ts now says it for Accept, Answer and Give back, and the two dialogs only call the write. Left: Decide.svelte's hint looks up the Accept lane's name with the same short expression, and MoveHost.svelte checks twice whether all cards are in one lane, joining either saves nothing; the hidden-text CSS stands in five components (Toast is this ticket's), a shared class would touch other tickets' files. Round 1: Removed: the light/dark command worked out the theme again with its own matchMedia, it now reads the theme already set on the page (app/model/theme.svelte.ts); the rule 'repository is usable' stood twice in App.svelte (newEpic, commands), now once; SearchDialog: a counter used once and a condition that was always true; KeyMap: a kbd style .kbd already sets. Added an e2e check of the light/dark command, which had none. Left: the 'all cards are in this lane' check stands twice in BoardPage (here, onpick), joining it costs more lines than it saves; movedText's guard for failed or refused tickets cannot be reached from its callers today, kept because of DoD 13 and its unit test; the hidden-text CSS now stands in four components (Toast, TicketCard, Header, Sidebar), the other three are older and belong to other tickets; LogbookPage and restoredText share the words 'is back on the board' but do different things (row with Open, toast for several)."
