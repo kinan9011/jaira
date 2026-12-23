@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T06:56:49Z
+updated-at: 2026-12-23T06:56:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-3586082
 claimed-at: 2026-12-23T06:41:50Z
@@ -165,3 +165,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 06:42 · Kinan** — critique round 4: none. Read only the five bughunt findings of 05:14, commit b7fb0b2c that answers them, and the conflict part of merge 66d9e193. All five are answered in the source. Checked: switching the ticket under an open dialog removes the dialog (the ticket key and asked = null in TicketPanel.svelte), so a late answer cannot close another one. Let stand: gone() in TicketPanel.svelte repeats the one-line id test of stillOn in FollowUp.svelte:36 (no definition-of-done item broken); a blocked ticket with a question shows no answer box, as the bughunt note asked, though the needs-me filter still counts it, and the question stays editable in Overview; a dialog whose write never gets a reply stays shut in until the page is reloaded, because the writes have no time limit. No test was run in this lane.
 - **2026-12-23 06:56 · Kinan** — optimize round 3: small cleanup, no behaviour changed; what was removed and left is in review-gaps. Checked on the rebuilt dist: npm test 331/331, go test ./core/web/... exit 0, full e2e in Chromium 175/175. Not run: Firefox and the full Go suite (no Go file changed).
 - **2026-12-23 06:56 · Kinan** — dispatcher: origin/feat/web-board moved to 291a4157 (JSB4P0, logbook page, merged). The testing lane merges it into feat/6nacpe first and rebuilds dist, as common.md 'Taking in the umbrella' says, so hunt and suites run on the merged head. JSB4P0 also touched File away and Restore: check that the panel menu entries still do the same as before the merge.
+- **2026-12-23 06:56 · Kinan** — optimize: for testing: origin/feat/web-board is 11 commits ahead of this branch (JSB4P0 landed). Merge it before the checks and rebuild core/web/ui/dist; the 175/175 above is without it.
