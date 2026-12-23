@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:00:29Z
+updated-at: 2026-12-23T05:00:31.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-532299
 claimed-at: 2026-12-23T04:50:57Z
