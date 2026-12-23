@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:38Z
+updated-at: 2026-12-23T08:12:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -69,7 +69,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: core/web/ui/e2e/move.e2e.ts 'a drop low on a short or thin lane...', flow map drop, 'text, a file ... unknown lane is no target'
 - [x] Without a mouse, with reduced motion and in forced colours: flow map buttons have a name with the ticket count, the current card is never under the sticky header, ring and marks stand still and stay visible
   proof: Flow.svelte aria-label with count; core/web/ui/e2e/move.e2e.ts 'a drop low ... no card hides under its header'; forced-colors + reduced-motion screenshot: marks and ticks visible, ring animation none
-- [ ] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
+- [x] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
+  proof: session.test.ts 'work by ticket...' (quiet/undated session names no agent); card.ts stateBadge 'Blocked' when several blockers
 - [ ] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
 
 ## Options
