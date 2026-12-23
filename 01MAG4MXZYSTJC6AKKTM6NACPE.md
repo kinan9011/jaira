@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T05:14:14Z
+updated-at: 2026-12-23T05:14:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-890126
 claimed-at: 2026-12-23T05:04:30Z
@@ -153,3 +153,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 05:14 · Kinan** — bughunt: change: core/web/ui/src/features/edit-ticket/ui/Ask.svelte:52-55 - class: after an await the page acts on the panel without checking which ticket it shows now; example: delete A while the answer takes 3 s, press Cancel, open B: when A's answer arrives, B's panel closes. The replaced Actions.svelte guarded this with stillOn(), FollowUp.svelte:36,66 still does; the delete lost it. Typed drafts survive. ran: scratch Playwright script with a delayed DELETE, chromium and firefox (panel count 0 after opening B)
 - **2026-12-23 05:14 · Kinan** — bughunt: change: core/web/ui/src/features/edit-ticket/ui/Ask.svelte:92 - class: Cancel (and Escape or a press beside the dialog) stays usable while the write is under way and stops nothing, for all three dialogs: delete, give back, reject; example: 'Delete for good', then Cancel while the answer is pending: the dialog closes as if cancelled and the ticket is deleted for good; give back then Cancel: the ticket still moved to in-progress. A push takes seconds, so the window is real. ran: scratch Playwright script with a delayed DELETE and a delayed move (delete and give back); reject: read, same code path
 - **2026-12-23 05:14 · Kinan** — bughunt: change: core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte:57-58 - class: a key is shown that nothing handles on this page; m is only handled in BoardPage, which is not mounted elsewhere; example: a ticket open on Epics or Roadmap shows an enabled Move button with 'm' and the title 'Move (m)', pressing m does nothing, clicking the button works. ran: scratch Playwright script (dialogs after m: 0, after click: 1, on both pages)
+- **2026-12-23 05:14 · Kinan** — bughunt: change: core/web/ui/src/features/edit-ticket/ui/Checklist.svelte:39 - class: the superseded button toggles from the last loaded state (it.state) and not from the state shown by the draft, unlike the box beside it, which uses the shown one; example: two fast presses on Superseded, the second meant to undo the first, end on superseded instead of todo; aria-pressed (line 73) reads the same old state, so a pending or failed save shows the box as superseded and the button as not pressed. ran: scratch Playwright script (state after two presses: superseded); failed save: read
