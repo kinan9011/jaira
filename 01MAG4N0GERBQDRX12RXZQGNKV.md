@@ -25,21 +25,41 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:48:54Z
+updated-at: 2026-12-23T16:48:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. This round: the refusal dialog and picker no longer name a lane from a move the server has not answered."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; critique found the refusal dialog reading out the target lane before the server had answered."
 outcome-resolves: "moves.ts answered() drops unanswered moves from what MoveHost says about a ticket's lane. npm test 400, build, 74 targeted e2e on Chromium; the new unit and e2e tests were red before the fix. Full e2e, Firefox and go test are the testing lane's."
-review-summary: "none"
+review-summary: "Ctrl K in 'jaira web' now also lists commands (every page, Create epic, needs me, light or dark, the key list) and, before you type, the four tickets of the shown board written last. Nothing is preselected while the search answer is out, and a held Enter presses nothing in any dialog. The lane picker, the refusal dialog and the key list have the new look; Retry and Force are now 'Move it' and 'Move anyway', and overriding still takes a second press. Every move (drag, m, Move, forced, Accept, Answer, Give back) ends in a short message or a dialog, and cards left out of a move of several are named. The picker and the refusal dialog say where a card is now, while the lane the person saw is what is sent, so the server refuses a stale move. File away and Archive offer Restore, which reports what came back and what did not; a failure stays until closed. Keys E and B open Epics and Board. Only the web page changed, no Go code."
 round: 7
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Round 4, on bcd87e0e. Removed: the count parameter of recent() (search.ts), whose only page caller passed the full length since the dialog keeps its own four rows; the repo/id key written four times in SearchDialog.svelte is now one keyOf. Left: the lane name lookup 'find by id, else the id' stands in five places (two older), one line each on two different data shapes; the picker's all-there test in MoveHost beside split(), since a drop on the own lane must stay silent; touched() maps every ticket of the board, only while Ctrl K is open. Earlier rounds covered the rest of the diff."
+review-gaps: |-
+  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:48 and model/search.ts selected() - a chosen or focused row of Recently touched that leaves the board while the search is open: the choice jumps to the first row, so the next Enter opens another ticket, and a focused row drops the focus to the page, so arrows and typing do nothing. Fix: a chosen row that is gone selects nothing, and the focus goes back to the input; change the selected() unit test and add the case to the e2e "a recent row of Ctrl K follows the board".
+  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:26 - live() takes title, lane and badge from the shown board but keeps the old board name, so a ticket moved from board two to this one reads "backlog · two" and the click opens board two without its card. Fix: take now.board as well, with an e2e case.
+  note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
+  note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change, new ticket.
 test-verdict: "pass: head 0ba3330f; npm test 400/400, e2e chromium 223/223, firefox 223/223, go test -race -count=1 ./... exit 0, build leaves dist unchanged. Probe on a scratch board: normal move toasts, read-only ticket dir shows an error dialog, no toast, file unchanged; 3 races of two pages: one lands, one refused by name. 'It is in Backlog now.' checked at 1440 and 390 px, light and dark, no overflow. DoD 7 and 15 (seen by a person) left open for the person."
 hunt-verdict: "pass: bughunt done at 0ba3330f, 2 change (both edges, noted for review and the person), 0 pre-existing, none filed"
+review-verdict: "accept: no blocker; the diff meets every item an agent can judge, two small search edges go back once as fix-now"
+review-round: 7
+review-check: |-
+  1. In the worktree run: go build -o /tmp/jaira-zq ./cmd/jaira && cd <a scratch repository with a jaira board> && /tmp/jaira-zq web. The board opens in the browser.
+  2. seen by a person, search: press Ctrl K. "Recently touched" shows up to four tickets, below it the commands. Press the up arrow: the last row is marked. Type "logbook", wait until a row is marked, press Enter: the logbook opens.
+  3. seen by a person, a refused move: press B, drag a Todo card to the Human lane. A dialog says "<ID> cannot move to ... yet" with the reason in a red box and a field "Question for the person". "Move it" is grey until you type.
+  4. seen by a person, a forced move: press Tab until you are out of the text field, press f twice. Nothing moves; the dialog asks. Press "Yes, override the rule": the card moves and a message at the bottom says so.
+  5. seen by a person, a toast: drag a card to Backlog. "<ID> moved to Backlog" shows for about 5 seconds; hold the pointer on it and it stays.
+  6. Open a card, press "..." and Archive. The message has a Restore button; press it: "<ID> is back on the board".
+  7. seen by a person, the key list: press ?. Three columns: Everywhere, Board, Open ticket; E and B are listed under Everywhere. Repeat 2 to 7 in dark mode and in a narrow window.
+  8. seen by a person, screen reader: start NVDA, VoiceOver or Orca and move a card. The reader speaks "<ID> moved to <lane>" once.
+review-verdict-gaps: |-
+  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:48 and model/search.ts selected() - a chosen or focused row of Recently touched that leaves the board while the search is open: the choice jumps to the first row, so the next Enter opens another ticket, and a focused row drops the focus to the page, so arrows and typing do nothing. Fix: a chosen row that is gone selects nothing, and the focus goes back to the input; change the selected() unit test and add the case to the e2e "a recent row of Ctrl K follows the board".
+  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:26 - live() takes title, lane and badge from the shown board but keeps the old board name, so a ticket moved from board two to this one reads "backlog · two" and the click opens board two without its card. Fix: take now.board as well, with an e2e case.
+  note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
+  note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change, new ticket.
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
