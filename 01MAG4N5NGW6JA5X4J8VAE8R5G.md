@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:40:36Z
+updated-at: 2026-12-23T03:40:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-2744477
 claimed-at: 2026-12-23T03:40:19Z
@@ -123,3 +123,4 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 4. core/web/ui/src/entities/milestone/index.ts:7 exports ratio, which only MilestoneMeter uses, by relative path. Drop the export.
 - **2026-12-23 03:02 · Kinan** — critique round 1, looked at and let stand: HTML buttons over an SVG (note 03:00), swapped axes with the server's slot names kept, hasChild counting parents only (the server's placement rule), two extra arrows sharing a stretch (shortcut comment in arrowPath), the dot and --c lines standing in both MilestoneBox and the side sheet, the meter's 4 % ends.
 - **2026-12-23 03:39 · Kinan** — critique round 1, all four closed. One change to finding 1: 'turn at to.x-37' is -13 for a target in the first column (PAD_X 24); clamped to PAD_X-16 = 8, the track used before, no Next reaches there.
+- **2026-12-23 03:40 · Kinan** — critique round 2 (only 9208a1e9 against the four findings of round 1): all four closed, nothing new. The clamp of the last turn to x = 8 for a target in the first column is right: no Next stands left of that column. The all-pairs test now takes in every [+], edges included (geometry and ratio tests 12/12), and dist carries the new path.
