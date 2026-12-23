@@ -26,14 +26,14 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:03:17Z
+updated-at: 2026-12-23T18:04:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. A write started in the ticket panel that is refused or fails while its reason is off screen is told in a toast that stays. Ctrl K opened before the board has loaded gets its recent rows once it has."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found that a refused Accept or Answer was silent once its panel was gone (DoD 11)."
 outcome-resolves: "Review blocker closed as a class for every panel write (one place: tellLost). Ctrl K early-open edge closed. npm test 401, build, 75 targeted e2e on Chromium, 16 on Firefox. Not run: full e2e, full Firefox, go test (no Go change). Push warning of a landed write stays per ticket, unchanged."
-review-summary: "Ctrl K in 'jaira web' now lists the last written tickets and every page command beside the ticket hits; the selection follows a row and not a place, so Enter runs only a row the person saw marked. The lane picker, the refusal dialog and the key list have the new look; a refusal is named in the title, the override asks once more, and a dialog says where a card is now if another session moved it. A new shared toast tells where moved tickets went, is read out by screen readers, waits behind dialogs, and offers Restore after File away and Archive. E and B open Epics and Board. Full review (77 lines changed since 0ba3330f); both edges of that review are closed. What is missing: a refused Accept or Answer says nothing once its panel is closed."
+review-summary: "core/web/ui/src/pages/logbook/ui/LogbookPage.svelte:41 calls act() for a row's Restore and draws the refusal in that row (line 78). Since e0956fbf act() also sends every refusal to tellLost(), and only the ticket panel and the Delete dialog register with showing(). So a refused Restore on the Logbook page is said twice: in the row and in a toast that stays. The spec (Toast bullet) and the release note say the toast is for writes started in the ticket panel and that a reason on screen is not said again, so DoD 6 is not met. Do instead: pass quiet (the last argument of act(), as restore() in store.svelte.ts does) in LogbookPage.svelte, and add an e2e test: Restore refused on the Logbook page shows the reason in the row and no toast."
 round: 10
 back-from: review
 back-by: lane
