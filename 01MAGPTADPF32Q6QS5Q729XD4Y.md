@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T21:27:30Z
+updated-at: 2026-12-23T21:27:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-11626
 claimed-at: 2026-12-23T21:24:25Z
@@ -108,3 +108,4 @@ Decision (teamlead): bdd7fa9c is not accepted with this red test, the fix comes 
 Not the ZQGNKV ticket file, not its release note: that lands with ZQGNKV. The text stays identical so that ZQGNKV merges without a conflict. Name both source commits in the commit message.
 - **2026-12-23 21:25 · Kinan** — in-progress round 3 done: core/web/hub.go and hub_test.go from 18e3dccd, and three e2e waits from 8cb1de04 (picked lane, Superseded twice, page keys). Added and removed lines equal the source commits. gofmt, go vet, go test -race ./core/web pass (docker, 2 cpus); the 6 filtered e2e tests pass in Chromium. Not run: whole e2e, Firefox, full Go suite. No release note: it lands with ZQGNKV.
 - **2026-12-23 21:27 · Kinan** — for ZQGNKV (edge, not sent back): core/web/hub.go:472 lookAgain throws away 'moved' and so swallows a change event. A board breaks, comes back with other tickets, and GET /api/repos comes before the next rescan: look stores the new fingerprint, only 'repos' is published, and the rescan sees nothing new. Before 18e3dccd the rescan published 'change' here. What a person sees: a page that read the list while the board was broken reloads the board and is right; a page that never saw the error (broken and repaired before its read) keeps the old board until the next change on it. Fix there: in lookAgain take 'moved' and publish Event{Kind: "change", Repo: e.key} when it is true, as openEntry does. Shown by /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/round3/zz_crit_test.go (fails on a7ca3637, passes with the hub.go before it) and /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/round3/live.mts (the page side).
+- **2026-12-23 21:27 · Kinan** — critique round 3 at a7ca3637: no findings that send it back. Judged this commit only (teamlead's scope). hub.go and hub_test.go are the same blobs as in 18e3dccd and on feat/zqgnkv; the three waits in move.e2e.ts are the matching lines of 8cb1de04, whose other two hunks belong to tests this branch does not have; git merge-tree with origin/feat/zqgnkv is clean. Shape is right: one look() for rescan, watcher and list instead of two copies of the scan, scanning is always taken before mu, and a healthy board costs GET /api/repos no scan. One edge is noted for ZQGNKV above. Ran only the two scratch checks named there; no e2e, no full suite. Over 50 lines, so optimize stays its own lane.
