@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:38Z
+updated-at: 2026-12-23T02:47:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -72,6 +72,7 @@ claimed-at: 2026-12-23T02:43:09Z
 - [ ] BoardPage.svelte: picked bar under the chips (Main 116-118): "<n> picked", Move with kbd m (calls the existing pick()), Clear, and "Drag one to move them all" (hidden below 760px). Keep the correction notice in the new .notice look and "No lanes are installed."; drop the stale line and "No ticket matches.".
 - [ ] New shared/ui/Hollow.svelte: title, children, action label, onact, busy, primary; look of .hollow. Board.svelte gets one optional snippet drawn first inside .board (order -1, flex 0 1 360px), nothing else there changes. BoardPage passes: filter or needs-me with no card drawn: "No ticket matches", "Nothing on this board fits every filter. Search looks through all repositories.", Clear the filter. No ticket and no logbook card at all: "No tickets on this board yet", "Describe what you want as an epic. An agent writes the tickets from it.", Create epic (this one wins when both hold).
 - [ ] App.svelte states. Loading (list, or board without data and without error): skeleton as Main 122, role=status, label "Loading the board". List failed / no repositories / repository cannot be opened (its error text, its path, "Run jaira init there" only when the error is the missing .jaira directory) / board could not be read: Hollow with "Try again", which awaits refresh() and shows busy meanwhile. Use the broken state on Epics too. New ui/Notice.svelte in app/ above <main> on every view: offline and data shown: "Live updates are offline." plus "<n> change waits / changes wait to be pushed." or "What you see may be behind.", button "Retry now" (busy while retrying) calls reconnect(); otherwise a list or board error beside shown data: "The board could not be read again: <error>. What you see may be behind.", button calls refresh(). Never say anything was pushed.
+- [ ] App.svelte wiring: act people/milestone/tags sets the menu group instead of a dialog; close the menu when repo, board or view changes; Clear all sets q and me; delete PICKERS, SessionsStrip and TickPicker leftovers; no dead code left (grep connected, sessions-strip, TickPicker, onpick, stale).
 
 ## Progress
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
