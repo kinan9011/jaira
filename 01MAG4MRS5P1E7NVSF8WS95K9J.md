@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T14:04:05Z
+updated-at: 2026-12-23T14:04:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-57685
 claimed-at: 2026-12-23T13:38:57Z
@@ -43,6 +43,11 @@ review-gaps: |-
 test-verdict: "pass: at a745dd26 (umbrella 8af13605 merged): npm test 374/374, build leaves dist as committed, go vet and gofmt clean, go test -race -count=1 ./... exit 0, e2e Chromium 184/184 and Firefox 184/184 (the popover test that failed once in Firefox passed in both). Only move.e2e.ts changed since the last hunt. Scratch board: Try again and Retry now each send a read on click, also while it still fails, and the error stays up. No two-writer run: the change since 2cf5c777 writes nothing. DoD 1-8 and 10-16 covered by the green suites, item 9 (seen by a person) left open for the person."
 hunt-verdict: "pass: bughunt done at a745dd26, 0 change, 0 pre-existing"
 question: ""
+review-verdict: "accept: every definition-of-done item an agent can prove is met, item 9 is left open for the person; no defect found in the touched modules"
+review-round: 8
+review-verdict-gaps: |-
+  note: limit: at 980px and narrower the agents button is only a number (a bare "0" with no icon when nobody works), as the design draws it; its name is in the tooltip and for screen readers. The person judges it in the 900 and 390px step.
+  note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte load() clears the message of a refused drop on any re-read, so it can vanish before it is read; ticket MGB4P5, there before this change.
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
