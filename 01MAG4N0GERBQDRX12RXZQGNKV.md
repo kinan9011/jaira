@@ -26,14 +26,19 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T22:37:02Z
+updated-at: 2026-12-23T22:37:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. A write started in the ticket panel that is refused or fails while its reason is off screen is told in a toast that stays; a refused Restore on the Logbook page is said in its row only. Ctrl K opened before the board has loaded gets its recent rows once it has."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found that a refused Accept or Answer was silent once its panel was gone (DoD 11)."
 outcome-resolves: "Review blocker closed as a class for every panel write (tellLost), and the critique round 10 finding (Logbook Restore said twice) fixed at d17cb1eb. npm test 401, build, 16 targeted e2e on Chromium; the new Logbook test was red before the fix. Checked: error paths (refusal in row and after panel closed), concurrency (a row gone on reload stays silent, pre-existing), unusual input and permissions unchanged by this line. Not run: full e2e, Firefox in this round, go test (no Go change)."
-review-summary: "none"
+review-summary: |-
+  core/release/notes/ZQGNKV.md: 'mostly not shown' is false (45 of 84; again 17 of 40), say a short break can still show for a moment
+  docs/superpowers/specs/2026-12-19-web-board-design.md: describe the second look (1.5 s) and that GET /api/repos scans broken repositories again (1 s at most)
+  core/web/ui/e2e/move.e2e.ts, 'a toast stays while hovered and goes after': remove the unproven comment and the :hover watcher
+  core/web/ui/e2e/move.e2e.ts: one helper for the pointer loop that stands twice
+  core/web/hub.go look(): record nothing if e.handle != hd, a late answer of a replaced handle lands on the new one (edge)
 round: 13
 back-from: testing
 back-by: lane
