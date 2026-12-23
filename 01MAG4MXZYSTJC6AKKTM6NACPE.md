@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:02:50Z
+updated-at: 2026-12-23T12:16:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-2408978
 claimed-at: 2026-12-23T11:24:27Z
@@ -218,3 +218,5 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 Then the lanes run on as usual; hunt and review cover everything since bf137b65.
 Scratch files: only in a subfolder named 6nacpe of the shared scratchpad.
 - **2026-12-23 12:02 · Kinan** — dispatcher, teamlead's order: S95K9J lands in feat/web-board before this ticket. Finish the merge round, commit, push, then critique and optimize. Stop before testing: no full test round, no hunt, no review until the teamlead says S95K9J is in feat/web-board. Then merge feat/web-board (never feat/s95k9j itself) and run the full round once. Conflicts to expect: App.svelte, BoardPage.svelte, move.e2e.ts, the web board design spec. Popover.svelte there has the reopen fix and 'align': keep both.
+- **2026-12-23 12:16 · Kinan** — Merge round, in-progress: origin/feat/web-board (8af13605) merged. Lane pick is dropped on Discard or another question (e2e red before, green after). Epics drag step waits for the refused write's own message, which comes after the reload. XE0N4S's 'thin last lane' test was red only after earlier tests: a done ticket that still has a question (from 'not asked again') is kept by Needs me, so the lane is not thin; the test now blanks those in the board answer. Its asked() call is now filing(). Panel shows no state of its own beside lane badge and parking reason, so ticketState is not used there.
+Suites on the committed head: npm test 344/344. go test ./... exit 0, run before the last e2e test edit and two text edits (no Go or UI source changed since). NOT run on the committed head: full e2e, Chromium and Firefox. The last full runs were 195/196, red only on the test fixed here; after the fix 11 targeted tests pass in both browsers.
