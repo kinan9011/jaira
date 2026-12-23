@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:14:21Z
+updated-at: 2026-12-23T09:05:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-1586687
 claimed-at: 2026-12-23T08:13:12Z
@@ -148,3 +148,4 @@ core/web/ui/src/entities/ticket/index.ts:12: exports tagChips and milestoneChips
 core/web/ui/src/widgets/board/ui/Flow.svelte (min-width, "cols.length > 10 ? 80 : 96"): repeats the threshold of entities/board/model/flow.ts:6; if one changes, +n is cut off. Export the cap from flow.ts (markCap(lanes)) and pick the width from it.
 core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot and inbox replaced it. Delete it.
 Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9J removes the strip); slots() for a single dot (pre-process note: slots stays); the first marks per lane without agents first (the design does the same); a live claim without a session shown as 'Being worked on' (pre-process card rules).
+- **2026-12-23 09:05 · Kinan** — in-progress round 2: all seven critique points done. The ring now follows ticketState (work or wait), so an open question in a work lane rings; new e2e test covers it, release note and spec say so. Also fixed a race in this ticket's own e2e test 'a drop low ...': Escape went out before the refusal dialog opened.
