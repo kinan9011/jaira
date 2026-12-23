@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T09:20:52Z
+updated-at: 2026-12-23T09:48:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3439900
 claimed-at: 2026-12-23T09:20:44Z
@@ -41,8 +41,7 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/app/App.svelte:105 looks up "is this a parking lane" in the lanes of the board on screen, not of the ticket's own board; a ticket of another board parked in a lane only that board has (seen in the browser: lane "On hold") shows its badge but not the "blocked <reason>" line under the title. Use panel.ticket.panel.lanes, as panelLane just above it does, and add an e2e case
-  note: edge: the lane picked for an answer or in Give back goes back to in-progress when the dialog is closed or another ticket is opened, while the typed text stays; keep the lane with the text. The lane is visible before the press
+  round 6, only ca26cde4 is new since the last optimize. Folded: the rule 'the picked lane while it is still offered, else in-progress' stood twice, in Ask.svelte and Decide.svelte; it now sits once in startLane (features/edit-ticket/model/panel.ts) with two unit checks. Left: 'parking' in TicketPanel.svelte and panelLane in App.svelte both look up the ticket's lane, but App leaves the logbook out and needs name and tint, so they differ. Left: picks are a map of their own beside the drafts, because a lane can be picked before any text exists. Nothing dead found: the parking prop is gone everywhere. Still open from the review:
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at 2ed105e1, 0 change, 0 pre-existing"
