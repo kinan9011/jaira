@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,19 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T14:54:03.001Z
+updated-at: 2026-12-23T15:01:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1365948
 claimed-at: 2026-12-23T14:42:25Z
 outcome-what: "Ctrl K lists commands and recently touched tickets; new lane picker, refusal dialog and key list; every move ends in a toast or a dialog, File away and Archive offer Restore; E and B open Epics and Board. Merged 6NACPE and moved the toasts into its new panel files, with Answer and Give back added. Spec now names Accept, Answer and Give back toasts."
 outcome-why: "Search found tickets only and a move that worked said nothing."
 outcome-resolves: "DoD 1-6, 8, 10-14 ticked with proofs; 7 and 15 are for a person; 9 waits for the full e2e round on Chromium and Firefox. Last round changed spec text only, so no tests were rerun. Checked for the code: concurrency (toast text and ids are read before each write), error paths (toast only after a write succeeded; refusals stay where shown), unusual input (answer that stays in its lane says nothing), permissions (no new input trusted)."
-review-summary: "docs/superpowers/specs/2026-12-19-web-board-design.md:386 says only 'Accept in the panel does the same' (a toast after the move); since 5fca77d3 Answer (when the lane changes) and Give back say one too, so DoD 6 is not met - name all three there, and that a saved answer that stays in its lane and a Reject say nothing"
+review-summary: "none"
 round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Removed: the light/dark command worked out the theme again with its own matchMedia, it now reads the theme already set on the page (app/model/theme.svelte.ts); the rule 'repository is usable' stood twice in App.svelte (newEpic, commands), now once; SearchDialog: a counter used once and a condition that was always true; KeyMap: a kbd style .kbd already sets. Added an e2e check of the light/dark command, which had none. Left: the 'all cards are in this lane' check stands twice in BoardPage (here, onpick), joining it costs more lines than it saves; movedText's guard for failed or refused tickets cannot be reached from its callers today, kept because of DoD 13 and its unit test; the hidden-text CSS now stands in four components (Toast, TicketCard, Header, Sidebar), the other three are older and belong to other tickets; LogbookPage and restoredText share the words 'is back on the board' but do different things (row with Open, toast for several)."
+review-gaps: "Round 2, after the merges of S95K9J and 6NACPE. Removed: the toast of a move out of the panel was written three times (accept, Decide.svelte, Ask.svelte); told() in edit-ticket/model/actions.svelte.ts now says it for Accept, Answer and Give back, and the two dialogs only call the write. Left: Decide.svelte's hint looks up the Accept lane's name with the same short expression, and MoveHost.svelte checks twice whether all cards are in one lane, joining either saves nothing; the hidden-text CSS stands in five components (Toast is this ticket's), a shared class would touch other tickets' files. Round 1: Removed: the light/dark command worked out the theme again with its own matchMedia, it now reads the theme already set on the page (app/model/theme.svelte.ts); the rule 'repository is usable' stood twice in App.svelte (newEpic, commands), now once; SearchDialog: a counter used once and a condition that was always true; KeyMap: a kbd style .kbd already sets. Added an e2e check of the light/dark command, which had none. Left: the 'all cards are in this lane' check stands twice in BoardPage (here, onpick), joining it costs more lines than it saves; movedText's guard for failed or refused tickets cannot be reached from its callers today, kept because of DoD 13 and its unit test; the hidden-text CSS now stands in four components (Toast, TicketCard, Header, Sidebar), the other three are older and belong to other tickets; LogbookPage and restoredText share the words 'is back on the board' but do different things (row with Open, toast for several)."
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
@@ -140,3 +140,5 @@ Trial merge conflicts today: dist/index.html, e2e/move.e2e.ts, App.svelte, edit-
 critique: one thing to change. docs/superpowers/specs/2026-12-19-web-board-design.md line 386 says 'Accept in the panel does the same'. The merge gave Answer (when the lane changes) and Give back a toast too, and the spec does not say so (DoD 6). Instead: name Accept, Answer and Give back there, and that an answer that stays in its lane and a Reject say nothing. Text only: no code, no dist.
 The check the teamlead asked for passes: each panel action has exactly one place and none is lost. Move, Restore, File away, Archive, Raise follow-up = Foot.svelte; Accept = accept() in actions.svelte.ts, called by the Decide button and the key a; Answer = Decide.svelte; Give back, Reject, Delete = Ask.svelte. All four changes the old Actions.svelte carried (Accept toast, lane name, File away and Archive with Restore) are in the new places. The picker's 'here' and the 'already in' text went to MoveHost.svelte, nothing of them is left in BoardPage. No conflict marker, no use of a deleted part, no e2e test name lost from either side.
 Let stand, for optimize to weigh: accept() says its toast in actions.svelte.ts, while Answer and Give back say theirs in Decide.svelte and Ask.svelte. Saying it inside sendAnswer and giveBack would put all three in one file. It works as it is, so it is no finding here.
+- **2026-12-23 14:55 · Kinan** — critique round 4, on 24d248e0: read only the round 3 finding and the commit that answered it (spec text), checked against Decide.svelte, Ask.svelte and actions.svelte.ts; no code run. Answered: the moves bullet names Accept, Answer (when the lane changes) and Give back, and says that an answer that stays in its lane and a Reject say nothing. That is what the code does. No new finding. Still for optimize to weigh, from round 3: three toasts said in two layers (accept() in the model, Answer and Give back in the ui).
+- **2026-12-23 15:01 · Kinan** — optimize round 2, on 24d248e0: one cleanup, no behaviour changed. sendAnswer and giveBack take the ticket instead of its id and say the toast themselves. Checked: npm test 397, build, go build, 48 targeted e2e on Chromium (answer, Give back, Accept, Reject, toasts, Restore). Not run: full e2e, Firefox, go test; the testing lane does that once on the final head.

@@ -3,12 +3,11 @@
   // in view without scrolling. A sign-off is accepted or given back, a question
   // is answered. Long text scrolls inside the box.
   import type { FullTicket } from '@/entities/ticket';
-  import { accept, ANSWER, movedTo, sendAnswer } from '../model/actions.svelte';
+  import { accept, ANSWER, sendAnswer } from '../model/actions.svelte';
   import { answerLanes, startLane } from '../model/panel';
   import { asks, signsOff } from '../model/places';
   import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf } from '../model/store.svelte';
   import { autogrow } from './autogrow';
-  import { say } from '@/shared/lib/toast.svelte';
 
   let { repo, ticket, ongiveback }: { repo: string; ticket: FullTicket; ongiveback: () => void } = $props();
 
@@ -30,9 +29,7 @@
   function answer() {
     if (!text.trim() || !to || sending) return;
     field?.focus();
-    // A lane the ticket stays in moves nothing: that answer is only saved.
-    const said = to === ticket.status ? '' : movedTo(ticket, to);
-    void sendAnswer(repo, ticket.id, to, ticket.status, ticket.question).then((ok) => ok && said && say(said));
+    void sendAnswer(repo, ticket, to);
   }
   function onkeydown(e: KeyboardEvent) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) {

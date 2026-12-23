@@ -3,12 +3,11 @@
   // Reject is a draft: Escape and Cancel keep it.
   import type { FullTicket } from '@/entities/ticket';
   import { closeBeside } from '@/shared/lib/beside';
-  import { giveBack, movedTo, reject, remove } from '../model/actions.svelte';
+  import { giveBack, reject, remove } from '../model/actions.svelte';
   import { keyOf } from '../model/drafts';
   import { giveBackLanes, startLane } from '../model/panel';
   import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf } from '../model/store.svelte';
   import { autogrow } from './autogrow';
-  import { say } from '@/shared/lib/toast.svelte';
 
   let { repo, ticket, kind, from, onclose, ongone }: {
     repo: string;
@@ -57,14 +56,7 @@
       if (!ok) return;
       dlg?.close();
       if (gone) ongone(at, of);
-    } else if (kind === 'reject') {
-      if (await reject(repo, id, from)) dlg?.close();
-    } else {
-      const said = movedTo(ticket, to);
-      if (!(await giveBack(repo, id, to, from))) return;
-      say(said);
-      dlg?.close();
-    }
+    } else if (await (kind === 'reject' ? reject(repo, id, from) : giveBack(repo, ticket, to, from))) dlg?.close();
   }
   function onkeydown(e: KeyboardEvent) {
     if (e.key !== 'Enter' || e.isComposing) return;
