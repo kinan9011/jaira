@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:52:49.001Z
+updated-at: 2026-12-23T10:54:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1693588
 claimed-at: 2026-12-23T10:50:30Z
@@ -162,3 +162,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 10:51 · Kinan** — in-progress round 6: only core/web/ui/e2e/move.e2e.ts (roadmap box size now rounded). Ran just that test: Chromium 1/1, Firefox 1/1; full suites in both browsers are owed by testing. Sibling exact compares left: line 769 (width, passes in both) and line 3602 (positions, not sizes).
 - **2026-12-23 10:51 · Kinan** — critique round 6: nothing left. Read only testing's finding of 10:49 (exact float compare of the roadmap box size) and the commit that answers it (d7200ba1): two lines in core/web/ui/e2e/move.e2e.ts, width and height rounded as the finding asked, no page code. A box wrong by half a pixel or more still fails, and the comment says why it rounds. Let stand: the exact width compare at line 769, which passes in both browsers (notes 10:49 and 10:51), and the bare '0' on the agents button at 390px, which review hands to Kinan (dispatcher's note 10:50). No test run here; both full e2e suites are owed by testing.
 - **2026-12-23 10:52 · Kinan** — optimize round 6: nothing to clean, no edit, no commit; head stays d7200ba1. Reread the whole source diff against feat/web-board (408e9453, not moved). npm test 369/369. Not run here: e2e in either browser, the Go suite; testing owes the full e2e in Chromium and Firefox on d7200ba1.
+- **2026-12-23 10:54 · Kinan** — hunt report: 0 findings, 0 of them change | read whole: none; read as a diff since e362f487: core/web/ui/e2e/move.e2e.ts | not checked: the e2e test was read, not run
