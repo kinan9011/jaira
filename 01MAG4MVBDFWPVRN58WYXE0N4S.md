@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,10 +28,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:43Z
+updated-at: 2026-12-23T08:12:46.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
+outcome-what: "New web board cards (one badge, ticks, round, agent line), flow map above the lanes, one-scroller 288px lanes with sticky headers, agent/manual lane icons from a new 'agentic' field, card-shaped drag image."
+outcome-why: Cards carried up to 13 flags and there was no overview once lanes scrolled off screen.
+outcome-resolves: "One look shows each ticket's place and state (card badge and flow map share ticketState); dropped facts stay in the ticket panel. Checked: concurrency (only timers and observers, cleaned up), error paths (no new writes), unusual input (unit tests and browser check), permissions (ticket text only as text nodes; drag image cloned, no innerHTML). Person still has to see: full board light/dark, drag of one and three cards, phone width, drag picture in Firefox and Chrome, edge scrolling."
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
