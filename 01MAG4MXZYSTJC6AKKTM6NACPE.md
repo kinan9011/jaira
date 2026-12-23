@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:20Z
+updated-at: 2026-12-23T03:27:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -92,7 +92,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] Styles from board.css 72-87, 117-122 and 181-204 on the existing tokens; phone targets of 44px, reduced motion, forced colours. Screenshots at 1440 and 390, light and dark, of a signoff, a question, a blocked, a normal and a filed ticket, compared with Ticket.dc.html and PhoneTicket.dc.html
 - [x] e2e/move.e2e.ts: move the helpers actions(), act() and onAccept() to the box, menu and dialogs, and the panel tests to the tab their field is on; keep every assertion. New: drafts, conflict, not-saved and not-queued survive a tab change; Accept in view at both sizes
 - [x] Spec 2026-12-19: Detail drawer, the panel row (lanes), Card facts now in the panel, key map (a, R, X), Answer and Give back. core/release/notes/6NACPE.md in the code commit, one instruction per line
-- [ ] npm test, npm run build, then the binary, npm run e2e on Chromium and Firefox, go test ./... under the locks named in common.md; commit code, dist, notes and the ticket file by path, push feat/6nacpe
+- [x] npm test, npm run build, then the binary, npm run e2e on Chromium and Firefox, go test ./... under the locks named in common.md; commit code, dist, notes and the ticket file by path, push feat/6nacpe
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Answer: boards can name lanes differently, so the design's fixed move to in-progress is only the preselected lane. Features the design leaves out stay, in the new look: nothing that works today is lost.
