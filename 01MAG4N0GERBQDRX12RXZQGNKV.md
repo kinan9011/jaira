@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:43:26Z
+updated-at: 2026-12-23T16:43:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -39,7 +39,7 @@ back-by: lane
 back-count: 1
 review-gaps: "Round 4, on bcd87e0e. Removed: the count parameter of recent() (search.ts), whose only page caller passed the full length since the dialog keeps its own four rows; the repo/id key written four times in SearchDialog.svelte is now one keyOf. Left: the lane name lookup 'find by id, else the id' stands in five places (two older), one line each on two different data shapes; the picker's all-there test in MoveHost beside split(), since a drop on the own lane must stay silent; touched() maps every ticket of the board, only while Ctrl K is open. Earlier rounds covered the rest of the diff."
 test-verdict: "pass: head 0ba3330f; npm test 400/400, e2e chromium 223/223, firefox 223/223, go test -race -count=1 ./... exit 0, build leaves dist unchanged. Probe on a scratch board: normal move toasts, read-only ticket dir shows an error dialog, no toast, file unchanged; 3 races of two pages: one lands, one refused by name. 'It is in Backlog now.' checked at 1440 and 390 px, light and dark, no overflow. DoD 7 and 15 (seen by a person) left open for the person."
-hunt-verdict: "fail: bughunt done at a356c32a, 2 change (1 blocker MoveHost.svelte:52, reproduced by testing; 1 edge store.svelte.ts:104), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 0ba3330f, 2 change (both edges, noted for review and the person), 0 pre-existing, none filed"
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
