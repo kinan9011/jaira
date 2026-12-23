@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:17:21Z
+updated-at: 2026-12-23T12:17:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3450718
 claimed-at: 2026-12-23T12:16:41Z
@@ -220,3 +220,6 @@ Scratch files: only in a subfolder named 6nacpe of the shared scratchpad.
 - **2026-12-23 12:02 · Kinan** — dispatcher, teamlead's order: S95K9J lands in feat/web-board before this ticket. Finish the merge round, commit, push, then critique and optimize. Stop before testing: no full test round, no hunt, no review until the teamlead says S95K9J is in feat/web-board. Then merge feat/web-board (never feat/s95k9j itself) and run the full round once. Conflicts to expect: App.svelte, BoardPage.svelte, move.e2e.ts, the web board design spec. Popover.svelte there has the reopen fix and 'align': keep both.
 - **2026-12-23 12:16 · Kinan** — Merge round, in-progress: origin/feat/web-board (8af13605) merged. Lane pick is dropped on Discard or another question (e2e red before, green after). Epics drag step waits for the refused write's own message, which comes after the reload. XE0N4S's 'thin last lane' test was red only after earlier tests: a done ticket that still has a question (from 'not asked again') is kept by Needs me, so the lane is not thin; the test now blanks those in the board answer. Its asked() call is now filing(). Panel shows no state of its own beside lane badge and parking reason, so ticketState is not used there.
 Suites on the committed head: npm test 344/344. go test ./... exit 0, run before the last e2e test edit and two text edits (no Go or UI source changed since). NOT run on the committed head: full e2e, Chromium and Firefox. The last full runs were 195/196, red only on the test fixed here; after the fix 11 targeted tests pass in both browsers.
+- **2026-12-23 12:17 · Kinan** — critique round 7: none. Read only the merge round's five points (note 11:24) and what merge d7745312 changed by hand (git show --remerge-diff), plus the auto-merged files point 2 names. All answered: Discard in Unsaved.svelte drops the picked lane, a pick counts only for the question it was made for, the Epics step waits for the refused write's own message, no doubled top-level name or conflict marker is left, and no second state rule stands beside ticketState (note 12:16). Checked at d7745312: npm test 344/344, a fresh build equals the committed dist.
+Let stand: a text emptied by hand, without Discard, keeps its picked lane (third case of the 09:51 hunt; the round asked only for discard and a changed question, and the lane is visible before the press). Not run here: e2e and the Go suite.
+Wording, for whoever commits next: docs/superpowers/specs/2026-12-19-web-board-design.md, row 'GET tickets/{id}', panel.lanes misses 'agentic?'; since XE0N4S webLane fills it there too.
