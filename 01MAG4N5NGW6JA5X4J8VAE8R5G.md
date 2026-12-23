@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:12:41.001Z
+updated-at: 2026-12-23T04:39:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3671228
 claimed-at: 2026-12-23T04:12:26Z
@@ -160,3 +160,4 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 2. core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte .frame and RoadmapPage.svelte .graph: the sideways scrollbar of a wide and tall roadmap is out of view; on the desktop let .graph scroll both ways, keep the own frame at phone width.
 No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 04:12 · Kinan** — review: done at 3d65362b
+- **2026-12-23 04:39 · Kinan** — Review fix-now closed: openSheet() in RoadmapPage scrolls the sheet into view (box, unplaced box, Enter; also when the same milestone is tapped again). Bughunt change 2 closed too: .graph is stretched again so .frame's max-height binds and its horizontal scrollbar stays in the window. Left: the pre-existing hunt finding (box hidden behind the sheet on desktop). Both new e2e checks were red on 3d65362b. Screenshots not retaken; the e2e measures positions at 390 and 1280.
