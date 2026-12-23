@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:57:07Z
+updated-at: 2026-12-23T08:57:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-2558658
 claimed-at: 2026-12-23T08:45:25Z
@@ -199,3 +199,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 08:44 · Kinan** — testing: note: edge: the lane picked for Answer or Give back is not kept when the dialog closes or another ticket opens, it returns to in-progress; example: pick pre-process, open another ticket, come back, the select shows in-progress; fix: keep the lane with the text draft. Text is kept and the lane is visible before the press, so not a blocker.
 - **2026-12-23 08:57 · Kinan** — review: checked at 2ed105e1: go vet and go test ./... exit 0; npm test 337/337; a fresh build equals the committed dist; the 37 panel, answer, dialog and key e2e tests pass in Chromium and Firefox; own browser pass over sign-off, question (several lines), blocked and normal ticket, light, dark and 390px, no page error. Not run here: the full e2e, its lock was held by other tickets; the fix round has to run it.
 - **2026-12-23 08:57 · Kinan** — review: done at 2ed105e1
+- **2026-12-23 08:57 · Kinan** — review: fix-now: core/web/ui/src/app/App.svelte:105 - parking is looked up in the lanes of the board on screen; use the ticket's own (panel.ticket.panel.lanes, as panelLane above it). Example: ticket on board two in its lane 'On hold', opened from the default board: badge 'On hold', but the 'blocked <reason>' line is missing. Add an e2e case, rebuild dist, run the full e2e.
