@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:50:14.001Z
+updated-at: 2026-12-23T03:54:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-2744477
 claimed-at: 2026-12-23T03:40:19Z
@@ -126,3 +126,4 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 - **2026-12-23 03:39 · Kinan** — critique round 1, all four closed. One change to finding 1: 'turn at to.x-37' is -13 for a target in the first column (PAD_X 24); clamped to PAD_X-16 = 8, the track used before, no Next reaches there.
 - **2026-12-23 03:40 · Kinan** — critique round 2 (only 9208a1e9 against the four findings of round 1): all four closed, nothing new. The clamp of the last turn to x = 8 for a target in the first column is right: no Next stands left of that column. The all-pairs test now takes in every [+], edges included (geometry and ratio tests 12/12), and dist carries the new path.
 - **2026-12-23 03:50 · Kinan** — optimize: cleanup only, no behaviour change, so no release note line. Checked: npm test 321/321, go test ./core/web/... ok, dist rebuilt, roadmap and milestone e2e 22/22 in Chromium and in Firefox. NOT run here: the full e2e suite (the shared lock had two runs ahead) and the full go test ./...; testing owes both.
+- **2026-12-23 03:54 · Kinan** — bughunt: change: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte:420-423 - class: at phone width (759px and less) the side sheet has no share of the screen, it stands after the picture and after every unplaced milestone, and nothing scrolls to it; so opening any milestone shows no reaction once those fill the screen. Example: 390x844, 5 unplaced milestones: tap m1 or an unplaced box, the sheet opens at y=1180 with 0px visible; the build before the ticket (52f8e735) showed 226px of it, by max-height: 55% and a shrinking graph. Not a blocker: the sheet is there after scrolling down. ran: playwright probe, old and new binary on the same board, Chromium and Firefox (exit 0)
