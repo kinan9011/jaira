@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:21Z
+updated-at: 2026-12-23T02:47:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -66,6 +66,7 @@ claimed-at: 2026-12-23T02:43:09Z
 - [ ] shared/lib/live.ts: replace connected by offline (starts false, true in onerror, false in onopen) and add retrying (false). Add reconnect(): nothing unless running; cancel the waiting retry, close the stream, attempt = 0, retrying = true, connect(), reloadAll(). onopen and onerror set retrying false. Every stream handler returns when its stream is no longer the current one. refresh() returns Promise.all of its two loads. Export reconnect from app/model/store.svelte.ts. Tests in live.test.ts: no offline before the first open; reconnect during backoff leaves one open stream and no live timer; pressed twice closes the first; a late event or error of a closed stream changes nothing; backoff starts at 1000 again; reconnect while paused reads only on resume.
 - [ ] New shared/ui/Popover.svelte: props label, anchor (HTMLElement), width = 300, onclose, onkeydown?, children. A <dialog class="pop"> with showModal and use:closeBeside, transparent backdrop, position fixed 6px under the anchor, right edges aligned, clamped 8px inside the window, max-height min(460px, 70vh, room below), placed again on window resize; below 760px left and right 12px. Look of .pop, .pop h3 and .item in board.css (44px rows below 760px), animation with the existing tokens. Add the icons filter and down to shared/ui/Icon.svelte.
 - [ ] New features/filter-board/ui/FiltersMenu.svelte in place of TickPicker.svelte (delete it, change index.ts). Props data, q, at = $bindable("" | "user" | "milestone" | "tag"), onquery(q). Draws the "Filters" button (aria-expanded, title "People, milestones, tags (u, M, t)") and, when at is set, a Popover labelled "Filters" with groups People, Milestones, Tags from rows(), each row a native checkbox with .box look, colour dot, name, count; an empty group says "Nothing to pick on this board." A tick calls onquery at once: on = setTerm(q, key, [...values, row value]); off = conditions(q) entry .without. Focus starts on the first row of the group named by at. Keys: j/k/arrows step through all rows, u/M/t go to that group and close when already in it, x clears the group in focus, q and Enter close. Keep the hint line, now "space ticks · x clears a group · esc closes", hidden below 760px.
+- [ ] New features/filter-board/ui/FilterChips.svelte: props q, needsMe, shown, onquery, onneeds, onclear. Row under the header (Main 112-115): chip "Needs me" first, then one .chip per conditions(q) with text "key: value" or the word, a remove button labelled "Remove filter <text>", then "Clear all" (q "" and me false) and "<n> shown" with role=status. After a removal the focus goes to the next chip, else to Clear all. Nothing drawn without a filter. BoardPage renders it; shown = the number of cards in cols, logbook cards included.
 
 ## Progress
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
