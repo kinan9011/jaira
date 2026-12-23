@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:09:04Z
+updated-at: 2026-12-23T14:09:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -64,6 +64,24 @@ claimed-at: 2026-12-23T14:06:06Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Merge origin/feat/web-board if it moved. Build dist and a binary as baseline, then reproduce the three edges at 390px in Chromium: roadmap arrow keys, long epic short name, via + file behind ref. Write what causes the roadmap one as a note
+- [ ] Roadmap: failing e2e at 390px (arrow right, down and left over a branched roadmap; after each press the focused box lies fully inside the visible frame, both ways). Then in RoadmapGraph.svelte focusTarget: focus({preventScroll:true}), then scrollIntoView({block:'nearest',inline:'nearest'}), as BoardPage.svelte key() does. Keep the 'keep' rule and the preventScroll-free path of a dialog giving focus back working
+- [ ] Epics: failing e2e with a 60-letter short name at 390 and 1440px (scrollWidth <= clientWidth, whole text visible). Then EpicList.svelte .name wraps (overflow-wrap: anywhere) instead of nowrap and ellipsis
+- [ ] TicketCard.svelte: failing e2e at 390px over the mark combinations (route the epics answer), no child's right edge outside the li. Then in the 759px media block flex-wrap: wrap and .title flex-basis 3rem, so a row breaks only when it does not fit. The desktop row stays one line
+- [ ] Move .narrow, .sheet, .set and .sub of LogbookPage.svelte into app/styles.css (design board.css 34, 208, 228-231, 288) and use them there, so settings and notes do not copy them; compare a screenshot of the logbook before and after. The class names sub and set are scoped elsewhere (BoardCard, AgentsMenu): check those too
+- [ ] shared/ui/Choice.svelte: label id, options {value,text}, value, onpick. Up to 4 options: .seg in role=group with aria-labelledby, buttons with aria-pressed and data-value; more: select.field. A press on the value shown sends nothing. Labels in edit-settings/model/settings.ts choiceLabel (None, One per lane, One worker, Sonnet, Haiku, Opus; anything else as it is), unit test first
+- [ ] SettingsPage.svelte, This browser: Theme as Choice (setMode as today), Cards as Choice, switches (.sw, role=switch, aria-checked) for the ring (toggleBand), empty lanes (toggleWiden) and Notify me (notify, toggle from features/notify). Move the bell's title texts from BellButton.svelte into features/notify/model as one function both use; under the switch it is the hint
+- [ ] Compact cards: boardView.compact in entities/board/model/view.svelte.ts, key jaira-board-cards, detailed unless 'compact' is stored, setter beside toggleBand. BoardCard.svelte reads boardView itself and leaves the goal line out, so BoardPage.svelte and Board.svelte are not touched. e2e: goal gone, still gone after reload, back with Detailed
+- [ ] SettingsPage.svelte, Board and agents: dispatch, chat model and notes language as Choice on the existing pick/picks/errors code, unchanged; days keep .field, Save, #set-days and #err-days. Keep all hint facts (file names, chatModelNote) and p.saved. Default board: the two fieldsets in a .sheet, warnings, Save default board
+- [ ] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
+- [ ] LaneEditor.svelte rows as the design: one .sheet, 48px rows with icon in the lane's colour, name, id, source, tier, drifted, description, then Edit, Publish, Refresh, up, down, switch; at 390px the controls go under the name. Lanes that are off follow under their own heading with Edit and a switch that is off. laneColour(id, lanes = board.lanes) takes the editor's lanes, so another board's colours stay. Take entities/lane/model/icon.ts and its index line byte for byte from origin/feat/zqgnkv, and the 'up' icon line from origin/feat/6nacpe, so the merges are clean
+- [ ] LaneEditor.svelte behaviour: switch off opens the question that Remove opens today (Switch off / Keep), switch on is addLane; the answer of a write is shown under the row it is about, else on top; after a write the focus returns to the control pressed (busy disables it) or, when the row changed lists, to its switch. New lane, file form, shared, adopt, warnings, refusals in the new look with .btn, .badge, .field
+- [ ] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
+- [ ] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
+- [ ] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
+- [ ] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
+- [ ] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Default board, lane edit, new, publish, refresh and adopt stay, although the design leaves them out. Features the design leaves out stay, in the new look: nothing that works today is lost.
