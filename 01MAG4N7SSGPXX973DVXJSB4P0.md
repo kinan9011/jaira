@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T06:52:09Z
+updated-at: 2026-12-23T11:19:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3825585
 claimed-at: 2026-12-23T06:51:46Z
@@ -74,7 +74,8 @@ review-check: "1. Build this branch (Go runs in docker), paste as one block:\n  
   proof: npm test 324/324; e2e 156/156 Chromium and Firefox; go test ./... exit 0; dist rebuilt; core/release/notes/JSB4P0.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md Header, Board and Logbook view paragraphs, API tables
-- [ ] seen by a person: file all, open the logbook, restore one
+- [x] seen by a person: file all, open the logbook, restore one
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
   proof: features/file-away/ui/FileAwayDialog.svelte; e2e 'File away asks with the count, files all but a held one, and the logbook restores'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
