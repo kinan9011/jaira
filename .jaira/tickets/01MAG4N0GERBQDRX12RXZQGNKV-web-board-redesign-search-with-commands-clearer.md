@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,16 +25,16 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T11:25:30.001Z
+updated-at: 2026-12-23T14:05:38Z
 updated-by: Kinan
-claimed-by: DZQ75T-2362550
-claimed-at: 2026-12-23T11:21:39Z
+claimed-by: DZQ75T-583446
+claimed-at: 2026-12-23T14:05:38Z
 outcome-what: "Ctrl K lists commands and recent tickets (with the card's state badge); restyled lane picker, refusal dialog and key list; toast after moves with Restore after filing/archiving; E and B keys. Critique round 1 fixed: a staying failure message is no longer overwritten, one movedText and keyOf, FileAwayDialog condition. XE0N4S merged."
 outcome-why: "Search found tickets only and was empty until typing; a successful move said nothing."
 outcome-resolves: "DoD 1-6, 8, 10, 12-14 ticked with proof. Open: 9 (needs the full e2e round after all merges), 11 (Answer/Give back need 6NACPE), 7 and 15 seen by a person. Checked: concurrency (say replaces only self-ending toasts), error paths (failed restore stays), long names unchanged, no new input trusted."
 review-summary: none
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the light/dark command worked out the theme again with its own matchMedia, it now reads the theme already set on the page (app/model/theme.svelte.ts); the rule 'repository is usable' stood twice in App.svelte (newEpic, commands), now once; SearchDialog: a counter used once and a condition that was always true; KeyMap: a kbd style .kbd already sets. Added an e2e check of the light/dark command, which had none. Left: the 'all cards are in this lane' check stands twice in BoardPage (here, onpick), joining it costs more lines than it saves; movedText's guard for failed or refused tickets cannot be reached from its callers today, kept because of DoD 13 and its unit test; the hidden-text CSS now stands in four components (Toast, TicketCard, Header, Sidebar), the other three are older and belong to other tickets; LogbookPage and restoredText share the words 'is back on the board' but do different things (row with Open, toast for several)."
@@ -121,3 +121,5 @@ Let stand: hits grouped by repository and nothing preselected (plan 1); toast ti
 - **2026-12-23 11:20 · Kinan** — merged origin/feat/web-board (6e861538). laneIcon now takes the lane (agent/manual icons from XE0N4S) and is shared by board and picker. ticketState/stateBadge reused for 'Recently touched' rows only: server search hits carry no card facts, and the move dialog shows names plus refusal reasons, no state of its own. After the merge: npm test 345, build, 20 targeted e2e on Chromium. Not run after the merge: full e2e, Firefox, go test. DoD 11 waits for 6NACPE.
 - **2026-12-23 11:22 · Kinan** — critique round 2, on 0cc2ba7e: read only the four round 1 findings, the fix d062eea3 and what the merge 0cc2ba7e adapted; no code run. All four are answered: toast list keeps staying messages (unit test and e2e), movedText reused in BoardPage, one keyOf(scope, name), FileAwayDialog condition turned around. The merge puts laneIcon in one place for board and picker and reuses ticketState/stateBadge for Recently touched. No new finding. Still open, known: DoD 11 (Answer/Give back wait for 6NACPE), DoD 9 (full e2e, Firefox and go test after the merges).
 - **2026-12-23 11:25 · Kinan** — optimize: four small cleanups, no behaviour changed. Checked: npm test 345 pass, build, go build, 21 targeted e2e on Chromium (search, keys, toasts, file away, epics, picker). Not run: full e2e, Firefox, go test; the testing lane does that after taking in feat/web-board, which has moved by the 'filed away' merges up to 8af13605. The claim still named the critique session (DZQ75T-2362550), which had ended; it was not taken with --steal.
+- **2026-12-23 11:25 · Kinan** — dispatcher: stands in testing at 18bc96bd, testing not started. 6NACPE and S95K9J are both still in in-progress and not in feat/web-board. Next, once both are merged: merge origin/feat/web-board, give Answer and Give back their toast (DoD 11, plan step 14), rebuild dist, then testing with the full round on Chromium and Firefox, go test and the bug hunt. The merge needs source changes, so it goes through in-progress first.
+- **2026-12-23 14:05 · Kinan** — decision (teamlead 2026-12-23), brief for this in-progress round: S95K9J is merged, feat/web-board is 6f3e067a. (1) Merge origin/feat/web-board into feat/zqgnkv. Expected source conflicts: app/App.svelte, entities/ticket/index.ts, pages/board/ui/BoardPage.svelte, the web board design spec. Keep both sides; rebuild dist from source. (2) Run npm test, the build and the e2e tests of the touched parts, not the full round. Commit and push. (3) Prepare DoD 11 (toast for Answer and Give back): read origin/feat/6nacpe, do NOT merge it, and note the exact places and calls. (4) Then stop: leave the ticket in in-progress, do NOT move it to critique. End with a note that starts 'merge round done at <sha>'. The next round starts when 6NACPE is in feat/web-board. This way back is the teamlead's instruction for merges, not a defect found by testing.

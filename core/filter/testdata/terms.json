@@ -1,4 +1,5 @@
 {
+  "keys": ["id", "ticket", "title", "goal", "context", "assignee", "user", "tag", "tags", "milestone", "epic", "lane", "status", "body"],
   "split": [
     {"name": "empty", "filter": "", "key": "tag", "rest": [], "values": []},
     {"name": "other keys stay as typed", "filter": "\"export csv\" User:Sam tag:UI", "key": "user", "rest": ["\"export csv\"", "tag:UI"], "values": ["sam"]},

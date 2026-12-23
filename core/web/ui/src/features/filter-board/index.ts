@@ -1,2 +1,3 @@
-export { rows } from './model/rows';
-export { default as TickPicker } from './ui/TickPicker.svelte';
+export type { PickerKey } from './model/rows';
+export { default as FiltersMenu } from './ui/FiltersMenu.svelte';
+export { default as FilterChips } from './ui/FilterChips.svelte';

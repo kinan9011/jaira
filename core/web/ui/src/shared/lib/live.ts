@@ -41,7 +41,11 @@ export interface LiveState<B> {
   board: string;
   data: B | null;
   boardError: string;
-  connected: boolean;
+  // The stream reported an error and has not opened since. Not "never opened":
+  // a page load that connects is never offline.
+  offline: boolean;
+  // A reconnect() whose stream has neither opened nor failed yet.
+  retrying: boolean;
   paused: boolean;
 }
 
@@ -70,7 +74,7 @@ const statusOf = (e: unknown) => (e as { status?: number })?.status;
 
 export const initialState = <B>(): LiveState<B> => ({
   repos: [], reposLoaded: false, reposError: '', repo: '', board: '', data: null,
-  boardError: '', connected: false, paused: false,
+  boardError: '', offline: false, retrying: false, paused: false,
 });
 
 // The address is corrected to what the store shows, but only once the repo
@@ -112,27 +116,32 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
     onState(s);
   };
 
-  // One load in flight, a burst of triggers leaves one queued behind it.
+  // One load in flight, a burst of triggers leaves one queued behind it. The
+  // promise resolves when the load and the queued one have answered.
   function coalesced(run: () => Promise<void>) {
-    let busy = false;
+    let current: Promise<void> | null = null;
     let queued = false;
-    const go = async (): Promise<void> => {
-      if (busy) {
+    return (): Promise<void> => {
+      if (current) {
         queued = true;
-        return;
+        return current;
       }
-      busy = true;
-      try {
-        await run();
-      } finally {
-        busy = false;
-        if (queued) {
-          queued = false;
-          if (running) await go();
+      let done!: () => void;
+      // Set before the first run: one that returns at once must not leave it set.
+      const p = (current = new Promise<void>((r) => (done = r)));
+      void (async () => {
+        try {
+          do {
+            queued = false;
+            await run();
+          } while (queued && running);
+        } finally {
+          current = null;
+          done();
         }
-      }
+      })();
+      return p;
     };
-    return go;
   }
 
   const loadRepos = coalesced(async () => {
@@ -208,10 +217,14 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
     if (repo) void loadBoard();
   }
 
-  const reloadAll = () => {
+  const reloadAll = async () => {
     recheck = true;
-    void loadRepos();
-    void loadBoard();
+    await Promise.all([loadRepos(), loadBoard()]);
+  };
+  // As reloadAll, but a pause puts it off until resume.
+  const reread = () => {
+    if (s.paused) dirty = true;
+    else void reloadAll();
   };
 
   function onEvent(kind: string, data?: string) {
@@ -228,7 +241,7 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
       repo = JSON.parse(data ?? '{}').repo ?? '';
     } catch {
       // A garbled event still means something changed: reread everything.
-      return reloadAll();
+      return void reloadAll();
     }
     void loadRepos(); // the open counts in the sidebar
     if (repo !== s.repo) return;
@@ -241,21 +254,22 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
     if (!running) return;
     const es = deps.open('/api/events');
     stream = es;
+    // A stream reconnect() replaced may still speak; only the current one counts.
     es.onopen = () => {
+      if (es !== stream) return;
       attempt = 0;
-      set({ connected: true });
-      if (s.paused) dirty = true;
-      else reloadAll();
+      set({ offline: false, retrying: false });
+      reread();
     };
     es.onerror = () => {
-      set({ connected: false });
+      if (es !== stream) return;
+      set({ offline: true, retrying: false });
       if (es.readyState === CLOSED && running) {
         es.close();
         cancelRetry = deps.after(connect, backoff(attempt++));
       } // otherwise the browser reconnects by itself
     };
-    es.addEventListener('change', (e) => onEvent('change', e.data));
-    es.addEventListener('repos', (e) => onEvent('repos', e.data));
+    for (const kind of ['change', 'repos']) es.addEventListener(kind, (e) => es === stream && onEvent(kind, e.data));
   }
 
   return {
@@ -266,7 +280,17 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
       if (running) return;
       running = true;
       connect();
-      reloadAll();
+      void reloadAll();
+    },
+    // Try the stream now instead of waiting out the backoff, and read again.
+    reconnect() {
+      if (!running) return;
+      cancelRetry?.();
+      stream?.close();
+      attempt = 0;
+      set({ retrying: true });
+      connect();
+      reread();
     },
     stop() {
       running = false;
@@ -295,7 +319,7 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
       set({ paused: false });
       if (dirty) {
         dirty = false;
-        reloadAll();
+        void reloadAll();
       }
     },
   };

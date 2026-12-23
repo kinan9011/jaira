@@ -39,6 +39,10 @@
     place();
     el.showModal();
   }
+
+  // Unmounted with its button or data gone, it still counts as closed: the
+  // owner's flag would otherwise open it by itself when they come back.
+  $effect(() => () => onclose());
 </script>
 
 <svelte:window onresize={place} />

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { flip } from 'svelte/animate';
   import { crossfade } from 'svelte/transition';
   import { cursor, ticketState, type columns, type BoardData } from '@/entities/board';
@@ -9,7 +10,7 @@
   import Icon from '@/shared/ui/Icon.svelte';
   import Flow from './Flow.svelte';
 
-  let { data, repo, cols, band, selected = '', onopen, onfile }: {
+  let { data, repo, cols, band, selected = '', onopen, onfile, lead }: {
     data: BoardData;
     repo: string;
     cols: ReturnType<typeof columns>;
@@ -17,6 +18,7 @@
     selected?: string;
     onopen: (id: string) => void;
     onfile: () => void;
+    lead?: Snippet; // a page state, drawn before the lanes
   } = $props();
 
   // File away stands on the last lane while it holds a ticket to file.
@@ -33,6 +35,10 @@
   // One state per card, for the card and its mark on the flow map.
   const states = $derived(new Map(cols.flatMap((c) => c.cards.map((x) => [x.key, ticketState(x.ticket, c.lane, work.has(x.ticket.id))] as const))));
   let board = $state<HTMLElement>();
+  // The snap holds on to the lane it sat on, which puts a new page state off screen.
+  $effect(() => {
+    if (lead) board?.scrollTo({ left: 0 });
+  });
 
   // A card that changes lane slides across, one that changes place in its lane
   // glides; with motion switched off in the system both are instant.
@@ -91,6 +97,7 @@
      tallest, so headers stick and a short lane takes a drop wherever it is. -->
 <div class="board" bind:this={board}>
   <div class="lanes">
+  {#if lead}<div class="lead">{@render lead()}</div>{/if}
   {#each cols as c (c.lane.id)}
     {@const canFile = c.lane.id === toFile.lane && toFile.ids.length > 0}
     <section class="lane" class:thin={c.thin} data-lane={c.lane.id} class:over={over === c.lane.id} aria-label={c.thin ? `${c.title}, empty` : c.title} style:--lane={laneColour(c.lane.id)}
@@ -141,6 +148,7 @@
 
 <style>
   .board { flex: 1; min-height: 0; overflow: auto; padding: 0 20px 20px; scroll-padding: 48px 20px 8px; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+  .lead { flex: 0 1 360px; min-width: 200px; align-self: flex-start; }
   .lanes { display: flex; gap: 12px; align-items: stretch; min-height: 100%; width: max-content; min-width: 100%; }
   .lane { flex: 0 0 288px; min-width: 0; display: flex; flex-direction: column; padding: 0 6px 12px; border-radius: var(--r-box); }
   .lane.thin { flex-basis: 44px; align-items: center; gap: 8px; padding: 8px 0; background: light-dark(#0000000a, #ffffff0a); }
@@ -168,7 +176,8 @@
   }
   @media (max-width: 759px) {
     .board { padding: 0 12px 12px; scroll-snap-type: x proximity; scroll-padding-inline: 12px; }
-    .lane { flex-basis: min(300px, 82vw); scroll-snap-align: start; }
+    .lead, .lane { scroll-snap-align: start; }
+    .lane { flex-basis: min(300px, 82vw); }
     .lane.thin { flex-basis: 44px; }
   }
 </style>

@@ -12,24 +12,25 @@
   import { Header } from '@/widgets/header';
   import { PanelSlot } from '@/widgets/panel-slot';
   import { TicketPanel } from '@/widgets/ticket-panel';
-  import { SessionsStrip } from '@/widgets/sessions-strip';
+  import { AgentsMenu } from '@/widgets/agents-menu';
   import { isOpen, loadPanel, panel, stateBadge, workOf } from '@/entities/ticket';
   import { columns, cursor, needsMe, ticketState } from '@/entities/board';
   import { addFresh, CreateEpicDialog } from '@/features/create-epic';
-  import { rows, TickPicker } from '@/features/filter-board';
+  import { FiltersMenu, type PickerKey } from '@/features/filter-board';
   import { recent, SearchDialog, type Command, type Hit } from '@/features/global-search';
   import { KeyMap } from '@/widgets/key-map';
-  import { setTerm, splitTerm } from '@/shared/lib/filterterm';
   import { neighbour } from '@/shared/lib/neighbour';
   import { correction, correctionNotice, repoListState } from '@/shared/lib/live';
   import { globalKey, KEYS, searchKey, type Scope } from '@/shared/lib/keys';
   import Toast from '@/shared/ui/Toast.svelte';
   import type { View } from '@/shared/lib/route';
+  import Hollow from '@/shared/ui/Hollow.svelte';
+  import Notice from './ui/Notice.svelte';
   import { layout, setPanelW, toggleRail } from './model/layout.svelte';
   import { install, installApp } from './model/install.svelte';
   import { go, route } from './model/route.svelte';
   import { shell } from './model/shell.svelte';
-  import { live, pause, refresh, resume, select, start } from './model/store.svelte';
+  import { live, pause, reconnect, refresh, resume, select, start } from './model/store.svelte';
   import { setMode, theme } from './model/theme.svelte';
 
   onMount(start);
@@ -104,9 +105,27 @@
     const next = live.data ? neighbour(lists, open, dir) : null;
     if (next && next !== open) go({ ticket: next });
   };
-  const error = $derived(
-    live.reposError || (live.reposLoaded && !live.connected ? 'Live updates offline, retrying' : live.boardError),
+  const opens = $derived(listState === 'ready' && !repoInfo?.error);
+  // The board and epics views show what is wrong themselves while they have
+  // nothing else to show; beside data, and on every other view, the notice does.
+  const hollow = $derived(
+    route.view === 'board' ? !opens || !live.data : (route.view === 'epics' || route.view === 'logbook') && !!repoInfo?.error,
   );
+  const readError = $derived(hollow ? '' : live.reposError || live.boardError);
+  // "Run jaira init there" only for what it mends: no board, as opening says it
+  // (ErrNoStore), on opening and on the rescan alike.
+  const noBoard = $derived(/no \.jaira directory/.test(repoInfo?.error ?? ''));
+
+  // Try again stays busy until both reads have answered.
+  let trying = $state(false);
+  async function retry() {
+    trying = true;
+    try {
+      await refresh();
+    } finally {
+      trying = false;
+    }
+  }
   const rail = $derived(layout.rail && !layout.narrow);
 
   // The notice belongs to the address that raised it: any step away ends it.
@@ -117,15 +136,15 @@
   };
   const pick = (v: View) => to({ view: v, ticket: '' });
 
-  let dialog = $state<'' | 'people' | 'milestone' | 'tags' | 'search' | 'help'>('');
-  // The key that opens a picker closes it: read from the table that opens it.
+  let dialog = $state<'' | 'search' | 'help'>('');
+  // The group the Filters menu is open at; another place closes it.
+  let menu = $state<PickerKey | ''>('');
+  $effect(() => {
+    void [route.repo, route.board, route.view];
+    menu = '';
+  });
+  // Keys shown beside the commands are read from the table that handles them.
   const keyOf = (scope: Scope, name: string) => KEYS.find((k) => k.scope === scope && k.name === name)!.key;
-  const PICKERS = {
-    people: { key: 'user', own: keyOf('board', 'people'), title: 'People' },
-    milestone: { key: 'milestone', own: keyOf('board', 'milestone'), title: 'Milestones' },
-    tags: { key: 'tag', own: keyOf('board', 'tags'), title: 'Tags' },
-  } as const;
-  const picker = $derived(dialog === 'people' || dialog === 'milestone' || dialog === 'tags' ? PICKERS[dialog] : null);
   // A person creates epics, not tickets: the dialog opens over any page. The
   // repository it was opened in, '' when closed.
   let epicRepo = $state('');
@@ -151,7 +170,7 @@
       box?.select();
     } else if (name === 'needs-me') go({ me: !route.me });
     else if (name === 'clear') go({ q: '' });
-    else dialog = name;
+    else menu = name === 'people' ? 'user' : name === 'tags' ? 'tag' : name;
   }
   // What Ctrl K offers beside tickets; the keys shown are the table's.
   function commands(): Command[] {
@@ -235,27 +254,47 @@
       open={repoInfo && !repoInfo.error ? repoInfo.open : null}
       q={route.q}
       scope={live.repo}
+      controls={route.view === 'board' && opens}
       needsMe={route.me}
+      {needs}
+      broken={!!repoInfo?.error}
       onquery={(q) => go({ q })}
       onneeds={() => go({ me: !route.me })}
       onnew={newEpic}
-      onpick={(which) => (dialog = which)}
-      onsearch={() => (dialog = 'search')}
-      search={route.view !== 'epics'}
-      {error}
       warnings={live.data?.warnings ?? []}
       toFile={live.data?.to_file ?? 0}
       onfile={askFile}
       onmenu={() => (layout.drawer = true)}
     >
-      {#snippet extra()}
+      {#snippet agents()}
+        <AgentsMenu
+          sessions={live.data?.sessions ?? []}
+          staleAfterMs={live.data?.stale_after_ms ?? 0}
+          {lanes}
+          tickets={live.data?.tickets ?? {}}
+          onopen={(id) => go({ ticket: id })}
+        />
+      {/snippet}
+      {#snippet filters()}
+        <FiltersMenu data={live.data} q={route.q} bind:at={menu} onquery={(q) => go({ q })} />
+      {/snippet}
+      {#snippet update()}
         {#if release.info?.latest}
           <UpdatePill latest={release.info.latest} current={release.info.current} onclick={() => go({ view: 'notes' })} />
         {/if}
+      {/snippet}
+      {#snippet bell()}
         <BellButton wanted={notify.wanted} permission={notify.permission} ontoggle={toggleNotify} />
       {/snippet}
     </Header>
-    {#if route.view === 'board'}<SessionsStrip sessions={live.data?.sessions ?? []} staleAfterMs={live.data?.stale_after_ms ?? 0} />{/if}
+    <Notice
+      offline={live.offline && live.reposLoaded}
+      waiting={live.data?.unsent?.length ?? 0}
+      error={readError}
+      retrying={live.retrying}
+      onreconnect={reconnect}
+      onretry={refresh}
+    />
     <main class="view">
       {#if route.view === 'epics'}
         {#if live.repo && !repoInfo?.error}
@@ -263,42 +302,43 @@
           {#key live.repo}
             <EpicsPage repo={live.repo} rev={live.data} onopen={(id) => go({ ticket: id })} />
           {/key}
+        {:else if repoInfo}
+          {@render cannotOpen()}
         {:else}
-          <div class="state"><p class="muted">{repoInfo?.error ?? 'Select a repository.'}</p></div>
+          <div class="state"><p class="muted">Select a repository.</p></div>
         {/if}
       {:else if route.view === 'board'}
-        <div class="state" class:full={!!live.data && !repoInfo?.error}>
-          {#if listState === 'loading'}
-            <p class="muted">Loading…</p>
-          {:else if listState === 'error'}
-            <p>The repositories could not be loaded.</p>
-            <p class="muted">{live.reposError}</p>
-          {:else if listState === 'empty'}
-            <p>No repositories yet.</p>
-            <p class="muted">Run <code>jaira init</code> in a repository, then reload.</p>
-          {:else if repoInfo?.error}
-            <p>This repository cannot be opened.</p>
-            <p class="muted">{repoInfo.error}</p>
-          {:else if live.data}
-            <BoardPage
-              data={live.data}
-              repo={live.repo}
-              hold={(on) => (on ? pause() : resume())}
-              {refresh}
-              {show}
-              filter={route.q}
-              onaction={act}
-              stale={error}
-              notice={shell.notice}
-              ticket={ticket?.id ?? route.ticket}
-              onopen={(id) => go({ ticket: id })}
-              onfile={askFile}
-              onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
-            />
-          {:else}
-            <p class="muted">Loading…</p>
-          {/if}
-        </div>
+        {#if listState === 'error'}
+          <Hollow title="The repositories could not be loaded" action="Try again" busy={trying} onact={retry} alert>{live.reposError}</Hollow>
+        {:else if listState === 'empty'}
+          <Hollow title="No repositories yet" action="Try again" busy={trying} onact={retry}>Run <code>jaira init</code> in a repository, then try again.</Hollow>
+        {:else if repoInfo?.error}
+          {@render cannotOpen()}
+        {:else if listState === 'ready' && live.data}
+          <BoardPage
+            data={live.data}
+            repo={live.repo}
+            hold={(on) => (on ? pause() : resume())}
+            {refresh}
+            {show}
+            filter={route.q}
+            onquery={(q) => go({ q })}
+            onclear={() => go({ q: '', me: false })}
+            onaction={act}
+            onfile={askFile}
+            onnew={newEpic}
+            notice={shell.notice}
+            ticket={ticket?.id ?? route.ticket}
+            onopen={(id) => go({ ticket: id })}
+            onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
+          />
+        {:else if listState === 'ready' && live.boardError}
+          <Hollow title="The board could not be read" action="Try again" busy={trying} onact={retry} alert>{live.boardError}</Hollow>
+        {:else}
+          <div class="skeleton" role="status" aria-label="Loading the board">
+            {#each [4, 3, 2, 3] as n}<div class="skel">{#each { length: n }}<i></i>{/each}</div>{/each}
+          </div>
+        {/if}
       {:else if route.view === 'roadmap'}
         {#if live.repo}
           <RoadmapPage
@@ -318,8 +358,10 @@
           {#key live.repo}
             <LogbookPage repo={live.repo} refresh={live.data} onopen={(b, id) => to({ view: 'board', board: b, ticket: id, q: '', me: false })} />
           {/key}
+        {:else if repoInfo}
+          {@render cannotOpen()}
         {:else}
-          <div class="state"><p class="muted">{repoInfo?.error ?? 'Select a repository.'}</p></div>
+          <div class="state"><p class="muted">Select a repository.</p></div>
         {/if}
       {:else if route.view === 'notes'}
         <NotesPage repo={live.repo} />
@@ -333,6 +375,13 @@
     </main>
     <Toast />
   </div>
+
+  {#snippet cannotOpen()}
+    <Hollow title="This repository cannot be opened" action="Try again" busy={trying} onact={retry} alert>
+      {repoInfo?.error} <code>{repoInfo?.root}</code>
+      {#if noBoard}<br />Run <code>jaira init</code> there, then try again.{/if}
+    </Hollow>
+  {/snippet}
 
   {#if route.ticket}
     <PanelSlot
@@ -366,16 +415,7 @@
   <FileAwayDialog onlogbook={(repo, board) => to({ repo, board: board === 'default' ? '' : board, view: 'logbook', ticket: '' })} ondone={refresh} />
 {/if}
 
-{#if picker && live.data}
-  <TickPicker
-    title={picker.title}
-    own={picker.own}
-    rows={rows(live.data, picker.key)}
-    picked={splitTerm(route.q, picker.key).values}
-    onapply={(values) => { go({ q: setTerm(route.q, picker.key, values) }); dialog = ''; }}
-    onclose={() => (dialog = '')}
-  />
-{:else if dialog === 'search'}
+{#if dialog === 'search'}
   <SearchDialog
     commands={commands()}
     recent={touched()}
@@ -396,7 +436,11 @@
   .main.covered { position: absolute; inset: 0; visibility: hidden; }
   .view { flex: 1; min-height: 0; overflow: auto; }
   .state { padding: 1.25rem; }
-  .state.full { padding: 0; height: 100%; }
+  .skeleton { display: flex; gap: 12px; height: 100%; padding: 4px 20px 20px; overflow: hidden; }
+  .skel { flex: 0 0 288px; display: flex; flex-direction: column; gap: 8px; padding: 12px 6px; }
+  .skel i { display: block; height: 112px; border-radius: var(--r-box); background: var(--neutral); animation: wait 1.6s ease-in-out infinite alternate; }
+  .skel i:first-child { height: 16px; width: 96px; margin: 0 4px 8px; border-radius: var(--r-in); }
+  @keyframes wait { to { opacity: 0.45; } }
+  @media (max-width: 759px) { .skeleton { padding: 4px 12px 16px; } .skel { flex-basis: 82vw; } }
   .muted { color: var(--muted); }
-  code { font-family: var(--mono); }
 </style>

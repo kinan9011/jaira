@@ -213,7 +213,7 @@ test('the stream dying: backoff 1s doubling to 30s, reset on open, full reload o
   const r = await started([repo('a')], ['a', '']);
   await r.answer(B('a'), { n: 0 });
   r.streams[0].fail();
-  assert.equal(r.state.connected, false);
+  assert.equal(r.state.offline, true);
   assert.equal(r.streams[0].closed, true);
   assert.equal(r.timers.at(-1)!.ms, 1000);
   r.timers.at(-1)!.fn();
@@ -228,7 +228,7 @@ test('the stream dying: backoff 1s doubling to 30s, reset on open, full reload o
   r.timers.at(-1)!.fn();
   r.log.length = 0;
   r.streams.at(-1)!.onopen!({});
-  assert.equal(r.state.connected, true);
+  assert.equal(r.state.offline, false);
   await r.tick();
   assert.deepEqual(r.log.sort(), ['/api/repos', B('a')].sort());
   // success reset the backoff
@@ -536,4 +536,91 @@ test('a board without a repository that the first repo lacks is named in the not
   await r.fail(B('a', 'ops'), 404, 'no such board');
   const want = { repo: 'a', board: 'ops' };
   assert.match(correctionNotice(correction(r.state, want)!, want), /board "ops" does not exist/);
+});
+
+const waiting = (r: ReturnType<typeof rig>) => r.timers.filter((t) => t.live).length;
+const fire = (t: { fn: () => void; live: boolean }) => ((t.live = false), t.fn());
+const openStreams = (r: ReturnType<typeof rig>) => r.streams.filter((s) => !s.closed).length;
+
+test('a page load that connects is never offline; an error is, an open ends it', async () => {
+  const r = await started([repo('a')]);
+  assert.equal(r.state.offline, false);
+  r.streams[0].onopen!({});
+  assert.equal(r.state.offline, false);
+  r.streams[0].fail();
+  assert.equal(r.state.offline, true);
+  r.timers[0].fn();
+  r.streams[1].onopen!({});
+  assert.equal(r.state.offline, false);
+});
+
+test('reconnect during the backoff leaves one open stream, no timer, and reads again', async () => {
+  const r = await started([repo('a')]);
+  await r.answer(B('a'), { n: 1 });
+  r.streams[0].fail();
+  const reads = r.log.length;
+  r.live.reconnect();
+  assert.equal(r.state.retrying, true);
+  assert.equal(waiting(r), 0);
+  assert.equal(openStreams(r), 1);
+  assert.deepEqual(r.log.slice(reads), ['/api/repos', B('a')]);
+  r.streams[1].onopen!({});
+  assert.equal(r.state.retrying, false);
+});
+
+test('reconnect pressed twice closes the first; a failed one ends retrying and backs off from 1s', async () => {
+  const r = await started([repo('a')]);
+  r.streams[0].fail();
+  fire(r.timers[0]);
+  r.streams[1].fail(); // second wait, 2 s
+  r.live.reconnect();
+  r.live.reconnect();
+  assert.equal(openStreams(r), 1);
+  assert.equal(waiting(r), 0);
+  r.streams.at(-1)!.fail();
+  assert.equal(r.state.retrying, false);
+  assert.equal(r.timers.at(-1)!.ms, 1000);
+  assert.equal(waiting(r), 1);
+});
+
+test('a closed stream changes nothing any more: no open, error or event of it', async () => {
+  const r = await started([repo('a')]);
+  r.streams[0].fail();
+  r.live.reconnect();
+  r.streams[1].onopen!({});
+  const reads = r.log.length;
+  r.streams[0].onopen!({});
+  r.streams[0].emit('repos');
+  r.streams[0].fail();
+  assert.equal(r.state.offline, false);
+  assert.equal(r.log.length, reads);
+  assert.equal(waiting(r), 0);
+  assert.equal(openStreams(r), 1);
+});
+
+test('reconnect while paused reads only on resume; before start it does nothing', async () => {
+  const idle = rig();
+  idle.live.reconnect();
+  assert.equal(idle.streams.length, 0);
+  const r = await started([repo('a')]);
+  await r.answer(B('a'), { n: 1 });
+  r.live.pause();
+  const reads = r.log.length;
+  r.live.reconnect();
+  r.streams[1].onopen!({});
+  await r.tick();
+  assert.deepEqual(r.state.data, { n: 1 });
+  r.live.resume();
+  assert.ok(r.log.length > reads);
+});
+
+test('refresh resolves once both reads have answered', async () => {
+  const r = await started([repo('a')]);
+  await r.answer(B('a'), { n: 1 });
+  let done = false;
+  void r.live.refresh().then(() => (done = true));
+  await r.answer('/api/repos', [repo('a')]);
+  assert.equal(done, false);
+  await r.answer(B('a'), { n: 2 });
+  assert.equal(done, true);
 });
