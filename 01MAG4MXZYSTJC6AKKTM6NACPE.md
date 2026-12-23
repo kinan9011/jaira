@@ -28,10 +28,10 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T06:01:23Z
+updated-at: 2026-12-23T06:01:42Z
 updated-by: Kinan
-claimed-by: DZQ75T-890126
-claimed-at: 2026-12-23T05:04:30Z
+claimed-by: DZQ75T-2694754
+claimed-at: 2026-12-23T06:01:42Z
 outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. The server adds panel.lanes, takes 'from' on notes, reject and delete, and 'answers' on notes and move, which empties the answered question in the same write. The lane picker and move dialog are drawn by App on every page. Last round: a dialog asked for right after closing another now opens (fresh Ask per ask, old close listener removed)."
 outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
 outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium 166/166, Firefox 166/166), npm test 328/328, go test ./... exit 0. Checked for the last fix: concurrency (late close event against a new dialog, also same kind twice), error paths (refusal still shows in the dialog), unusual input and permissions unchanged by it. DoD 9 (seen by a person) is left open."
