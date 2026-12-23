@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:34:36Z
+updated-at: 2026-12-23T20:34:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -84,3 +84,4 @@ Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a
 - **2026-12-23 20:34 · Kinan** — bughunt: pre-existing: core/ticket/store.go:631 (Logbook), same pattern at 436 (archive, read only) - class: filing a symlinked ticket moves the target and leaves the link dangling, although Delete removes both; example: .jaira/tickets/<id>-linked.md linking to notes/: jaira logbook exits 0, and from then on every listing warns "1 ticket(s) could not be read"; blame: e8bbe2de6 (before the ticket); ran: jaira logbook, jaira list
 - **2026-12-23 20:34 · Kinan** — bughunt: pre-existing: core/ticket/frontmatter.go:322 (SetScalar) and 760 (SetList) - class: a hand-written YAML value that runs over several lines is replaced only on its first line and the rest is glued to the new value; examples: "goal: first half" with "  second half" below, then jaira set <id> goal=new: exit 0, the goal reads "new second half"; a list item over two lines set to "c" reads "c two". A flow list over lines is refused with an error and the file stays as it was; blame: 06a0bc876 and older (before the ticket); ran: jaira set, TestHuntYAML
 - **2026-12-23 20:34 · Kinan** — hunt report: 6 findings, 1 of them change (blocker), all as notes on 29XD4Y | read whole: core/ticket/store.go, id.go, cache.go, frontmatter.go, claim.go, approved.go, prref.go, schema.go from the Ticket struct on, and both callers of LoggedSince; read in part: body.go, bodyview.go, sections.go, checklist.go and trim.go only at their start, logbook_test.go as a diff, core/web/ui/e2e/move.e2e.ts as its helpers, the new test and its neighbours | not checked: Windows; the rest of move.e2e.ts (4400 lines); no e2e run. Two files of one id in .jaira/tickets/ also blank the page, already filed as S2QKCK, so no note. Slip: the hunter ran jaira show 29XD4Y in full before reading the skill, so the goal, outcome and notes were seen and this was not a fully fresh read. Scripts and logs: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/hunt
+- **2026-12-23 20:34 · Kinan** — bughunt: done at 618f00a38f1fb8dfbccf1870b786e6665f2d27f0 - 6 findings (1 change, 5 pre-existing) in 4 files, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/29XD4Y.md core/ticket/logbook_test.go core/ticket/store.go core/web/ui/e2e/move.e2e.ts
