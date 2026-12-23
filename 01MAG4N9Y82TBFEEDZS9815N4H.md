@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:05:35Z
+updated-at: 2026-12-23T14:05:37Z
 updated-by: Kinan
 ---
 
@@ -58,3 +58,4 @@ updated-by: Kinan
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Default board, lane edit, new, publish, refresh and adopt stay, although the design leaves them out. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 14:05 · Kinan** — teamlead 2026-12-23: started before 6NACPE and ZQGNKV are merged, to save time. Settings, lane rows, release notes and the three added edges (from the reviews of AE8R5G and 6F39PB) can be built now. Definition-of-done item 6 (old CSS variable aliases) comes last, after both are in feat/web-board, because their branches may still use the aliases. blocked-by was cleared for that reason only.
