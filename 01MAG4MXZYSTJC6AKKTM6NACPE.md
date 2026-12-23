@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:41:45Z
+updated-at: 2026-12-23T14:41:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -250,3 +250,4 @@ Not run here: e2e and the Go suite. The claim is another shell's (DZQ75T-581878)
 - **2026-12-23 14:41 · Kinan** — review: checked at 9d09fa26: go vet and go test ./... exit 0; npm test exit 0; a fresh UI build equals the committed dist; the targeted e2e (panel, answers, dialogs, keys, header menus, page states) exit 0 in Chromium and Firefox. Own browser pass: sign-off, question, blocked and normal ticket at 1440x900 and 390x844, light and dark, with a 300-character title and 60-line texts: buttons in view, no sideways scroll, no page error; 'a' over the open Filters menu does not accept; Move works on the Epics page; a double press sends one answer. The bug hunt's agent-line edge was seen for the rejected ticket; the lane without a file was only read in the code. Not run here: the full e2e, which testing ran on this same commit. origin/feat/web-board is two commits ahead, .jaira files only. The claim is another shell's (DZQ75T-581878) and was not stolen.
 - **2026-12-23 14:41 · Kinan** — review: done at 9d09fa26
 - **2026-12-23 14:41 · Kinan** — report: ticket panel with tabs, decision box on top, dialogs, keys a/R/X, server-side lane checks; head 9d09fa26: e2e Chromium 208/208, e2e Firefox 208/208, npm test 385/385, go test -race ./... exit 0, hunt 0 blockers 1 edge, review accept | signoff, context unknown | open: item 9 seen by a person, 3 small edges and 2 limits in review-gaps, none blocking
+- **2026-12-23 14:41 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session, on the condition that tests and review pass; both hold at 9d09fa26. The move to done was carried out for them with --force. The three edges in review-gaps go to 815N4H as definition-of-done items.
