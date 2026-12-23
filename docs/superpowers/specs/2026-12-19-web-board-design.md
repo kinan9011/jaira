@@ -383,7 +383,9 @@ cards have no mark.
   the note of a send-back, the three outcome fields).
 - One card or many go through `POST tickets/move`. When every ticket moved and
   there is nothing to say, no dialog opens: a toast says where they went.
-  Accept in the panel does the same; picking the lane the cards are in says so.
+  Accept, Answer (when the lane changes) and Give back in the panel do the same;
+  an answer that stays in its lane and a Reject say nothing. Picking the lane the
+  cards are in says so.
 - Every move names the lane the person saw when they acted (drag start, `m`);
   "Move it" and "Move anyway" name the same one. A ticket that left it is refused and the
   board shows where it is; moving it from there is a new decision.
