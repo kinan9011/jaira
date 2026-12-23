@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:05:51Z
+updated-at: 2026-12-23T02:05:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -147,3 +147,4 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 - **2026-12-23 02:03 · Kinan** — optimize round 2: one cleanup in shared/lib/markdown.ts, dist rebuilt. npm test 319/319, full Chromium e2e and go test ./... exit 0. Not run: Firefox. Umbrella not merged here; testing does both.
 - **2026-12-23 02:05 · Kinan** — bughunt: change: core/web/ui/src/shared/lib/markdown.ts:31 - class: a picture without alt text whose address DOMPurify refuses (file:, blob:, C:\, javascript:, data: other than image) leaves nothing at all in the text, no address and no hint that something was there; example: '![](file:///tmp/shot.png)' renders as an empty <p></p>, at d3ee4b47 it still showed the address as text. With alt text only the alt is left and the address is gone. Edge, not a blocker: before the ticket it was an <img> without src, so equally unreadable; ran: renderMarkdown of 5baafd48, d3ee4b47 and HEAD side by side in Chromium
 - **2026-12-23 02:05 · Kinan** — bughunt: change: core/web/ui/src/shared/lib/markdown.ts:27-30 - class: the title of a picture is dropped when the picture becomes a link; example: '![s](http://h.invalid/a.png "the title")' gives <a href=...>s</a> with no title, before the ticket the <img> carried title="the title" and a data: picture still does. Edge, not a blocker; ran: renderMarkdown of 5baafd48 and HEAD side by side in Chromium
+- **2026-12-23 02:05 · Kinan** — bughunt: change: core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte:43 - class: names whose first visible character is several code points (flags, joined emoji, decomposed accents) are cut inside that character, because [...name] splits by code point; example: a repository or board named with a leading German flag shows a lone regional indicator D in its tile, a joined 'woman technologist' shows only the woman, 'e'+U+0301 loses its accent. Edge, not a blocker; ran: the expression of line 43 in node
