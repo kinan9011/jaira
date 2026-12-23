@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:16:51Z
+updated-at: 2026-12-23T17:16:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -207,3 +207,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 17:14 · Kinan** — in-progress, critique round 8 finding: spec Search bullet now describes bd254bb0 (a chosen or focused row that leaves: nothing selected until an arrow or typing, focus in the search field). Text only: no dist rebuild, no suite run.
 - **2026-12-23 17:14 · Kinan** — critique round 9, on de88e497: read only the round 8 finding and the commit that answers it (spec text), checked against selected(), typed() and the focus effect in SearchDialog.svelte; no code run. Answered: the Search bullet says that a chosen or focused row that leaves selects nothing until an arrow or typing, with the focus in the search field, and that is what the code does. No new finding. Not done in one pass with optimize: over 50 lines changed since the review at 0ba3330f.
 - **2026-12-23 17:16 · Kinan** — optimize round 5, on de88e497: three small cleanups, no behaviour changed. Read closely: the two commits since 0ba3330f; the rest of the diff read once more. Checked: npm test 400, build, go build, 10 targeted search e2e on Chromium and on Firefox. Not run: full e2e, go test (no Go change); the testing lane does that on the final head. origin/feat/web-board has not moved. The claim still names an ended session (DZQ75T-35456); it was not taken with --steal.
+- **2026-12-23 17:16 · Kinan** — dispatcher, for this testing round: head 5a21e121, meant as the final one. Full round and hunt run whole on it: npm test, build, e2e on Chromium and Firefox, go test -race ./..., hunt. Results of earlier heads do not count, logs get the head in their name. Hold a change finding against every definition-of-done item before you call it an edge; a blocker sends back at once. The review's fix-now round is used up: anything smaller than a blocker is a plain note for the person.
