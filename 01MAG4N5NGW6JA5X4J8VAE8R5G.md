@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:46:26Z
+updated-at: 2026-12-23T00:46:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -62,6 +62,7 @@ claimed-at: 2026-12-23T00:43:28Z
 - [ ] Failing tests in widgets/roadmap-graph/model/geometry.test.ts: x comes from row, y from col and lane; far [+] under the last lane; Next right of every leaf; sibling [+] under the selected box only; parent arrow right-to-left elbow; extra arrow; skipping join runs below; arrow keys (right=successor, down=sibling or next swimlane, left from a top stays, right from a leaf reaches its Next)
 - [ ] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
 - [ ] entities/milestone: model/ratio.ts with its failing test first, ui/MilestoneMeter.svelte, ui/MilestoneBox.svelte (dot, name, n/m, two-line goal, meter); export them from index.ts
+- [ ] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
