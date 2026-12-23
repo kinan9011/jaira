@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:11:53Z
+updated-at: 2026-12-23T01:11:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-23T00:43:18Z
 
 ## Definition of Done
 
-- [ ] The design's tokens and shared control classes are in app/styles.css, for light and dark, with motion off under reduced motion
+- [x] The design's tokens and shared control classes are in app/styles.css, for light and dark, with motion off under reduced motion
+  proof: core/web/ui/src/app/styles.css: tokens in :root, controls .btn .badge .chip .kbd .field .seg .sw, prefers-reduced-motion block
 - [ ] The page makes no request outside 127.0.0.1 (e2e)
 - [ ] THIRD_PARTY_NOTICES names Astryx and Figtree
 - [ ] Sidebar has logo, search button with Ctrl K, views with the needs-me count, repos with nested boards, version on release notes, the rail and the phone drawer
