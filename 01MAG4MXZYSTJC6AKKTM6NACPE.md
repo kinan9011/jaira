@@ -25,13 +25,21 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:29:46Z
+updated-at: 2026-12-23T03:29:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-2523181
 claimed-at: 2026-12-23T03:29:46Z
 outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. Server adds panel.lanes. The lane picker and move dialog are drawn by App on every page."
 outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
 outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium and Firefox 164/164), npm test 328/328, go test ./... exit 0. Checked: concurrency (from-lane on every decision, stillIn before reject/delete/note, double press, question version), error paths (refused and lost requests keep text; a failed question emptying is said, answer not resent), unusual input (CRLF, multi-line question put on one line, 300-char title, 60-line verdict, board without in-progress), permissions (actions offered only per places.json; server gates unchanged). DoD 9 (seen by a person: signoff, question, blocked, normal ticket, light/dark, phone) is left open."
+review-summary: |-
+  1. features/edit-ticket/model/actions.svelte.ts stillIn(): the lane check before reject, delete and a same-lane answer is a read in the browser followed by a write that names no lane, so a ticket moved in between is still rejected or deleted. The server already has this check for a move (MoveInput.From, move.CheckFrom). Let POST /reject, DELETE and POST /notes take an optional "from" in core/web/write.go, call move.CheckFrom in internal/cli/web_write.go under w.begin() (Go test each), send it from the page, delete stillIn.
+  2. features/edit-ticket/model/actions.svelte.ts sendAnswer(): the answer lands in one write and the question is emptied in a second, which costs a retry loop, the 'stuck' store and its message in Decide.svelte, and leaves the ticket in the new lane with its answered question still set. The 'stuck' line also stays after the person emptied the question. Empty it in the write that carries the note: give the move and the notes request an "answers": "<question shown>" field, and beside req.Note in core/move/move.go (not in Stage, which a refused move keeps) empty question only while it still reads so. Then drop the loop, 'stuck' and its message. Keep the check that a lost same-lane answer is not noted twice.
+  3. features/edit-ticket/model/panel.ts giveBackLanes(): offers lanes that wait for a question (human), which the gate refuses without one, and the dialog has no question field. Use answerLanes(lanes.slice(0, at)), which already leaves them out; change panel.test.ts and the spec line on Give back.
+  4. widgets/ticket-panel/ui/TicketPanel.svelte: the old panel said 'waiting on your answer' / 'waiting on your sign-off' for every ticket in such a lane. Now nothing says it where the box is absent: a human lane with an empty question, or a ticket on its ref, behind it. DoD 12 keeps it: show the line above the tabs when panel.waiting is set and neither signsOff nor asks holds, with an e2e check.
+  5. shared/lib/keys.ts panelKey(): the '[role="menu"]' test matches nothing in the page; the menu has data-menu, which nothing reads either, and TicketPanel.svelte already keeps a, R, X quiet through its 'menu' state. Drop the selector, its test case and data-menu; keep the state.
+  6. features/edit-ticket/model/panel.ts Lane and the inline lanes type in entities/ticket/model/full.ts copy BoardLane of entities/board. Use BoardLane in both. Drop '!l.unknown' in panel.ts and its test row: panel.lanes comes from set.Lanes, which never holds an unknown lane (only lane.Columns adds them).
+  7. widgets/ticket-panel/ui/Val.svelte imports PanelData from '@/entities/ticket/model/full', the only component reaching past an entity's index. Export the type from entities/ticket/index.ts and import it there. features/move-ticket/index.ts: drop the exports scope and settled, only MoveHost uses them now.
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
