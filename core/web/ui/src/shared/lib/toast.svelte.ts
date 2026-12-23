@@ -11,6 +11,7 @@ export interface Toast {
   text: string;
   actions: ToastAction[];
   left: number;
+  pointed?: boolean; // the pointer came onto it and has not left
 }
 
 // newest: what the live region reads out.

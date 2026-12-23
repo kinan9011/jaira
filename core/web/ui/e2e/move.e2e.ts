@@ -4443,6 +4443,33 @@ test('a toast stays while hovered and goes after', async () => {
   await toast().waitFor({ state: 'detached', timeout: 10000 });
 });
 
+test('a toast stays under a resting pointer while the board changes after a drag', async () => {
+  await home();
+  // Firefox can drop :hover, with no leave, when a card leaves a lane after a drag. Not in a page's
+  // first round, so a few rounds.
+  for (let round = 1; round <= 3; round++) {
+    await page.reload();
+    await page.locator('section.lane').first().waitFor();
+    const id = ticket(`resting ${round}`);
+    await drag(id, 'backlog');
+    await until(async () => {
+      await page.mouse.move(5, 500);
+      await toast().hover();
+      return toast().evaluate((t) => t.matches(':hover'));
+    }, 'the pointer never got onto the toast');
+    // Two cards come, one leaves its lane.
+    ticket(`beside ${round}`);
+    const other = ticket(`leaving ${round}`);
+    await inLane(other, 'todo');
+    jaira('move', other, '--to', 'backlog');
+    await inLane(other, 'backlog');
+    await page.waitForTimeout(6000);
+    assert.equal(await toast().count(), 1, `round ${round}: it left under the pointer`);
+    await page.mouse.move(5, 500);
+    await toast().waitFor({ state: 'detached', timeout: 10000 });
+  }
+});
+
 test('File away of one, of several, and Archive offer Restore; a refused one stays said', async () => {
   await home();
   jaira('logbook', '--all');

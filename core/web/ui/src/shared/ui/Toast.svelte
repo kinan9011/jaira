@@ -19,7 +19,7 @@
       if (!blocked) said = toasts.newest?.text ?? '';
       // Asked of the page each time: a flag stays set when its button goes.
       toasts.list.forEach((t, i) => {
-        t.left = countdown(t.left, 250, { held: box?.children[i]?.matches(':hover, :focus-within'), blocked });
+        t.left = countdown(t.left, 250, { held: t.pointed || box?.children[i]?.matches(':hover, :focus-within'), blocked });
       });
       for (const t of toasts.list.filter((x) => !x.left)) drop(t);
     }, 250);
@@ -36,7 +36,8 @@
 {#if toasts.list.length}
   <div class="toasts" bind:this={box}>
     {#each toasts.list as t (t)}
-      <div class="toast">
+      <!-- Both: after a drag, Firefox can drop :hover under a resting pointer without any leave. -->
+      <div class="toast" role="presentation" onpointerenter={() => (t.pointed = true)} onpointerleave={() => (t.pointed = false)}>
         <span class="text">{t.text}</span>
         {#each t.actions as a}
           <button class="btn sm" onclick={() => press(t, a)}>{a.label}</button>
