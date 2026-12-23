@@ -1,0 +1,124 @@
+<script lang="ts">
+  // Give back, Reject and Delete ask in a dialog. Text typed for Give back or
+  // Reject is a draft: Escape and Cancel keep it.
+  import type { FullTicket } from '@/entities/ticket';
+  import { closeBeside } from '@/shared/lib/beside';
+  import { giveBack, movedTo, reject, remove } from '../model/actions.svelte';
+  import { keyOf } from '../model/drafts';
+  import { giveBackLanes, startLane } from '../model/panel';
+  import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf } from '../model/store.svelte';
+  import { autogrow } from './autogrow';
+  import { say } from '@/shared/lib/toast.svelte';
+
+  let { repo, ticket, kind, from, onclose, ongone }: {
+    repo: string;
+    ticket: FullTicket;
+    kind: 'give-back' | 'reject' | 'delete';
+    // The lane shown when the dialog opened: what the write names.
+    from: string;
+    onclose: () => void;
+    // The deleted ticket is named: the panel may show another one by now.
+    ongone: (repo: string, id: string) => void;
+  } = $props();
+
+  let dlg = $state<HTMLDialogElement>();
+  // The close event arrives late. An instance already replaced no longer
+  // listens, so it cannot close the dialog asked for after it.
+  $effect(() => {
+    const d = dlg!;
+    const closed = () => onclose();
+    d.showModal();
+    d.addEventListener('close', closed);
+    return () => d.removeEventListener('close', closed);
+  });
+
+  const id = $derived(ticket.id);
+  const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
+  const to = $derived(startLane(lanes, pickedLane(repo, id, 'give-back', ticket.question)));
+  const slot = $derived({ kind: 'new' as const, name: kind });
+  const draft = $derived(draftOf(repo, id, keyOf(slot))); // none for delete
+  const text = $derived(draft?.text ?? '');
+  const busy = $derived(draft?.status === 'saving' || (kind === 'delete' && busyOf(repo, id, 'delete')));
+  let handle = $state('');
+
+  const TITLES = { 'give-back': 'Give back', reject: 'Reject', delete: 'Delete' };
+  const type = (v: string) => drafts.type(repo, id, slot, v, '');
+  const ready = $derived(
+    kind === 'delete' ? handle.trim().toUpperCase() === ticket.handle.toUpperCase() : !!text.trim() && (kind === 'reject' || !!to),
+  );
+
+  async function go() {
+    if (!ready || busy) return;
+    if (kind === 'delete') {
+      // Read before the await: this dialog may be gone after it.
+      const at = repo;
+      const of = id;
+      const { ok, gone } = await remove(at, of, from, handle);
+      if (!ok) return;
+      dlg?.close();
+      if (gone) ongone(at, of);
+    } else if (kind === 'reject') {
+      if (await reject(repo, id, from)) dlg?.close();
+    } else {
+      const said = movedTo(ticket, to);
+      if (!(await giveBack(repo, id, to, from))) return;
+      say(said);
+      dlg?.close();
+    }
+  }
+  function onkeydown(e: KeyboardEvent) {
+    if (e.key !== 'Enter' || e.isComposing) return;
+    if (kind === 'give-back' && !e.ctrlKey && !e.metaKey) return; // Enter is a new line there
+    e.preventDefault();
+    void go();
+  }
+  // A write under way cannot be called off, so nothing here may look like it.
+  // On the window: with every box disabled the focus is no longer in the dialog.
+  function hold(e: KeyboardEvent) {
+    if (busy && e.key === 'Escape') e.preventDefault();
+  }
+  const error = $derived(kind === 'delete' ? refusalOf(repo, id, 'delete') : draft?.status === 'failed' ? draft.error : '');
+</script>
+
+<svelte:window onkeydowncapture={hold} />
+
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+<dialog class="modal" use:closeBeside bind:this={dlg} aria-label="{TITLES[kind]} {ticket.handle}" aria-busy={busy} oncancel={(e) => busy && e.preventDefault()}>
+  <h2>{TITLES[kind]} {ticket.handle}</h2>
+  {#if kind === 'give-back'}
+    <label>Move to
+      <select class="field" value={to} disabled={busy} onchange={(e) => pickLane(repo, id, 'give-back', ticket.question, e.currentTarget.value)}>
+        {#if !to}<option value="">choose a lane</option>{/if}
+        {#each lanes as l}<option value={l.id}>{l.name}</option>{/each}
+      </select>
+    </label>
+    <label>What is still open
+      <textarea class="field" rows="3" value={text} disabled={busy} use:autogrow={text} oninput={(e) => type(e.currentTarget.value)} {onkeydown}></textarea>
+    </label>
+  {:else if kind === 'reject'}
+    <label>Reason to reject
+      <input class="field" value={text} disabled={busy} placeholder="one line: why nobody will do this" oninput={(e) => type(e.currentTarget.value)} {onkeydown} />
+    </label>
+  {:else}
+    <p>This removes the ticket for good.</p>
+    <label>Type {ticket.handle} to delete
+      <input class="field" bind:value={handle} disabled={busy} {onkeydown} />
+    </label>
+  {/if}
+  {#if error}<p class="err" role="alert">{error}</p>{/if}
+  <div class="row">
+    <button class="btn ghost" disabled={busy} onclick={() => dlg?.close()}>Cancel</button>
+    <button class="btn {kind === 'give-back' ? 'primary' : 'bad'}" disabled={!ready || busy} onclick={go}>
+      {kind === 'delete' ? 'Delete for good' : TITLES[kind]}
+    </button>
+  </div>
+</dialog>
+
+<style>
+  dialog { width: min(28rem, calc(100vw - 2rem)); overflow-wrap: anywhere; }
+  label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 0.6rem; font-weight: 500; }
+  textarea { resize: none; }
+  p { margin: 0 0 0.6rem; }
+  .err { color: var(--err-t); }
+  .row { display: flex; justify-content: flex-end; gap: 8px; }
+</style>

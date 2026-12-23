@@ -72,6 +72,8 @@ type Reject struct {
 	Why         string `json:"why"`
 	Kind        string `json:"kind"`
 	DuplicateOf string `json:"duplicate_of"`
+	// From is MoveInput's.
+	From string `json:"from"`
 }
 
 // MoveInput is a lane change: 'jaira move' with the flags a person's move
@@ -92,6 +94,17 @@ type MoveInput struct {
 	// elsewhere by the time of the write is refused and nothing is written;
 	// Force does not override it. Empty is not checked.
 	From string `json:"from"`
+	// Answers is Note's: the question the note answers, see NoteInput.
+	Answers string `json:"answers"`
+}
+
+// NoteInput is a progress note. From is MoveInput's. Answers is the question the
+// page showed: the write that carries the note empties it, while it still reads
+// so.
+type NoteInput struct {
+	Text    string `json:"text"`
+	From    string `json:"from"`
+	Answers string `json:"answers"`
 }
 
 // MoveRefusal is a move the board refused, as data a page can show: why, whether
@@ -240,7 +253,7 @@ func pushError(queued string, push error) string {
 type Writer interface {
 	CreateTicket(in TicketInput) (id string, wrote Written, err error)
 	PatchTicket(id string, p TicketPatch) (Written, error)
-	AddNote(id, text string) error
+	AddNote(id string, n NoteInput) error
 	SetItem(id string, n int, e ItemEdit) (Written, error)
 	AddItems(id string, a ItemsAdd) error
 	SetTags(id string, add, remove []string) error
@@ -264,7 +277,7 @@ type Writer interface {
 	// read. A key that names none of ids is ErrInvalid and nothing moves.
 	MoveMany(ids []string, in MoveInput, from map[string]string) ([]MoveResult, error)
 	// Delete removes the file for good; confirm must be the ticket's handle.
-	Delete(id, confirm string) error
+	Delete(id, confirm, from string) error
 }
 
 // maxWrite bounds a request body: a ticket body is prose, and a megabyte is
@@ -327,13 +340,11 @@ func (h *Hub) writeRoutes(mux *http.ServeMux) {
 		return id, MoveNotes{Wrote: wrote}, err
 	}))
 	mux.HandleFunc("POST "+t+"/{id}/notes", h.writes(func(hd *Handle, w http.ResponseWriter, r *http.Request, id string) (string, error) {
-		var b struct {
-			Text string `json:"text"`
-		}
+		var b NoteInput
 		if err := need(w, r, &b, `{"text": "<the note>"}`); err != nil {
 			return "", err
 		}
-		return id, hd.Writer.AddNote(id, b.Text)
+		return id, hd.Writer.AddNote(id, b)
 	}))
 	mux.HandleFunc("POST "+t+"/{id}/dod", h.writes(func(hd *Handle, w http.ResponseWriter, r *http.Request, id string) (string, error) {
 		var a ItemsAdd
@@ -408,12 +419,13 @@ func (h *Hub) writeRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("DELETE "+t+"/{id}", h.writes(func(hd *Handle, w http.ResponseWriter, r *http.Request, id string) (string, error) {
 		var b struct {
 			Confirm string `json:"confirm"`
+			From    string `json:"from"`
 		}
 		if err := need(w, r, &b, `{"confirm": "<the ticket's handle>"}`); err != nil {
 			return "", err
 		}
 		// No id back: there is no ticket left to answer with.
-		return "", hd.Writer.Delete(id, b.Confirm)
+		return "", hd.Writer.Delete(id, b.Confirm, b.From)
 	}))
 }
 

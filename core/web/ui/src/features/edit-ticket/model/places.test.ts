@@ -1,8 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readOnly, takes, whereOf, type Action } from './places.ts';
+import { asks, readOnly, signsOff, takes, whereOf, type Action } from './places.ts';
+import table from './places.json' with { type: 'json' };
 
-const on = { 'on-ref-only': false, filed_away: '', 'behind-ref': false, handle: 'ABC123', status: 'todo', panel: { unknown_lane: false } };
+const on = { 'on-ref-only': false, filed_away: '', 'behind-ref': false, handle: 'ABC123', status: 'todo', panel: { unknown_lane: false, lanes: [{ id: 'todo', kind: 'work' }, { id: 'done', kind: 'terminal' }, { id: 'blocked', kind: 'parking' }] } };
 const places = {
   board: on,
   ref: { ...on, 'on-ref-only': true },
@@ -30,4 +31,23 @@ test('each place says so and offers only what the API takes there', () => {
   }
   assert.match(readOnly(places.ref), /jaira pull ABC123/);
   assert.match(readOnly(places.behind), /jaira pull ABC123/);
+});
+
+test('Accept, Give back and the answer field stand only where a move is taken', () => {
+  assert.deepEqual(Object.keys(places), Object.keys(table));
+  for (const [where, t] of Object.entries(places)) {
+    const movable = (table as Record<string, string[]>)[where].includes('move');
+    const signoff = { ...t, question: 'q', panel: { ...t.panel, accept_to: 'done', waiting: 'sign-off' } };
+    const asked = { ...signoff, panel: { ...signoff.panel, waiting: 'answer' } };
+    assert.equal(signsOff(signoff), movable, `${where}: sign-off`);
+    assert.equal(asks(asked), movable, `${where}: answer`);
+    assert.equal(asks(signoff), false, `${where}: a sign-off asks no answer`);
+    assert.equal(asks({ ...asked, question: ' ' }), false, `${where}: no question`);
+  }
+});
+
+test('a question left on a finished or parked ticket is not open', () => {
+  const asked = { ...on, question: 'q', panel: { ...on.panel, accept_to: '', waiting: '' } };
+  assert.equal(asks(asked), true);
+  for (const status of ['done', 'blocked']) assert.equal(asks({ ...asked, status }), false, status);
 });

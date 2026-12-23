@@ -8,10 +8,13 @@ export interface KeyLike {
 
 const EDITABLE = 'input, textarea, select, dialog, [role="dialog"], [contenteditable]';
 
-export const closesPanel = (e: KeyLike) =>
-  e.key === 'Escape' &&
-  !e.defaultPrevented &&
-  !e.target?.closest?.(EDITABLE);
+// A modal dialog owns every key. The target alone does not say one is open: a
+// box disabled while it writes drops the focus to the page.
+const modal = () => !!globalThis.document?.querySelector('dialog:modal');
+// The key belongs to a field or a dialog, not to the page.
+const owned = (e: KeyLike) => !!e.target?.closest?.(EDITABLE) || modal();
+
+export const closesPanel = (e: KeyLike) => e.key === 'Escape' && !e.defaultPrevented && !owned(e);
 
 // The board's own keys, the terminal board's: z widens the empty lanes, c
 // turns the band round a worked card off, b goes to the next board, m moves a
@@ -25,7 +28,7 @@ export interface BoardKeyLike extends KeyLike {
 // A key a page leaves alone: one with a modifier, one already handled, one
 // typed into an input or a dialog.
 export const keyTaken = (e: BoardKeyLike) =>
-  e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || !!e.target?.closest?.(EDITABLE);
+  e.ctrlKey || e.metaKey || e.altKey || e.defaultPrevented || owned(e);
 
 // Every key the page knows, once: the handlers look them up here and the ?
 // overlay lists them. `board` is the board page without an open ticket (with
@@ -74,6 +77,9 @@ export const KEYS = [
   { scope: 'panel', key: 'k', name: 'k', text: 'previous ticket of the lane' },
   { scope: 'panel', key: 'b', name: 'b', text: 'first blocker' },
   { scope: 'panel', key: 'l', name: 'l', text: 'links' },
+  { scope: 'panel', key: 'a', name: 'accept', text: 'accept the sign-off' },
+  { scope: 'panel', key: 'R', name: 'reject', text: 'reject the ticket' },
+  { scope: 'panel', key: 'X', name: 'delete', text: 'delete the ticket' },
 ] as const satisfies readonly KeyRow[];
 
 type Name<S extends Scope> = Extract<(typeof KEYS)[number], { scope: S }>['name'];
@@ -96,7 +102,7 @@ export const globalKey = (e: BoardKeyLike) => (keyTaken(e) ? null : named('globa
 // field (the filter box), but never over a dialog.
 export const searchKey = (e: BoardKeyLike) =>
   (e.ctrlKey || e.metaKey) && !e.altKey && !(e as { shiftKey?: boolean }).shiftKey && !e.defaultPrevented &&
-  e.key.toLowerCase() === 'k' && !e.target?.closest?.('dialog, [role="dialog"]');
+  e.key.toLowerCase() === 'k' && !e.target?.closest?.('dialog, [role="dialog"]') && !modal();
 
 // Enter on a focused button or link presses it, and an arrow in a list scrolls
 // it: a page's own key for either must leave the key to the control.
@@ -108,8 +114,11 @@ export const controlOwns = (e: KeyLike) =>
 // them.
 export type PanelKey = Name<'panel'>;
 
-export function panelKey(e: KeyLike & { ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean }): PanelKey | null {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return null;
-  if (e.target?.closest?.(EDITABLE)) return null;
-  return named('panel', e.key);
+// The keys that decide about a ticket: never from a held key.
+const DECIDES: readonly string[] = ['accept', 'reject', 'delete'];
+
+export function panelKey(e: BoardKeyLike & { repeat?: boolean }): PanelKey | null {
+  if (keyTaken(e)) return null;
+  const name = named('panel', e.key);
+  return name && DECIDES.includes(name) && e.repeat ? null : name;
 }

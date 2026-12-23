@@ -5,21 +5,17 @@
   } from '@/entities/board';
   import { setLanes } from '@/entities/lane';
   import { Board } from '@/widgets/board';
-  import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled, movedText } from '@/features/move-ticket';
+  import { canDrag, draggable, endDrag, lanesOf, move, overlay, prune } from '@/features/move-ticket';
   import { FilterChips } from '@/features/filter-board';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
-  import { handleOf } from '@/entities/ticket';
-  import { say } from '@/shared/lib/toast.svelte';
   import Hollow from '@/shared/ui/Hollow.svelte';
 
   // The lanes of the selected board with their cards. The last board stays on
   // screen when a refresh fails or the live stream drops; the notice above
   // says so, and the store refetches by itself when the stream is back.
-  let { data, repo, hold, refresh, show, filter = '', onquery, onclear, notice = '', ticket = '', onopen, onboard, onaction, onfile, onnew }: {
+  let { data, repo, show, filter = '', onquery, onclear, notice = '', ticket = '', onopen, onboard, onaction, onfile, onnew }: {
     data: BoardData;
     repo: string;
-    hold: (on: boolean) => void;
-    refresh: () => void;
     // What the needs-me toggle and the just created ticket let through.
     show: Shown;
     filter?: string;
@@ -40,15 +36,6 @@
   // The cards as the page shows them: moved ones already in their new lane.
   const shown = $derived(overlay(data, move.pending));
 
-  $effect.pre(() => {
-    const next = { repo, board: data.board, hold, refresh };
-    untrack(() => scope(next));
-  });
-  // Each new board answer settles the overlay.
-  $effect(() => {
-    const d = data;
-    untrack(() => (move.pending = settled(move.pending, d)));
-  });
   const cols = $derived(columns(shown, boardView.widen, show));
   const count = $derived(cols.reduce((n, c) => n + c.cards.length, 0));
   const none = $derived(!!(filter || show.needsMe) && count === 0);
@@ -77,13 +64,6 @@
       : ticket ? prune([ticket], draggable(shown, move.pending)) : prune([cursor.id], visible());
     if (ids.length) move.picking = lanesOf(shown.tickets, ids);
   }
-
-  // What the picker would move, so m never moves a card out of sight.
-  const movingName = (ids: string[]) => {
-    if (ids.length > 1) return `${ids.length} cards`;
-    const t = Object.values(shown.tickets).flat().find((t) => t.id === ids[0]);
-    return t ? `${t.handle} ${t.title}` : '';
-  };
 
   function key(e: KeyboardEvent) {
     // Esc, after the dialog and the panel: the selection, then the filter.
@@ -143,28 +123,6 @@
     Nothing on this board fits every filter. Search looks through all repositories.
   </Hollow>
 {/snippet}
-{#if move.picking}
-  <LanePicker
-    what={movingName(Object.keys(move.picking))}
-    lanes={data.lanes}
-    current={Object.values(move.picking)[0]}
-    here={new Set(Object.values(move.picking)).size === 1 ? Object.values(move.picking)[0] : ''}
-    onpick={(to) => {
-      const from = move.picking ?? {};
-      move.picking = null;
-      // Picking the lane the cards are in moves nothing, and says so.
-      const ids = Object.keys(from);
-      if (ids.length && Object.values(from).every((l) => l === to)) {
-        const lane = data.lanes.find((l) => l.id === to)?.name ?? to;
-        say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf));
-      } else void moveTo(shown, from, to);
-    }}
-    onclose={() => (move.picking = null)}
-  />
-{/if}
-{#if move.dialogs[0]}
-  {#key move.dialogs[0]}<MoveDialog d={move.dialogs[0]} />{/key}
-{/if}
 </div>
 
 <style>

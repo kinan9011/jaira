@@ -1,5 +1,5 @@
 <script lang="ts">
-  // A text that only adds (a note, an item, a reason): kept until the server
+  // A text that only adds (a note, an item): kept until the server
   // took it, sent by the button or Ctrl+Enter.
   import { keyOf } from '../model/drafts';
   import { draftOf, drafts } from '../model/store.svelte';

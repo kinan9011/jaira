@@ -70,6 +70,8 @@ func (w *webSource) panel(t *ticket.Ticket, set *lane.Set, ix *link.Index) map[s
 	// live: held by a claim that has not run out, whoever holds it.
 	_, live := session.ClaimActive(t, "")
 	return map[string]any{
+		// The ticket's own board's, for Give back and Answer.
+		"lanes":        webLanes(set),
 		"accept_to":    acceptTo,
 		"terminal":     terminal,
 		"unknown_lane": !known && t.Status != "",
