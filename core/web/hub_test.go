@@ -315,7 +315,6 @@ func TestHubListsABreakAndARepairWhileTheRescanIsBusyElsewhere(t *testing.T) {
 
 	// The watcher sees the files go.
 	gone.set("a", 0, errors.New("the board is not readable"))
-	touch(t, f.root("gone"))
 	listed(true)
 	// Nothing watches a board that was away: reading the list looks again.
 	gone.set("b", 1, nil)
@@ -332,12 +331,23 @@ func touch(t *testing.T, dir string) {
 
 // events are the kinds published to c so far that concern key or the list.
 func events(c *client, key string) (change, repos bool) {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	_, change = c.pending[pendingKey{"change", key}]
-	_, repos = c.pending[pendingKey{"repos", ""}]
-	clear(c.pending)
+	for _, ev := range c.take() {
+		change = change || ev.Kind == "change" && ev.Repo == key
+		repos = repos || ev.Kind == "repos"
+	}
 	return change, repos
+}
+
+// brokenRepo is a hub without a watcher whose one repository was opened and is
+// now listed with an error.
+func brokenRepo(t *testing.T) (*fixture, *fakeBoard) {
+	f := newFixture(t, "gone")
+	f.hub.NoWatch = true
+	f.hub.Reconcile()
+	gone := f.boards[f.root("gone")]
+	gone.set("a", 0, errors.New("the board is not readable"))
+	f.hub.Reconcile()
+	return f, gone
 }
 
 // A break shorter than the second look is not listed, and the board that is
@@ -362,12 +372,7 @@ func TestHubDoesNotListAShortBreak(t *testing.T) {
 }
 
 func TestHubReadingTheListSaysAChangeItSaw(t *testing.T) {
-	f := newFixture(t, "gone")
-	f.hub.NoWatch = true
-	f.hub.Reconcile()
-	gone := f.boards[f.root("gone")]
-	gone.set("a", 0, errors.New("the board is not readable"))
-	f.hub.Reconcile()
+	f, gone := brokenRepo(t)
 	c := f.hub.broker.subscribe()
 
 	gone.set("b", 1, nil) // back, with other content
@@ -378,12 +383,7 @@ func TestHubReadingTheListSaysAChangeItSaw(t *testing.T) {
 }
 
 func TestHubListAnswersAlthoughTheScanOfABrokenRepoHangs(t *testing.T) {
-	f := newFixture(t, "gone")
-	f.hub.NoWatch = true
-	f.hub.Reconcile()
-	gone := f.boards[f.root("gone")]
-	gone.set("a", 0, errors.New("the board is not readable"))
-	f.hub.Reconcile()
+	f, gone := brokenRepo(t)
 
 	hold := make(chan struct{})
 	gone.mu.Lock()
@@ -407,12 +407,7 @@ func TestHubListAnswersAlthoughTheScanOfABrokenRepoHangs(t *testing.T) {
 // A scan still running on a handle that was replaced meanwhile says nothing
 // about the new one.
 func TestHubDropsTheAnswerForAReplacedHandle(t *testing.T) {
-	f := newFixture(t, "gone")
-	f.hub.NoWatch = true
-	f.hub.Reconcile()
-	gone := f.boards[f.root("gone")]
-	gone.set("a", 0, errors.New("the board is not readable"))
-	f.hub.Reconcile()
+	f, gone := brokenRepo(t)
 
 	hold := make(chan struct{})
 	gone.mu.Lock()
