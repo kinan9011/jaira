@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:18:58Z
+updated-at: 2026-12-23T11:19:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -94,7 +94,7 @@ review-check: |-
   proof: existing e2e tests unchanged and passing; ring, filter highlight, File away, logbook cards kept in BoardCard.svelte/Board.svelte
 - [x] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
   proof: core/web/ui/e2e/move.e2e.ts 'File away stays on the thin last lane when Needs me hides all its cards'
-- [x] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane or open question) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
+- [x] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane; an open question in another lane shows only in Needs me and under h until VEA1MT is done) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
   proof: entities/board/model/columns.ts ticketState; card.test.ts 'one state by one rule...'
 - [x] Odd content does not break a card or the map: no title, goal, assignee, tags, milestone or checklist; a 300-character word; a name that starts with an emoji; 0, 12 and 60 checklist items, superseded ones counted as settled; markup shown as text; 0 and 200 tickets in a lane; 14 lanes with the ticket panel open, +n never cut off
   proof: card.test.ts 'two tags and one milestone...', 'odd text...', 'one tick per item...'; browser check: 14 lanes with panel open clipped [] for +197, 200 cards, ticket with no title/goal, 300-char word, emoji name, 60 ticks, markup as text
