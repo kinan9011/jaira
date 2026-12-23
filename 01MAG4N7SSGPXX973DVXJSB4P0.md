@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:08Z
+updated-at: 2026-12-23T03:53:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
@@ -77,7 +77,7 @@ claimed-at: 2026-12-23T02:43:07Z
 - [x] widgets/board/ui/Board.svelte: File away in the header of the first terminal lane while it holds a ticket this clone can file. Header.svelte: the 'N to file' chip stays from ten tickets on, but opens the same question instead of naming the terminal command
 - [x] e2e in e2e/move.e2e.ts: cancel files nothing; confirm files all but one with an open after-done step and names it; the link opens the logbook; Restore puts the ticket back; empty logbook; the chip opens the question and no 'jaira logbook --all' is on the page; a reason holding HTML is drawn as text
 - [x] Look at it with playwright against a throwaway board, light and dark, 1440 and 390px, beside board.css; keyboard and focus in the dialog
-- [ ] Spec: Header, Board, sidebar links and a new Logbook view paragraph; user lines in core/release/notes/JSB4P0.md; rebuild core/web/ui/dist, then the binary; npm test, npm run e2e in Chromium and Firefox, go test ./...; commit 2; push
+- [x] Spec: Header, Board, sidebar links and a new Logbook view paragraph; user lines in core/release/notes/JSB4P0.md; rebuild core/web/ui/dist, then the binary; npm test, npm run e2e in Chromium and Firefox, go test ./...; commit 2; push
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. File away: there is no Undo and Restore works one ticket at a time, so the button asks first. Features the design leaves out stay, in the new look: nothing that works today is lost.
