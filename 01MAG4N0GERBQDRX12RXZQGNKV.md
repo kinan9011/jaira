@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T11:22:05Z
+updated-at: 2026-12-23T11:22:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-2362550
 claimed-at: 2026-12-23T11:21:39Z
@@ -118,3 +118,4 @@ Let stand: hits grouped by repository and nothing preselected (plan 1); toast ti
 - **2026-12-23 10:59 · Kinan** — critique round 1: all four fixed, uncommitted until full e2e is through. Toasts are now a list: say() replaces only the self-ending one, staying ones remain (pure added() in shared/lib/toast.ts; toasts.newest feeds the live region, so closing a toast does not re-read an older one). movedText reused, keyOf(scope,name), FileAwayDialog if turned around. npm test 340 pass, build ok. e2e/go queued on the shared locks.
 - **2026-12-23 11:17 · Kinan** — decision (teamlead 2026-12-23): XE0N4S is merged into feat/web-board (6e861538). Merge it into feat/zqgnkv before in-progress ends, so critique reads the real code. Expected source conflicts: core/web/ui/e2e/move.e2e.ts, widgets/board/ui/Board.svelte, the web board design spec. Keep both sides; rebuild dist, never merge it by hand. XE0N4S brought one shared state rule (ticketState in entities/board/model/columns.ts) and new card parts: reuse them in search results and the move dialog where they show a ticket. 6NACPE and S95K9J must also be in before signoff; look at feat/web-board again right before the final full test round. If they are not there then, finish the lanes up to testing and let the dispatcher ask the teamlead before the full round. Temporary files go in a subfolder zqgnkv of the shared scratchpad.
 - **2026-12-23 11:20 · Kinan** — merged origin/feat/web-board (6e861538). laneIcon now takes the lane (agent/manual icons from XE0N4S) and is shared by board and picker. ticketState/stateBadge reused for 'Recently touched' rows only: server search hits carry no card facts, and the move dialog shows names plus refusal reasons, no state of its own. After the merge: npm test 345, build, 20 targeted e2e on Chromium. Not run after the merge: full e2e, Firefox, go test. DoD 11 waits for 6NACPE.
+- **2026-12-23 11:22 · Kinan** — critique round 2, on 0cc2ba7e: read only the four round 1 findings, the fix d062eea3 and what the merge 0cc2ba7e adapted; no code run. All four are answered: toast list keeps staying messages (unit test and e2e), movedText reused in BoardPage, one keyOf(scope, name), FileAwayDialog condition turned around. The merge puts laneIcon in one place for board and picker and reuses ticketState/stateBadge for Recently touched. No new finding. Still open, known: DoD 11 (Answer/Give back wait for 6NACPE), DoD 9 (full e2e, Firefox and go test after the merges).
