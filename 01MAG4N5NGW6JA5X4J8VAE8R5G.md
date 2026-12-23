@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:36:37Z
+updated-at: 2026-12-23T05:41:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-295194
 claimed-at: 2026-12-23T04:43:55Z
@@ -38,8 +38,8 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: "round 3, only 1a688d9f: the new scrollbar e2e no longer reads the roadmap again in each loop pass to turn names into ids, the server takes names (as branched() does); app code unchanged. Looked at and left: openSheet (one place for three ways of opening), the restored .frame max-height with .graph stretched (both needed), .arrow and .head in RoadmapGraph.svelte share a CSS line (not worth a new dist). Pre-existing dead code left: RoadmapPage.svelte imports 'same' and never uses it."
-hunt-verdict: "pass: bughunt done at 3d65362b, 2 change (no blocker: side sheet below the fold on phone, horizontal scrollbar at the bottom of a tall wide roadmap), 1 pre-existing (picked box can hide behind the sheet), notes left for the person"
-test-verdict: "pass: at 3d65362b go test -race -count=1 ./... RC=0, go vet ok, npm test 321/321, build leaves dist unchanged, e2e 156/156 Chromium and Firefox; DoD 1-6 and 8-13 verified; exercised on a scratch board (branch, join, skipping join, 2 swimlanes, unplaced, arrow keys, light/dark 1440/390); read-only milestones dir gives HTTP 500, message shown, file unchanged; page colour write and CLI goal write in parallel both landed; DoD 7 (seen by a person) left open for the person"
+hunt-verdict: "pass: bughunt done at 64fe273c, 1 change (edge, not a blocker: keyboard selection can leave a box partly cut off; noted), 0 pre-existing"
+test-verdict: "pass: at 64fe273c npm test 321/321, rebuilt dist identical, go vet and go test -race -count=1 ./... RC 0, e2e 158/158 Chromium and Firefox; DoD 1-6 and 8-13 checked in tree; scratch board: branch, join and skipping join drawn, goal/meter/sheet correct at 1440 and 390 light and dark; read-only milestones folder gives 500 shown on page with files unchanged; 5 rounds of 3 parallel writes all landed; DoD 7 (seen by a person) left for the person"
 review-verdict: "accept: every definition-of-done item an agent can check is met, no blocker; two small layout edges go back once as fix-now"
 review-round: 2
 review-verdict-gaps: |-
