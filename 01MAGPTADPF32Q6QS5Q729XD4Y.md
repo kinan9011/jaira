@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T16:01:51Z
+updated-at: 2026-12-23T16:01:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -69,3 +69,4 @@ Callers of LoggedSince, all of them: internal/cli/web_board.go:170 (web board) a
 Its fourth case, twice-in-tickets (two files of one id in .jaira/tickets/), blanks the page as well. Other source (Store.List, not the logbook), so it is a follow-up ticket and will still fail after this fix.
 Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a hand copy as a second hit. LoggedPerDay (the launcher's activity count) counts files, so a ticket filed twice counts twice there; no page breaks on it.
 - **2026-12-23 15:50 · Kinan** — correction to the decision note: Restore does not pick a file here. It refuses a ticket that lies in two logbook folders and names both ('is in more than one logbook folder', RestoreFrom in core/ticket/store.go), and that stays so. The reason for the choice is unchanged: panel and Logbook page read the FiledAwayIDs file.
+- **2026-12-23 16:01 · Kinan** — in-progress: browser.mts prints cards:0 for the logbook cases because it counts li[data-card=<id>]; a filed card is keyed log:<id>. Its 'filed' list is the count (one entry each). Decode refuses a file without id, so the dedupe map in LoggedSince has no empty key. core/web/ui/dist untouched: no UI source changed.
