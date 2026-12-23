@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:28:53.001Z
+updated-at: 2026-12-23T09:31:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -44,6 +44,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
 - [ ] No message offers Undo; filing and archiving offer Restore (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [ ] Search never runs a row the person did not see selected: while the tickets are still being asked for nothing is preselected and Enter does nothing; a row chosen with the arrows stays chosen when the answer lands (unit test and e2e with a held answer)
 
 ## Options
 
