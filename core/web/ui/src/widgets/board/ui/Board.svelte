@@ -5,17 +5,21 @@
   import { laneColour } from '@/entities/lane';
   import { BoardCard, cardFlags, milestoneColours, tagColours } from '@/entities/ticket';
   import { beginDrag, canDrag, carriesMove, dragged, endDrag, lanesOf, move, moveTo, range, startMoveDrag, toggle } from '@/features/move-ticket';
+  import { counted } from '@/features/file-away';
   import Icon, { type IconName } from '@/shared/ui/Icon.svelte';
 
-  let { data, repo, cols, band, selected = '', onopen }: {
+  let { data, repo, cols, band, selected = '', onopen, onfile }: {
     data: BoardData;
     repo: string;
     cols: ReturnType<typeof columns>;
     band: boolean;
     selected?: string;
     onopen: (id: string) => void;
+    onfile: () => void;
   } = $props();
 
+  // File away stands on the last lane while it holds a ticket to file.
+  const toFile = $derived(counted(data, false));
   const unsent = $derived(new Set(data.unsent ?? []));
   const KIND: Record<string, IconName> = { work: 'work', human: 'user', terminal: 'check', parking: 'pause' };
 
@@ -83,6 +87,9 @@
           <h2>{c.title}</h2>
           <span class="n">{c.count}</span>
           {#if c.lane.unknown}<span class="ro" title="No lane file installed for this lane">read-only</span>{/if}
+          {#if c.lane.id === toFile.lane && toFile.ids.length}
+            <button class="btn ghost sm file" onclick={onfile} title="Move finished tickets to the logbook">File away</button>
+          {/if}
         </header>
         <ul class="cards">
           {#each c.cards as card (card.key)}
@@ -124,6 +131,7 @@
   .kind { display: grid; color: var(--lane); }
   h2 { margin: 0; font-size: 0.9rem; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .n { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.85rem; }
+  .file { margin-left: auto; margin-block: -4px; }
   .ro { margin-left: auto; color: var(--waiting); font-size: 0.75rem; }
   .cards { list-style: none; margin: 0; padding: 0 0.55rem 0.6rem; overflow-y: auto; flex: 1; display: flex; flex-direction: column; gap: 0.45rem; }
   /* Two stacked cards are told apart by shade, in place of a frame. */

@@ -4,7 +4,7 @@
 
   let {
     title, open, q, scope, needsMe, error, onmenu, extra, warnings = [], toFile = 0, search = true,
-    onquery, onneeds, onnew, onpick, onsearch,
+    onquery, onneeds, onnew, onpick, onsearch, onfile,
   }: {
     title: string;
     open: number | null;
@@ -16,6 +16,7 @@
     onnew: () => void;
     onpick: (which: 'people' | 'milestone' | 'tags') => void;
     onsearch: () => void;
+    onfile: () => void; // the File away question
     error?: string;
     onmenu: () => void;
     extra?: Snippet; // the update pill and the bell
@@ -66,10 +67,7 @@
     </details>
   {/if}
   {#if toFile > 0}
-    <details class="note">
-      <summary title="Finished tickets waiting in the terminal lane"><Icon name="file" size={14} />{toFile} to file</summary>
-      <p class="pop">Run <code>jaira logbook --all</code> to file them.</p>
-    </details>
+    <button class="chip-file" onclick={onfile} title="File away the finished tickets"><Icon name="file" size={14} />{toFile} to file</button>
   {/if}
   {#if error}<span class="error" title={error}>{error}</span>{/if}
   <span class="grow"></span>
@@ -103,7 +101,7 @@
   .error { color: var(--error); font-size: 0.85rem; max-width: 30ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .grow { flex: 1; }
   .note { position: relative; }
-  .note summary {
+  .note summary, .chip-file {
     display: flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.55rem; cursor: pointer; list-style: none;
     border: 1px solid var(--line); border-radius: 999px; font-size: 0.8rem; color: var(--muted); background: var(--panel);
   }
@@ -116,7 +114,6 @@
   }
   .pop li + li { margin-top: 0.35rem; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  code { font-family: var(--mono); }
   .menu { display: none; border: 0; background: none; padding: 0.3rem; border-radius: var(--radius-sm); }
   .search {
     display: flex; align-items: center; gap: 0.4rem; padding: 0.3rem 0.65rem; color: var(--muted);

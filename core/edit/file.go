@@ -9,6 +9,7 @@ import (
 
 	"github.com/BeMuCa/jaira/core/gitref"
 	"github.com/BeMuCa/jaira/core/gitrepo"
+	"github.com/BeMuCa/jaira/core/lane"
 	"github.com/BeMuCa/jaira/core/milestone"
 	"github.com/BeMuCa/jaira/core/refsync"
 	"github.com/BeMuCa/jaira/core/ticket"
@@ -90,6 +91,37 @@ func Logbook(s *ticket.Store, id, folder string) (*LogbookResult, error) {
 		return nil, err
 	}
 	return &LogbookResult{Ticket: t, Dst: dst, Commits: merged}, nil
+}
+
+// LaneFiled is what LogbookLane did. Kept are the tickets still owing an
+// after-done step, Left the ones it could not file, nil when there are none.
+type LaneFiled struct {
+	Lane  string
+	Filed []ticket.Trimmed
+	Kept  []string
+	Left  *ticket.PartialError
+}
+
+// LogbookLane files the terminal lane of lanes into folder, commits stamped:
+// 'jaira logbook --all' and the web board's File away. only narrows it to the
+// tickets it takes; nil takes the whole lane.
+func LogbookLane(s *ticket.Store, lanes *lane.Set, folder string, only func(*ticket.Ticket) bool) (*LaneFiled, error) {
+	terminal := lanes.Terminal()
+	if terminal == nil {
+		return nil, refuse(Invalid, "not_terminal", "this board has no terminal lane, so nothing can be finished into the logbook")
+	}
+	derive := DeriveCommits(s)
+	filed, kept, err := s.FileLane(terminal.ID, folder, func(t *ticket.Ticket) error {
+		_, err := s.StampCommits(t, derive)
+		return err
+	}, only)
+	res := &LaneFiled{Lane: terminal.ID, Filed: filed, Kept: kept}
+	// One unreadable file must not hold the rest of the cut hostage: the
+	// readable tickets still leave, and the problem is reported beside them.
+	if err != nil && !errors.As(err, &res.Left) {
+		return nil, err
+	}
+	return res, nil
 }
 
 // Referencing lists the tickets that point at id, as "HANDLE (field)".
