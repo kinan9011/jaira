@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:55:23Z
+updated-at: 2026-12-23T03:55:26.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
@@ -37,6 +37,10 @@ review-summary: |-
   2. core/web/ui/src/pages/logbook/model/list.ts how() runs .replace(/,(?=$|:)/, '') over the line with the person's reason in it: why "too big, slow," loses its last comma, "same as foo,: bar" loses one too. Build the head without a stray comma (add the comma after "won't fix" only when there is a name) and drop the regex.
   3. core/web/ui/src/features/file-away/model/count.ts writes the shown/hidden rule of entities/board/model/columns.ts a second time, in a shorter form that holds only for a terminal lane. Take the rule out of columns() as one exported function (lane, ticket, show) and use it in both places.
   4. core/web/ui/src/app/App.svelte has the same onfile lambda twice (Header and BoardPage). Make it one function, as newEpic is, and pass that.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
