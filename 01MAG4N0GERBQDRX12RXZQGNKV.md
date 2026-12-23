@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:36:01Z
+updated-at: 2026-12-23T10:36:03.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1414759
 claimed-at: 2026-12-23T10:35:57Z
@@ -37,6 +37,10 @@ review-summary: |-
   2. core/web/ui/src/pages/board/ui/BoardPage.svelte (onpick) builds "X is already in LANE / n tickets are already in LANE" by hand; movedText in features/move-ticket/model/moves.ts already builds exactly that text. Instead: export movedText from the move-ticket index and call say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf)).
   3. core/web/ui/src/app/App.svelte adds keyFor(name) 30 lines below keyOf(name), the same lookup in KEYS. keyFor also searches two scopes, and the name "board" now exists in both (B = go to board, b = next board): it is right only because the global rows stand first in the table, which the 6NACPE merge edits. Instead: one keyOf(scope, name), used by PICKERS and commands().
   4. core/web/ui/src/features/file-away/ui/FileAwayDialog.svelte file(): the "busy = false" before dlg?.close() does nothing; the close event comes as a later task, after finally has set it. Instead: delete that line and turn the if around: if (kept, push failure, not queued or nothing filed) done = answer; else dlg?.close().
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
