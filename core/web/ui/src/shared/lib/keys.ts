@@ -115,9 +115,8 @@ export type PanelKey = Name<'panel'>;
 // The keys that decide about a ticket: never from a held key.
 const DECIDES: readonly string[] = ['accept', 'reject', 'delete'];
 
-export function panelKey(e: KeyLike & { ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; repeat?: boolean }): PanelKey | null {
-  if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return null;
-  if (owned(e)) return null;
+export function panelKey(e: BoardKeyLike & { repeat?: boolean }): PanelKey | null {
+  if (keyTaken(e)) return null;
   const name = named('panel', e.key);
   return name && DECIDES.includes(name) && e.repeat ? null : name;
 }

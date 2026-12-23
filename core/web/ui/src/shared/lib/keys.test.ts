@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { boardKey, closesPanel, globalKey, panelKey, searchKey } from './keys.ts';
 
 const inside = (sel: string) => ({ closest: (s: string) => (s.includes(sel) ? {} : null) });
-const key = (over: object = {}) => ({ key: 'Escape', defaultPrevented: false, target: inside('none'), ...over });
+const key = (over: object = {}) => ({
+  key: 'Escape', defaultPrevented: false, ctrlKey: false, metaKey: false, altKey: false, target: inside('none'), ...over,
+});
 
 test('plain Escape closes', () => assert.equal(closesPanel(key()), true));
 test('other keys do not', () => assert.equal(closesPanel(key({ key: 'Enter' })), false));
@@ -24,9 +26,7 @@ test('panel keys stay out of fields, modifiers and handled keys', () => {
   assert.equal(panelKey(key({ key: 'y', defaultPrevented: true })), null);
 });
 
-const press = (k: string, over: object = {}) => ({
-  key: k, defaultPrevented: false, ctrlKey: false, metaKey: false, altKey: false, target: inside('none'), ...over,
-});
+const press = (k: string, over: object = {}) => key({ key: k, ...over });
 
 test('z, c and b are the board keys', () => {
   assert.deepEqual(['z', 'c', 'b', 'x', 'Z'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', null, null]);
