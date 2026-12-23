@@ -548,17 +548,6 @@ func unqueued(t *testing.T, s side, id, val string) {
 	has(t, "the file", fileOf(t, s, id), "question: "+val)
 }
 
-func putFile(t *testing.T, s side, id, content string) {
-	t.Helper()
-	paths, _ := filepath.Glob(filepath.Join(s.store.TicketsDir(), id+"*.md"))
-	if len(paths) != 1 {
-		t.Fatalf("files for %s: %v", id, paths)
-	}
-	if err := os.WriteFile(paths[0], []byte(content), 0o644); err != nil {
-		t.Fatal(err)
-	}
-}
-
 // Our own unqueued write moves the file's stamp past a merged or held entry.
 // That is no stranger's file: not to the next write, not to a new process and
 // not to 'jaira pull'.
@@ -591,7 +580,7 @@ func TestAForeignFileStaysRefusedBesideAnUnqueuedWrite(t *testing.T) {
 				"a teammate's newer file": func(t *testing.T, ada, grace side, id, ours string) {
 					time.Sleep(1100 * time.Millisecond) // the stamp has second resolution
 					setField(t, grace, id, "question", "graces")
-					putFile(t, ada, id, fileOf(t, grace, id))
+					put(t, ticketPath(t, ada, id), fileOf(t, grace, id))
 				},
 				"ours over a changed entry": func(t *testing.T, ada, grace side, id, ours string) {
 					e, ok := ada.syncer.Box.Pending(id)
@@ -601,14 +590,13 @@ func TestAForeignFileStaysRefusedBesideAnUnqueuedWrite(t *testing.T) {
 					if err := ada.syncer.Box.Replace(e, []byte(e.Content+"- more\n"), e.Lease, e.By); err != nil {
 						t.Fatal(err)
 					}
-					putFile(t, ada, id, ours)
+					put(t, ticketPath(t, ada, id), ours)
 				},
 			} {
 				t.Run(fmt.Sprintf("%s/remembered=%v/%s", state, remembered, name), func(t *testing.T) {
 					ada, grace, id := entryIn(t, state)
-					var repair func()
 					if remembered {
-						repair = unwritableOutbox(t, ada, "")
+						repair := unwritableOutbox(t, ada, "")
 						unqueued(t, ada, id, "mine")
 						repair()
 					} else {

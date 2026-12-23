@@ -1,7 +1,7 @@
 ---
 id: 01MAF3C67610Z41QVXZ1K5M5X2
 title: "Web board: a write on a held or merged ticket answers 409 when the outbox cannot be written"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,18 +22,19 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T14:44:35Z
-updated-at: 2026-12-23T16:22:15Z
+updated-at: 2026-12-23T16:28:21Z
 updated-by: Kinan
-claimed-by: DZQ75T-2726950
-claimed-at: 2026-12-23T15:48:13Z
+claimed-by: DZQ75T-3814805
+claimed-at: 2026-12-23T16:22:43Z
 outcome-what: "refsync records a write of ours that could not be queued (state dir, unqueued/<id>.json) and detached lets a file with that write's stamp and author through over the same waiting entry; same record when a merge rewrites the file but cannot replace the entry; a merge that ends at the teammate's text settles the entry before it touches the file; web not_queued text corrected; release note added"
 outcome-why: "the first unqueued write moved the file's stamp past a merged or held entry, so the next write was refused with 409 and told the person to run 'jaira pull', which replaced the saved text"
 outcome-resolves: "DoD 1: the second write answers 200 with not_queued for merged and held. DoD 2: the text says the next change queues all of it and can be held although nobody else wrote. DoD 3: foreign files and changed entries are still refused with StaleError. DoD 4: holds after a new web process, after jaira pull, after a failed entry replace and after a failed settle. Checked: concurrency (settle and write under the ticket lock), error paths (failed settle leaves file and entry untouched; a failure after it loses nothing, the ref holds the write), unusual input and permissions as in round 1. Targeted tests only, no full suite, per scope note."
-review-summary: "core/refsync/ticketmerge.go, mergeRefusedTicket: when the merge ends at exactly the teammate's text ('same'), the file is rewritten first and Box.Settle runs after it; if Settle fails, the entry stays, the file holds the ref's bytes and the next write is refused with StaleError again (definition of done 4). Move the Settle of the 'same' case in front of Box.Remember and the file write; no further record is needed."
+review-summary: "none"
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: test helper putFile in core/refsync/ticketmerge_test.go, a second copy of put + ticketPath in ticketstates_test.go; a hoisted variable in the same test. Left: production code unchanged, nothing dead or duplicated found; the two 'if same' blocks in mergeRefusedTicket (settle must come before the file write, the Sent report after it); the Store nil checks (the package does this elsewhere, a Syncer without a Store exists in tests); unwritableOutbox and denyQueue (two test packages, sharing needs a new one); older inline copies of put in ticketmerge_test.go, there before this change."
 ---
 
 # Web board: a write on a held or merged ticket answers 409 when the outbox cannot be written
@@ -102,3 +103,7 @@ EDH4T7: the CLI and the terminal board use the same Syncer, so their second writ
 - Record returns before keepUnqueued when git cannot name the ref (Repo.SHA). CheckFresh asks the same git moments earlier and refuses the write, so only a git failure between the two gets there; the old refusal then stands and nothing is lost.
 - unwritableOutbox and denyQueue do the same in two test packages; sharing them would need a package of its own.
 - **2026-12-23 16:22 · Kinan** — in-progress, round 2: critique finding fixed as described. mergeRefusedTicket settles a 'same' merge before Remember and the file write; new test was red before (StaleError naming pull), green after. Siblings read: the milestone merge already settles before it writes, the epic merge writes no file. If Remember or the file write now fails after the settle, the entry is gone while the report says failed; the ref already holds the write, so nothing is lost. Targeted tests only (refsync, outbox, cli -run Web|Merge|Held|Pull, vet, gofmt); no full suite.
+- **2026-12-23 16:23 · Kinan** — critique, round 2: nothing left. The finding of round 1 is fixed in ab8594f4 as described, with its test.
+- Let stand: Settle succeeds, then Remember fails (only outbox/past unwritable, probed). The entry is gone and the file is behind the ref, so the next write is refused and names 'jaira pull'. This is no case of definition of done 4: the file was not rewritten and no typed text is at stake, the ref already holds all of it. Probed: 'jaira pull' keeps the text, the write after it passes. The other order brings back the finding of round 1.
+- Run: go test ./core/refsync -run 'TestAMerge|Unqueued', green. No full suite, per the scope note.
+- **2026-12-23 16:28 · Kinan** — optimize: only a test helper folded, no behaviour change. go test ./core/refsync ./core/outbox, ./internal/cli -run 'Web|Merge|Held|Pull', vet and gofmt green. No full suite, per the scope note: the testing lane waits until ZQGNKV is in feat/web-board.
