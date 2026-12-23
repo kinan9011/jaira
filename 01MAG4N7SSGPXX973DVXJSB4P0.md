@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:30:03Z
+updated-at: 2026-12-23T04:50:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
@@ -39,6 +39,7 @@ back-by: lane
 back-count: 1
 review-gaps: "Removed: the second full read of every filed ticket on each logbook load (LoadHeader already decodes the rejection); the separate entry builder for a ticket rejected on its ref (logbookEntry takes the place now); a second copy of the yyyy-mm-dd day code (shared/lib/time.ts localDay, used by filter.ts and the logbook); a slice(-6) in place of handleOf; in the File away dialog a once-used text helper, an h2 rule equal to the global one, and the key and close guard for a second question that a modal dialog cannot get. Left: the sort in byDay, though the server already sorts, because it is pinned by a unit test; the logbook page's own .sheet/.set styles (critique let them stand); rejection() in web_source.go still reads the file twice for the epic list and the panel, which was there before; dayLabel beside filedDay in card.ts, which differ (relative day and year against a short badge)."
 hunt-verdict: "fail: bughunt done at bff95599, 6 change findings (1 blocker: a repository under a folder named archive shows every filed ticket as archived with the wrong day, web_logbook.go:46), 0 pre-existing"
+test-verdict: "pass: at bff95599 go vet and full go test -race -count=1 RC=0, npm test RC=0, dist rebuilt with no diff, e2e 156/156 Chromium and Firefox; DoD 1-6 and 8-12 checked in tree and tests, 7 (seen by a person) left open; scratch board: file, list, restore work, 400/404/409 and unwritable logbook leave the ticket in place, two web writers file 20 tickets once, web plus CLI leaves one copy each (noisy kept lines, edge note); third-party notices check not run (no Go on host, no dependency files changed)"
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
