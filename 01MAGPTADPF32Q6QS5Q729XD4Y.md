@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T16:01:28Z
+updated-at: 2026-12-23T16:01:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-23T15:48:00Z
   proof: TestLoggedSinceShowsATicketFiledTwiceOnce/two_folders (core/ticket/logbook_test.go); e2e 'a ticket in two logbook folders is one card on the board' (core/web/ui/e2e/move.e2e.ts)
 - [x] Of two files of one ticket the board shows the one the ticket panel and the Logbook page read (FiledAwayIDs): the later folder's, and a file named for the id before a hand copy, whichever is read first; one table-driven Go test on LoggedSince covers both, the old folder name .jaira/sync/ included, and compares with LoadAnywhere
   proof: TestLoggedSinceShowsATicketFiledTwiceOnce: two_folders, later_folder, hand_copy_*, old_folder_name compare Path with LoadAnywhere
-- [ ] Acceptance rule: showing the older of two copies is better than losing the ticket. A copy inside the logbook window is shown even when the other copy is older than the window, undated or does not parse (Go test)
+- [x] Acceptance rule: showing the older of two copies is better than losing the ticket. A copy inside the logbook window is shown even when the other copy is older than the window, undated or does not parse (Go test)
+  proof: TestLoggedSinceShowsATicketFiledTwiceOnce: other_copy_too_old, other_copy_undated, other_copy_broken
 - [ ] Seen in Chromium on a throwaway repo with the built binary: two folders and a hand copy each load the Board page with one filed card and no page error
 
 ## Options
