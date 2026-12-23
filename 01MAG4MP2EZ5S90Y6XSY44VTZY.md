@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,9 +26,15 @@ tags:
 blocked-by:
   - 01MAFZQTMD13789QP1Z3PKKCQJ
 related: []
-commits: []
+commits:
+  - b4befd4a43b7f548a6a7ecfe7a622f69e994ae81
+  - 3fe636c885a360e96ab407f2df07de6075fa5cfc
+  - d3ee4b475e6398f27135f63ccf66fee93c4942f8
+  - 9f14cf66c035bc765fc8e674618a309e6d3982d2
+  - 2c8641fde5d5d0e29a7f777391979367c8ae7672
+  - 23beed8b787f6afd3aa145f59c60209b96a35d27
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T11:19:06Z
+updated-at: 2026-12-23T11:19:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1379586
 claimed-at: 2026-12-23T02:41:54Z
