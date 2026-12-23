@@ -28,24 +28,19 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:24:16Z
+updated-at: 2026-12-23T02:24:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links that keep the picture's title, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page; after review: title kept, the sidebar tile takes a whole grapheme"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, titles, data:, javascript:, picture in a link, flag and emoji names, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
-review-summary: "The web board gets one new base. app/styles.css now holds the design's colours, radii, shadows and shared controls for light and dark, and an old-names block so pages not redone yet keep working. The Figtree font is part of the binary, with its licence and the token licence in THIRD_PARTY_NOTICES. The sidebar is rebuilt: logo, search button, views, repositories with the boards nested under the open one, version beside Release notes, a narrow rail, and a drawer below 760px (was 700px) that is hidden when closed. The number beside Board uses the same function as the h key and ignores the text filter. Pictures in notes, ticket bodies and epic texts become links after the text was sanitised in a document that loads nothing, so the page asks no other host; data: pictures still show. Local class names that would have caught the new shared styles were renamed."
+review-summary: "none"
 round: 4
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: edge: fix-now: class: attributes of a picture lost when it becomes a link - core/web/ui/src/shared/lib/markdown.ts unfetch() drops the title, so ![x](https://h.invalid/x.png "the title") has no tooltip any more; fix: copy img.title to the link when it is set, and add the case to the e2e picture test
-  note: edge: fix-now: class: first letter made of several code points - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial() cuts a flag or a joined emoji in half; fix: take the first segment of Intl.Segmenter instead of [...name][0], and use such a name in the e2e tile test
-  note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
-  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
-  note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
+review-gaps: none
 test-verdict: "pass: at 2c8641fd (umbrella in, pushed) npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and on Firefox, rebuilt dist equals committed, third-party-notices --check exit 0. Changed classes probed with neighbours on a scratch board in both browsers: picture addresses/alt keep entities, data: stays a picture, no outside request, no page error. Failure path: --check exits 1 on a missing licence file and on a tampered entry. The page change writes nothing, so no two-writer case. DoD 8 (seen by a person) left open for the person"
 hunt-verdict: "pass: bughunt done at 2c8641fd, 3 change (all edges, no blocker: refused picture without alt leaves nothing; picture title lost on link; multi-code-point tile initial), 0 pre-existing; notes for review and the person"
 review-verdict: "accept: no blocker; at 2c8641fd npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, rebuilt dist equals the committed one; two small edges go back once as fix-now"
