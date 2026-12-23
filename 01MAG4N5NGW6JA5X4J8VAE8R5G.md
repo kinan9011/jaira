@@ -1,0 +1,55 @@
+---
+id: 01MAG4N5NGW6JA5X4J8VAE8R5G
+title: "Web board redesign: roadmap drawn left to right with goals"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The roadmap shows order, goal and progress of each milestone without opening it."
+context: |-
+  Roadmap bubbles show only a name and a count, and run top to bottom (widgets/roadmap-graph).
+  New: 208px boxes with goal and progress, left to right, and a side sheet for the open milestone.
+  Code: pages/roadmap, widgets/roadmap-graph, features/edit-milestone/ui.
+  Read Main 180-197, 771-780, board.css 218-227 and Roadmap.dc.html.
+  The order still comes from the server (milestone.Layout), so web and terminal agree.
+  Default taken when this was filed, Kinan has not confirmed it: the design draws plain chains, but real roadmaps branch and join. Keep branches, joins and every [+], in the design's look.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "Boxes show colour dot, name, n/m, goal and progress meter"
+tags:
+  - web
+blocked-by:
+  - 01MAG4MP2EZ5S90Y6XSY44VTZY
+related: []
+commits: []
+created-at: 2026-12-23T00:26:12Z
+updated-at: 2026-12-23T00:26:12.001Z
+updated-by: Kinan
+---
+
+# Web board redesign: roadmap drawn left to right with goals
+
+## Definition of Done
+
+- [ ] Boxes show colour dot, name, n/m, goal and progress meter
+- [ ] Branches, joins and every [+] still work; arrow keys follow the picture (geometry tests)
+- [ ] The side sheet matches the design and keeps Edit
+- [ ] Milestones not placed on the roadmap are shown as boxes too
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] seen by a person: a roadmap with a branch and a join, and phone width
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
