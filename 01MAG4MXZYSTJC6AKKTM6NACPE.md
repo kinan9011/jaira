@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T09:51:22Z
+updated-at: 2026-12-23T09:51:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3439900
 claimed-at: 2026-12-23T09:20:44Z
@@ -204,3 +204,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 09:49 · Kinan** — optimize round 6: one duplicate folded into startLane, no behaviour changed; details in review-gaps. Checked on the rebuilt dist: npm test 337/337, go test ./core/web/... ./core/release/... exit 0, full e2e in Chromium 185/185. Not run: Firefox and the full Go suite (no Go file changed). For testing: origin/feat/web-board is 7 commits ahead; merge it and rebuild core/web/ui/dist before the checks.
 - **2026-12-23 09:49 · Kinan** — dispatcher: origin/feat/web-board moved to 408e9453 (6F39PB, epics, merged). The testing lane merges it into feat/6nacpe first and rebuilds dist, so hunt and suites run on the merged head. After the merge check for doubled top-level names in core/web/ui/e2e (that broke the suite at 7f3259e2) and that the epics page still opens the ticket panel.
 - **2026-12-23 09:51 · Kinan** — bughunt: change: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - class: a picked lane outlives the text it belongs to, because only a send that landed clears it (forgetLane, called from actions.svelte.ts:27 alone); every other end of the text leaves it: Discard in Unsaved.svelte:20, a text emptied by hand, a question answered or changed by another session, a pick without any text. The next answer or Give back on that ticket then starts on the old lane instead of in-progress until the page is reloaded; example 1: pick todo for question 1, 'jaira set <id> question=' and then 'question=second?' from the CLI: the new question shows todo; example 2: Give back, pick todo, type, Cancel, Discard, Give back again: todo is still chosen. Not a blocker: the lane is shown beside the button before anything is sent; blame: ca26cde4; ran: two scratch e2e tests on a copy of bf137b65 (both read 'todo', expected 'in-progress')
+- **2026-12-23 09:51 · Kinan** — hunt report: 1 finding, 1 change (edge, no blocker), 0 pre-existing, as a note on 6NACPE | read whole: none; read as a diff since 2ed105e1: edit-ticket (model and ui), ticket-panel, App.svelte, BoardPage, keys, Icon, the merge bf137b65 where it meets these files, with webLanes and web_panel.go beside them | not checked: the epic, filter and card files that came in with the merge belong to 6F39PB and were not hunted; the built dist files were not read or compared with a fresh build; the full e2e and Go suites were not run; Chromium only
