@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:49:07Z
+updated-at: 2026-12-23T03:07:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -95,3 +95,4 @@ Preselected lane: in-progress, for Give back too, by the rule Kinan set for Answ
 Question outside the human lane (testing sets one at its round limit): the box shows it there too. In signoff the question is text above Accept and Give back.
 Move button: the lane picker and the refusal dialog are drawn by BoardPage only, so Move would do nothing on Epics or Roadmap. They go into one small MoveHost that App draws on every page. XE0N4S edits BoardPage and ZQGNKV the dialogs: keep that change small.
 Tabs stay mounted and are hidden, not removed: a half-typed field, an open picker and a warning survive without extra code.
+- **2026-12-23 03:07 · Kinan** — in-progress: panel built. Field places: above tabs = title, read-only/rejected/missing/not-pushed lines, decision box, blocked reason, agent at work, unsaved text, follow-up form; Overview = goal, plan, done when, context, body, after done, waiting on, question, assignee, claim/milestones/epics/tags, tier, mode, creator, changed by, when, id; Review = outcome, review, gaps, lane fields, last model, commits; Links = blocked by (PR/unknown too), follows, groups. Refused Accept shows below the box, not inside, so it stays once the ticket left signoff. a/R/X are quiet while the ... menu ([data-menu]) is open. e2e fixtures: move to human from todo, not in-progress (outcomes owed).
