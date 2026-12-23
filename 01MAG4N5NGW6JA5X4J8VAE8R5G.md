@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T02:59:51Z
+updated-at: 2026-12-23T02:59:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -70,7 +70,7 @@ claimed-at: 2026-12-23T00:43:28Z
 - [x] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
 - [x] Look at it in Chromium, light and dark, 1440 and 390px, with a branch, a join, a skipping join, two swimlanes and an unplaced milestone; compare with board.css 203-227; the page itself never scrolls sideways
 - [x] Spec 2026-12-19-web-board-design.md: replace the Roadmap view line (188) with the new behaviour; write core/release/notes/AE8R5G.md (left to right, arrow keys turned with it, goal and progress on the box)
-- [ ] npm test, npm run build, build the binary from the new dist, npm run e2e in Chromium and Firefox, go test ./...; commit code, dist, note, spec and ticket file together and push feat/ae8r5g
+- [x] npm test, npm run build, build the binary from the new dist, npm run e2e in Chromium and Firefox, go test ./...; commit code, dist, note, spec and ticket file together and push feat/ae8r5g
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
