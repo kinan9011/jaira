@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:09:07Z
+updated-at: 2026-12-23T14:09:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -88,3 +88,12 @@ claimed-at: 2026-12-23T14:06:06Z
 - **2026-12-23 14:05 · Kinan** — teamlead 2026-12-23: started before 6NACPE and ZQGNKV are merged, to save time. Settings, lane rows, release notes and the three added edges (from the reviews of AE8R5G and 6F39PB) can be built now. Definition-of-done item 6 (old CSS variable aliases) comes last, after both are in feat/web-board, because their branches may still use the aliases. blocked-by was cleared for that reason only.
 - **2026-12-23 14:06 · Kinan** — dispatcher: order of work. Now: everything except definition-of-done item 6 (old CSS variable aliases). Leave the aliases in app/styles.css and item 6 unticked until 6NACPE and ZQGNKV are merged into feat/web-board; then a second in-progress round removes them. An open item 6 is therefore no finding in the first critique and optimize round. Full suites run in testing; before that, targeted tests.
 - **2026-12-23 14:06 · Kinan** — dispatcher: files two open tickets change, so stay out of them where possible: app/App.svelte, pages/board/ui/BoardPage.svelte, widgets/ticket-panel, widgets/panel-slot, widgets/key-map, features/edit-ticket, features/move-ticket, features/global-search, shared/lib/keys.ts. See git diff origin/feat/web-board...origin/feat/6nacpe --stat, same for feat/zqgnkv. Where a line in one of them is unavoidable, keep it to that line. ZQGNKV brings a shared toast (shared/ui/Toast.svelte): do not build a second one. Reuse Popover.svelte (align), Icon.svelte, ticketState in columns.ts, atWork() in session.ts. Before planning compact or detailed cards read BoardCard.svelte (XE0N4S). Temporary files go into /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/815n4h/ and nowhere else in the scratchpad.
+- **2026-12-23 14:09 · Kinan** — pre-process: why the plan looks like this.
+- Switching a lane off deletes its file in .jaira/lanes. Edits made only there are gone, and drift does not report a changed built-in lane. So it keeps the question Remove asks today. Options were: 1. always ask (taken: no feature lost, no server logic); 2. ask only where the file differs from the shipped one (one click more often, needs a new server check); 3. never ask (loses edits). The design's one-click switch is only sample data.
+- A lane that is off has no place in the order: the server puts it back where its 'after:' says. So off lanes stand in a list of their own, not between the others as in the design.
+- The refusal for a lane with tickets exists already: core/lane/order.go Remove, answered as 409. The page only has to show it at the row.
+- The design has 3 chat models and 3 languages; the board has 4 of each, None included, plus whatever a file holds by hand. Hence: up to 4 segments, else a dropdown.
+- Not seen in a browser yet: why the roadmap arrow keys fail at 390px. The plan's scrollIntoView is a guess from the code (focus() alone moves the frames today); reproduce first.
+- An epic's long title is cut too, but Edit shows it whole. The short name is nowhere else, so only that one changes.
+- App.svelte and BoardPage.svelte need no line in the first round. Board.svelte is left alone as well: ZQGNKV changes the import line next to the one compact cards would need.
+- Aliases: 6NACPE and ZQGNKV both still use them (checked 2026-12-23), so item 6 stays for the second round.
