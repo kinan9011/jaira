@@ -186,46 +186,50 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 			return
 		}
 	}
-	// File first: killed before the entry is changed, the next flush merges
-	// again to the same result. An entry that cannot be changed takes the file
-	// back with it.
-	written := path != "" && !bytes.Equal(file, out)
-	if written {
-		if err := ticket.WriteAtomic(path, out); err != nil {
-			fail(err)
-			return
-		}
-	}
+	next := out
 	if same {
-		err = y.Box.Settle(e)
-	} else {
-		err = y.Box.Replace(e, out, sha, e.By)
+		next = nil // nothing left to send
 	}
-	if err != nil {
-		if written {
-			// Taken back only while the file holds what was just written: an edit
-			// saved while the queue's lock was waited for stays. (An editor takes
-			// no lock, so a save between this read and the write is still lost.)
-			cur, undo := os.ReadFile(path)
-			switch {
-			case errors.Is(undo, fs.ErrNotExist):
-				undo = nil // taken away since: not brought back
-			case undo != nil:
-			case !bytes.Equal(cur, out):
-			case file != nil:
-				// Never removed first: a file that is there is written over in one step.
-				undo = ticket.WriteAtomic(path, file)
-			default:
-				undo = os.Remove(path)
-			}
-			// The merge left in the file is ours: recorded like an unqueued write,
-			// so the next write is not taken for a stranger's.
-			if now, rerr := os.ReadFile(path); rerr == nil && !bytes.Equal(now, file) {
-				y.keepUnqueued(e, out)
-			}
-			err = errors.Join(err, undo)
+	// The queue's lock is held over both writes: waiting for it between them
+	// would leave the merge in the file beside an entry that does not know it.
+	// File first: killed before the entry is changed, the next flush merges
+	// again to the same result.
+	untouched := true
+	ok, err = y.Box.Exchange(e, next, sha, func(change func() error) error {
+		if path == "" {
+			return change()
 		}
+		// Saved since it was read above (an editor takes no lock): not written
+		// over, the next flush merges what it holds now.
+		now, err := os.ReadFile(path)
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return err
+		}
+		if untouched = bytes.Equal(now, file); !untouched {
+			return nil
+		}
+		if bytes.Equal(file, out) {
+			return change()
+		}
+		if err := ticket.WriteAtomic(path, out); err != nil {
+			return err
+		}
+		err = change()
+		if err == nil {
+			return nil
+		}
+		// Never removed first: a file that is there is written over in one step.
+		if file != nil {
+			return errors.Join(err, ticket.WriteAtomic(path, file))
+		}
+		return errors.Join(err, os.Remove(path))
+	})
+	if err != nil {
 		fail(err)
+		return
+	}
+	if !ok || !untouched {
+		later()
 		return
 	}
 	// Last: it marks the old file as a past state, which it only is once

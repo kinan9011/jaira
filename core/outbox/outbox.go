@@ -479,11 +479,41 @@ func (b *Box) Replace(seen Entry, content []byte, lease, by string) error {
 	if ok && !sameWrite(now, seen) {
 		return nil
 	}
+	return b.writeEntry(replacing(seen, content, lease, by))
+}
+
+// replacing is the entry Replace and Exchange put in the place of seen.
+func replacing(seen Entry, content []byte, lease, by string) Entry {
 	e := seen
-	e.Kind, e.Content, e.Lease, e.By, e.Migration, e.Base, e.Over = kind, string(content), lease, by, nil, "", nil
+	e.Kind, e.Content, e.Lease, e.By, e.Migration, e.Base, e.Over = seen.Kind.or(KindTicket), string(content), lease, by, nil, "", nil
 	e.Merged = true
 	e.UpdatedAt = time.Now().UTC()
-	return b.writeEntry(e)
+	return e
+}
+
+// Exchange runs fn with the box's lock held, so that a file fn writes and the
+// entry change together, and reports whether the entry was still the one the
+// caller read as seen; if not, fn does not run. The change fn is handed puts
+// content, leased on lease, in the entry's place as Replace does, or drops the
+// entry where content is nil. fn does local file work only and calls nothing
+// else of the box, whose lock is not reentrant, and takes no ticket's lock: a
+// ticket's lock is always taken before this one.
+func (b *Box) Exchange(seen Entry, content []byte, lease string, fn func(change func() error) error) (bool, error) {
+	unlock, err := b.lock()
+	if err != nil {
+		return false, err
+	}
+	defer unlock()
+	kind := seen.Kind.or(KindTicket)
+	if now, ok := b.pendingKind(kind, seen.ID); !ok || !sameWrite(now, seen) {
+		return false, nil
+	}
+	return true, fn(func() error {
+		if content == nil {
+			return b.dropKind(kind, seen.ID)
+		}
+		return b.writeEntry(replacing(seen, content, lease, seen.By))
+	})
 }
 
 // sameWrite reports whether two entries for one key would send the same

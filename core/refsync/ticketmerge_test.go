@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
 	"runtime"
 	"slices"
 	"strings"
@@ -798,51 +799,80 @@ func TestASentButUnsettledWriteUndoesNothing(t *testing.T) {
 	}
 }
 
-// Somebody saves the file while the merge waits for the queue's lock: the merge
-// is not taken back over their text, and the next write passes.
-func TestAMergeThatIsNotTakenBackOverALaterEdit(t *testing.T) {
-	for name, c := range map[string]struct {
-		setup        func(t *testing.T) (side, string)
-		merged, then string
-	}{
-		"replace": {func(t *testing.T) (side, string) {
-			ada, grace, id := entryIn(t, "merged")
-			setField(t, grace, id, "context", "AGAIN")
-			sent(t, grace)
-			return ada, id
-		}, "context: AGAIN", "goal"},
-		"settle": {sameOnBothSides, "question: more", "context"},
+// While the merge waits for the queue's lock neither file nor entry has
+// changed. A text somebody saves meanwhile stays, and the next flush merges it;
+// a lock that never comes free leaves both as they were, so a teammate's later
+// change is not written over.
+func TestAMergeWaitsForTheQueueBeforeItWritesTheFile(t *testing.T) {
+	for name, setup := range map[string]func(t *testing.T) (side, side, string, string){
+		"replace": func(t *testing.T) (side, side, string, string) {
+			ada, grace, id, remote := bothHold(t)
+			setField(t, ada, id, "question", "MINE")
+			setField(t, grace, id, "context", "TEAM")
+			return ada, grace, id, remote
+		},
+		"settle": func(t *testing.T) (side, side, string, string) {
+			ada, grace, id, remote := bothHold(t)
+			setField(t, ada, id, "question", "MINE")
+			setField(t, grace, id, "question", "MINE")
+			setField(t, grace, id, "context", "TEAM")
+			return ada, grace, id, remote
+		},
 	} {
-		t.Run(name, func(t *testing.T) {
-			ada, id := c.setup(t)
-			lock := filepath.Join(ada.syncer.Box.Dir, ".lock")
-			put(t, lock, "1\n") // held: settling the entry gives up after 5s
-			path := ticketPath(t, ada, id)
-			saved := make(chan error, 1)
-			go func() {
-				for range 1500 {
-					if b, err := os.ReadFile(path); err == nil && strings.Contains(string(b), c.merged) {
-						saved <- os.WriteFile(path, append(b, "- HAND EDIT\n"...), 0o644)
-						return
+		for _, timeout := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/timeout=%v", name, timeout), func(t *testing.T) {
+				ada, grace, id, remote := setup(t)
+				setField(t, grace, id, "status", "in-progress")
+				sent(t, grace)
+				lock := filepath.Join(ada.syncer.Box.Dir, ".lock")
+				put(t, lock, "1\n")
+				before := fileOf(t, ada, id)
+				waiting, _ := ada.syncer.Box.Pending(id)
+				reports := make(chan []refsync.Report, 1)
+				go func() {
+					r, _ := ada.syncer.Flush()
+					reports <- r
+				}()
+				// The merge holds the ticket's lock from just before it reads the
+				// file; half a second later it waits for the queue's.
+				held := filepath.Join(ada.store.StateDir(), "locks", id+".lock")
+				for range 2000 {
+					if _, err := os.Stat(held); err == nil {
+						break
 					}
 					time.Sleep(2 * time.Millisecond)
 				}
-				saved <- errors.New("the merge was never written")
-			}()
-			if r := one(t, ada); r.Outcome != outbox.Failed {
-				t.Fatalf("want failed, got %+v", r)
-			}
-			if err := <-saved; err != nil {
-				t.Fatal(err)
-			}
-			has(t, "the file", fileOf(t, ada, id), c.merged, "- HAND EDIT")
-			if err := os.Remove(lock); err != nil {
-				t.Fatal(err)
-			}
-			setField(t, ada, id, c.then, "later")
-			flush(t, ada)
-			has(t, "the file", fileOf(t, ada, id), c.merged, "- HAND EDIT", c.then+": later")
-		})
+				time.Sleep(500 * time.Millisecond)
+				if got := fileOf(t, ada, id); got != before {
+					t.Errorf("the file was written before the queue's lock was held:\n%s", got)
+				}
+				put(t, ticketPath(t, ada, id), before+"- HAND EDIT\n")
+				if !timeout {
+					if err := os.Remove(lock); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if r := <-reports; len(r) != 1 || (r[0].Outcome == outbox.Failed) != timeout {
+					t.Fatalf("got %+v", r)
+				}
+				has(t, "the file", fileOf(t, ada, id), "- HAND EDIT")
+				if timeout {
+					if now, ok := ada.syncer.Box.Pending(id); !ok || !reflect.DeepEqual(now, waiting) {
+						t.Errorf("the entry changed: %+v", now)
+					}
+					if err := os.Remove(lock); err != nil {
+						t.Fatal(err)
+					}
+				}
+				setField(t, grace, id, "status", "todo")
+				sent(t, grace)
+				setField(t, ada, id, "goal", "later")
+				flush(t, ada)
+				flush(t, ada)
+				has(t, "the file", fileOf(t, ada, id), "- HAND EDIT", "status: todo", "context: TEAM", "goal: later")
+				has(t, "the remote", remoteOf(t, remote, id), "- HAND EDIT", "status: todo", "context: TEAM", "goal: later")
+			})
+		}
 	}
 }
 
