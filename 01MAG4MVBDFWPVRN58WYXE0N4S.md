@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:14:16Z
+updated-at: 2026-12-23T08:14:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1586687
 claimed-at: 2026-12-23T08:13:12Z
@@ -135,3 +135,12 @@ Left out: compact cards (815N4H), agents button (S95K9J, removes SessionsStrip),
 updated_by_me and plan_done/plan_total stay in the board answer; only the page's use on the card goes. blocker-rule and stop-after-fix are left at their defaults.
 - **2026-12-23 06:56 · Kinan** — pre-process worked while the ticket was claimed by DZQ75T-3846705 (06:53 UTC, that process is gone, no other process or changed file in this worktree). Taken to be the dispatcher that started this lane; the claim was not stolen.
 - **2026-12-23 08:12 · Kinan** — in-progress (opus was not used: cheap lane, model claude-sonnet). Seen: one full Chromium run had a single timeout in 'a note asked first...' (passes alone), one earlier run a 'not stable' click in 'm with the panel open' (did not recur in 3 full runs) - if either returns, suspect card height estimate (content-visibility contain-intrinsic-size 8rem) in the one-scroller board. 'npx tsc --noEmit' errors in markdown.ts and vite.config.ts are older than this change. New e2e tests sit at the end of the file on purpose: they fill lanes the drag tests aim at by lane centre. Claim is held by the dispatcher session, not stolen. Items 9 and 18 are for a person.
+- **2026-12-23 08:14 · Kinan** — critique: round 1, whole diff of 6860ce60 read (dist not). The shape is right: one ticketState for card and map, pure flow.ts, same drop handlers. Repair these seven, then rebuild dist:
+core/web/ui/src/entities/ticket/ui/BoardCard.svelte:38 (ring): asks ticket.card.band a second time beside the shared state, so an open question in a work lane is "wait" on the badge and the map but has no ring, against the pre-process note (ring also for a card that waits for a person). Use state === "work" || state === "wait" and drop the band check; the spec sentence about the ring then says "an agent works or that waits for a person".
+core/web/ui/src/entities/ticket/model/card.ts:45 (stateBadge): writes the PR test and the last-six rule again. Export isPR from ./full.ts and use it with handleOf from ./handle.ts, both in the same folder.
+core/web/ui/src/entities/ticket/model/card.ts:92 (initial): the same Intl.Segmenter line is in widgets/sidebar/ui/Sidebar.svelte:44. Keep one, in shared/lib/initial.ts, and import it in both; the sidebar keeps its "?" for an empty name (initial(name) || "?").
+core/web/ui/src/entities/ticket/model/card.ts:1-2, session.ts:1, card.test.ts:4-5: reach into another entity by ../../board/model/. Type imports are erased, so go back to import type from "@/entities/board" as every other model file does. Move the ticketState table test to entities/board/model/columns.test.ts, where the rule lives; the badge test in card.test.ts passes the state in as a literal.
+core/web/ui/src/entities/ticket/index.ts:12: exports tagChips and milestoneChips, which only BoardCard.svelte uses, by a relative import. Delete the line.
+core/web/ui/src/widgets/board/ui/Flow.svelte (min-width, "cols.length > 10 ? 80 : 96"): repeats the threshold of entities/board/model/flow.ts:6; if one changes, +n is cut off. Export the cap from flow.ts (markCap(lanes)) and pick the width from it.
+core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot and inbox replaced it. Delete it.
+Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9J removes the strip); slots() for a single dot (pre-process note: slots stays); the first marks per lane without agents first (the design does the same); a live claim without a session shown as 'Being worked on' (pre-process card rules).
