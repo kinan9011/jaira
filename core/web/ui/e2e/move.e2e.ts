@@ -3211,7 +3211,7 @@ test('at 759px the sidebar is a drawer, at 760px it is not', async () => {
   }
 });
 
-const asked = () => page.getByRole('dialog', { name: /^File away \d+ finished|filed in the logbook$/ });
+const filing = () => page.getByRole('dialog', { name: /^File away \d+ finished|filed in the logbook$/ });
 const toView = (v: string) => page.evaluate((v) => (location.hash = location.hash.replace(/^(#\/[^/]+)\/.*$/, `$1/${v}`)), v);
 
 test('File away asks with the count, files all but a held one, and the logbook restores', async () => {
@@ -3228,19 +3228,19 @@ test('File away asks with the count, files all but a held one, and the logbook r
 
   const open = lane('done').getByRole('button', { name: 'File away' });
   await open.click();
-  await asked().getByRole('heading', { name: 'File away 3 finished tickets?' }).waitFor();
-  await asked().getByText('There is no undo').waitFor();
-  await asked().getByRole('button', { name: 'Cancel' }).click();
-  await asked().waitFor({ state: 'detached' });
+  await filing().getByRole('heading', { name: 'File away 3 finished tickets?' }).waitFor();
+  await filing().getByText('There is no undo').waitFor();
+  await filing().getByRole('button', { name: 'Cancel' }).click();
+  await filing().waitFor({ state: 'detached' });
   assert.ok(onBoard(plain) && onBoard(rest) && onBoard(held));
 
   await open.click();
-  await asked().getByRole('button', { name: 'File away' }).click();
-  await asked().getByRole('heading', { name: '2 filed in the logbook' }).waitFor();
-  await asked().getByRole('listitem').filter({ hasText: show(held).handle }).waitFor();
+  await filing().getByRole('button', { name: 'File away' }).click();
+  await filing().getByRole('heading', { name: '2 filed in the logbook' }).waitFor();
+  await filing().getByRole('listitem').filter({ hasText: show(held).handle }).waitFor();
   assert.ok(!onBoard(plain) && !onBoard(rest) && onBoard(held));
 
-  await asked().getByRole('button', { name: 'Open logbook' }).click();
+  await filing().getByRole('button', { name: 'Open logbook' }).click();
   const today = page.getByRole('region', { name: 'Today' });
   await today.getByRole('listitem').filter({ hasText: 'file me too' }).getByText(/^Done, filed/).waitFor();
   await page.getByText('<img src=x onerror=alert(1)>').waitFor();
@@ -3276,10 +3276,10 @@ test('the "to file" chip asks the same question and names no command', async () 
   });
   await page.reload();
   await page.getByRole('button', { name: '10 to file' }).click();
-  await asked().waitFor();
+  await filing().waitFor();
   assert.ok(!(await page.locator('body').innerText()).includes('jaira logbook'));
   await page.keyboard.press('Escape');
-  await asked().waitFor({ state: 'detached' });
+  await filing().waitFor({ state: 'detached' });
   assert.ok(onBoard(id));
 });
 
@@ -3290,16 +3290,16 @@ test('File away cannot be left while the server files', async () => {
   await inLane(id, 'done');
   const answer = await heldWrites('POST', /\/logbook$/);
   await lane('done').getByRole('button', { name: 'File away' }).click();
-  await asked().getByRole('button', { name: 'File away' }).click();
-  await until(async () => await asked().getByRole('button', { name: 'Cancel' }).isDisabled(), 'Cancel stayed on');
+  await filing().getByRole('button', { name: 'File away' }).click();
+  await until(async () => await filing().getByRole('button', { name: 'Cancel' }).isDisabled(), 'Cancel stayed on');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
-  assert.equal(await asked().count(), 1, 'Escape closed the running dialog');
+  assert.equal(await filing().count(), 1, 'Escape closed the running dialog');
   await answer(0, false);
-  await asked().getByRole('heading', { name: /filed in the logbook$/ }).waitFor();
-  await asked().getByRole('button', { name: 'Close' }).click();
-  await asked().waitFor({ state: 'detached' });
+  await filing().getByRole('heading', { name: /filed in the logbook$/ }).waitFor();
+  await filing().getByRole('button', { name: 'Close' }).click();
+  await filing().waitFor({ state: 'detached' });
   await page.unrouteAll();
   assert.ok(!onBoard(id));
 });
