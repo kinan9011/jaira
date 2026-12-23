@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:11:56Z
+updated-at: 2026-12-23T08:11:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -80,7 +80,7 @@ claimed-at: 2026-12-23T07:28:34Z
 - [x] BoardPage.svelte: j/k and arrows scroll the whole card (li) into view, with a scroll margin so the sticky header never covers it
 - [x] Phone (759px), reduced motion, forced colours: lanes min(300px, 82vw) with scroll snap, flow map scrolls sideways and has no bar, ring stands still, marks/ticks/dots keep their colour in forced colours
 - [x] e2e/move.e2e.ts: adapt selectors without dropping a check; new tests: flow map (mark per ticket, +n, jump at a narrow window, drop on a stage, bar moves), a drop low on a short and on a thin lane while the board is scrolled down, File away on the filtered and thin last lane, badges Pull / Read-only / Filed, dropped facts absent, 3 cards dragged
-- [ ] Spec 2026-12-19-web-board-design.md: rewrite 'Card spec', the Board bullet, the lanes row of the API table (agentic), the drag section (flow map takes drops, picked and current look) and the c key; core/release/notes/XE0N4S.md, with a '- !' line for the facts that moved to the ticket panel
+- [x] Spec 2026-12-19-web-board-design.md: rewrite 'Card spec', the Board bullet, the lanes row of the API table (agentic), the drag section (flow map takes drops, picked and current look) and the c key; core/release/notes/XE0N4S.md, with a '- !' line for the facts that moved to the ticket panel
 - [ ] Look at it in Chromium and Firefox, light and dark, 1440 with the panel open and closed, 390, against board.css; a board of 14 lanes and one lane of 200 cards. Rebuild dist, then the binary, then npm test, e2e in both browsers, go test ./...
 
 ## Progress
