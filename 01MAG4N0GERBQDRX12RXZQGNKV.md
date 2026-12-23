@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:35Z
+updated-at: 2026-12-23T09:32:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -71,6 +71,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] SearchDialog.svelte: props commands: {text, key, run}[] and recent: Hit[] (read once when it opens, so a live update does not shift rows under the cursor). Empty box: 'Recently touched' (4) then 'Commands'. Typed: today's repository groups, then 'Commands'. Failed search, errors per repository and 'Only the newest 50' stay shown, also beside matching commands; 'No ticket matches.' when only commands match, 'No ticket or command matches.' when nothing does. Look: .big-in, .hits, .item, width 640, margin-top 12vh. Keep aria-label 'Search all repositories', role option/listbox, closeBeside, the input-method guard
 - [ ] App.svelte: commands Create epic (n; only when the repository opens), Go to the board (B), epics (E), roadmap (L), logbook, settings (S), release notes, Show only what needs me (h; board view, me on), Switch between light and dark (opposite of resolve(theme.mode, ...) as shown now), Show the keys (?). Keys are read out of KEYS, not typed again. Running one closes the search first, then runs. recent from live.data of the shown repository, none when it cannot be opened; board: live.board, as openHit expects
 - [ ] LanePicker.svelte: rows after .item with the lane's icon and laneColour, 'it is here' on the lane that holds every picked card. It stays pressable and focused first, picking it still closes and moves nothing; with cards of several lanes the first one's lane is focused and stays a real target. Icon by kind: one shared map instead of a copy of the one in widgets/board/ui/Board.svelte. Arrows, j/k, Enter, Esc, a press beside: unchanged
+- [ ] MoveDialog.svelte: h2 '<HANDLE> cannot move to <Lane> yet' / '<n> tickets cannot move to <Lane> yet' when something was refused, else 'Move to <Lane>'; aria-label stays 'Move to <Lane>'. Refusals as .refuse boxes with the warn icon, moved and failed tickets as plain rows below, all of today's lines kept (rejected retry, trim_error, overrode, not_queued, pushError, stale, failed). Fields as .field with the design's labels. Buttons: 'Leave it there' (Close when nothing was refused), 'Move anyway' with kbd f, 'Move it' (always there when refused, off until the fields are filled). f or the button only asks; then the line that names tickets and count, 'Yes, override the rule/these rules' and 'No'. A second or held f must not confirm. Force still only for the tickets that allow it
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
