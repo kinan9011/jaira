@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:46:22Z
+updated-at: 2026-12-23T18:46:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
@@ -40,7 +40,7 @@ back-by: lane
 back-count: 1
 review-gaps: "optimize round 6, at d17cb1eb. Removed: the constant 'empty' in SearchDialog.svelte (one use left, now written there); a hand-built request gate in the Ctrl K e2e test (holdBack does it). Moved: the e2e check 'no page error in any of it' back to the end of move.e2e.ts, because the 14 newest tests ran after it and a page error in them was not reported. Left: tellLost, showing and the quiet argument of act() (each has more than one user, no second copy of the idea found); the 'late' flag in SearchDialog (without it the first command, not the newest ticket, would be selected on opening). Still open for the person, not cleanups: at 390 px a toast covers part of the ticket title; f does nothing while the refusal dialog's text field has the focus (pre-existing); a board move drops the warning dod_unticked (pre-existing)."
 test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
-hunt-verdict: "pass: bughunt done at 5a21e121 (whole), 1 change edge (note), 1 pre-existing (note for the person), 0 filed"
+hunt-verdict: "pass: bughunt done at 543f88db, 2 change (both edges, no blocker, notes for the person), 0 pre-existing, 0 filed"
 review-verdict: "send-back: DoD 11 - a refused Accept or Answer ends in silence once the panel is closed or shows another ticket"
 review-round: 9
 review-check: |-
