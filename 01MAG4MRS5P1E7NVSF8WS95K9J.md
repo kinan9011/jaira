@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T12:16:49Z
+updated-at: 2026-12-23T12:16:51.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2396748
 claimed-at: 2026-12-23T11:23:40Z
@@ -33,10 +33,10 @@ outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and 
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. The other redesign tickets have to live on one board with this one."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Merged head: npm test 374/374, go test ./... exit 0, targeted Chromium e2e 52/52, dist rebuilt. Unusual input: a session with an unreadable time is now no agent in both places. Concurrency, error paths, permissions: the merge resolution adds no new write or trust path. Full e2e on both browsers is owed by testing."
 review-summary: "none"
-round: 7
+round: 8
 back-from: testing
 back-by: lane
-back-count: 1
+back-count: 2
 review-gaps: "Round 7: none, no edit. Read the merge 2cf5c777 and the whole source diff against feat/web-board (8af13605). One rule for an agent at work, atWork() in session.ts, no second copy; every export the change adds has a caller; no leftover of the sessions strip or TickPicker; tsc finds no unused name in the .ts files. Left: Board.svelte and AgentsMenu.svelte each hold the same 30 s clock (about 5 lines), as Board and the old strip did; one shared clock would be new shared state for no visible gain. Left: the .live dot in BoardCard and in AgentsMenu differ on purpose (still and lane coloured, against pulsing with a hollow quiet form). Left, as judged before: features/filter-board and features/filter-tickets each have a FiltersMenu and a chip row with the same focus rule after a removal (about 5 lines), they differ in data, labels and wrapping; small CSS copies (.cnt, .sr, the rise keyframes) and BoardPage's .mark, used by one line."
 test-verdict: "fail: e2e 'a read that fails beside a board on screen' races its own setup (Chromium 183/184, Retry button gone before the click); Firefox 183/184 (Epics drag, seen once); npm test and go test -race green"
 hunt-verdict: "pass: bughunt done at 2cf5c777, 0 change, 0 pre-existing"
