@@ -26,14 +26,14 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:12:48Z
+updated-at: 2026-12-23T17:13:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. The dialog and picker name no lane from an unanswered move. This round: a chosen or focused recent search row that leaves the board selects nothing and the focus returns to the input; a hit moved to the shown board takes its board name."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found Enter could open another ticket after a row left, and a row naming its old board."
 outcome-resolves: "Search lists tickets and commands with arrows and Enter, errors shown. Both review fix-now lines closed: npm test 400/400; e2e Chromium 225/225; Firefox 224/225 with the one failure a fault in the new test, fixed and rerun with the 8 search tests in both browsers. Checked for the change: concurrency (row removed or moved by another writer), error and input cases unchanged, no new trusted input. Not run: full go test (core/web and core/release only)."
-review-summary: "Ctrl K in 'jaira web' now also lists commands (every page, Create epic, needs me, light or dark, the key list) and, before you type, the four tickets of the shown board written last. Nothing is preselected while the search answer is out, and a held Enter presses nothing in any dialog. The lane picker, the refusal dialog and the key list have the new look; Retry and Force are now 'Move it' and 'Move anyway', and overriding still takes a second press. Every move (drag, m, Move, forced, Accept, Answer, Give back) ends in a short message or a dialog, and cards left out of a move of several are named. The picker and the refusal dialog say where a card is now, while the lane the person saw is what is sent, so the server refuses a stale move. File away and Archive offer Restore, which reports what came back and what did not; a failure stays until closed. Keys E and B open Epics and Board. Only the web page changed, no Go code."
+review-summary: "docs/superpowers/specs/2026-12-19-web-board-design.md:192 (Search bullet) does not describe what bd254bb0 changed, so DoD 6 is not met: it still ends at \"a ticket that left it drops out of Recently touched\". Add to that sentence: if it was the chosen or focused row, nothing is selected until the person presses an arrow, and the focus is in the search field. Nothing else to change."
 round: 8
 back-from: review
 back-by: lane
