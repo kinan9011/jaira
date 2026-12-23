@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:50:39Z
+updated-at: 2026-12-23T00:50:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -75,7 +75,7 @@ claimed-at: 2026-12-23T00:43:18Z
 - [x] app/styles.css controls from board.css 57-94: .btn with .primary .ghost .bad .on .ico .sm (.primary keeps its name, five callers use it), .badge with colours, .chip, .kbd, .field, .seg, .sw. .field gets no width:100% (filter bar and epic keys put it in rows). No global button reset: pages not redone rely on their own borders. .btn sets border:0 itself. Focus ring, h1-h3 sizes, dialog.modal and .drag-image use the tokens; 44px .btn below 760px; reduced motion turns every CSS animation and transition off, and the still ring of BoardCard must stay visible
 - [x] Rename local classes that would inherit the new globals, markup and scoped CSS only: .chip in Header, shared/ui/Picker and ChipSelect, .badge in EpicList, .seg in BoardCard. Then grep src for the five names again
 - [x] shared/ui/Icon.svelte: default 16px, stroke 2; redraw board, epics, roadmap, logbook, notes, settings, search, sidebar, close, sun, moon from the symbols in Main.dc.html 20-34 as path data and add system. Existing icon names stay
-- [ ] entities/board/model/columns.ts: unit tests first, then export waitsForPerson(lane, ticket) used by columns() and needsMe(data): number over data.tickets. Cases: person lane, question in a work lane, card.hidden still counted, logbook not counted, empty board 0
+- [x] entities/board/model/columns.ts: unit tests first, then export waitsForPerson(lane, ticket) used by columns() and needsMe(data): number over data.tickets. Cases: person lane, question in a work lane, card.hidden still counted, logbook not counted, empty board 0
 - [ ] widgets/sidebar/ui/Sidebar.svelte rebuilt to Main 54-79 and board.css 97-122: logo svg, find button (text Search, kbd Ctrl K or ⌘K on Mac/iPad, aria-keyshortcuts), views, repos with initial tile, open count or red dot, boards nested under the open repo when it has more than one, footer Install app, Release notes with version, Settings, Theme. New props: needs, version, onsearch. aria-current on view, repo, board. The empty and failed repo texts stay
 - [ ] Sidebar rail: icons and tiles only, board tiles stay (the design drops them), red dot on the tile, needs-me count goes into the Board button name and title. Theme button name still starts with "Theme"; the search button must not be named "Search all repositories", the header icon has that name
 - [ ] App.svelte passes needsMe(live.data), release.info?.current and onsearch; repo, board and search also close the drawer. Clicking a repo keeps the current view as today
