@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:22Z
+updated-at: 2026-12-23T01:12:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -67,7 +67,8 @@ claimed-at: 2026-12-23T00:43:18Z
   proof: Sidebar.svelte .nav .label and .version ellipsis, .scroll overflow; e2e 'long names do not widen the sidebar' (wide 240px, rail 56px)
 - [x] Edge, width: at 759px the phone drawer and its menu button show, at 760px neither does; a closed drawer cannot be reached with Tab; picking a repo, board, view or search closes it (e2e)
   proof: e2e 'at 759px the sidebar is a drawer, at 760px it is not'
-- [ ] Edge, Windows checkout: *.woff2 is marked binary in .gitattributes, so line-ending conversion cannot damage the font
+- [x] Edge, Windows checkout: *.woff2 is marked binary in .gitattributes, so line-ending conversion cannot damage the font
+  proof: .gitattributes: core/web/ui/**/*.woff2 binary (git check-attr: text unset)
 
 ## Options
 
