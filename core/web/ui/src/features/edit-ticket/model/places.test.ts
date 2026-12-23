@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { asks, readOnly, signsOff, takes, whereOf, type Action } from './places.ts';
 import table from './places.json' with { type: 'json' };
 
-const on = { 'on-ref-only': false, filed_away: '', 'behind-ref': false, handle: 'ABC123', status: 'todo', panel: { unknown_lane: false } };
+const on = { 'on-ref-only': false, filed_away: '', 'behind-ref': false, handle: 'ABC123', status: 'todo', panel: { unknown_lane: false, lanes: [{ id: 'todo', kind: 'work' }, { id: 'done', kind: 'terminal' }, { id: 'blocked', kind: 'parking' }] } };
 const places = {
   board: on,
   ref: { ...on, 'on-ref-only': true },
@@ -44,4 +44,10 @@ test('Accept, Give back and the answer field stand only where a move is taken', 
     assert.equal(asks(signoff), false, `${where}: a sign-off asks no answer`);
     assert.equal(asks({ ...asked, question: ' ' }), false, `${where}: no question`);
   }
+});
+
+test('a question left on a finished or parked ticket is not open', () => {
+  const asked = { ...on, question: 'q', panel: { ...on.panel, accept_to: '', waiting: '' } };
+  assert.equal(asks(asked), true);
+  for (const status of ['done', 'blocked']) assert.equal(asks({ ...asked, status }), false, status);
 });

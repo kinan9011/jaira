@@ -13,7 +13,7 @@
   import Overview from './Overview.svelte';
   import Review from './Review.svelte';
 
-  let { ticket, id, loading, notFound, error, parking = false, repo, data, sessions, staleAfterMs, onopen, onstep, onclose }: {
+  let { ticket, id, loading, notFound, error, parking = false, repo, data, sessions, staleAfterMs, onopen, onstep, onclose, mkey = false }: {
     repo: string;
     // The board on screen: its tags and milestones are the pickers' rows.
     data: BoardData | null;
@@ -31,6 +31,8 @@
     onopen: (id: string) => void;
     // j and k: the next or previous ticket of this one's lane.
     onstep: (dir: 1 | -1) => void;
+    // The page on screen handles m, so Move may name it.
+    mkey?: boolean;
   } = $props();
 
   let tab = $state<Tab>('overview');
@@ -107,6 +109,11 @@
 
   const ask = (kind: 'give-back' | 'reject' | 'delete') => ticket && (asked = { kind, from: ticket.status });
 
+  // A delete answered late closes the panel only while it still names that ticket.
+  function gone(at: string, of: string) {
+    if (repo === at && !!id && of.endsWith(id.toUpperCase())) onclose();
+  }
+
   function key(e: KeyboardEvent) {
     const k = panelKey(e);
     if (!k || !ticket || k === 'y') return;
@@ -177,10 +184,10 @@
         <Links {ticket} {onopen} />
       </div>
     </div>
-    <Foot {repo} {ticket} {data} bind:open={menu} onask={ask} />
+    <Foot {repo} {ticket} {data} {mkey} bind:open={menu} onask={ask} />
     {#key asked}
       {#if asked}
-        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={onclose} />
+        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={gone} />
       {/if}
     {/key}
   </article>

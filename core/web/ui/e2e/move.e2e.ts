@@ -753,6 +753,75 @@ test('a checklist box steps todo, doing, done; two fast presses end on done; sup
   await until(() => show(id).dod_items[0].state === 'superseded', 'not superseded');
 });
 
+test('a question left on a done or blocked ticket is not asked again', async () => {
+  for (const lane of ['done', 'blocked']) {
+    const id = asking(`answered elsewhere, ${lane}`);
+    jaira('note', id, 'Blue.');
+    jaira('move', id, '--to', 'todo');
+    jaira('move', id, '--to', lane, '--reason', 'r', '--force');
+    await openPanel(id);
+    assert.equal(await questionBox().count(), 0, lane);
+  }
+});
+
+test('Superseded pressed twice before the save lands ends where it started', async () => {
+  const id = ticket('boxes pressed back');
+  await openPanel(id);
+  let release = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await page.route('**/tickets/*/dod/1', async (r) => {
+    await held;
+    await r.continue();
+  });
+  const over = panel().getByRole('button', { name: 'Superseded: Done when item 1' });
+  await over.click();
+  assert.equal(await over.getAttribute('aria-pressed'), 'true');
+  await over.click();
+  assert.equal(await over.getAttribute('aria-pressed'), 'false');
+  release();
+  await page.waitForTimeout(800);
+  assert.equal(show(id).dod_items[0].state, 'todo');
+});
+
+test('a dialog cannot be cancelled while it writes, and a delete never closes another ticket', async () => {
+  const id = ticket('deleted slowly');
+  const other = ticket('opened meanwhile');
+  await openPanel(id);
+  let release = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await page.route(`**/tickets/${id}`, async (r) => {
+    if (r.request().method() === 'DELETE') await held;
+    await r.continue();
+  });
+  await more('Delete…');
+  await asked('Delete').getByRole('textbox').fill(show(id).handle);
+  await asked('Delete').getByRole('button', { name: 'Delete for good' }).click();
+  assert.ok(await asked('Delete').getByRole('button', { name: 'Cancel' }).isDisabled());
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await beside();
+  assert.equal(await asked('Delete').count(), 1);
+  // The address moves on under the dialog, as the Back button does.
+  await page.evaluate((o) => (location.hash = location.hash.replace(/ticket=[^&]*/, `ticket=${o}`)), show(other).handle);
+  await panel().getByRole('article', { name: 'opened meanwhile' }).waitFor();
+  const answered = page.waitForResponse((r) => r.request().method() === 'DELETE');
+  release();
+  await answered;
+  await page.waitForTimeout(500);
+  assert.equal(await panel().count(), 1);
+});
+
+test('the m hint stands only where m moves', async () => {
+  const id = ticket('hint');
+  await openPanel(id);
+  const move = panel().getByRole('button', { name: /^Move/ });
+  assert.equal(await move.locator('.kbd').count(), 1);
+  // Epics is another page, with the same panel beside it.
+  await page.evaluate(() => (location.hash = location.hash.replace('/board?', '/epics?')));
+  await move.waitFor();
+  assert.equal(await move.locator('.kbd').count(), 0);
+});
+
 test('a typed note and a refused save survive a tab change, and the tab says so', async () => {
   const id = ticket('survives tabs');
   await openPanel(id);

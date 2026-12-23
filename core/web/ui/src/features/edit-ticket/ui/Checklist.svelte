@@ -32,11 +32,14 @@
 
   const draftFor = (it: Item, part: 'text' | 'proof' | 'state') => rowDraft(drafts, items, section, part, it.n);
 
+  // The state on screen: a press not yet saved counts.
+  const stateOf = (it: Item) => draftFor(it, 'state')?.text ?? it.state;
+
   // Through the same state draft as the box, so conflict and not-saved show.
   function supersede(it: Item) {
     const slot = itemSlot(section, it.n, it.text, 'state', texts);
     const key = draftFor(it, 'state')?.key ?? keyOf(slot);
-    store.type(repo, id, slot, it.state === 'superseded' ? 'todo' : 'superseded', it.state, key);
+    store.type(repo, id, slot, stateOf(it) === 'superseded' ? 'todo' : 'superseded', it.state, key);
     void store.save(repo, id, key);
   }
 </script>
@@ -46,7 +49,7 @@
     <h3>{title} <small>{#if items.length}{settled}/{items.length}{/if}</small></h3>
     <ul>
       {#each rows as { item, key } (key)}
-        <li class={item.state}>
+        <li class={stateOf(item)}>
           <span class="state">
             <SavedText {repo} {id} label="{title} item {item.n} state" target={itemSlot(section, item.n, item.text, 'state', texts)}
               value={item.state} readonly={!edit} draft={draftFor(item, 'state')}>
@@ -70,7 +73,7 @@
             {/if}
           </div>
           {#if edit}
-            <button class="over" aria-pressed={item.state === 'superseded'} aria-label="Superseded: {title} item {item.n}"
+            <button class="over" aria-pressed={stateOf(item) === 'superseded'} aria-label="Superseded: {title} item {item.n}"
               title="Superseded: no longer asked for" onclick={() => supersede(item)}><Icon name="close" size={12} /></button>
           {:else if item.state === 'superseded'}<span class="over">superseded</span>{/if}
         </li>

@@ -23,12 +23,15 @@ export function whereOf(t: Placed): Where {
 
 export const takes = (t: Placed, a: Action) => (table[whereOf(t)] as string[]).includes(a);
 
-type Waits = Placed & { question: string; panel: { waiting: string; accept_to: string } };
+type Waits = Placed & { question: string; panel: { waiting: string; accept_to: string; lanes: { id: string; kind: string }[] } };
 
 // The box under the title offers Accept and Give back, or an answer field, only
 // where the ticket can be moved.
 export const signsOff = (t: Waits) => t.panel.waiting === 'sign-off' && !!t.panel.accept_to && takes(t, 'move');
-export const asks = (t: Waits) => t.panel.waiting !== 'sign-off' && !!t.question.trim() && takes(t, 'move');
+// Only this page empties an answered question: one left on a finished or parked
+// ticket is not open, and answering it would pull the ticket back.
+const over = (t: Waits) => t.panel.lanes.some((l) => l.id === t.status && (l.kind === 'terminal' || l.kind === 'parking'));
+export const asks = (t: Waits) => t.panel.waiting !== 'sign-off' && !!t.question.trim() && takes(t, 'move') && !over(t);
 
 // Why the ticket cannot be edited here; '' where it can.
 export function readOnly(t: Placed): string {

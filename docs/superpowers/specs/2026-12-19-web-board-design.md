@@ -190,8 +190,9 @@ what was read).
   (copy id, lane badge, previous and next ticket of the lane, wide, close),
   the title, the decision box, the tabs, and a fixed foot.
   - **Decision box.** A sign-off shows the review verdict, **Accept** and
-    **Give back**. A ticket with an open question, in any lane, shows the
-    question, an answer field, a lane choice and one button. Long text scrolls
+    **Give back**. A ticket with an open question, in any lane but a terminal or
+    parking one (a question left there is over), shows the question, an answer
+    field, a lane choice and one button. Long text scrolls
     inside the box, so the buttons are in view without scrolling at 1440x900
     and 390x844. Below it: a blocked ticket's reason and the agent at work on
     it. Both decisions are offered only where the ticket takes a move.
@@ -212,12 +213,14 @@ what was read).
     button sets superseded (and takes it back). The proof stays a field.
   - **Foot.** **Move** (off, with the reason, where the ticket is not on the
     board on screen) and a **...** menu: Raise follow-up, Restore, File away,
-    Archive, Reject, Delete, each only where the place takes it.
+    Archive, Reject, Delete, each only where the place takes it. The `m` hint
+    on Move stands only on the board page, where the key works.
   - **Dialogs** for Give back (lane and note), Reject (reason) and Delete (type
     the handle). Text typed for Give back, Reject or an answer is kept when the
     dialog or the panel is closed, listed as unsaved text at the top, and can
     be discarded there. Each write names the lane shown when the person acted:
-    a ticket another session moved meanwhile is refused and not moved.
+    a ticket another session moved meanwhile is refused and not moved. While a
+    dialog writes it cannot be cancelled.
   - **Answer** is one write: `POST tickets/{id}/move {to, from, note,
     answers}`, the note ending `Question was: <question on one line>`. `in-progress` is
     preselected where the board has it, else no lane and the button is off.

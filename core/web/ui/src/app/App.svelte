@@ -313,6 +313,7 @@
         onclose={() => go({ ticket: '', wide: false })}
         onopen={(id) => go({ ticket: id })}
         onstep={step}
+        mkey={route.view === 'board'}
         sessions={live.data?.sessions ?? []}
         staleAfterMs={live.data?.stale_after_ms ?? 0}
       />

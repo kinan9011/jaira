@@ -7,12 +7,13 @@
   import { draggable, lanesOf, move, overlay } from '@/features/move-ticket';
   import Icon from '@/shared/ui/Icon.svelte';
 
-  let { repo, ticket, data, open = $bindable(false), onask }: {
+  let { repo, ticket, data, open = $bindable(false), onask, mkey }: {
     repo: string;
     ticket: FullTicket;
     data: BoardData | null;
     open?: boolean;
     onask: (kind: 'reject' | 'delete') => void;
+    mkey: boolean;
   } = $props();
 
   const p = $derived(ticket.panel);
@@ -54,8 +55,8 @@
 
 {#each errors as e}<p class="err" role="alert">{e}</p>{/each}
 <div class="foot" role="group" aria-label="Actions">
-  <button class="btn" disabled={!movable} title={why || 'Move (m)'} onclick={() => shown && (move.picking = lanesOf(shown.tickets, [id]))}>
-    Move<span class="kbd" aria-hidden="true">m</span>
+  <button class="btn" disabled={!movable} title={why || (mkey ? 'Move (m)' : 'Move')} onclick={() => shown && (move.picking = lanesOf(shown.tickets, [id]))}>
+    Move{#if mkey}<span class="kbd" aria-hidden="true">m</span>{/if}
   </button>
   {#if why}<span class="why">{why}</span>{/if}
   <span class="grow"></span>

@@ -16,7 +16,8 @@
     // The lane shown when the dialog opened: what the write names.
     from: string;
     onclose: () => void;
-    ongone: () => void;
+    // The deleted ticket is named: the panel may show another one by now.
+    ongone: (repo: string, id: string) => void;
   } = $props();
 
   let dlg = $state<HTMLDialogElement>();
@@ -49,10 +50,14 @@
   async function go() {
     if (!ready || busy) return;
     if (kind === 'delete') {
-      const { ok, gone } = await remove(repo, id, from, handle);
+      // Read before the await: this dialog may be gone after it.
+      const at = repo;
+      const of = id;
+      const done = ongone;
+      const { ok, gone } = await remove(at, of, from, handle);
       if (!ok) return;
       dlg?.close();
-      if (gone) ongone();
+      if (gone) done(at, of);
     } else if (await (kind === 'reject' ? reject(repo, id, from) : giveBack(repo, id, to, from))) dlg?.close();
   }
   function onkeydown(e: KeyboardEvent) {
@@ -61,11 +66,18 @@
     e.preventDefault();
     void go();
   }
+  // A write under way cannot be called off, so nothing here may look like it.
+  // On the window: with every box disabled the focus is no longer in the dialog.
+  function hold(e: KeyboardEvent) {
+    if (busy && e.key === 'Escape') e.preventDefault();
+  }
   const error = $derived(kind === 'delete' ? refusalOf(repo, id, 'delete') : draft?.status === 'failed' ? draft.error : '');
 </script>
 
+<svelte:window onkeydowncapture={hold} />
+
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog class="modal" use:closeBeside bind:this={dlg} aria-label="{TITLES[kind]} {ticket.handle}">
+<dialog class="modal" use:closeBeside bind:this={dlg} aria-label="{TITLES[kind]} {ticket.handle}" aria-busy={busy} oncancel={(e) => busy && e.preventDefault()}>
   <h2>{TITLES[kind]} {ticket.handle}</h2>
   {#if kind === 'give-back'}
     <label>Move to
@@ -89,7 +101,7 @@
   {/if}
   {#if error}<p class="err" role="alert">{error}</p>{/if}
   <div class="row">
-    <button class="btn ghost" onclick={() => dlg?.close()}>Cancel</button>
+    <button class="btn ghost" disabled={busy} onclick={() => dlg?.close()}>Cancel</button>
     <button class="btn {kind === 'give-back' ? 'primary' : 'bad'}" disabled={!ready || busy} onclick={go}>
       {kind === 'delete' ? 'Delete for good' : TITLES[kind]}
     </button>
