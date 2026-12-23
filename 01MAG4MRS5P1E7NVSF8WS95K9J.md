@@ -25,19 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:31:38Z
+updated-at: 2026-12-23T04:31:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (Scan keeps non-missing stat errors), unusual input (two terms of one key, commas, open quotes, duplicate chip text), permissions (no new input trusted)."
-review-summary: |-
-  1. core/web/ui/src/features/filter-board/ui/FiltersMenu.svelte pick() (blocker, DoD 13): a tick runs setTerm over all values of the key, so other conditions do not stay as typed. Run: "tag:a tag:b" plus tick c gives "tag:a,b,c" (both becomes either, the board widens); "Tag:UI fix" plus c gives "fix tag:ui,c". Untick is already right through conditions(). Instead: a small function beside conditions() in shared/lib/filterterm.ts that adds the value to the last term of that key and leaves every other term as typed ("tag:a tag:b,c", "Tag:UI,c fix"), and setTerm only when the key has no term yet. Unit tests: two terms of one key, upper case, a name with a comma, "tag:a,", a term with an open quote, a key without a value.
-  2. core/web/ui/src/features/filter-board/ui/FilterChips.svelte (blocker, DoD 12): the each block is keyed by c.text, which is not unique. The filter: tag:a "tag: a"  gives two chips with the text "tag: a", and so does the typed phrase "Needs me" with Needs me on; Svelte throws each_key_duplicate, in the production build too. Instead: key by what conditions() already keeps apart (key and lower-cased value, and an own key for the Needs me chip), not by the shown text. One e2e or unit check with that filter.
-  3. core/web/ui/src/app/App.svelte noBoard: the page matches operating system error wording (Linux and Windows) to learn that .jaira is gone. The place is Scan() in internal/cli/web_board.go: when os.Stat of TicketsDir fails with fs.ErrNotExist, wrap ticket.ErrNoStore instead of the raw error. Then one wording is left and the page tests only for "no .jaira directory".
-  4. core/web/ui/src/shared/lib/filterterm.ts KNOWN: a hand copy of the keys in matchField (core/filter/filter.go) that nothing compares; a key added in Go becomes a wrong chip in silence. The existing pattern is core/filter/testdata/terms.json, run by both sides. Instead: add a "keys" list there, have filter_test.go check that matchField knows each one, and filterterm.test.ts that KNOWN equals it.
-  5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
+review-summary: "1. core/web/ui/src/shared/lib/filterterm.ts addValue() (blocker, DoD 13, new in cc360a68): a space after the colon plus an open quote breaks the typed condition apart. Run: filter  tag: \"my ta  plus a tick on ui gives  tag:ui, \"my ta ; the space now stands outside quotes behind the comma, so the half-typed tag becomes a loose word that must also match (the old code gave  tag:\"my ta\",ui ). Without the space it is right:  tag:ui,\"my ta . Instead: when the term has an open quote, trim the start of that last part as the new value goes in before it, e.g. parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart()). Add one case to the \"added\" table in filterterm.test.ts: 'tag: \"b c' plus d gives 'tag:d,\"b c'."
 round: 2
 back-from: critique
 back-by: lane
