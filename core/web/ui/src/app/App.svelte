@@ -22,7 +22,7 @@
   import { KeyMap } from '@/widgets/key-map';
   import { neighbour } from '@/shared/lib/neighbour';
   import { correction, correctionNotice, repoListState } from '@/shared/lib/live';
-  import { globalKey, KEYS, searchKey, type Scope } from '@/shared/lib/keys';
+  import { globalKey, heldPress, KEYS, searchKey, type Scope } from '@/shared/lib/keys';
   import Toast from '@/shared/ui/Toast.svelte';
   import type { View } from '@/shared/lib/route';
   import Hollow from '@/shared/ui/Hollow.svelte';
@@ -219,6 +219,10 @@
 </script>
 
 <svelte:window
+  onkeydowncapture={(e) => {
+    // Before any dialog sees it.
+    if (heldPress(e)) { e.preventDefault(); e.stopPropagation(); }
+  }}
   onkeydown={(e) => {
     if (searchKey(e)) { e.preventDefault(); dialog = 'search'; return; }
     const k = globalKey(e);

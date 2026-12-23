@@ -3,3 +3,5 @@
 - Look for the short message after a move in 'jaira web'; after File away or Archive press its Restore button to bring the tickets back.
 - ! In the refusal dialog of 'jaira web', press "Move it" (was Retry) after filling the fields, "Move anyway" or f (was Force) to override the rules, and "Leave it there" to give up.
 - Read the badge beside a ticket under "Recently touched" in Ctrl K (⌘K) in 'jaira web': it says, as its card does, why the ticket does not move.
+- Press Enter again in a dialog of 'jaira web' after holding it: a held Enter no longer runs a search row, picks a lane or presses a button.
+- Read the dialog after moving several cards in 'jaira web': it names each card that was not moved because the board changed meanwhile.

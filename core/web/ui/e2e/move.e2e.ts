@@ -1024,6 +1024,50 @@ test('m opens the lane picker and moves the focused card', async () => {
   await picker().waitFor({ state: 'detached' });
 });
 
+test('a move of several cards names those it left out', async () => {
+  const gone = ticket('left out', 'in-progress');
+  const stays = ticket('goes along', 'in-progress');
+  await pick(gone);
+  await pick(stays);
+  await page.keyboard.press('m');
+  await picker().waitFor();
+  jaira('archive', gone);
+  await card(gone).waitFor({ state: 'detached' });
+  await picker().getByRole('button', { name: 'Backlog' }).click();
+  await onDisk(stays, 'backlog');
+  await dialog().getByRole('listitem').filter({ hasText: gone.slice(-6) }).filter({ hasText: 'Not moved: the board changed meanwhile' }).waitFor();
+  await dialog().getByRole('listitem').filter({ hasText: 'goes along' }).filter({ hasText: 'moved' }).waitFor();
+});
+
+test('a held Enter runs no search row and picks no lane', async () => {
+  const id = ticket('not by a held key');
+  await inLane(id, 'todo');
+  await sidebar().getByRole('button', { name: 'Search', exact: true }).focus();
+  await page.keyboard.down('Enter');
+  await search().getByRole('heading', { name: 'Recently touched' }).waitFor();
+  await page.keyboard.down('Enter'); // a repeat
+  await page.keyboard.down('ArrowDown');
+  await page.keyboard.down('ArrowDown'); // arrows may repeat
+  await search().getByRole('option').nth(2).and(page.locator('[aria-selected="true"]')).waitFor();
+  await search().getByRole('option').first().focus();
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await page.keyboard.up('ArrowDown');
+  assert.equal(await search().count(), 1);
+  assert.doesNotMatch(page.url(), /ticket=/);
+  await page.keyboard.press('Escape');
+
+  // Held on the panel's Move button: the picker opens and stays.
+  await openPanel(id);
+  await panel().getByRole('button', { name: 'Move', exact: true }).focus();
+  await page.keyboard.down('Enter');
+  await picker().waitFor();
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  assert.equal(await picker().count(), 1);
+  assert.deepEqual(sent, []);
+});
+
 // A click in the dimmed page beside a dialog, and one on its own padding.
 const beside = () => page.mouse.click(5, 500);
 async function inside(dlg: Locator) {

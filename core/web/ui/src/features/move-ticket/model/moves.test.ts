@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText } from './moves.ts';
+import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText, split } from './moves.ts';
 
 const t = (id: string, status: string, at = '2026-01-01T10:00:00Z') => ({ id, handle: id, title: id, status, updated_at: at });
 const board = (...ts: ReturnType<typeof t>[]) => ({
@@ -123,4 +123,9 @@ test('what a move that needs no dialog says', () => {
   // Never "moved" for what failed or was refused.
   assert.equal(movedText([{ id: '1', moved: false, error: 'x' }, { id: '2', moved: false, refusal: { refused: [], needs: [], force_allowed: false } }], 'Todo', name), '');
   assert.equal(movedText([], 'Todo', name), '');
+});
+
+test('a move leaves out the cards that may not go, not the ones already there', () => {
+  const from = { gone: 'todo', busy: 'todo', goes: 'todo', there: 'done' };
+  assert.deepEqual(split(from, 'done', new Set(['goes', 'there'])), { going: ['goes'], left: ['gone', 'busy'] });
 });

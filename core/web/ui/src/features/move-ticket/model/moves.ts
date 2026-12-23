@@ -134,6 +134,13 @@ export function retries(
 export const worthTelling = (results: MoveResult[], pushError = '') =>
   !!pushError || results.some((r) => r.refusal || r.error || r.trim_error || r.not_queued);
 
+// The cards of a move that asks for another lane: those that may go, and those
+// that may not any more (gone, read-only, a move still out).
+export function split(from: Record<string, string>, to: string, free: Set<string>) {
+  const elsewhere = Object.keys(from).filter((id) => from[id] !== to);
+  return { going: elsewhere.filter((id) => free.has(id)), left: elsewhere.filter((id) => !free.has(id)) };
+}
+
 // What the toast says of an answer that needs no dialog. Only a moved ticket is
 // ever counted as moved; '' when there is nothing true to say.
 export function movedText(results: MoveResult[], lane: string, name: (id: string) => string): string {

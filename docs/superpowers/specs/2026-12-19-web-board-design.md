@@ -185,7 +185,9 @@ what was read).
   Typed, the hits grouped by repository, then the matching commands. Arrows
   wrap, Enter runs the selected row. While the server's answer is out nothing
   is preselected, and a row chosen with the arrows stays chosen. A failed
-  search and a failing repository are named beside the commands.
+  search and a failing repository are named beside the commands. A held,
+  repeating Enter does nothing here or in any other dialog's button or field;
+  arrows may repeat.
 - **Header**: repo name, open-ticket count, badges (board warnings, tickets to
   file, a newer release), the agents button, the filter field (same syntax as
   the TUI `/`: `key:value`, comma for or, quotes), "Filters", "Needs me" with
@@ -385,7 +387,9 @@ cards have no mark.
   there is nothing to say, no dialog opens: a toast says where they went.
   Accept, Answer (when the lane changes) and Give back in the panel do the same;
   an answer that stays in its lane and a Reject say nothing. Picking the lane the
-  cards are in says so.
+  cards are in says so. A card of a move that may not go any more (gone,
+  read-only, a move of it still out) is named: in the dialog beside the moved
+  ones, or in a toast when none could go.
 - Every move names the lane the person saw when they acted (drag start, `m`);
   "Move it" and "Move anyway" name the same one. A ticket that left it is refused and the
   board shows where it is; moving it from there is a new decision.

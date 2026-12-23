@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { boardKey, closesPanel, globalKey, panelKey, searchKey } from './keys.ts';
+import { boardKey, closesPanel, globalKey, panelKey, searchKey, heldPress } from './keys.ts';
 
 const inside = (sel: string) => ({ closest: (s: string) => (s.includes(sel) ? {} : null) });
 const key = (over: object = {}) => ({
@@ -168,4 +168,12 @@ test('no page key is taken while a modal dialog is open, wherever the focus is',
   } finally {
     Reflect.deleteProperty(globalThis, 'document');
   }
+});
+
+test('a held Enter presses nothing in a dialog', () => {
+  const enter = (over: object) => key({ key: 'Enter', repeat: true, target: inside('dialog'), ...over });
+  assert.equal(heldPress(enter({})), true);
+  assert.equal(heldPress(enter({ repeat: false })), false);
+  assert.equal(heldPress(enter({ key: 'ArrowDown' })), false); // arrows may repeat
+  assert.equal(heldPress(enter({ target: inside('none') })), false); // the page and a textarea's new line
 });
