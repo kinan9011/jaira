@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:43:40Z
+updated-at: 2026-12-23T09:43:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -61,7 +61,7 @@ claimed-at: 2026-12-23T09:28:44Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] Read the design (Main.dc.html 225, 274-288, 476-530, 808-866; board.css 118-122, 242-262, 281-291) and the notes 'plan 1' to 'plan 4' on this ticket. git fetch; merge origin/feat/web-board if it moved. If 6NACPE is in, the move dialogs sit in features/move-ticket/ui/MoveHost.svelte and the panel's writes in features/edit-ticket/model/actions.svelte.ts; if not, BoardPage.svelte and Actions.svelte
-- [~] Keys, test first (shared/lib/keys.test.ts): globalKey('E') is 'epics', globalKey('B') is 'board', boardKey('b') stays 'board' (next board), both quiet in fields, dialogs and with a modifier. Then two 'global' rows in KEYS (texts 'epics' and 'board') and App.svelte's window handler: roadmap, settings, epics and board all go through pick(k)
+- [ ] Keys, test first (shared/lib/keys.test.ts): globalKey('E') is 'epics', globalKey('B') is 'board', boardKey('b') stays 'board' (next board), both quiet in fields, dialogs and with a modifier. Then two 'global' rows in KEYS (texts 'epics' and 'board') and App.svelte's window handler: roadmap, settings, epics and board all go through pick(k)
 - [x] Toast core, test first: shared/lib/toast.ts, pure, countdown(left, ms, {held, blocked}) => left: unchanged while held (pointer or focus on it) or blocked (a modal dialog is open), never under 3000 ms after a hold ends, 0 means gone. Start 8000 ms with an action, 5000 without
 - [x] Toast store and view: shared/lib/toast.svelte.ts with say(text, actions: {label, run}[] = []); a new say replaces the old one, a pressed action ends the toast first. shared/ui/Toast.svelte, mounted once in App inside .main: a role=status aria-live=polite region for screen readers that is always on the page, emptied first and filled only when no dialog:modal is open (so the same text twice is read twice), and the box after board.css .toast (with visibility: visible, because .main.covered hides it under the wide panel; above the panel at phone width, clear of its foot). Look of design, motion off under prefers-reduced-motion, outline in forced colours
 - [x] Move toast in features/move-ticket/model/move.svelte.ts: send() collects the tickets this send moved; where it closes the dialog today it calls say('<HANDLE> moved to <Lane>') or say('<n> tickets moved to <Lane>'), and '<HANDLE> is already in <Lane>' when nothing moved. With a dialog to show there is no toast: the dialog lists the moved ones. Text built by a pure movedText(results, lane) in moves.ts, tested for 1, n, 0 moved and a mixed answer
@@ -76,7 +76,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [x] Once 6NACPE is merged in: Accept, Answer (only when it changes the lane) and Give back say '<HANDLE> moved to <Lane>' after they succeed, lane name from the answer's panel.lanes. Their refusals stay where they are shown today. Follow-up, note, claim and tick writes get no toast
 - [x] e2e/move.e2e.ts: change the selectors of Retry, Force (f), Yes, force, Reason and of the two File away tests, drop no check. New tests: Ctrl K then Enter on a command; arrows wrap; recent tickets shown before typing; a held search answer (Enter does nothing, chosen row stays); search error beside commands; E and B and their rows under ?; toast after a drag, after m, after a forced move, none beside a refusal; toast stays while hovered and goes after; Restore after File away of one, of several, after Archive, and a refused Restore; no text 'Undo' on the page; f twice moves nothing
 - [x] Docs and notes: docs/superpowers/specs/2026-12-19-web-board-design.md (search paragraph, moves section 'no dialog opens', File away, key map rows E and B), core/release/notes/ZQGNKV.md with one '- ' instruction per change (search commands, E and B, toast with Restore, new button names in the refusal dialog)
-- [ ] Look at search (empty, typed, no hit, error), picker, refusal with a field, confirm step, key list and toast in headless screenshots at 1440 and 390 px, light and dark, against board.css. Use a throwaway HOME and repository
+- [~] Look at search (empty, typed, no hit, error), picker, refusal with a field, confirm step, key list and toast in headless screenshots at 1440 and 390 px, light and dark, against board.css. Use a throwaway HOME and repository
 - [ ] npm test, npm run build, binary from this worktree, e2e on Chromium and Firefox, go test ./... (locks and docker line in .ai/web-board-redesign/common.md); commit source, dist, notes, spec and ticket file by path, push feat/zqgnkv
 
 ## Progress
