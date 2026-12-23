@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:02Z
+updated-at: 2026-12-23T09:32:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -46,6 +46,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] Search never runs a row the person did not see selected: while the tickets are still being asked for nothing is preselected and Enter does nothing; a row chosen with the arrows stays chosen when the answer lands (unit test and e2e with a held answer)
 - [ ] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
+- [ ] Restore out of a toast tells its result: back on the board, or which ticket stayed and why, for one ticket and for several of which some fail; a 'not pushed' or 'not queued' warning is still shown
 
 ## Options
 
