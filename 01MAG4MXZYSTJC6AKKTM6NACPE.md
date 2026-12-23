@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:46:57Z
+updated-at: 2026-12-23T02:46:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -65,3 +65,11 @@ claimed-at: 2026-12-23T02:43:12Z
 A move to the lane the ticket is already in writes nothing, its note included (web_move.go, Unchanged). There the answer goes to POST /notes instead.
 Nothing in jaira clears 'question' on a move, and the page counts every ticket with a question under Needs me. So after the answer landed the page empties the field, as the dispatcher skill does with 'jaira set <id> question='. It sends the version the move answered and only when the question still reads as it did at the click: a newer question stays.
 The note ends with 'Question was: <question on one line>', so nothing is lost. On one line, because CleanNote refuses a later line that looks like a heading or a checklist item, and the question would then block every answer.
+- **2026-12-23 02:46 · Kinan** — pre-process, small points settled.
+Keys: a, R and X do not work on the page today. The spec's key map lists them, shared/lib/keys.ts never got them. This ticket adds them to the 'panel' rows; the look of the key list stays with ZQGNKV.
+Counts: Notes and Links carry a number, Overview and Review none, as in the design (Main 856).
+Lanes: Give back and Answer need the lanes of the ticket's OWN board, which may not be the board on screen. The server adds panel.lanes; accept_to is worked out the same way.
+Preselected lane: in-progress, for Give back too, by the rule Kinan set for Answer. No such lane: nothing is chosen and the button stays off until one is.
+Question outside the human lane (testing sets one at its round limit): the box shows it there too. In signoff the question is text above Accept and Give back.
+Move button: the lane picker and the refusal dialog are drawn by BoardPage only, so Move would do nothing on Epics or Roadmap. They go into one small MoveHost that App draws on every page. XE0N4S edits BoardPage and ZQGNKV the dialogs: keep that change small.
+Tabs stay mounted and are hidden, not removed: a half-typed field, an open picker and a warning survive without extra code.
