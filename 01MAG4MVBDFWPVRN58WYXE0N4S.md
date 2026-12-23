@@ -30,7 +30,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T00:35:45Z
+updated-at: 2026-12-23T00:35:52Z
 updated-by: Kinan
 ---
 
@@ -40,7 +40,7 @@ updated-by: Kinan
 
 - [ ] The card matches the design; badge, ticks and round are unit-tested
 - [ ] Pull, filed and read-only cards still say so on the card
-- [ ] Flow map shows one mark per ticket, jumps on click, takes drops and shows the visible range
+- [ ] Flow map shows one mark per ticket, capped as in the design with +n for the rest, jumps on click, takes drops and shows the visible range
 - [ ] Agent and manual lanes have different icons, from `agentic` in the board answer (Go test)
 - [ ] Empty lanes still take drops; z, c and dragging several cards still work
 - [ ] The Card spec section is rewritten to the new card
