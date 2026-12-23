@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:17:28.001Z
+updated-at: 2026-12-23T12:18:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3450718
 claimed-at: 2026-12-23T12:16:41Z
@@ -41,8 +41,9 @@ back-from: signoff
 back-by: person
 back-count: 1
 review-gaps: |-
-  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a picked lane is forgotten only when a send lands; after Discard, or when another question replaces the old one, the next answer or Give back starts on the old pick instead of in-progress. The lane is visible before the press. Fix: forget it when the text is discarded or the question changes
-  note: edge: core/web/ui/e2e/move.e2e.ts:1969 (came in with 6F39PB) - the Epics page test timed out once on its last drag in a full Chromium run under load; it then passed 6 of 6 alone and in a second full run (190 of 190). The cause is not known. Fix: let the step wait for the reload after the refused write before it drags
+  Round 7 (merge round since bf137b65). Removed: a second import of globalKey in core/web/ui/src/shared/lib/keys.test.ts, already imported at the top. Corrected: the panel.lanes row in docs/superpowers/specs/2026-12-19-web-board-design.md, which missed agentic and showed optional keys as always there.
+  Looked at and left: the lane badge colours in App.svelte beside ticketState (a lane's kind and a ticket's state are two different things); discard in store.svelte.ts beside drafts.discard (only the listed-text button can hold a picked lane); l.depth * 1 in Links.svelte (older than this ticket, only moved).
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a text emptied by hand, without Discard, keeps its picked lane; the lane is visible before the press
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
