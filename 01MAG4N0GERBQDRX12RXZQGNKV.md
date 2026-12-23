@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:54:11Z
+updated-at: 2026-12-23T18:54:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1639947
 claimed-at: 2026-12-23T18:54:06Z
@@ -47,8 +47,8 @@ review-gaps: |-
   note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:10 - a drag or m drops the server's warning that no definition-of-done item is ticked; there before this change, new ticket
 test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
 hunt-verdict: "pass: bughunt done at 543f88db, 2 change (both edges, no blocker, notes for the person), 0 pre-existing, 0 filed"
-review-verdict: "send-back: DoD 11 - a refused Accept or Answer ends in silence once the panel is closed or shows another ticket"
-review-round: 9
+review-verdict: "accept: the definition of done is met and the last review's blocker is closed (a refused Accept, Answer, Give back or filing is told when its panel is gone, checked against the real server); no blocker found, three edges noted"
+review-round: 11
 review-check: |-
   1. Build and start on a throwaway board (Go runs in docker here): cd /home/rukawa/orca/workspaces/jaira/zqgnkv && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-zqgnkv ./cmd/jaira ; then: export HOME=$(mktemp -d -p /home/rukawa/ai-tmp) && mkdir $HOME/repo && cd $HOME/repo && git init -q && git config user.name me && git config user.email me@example.invalid && git commit -q --allow-empty -m init && /home/rukawa/ai-tmp/jaira-zqgnkv init && for n in one two three; do /home/rukawa/ai-tmp/jaira-zqgnkv create "Ticket $n" --goal g --context c --dod d --assignee me; done && /home/rukawa/ai-tmp/jaira-zqgnkv web --port 4811 . Open the address it prints: three cards stand in Backlog. Drag one to Todo.
   2. seen by a person, search: press Ctrl K. "Recently touched" shows up to four tickets, below it the commands. Press the up arrow: the last row is marked. Type "logbook", wait until a row is marked, press Enter: the logbook opens.
@@ -60,12 +60,12 @@ review-check: |-
   8. seen by a person, the key list: press ?. Three columns: Everywhere, Board, Open ticket; E and B are listed under Everywhere. Repeat 2 to 8 in dark mode and in a narrow window.
   9. seen by a person, screen reader: start NVDA, VoiceOver or Orca and move a card. The reader speaks "<ID> moved to <lane>" once.
 review-verdict-gaps: |-
-  blocker: DoD 11 - core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:24 told() says nothing when the write is refused; the reason is drawn only in that ticket's panel. Press a on a sign-off ticket that the server refuses, then Esc or j: HTTP 409, the ticket stays in signoff, and the page shows no toast, no dialog and no message. Answer and resume does the same when the panel is closed before the reply. Reproduced on Chromium, Accept without any added delay.
-  note: edge: core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte:34 leave() - the same silence for File away and Archive from the panel: it fails, the panel is closed, nothing is said. DoD 11 does not name them. Fix: the same failure toast.
-  note: edge: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:21 - Ctrl K pressed before the board has loaded lists no recent tickets until the search is opened again. Fix: take the rows from the first list that is not empty.
-  note: limit: at 390 px the toast covers part of the open ticket's title while it lasts; it stays clear of the buttons.
-  note: elsewhere: core/web/ui/src/features/move-ticket/ui/MoveDialog.svelte:56 - the f key does nothing while the focus is in the text field, where the dialog puts it on opening; there before this change.
-  note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:139 worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
+  note: edge: core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:27 told() and widgets/ticket-panel/ui/Foot.svelte:37 leave() - a write that lands with a warning ("Moved, but not filed away", "not pushed yet", "could not be queued") tells the warning only in the panel. Accept, then close the panel before the answer: the toast says "moved to Done" and nothing of the warning; it shows again only when that ticket is reopened. The move itself did land, and it was silent before this ticket too. Fix: when the panel no longer shows the ticket, add noticeOf and unqueuedOf to the toast and let it stay, as Restore does.
+  note: edge: core/web/ui/src/pages/logbook/ui/LogbookPage.svelte:45 - Restore pressed on the Logbook page, then another page opened, then the server refuses: no message until the Logbook is opened again. Fix: tell it in a toast when the page is no longer shown.
+  note: edge: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:52 - Ctrl K pressed before the repository list has answered: "Create epic" arrives on top and takes the selection from "Go to the board". The new row is drawn as selected and nothing is written. Fix: keep the row that had the selection, as for the late recent tickets.
+  note: limit: when the answer of a write is lost on the way (connection cut), the message says "not accepted: Failed to fetch" although the server may have done it; the board shows the true lane.
+  note: limit: at 390 px a message that stays covers most of the open ticket's title until it is closed; it stays clear of the action buttons and the tabs.
+  note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:10 - a drag or m drops the server's warning that no definition-of-done item is ticked; there before this change, new ticket
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
