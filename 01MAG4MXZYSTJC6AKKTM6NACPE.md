@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:14:50Z
+updated-at: 2026-12-23T14:14:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -237,3 +237,4 @@ This replaces the stop before testing: the ticket goes through to signoff.
 - **2026-12-23 14:13 · Kinan** — critique round 8: none. Read only the four points of merge round 2 (note 14:05) and what merge 35d4f78a changed by hand (git show --remerge-diff), plus the auto-merged files point 2 names. All answered: S95K9J's page states and MoveHost both stay, Popover.svelte has the reopen fix and 'align', session.ts is the umbrella's own, no doubled top-level name or conflict marker is left, and the panel names an agent through workOf() and ticketState with no rule of its own. Checked at 35d4f78a: npm test 385/385, a fresh build equals the committed dist.
 Let stand: the panel no longer shows a quiet session or a second one on the same ticket. That follows from the one shared rule, that line was new with this ticket (0d41e07b), and the agents menu in the header still lists every session. The cast 'as unknown as BoardTicket' in TicketPanel.svelte: ticketState reads only 'filed' and the lane there, and the ticket's own shape has no 'filed'.
 Not run here: e2e and the Go suite. The claim is another shell's (DZQ75T-581878) and was not stolen.
+- **2026-12-23 14:14 · Kinan** — optimize round 8: no code to clean; one missing release note line and one stale comment corrected, no behaviour changed; details in review-gaps. Checked: npm test 385/385 before the comment edit, session.test.ts after it, go test ./core/web/... ./core/release/... exit 0, a fresh build equals the committed dist. Not run: e2e and the full Go suite (testing lane, once). origin/feat/web-board is still 6f3e067a, already merged. The claim is another shell's (DZQ75T-581878) and was not stolen.
