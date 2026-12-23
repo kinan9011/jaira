@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:47:28Z
+updated-at: 2026-12-23T17:47:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
@@ -39,10 +39,12 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
-  optimize round 5, on de88e497: three leftovers of bd254bb0 and an older test removed, no behaviour changed. SearchDialog.svelte focuses its bound input when it opens instead of looking it up a second way; the e2e test for a row that leaves uses the existing searchBox() instead of its own copy; the E and B unit test no longer imports keys.ts a second time.
-  Left: the 'chosen !== null' guard in the focus effect of SearchDialog.svelte looks redundant but is not: Firefox lets the scrolling result list itself take the focus while the answer is out, and without the guard the focus would be pulled away. Left the same second import in older tests of keys.test.ts, there before this ticket.
-  note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
-  note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
+  blocker: DoD 11 - core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:24 told() says nothing when the write is refused; the reason is drawn only in that ticket's panel. Press a on a sign-off ticket that the server refuses, then Esc or j: HTTP 409, the ticket stays in signoff, and the page shows no toast, no dialog and no message. Answer and resume does the same when the panel is closed before the reply. Reproduced on Chromium, Accept without any added delay.
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte:34 leave() - the same silence for File away and Archive from the panel: it fails, the panel is closed, nothing is said. DoD 11 does not name them. Fix: the same failure toast.
+  note: edge: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:21 - Ctrl K pressed before the board has loaded lists no recent tickets until the search is opened again. Fix: take the rows from the first list that is not empty.
+  note: limit: at 390 px the toast covers part of the open ticket's title while it lasts; it stays clear of the buttons.
+  note: elsewhere: core/web/ui/src/features/move-ticket/ui/MoveDialog.svelte:56 - the f key does nothing while the focus is in the text field, where the dialog puts it on opening; there before this change.
+  note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:139 worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
 test-verdict: "pass: at 5a21e121 npm test 400/400, fresh build equals dist, e2e Chromium 225/225, Firefox 225/225, go test -race -count=1 ./... exit 0; DoD 1-6 and 8-14 held, 7 and 15 (seen by a person) left open; own probes: chosen or focused recent row that leaves (archived, other board) selects nothing; read-only tickets dir and dead server show an error, disk unchanged, CLI exit 1; two pages and CLI plus page write at once, both land or one is refused; screenshots 1440/390 light/dark"
 hunt-verdict: "pass: bughunt done at 5a21e121 (whole), 1 change edge (note), 1 pre-existing (note for the person), 0 filed"
 review-verdict: "accept: no blocker; the diff meets every item an agent can judge, two small search edges go back once as fix-now"
