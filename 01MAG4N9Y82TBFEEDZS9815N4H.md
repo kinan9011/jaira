@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:42:01Z
+updated-at: 2026-12-23T14:42:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -113,3 +113,4 @@ claimed-at: 2026-12-23T14:06:06Z
 - Aliases: 6NACPE and ZQGNKV both still use them (checked 2026-12-23), so item 6 stays for the second round.
 - **2026-12-23 14:09 · Kinan** — pre-process: input classes. Empty: no lanes, no notes in the build, no epic name beside the title. Large: about 45 releases on one page, a 200-letter lane or epic name, a hand-written model name (dropdown). Special characters: Cyrillic in the languages; notes, lane and epic texts stay text, never markup. Two at once: another session moves a ticket into the lane being switched off (server refuses), quick double picks (the newest answer speaks for its row, tests exist), a repo switch while a write is out (tests exist). Halfway failure: a lost answer keeps what was typed (tests exist). Permissions: browser notifications blocked, unsupported or dismissed; storage switched off, where compact cards only last for the visit. CRLF, Windows and paths: not touched. Blocker rule: default.
 - **2026-12-23 14:11 · Kinan** — in-progress: the roadmap arrow failure reproduced as guessed: focus() alone leaves the box partly outside the .frame at 390px; preventScroll + scrollIntoView(nearest) fixes it. All three edges reproduced by failing e2e before the fix.
+- **2026-12-23 14:42 · Kinan** — teamlead 2026-12-23, through the dispatcher: definition-of-done items 21 and 22 (from the review of 6NACPE) are done in the second round, together with item 6, after ZQGNKV is merged into feat/web-board, because ZQGNKV changes TicketPanel.svelte too. Open items 6, 21 and 22 are no finding in the first critique and optimize round. 6NACPE is in feat/web-board (7d0f28a4): it is merged into this branch once the first round's in-progress work is committed. Stop before testing until ZQGNKV is in. The final report names the head sha and, for that head, e2e Chromium, e2e Firefox, npm test, go test, hunt and review verdict. The items 'seen by a person' stay open; the teamlead carries out the acceptance.
