@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:52:59Z
+updated-at: 2026-12-23T03:24:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -61,7 +61,7 @@ claimed-at: 2026-12-23T02:48:35Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Global rules. Paths are under core/web/ui/src/. Use the tokens and .btn/.badge/.chip/.kbd of app/styles.css, no new dependency, plain words in UI text. Look: board.css and Main.dc.html in the main checkout, .ai/web-board-design/. Do not restyle cards, lanes, the panel, search or move dialogs. Each step: failing test first, then code, then npm test; commit code and ticket file together.
+- [x] Global rules. Paths are under core/web/ui/src/. Use the tokens and .btn/.badge/.chip/.kbd of app/styles.css, no new dependency, plain words in UI text. Look: board.css and Main.dc.html in the main checkout, .ai/web-board-design/. Do not restyle cards, lanes, the panel, search or move dialogs. Each step: failing test first, then code, then npm test; commit code and ticket file together.
 - [ ] shared/lib/filterterm.ts: add conditions(filter: string): { key: string; value: string; without: string }[]. One entry per value of a key:value term (key lower-cased, value as typed without quotes), one per other term (key "", value the term without quotes). without = the filter with only that value or term taken out, other raw parts, quotes and order kept (key:a,b minus a is key:b; the last value takes the term out). Known keys are those of matchField in core/filter/filter.go; a known key with no value gives no entry; an unknown key (http:x) is a word. Equal entries (any case) appear once and without removes them all. Tests: the classes of the chips DoD item, exact without strings, e.g. "tag:a tag:b tag:c" minus c is "tag:a tag:b"; user:"Doe, John",sam minus sam is user:"Doe, John".
 - [ ] shared/lib/live.ts: replace connected by offline (starts false, true in onerror, false in onopen) and add retrying (false). Add reconnect(): nothing unless running; cancel the waiting retry, close the stream, attempt = 0, retrying = true, connect(), reloadAll(). onopen and onerror set retrying false. Every stream handler returns when its stream is no longer the current one. refresh() returns Promise.all of its two loads. Export reconnect from app/model/store.svelte.ts. Tests in live.test.ts: no offline before the first open; reconnect during backoff leaves one open stream and no live timer; pressed twice closes the first; a late event or error of a closed stream changes nothing; backoff starts at 1000 again; reconnect while paused reads only on resume.
 - [ ] New shared/ui/Popover.svelte: props label, anchor (HTMLElement), width = 300, onclose, onkeydown?, children. A <dialog class="pop"> with showModal and use:closeBeside, transparent backdrop, position fixed 6px under the anchor, right edges aligned, clamped 8px inside the window, max-height min(460px, 70vh, room below), placed again on window resize; below 760px left and right 12px. Look of .pop, .pop h3 and .item in board.css (44px rows below 760px), animation with the existing tokens. Add the icons filter and down to shared/ui/Icon.svelte.
