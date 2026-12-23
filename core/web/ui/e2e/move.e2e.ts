@@ -4262,6 +4262,13 @@ const searchBox = () => search().getByRole('textbox');
 const option = (name: string | RegExp) => search().getByRole('option', { name });
 const chosen = () => search().locator('[role="option"][aria-selected="true"]');
 const toast = () => page.locator('.toast');
+// Moved and hovered again until the page says the pointer is on the toast.
+const restOnToast = () =>
+  until(async () => {
+    await page.mouse.move(5, 500);
+    await toast().hover();
+    return toast().evaluate((t) => t.matches(':hover'));
+  }, 'the pointer never got onto the toast');
 const said = () => page.locator('.said[role="status"]');
 const openSearch = async () => {
   await page.keyboard.press('Control+k');
@@ -4424,26 +4431,9 @@ test('a toast stays while hovered and goes after', async () => {
   await home();
   const id = ticket('hovered');
   await drag(id, 'backlog');
-  // A mouse move straight after a drag may not reach the page: move until it says the pointer is on the toast.
-  await until(async () => {
-    await page.mouse.move(5, 500);
-    await toast().hover();
-    return toast().evaluate((t) => t.matches(':hover'));
-  }, 'the pointer never got onto the toast');
-  // Watched while the pointer rests, so a failure says why it left.
-  const box = (await toast().boundingBox())!;
-  await page.evaluate(([x, y]) => {
-    const beat = setInterval(() => {
-      const t = document.querySelector('.toast');
-      if (!t) return clearInterval(beat);
-      if (t.matches(':hover')) return;
-      const under = document.elementFromPoint(x, y);
-      (window as { lost?: string }).lost ??= `:hover lost, under the pointer ${under?.outerHTML.slice(0, 80) ?? 'nothing'}, toast at y ${t.getBoundingClientRect().y}`;
-    }, 100);
-  }, [box.x + box.width / 2, box.y + box.height / 2]);
+  await restOnToast();
   await page.waitForTimeout(6000);
-  const lost = await page.evaluate(() => (window as { lost?: string }).lost ?? ':hover was not seen lost');
-  assert.equal(await toast().count(), 1, `it left under the pointer; ${lost}`);
+  assert.equal(await toast().count(), 1, 'it left under the pointer');
   await page.mouse.move(5, 500);
   await toast().waitFor({ state: 'detached', timeout: 10000 });
 });
@@ -4457,11 +4447,7 @@ test('a toast stays under a resting pointer while the board changes after a drag
     await page.locator('section.lane').first().waitFor();
     const id = ticket(`resting ${round}`);
     await drag(id, 'backlog');
-    await until(async () => {
-      await page.mouse.move(5, 500);
-      await toast().hover();
-      return toast().evaluate((t) => t.matches(':hover'));
-    }, 'the pointer never got onto the toast');
+    await restOnToast();
     // Two cards come, one leaves its lane.
     ticket(`beside ${round}`);
     const other = ticket(`leaving ${round}`);

@@ -404,6 +404,37 @@ func TestHubListAnswersAlthoughTheScanOfABrokenRepoHangs(t *testing.T) {
 	}
 }
 
+// A scan still running on a handle that was replaced meanwhile says nothing
+// about the new one.
+func TestHubDropsTheAnswerForAReplacedHandle(t *testing.T) {
+	f := newFixture(t, "gone")
+	f.hub.NoWatch = true
+	f.hub.Reconcile()
+	gone := f.boards[f.root("gone")]
+	gone.set("a", 0, errors.New("the board is not readable"))
+	f.hub.Reconcile()
+
+	hold := make(chan struct{})
+	gone.mu.Lock()
+	gone.hold = hold
+	gone.mu.Unlock()
+	f.repos() // leaves its scan hanging
+	e := f.hub.repos[f.hub.order[0]]
+	e.mu.Lock()
+	old, running := e.handle, e.again
+	e.mu.Unlock()
+	if running == nil || !f.hub.reopen(e, old) {
+		t.Fatalf("scan running %t, or no reopen", running != nil)
+	}
+	close(hold)
+	<-running
+	e.mu.Lock()
+	defer e.mu.Unlock()
+	if e.err != "" {
+		t.Fatalf("the old handle's answer landed: %q", e.err)
+	}
+}
+
 func TestHubFollowsTheProjectList(t *testing.T) {
 	f := newFixture(t, "alpha")
 	f.hub.Reconcile()

@@ -82,7 +82,7 @@ paths are under one origin, `http://127.0.0.1:4747`.
 |---|---|---|
 | `GET /api/hello` | built | `{"app":"jaira-web","version","pid"}`. How a second `jaira web` tells a jaira server from anything else on the port. |
 | `POST /api/repos` | built | `{"root": abs path}` serves one more repository until the hub stops. Behind the usual write guard plus a loopback peer check; body at most 64 KiB (413). Relative path or malformed body 400, a root that is not a jaira board 422 (not kept, not listed). Answers the `RepoInfo`; a listed root adds nothing. |
-| `GET /api/repos` | built | `[{key, name, root, open, start?, hidden?, error?}]` in project-list order. `open` is the open-ticket count; `start` is true on the repo `jaira web` was started in. A repo that cannot be opened is listed with `error`; the others serve. A start repo the project list does not hold (a linked worktree) is appended last with `start` and `hidden`, so the UI knows it; the UI never lists or selects it. |
+| `GET /api/repos` | built | `[{key, name, root, open, start?, hidden?, error?}]` in project-list order. `open` is the open-ticket count; `start` is true on the repo `jaira web` was started in. A repo that cannot be opened is listed with `error`; the others serve. Before it answers, it scans again the open repositories listed with an error and waits 1 s at most. A start repo the project list does not hold (a linked worktree) is appended last with `start` and `hidden`, so the UI knows it; the UI never lists or selects it. |
 | `GET /api/events` | built | Server-sent events, below. |
 | `GET /api/search?q=` | built (YWGZM3) | The board filter (`core/filter`) over every ticket of every listed repository: all boards, refs, logbook, archive, and rejected tickets that lie on no board. `place` is `board`, `ref`, `logbook`, `archive` or `rejected`. `{results[{repo, repo_name, board, id, handle, title, lane, place, updated_at}], more, errors[{repo, error}]}`, newest first, at most 50 per repository (`more` says one had more). A repository that cannot be opened, or takes over 5 s, is named in `errors` and the others still answer. An empty `q` finds nothing. |
 
@@ -155,6 +155,8 @@ data: {"paths":null}
   2 s that compares a fingerprint (id, board, lane, `updated_at`, ref marks, the
   outbox and the session files) to catch ref moves and a missed inotify event.
   A CLI write in another terminal reaches the stream within 1 s.
+  A failed scan seen by the watcher is listed only if a second look 1.5 s later
+  fails too; the rescan lists it at once.
 - A client that disconnects ends its goroutine. A slow client never blocks the
   watcher or another client: events wait in a per-client set keyed by repo and
   kind, so a burst reaches it as one event. A comment is sent every 15 s.

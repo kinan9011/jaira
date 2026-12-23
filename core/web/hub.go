@@ -453,6 +453,9 @@ func (h *Hub) look(e *repoEntry, hd *Handle, hold bool) (sc Scanned, listing, mo
 	sc, err := recoverRepo(hd.Board.Scan)
 	e.mu.Lock()
 	defer e.mu.Unlock()
+	if e.handle != hd { // reopened meanwhile: this answer is the old handle's
+		return Scanned{}, false, false, false
+	}
 	if err != nil {
 		if hold && e.err == "" {
 			return Scanned{}, false, false, true
