@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:51:54Z
+updated-at: 2026-12-23T05:51:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
@@ -166,3 +166,4 @@ No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 05:08 · Kinan** — hunt report: 1 finding, 1 change, 0 blockers, a note on AE8R5G; the two change findings of the first hunt no longer reproduce | read whole: none, no new source file; read as a diff since 3d65362b: RoadmapPage.svelte, RoadmapGraph.svelte, move.e2e.ts, release note, spec; dist rebuilt from source and identical; npm test 321/321, e2e 158/158 in Chromium and in Firefox | not checked: go test (no Go file changed since 3d65362b), a real phone; one Firefox run of my own scratch probe failed and passed on the rerun, its cause was not looked into
 - **2026-12-23 05:08 · Kinan** — bughunt: done at 64fe273c - 1 finding (1 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/AE8R5G.md core/web/ui/dist/assets/index-BLoTzS6F.js core/web/ui/dist/assets/index-BZsldUmW.css core/web/ui/dist/assets/index-CPmRcQdc.js core/web/ui/dist/assets/index-CPwPhJZn.js core/web/ui/dist/assets/index-CeLEarkL.css core/web/ui/dist/assets/index-CmIB5KdV.js core/web/ui/dist/assets/index-Crx3Tva2.css core/web/ui/dist/assets/index-DXIjtou2.css core/web/ui/dist/assets/index-g0af4tuQ.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/entities/milestone/index.ts core/web/ui/src/entities/milestone/model/ratio.test.ts core/web/ui/src/entities/milestone/model/ratio.ts core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte core/web/ui/src/entities/milestone/ui/MilestoneMeter.svelte core/web/ui/src/features/edit-milestone/ui/ChoosePlus.svelte core/web/ui/src/features/edit-milestone/ui/ConfirmRemove.svelte core/web/ui/src/features/edit-milestone/ui/ConnectPicker.svelte core/web/ui/src/features/edit-milestone/ui/MilestoneForm.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts core/web/ui/src/widgets/roadmap-graph/model/geometry.ts core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte docs/superpowers/specs/2026-12-19-web-board-design.md
 - **2026-12-23 05:36 · Kinan** — testing: note: edge: selection moved by keys onto a box partly in the frame stays cut off (bughunt 05:08; RoadmapGraph.svelte focusTarget); not a blocker - box stays selected, Enter acts on it; fix: after focus() call scrollIntoView({block:'nearest',inline:'nearest'}), e2e at 390px over a chain of 6
+- **2026-12-23 05:51 · Kinan** — review: done at 64fe273c
