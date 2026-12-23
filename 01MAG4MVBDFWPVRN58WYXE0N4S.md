@@ -30,7 +30,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T00:35:52Z
+updated-at: 2026-12-23T00:35:57Z
 updated-by: Kinan
 ---
 
@@ -47,6 +47,7 @@ updated-by: Kinan
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
+- [ ] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
 
 ## Options
 
