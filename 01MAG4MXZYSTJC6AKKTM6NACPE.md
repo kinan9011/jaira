@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T10:40:25Z
+updated-at: 2026-12-23T10:40:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3439900
 claimed-at: 2026-12-23T09:20:44Z
@@ -44,7 +44,7 @@ review-gaps: |-
   round 6, only ca26cde4 is new since the last optimize. Folded: the rule 'the picked lane while it is still offered, else in-progress' stood twice, in Ask.svelte and Decide.svelte; it now sits once in startLane (features/edit-ticket/model/panel.ts) with two unit checks. Left: 'parking' in TicketPanel.svelte and panelLane in App.svelte both look up the ticket's lane, but App leaves the logbook out and needs name and tint, so they differ. Left: picks are a map of their own beside the drafts, because a lane can be picked before any text exists. Nothing dead found: the parking prop is gone everywhere. Still open from the review:
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
-hunt-verdict: "pass: bughunt done at 2ed105e1, 0 change, 0 pre-existing"
+hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
 test-verdict: "pass: at bf137b65 (feat/web-board 6F39PB merged, dist rebuilt): go vet and go test ./... -race -count=1 exit 0, npm test 339/339, e2e 190/190 Chromium and Firefox; DoD 1-8 and 10-17 hold, named tests exist and pass; scratch board: answer moves, notes and empties the question; two parallel answers give 200 and 409 with one note (5 runs); two parallel same-lane notes both land; stale move, note, reject, delete are 409 and read-only disk 500, ticket unchanged; epics page opens the panel and Create epic keeps panel keys and Escape off it; DoD 9 (seen by a person) left for the person"
 review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds. One small edge goes back first (fix-now). Item 9, seen by a person, is open as it should be"
 review-round: 5
