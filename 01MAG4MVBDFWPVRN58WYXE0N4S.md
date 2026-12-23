@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:56:33Z
+updated-at: 2026-12-23T06:56:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3846705
 claimed-at: 2026-12-23T06:53:02Z
@@ -94,3 +94,10 @@ Place badges, beside the state: behind-ref = Pull, on-ref-only = Read-only (tool
 Round n only from round 2 on and not in the terminal lane or on a filed card.
 Ticks come from dod_items; superseded counts as settled, so n/m equals card.dod_done/dod_total. They must shrink: 60 ticks at 10px are wider than the card.
 At work = card.band agent or review, or a session that is not quiet and names the ticket, and only in a lane of kind work with no open question. Without a session text the line says 'Being worked on' (a claim can also be a person's).
+- **2026-12-23 06:56 · Kinan** — Why a wrapper, and other traps found by reading (pre-process 2026-12-23).
+board.css gives each lane min-height:100% and height:max-content. Then a short or thin lane ends after one screen, and once the board is scrolled down there is nothing under the pointer to drop on. So: .board is the scroller, inside it one .lanes flex row with min-height:100% and automatic height, lanes stretched. All lanes are then as tall as the tallest, and sticky headers hold.
+content-visibility:auto on the card clips what is drawn outside its box: put the ring at inset 0, not -1px, or it is cut. Box shadows are not clipped. contain-intrinsic-size must grow with the new card height.
+A lane lit by a drag needs a solid header background (hover tint over var(--body)); the design makes it transparent and cards show through.
+Flow map: at 14 lanes with the panel open a stage is under 50px and +n would be cut. Give stages a minimum width (about 96px with cap 5, 72px with cap 3), let the map scroll sideways in an inner row, and measure the bar against that row.
+Playwright: lane(x).hover() aims at the middle of the section, which is now as tall as the longest lane. If hold() gets flaky, hover the header or the sideways name instead.
+Tag and milestone dots: slots() already gives a dark and a light value; light-dark(l, d) works since color-scheme is set. slots() stays, five other places use it.
