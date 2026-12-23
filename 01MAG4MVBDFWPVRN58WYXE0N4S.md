@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:16:03Z
+updated-at: 2026-12-23T11:16:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -50,6 +50,21 @@ review-round: 3
 review-verdict-gaps: |-
   note: limit: DoD 13 says an open question counts as waiting for a person in any lane, but the code goes by the lane only (columns.ts ticketState): a question a worker leaves in a work lane shows no Asks you, no ring and no diamond, only the Needs me count and h find it. Decided by the dispatcher on 2026-12-23 09:28, not by Kinan, because no move clears an answered question and finished cards then said Asks you; accept it, or widen the rule again once VEA1MT is done
   note: elsewhere: VEA1MT - an already answered question still counts in Needs me and under h (columns.ts waitsForPerson), there before this change
+review-check: |-
+  1. Build it: cd /home/rukawa/orca/workspaces/jaira/xe0n4s && mkdir -p ~/ai-tmp/xe0n4s-check && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/xe0n4s-check/jaira ./cmd/jaira
+  2. Make a throwaway board. Paste this in a new terminal (it changes HOME there, so your own boards stay untouched): J=$HOME/ai-tmp/xe0n4s-check/jaira; T=$(mktemp -d $HOME/ai-tmp/xe0n4s-check/try-XXXX); export HOME=$T JAIRA_HOME=$T/.jaira; cd $T; git init -q; git config user.name me; git config user.email me@example.invalid; git commit -q --allow-empty -m i; $J init; for i in $(seq 1 30); do $J create "Card $i" --goal g --context c --dod one --dod two --assignee me; done; ids=($($J list --json | grep -o "\"handle\": *\"[A-Z0-9]*\"" | cut -d"\"" -f4)); for i in ${ids[@]:0:12}; do $J move $i --to todo; done; for i in ${ids[@]:0:3}; do $J move $i --to in-progress; $J claim $i; done; $J move ${ids[3]} --to human --question "blue or red?"
+  3. Start it: $J web --port 4799 --no-open and open http://127.0.0.1:4799/ in Chrome.
+  4. Look at the board (DoD 9): three cards in the implementing lane have a moving ring and say Being worked on; the card in HITL says Asks you and has an orange ring; Backlog has a tray icon, agent lanes a robot icon.
+  5. Click Theme at the bottom left until it is light, then dark: every card, badge and tick stays readable in both.
+  6. Look at the marks above the lanes, then click Done there: the board scrolls to Done and the bar under the marks moves along.
+  7. Drag one card from Backlog to Todo (DoD 9 and 18): a tilted copy of the card follows the pointer, Todo lights up, the card lands there.
+  8. Ctrl-click three cards in Backlog and drag one of them to Todo: the tilted copy carries a blue 3, all three land.
+  9. Make the window narrow so not all lanes fit. Drag a card and hold it at the right edge: the board scrolls on (DoD 18).
+  10. Drag a card onto Backlog in the marks above the lanes: it moves to Backlog.
+  11. Make the window as narrow as a phone, or use the phone view of the developer tools at 390px (DoD 9): one lane fills most of the width, swiping stops at a lane, nothing sticks out sideways.
+  12. Open the same address in Firefox and repeat steps 7 to 9: same picture, same result.
+  13. Decide on DoD 13: run $J set <a handle from Todo> question="which one?" and look at that card: it shows no Asks you, only the Needs me button finds it. Fine, or send it back.
+  14. Press Ctrl-C in the terminal and close it.
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
