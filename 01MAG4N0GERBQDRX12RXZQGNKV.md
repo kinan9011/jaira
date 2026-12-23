@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:16:58Z
+updated-at: 2026-12-23T10:17:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -44,7 +44,8 @@ claimed-at: 2026-12-23T09:28:44Z
 - [x] E and B open Epics and Board and are listed under ?
   proof: shared/lib/keys.ts rows E and B; keys.test.ts 'E and B go to Epics and Board'; e2e 'E and B open Epics and Board, and ? lists them'
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Search, Toast, File away, moves, key map E and B
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
 - [ ] No message offers Undo; filing and archiving offer Restore (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
