@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:05:51Z
+updated-at: 2026-12-23T09:05:54.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1586687
 claimed-at: 2026-12-23T08:13:12Z
