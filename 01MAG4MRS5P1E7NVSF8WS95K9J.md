@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:44:40.001Z
+updated-at: 2026-12-23T05:36:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
@@ -127,3 +127,4 @@ How the finding was found: 14592 made-up filters through addValue, comparing con
 Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in core/filter/filter.go does not, although the comment on top of filterterm.ts says both follow the same rules. No case in terms.json covers it. The terminal board's gap is older than this ticket.
 - **2026-12-23 04:43 · Kinan** — critique round 2: fixed with the trim named in the finding. A throwaway brute force over 814359 (filter, key, value) cases compared conditions() before and after addValue: 0 wrong. No new release note line: the fault was never released and the tick line in S95K9J.md already says it. At this tree: npm test 356, e2e Chromium 162/162, go test ./... ok, dist rebuilt. Firefox not rerun (pure string function change).
 - **2026-12-23 04:44 · Kinan** — critique round 3: nothing left. Read only the finding of round 2 and the commit that answers it (c42c5a85): the trim is in addValue as named, the asked-for case is in filterterm.test.ts. An own run over 333333 made-up filters through addValue: 0 lost a condition, 0 missed the new value. npm test 356 pass. Still let stand: the setTerm / Set difference for a value ending in a colon (note of round 2).
+- **2026-12-23 05:36 · Kinan** — optimize: two e2e tests of this ticket failed now and then on a busy machine, on the code before this cleanup as well as after it. Cause is the test, not the page: (1) boardSays never answered a board read whose server had been killed, so the page waited for ever; it now aborts the request. (2) 'a read that fails beside a board on screen' set its route while the page was still reading, and Playwright then can hang the page's requests: 8 of 494 rounds failed (old binary 3 of 256, new 5 of 238), 0 of 372 with the route set before the page loads. The beforeEach unrouteAll now ignores a handler that is still answering. Known and left: Retry now joins a board read already on its way, so a read that never ends would block it; on 127.0.0.1 only the test produced that.
