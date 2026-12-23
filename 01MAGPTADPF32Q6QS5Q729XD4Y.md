@@ -1,7 +1,7 @@
 ---
 id: 01MAGPTADPF32Q6QS5Q729XD4Y
 title: Web board stays on Loading when one ticket lies in two logbook folders
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:34:39Z
+updated-at: 2026-12-23T20:34:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -28,6 +28,10 @@ outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web
 outcome-resolves: "One card per ticket, the file FiledAwayIDs picks; a copy inside the window is shown when that one is too old, undated or broken. Board page loads in Chromium for two folders and hand copy. Checked: concurrency (read only, no shared state added), error paths (broken file skipped as before, earlier copy stays), unusual input (hand copy either side, old folder name, undated, too old, broken, no id refused by Decode), permissions (nothing new trusted). Two files of one id in .jaira/tickets/ still blank the page: other source, follow-up ticket."
 review-summary: none
 review-gaps: "Simplified, same behaviour: LoggedSince (core/ticket/store.go) is one if/else instead of a nested if with continue; the Go table's want index, only ever 0 or -1, is now a bool; the e2e test takes the filed path from 'jaira show' instead of scanning the logbook folder. Left: Filed in internal/cli/web_logbook.go also drops repeats, but over the whole history plus rejected tickets and without a window, so the two do not share code; FiledAwayIDs is not called from LoggedSince because it reads every folder of the history. No dead code, no extra file reads."
+round: 2
+back-from: testing
+back-by: lane
+back-count: 1
 ---
 
 # Web board stays on Loading when one ticket lies in two logbook folders
