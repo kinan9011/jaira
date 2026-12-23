@@ -9,4 +9,4 @@
 - Choose a row again in Ctrl K (⌘K) in 'jaira web' when the one you were on leaves the board: nothing is selected then, and the cursor is back in the search field.
 - Read the message that stays in 'jaira web' when a change started in the ticket panel is refused after you closed the panel or opened another ticket: it names the ticket and the reason, and nothing was written.
 - Open Ctrl K (⌘K) in 'jaira web' before the board has loaded: the recently touched tickets appear once it has.
-- In the browser, expect a repository that stops opening to say so at once, also on a busy machine with large boards, and press Try again after repairing it: the list is read again right then.
+- In the browser, expect a repository that stops opening to say so within a few seconds, also on a busy machine with large boards (a break of about a second, as a git switch there and back, is mostly not shown), and press Try again after repairing it: the list is read again right then.

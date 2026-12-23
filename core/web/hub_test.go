@@ -30,7 +30,8 @@ type fakeBoard struct {
 	// reopen is what Scan asks of the hub.
 	reopen bool
 	// hold, when set, makes Scan wait until it is closed.
-	hold chan struct{}
+	hold  chan struct{}
+	scans int // Scan calls
 }
 
 func (f *fakeBoard) Board(board, _ string) (*Board, error) {
@@ -48,6 +49,7 @@ func (f *fakeBoard) Detail(id string) (map[string]any, error) {
 }
 func (f *fakeBoard) Scan() (Scanned, error) {
 	f.mu.Lock()
+	f.scans++
 	hold := f.hold
 	f.mu.Unlock()
 	if hold != nil {
@@ -300,7 +302,10 @@ func TestHubListsABreakAndARepairWhileTheRescanIsBusyElsewhere(t *testing.T) {
 	listed := func(want bool) {
 		t.Helper()
 		var got RepoInfo
-		for end := time.Now().Add(3 * time.Second); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
+		for end := time.Now().Add(4 * time.Second); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
+			if want { // further events must not push the second look back
+				touch(t, f.root("gone"))
+			}
 			if got = f.repos()[1]; (got.Error != "") == want {
 				return
 			}
@@ -310,13 +315,93 @@ func TestHubListsABreakAndARepairWhileTheRescanIsBusyElsewhere(t *testing.T) {
 
 	// The watcher sees the files go.
 	gone.set("a", 0, errors.New("the board is not readable"))
-	if err := os.WriteFile(filepath.Join(f.root("gone"), "x"), nil, 0o644); err != nil {
-		t.Fatal(err)
-	}
+	touch(t, f.root("gone"))
 	listed(true)
 	// Nothing watches a board that was away: reading the list looks again.
 	gone.set("b", 1, nil)
 	listed(false)
+}
+
+// touch is a file change the watcher of dir sees.
+func touch(t *testing.T, dir string) {
+	t.Helper()
+	if err := os.WriteFile(filepath.Join(dir, "x"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// events are the kinds published to c so far that concern key or the list.
+func events(c *client, key string) (change, repos bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	_, change = c.pending[pendingKey{"change", key}]
+	_, repos = c.pending[pendingKey{"repos", ""}]
+	clear(c.pending)
+	return change, repos
+}
+
+// A break shorter than the second look is not listed, and the board that is
+// back is announced although no file event says so.
+func TestHubDoesNotListAShortBreak(t *testing.T) {
+	f := newFixture(t, "gone")
+	f.hub.Reconcile()
+	gone, key := f.boards[f.root("gone")], f.repos()[0].Key
+	c := f.hub.broker.subscribe()
+
+	gone.set("a", 0, errors.New("the board is not readable"))
+	touch(t, f.root("gone"))
+	time.Sleep(time.Second)
+	if change, repos := events(c, key); !change || repos || f.repos()[0].Error != "" {
+		t.Fatalf("during the break: change %t, repos %t, %+v", change, repos, f.repos())
+	}
+	gone.set("a", 0, nil) // no write: nothing more arrives
+	time.Sleep(secondLook)
+	if change, repos := events(c, key); !change || repos || f.repos()[0].Error != "" {
+		t.Fatalf("after it: change %t, repos %t, %+v", change, repos, f.repos())
+	}
+}
+
+func TestHubReadingTheListSaysAChangeItSaw(t *testing.T) {
+	f := newFixture(t, "gone")
+	f.hub.NoWatch = true
+	f.hub.Reconcile()
+	gone := f.boards[f.root("gone")]
+	gone.set("a", 0, errors.New("the board is not readable"))
+	f.hub.Reconcile()
+	c := f.hub.broker.subscribe()
+
+	gone.set("b", 1, nil) // back, with other content
+	got := f.repos()[0]
+	if change, repos := events(c, got.Key); got.Error != "" || !change || !repos {
+		t.Fatalf("change %t, repos %t, %+v", change, repos, got)
+	}
+}
+
+func TestHubListAnswersAlthoughTheScanOfABrokenRepoHangs(t *testing.T) {
+	f := newFixture(t, "gone")
+	f.hub.NoWatch = true
+	f.hub.Reconcile()
+	gone := f.boards[f.root("gone")]
+	gone.set("a", 0, errors.New("the board is not readable"))
+	f.hub.Reconcile()
+
+	hold := make(chan struct{})
+	gone.mu.Lock()
+	gone.hold, gone.scans = hold, 0
+	gone.mu.Unlock()
+	for range 3 {
+		begun := time.Now()
+		if got := f.repos()[0]; got.Error == "" || time.Since(begun) > listWait+2*time.Second {
+			t.Fatalf("after %s: %+v", time.Since(begun), got)
+		}
+	}
+	close(hold)
+	time.Sleep(200 * time.Millisecond) // whoever queued scans now
+	gone.mu.Lock()
+	defer gone.mu.Unlock()
+	if gone.scans != 1 {
+		t.Fatalf("%d scans for three reads of the list, want 1", gone.scans)
+	}
 }
 
 func TestHubFollowsTheProjectList(t *testing.T) {

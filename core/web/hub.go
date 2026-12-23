@@ -201,8 +201,17 @@ type repoEntry struct {
 	stopWatch chan struct{}
 	closeFsn  func()
 
-	scanning sync.Mutex // one look at a time, so an older answer never lands last
+	scanning sync.Mutex    // one look at a time, so an older answer never lands last
+	again    chan struct{} // closed when lookAgain's look ends; nil with none running
 }
+
+const (
+	// secondLook is how long the watcher waits to see a failed scan again
+	// before it is listed: a git switch away and back takes about a second.
+	secondLook = 1500 * time.Millisecond
+	// listWait is how long reading the list waits for lookAgain.
+	listWait = time.Second
+)
 
 func (h *Hub) logf(format string, args ...any) {
 	if h.Log != nil {
@@ -420,7 +429,7 @@ func (h *Hub) openEntry(e *repoEntry) (changed bool) {
 		e.mu.Unlock()
 	}
 
-	sc, listing, moved := h.look(e, hd)
+	sc, listing, moved, _ := h.look(e, hd, false)
 	changed = changed || listing
 	if moved {
 		h.broker.publish(Event{Kind: "change", Repo: e.key})
@@ -433,44 +442,73 @@ func (h *Hub) openEntry(e *repoEntry) (changed bool) {
 
 // look scans e and records what came of it: the error, or the open count and
 // the fingerprint. listing reports whether the repository's listing changed,
-// moved whether its files did since the last look.
+// moved whether its files did since the last look. With hold, a scan that
+// fails on a repository listed without an error is not recorded: held says so.
 //
 // Reconcile is not the only caller: it scans one repository after the other,
 // and on a busy machine this one may be seconds off.
-func (h *Hub) look(e *repoEntry, hd *Handle) (sc Scanned, listing, moved bool) {
+func (h *Hub) look(e *repoEntry, hd *Handle, hold bool) (sc Scanned, listing, moved, held bool) {
 	e.scanning.Lock()
 	defer e.scanning.Unlock()
 	sc, err := recoverRepo(hd.Board.Scan)
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	if err != nil {
+		if hold && e.err == "" {
+			return Scanned{}, false, false, true
+		}
 		if msg := err.Error(); e.err != msg {
 			h.logf("repo %s (%s): %v", e.name, e.root, err)
 			e.err, listing = msg, true
 		}
-		return Scanned{}, listing, false
+		return Scanned{}, listing, false, false
 	}
 	listing = e.err != ""
 	moved = e.seen && sc.Fingerprint != e.fp
 	e.err, e.open, e.fp, e.seen = "", sc.Open, sc.Fingerprint, true
-	return sc, listing, moved
+	return sc, listing, moved, false
 }
 
 // lookAgain scans the open repositories that are listed with an error. No
 // watcher sees a board come back, and the page asks for the list on 'Try again'.
+// It waits listWait at most: a scan that hangs goes on alone, and a later call
+// waits for that one instead of starting another.
 func (h *Hub) lookAgain() {
 	h.mu.RLock()
 	all := slices.Collect(maps.Values(h.repos))
 	h.mu.RUnlock()
+	var running []chan struct{}
 	for _, e := range all {
 		e.mu.Lock()
-		hd, broken := e.handle, e.err != ""
-		e.mu.Unlock()
-		if hd == nil || !broken {
-			continue
+		hd := e.handle
+		if hd != nil && e.err != "" {
+			if e.again == nil {
+				done := make(chan struct{})
+				e.again = done
+				go func() {
+					_, listing, moved, _ := h.look(e, hd, false)
+					if moved {
+						h.broker.publish(Event{Kind: "change", Repo: e.key})
+					}
+					if listing {
+						h.broker.publish(Event{Kind: "repos"})
+					}
+					e.mu.Lock()
+					e.again = nil
+					e.mu.Unlock()
+					close(done)
+				}()
+			}
+			running = append(running, e.again)
 		}
-		if _, listing, _ := h.look(e, hd); listing {
-			h.broker.publish(Event{Kind: "repos"})
+		e.mu.Unlock()
+	}
+	late := time.After(listWait)
+	for _, done := range running {
+		select {
+		case <-done:
+		case <-late:
+			return
 		}
 	}
 }
@@ -522,19 +560,32 @@ func (e *repoEntry) watch(h *Hub, hd *Handle) {
 	e.stopWatch = make(chan struct{})
 	stop, key := e.stopWatch, e.key
 	go func() {
+		// The second look at a failed scan; nil with none due. It comes without
+		// a further file event: a folder that is back may send none.
+		var again <-chan time.Time
+		look := func(paths []string, hold bool) {
+			// The rescan compares against the fingerprint; look moving it
+			// here keeps one change from arriving twice.
+			_, listing, _, held := h.look(e, hd, hold)
+			h.broker.publish(Event{Kind: "change", Repo: key, Paths: paths})
+			if listing {
+				h.broker.publish(Event{Kind: "repos"})
+			}
+			if !held {
+				again = nil
+			} else if again == nil { // never pushed back by further events
+				again = time.After(secondLook)
+			}
+		}
 		for {
 			select {
 			case <-stop:
 				return
 			case paths := <-ch:
 				sort.Strings(paths)
-				// The rescan compares against the fingerprint; look moving it
-				// here keeps one change from arriving twice.
-				_, listing, _ := h.look(e, hd)
-				h.broker.publish(Event{Kind: "change", Repo: key, Paths: paths})
-				if listing {
-					h.broker.publish(Event{Kind: "repos"})
-				}
+				look(paths, true)
+			case <-again:
+				look(nil, false)
 			}
 		}
 	}()
