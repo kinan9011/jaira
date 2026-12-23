@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:47:02.001Z
+updated-at: 2026-12-23T04:30:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-2807450
 claimed-at: 2026-12-23T03:45:46Z
@@ -72,7 +72,7 @@ back-count: 1
 - [x] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
   proof: src/shared/lib/filterterm.test.ts 'conditions: ...' cases
 - [x] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
-  proof: e2e 'a tick filters at once...': word typed just before the tick kept, rowless tag:ghost kept
+  proof: addValue in shared/lib/filterterm.ts; filterterm.test.ts 'add: …' (9 cases); e2e 'a tick filters at once … a word just typed stays'
 - [x] every popover closes on Esc (one step per press, before the picked cards and the filter) and on a press beside it that presses nothing under it, gives the focus back, and stays inside the window at 390px and in a 500px high window
   proof: e2e 'popovers stay inside a narrow and a low window' (fit, Esc, focus back), 'picked cards show a bar' (Esc order), 'a tap beside a popup closes it and presses nothing under it'
 - [x] Retry never leaves two event streams open, also when pressed twice or during the wait for the next automatic try; an event of a closed stream changes nothing; a page load that connects shows no offline notice
