@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:11:47Z
+updated-at: 2026-12-23T08:11:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -76,7 +76,7 @@ claimed-at: 2026-12-23T07:28:34Z
 - [x] Rewrite the layout in Board.svelte to board.css 145-155: one scroller for both axes with an inner .lanes wrapper (see the note 'why a wrapper'), 288px lanes, sticky headers, 44px thin lanes, 'Nothing here' in a widened empty lane, no alternating shade, .cur ring, faded cards while they are dragged. Agent / manual icon with a title that says which
 - [x] File away on the thin last lane: an icon button named 'File away' above the sideways name, whenever toFile.ids is not empty. The wide header keeps its text button
 - [x] New widgets/board/ui/Flow.svelte above the scroller: one button per lane (board.css 126-143), jump scrolls the lane to the middle and the board to its top, takes the drop with the same handlers as the lanes and lights up with them, bar follows scroll, resize and lane changes (ResizeObserver)
-- [ ] features/move-ticket/model/drag.ts: the drag image is a tilted copy of the card with the count badge (cloneNode, no innerHTML, content-visibility off on the copy, removed in the next task). setDragImage and the browser's own drag stay
+- [x] features/move-ticket/model/drag.ts: the drag image is a tilted copy of the card with the count badge (cloneNode, no innerHTML, content-visibility off on the copy, removed in the next task). setDragImage and the browser's own drag stay
 - [ ] BoardPage.svelte: j/k and arrows scroll the whole card (li) into view, with a scroll margin so the sticky header never covers it
 - [ ] Phone (759px), reduced motion, forced colours: lanes min(300px, 82vw) with scroll snap, flow map scrolls sideways and has no bar, ring stands still, marks/ticks/dots keep their colour in forced colours
 - [ ] e2e/move.e2e.ts: adapt selectors without dropping a check; new tests: flow map (mark per ticket, +n, jump at a narrow window, drop on a stage, bar moves), a drop low on a short and on a thin lane while the board is scrolled down, File away on the filtered and thin last lane, badges Pull / Read-only / Filed, dropped facts absent, 3 cards dragged
