@@ -375,29 +375,29 @@ func TestWebListsEachTicketOnceWhateverItsFilesAreNamed(t *testing.T) {
 	b := newWriteBoard(t)
 	s := webSrc(t, b.dir).s
 	dir := filepath.Join(ticket.LogbookSubdir, "al-20261001")
-	rename := func(id, dir, name string) {
+	renameAsCopy := func(id, dir string) {
 		t.Helper()
 		m, err := filepath.Glob(filepath.Join(s.Root, ticket.DirName, dir, id+"-*.md"))
 		if err != nil || len(m) != 1 {
 			t.Fatalf("files of %s: %v %v", id, m, err)
 		}
-		if err := os.Rename(m[0], filepath.Join(filepath.Dir(m[0]), name+filepath.Base(m[0]))); err != nil {
+		if err := os.Rename(m[0], filepath.Join(filepath.Dir(m[0]), "copy of "+filepath.Base(m[0]))); err != nil {
 			t.Fatal(err)
 		}
 	}
 
 	filed := b.create("Filed")
 	copyFiled(t, s, filed, ticket.ArchiveSubdir)
-	rename(filed, ticket.ArchiveSubdir, "copy of ")
+	renameAsCopy(filed, ticket.ArchiveSubdir)
 	fileAway(t, s, filed, dir, "")
 
 	board := b.create("On the board")
 	copyFiled(t, s, board, ticket.ArchiveSubdir)
-	rename(board, ticket.ArchiveSubdir, "copy of ")
+	renameAsCopy(board, ticket.ArchiveSubdir)
 
 	lone := b.create("Only a copy")
 	fileAway(t, s, lone, dir, "")
-	rename(lone, dir, "copy of ")
+	renameAsCopy(lone, dir)
 
 	want := []string{"Only a copy|logbook|2026-10-01|ada||", "Filed|logbook|2026-10-01|ada||"}
 	// The files are read in no fixed order.
