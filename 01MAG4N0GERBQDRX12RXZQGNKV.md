@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:02:02Z
+updated-at: 2026-12-23T16:02:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-2382543
 claimed-at: 2026-12-23T15:28:10Z
@@ -69,7 +69,7 @@ hunt-verdict: "pass: bughunt done at 53a905c3, 2 change (edges, noted), 1 pre-ex
   proof: e2e 'a move of several cards names those it left out'; move.svelte.ts moveTo; full e2e 218/218
 - [x] Restore out of a toast tells its result: back on the board, or which ticket stayed and why, for one ticket and for several of which some fail; a 'not pushed' or 'not queued' warning is still shown
   proof: store.svelte.ts restore() (noticeOf/unqueuedOf, stays until Close); restore.test.ts; e2e refused Restore
-- [x] Acceptance rule: showing a refused or failed write as done is worse than showing one message too many
+- [ ] Acceptance rule: showing a refused or failed write as done is worse than showing one message too many
   proof: moves.test.ts 'what a move that needs no dialog says' (never moved for failed or refused); say() only after a landed write
 - [x] Ticket, lane and repository names in search, picker, refusal and toast are drawn as text and cut or wrapped when very long, checked at 1440 and 390 px, light and dark; the toast does not cover the open ticket's action buttons at 390 px
   proof: cut/wrapped in SearchDialog, LanePicker, MoveDialog, Toast; screenshots at 1440 and 390 px light and dark; toast at top under 760px, clear of panel actions
