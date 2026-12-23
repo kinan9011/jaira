@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:34:30Z
+updated-at: 2026-12-23T09:56:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-3795700
 claimed-at: 2026-12-23T09:34:30Z
@@ -59,7 +59,7 @@ hunt-verdict: "fail: bughunt done at f2533595, 3 change findings, 0 pre-existing
 - [x] The update notice and the warnings are still reachable
   proof: e2e 'the warnings, to file and update badges open what they opened before'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: merged tree with JSB4P0: npm test 367, e2e Chromium 172/172, go test ./... ok, dist rebuilt, core/release/notes/S95K9J.md
+  proof: merged tree with 6F39PB: npm test 369, e2e Chromium 177/177, go test ./... exit 0, dist rebuilt, core/release/notes/S95K9J.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Header, Popovers, Chips, Picked bar, Page states, key map
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
