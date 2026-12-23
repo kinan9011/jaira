@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:09:24.001Z
+updated-at: 2026-12-23T14:09:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -65,7 +65,7 @@ claimed-at: 2026-12-23T14:06:06Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] Merge origin/feat/web-board if it moved. Build dist and a binary as baseline, then reproduce the three edges at 390px in Chromium: roadmap arrow keys, long epic short name, via + file behind ref. Write what causes the roadmap one as a note
+- [~] Merge origin/feat/web-board if it moved. Build dist and a binary as baseline, then reproduce the three edges at 390px in Chromium: roadmap arrow keys, long epic short name, via + file behind ref. Write what causes the roadmap one as a note
 - [ ] Roadmap: failing e2e at 390px (arrow right, down and left over a branched roadmap; after each press the focused box lies fully inside the visible frame, both ways). Then in RoadmapGraph.svelte focusTarget: focus({preventScroll:true}), then scrollIntoView({block:'nearest',inline:'nearest'}), as BoardPage.svelte key() does. Keep the 'keep' rule and the preventScroll-free path of a dialog giving focus back working
 - [ ] Epics: failing e2e with a 60-letter short name at 390 and 1440px (scrollWidth <= clientWidth, whole text visible). Then EpicList.svelte .name wraps (overflow-wrap: anywhere) instead of nowrap and ellipsis
 - [ ] TicketCard.svelte: failing e2e at 390px over the mark combinations (route the epics answer), no child's right edge outside the li. Then in the 759px media block flex-wrap: wrap and .title flex-basis 3rem, so a row breaks only when it does not fit. The desktop row stays one line
