@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:05:33Z
+updated-at: 2026-12-23T14:05:35Z
 updated-by: Kinan
 ---
 
@@ -45,6 +45,7 @@ updated-by: Kinan
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
 - [ ] A long epic short name can be read in full on the epic's sheet (EpicList.svelte), also without a mouse
+- [ ] At 390px an epic's ticket row that counts through another ticket and says its file is behind the ref stays inside its frame (TicketCard.svelte; checked in a browser)
 
 ## Options
 
