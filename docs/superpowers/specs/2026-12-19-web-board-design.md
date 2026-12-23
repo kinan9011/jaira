@@ -215,7 +215,19 @@ what was read).
   reject, archive, file away, restore, delete).
 - **Epics view**: the old portal's two columns (epics with progress, tickets in
   none), filters unchanged.
-- **Roadmap view**: the TUI `L` milestone bubbles.
+- **Roadmap view**: the TUI `L` milestones on the same grid
+  (`milestone.Layout`), drawn left to right: depth runs to the right, branches
+  and swimlanes downwards. A milestone is a 208px box with colour dot, name,
+  done/total, two lines of goal and a progress meter; a long name is cut and is
+  whole in the side sheet and the box's accessible name. Every leaf offers
+  "Next", the selected milestone with a parent a sibling [+] under it, and "New
+  swimlane" stands below the picture. Arrows only use the gaps between boxes, so
+  a join never runs behind one. Arrow keys follow the picture: right to the
+  successor, down to the sibling or the next swimlane. A side sheet shows the
+  open milestone (goal, progress, Show on board, Edit, Next colour, Remove, its
+  tickets). Unplaced milestones are boxes under the picture. At phone width the
+  picture scrolls sideways in its frame and the sheet sits under it; opening a
+  milestone scrolls the sheet into view.
 - Dark and light follow `prefers-color-scheme`; settings override (D3).
 
 ## Card spec
