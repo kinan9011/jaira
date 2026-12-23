@@ -228,7 +228,7 @@
         <AgentsMenu
           sessions={live.data?.sessions ?? []}
           staleAfterMs={live.data?.stale_after_ms ?? 0}
-          lanes={live.data?.lanes ?? []}
+          {lanes}
           tickets={live.data?.tickets ?? {}}
           onopen={(id) => go({ ticket: id })}
         />
@@ -315,12 +315,10 @@
           {#key live.repo}
             <LogbookPage repo={live.repo} refresh={live.data} onopen={(b, id) => to({ view: 'board', board: b, ticket: id, q: '', me: false })} />
           {/key}
+        {:else if repoInfo}
+          {@render cannotOpen()}
         {:else}
-          {#if repoInfo}
-            {@render cannotOpen()}
-          {:else}
-            <div class="state"><p class="muted">Select a repository.</p></div>
-          {/if}
+          <div class="state"><p class="muted">Select a repository.</p></div>
         {/if}
       {:else if route.view === 'notes'}
         <NotesPage repo={live.repo} />

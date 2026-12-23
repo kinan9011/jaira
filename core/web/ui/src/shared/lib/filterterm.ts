@@ -107,11 +107,14 @@ export function conditions(filter: string): { id: string; key: string; value: st
   const all = terms(filter);
   const found = new Map<string, { key: string; value: string }>();
   for (const { key, parts } of all.map(parse))
-    for (const value of parts.map(bare)) if (value && !found.has(conditionId(key, value))) found.set(conditionId(key, value), { key, value });
+    for (const value of parts.map(bare)) {
+      const id = conditionId(key, value);
+      if (value && !found.has(id)) found.set(id, { key, value });
+    }
   return [...found].map(([id, c]) => {
     const rest = all.flatMap((term, i) => {
       const { key, head, parts } = parse(term);
-      const left = parts.filter((p) => conditionId(key, bare(p)) !== id);
+      const left = parts.filter((p) => conditionId(key, p) !== id);
       if (left.length === parts.length) return [term];
       if (!left.some(bare)) return [];
       // A value ending in a colon, blanks behind it or not, would take the

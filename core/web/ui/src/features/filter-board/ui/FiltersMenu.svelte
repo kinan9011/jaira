@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { slots, type BoardData } from '@/entities/board';
-  import { addValue, conditionId, conditions, setTerm, splitTerm } from '@/shared/lib/filterterm';
+  import { addValue, conditionId, conditions, setTerm } from '@/shared/lib/filterterm';
   import { KEYS } from '@/shared/lib/keys';
   import Icon from '@/shared/ui/Icon.svelte';
   import Popover from '@/shared/ui/Popover.svelte';
@@ -34,11 +34,14 @@
     if (group) void tick().then(() => (boxes().find((b) => b.dataset.key === group) ?? boxes()[0])?.focus());
   });
 
+  // What is ticked, and the filter without it.
+  const held = $derived(new Map(conditions(q).map((c) => [c.id, c.without])));
+
   // A tick adds or takes out that one value; every other condition stays as typed.
   function pick(key: PickerKey, value: string, on: boolean) {
     if (on) return onquery(addValue(q, key, value));
-    const held = conditions(q).find((c) => c.id === conditionId(key, value));
-    if (held) onquery(held.without);
+    const without = held.get(conditionId(key, value));
+    if (without !== undefined) onquery(without);
   }
 
   function keydown(e: KeyboardEvent & { currentTarget: HTMLDialogElement }) {
@@ -67,12 +70,11 @@
   <Popover label="Filters" anchor={button} onclose={() => (at = '')} onkeydown={keydown}>
     <div bind:this={list}>
       {#each GROUPS as g (g.key)}
-        {@const on = splitTerm(q, g.key).values}
         <h3>{g.title}</h3>
         {#each rows(data, g.key) as r (r.value)}
           {@const colour = slots([r.colour])[0]}
           <label class="item">
-            <input type="checkbox" data-key={g.key} checked={on.includes(r.value.replaceAll('"', '').trim().toLowerCase())} onchange={(e) => pick(g.key, r.value, e.currentTarget.checked)} />
+            <input type="checkbox" data-key={g.key} checked={held.has(conditionId(g.key, r.value))} onchange={(e) => pick(g.key, r.value, e.currentTarget.checked)} />
             <span class="box"><Icon name="check" size={12} /></span>
             {#if colour}<span class="dot" style:--d={colour.dark} style:--l={colour.light}></span>{/if}
             <span class="name">{r.value}</span>
