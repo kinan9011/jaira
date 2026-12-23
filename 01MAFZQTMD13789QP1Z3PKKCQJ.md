@@ -19,14 +19,16 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:00:53.001Z
+updated-at: 2026-12-23T00:01:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
 outcome-what: "Both bughunt findings fixed: the form closes only its own instance; the no-remote hint names git remote add (web and CLI)"
 outcome-why: Hint did not cure the refusal; a late answer closed a newer form
 outcome-resolves: "Browser test for the late answer; hub test asserts git remote add"
-review-summary: none
+review-summary: |-
+  internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with git remote add, but definition-of-done item 3 asks for a Go test that the message names jaira share, and its recorded proof says this test asserts it. Assert both strings
+  core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
 round: 3
 back-from: testing
 back-by: lane
