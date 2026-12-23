@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:43:08Z
+updated-at: 2026-12-23T05:43:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
@@ -45,6 +45,14 @@ review-gaps: |-
   note: elsewhere: internal/cli/tickets.go:1503 filedAway does not report a ticket in the old .jaira/sync/<folder>/ as filed away, while the Logbook page lists it; the same before this change
 hunt-verdict: "pass: bughunt done at 4bce9b91, 1 change (edge, not a blocker: the File away dialog stays busy until the git push ends, a hung remote holds it until reload; note for the person), 2 pre-existing (old .jaira/sync folders not reported filed away: note for the person; show --notes-last: filed as MCDCNK)"
 test-verdict: "pass: at 4bce9b91 go vet and full suite with -race -count=1 green, npm test 324/324, dist rebuild unchanged, e2e 157/157 in Chromium and in Firefox; DoD 1-6 and 8-12 verified; scratch board under archive/logbook/: right places and days, read-only logbook names each kept ticket and files nothing, two parallel File away and web vs 'logbook --all' lose and double nothing, parallel Restore gives 200 and 409; DoD 7 (seen by a person) left open for the person"
+review-verdict: "send-back: a crash - one copied file with the same ticket id in the archive or logbook blanks the whole Logbook page; every definition-of-done item an agent can check is met"
+review-round: 3
+review-verdict-gaps: |-
+  blocker: a crash - the whole Logbook page goes blank when two filed files carry the same ticket id, for example a hand copy "copy of <id>-title.md" in .jaira/archive/. internal/cli/web_logbook.go:37-46 (Filed) removes repeats by the id in the file name but lists the id in the file, so GET /logbook answers two rows with one id and the keyed list in LogbookPage.svelte throws each_key_duplicate. Seen in Chromium: one copied file in the archive, page empty, the board still fine. The same mismatch would list a copy of a ticket that is still on the board. Fix: after LoadHeader skip a ticket whose t.ID is already listed and mark t.ID as listed, choosing the properly named file so that Restore works, with a Go test for a copy of a filed ticket and a copy of one on the board
+  note: edge: File away keeps its dialog closed to Cancel and Esc until the git push has ended, so a remote that hangs blocks the page until it is reloaded; the tickets are filed by then and nothing is lost. Fix needs a choice: answer before the push, or a time limit on it (core/web/logbook.go handleFileAway, FileAwayDialog.svelte:47)
+  note: limit: with fewer than ten finished tickets and a filter that hides all of them, the last lane is a thin strip and shows no File away button; clear the filter to get it back
+  note: elsewhere: new ticket: the Board page does not load ("Loading..." for good, each_key_duplicate) when one ticket lies in two logbook folders of the last days, as after two people filed it and merged; core/web/ui/src/entities/board/model/columns.ts:50 keys the filed cards by id and core/ticket/store.go:783 LoggedSince returns both; there before this change (32aeea6c), seen in Chromium
+  note: elsewhere: internal/cli/tickets.go:1503 filedAway does not report a ticket in the old .jaira/sync/<folder>/ as filed away, while the Logbook page lists it; the same before this change
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
