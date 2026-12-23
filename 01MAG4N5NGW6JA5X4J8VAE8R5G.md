@@ -21,12 +21,11 @@ context: |-
 definition-of-done: "Boxes show colour dot, name, n/m, goal and progress meter"
 tags:
   - web
-blocked-by:
-  - 01MAG4MP2EZ5S90Y6XSY44VTZY
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:42:52Z
+updated-at: 2026-12-23T00:42:59Z
 updated-by: Kinan
 ---
 
