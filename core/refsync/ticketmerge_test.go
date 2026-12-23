@@ -641,3 +641,24 @@ func TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite(t *testing.T) 
 	has(t, "ada's file", fileOf(t, ada, id), "context: AGAIN")
 	unqueued(t, ada, id, "after")
 }
+
+// The merge is exactly the teammate's text, so the entry is only settled. A
+// Settle that fails leaves file and entry alone: the next write goes through.
+func TestAMergeThatCannotSettleTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
+	ada, grace, id, _ := bothHold(t)
+	setField(t, grace, id, "goal", "SAME")
+	setField(t, grace, id, "question", "more")
+	sent(t, grace)
+	setField(t, ada, id, "goal", "SAME")
+	before := fileOf(t, ada, id)
+	repair := unwritableOutbox(t, ada, "tickets")
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if got := fileOf(t, ada, id); got != before {
+		t.Errorf("the file was rewritten:\n%s", got)
+	}
+	unqueued(t, ada, id, "after")
+	repair()
+	setField(t, ada, id, "context", "later")
+}

@@ -22,13 +22,18 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T14:44:35Z
-updated-at: 2026-12-23T16:13:41Z
+updated-at: 2026-12-23T16:22:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-2726950
 claimed-at: 2026-12-23T15:48:13Z
-outcome-what: "refsync records a write of ours that could not be queued (state dir, unqueued/<id>.json) and detached lets a file with that write's stamp and author through over the same waiting entry; same record when a merge rewrites the file but cannot replace the entry; web not_queued text corrected; release note added"
+outcome-what: "refsync records a write of ours that could not be queued (state dir, unqueued/<id>.json) and detached lets a file with that write's stamp and author through over the same waiting entry; same record when a merge rewrites the file but cannot replace the entry; a merge that ends at the teammate's text settles the entry before it touches the file; web not_queued text corrected; release note added"
 outcome-why: "the first unqueued write moved the file's stamp past a merged or held entry, so the next write was refused with 409 and told the person to run 'jaira pull', which replaced the saved text"
-outcome-resolves: "DoD 1: the second write answers 200 with not_queued for merged and held. DoD 2: the text says the next change queues all of it and can be held although nobody else wrote. DoD 3: foreign files and changed entries are still refused with StaleError. DoD 4: holds after a new web process, after jaira pull and after a failed entry replace. Checked: concurrency (record and check under the ticket lock, atomic write), error paths (record not writable leaves the old refusal, nothing lost), unusual input (only stamp, author and entry content compared), permissions (chmod tests skip on Windows and root). Targeted tests only, no full suite, per scope note."
+outcome-resolves: "DoD 1: the second write answers 200 with not_queued for merged and held. DoD 2: the text says the next change queues all of it and can be held although nobody else wrote. DoD 3: foreign files and changed entries are still refused with StaleError. DoD 4: holds after a new web process, after jaira pull, after a failed entry replace and after a failed settle. Checked: concurrency (settle and write under the ticket lock), error paths (failed settle leaves file and entry untouched; a failure after it loses nothing, the ref holds the write), unusual input and permissions as in round 1. Targeted tests only, no full suite, per scope note."
+review-summary: "core/refsync/ticketmerge.go, mergeRefusedTicket: when the merge ends at exactly the teammate's text ('same'), the file is rewritten first and Box.Settle runs after it; if Settle fails, the entry stays, the file holds the ref's bytes and the next write is refused with StaleError again (definition of done 4). Move the Settle of the 'same' case in front of Box.Remember and the file write; no further record is needed."
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: a write on a held or merged ticket answers 409 when the outbox cannot be written
@@ -42,7 +47,7 @@ outcome-resolves: "DoD 1: the second write answers 200 with not_queued for merge
 - [x] Protection stays: over a merged and over a held entry, a file somebody else wrote (a teammate's newer version put in place of ours after our unqueued write, ours restored over a queue entry that has changed since) is still refused with StaleError, with and without a remembered unqueued write; Go test in core/refsync
   proof: TestAForeignFileStaysRefusedBesideAnUnqueuedWrite (core/refsync/ticketmerge_test.go), with and without the record
 - [x] It holds beyond one process and one push: the second write also answers 200 after 'jaira web' is restarted, 'jaira pull' leaves the saved text in the file, and a push that rewrites the file but cannot replace the queue entry does not bring the 409 back; Go test for each
-  proof: TestAnUnqueuedWriteIsNotTakenForAStrangers (fresh Syncer, Pull), TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite, TestWebUnqueuedWriteOverAMergedOrHeldEntry (new hub and jaira pull between the writes)
+  proof: TestAnUnqueuedWriteIsNotTakenForAStrangers (fresh Syncer, Pull), TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite, TestAMergeThatCannotSettleTheEntryDoesNotRefuseTheNextWrite, TestWebUnqueuedWriteOverAMergedOrHeldEntry (new hub and jaira pull between the writes)
 
 ## Options
 
@@ -85,3 +90,15 @@ Ruled out: letting every write pass while the outbox is unwritable (a foreign fi
 EDH4T7: the CLI and the terminal board use the same Syncer, so their second write after a failed queueing is no longer refused either. Their exit code and message stay as they are, that is EDH4T7.
 - **2026-12-23 16:01 · Kinan** — Not run in the probe, only read from the code: a restart of 'jaira web', 'jaira pull' over the saved text, and the refusal of a foreign file with a record present. The tests of items 3 and 4 have to prove them.
 - **2026-12-23 16:13 · Kinan** — in-progress: the fix sits in refsync, so the CLI and the terminal board get it too (their write goes through the same Record and detached). That touches EDH4T7's case over a merged or held entry; their messages were not looked at or tested. Found while testing: stamps have second resolution, so a foreign file written in the same second as the entry passes the stamp rule; that was so before and is unchanged. Over a held entry, reject after restore stays held: the held line's own steps (restore, resolve --take-ours, reject again) send the reason.
+- **2026-12-23 16:17 · Kinan** — critique, round 1: one finding, breaks definition of done 4.
+- What: core/refsync/ticketmerge.go, mergeRefusedTicket. A push is refused, and the merge result is exactly the teammate's text ('same'). The file is rewritten, then Box.Settle(e) fails because outbox/tickets is unwritable. The next write gets StaleError and names 'jaira pull': the 409 is back.
+- Reproduced on acbddb00 in core/refsync: bothHold; ada sets goal SAME; grace sets goal SAME and question more, sent; ada's outbox/tickets 0555; flush (failed, file rewritten); ada's next Mutate is a StaleError. No record is kept in this branch, and one would not help: detached refuses the ref's own bytes before it asks for the record.
+- Change: in the 'same' case call Box.Settle(e) before Box.Remember and before the file write; the block that sets Sent stays where it is. If Settle fails, file and entry are both untouched and the next write passes. It has to be before Remember too, which marks the file as a past state. If the process dies after Settle, the ref already holds everything and the file is only behind it.
+- Tried on a copy: the case above passes, go test ./core/refsync ./core/outbox is green.
+- Add that case as a Go test beside TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite.
+- **2026-12-23 16:17 · Kinan** — critique, round 1: read and let stand.
+- The record on disk, bound to the entry's content: stands on the pre-process note 'Why on disk and not in memory'. Its place beside 'replaced' in the state folder fits.
+- The record keeps the whole text although only stamp and author are read: storing the two alone saves nothing in code.
+- Record returns before keepUnqueued when git cannot name the ref (Repo.SHA). CheckFresh asks the same git moments earlier and refuses the write, so only a git failure between the two gets there; the old refusal then stands and nothing is lost.
+- unwritableOutbox and denyQueue do the same in two test packages; sharing them would need a package of its own.
+- **2026-12-23 16:22 · Kinan** — in-progress, round 2: critique finding fixed as described. mergeRefusedTicket settles a 'same' merge before Remember and the file write; new test was red before (StaleError naming pull), green after. Siblings read: the milestone merge already settles before it writes, the epic merge writes no file. If Remember or the file write now fails after the settle, the entry is gone while the report says failed; the ref already holds the write, so nothing is lost. Targeted tests only (refsync, outbox, cli -run Web|Merge|Held|Pull, vet, gofmt); no full suite.

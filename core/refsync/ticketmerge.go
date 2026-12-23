@@ -180,6 +180,15 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 			return
 		}
 	}
+	// Nothing left to send: settle before the file is touched. A Settle that
+	// fails after the rewrite would leave the ref's bytes under the old entry,
+	// which the next write is refused over.
+	if same {
+		if err := y.Box.Settle(e); err != nil {
+			fail(err)
+			return
+		}
+	}
 	if err := y.Box.Remember(id, out, file, []byte(e.Content)); err != nil {
 		fail(err)
 		return
@@ -199,10 +208,6 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	}
 	if same {
 		// The winner already says everything this write did.
-		if err := y.Box.Settle(e); err != nil {
-			fail(err)
-			return
-		}
 		rep.Outcome, rep.Err, rep.Winner = outbox.Sent, nil, nil
 		return
 	}
