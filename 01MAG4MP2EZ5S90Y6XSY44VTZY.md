@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:24Z
+updated-at: 2026-12-23T01:12:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -112,3 +112,4 @@ claimed-at: 2026-12-23T00:43:18Z
 - Rejected: the design's automatic rail between 760 and 1180px. It would override the width the person chose; the rail stays as they left it.
 - The design hides boards in the rail. Today they are there, so they stay.
 - Header keeps its own search icon; S95K9J owns the header.
+- **2026-12-23 01:12 · Kinan** — Settled while building. Astryx licence text is from github.com/meta/astryx (the npm package has none). third-party-notices.mjs needs node and go together: the golang image with the host node mounted at /usr/local/bin/node works. Image inside a link becomes its alt text (a link cannot hold a link). Added forced-colours outlines, since .btn lost its border. Looked at all views light/dark 1440 and 390 plus rail and drawer, old build beside new: on Epics the grey column boxes now blend into the grey page (that page belongs to 6F39PB); header wrap of the New epic button at 390px is the same as before. Not run: Firefox. 'Many repos scroll' is checked by CSS only, no test.
