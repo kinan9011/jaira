@@ -83,7 +83,7 @@
 {/if}
 
 <style>
-  .follow { display: grid; gap: 0.4rem; border: 1px solid var(--line2); border-radius: var(--r-box); padding: 0.75rem; flex: none; }
+  .follow { display: grid; gap: 0.4rem; border: 1px solid var(--line2); border-radius: var(--r-box); padding: 0.75rem; }
   .follow label { display: grid; gap: 0.15rem; font-size: 0.85rem; color: var(--muted); }
   .follow label > * { color: var(--text); }
   .row { display: flex; gap: 8px; }

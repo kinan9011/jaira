@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readOnly, takes, whereOf, type Action } from './places.ts';
+import { asks, readOnly, signsOff, takes, whereOf, type Action } from './places.ts';
+import table from './places.json' with { type: 'json' };
 
 const on = { 'on-ref-only': false, filed_away: '', 'behind-ref': false, handle: 'ABC123', status: 'todo', panel: { unknown_lane: false } };
 const places = {
@@ -32,20 +33,14 @@ test('each place says so and offers only what the API takes there', () => {
   assert.match(readOnly(places.behind), /jaira pull ABC123/);
 });
 
-test('Accept, Give back and the answer field stand only where a move is taken', async () => {
-  const { asks, signsOff } = await import('./places.ts');
-  const table = (await import('./places.json', { with: { type: 'json' } })).default as Record<string, string[]>;
-  const places: Record<string, object> = {
-    board: {}, ref: { 'on-ref-only': true }, behind: { 'behind-ref': true }, logbook: { filed_away: '/x/logbook/a/b.md' },
-    archive: { filed_away: '/x/archive/b.md' }, 'unknown-lane': { panel: { unknown_lane: true } },
-  };
+test('Accept, Give back and the answer field stand only where a move is taken', () => {
   assert.deepEqual(Object.keys(places), Object.keys(table));
-  for (const [where, over] of Object.entries(places)) {
-    const panel = { unknown_lane: false, accept_to: 'done', ...(over as { panel?: object }).panel };
-    const signoff = { ...on, question: 'q', ...over, panel: { ...panel, waiting: 'sign-off' } };
-    const asked = { ...on, question: 'q', ...over, panel: { ...panel, waiting: 'answer' } };
-    assert.equal(signsOff(signoff), table[where].includes('move'), `${where}: sign-off`);
-    assert.equal(asks(asked), table[where].includes('move'), `${where}: answer`);
+  for (const [where, t] of Object.entries(places)) {
+    const movable = (table as Record<string, string[]>)[where].includes('move');
+    const signoff = { ...t, question: 'q', panel: { ...t.panel, accept_to: 'done', waiting: 'sign-off' } };
+    const asked = { ...signoff, panel: { ...signoff.panel, waiting: 'answer' } };
+    assert.equal(signsOff(signoff), movable, `${where}: sign-off`);
+    assert.equal(asks(asked), movable, `${where}: answer`);
     assert.equal(asks(signoff), false, `${where}: a sign-off asks no answer`);
     assert.equal(asks({ ...asked, question: ' ' }), false, `${where}: no question`);
   }

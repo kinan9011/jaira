@@ -122,6 +122,5 @@
   @media (max-width: 759px) {
     .bar { padding: 0 8px 0 16px; gap: 0; }
     .bar .btn { min-width: 44px; height: 44px; }
-    .id { margin-left: -10px; }
   }
 </style>

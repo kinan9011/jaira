@@ -25,7 +25,6 @@
   const rest = $derived(p.rest.trim() ? renderMarkdown(p.rest) : '');
   const owed = (field: string) => p.owed[field] ?? '';
   const MODES: [string, string][] = [['', 'autonomous'], ['conversational', 'conversational']];
-  const logbook = $derived(placeOf(ticket) === 'logbook');
 
   const when = $derived(
     ticket.created_at
@@ -92,7 +91,7 @@
   {/if}
   {#if ticket.creator}<dt>creator</dt><dd>{ticket.creator}</dd>{/if}
   {#if ticket.updated_by}<dt>changed by</dt><dd>{ticket.updated_by}</dd>{/if}
-  {#if when}<dt>when</dt><dd>{when}{logbook ? ', filed away' : ''}</dd>{/if}
+  {#if when}<dt>when</dt><dd>{when}{placeOf(ticket) === 'logbook' ? ', filed away' : ''}</dd>{/if}
   <dt>id</dt><dd class="id">{ticket.id}</dd>
 </dl>
 

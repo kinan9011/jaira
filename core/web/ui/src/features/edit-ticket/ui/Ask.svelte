@@ -3,7 +3,8 @@
   // Reject is a draft: Escape and Cancel keep it.
   import type { FullTicket } from '@/entities/ticket';
   import { closeBeside } from '@/shared/lib/beside';
-  import { GIVE_BACK, giveBack, REJECT, reject, remove } from '../model/actions.svelte';
+  import { giveBack, reject, remove } from '../model/actions.svelte';
+  import { keyOf } from '../model/drafts';
   import { giveBackLanes, startLane } from '../model/panel';
   import { busyOf, draftOf, drafts, refusalOf } from '../model/store.svelte';
   import { autogrow } from './autogrow';
@@ -25,27 +26,26 @@
   const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
   let chosen = $state<string | null>(null);
   const to = $derived(chosen ?? startLane(lanes));
-  const draft = $derived(kind === 'delete' ? undefined : draftOf(repo, id, kind === 'reject' ? REJECT : GIVE_BACK));
+  const slot = $derived({ kind: 'new' as const, name: kind });
+  const draft = $derived(draftOf(repo, id, keyOf(slot))); // none for delete
   const text = $derived(draft?.text ?? '');
   const busy = $derived(draft?.status === 'saving' || (kind === 'delete' && busyOf(repo, id, 'delete')));
   let handle = $state('');
 
   const TITLES = { 'give-back': 'Give back', reject: 'Reject', delete: 'Delete' };
-  const type = (v: string) => drafts.type(repo, id, { kind: 'new', name: kind }, v, '');
+  const type = (v: string) => drafts.type(repo, id, slot, v, '');
   const ready = $derived(
     kind === 'delete' ? handle.trim().toUpperCase() === ticket.handle.toUpperCase() : !!text.trim() && (kind === 'reject' || !!to),
   );
 
   async function go() {
     if (!ready || busy) return;
-    const at = repo;
-    const of = id;
     if (kind === 'delete') {
-      const { ok, gone } = await remove(at, of, from, handle);
+      const { ok, gone } = await remove(repo, id, from, handle);
       if (!ok) return;
       dlg?.close();
       if (gone) ongone();
-    } else if (await (kind === 'reject' ? reject(at, of, from) : giveBack(at, of, to, from))) dlg?.close();
+    } else if (await (kind === 'reject' ? reject(repo, id, from) : giveBack(repo, id, to, from))) dlg?.close();
   }
   function onkeydown(e: KeyboardEvent) {
     if (e.key !== 'Enter' || e.isComposing) return;

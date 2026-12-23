@@ -627,7 +627,7 @@ test('a question asked while the answer was on its way stays', async () => {
   await onDisk(id, 'in-progress');
   await questionBox().getByText('and now?').waitFor();
   assert.equal(show(id).question, 'and now?');
-  });
+});
 
 test('a waiting ticket with no box still says what it waits for', async () => {
   const id = asking('question gone');
@@ -648,7 +648,8 @@ test('a board without in-progress asks for a lane, and offers its own lanes', as
   assert.equal(await laneChoice().inputValue(), '');
   assert.equal(await answerButton().isDisabled(), true);
   assert.equal(await laneChoice().locator('option[value="in-progress"]').count(), 0);
-  assert.equal(await panel().getByRole('button', { name: /^Move/ }).isDisabled(), true, 'not on the board on screen');
+  // The board on screen drops the ticket with its next answer.
+  await until(() => panel().getByRole('button', { name: /^Move/ }).isDisabled(), 'Move stayed on for a ticket of another board');
   await laneChoice().selectOption('todo'); // the lane it is in: a note, no move
   await answerButton().click();
   await until(() => !show(id).question, 'the question stayed');

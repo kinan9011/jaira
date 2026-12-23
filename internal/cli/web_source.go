@@ -318,11 +318,15 @@ func (w *webSource) Lanes() ([]web.Lane, error) {
 	if err != nil {
 		return nil, err
 	}
-	var out []web.Lane
+	return webLanes(set), nil
+}
+
+func webLanes(set *lane.Set) []web.Lane {
+	out := []web.Lane{}
 	for _, l := range set.Lanes {
 		out = append(out, webLane(l))
 	}
-	return out, nil
+	return out
 }
 
 // webLane is a lane as the page lists it, with the kind it is coloured by.

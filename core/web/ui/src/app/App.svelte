@@ -12,7 +12,7 @@
   import { PanelSlot } from '@/widgets/panel-slot';
   import { TicketPanel } from '@/widgets/ticket-panel';
   import { SessionsStrip } from '@/widgets/sessions-strip';
-  import { isOpen, loadPanel, panel, placeOf } from '@/entities/ticket';
+  import { badgeLane, isOpen, loadPanel, panel, placeOf } from '@/entities/ticket';
   import { columns, cursor, needsMe } from '@/entities/board';
   import { epicForm } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
@@ -92,13 +92,13 @@
   });
   const panelError = $derived(repoInfo?.error || panel.error);
   // The panel's badge: the open ticket's lane, named and tinted by its kind.
+  const TINTS = { work: 'blue', human: 'orange', terminal: 'green', parking: 'red' } as const;
   const panelLane = $derived.by(() => {
     const t = panel.ticket;
     if (!t) return { name: '', tint: '' as const };
-    if (placeOf(t) === 'logbook') return { name: 'archive', tint: '' as const };
-    const l = t.panel.lanes.find((l) => l.id === t.status);
-    const tint = l?.kind === 'human' ? 'orange' : l?.kind === 'terminal' ? 'green' : l?.kind === 'parking' ? 'red' : l ? 'blue' : '';
-    return { name: l?.name ?? t.status, tint: tint as '' | 'blue' | 'orange' | 'green' | 'red' };
+    const place = placeOf(t);
+    const l = place === 'logbook' ? undefined : t.panel.lanes.find((l) => l.id === t.status);
+    return { name: badgeLane({ lane: l?.name ?? t.status, place }), tint: l ? TINTS[l.kind] : '' as const };
   });
   const parking = $derived(lanes.find((l) => l.id === panel.ticket?.status)?.kind === 'parking');
   // What the board shows besides the filter's answer: needs-me.

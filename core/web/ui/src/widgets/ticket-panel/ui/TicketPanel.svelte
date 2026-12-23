@@ -66,8 +66,7 @@
           if (s.kind !== 'new') return false;
           if (s.name === 'note') return !takes(ticket, 'note');
           // Typed in a dialog: listed while that dialog is closed.
-          if (s.name === 'reject') return asked?.kind !== 'reject';
-          if (s.name === 'give-back') return asked?.kind !== 'give-back';
+          if (s.name === 'reject' || s.name === 'give-back') return asked?.kind !== s.name;
           if (s.name === 'answer') return !asks(ticket);
           if (s.name.startsWith('item/')) return !takes(ticket, 'add-item');
           return !takes(ticket, 'follow-up');
@@ -213,7 +212,7 @@
   .working { color: var(--text2); overflow-wrap: anywhere; }
   .working .dot { color: var(--ok); }
   .working.quiet { opacity: 0.55; }
-  .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 3; margin-bottom: 0; }
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 3; }
   .tabs button { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0; border: 0; background: none; color: var(--text2); font-weight: 500; }
   .tabs button[aria-selected='true'] { color: var(--text); }
   .tabs button[aria-selected='true']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); }

@@ -23,7 +23,7 @@
 {/if}
 
 <style>
-  .unsaved { border: 1px solid var(--waiting); border-radius: var(--radius-sm); padding: 0.5rem 0.6rem; flex: none; max-height: 30vh; overflow: auto; }
+  .unsaved { border: 1px solid var(--waiting); border-radius: var(--radius-sm); padding: 0.5rem 0.6rem; max-height: 30vh; overflow: auto; }
   h3 { margin: 0; font-size: 0.85rem; }
   .what { margin: 0.4rem 0 0.2rem; font-size: 0.85rem; color: var(--muted); overflow-wrap: anywhere; }
   textarea { width: 100%; font: inherit; color: inherit; background: var(--well); border: 1px solid var(--line); border-radius: var(--radius-sm); }

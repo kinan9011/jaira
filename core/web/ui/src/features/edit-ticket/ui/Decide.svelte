@@ -77,7 +77,7 @@
 
 <style>
   .ask {
-    display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--r-box); flex: none;
+    display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: var(--r-box);
     background: color-mix(in srgb, var(--b-orange) 50%, var(--surface)); color: var(--t-orange);
   }
   h3 { margin: 0; }

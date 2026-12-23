@@ -8,8 +8,8 @@ import { answerNote } from './panel';
 import { act, drafts, unqueuedOf } from './store.svelte';
 
 export const ANSWER = keyOf({ kind: 'new', name: 'answer' });
-export const GIVE_BACK = keyOf({ kind: 'new', name: 'give-back' });
-export const REJECT = keyOf({ kind: 'new', name: 'reject' });
+const GIVE_BACK = keyOf({ kind: 'new', name: 'give-back' });
+const REJECT = keyOf({ kind: 'new', name: 'reject' });
 
 // Accept, File away and Archive: repo and id are the ones at the click.
 export const closing = (repo: string, id: string, name: string, path: string, body?: unknown) =>

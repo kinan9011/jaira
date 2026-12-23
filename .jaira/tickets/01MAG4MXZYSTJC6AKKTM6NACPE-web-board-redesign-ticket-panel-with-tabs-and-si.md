@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,25 +25,22 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T04:10:56.001Z
+updated-at: 2026-12-23T04:35:23Z
 updated-by: Kinan
-claimed-by: DZQ75T-2523181
-claimed-at: 2026-12-23T03:29:46Z
+claimed-by: DZQ75T-3643617
+claimed-at: 2026-12-23T04:11:18Z
 outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. The server adds panel.lanes, takes 'from' on notes, reject and delete, and 'answers' on notes and move, which empties the answered question in the same write. The lane picker and move dialog are drawn by App on every page."
 outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
 outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium and Firefox 165/165), npm test 328/328, go test ./... exit 0. Checked: concurrency (from-lane on every decision, inside the write for move, notes and delete, before it for reject; answer and emptied question are one write), error paths (refused and lost requests keep text; a same-lane answer is not noted twice), unusual input (CRLF, multi-line question, 300-char title, 60-line verdict, board without in-progress, waiting lane with empty question), permissions (actions offered only per places.json; server gates unchanged). DoD 9 (seen by a person) is left open."
-review-summary: |-
-  1. features/edit-ticket/model/actions.svelte.ts stillIn(): the lane check before reject, delete and a same-lane answer is a read in the browser followed by a write that names no lane, so a ticket moved in between is still rejected or deleted. The server already has this check for a move (MoveInput.From, move.CheckFrom). Let POST /reject, DELETE and POST /notes take an optional "from" in core/web/write.go, call move.CheckFrom in internal/cli/web_write.go under w.begin() (Go test each), send it from the page, delete stillIn.
-  2. features/edit-ticket/model/actions.svelte.ts sendAnswer(): the answer lands in one write and the question is emptied in a second, which costs a retry loop, the 'stuck' store and its message in Decide.svelte, and leaves the ticket in the new lane with its answered question still set. The 'stuck' line also stays after the person emptied the question. Empty it in the write that carries the note: give the move and the notes request an "answers": "<question shown>" field, and beside req.Note in core/move/move.go (not in Stage, which a refused move keeps) empty question only while it still reads so. Then drop the loop, 'stuck' and its message. Keep the check that a lost same-lane answer is not noted twice.
-  3. features/edit-ticket/model/panel.ts giveBackLanes(): offers lanes that wait for a question (human), which the gate refuses without one, and the dialog has no question field. Use answerLanes(lanes.slice(0, at)), which already leaves them out; change panel.test.ts and the spec line on Give back.
-  4. widgets/ticket-panel/ui/TicketPanel.svelte: the old panel said 'waiting on your answer' / 'waiting on your sign-off' for every ticket in such a lane. Now nothing says it where the box is absent: a human lane with an empty question, or a ticket on its ref, behind it. DoD 12 keeps it: show the line above the tabs when panel.waiting is set and neither signsOff nor asks holds, with an e2e check.
-  5. shared/lib/keys.ts panelKey(): the '[role="menu"]' test matches nothing in the page; the menu has data-menu, which nothing reads either, and TicketPanel.svelte already keeps a, R, X quiet through its 'menu' state. Drop the selector, its test case and data-menu; keep the state.
-  6. features/edit-ticket/model/panel.ts Lane and the inline lanes type in entities/ticket/model/full.ts copy BoardLane of entities/board. Use BoardLane in both. Drop '!l.unknown' in panel.ts and its test row: panel.lanes comes from set.Lanes, which never holds an unknown lane (only lane.Columns adds them).
-  7. widgets/ticket-panel/ui/Val.svelte imports PanelData from '@/entities/ticket/model/full', the only component reaching past an entity's index. Export the type from entities/ticket/index.ts and import it there. features/move-ticket/index.ts: drop the exports scope and settled, only MoveHost uses them now.
-round: 2
-back-from: critique
+review-summary: none
+round: 3
+back-from: optimize
 back-by: lane
 back-count: 1
+review-gaps: |-
+  Folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress' (it read the Move button once, before the board refreshed).
+  Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies.
+  Open, sent back: a dialog opened right after another one closed is lost, see the note.
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
@@ -139,3 +136,10 @@ Tabs stay mounted and are hidden, not removed: a half-typed field, an open picke
 - **2026-12-23 03:29 · Kinan** — critique round 1, let stand: the split into four mounted tabs, one dialog component for Give back, Reject and Delete, MoveHost in App, and m staying in BoardPage (pre-process note 'small points settled'), so the m on the Move button does nothing on Epics and Roadmap; the keys belong to ZQGNKV.
 For testing: the text of an answer or a give back is kept when the dialog closes or another ticket is opened, the chosen lane is not. It goes back to in-progress. After an answer landed the choice stays for the next question of the same open ticket. Check this against the acceptance rule (DoD 17).
 - **2026-12-23 04:10 · Kinan** — in-progress round 2: all seven critique findings fixed. New: POST /notes, /reject and DELETE take 'from'; /notes and /move take 'answers' (the question, emptied in the same write). Notes and Delete check 'from' inside the ticket lock. Reject checks it before Store.Reject, not inside: a CLI command in that window still wins (shortcut comment in web_write.go). A dedupe of a lost same-lane answer now also needs the question to read differently, so the same answer to the same question asked again is still written.
+- **2026-12-23 04:11 · Kinan** — critique round 2: none. Read only the seven findings of round 1 and commit 1405c063, which answers all seven. Let stand: Reject checks 'from' just before its write and not inside it (round 1 asked for no more; the shortcut comment in internal/cli/web_write.go names the gap).
+- **2026-12-23 04:35 · Kinan** — optimize: sent back for one defect, not a cleanup because the fix changes behaviour. After Escape or Cancel on Reject, Give back or Delete, a second dialog opened at once (R, Escape, X) does not appear and the key press is lost.
+Cause: the browser sends a dialog's 'close' event a moment after it closed. If X sets 'asked' in TicketPanel.svelte in between, the late event of the first dialog runs onclose and sets asked to null. Ask.svelte is also reused for the new kind, and its showModal effect does not run again.
+Proof: X sent before the 'close' event gives 0 Delete dialogs, X sent 100 ms after it gives 1. The e2e test 'a accepts, R and X open their dialogs' fails from it: 2 of 8 runs on 1405c063, so it was there before this lane; 1 of 8 after it.
+Fix to consider: a new Ask per opening ({#key asked}), whose onclose clears 'asked' only while it is still its own. Add an e2e check that presses the key before the 'close' event.
+Checked with the cleanup: npm test 328/328, go test ./... exit 0, full e2e in Chromium 164/165; the one failure was the test race fixed here, which passed in 3 reruns. Full e2e not rerun after that test edit, Firefox not run.
+Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gone.
