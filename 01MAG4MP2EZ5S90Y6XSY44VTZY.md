@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:23:57Z
+updated-at: 2026-12-23T02:23:59.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
-outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page, so address and alt text keep entities and escapes; the sidebar tile takes a whole character"
+outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links that keep the picture's title, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page; after review: title kept, the sidebar tile takes a whole grapheme"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
-outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, data:, javascript:, picture in a link, emoji name, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
+outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, titles, data:, javascript:, picture in a link, flag and emoji names, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
 review-summary: "The web board gets one new base. app/styles.css now holds the design's colours, radii, shadows and shared controls for light and dark, and an old-names block so pages not redone yet keep working. The Figtree font is part of the binary, with its licence and the token licence in THIRD_PARTY_NOTICES. The sidebar is rebuilt: logo, search button, views, repositories with the boards nested under the open one, version beside Release notes, a narrow rail, and a drawer below 760px (was 700px) that is hidden when closed. The number beside Board uses the same function as the h key and ignores the text filter. Pictures in notes, ticket bodies and epic texts become links after the text was sanitised in a document that loads nothing, so the page asks no other host; data: pictures still show. Local class names that would have caught the new shared styles were renamed."
 round: 4
 back-from: review
