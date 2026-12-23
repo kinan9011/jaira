@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:07:42Z
+updated-at: 2026-12-23T03:07:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -75,7 +75,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] Checklist: a box button that steps the state (role checkbox, mixed for doing) and a small Superseded button per item, both through the existing state draft so conflict and not-saved messages stay; SavedText takes the control in place of its select. Test two fast steps: the item ends on done, not on doing
 - [x] Styles from board.css 72-87, 117-122 and 181-204 on the existing tokens; phone targets of 44px, reduced motion, forced colours. Screenshots at 1440 and 390, light and dark, of a signoff, a question, a blocked, a normal and a filed ticket, compared with Ticket.dc.html and PhoneTicket.dc.html
 - [ ] e2e/move.e2e.ts: move the helpers actions(), act() and onAccept() to the box, menu and dialogs, and the panel tests to the tab their field is on; keep every assertion. New: drafts, conflict, not-saved and not-queued survive a tab change; Accept in view at both sizes
-- [ ] Spec 2026-12-19: Detail drawer, the panel row (lanes), Card facts now in the panel, key map (a, R, X), Answer and Give back. core/release/notes/6NACPE.md in the code commit, one instruction per line
+- [x] Spec 2026-12-19: Detail drawer, the panel row (lanes), Card facts now in the panel, key map (a, R, X), Answer and Give back. core/release/notes/6NACPE.md in the code commit, one instruction per line
 - [ ] npm test, npm run build, then the binary, npm run e2e on Chromium and Firefox, go test ./... under the locks named in common.md; commit code, dist, notes and the ticket file by path, push feat/6nacpe
 
 ## Progress
