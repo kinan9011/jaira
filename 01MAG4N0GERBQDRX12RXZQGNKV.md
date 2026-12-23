@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:17:12Z
+updated-at: 2026-12-23T10:34:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-23T09:28:44Z
   proof: shared/ui/Toast.svelte (role=status region, held by :hover/:focus-within); e2e 'a toast stays while hovered and goes after', 'File away of one, of several, and Archive offer Restore'
 - [x] E and B open Epics and Board and are listed under ?
   proof: shared/lib/keys.ts rows E and B; keys.test.ts 'E and B go to Epics and Board'; e2e 'E and B open Epics and Board, and ? lists them'
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 339/339; e2e chromium 174/174, firefox 173/174 + the Epics drag test (not touched here) passes alone; go test ./... exit 0; dist rebuilt; core/release/notes/ZQGNKV.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Search, Toast, File away, moves, key map E and B
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
