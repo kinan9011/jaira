@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:24:58Z
+updated-at: 2026-12-23T14:25:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -86,7 +86,7 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] SettingsPage.svelte, This browser: Theme as Choice (setMode as today), Cards as Choice, switches (.sw, role=switch, aria-checked) for the ring (toggleBand), empty lanes (toggleWiden) and Notify me (notify, toggle from features/notify). Move the bell's title texts from BellButton.svelte into features/notify/model as one function both use; under the switch it is the hint
 - [x] Compact cards: boardView.compact in entities/board/model/view.svelte.ts, key jaira-board-cards, detailed unless 'compact' is stored, setter beside toggleBand. BoardCard.svelte reads boardView itself and leaves the goal line out, so BoardPage.svelte and Board.svelte are not touched. e2e: goal gone, still gone after reload, back with Detailed
 - [x] SettingsPage.svelte, Board and agents: dispatch, chat model and notes language as Choice on the existing pick/picks/errors code, unchanged; days keep .field, Save, #set-days and #err-days. Keep all hint facts (file names, chatModelNote) and p.saved. Default board: the two fieldsets in a .sheet, warnings, Save default board
-- [ ] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
+- [x] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
 - [ ] LaneEditor.svelte rows as the design: one .sheet, 48px rows with icon in the lane's colour, name, id, source, tier, drifted, description, then Edit, Publish, Refresh, up, down, switch; at 390px the controls go under the name. Lanes that are off follow under their own heading with Edit and a switch that is off. laneColour(id, lanes = board.lanes) takes the editor's lanes, so another board's colours stay. Take entities/lane/model/icon.ts and its index line byte for byte from origin/feat/zqgnkv, and the 'up' icon line from origin/feat/6nacpe, so the merges are clean
 - [ ] LaneEditor.svelte behaviour: switch off opens the question that Remove opens today (Switch off / Keep), switch on is addLane; the answer of a write is shown under the row it is about, else on top; after a write the focus returns to the control pressed (busy disables it) or, when the row changed lists, to its switch. New lane, file form, shared, adopt, warnings, refusals in the new look with .btn, .badge, .field
 - [ ] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
