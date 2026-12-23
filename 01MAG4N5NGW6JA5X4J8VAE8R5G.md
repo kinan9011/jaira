@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:46:29Z
+updated-at: 2026-12-23T00:46:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -63,6 +63,7 @@ claimed-at: 2026-12-23T00:43:28Z
 - [ ] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
 - [ ] entities/milestone: model/ratio.ts with its failing test first, ui/MilestoneMeter.svelte, ui/MilestoneBox.svelte (dot, name, n/m, two-line goal, meter); export them from index.ts
 - [ ] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
+- [ ] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
