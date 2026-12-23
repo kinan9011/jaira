@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:42:00.001Z
+updated-at: 2026-12-23T02:42:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1379586
 claimed-at: 2026-12-23T02:41:54Z
@@ -182,3 +182,4 @@ Rebuild dist. Checked in this review: old and new page side by side in Chromium,
 - **2026-12-23 02:24 · Kinan** — dispatcher: stop-after-fix set by me for the round on 23beed8b: under 50 changed lines, no lock, no parser. Testing still runs the full e2e on Chromium and Firefox once on this head, because signoff needs all checks green on the head commit.
 - **2026-12-23 02:24 · Kinan** — critique round 4 and optimize in one pass (30+/14- lines since 2c8641fd, no lock, no parser), read only review's two fix-now points and commit 23beed8b: both addressed, no new finding, nothing to clean up. Title: set in one place for a new and an outer link, the outer link's own title wins. Tile: the first Intl.Segmenter segment; an empty name still gives '?'. No second helper for a first letter in core/web/ui/src. npm test 319/319; a fresh vite build is identical to the committed dist. Not run here: e2e, go test, Firefox (testing does).
 - **2026-12-23 02:41 · Kinan** — review: done at 23beed8b
+- **2026-12-23 02:42 · Kinan** — report: new base for the web board (design tokens and shared controls in app/styles.css, Figtree in the binary, new sidebar with rail and phone drawer, remote pictures in notes become links); 6 commits b4befd4a..23beed8b, pushed; at 23beed8b npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and Firefox | signoff, context 266k of 1000k, cache warm 60 min after the last answer | open: definition of done 8, a person looks at all pages in light and dark and at the sidebar wide, as rail and on a phone (steps in review-check); known limit: Firefox older than 125 cannot draw the sidebar; for XE0N4S, 6F39PB and AE8R5G see review-gaps
