@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:42:54Z
+updated-at: 2026-12-23T00:42:57Z
 updated-by: Kinan
 ---
 
@@ -54,3 +54,4 @@ updated-by: Kinan
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. File away: there is no Undo and Restore works one ticket at a time, so the button asks first. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 00:42 · Kinan** — decision (teamlead 2026-12-23): started beside 44VTZY and before XE0N4S, because Kinan asked for parallel work. Server endpoints and Go tests first; the page is styled after 44VTZY is in feat/web-board. File away goes on the last lane's header as it is then; whoever merges second takes the other in.
