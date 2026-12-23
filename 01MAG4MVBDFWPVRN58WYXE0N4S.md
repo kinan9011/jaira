@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MVBDFWPVRN58WYXE0N4S
 title: "Web board redesign: new cards, lanes and a pipeline overview"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:14:18Z
+updated-at: 2026-12-23T08:14:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-1586687
 claimed-at: 2026-12-23T08:13:12Z
@@ -43,6 +43,10 @@ review-summary: |-
   core/web/ui/src/entities/ticket/index.ts:12: exports tagChips and milestoneChips, which only BoardCard.svelte uses, by a relative import. Delete the line.
   core/web/ui/src/widgets/board/ui/Flow.svelte (min-width, "cols.length > 10 ? 80 : 96"): repeats the threshold of entities/board/model/flow.ts:6; if one changes, +n is cut off. Export the cap from flow.ts (markCap(lanes)) and pick the width from it.
   core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot and inbox replaced it. Delete it.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
