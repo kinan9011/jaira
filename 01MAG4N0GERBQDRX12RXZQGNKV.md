@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T14:08:47Z
+updated-at: 2026-12-23T14:08:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-583446
 claimed-at: 2026-12-23T14:05:38Z
@@ -130,3 +130,4 @@ Neither goes through act(): both use drafts.submit, so the older plan 'hook into
 (c) 6NACPE deletes edit-ticket/ui/Actions.svelte, which holds our Accept, File away and Archive toasts: move, not drop. Accept: say inside accept() in edit-ticket/model/actions.svelte.ts (covers the Decide button and the 'a' key in ticket-panel/ui/TicketPanel.svelte:129); name from t.panel.lanes + t.panel.accept_to. File away / Archive: widgets/ticket-panel/ui/Foot.svelte, after closing(...) resolves true call offerRestore(at, [{id, handle}], 'H is in the logbook' / 'H is archived'); export offerRestore from features/edit-ticket/index.ts. Foot's Restore button keeps post(). 
 (d) BoardPage.svelte onpick 'already in LANE' toast (movedText) moves to features/move-ticket/ui/MoveHost.svelte, which now owns LanePicker (also pass 'here'); keep movedText exported from move-ticket/index.ts. 
 Trial merge conflicts today: dist/index.html, e2e/move.e2e.ts, App.svelte, edit-ticket/index.ts, Actions.svelte (modify/delete), move-ticket/index.ts, BoardPage.svelte, shared/lib/keys.test.ts.
+- **2026-12-23 14:08 · Kinan** — merge round done at 76e602ea. origin/feat/web-board 6f3e067a (S95K9J) merged, both sides kept, dist rebuilt from source, pushed. One extra fix: both sides had a const openSearch in e2e/move.e2e.ts; S95K9J's is now clickSearch. Passed: npm test 386, build, go build, go vet core/web + internal/cli, go test core/filter + core/web, 35 targeted e2e on Chromium (search, keys, toasts, move dialogs, filters menu, chips, popovers). NOT run: full e2e, Firefox, full go test, screenshots. Ticket stays in in-progress; next round when 6NACPE is in feat/web-board (see note 'DoD 11 prep').
