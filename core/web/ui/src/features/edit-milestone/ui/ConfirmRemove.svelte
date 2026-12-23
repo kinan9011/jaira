@@ -13,15 +13,13 @@
 <p class="hint">Its tickets stay in it. What came after it now comes after what came before it.</p>
 {#if error}<p class="error" role="alert">{error}</p>{/if}
 <div class="actions">
-  <button class="danger" onclick={onconfirm}>Remove</button>
-  <button onclick={oncancel}>Cancel</button>
+  <button class="btn bad" onclick={onconfirm}>Remove</button>
+  <button class="btn" onclick={oncancel}>Cancel</button>
 </div>
 
 <style>
-  h2 { margin: 0 0 0.4rem; overflow-wrap: anywhere; }
-  .hint { margin: 0 0 0.8rem; color: var(--muted); font-size: 0.85rem; }
-  .error { color: var(--error); overflow-wrap: anywhere; }
-  .actions { display: flex; gap: 0.5rem; justify-content: flex-end; }
-  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.9rem; cursor: pointer; }
-  button.danger { border-color: var(--error); color: var(--error); }
+  h2 { margin: 0 0 6px; overflow-wrap: anywhere; }
+  .hint { margin: 0 0 12px; color: var(--text2); font-size: 12px; }
+  .error { color: var(--err-t); overflow-wrap: anywhere; }
+  .actions { display: flex; gap: 8px; justify-content: flex-end; }
 </style>

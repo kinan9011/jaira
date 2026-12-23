@@ -2022,11 +2022,11 @@ let round = 0;
 async function roadmaps() {
   const { one, two } = await repoTwo();
   const n = ++round;
-  const add = (k: string, name: string) =>
-    page.evaluate(async ([k, name]) => {
-      const res = await fetch(`/api/repos/${k}/milestones`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, goal: '', after: [] }) });
+  const add = (k: string, name: string, after: string[] = []) =>
+    page.evaluate(async ({ k, name, after }) => {
+      const res = await fetch(`/api/repos/${k}/milestones`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, goal: '', after }) });
       if (!res.ok) throw new Error(await res.text());
-    }, [k, name]);
+    }, { k, name, after });
   // Earlier rounds come off the roadmap: a wide graph puts targets out of Firefox's reach.
   await page.evaluate(async (keys) => {
     for (const k of keys) {
@@ -2037,7 +2037,7 @@ async function roadmaps() {
   await add(one, `one-a${n}`);
   await add(one, `one-b${n}`);
   await add(two, `two-${n}`);
-  const bubble = (name: string) => page.getByRole('button', { name: new RegExp(`^${name},`) });
+  const bubble = (name: string) => page.locator('[data-graph]').getByRole('button', { name: new RegExp(`^${name},`) });
   const go = async (k: string, name: string) => {
     await page.evaluate((k) => (location.hash = `#/${k}/roadmap`), k);
     await bubble(name).waitFor();
@@ -2048,6 +2048,7 @@ async function roadmaps() {
     a: `one-a${n}`,
     b: `one-b${n}`,
     bubble,
+    add: (name: string, after: string[]) => add(one, name, after),
     toTwo: () => go(two, `two-${n}`),
     // Repo two's graph stands, with nothing of repo one, no dialog, drawer or notice.
     async untouched() {
@@ -2081,7 +2082,7 @@ async function refusedUnseen(method: string, path: RegExp, send: () => Promise<v
 }
 
 type Road = Awaited<ReturnType<typeof roadmaps>>;
-const plusButton = () => page.locator('svg .plus').first().click();
+const plusButton = () => page.locator('[data-graph] .plus').first().click();
 const edit = async (m: Road) => {
   await m.bubble(m.a).click();
   await press('Edit');
@@ -2551,7 +2552,7 @@ test('a click beside the roadmap form keeps it and what was typed', async () => 
 test('the roadmap lists the milestones not placed on it, and opens one', async () => {
   const m = await roadmaps();
   const list = page.getByRole('region', { name: 'Not on the roadmap' });
-  const row = (name: string) => list.getByRole('button', { name: new RegExp(`^${name} `) });
+  const row = (name: string) => list.getByRole('button', { name: new RegExp(`^${name},`) });
   const place = (placed: boolean) => page.evaluate(async ([name, placed]) => {
     const base = `/api/repos/${location.hash.split('/')[1]}`;
     const { milestones } = (await (await fetch(`${base}/roadmap`)).json()) as { milestones: { id: string; name: string }[] };
@@ -2564,7 +2565,7 @@ test('the roadmap lists the milestones not placed on it, and opens one', async (
   assert.equal(await row(m.a).count(), 0, 'a placed milestone is listed');
   await place(false);
   await row(m.a).waitFor();
-  assert.match(await row(m.a).innerText(), /0 of 0 done/);
+  assert.match((await row(m.a).getAttribute('aria-label')) ?? '', /0 of 0 tickets done/);
   assert.equal(await m.bubble(m.a).count(), 0);
   await row(m.a).click();
   await page.locator('aside.detail').getByText('Not on the roadmap').waitFor();
@@ -2586,7 +2587,7 @@ test('c, e and x act on the unplaced milestone picked in the list, not on the on
   const loose = `loose${round}`;
   jaira('milestone', 'create', loose);
   const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
-  const row = page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${loose} `) });
+  const row = page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${loose},`) });
   const goalForm = page.getByLabel('Name', { exact: true });
   await m.bubble(m.a).focus();
   await row.click();
@@ -2606,7 +2607,7 @@ test('c, e and x act on the unplaced milestone picked in the list, not on the on
   // A second row lies between the first and its drawer: passing it changes nothing.
   const late = `zlate${round}`; // sorts behind
   jaira('milestone', 'create', late);
-  const lateRow = page.getByRole('button', { name: new RegExp(`^${late} `) });
+  const lateRow = page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${late},`) });
   await lateRow.waitFor();
   const changes = async (name: string, press: () => Promise<void>) => {
     const was = colours();
@@ -2648,10 +2649,10 @@ for (const start of ['a placed', 'an unplaced']) {
     jaira('milestone', 'create', loose);
     const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
     if (start === 'a placed') await m.bubble(m.a).press('Enter');
-    else await page.getByRole('button', { name: new RegExp(`^${loose} `) }).click();
+    else await page.getByRole('button', { name: new RegExp(`^${loose},`) }).click();
     await page.locator('aside.detail').waitFor();
     await m.bubble(m.a).focus();
-    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('n');
     await page.getByLabel('Name', { exact: true }).fill(fresh);
     await press('Create');
@@ -2668,11 +2669,11 @@ test('with a milestone open, c after connecting another through a [+] acts on th
   const m = await roadmaps();
   const loose = `joined${round}`;
   jaira('milestone', 'create', loose);
-  await page.getByRole('button', { name: new RegExp(`^${loose} `) }).waitFor();
+  await page.getByRole('button', { name: new RegExp(`^${loose},`) }).waitFor();
   const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
   await m.bubble(m.a).press('Enter');
   await page.locator('aside.detail').waitFor();
-  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
   await modal().getByRole('button', { name: /^Connect/ }).click();
   await modal().getByRole('button', { name: loose }).click();
@@ -2873,5 +2874,126 @@ test('at 759px the sidebar is a drawer, at 760px it is not', async () => {
 });
 
 test('nothing was asked of any other host', () => assert.deepEqual([...hosts], ['127.0.0.1']));
+
+// a has the successors c and e (a branch), d comes after c and joins a again,
+// past c on their line; b is a swimlane of its own.
+async function branched(m: Road) {
+  const [c, d, e] = [`${m.a}-c`, `${m.a}-d`, `${m.a}-e`];
+  for (const [name, after] of [[c, [m.a]], [d, [c, m.a]], [e, [m.a]]] as [string, string[]][]) {
+    await m.add(name, after);
+    await m.bubble(name).waitFor();
+  }
+  return { c, d, e };
+}
+const focusedName = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? '');
+const boxOf = async (l: ReturnType<Page['getByRole']>) => (await l.boundingBox())!;
+
+test('the roadmap draws a branch and a join left to right, with every [+], and the arrows follow', async () => {
+  const m = await roadmaps();
+  const { c, d, e } = await branched(m);
+  const at = async (name: string) => boxOf(m.bubble(name));
+  const [a, bc, bd, be, b] = [await at(m.a), await at(c), await at(d), await at(e), await at(m.b)];
+  assert.ok(bc.x > a.x + a.width && bd.x > bc.x + bc.width, 'successors stand to the right');
+  assert.ok(a.y === bc.y && bc.y === bd.y, 'a chain keeps its line');
+  assert.ok(be.x === bc.x && be.y > bc.y + bc.height, 'a branch stands below');
+  assert.ok(b.y > be.y + be.height, 'the next swimlane is below that');
+  assert.equal(await page.locator('[data-graph] path.arrow').count(), 4);
+  assert.equal(await page.locator('[data-graph] path.arrow.extra').count(), 1);
+  for (const name of [d, e, m.b]) await page.getByRole('button', { name: `Add a milestone after ${name}`, exact: true }).waitFor();
+  assert.equal(await page.getByRole('button', { name: `Add a milestone after ${m.a}`, exact: true }).count(), 0);
+  await page.getByRole('button', { name: 'Add a milestone as a swimlane of its own' }).waitFor();
+  await m.bubble(m.a).focus();
+  for (const [key, want] of [
+    ['ArrowRight', c], ['ArrowDown', `Add a milestone beside ${c}`], ['ArrowDown', e], ['ArrowUp', c],
+    ['ArrowRight', d], ['ArrowRight', `Add a milestone after ${d}`],
+  ]) {
+    await page.keyboard.press(key);
+    await until(async () => (await focusedName()).startsWith(want), `${key} did not reach ${want}`);
+  }
+});
+
+test('the roadmap keeps selection, focus and the side sheet over a live reload', async () => {
+  const m = await roadmaps();
+  const { c } = await branched(m);
+  await m.bubble(c).click();
+  await page.locator('aside.detail').getByRole('heading', { name: c }).waitFor();
+  jaira('milestone', 'create', `outside${round}`);
+  await page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^outside${round},`) }).waitFor();
+  assert.ok((await focusedName()).startsWith(`${c},`), 'focus was lost');
+  assert.equal(await m.bubble(c).getAttribute('aria-pressed'), 'true');
+  await page.locator('aside.detail').getByRole('heading', { name: c }).waitFor();
+  jaira('milestone', 'set', c, '--no-roadmap');
+  await until(async () => (await m.bubble(c).count()) === 0, 'still on the roadmap');
+  await until(async () => (await page.locator('[data-graph] [aria-pressed="true"]').count()) === 1, 'no milestone took the selection');
+});
+
+test('every roadmap box holds its size and names its milestone, whatever its text', async (t) => {
+  const m = await roadmaps();
+  await branched(m);
+  const data = await (await page.request.get(`${url}api/repos/${page.url().split('#/')[1].split('/')[0]}/roadmap`)).json();
+  const cases = [
+    { goal: '', total: 0, done: 0, colour: 999 },
+    { goal: 'a very long goal '.repeat(60) },
+    { name: 'n'.repeat(200), label: 'n'.repeat(200), goal: 'g'.repeat(400) },
+    { name: '<b>bold</b>', label: '<b>bold</b>', goal: '<img src=x onerror=alert(1)>' },
+    { name: 'twin', label: 'twin-01AAAA', total: 400, done: 399 },
+  ];
+  const placed = data.milestones.filter((x: { placed: boolean }) => x.placed);
+  assert.ok(placed.length >= cases.length);
+  cases.forEach((c, i) => Object.assign(placed[i], c));
+  await page.route(/\/roadmap$/, (r) => r.fulfill({ json: data }));
+  t.after(() => page.unrouteAll());
+  await page.reload();
+  const graph = page.locator('[data-graph]');
+  await graph.getByRole('button', { name: /^twin-01AAAA,/ }).waitFor();
+  for (const x of placed) {
+    const box = graph.getByRole('button', { name: `${x.label}, ${x.done} of ${x.total} tickets done`, exact: true });
+    const { width, height } = await boxOf(box);
+    assert.deepEqual([width, height], [208, 110], x.label);
+  }
+  assert.equal(await graph.locator('b, img').count(), 0, 'markup was read as markup');
+  assert.match(await graph.getByRole('button', { name: /^twin-01AAAA,/ }).innerText(), /⚠ twin-01AAAA/);
+  await graph.getByRole('button', { name: /^nnn/ }).click();
+  await page.locator('aside.detail').getByRole('heading', { name: 'n'.repeat(200), exact: true }).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways');
+});
+
+test('at phone width, opening a milestone brings its side sheet into view', async (t) => {
+  const m = await roadmaps();
+  const loose = [1, 2, 3, 4, 5].map((i) => `far${round}-${i}`);
+  for (const name of loose) jaira('milestone', 'create', name);
+  const row = (name: string) => page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${name},`) });
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 390, height: 700 });
+  await row(loose[4]).waitFor();
+  const sheet = page.locator('aside.detail');
+  const seen = () => until(async () => {
+    const b = await sheet.boundingBox();
+    return !!b && b.y >= 0 && b.y < 500;
+  }, 'the side sheet stayed out of view');
+  for (const open of [() => m.bubble(m.a).click(), () => row(loose[0]).click(), () => m.bubble(m.a).press('Enter')]) {
+    await open();
+    await seen();
+    // The same milestone again, after scrolling away: nothing changes but the view.
+    await open();
+    await seen();
+    await page.keyboard.press('Escape');
+    await sheet.waitFor({ state: 'detached' });
+  }
+});
+
+test('a roadmap wider and taller than the window scrolls sideways within the window', async (t) => {
+  const m = await roadmaps();
+  for (let i = 0; i < 8; i++) await m.add(`lane${round}-${i}`, []);
+  for (let i = 0; i < 5; i++) await m.add(`deep${round}-${i}`, [i ? `deep${round}-${i - 1}` : m.a]);
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await m.bubble(`deep${round}-4`).waitFor();
+  const frame = await page.locator('[data-graph]').evaluate((f) => ({
+    bottom: f.getBoundingClientRect().bottom, wide: f.scrollWidth > f.clientWidth, tall: f.scrollHeight > f.clientHeight,
+  }));
+  assert.ok(frame.wide && frame.tall, JSON.stringify(frame));
+  assert.ok(frame.bottom <= 800, `the horizontal scrollbar is below the window: ${frame.bottom}`);
+});
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

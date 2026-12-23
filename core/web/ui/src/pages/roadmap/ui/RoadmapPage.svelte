@@ -2,13 +2,15 @@
   import { tick, untrack } from 'svelte';
   import {
     connectMilestone, createMilestone, editMilestone, fetchConnectable, fetchRoadmap, nextColour, unplaceMilestone,
-    type Connectable, type Milestone, type MilestoneFields, type Roadmap, type Written,
+    MilestoneBox, MilestoneMeter, type Connectable, type Milestone, type MilestoneFields, type Roadmap, type Written,
   } from '@/entities/milestone';
+  import { slots } from '@/entities/board';
   import { controlOwns, keyTaken } from '@/shared/lib/keys';
   import { message } from '@/shared/lib/message';
   import { noted, pushFailure } from '@/shared/lib/push';
   import { createRefusals } from '@/shared/lib/refusals.svelte';
   import { createShown } from '@/shared/lib/shown';
+  import Icon from '@/shared/ui/Icon.svelte';
   import { dismissUnqueued, unqueuedOf } from '@/features/edit-ticket';
   import { ChoosePlus, ConfirmRemove, ConnectPicker, MilestoneForm } from '@/features/edit-milestone';
   import { picture, same, settle, slotOf, step, targets, RoadmapGraph, type Dir, type Target } from '@/widgets/roadmap-graph';
@@ -42,6 +44,7 @@
   let turn = 0; // moves when another dialog is asked for: a late answer leaves that one alone
   let dlg = $state<HTMLDialogElement>();
   let graph = $state<{ focusTarget(t: Target, keep?: boolean): void }>();
+  let sheet = $state<HTMLElement>(); // the open milestone's side sheet
   let closing = false; // the dialog giving focus back must not move the selection
 
   // One native modal dialog holds whichever step is open; Escape closes it
@@ -63,6 +66,7 @@
 
   const byId = $derived(Object.fromEntries((data?.milestones ?? []).map((m) => [m.id, m])));
   const open = $derived<Milestone | undefined>(byId[detail]);
+  const tint = $derived(slots([open?.colour])[0]);
   const unplaced = $derived((data?.milestones ?? []).filter((m) => !m.placed));
   const selected = $derived<Milestone | undefined>(sel.kind === 'bubble' ? byId[sel.id] : undefined);
 
@@ -132,6 +136,12 @@
   }
 
   const whereText = (after: string[]) => (after.length ? `after ${labelOf(after[0])}` : 'as a swimlane of its own');
+
+  // At phone width the sheet stands under the picture and the unplaced list.
+  function openSheet(id: string) {
+    detail = id;
+    void tick().then(() => sheet?.scrollIntoView({ block: 'nearest' }));
+  }
 
   // True when this [+] opened its dialog.
   async function activatePlus(t: Target) {
@@ -235,7 +245,7 @@
     const row = at?.closest('[data-unplaced]')?.getAttribute('data-unplaced');
     if (row) return byId[row];
     if (at?.closest('aside.detail')) return open;
-    return open && !open.placed && !at?.closest('svg') ? open : selected;
+    return open && !open.placed && !at?.closest('[data-graph]') ? open : selected;
   }
 
   const DIRS: Record<string, Dir> = { ArrowLeft: 'left', ArrowRight: 'right', ArrowUp: 'up', ArrowDown: 'down' };
@@ -253,7 +263,7 @@
       sel = step(list, sel, dir);
       void tick().then(() => graph?.focusTarget(sel)); // a [+] exists once the selection is on its bubble
     } else if (e.key === 'Enter') {
-      if (sel.kind === 'bubble') detail = sel.id;
+      if (sel.kind === 'bubble') openSheet(sel.id);
       else void activatePlus(sel);
     } else if (e.key === 'e' && on) openEdit(on);
     else if (e.key === 'c' && on) void recolour(on);
@@ -276,10 +286,10 @@
   </header>
   {#if loadError}<p class="mark error" role="alert">The roadmap could not be read: {loadError}</p>{/if}
   {#each Object.entries(refusals.lines) as [key, { what, why }] (key)}
-    <div class="mark error" role="alert">{what} failed: {why} <button class="dismiss" onclick={() => refusals.dismiss(key)}>Dismiss</button></div>
+    <div class="mark error" role="alert">{what} failed: {why} <button class="btn sm" onclick={() => refusals.dismiss(key)}>Dismiss</button></div>
   {/each}
   {#each unqueuedOf(repo, '') as [milestone, text] (milestone)}
-    <div class="mark" role="status">{text} <button class="dismiss" onclick={() => dismissUnqueued(repo, '', milestone)}>Dismiss</button></div>
+    <div class="mark" role="status">{text} <button class="btn sm" onclick={() => dismissUnqueued(repo, '', milestone)}>Dismiss</button></div>
   {/each}
   {#if notice}<p class="mark" role="status">{notice}</p>{/if}
 
@@ -289,7 +299,7 @@
         <RoadmapGraph
           bind:this={graph} {data} {sel}
           onselect={(t) => { if (!closing) sel = t; }}
-          onopen={(id) => (detail = id)}
+          onopen={openSheet}
           onplus={(t) => void activatePlus(t)}
         />
         {#if data.grid.bubbles.length === 0}
@@ -299,13 +309,13 @@
           <section class="unplaced" aria-label="Not on the roadmap">
             <h2>Not on the roadmap</h2>
             <p class="muted">A + connects one of these.</p>
-            <ul class="members">
+            <ul>
               {#each unplaced as m (m.id)}
                 <li>
-                  <button data-unplaced={m.id} aria-current={detail === m.id ? 'true' : undefined} onclick={() => (detail = m.id)}>
-                    <span class="title">{m.label}</span>
-                    <span class="where">{m.done} of {m.total} done</span>
-                  </button>
+                  <MilestoneBox
+                    milestone={m} on={detail === m.id} data-unplaced={m.id}
+                    aria-current={detail === m.id ? 'true' : undefined} onclick={() => openSheet(m.id)}
+                  />
                 </li>
               {/each}
             </ul>
@@ -314,21 +324,25 @@
       </div>
 
       {#if open}
-        <aside class="detail" aria-label="Milestone {open.label}">
+        <aside class="detail" bind:this={sheet} aria-label="Milestone {open.label}" style:--l={tint?.light} style:--d={tint?.dark}>
           <div class="bar">
+            <span class="dot"></span>
             <h2>{open.label}</h2>
-            <button class="x" aria-label="Close" title="Close (Esc)" onclick={() => (detail = '')}>×</button>
+            <button class="btn ghost ico sm" aria-label="Close" title="Close (Esc)" onclick={() => (detail = '')}><Icon name="close" /></button>
           </div>
-          <p class="count">{open.done} of {open.total} tickets done</p>
           {#if open.goal}<p class="goal">{open.goal}</p>{/if}
+          <div class="progress">
+            <span class="grow"><MilestoneMeter done={open.done} total={open.total} /></span>
+            <span class="count">{open.done} of {open.total} tickets done</span>
+          </div>
           <p class="after">
             {open.placed ? (open.after_labels.length ? `After ${open.after_labels.join(', ')}` : 'A swimlane of its own') : 'Not on the roadmap'}
           </p>
           <div class="actions">
-            <button onclick={() => onshow(open.label)}>Show on board</button>
-            <button onclick={() => openEdit(open)}>Edit</button>
-            <button onclick={() => void recolour(open)}>Next colour</button>
-            {#if open.placed}<button onclick={() => askRemove(open)}>Remove from roadmap</button>{/if}
+            <button class="btn sm primary" onclick={() => onshow(open.label)}>Show on board</button>
+            <button class="btn sm" onclick={() => openEdit(open)}>Edit</button>
+            <button class="btn sm" onclick={() => void recolour(open)}>Next colour</button>
+            {#if open.placed}<button class="btn sm ghost" onclick={() => askRemove(open)}>Remove from roadmap</button>{/if}
           </div>
           {#if open.members.length === 0}
             <p class="muted">No tickets yet.</p>
@@ -336,7 +350,7 @@
             <ul class="members">
               {#each open.members as t (t.id)}
                 <li>
-                  <button onclick={() => onticket(t.id)}>
+                  <button title={t.title} onclick={() => onticket(t.id)}>
                     <span class="handle">{t.handle}</span>
                     <span class="title">{t.title || 'not on this board'}</span>
                     <span class="where">{t.where}</span>
@@ -368,44 +382,51 @@
 <style>
   dialog { width: min(30rem, calc(100vw - 2rem)); }
   .page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-  header { padding: 0.9rem 1.25rem 0.4rem; }
-  h1 { font-size: 1.05rem; margin: 0; }
-  .keys { margin: 0.15rem 0 0; font-size: 0.8rem; color: var(--muted); }
-  .mark { margin: 0 1.25rem 0.5rem; padding: 0.35rem 0.7rem; border-radius: var(--radius-sm); font-size: 0.85rem; border: 1px solid var(--line); color: var(--waiting); overflow-wrap: anywhere; }
-  .mark.error { color: var(--error); border-color: currentColor; }
-  .dismiss { font: inherit; color: inherit; background: none; border: 1px solid var(--line); border-radius: 6px; padding: 0 0.5rem; cursor: pointer; }
-  .body { flex: 1; min-height: 0; display: flex; }
-  .graph { flex: 1; min-width: 0; overflow: auto; padding: 0.5rem 0.75rem; }
-  .empty { color: var(--muted); margin: 0.5rem 1.25rem; }
-  .unplaced { max-width: 30rem; margin: 1rem 1.25rem; }
-  .unplaced h2 { margin: 0; font-size: 0.9rem; }
-  .unplaced .muted { margin: 0.15rem 0 0.5rem; font-size: 0.8rem; }
-  .unplaced .title, .unplaced .where { grid-column: 1 / -1; }
-  .muted { color: var(--muted); }
-  .pad { padding: 0 1.25rem; }
+  header { padding: 12px 20px 4px; }
+  h1 { margin: 0; }
+  .keys { margin: 2px 0 0; font-size: 12px; color: var(--text2); }
+  .mark { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 20px 8px; padding: 6px 6px 6px 12px; border-radius: var(--r-el); background: var(--b-yellow); color: var(--t-yellow); overflow-wrap: anywhere; }
+  .mark.error { background: var(--b-red); color: var(--t-red); }
+  .body { flex: 1; min-height: 0; display: flex; align-items: flex-start; gap: 20px; padding: 4px 20px 20px; }
+  .graph { flex: 1; min-width: 0; align-self: stretch; overflow: auto; } /* a height the frame can be bounded by */
+  .empty, .muted { color: var(--text2); }
+  .unplaced { margin-top: 16px; }
+  .unplaced h2 { margin: 0; }
+  .unplaced .muted { margin: 2px 0 10px; font-size: 12px; }
+  .unplaced ul { list-style: none; margin: 0; padding: 2px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .unplaced li { width: 208px; }
+  .pad { padding: 0 20px; }
 
-  .detail { flex: none; width: 22rem; max-width: 45%; overflow: auto; padding: 0.9rem 1rem; border-left: 1px solid var(--line); background: var(--panel); }
-  .bar { display: flex; align-items: start; gap: 0.5rem; }
-  .bar h2 { flex: 1; margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
-  .x { border: 0; background: none; font-size: 1.3rem; line-height: 1; color: var(--muted); }
-  .count { margin: 0.3rem 0; font-variant-numeric: tabular-nums; }
-  .goal { margin: 0.3rem 0; overflow-wrap: anywhere; }
-  .after { margin: 0.3rem 0 0.6rem; color: var(--muted); font-size: 0.85rem; overflow-wrap: anywhere; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.8rem; }
-  .actions button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.25rem 0.7rem; cursor: pointer; }
-  .actions button:hover { border-color: var(--accent); }
-  .members { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
-  .members button {
-    width: 100%; display: grid; grid-template-columns: auto 1fr; gap: 0 0.6rem; text-align: left;
-    background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.6rem; color: inherit; font: inherit; cursor: pointer;
+  .detail {
+    --c: light-dark(var(--l, var(--text2)), var(--d, var(--text2)));
+    flex: none; width: 320px; max-width: 45%; max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: 16px;
+    padding: 16px; margin: 1px; background: var(--surface); border-radius: var(--r-box); box-shadow: 0 0 0 1px var(--line);
   }
-  .members button:hover, .unplaced button:focus, .members button[aria-current] { border-color: var(--accent); }
-  .handle { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-  .title { overflow-wrap: anywhere; }
-  .where { grid-column: 2; font-size: 0.78rem; color: var(--muted); }
+  .detail > * { flex: none; }
+  .detail p { margin: 0; }
+  .bar { display: flex; align-items: center; gap: 8px; }
+  .dot { flex: none; width: 8px; height: 8px; border-radius: 99px; background: var(--c); }
+  .bar h2 { flex: 1; min-width: 0; margin: 0; overflow-wrap: anywhere; }
+  .goal { overflow-wrap: anywhere; }
+  .progress { display: flex; align-items: center; gap: 8px; }
+  .grow { flex: 1; }
+  .count { font-size: 12px; color: var(--text2); font-variant-numeric: tabular-nums; }
+  .after { font-size: 12px; color: var(--text2); overflow-wrap: anywhere; }
+  .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .members { list-style: none; margin: 0; padding: 0; }
+  .members button {
+    display: flex; align-items: center; gap: 10px; width: calc(100% + 16px); min-height: 36px; margin: 0 -8px; padding: 6px 8px;
+    text-align: left; background: none; border: 0; border-radius: var(--r-in);
+  }
+  .members button:hover { background: var(--hover); }
+  .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
+  .title { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .where { flex: none; font-size: 12px; color: var(--text2); }
 
   @media (max-width: 759px) {
-    .body { flex-direction: column; }
-    .detail { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--line); max-height: 55%; }
+    .body { flex-direction: column; align-items: stretch; overflow: auto; }
+    .graph { flex: none; }
+    .unplaced li { width: 100%; }
+    .detail { width: auto; max-width: none; max-height: none; }
   }
 </style>
