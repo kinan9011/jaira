@@ -14,10 +14,10 @@ context: |-
   Read board.css 1-106 and Main 54-79.
   Keep the old CSS variable names as aliases so pages not redone yet still work; the settings ticket removes them.
   The tokens come from Astryx theme-neutral 0.7.33 (MIT), so they need a licence notice.
-  Default taken when this was filed, Kinan has not confirmed it: the design loads Figtree from Google Fonts; ship the font file inside the binary instead, because the page is local-only.
-  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Decided by Kinan (2026-12-23): the design loads Figtree from Google Fonts; ship the font file inside the binary instead, because the page is local-only.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
   Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
-  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
   Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
   The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
 definition-of-done: "The design's tokens and shared control classes are in app/styles.css, for light and dark, with motion off under reduced motion"
@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:35:43Z
+updated-at: 2026-12-23T00:35:45Z
 updated-by: Kinan
 ---
 
