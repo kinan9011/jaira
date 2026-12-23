@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:43:23Z
+updated-at: 2026-12-23T16:43:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -38,7 +38,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Round 4, on bcd87e0e. Removed: the count parameter of recent() (search.ts), whose only page caller passed the full length since the dialog keeps its own four rows; the repo/id key written four times in SearchDialog.svelte is now one keyOf. Left: the lane name lookup 'find by id, else the id' stands in five places (two older), one line each on two different data shapes; the picker's all-there test in MoveHost beside split(), since a drop on the own lane must stay silent; touched() maps every ticket of the board, only while Ctrl K is open. Earlier rounds covered the rest of the diff."
-test-verdict: "fail: at a356c32a a card moved by another session while the lane picker is open is reported as 'already in' a lane it has left, or dropped unnamed (DoD 11, 13). Passed: npm test 399/399, npm run build leaves dist unchanged, go test -race ./... rc=0. NOT run on this head: full e2e Chromium (stopped at 77 passed, 0 failed, of 216) and Firefox (never started). Own probe: two parallel moves give one move and one 409, two restores one 200 and one 409, read-only disk and dead server show an error and write nothing. DoD 5, 9 (not verified) and 11, 13 (unmet) unticked; 7 and 15 left for a person"
+test-verdict: "pass: head 0ba3330f; npm test 400/400, e2e chromium 223/223, firefox 223/223, go test -race -count=1 ./... exit 0, build leaves dist unchanged. Probe on a scratch board: normal move toasts, read-only ticket dir shows an error dialog, no toast, file unchanged; 3 races of two pages: one lands, one refused by name. 'It is in Backlog now.' checked at 1440 and 390 px, light and dark, no overflow. DoD 7 and 15 (seen by a person) left open for the person."
 hunt-verdict: "fail: bughunt done at a356c32a, 2 change (1 blocker MoveHost.svelte:52, reproduced by testing; 1 edge store.svelte.ts:104), 0 pre-existing"
 ---
 
