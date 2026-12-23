@@ -13,9 +13,9 @@ export const CELL_Y = 154; // a branch: the box and the room under it
 export const LANE_GAP = 20; // extra room between swimlanes
 export const PAD_X = 24; // room for an arrow that enters a first box from the left
 export const PAD_Y = 8;
-export const NEXT = { w: 84, h: 36 }; // the successor [+], "Next"
-export const SIBLING = { w: 36, h: 28 }; // the sibling [+], icon only
-export const FAR = { w: 148, h: 36 }; // "New swimlane"
+const NEXT = { w: 84, h: 36 }; // the successor [+], "Next"
+const SIBLING = { w: 36, h: 28 }; // the sibling [+], icon only
+const FAR = { w: 148, h: 36 }; // "New swimlane"
 
 export interface Box {
   x: number;

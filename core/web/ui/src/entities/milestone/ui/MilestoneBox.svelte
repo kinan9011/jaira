@@ -6,11 +6,9 @@
   import type { Milestone } from '../model/types';
   import MilestoneMeter from './MilestoneMeter.svelte';
 
-  let { milestone: m, on = false, style = '', ...rest }: { milestone: Milestone; on?: boolean } & HTMLButtonAttributes = $props();
+  let { milestone: m, on = false, ...rest }: { milestone: Milestone; on?: boolean } & HTMLButtonAttributes = $props();
 
   const c = $derived(slots([m.colour])[0]);
-  // The label carries the ID where two milestones share the name.
-  const twin = $derived(m.label !== m.name);
 </script>
 
 <button
@@ -18,7 +16,6 @@
   {...rest}
   class="box"
   class:on
-  {style}
   style:--l={c?.light}
   style:--d={c?.dark}
   title={m.label}
@@ -26,7 +23,8 @@
 >
   <span class="row">
     <span class="dot"></span>
-    <span class="name">{twin ? '⚠ ' : ''}{m.label}</span>
+    <!-- The label carries the ID where two milestones share the name. -->
+    <span class="name">{m.label === m.name ? '' : '⚠ '}{m.label}</span>
     <span class="count">{m.done}/{m.total}</span>
   </span>
   <span class="goal">{m.goal}</span>

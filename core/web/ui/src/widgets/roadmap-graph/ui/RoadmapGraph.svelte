@@ -61,24 +61,23 @@
 
     {#each data.grid.bubbles as b (b.id)}
       {@const m = byId[b.id]}
-      {@const selected = same(sel, { kind: 'bubble', id: b.id })}
+      {@const t: Target = { kind: 'bubble', id: b.id }}
       {#if m}
         <MilestoneBox
-          milestone={m} on={selected} style={at(p.boxes[b.id])} aria-pressed={selected}
-          data-target={targetKey({ kind: 'bubble', id: b.id })} onfocus={() => focused({ kind: 'bubble', id: b.id })}
-          onclick={() => { onselect({ kind: 'bubble', id: b.id }); onopen(b.id); }}
+          milestone={m} on={same(sel, t)} style={at(p.boxes[b.id])} aria-pressed={same(sel, t)}
+          data-target={targetKey(t)} onfocus={() => focused(t)}
+          onclick={() => { onselect(t); onopen(b.id); }}
         />
       {/if}
     {/each}
 
     {#each plus as t (targetKey(t.target))}
-      {@const text = plusText[t.target.kind]}
       <button
         type="button" class="plus" class:on={same(sel, t.target)} style={at(t.box)}
         aria-label={plusLabel(t.target)} title={plusLabel(t.target)}
         data-target={targetKey(t.target)} onfocus={() => focused(t.target)}
         onclick={() => { onselect(t.target); onplus(t.target); }}
-      ><Icon name="plus" />{text}</button>
+      ><Icon name="plus" />{plusText[t.target.kind]}</button>
     {/each}
   </div>
 </div>

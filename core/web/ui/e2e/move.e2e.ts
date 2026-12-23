@@ -2022,11 +2022,11 @@ let round = 0;
 async function roadmaps() {
   const { one, two } = await repoTwo();
   const n = ++round;
-  const add = (k: string, name: string) =>
-    page.evaluate(async ([k, name]) => {
-      const res = await fetch(`/api/repos/${k}/milestones`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, goal: '', after: [] }) });
+  const add = (k: string, name: string, after: string[] = []) =>
+    page.evaluate(async ({ k, name, after }) => {
+      const res = await fetch(`/api/repos/${k}/milestones`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, goal: '', after }) });
       if (!res.ok) throw new Error(await res.text());
-    }, [k, name]);
+    }, { k, name, after });
   // Earlier rounds come off the roadmap: a wide graph puts targets out of Firefox's reach.
   await page.evaluate(async (keys) => {
     for (const k of keys) {
@@ -2048,6 +2048,7 @@ async function roadmaps() {
     a: `one-a${n}`,
     b: `one-b${n}`,
     bubble,
+    add: (name: string, after: string[]) => add(one, name, after),
     toTwo: () => go(two, `two-${n}`),
     // Repo two's graph stands, with nothing of repo one, no dialog, drawer or notice.
     async untouched() {
@@ -2878,13 +2879,8 @@ test('nothing was asked of any other host', () => assert.deepEqual([...hosts], [
 // past c on their line; b is a swimlane of its own.
 async function branched(m: Road) {
   const [c, d, e] = [`${m.a}-c`, `${m.a}-d`, `${m.a}-e`];
-  for (const [name, after] of [[c, [m.a]], [d, [c, m.a]], [e, [m.a]]] as const) {
-    await page.evaluate(async ([name, after]) => {
-      const res = await fetch(`/api/repos/${location.hash.split('/')[1]}/milestones`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, goal: '', after }),
-      });
-      if (!res.ok) throw new Error(await res.text());
-    }, [name, after] as const);
+  for (const [name, after] of [[c, [m.a]], [d, [c, m.a]], [e, [m.a]]] as [string, string[]][]) {
+    await m.add(name, after);
     await m.bubble(name).waitFor();
   }
   return { c, d, e };

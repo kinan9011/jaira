@@ -93,7 +93,6 @@ function points(d: string): [number, number][] {
     const [tx, ty] = cmd === 'M' ? [n[0], n[1]] : cmd === 'H' ? [n[0], y] : [x, n[0]];
     const steps = cmd === 'M' ? 1 : Math.max(1, Math.ceil(Math.abs(tx - x) + Math.abs(ty - y)));
     for (let i = 1; i <= steps; i++) out.push([x + ((tx - x) * i) / steps, y + ((ty - y) * i) / steps]);
-    if (cmd === 'M') out[out.length - 1] = [tx, ty];
     [x, y] = [tx, ty];
   }
   return out;
