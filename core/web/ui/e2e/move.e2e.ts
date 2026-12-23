@@ -53,6 +53,8 @@ let page: Page;
 let url = '';
 let sent: { ids: string[]; to: string; [k: string]: unknown }[] = [];
 const errors: string[] = [];
+// Every host the page asked anything of, over the whole suite.
+const hosts = new Set<string>();
 
 // 'jaira web' on the board, and the address it prints.
 async function serve(): Promise<[ChildProcess, string]> {
@@ -82,6 +84,7 @@ before(async () => {
   page = await browser.newPage({ viewport: { width: 4200, height: 1000 } });
   page.setDefaultTimeout(8000);
   page.on('request', (r) => {
+    if (r.url().startsWith('http')) hosts.add(new URL(r.url()).hostname);
     if (r.url().endsWith('/tickets/move')) sent.push(r.postDataJSON());
   });
   page.on('pageerror', (e) => errors.push(e.message));
@@ -571,7 +574,7 @@ test('m opens the lane picker and moves the focused card', async () => {
   await card(id).getByRole('button').focus();
   await page.keyboard.press('m');
   await picker().waitFor();
-  assert.equal(await picker().evaluate((d) => getComputedStyle(d).borderTopLeftRadius), '10px', 'the shared dialog frame');
+  assert.equal(await picker().evaluate((d) => getComputedStyle(d).borderTopLeftRadius), '12px', 'the shared dialog frame');
   assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('aria-current')), 'true');
   await page.keyboard.press('k'); // todo is preselected; two up is backlog
   await page.keyboard.press('ArrowUp');
@@ -1279,7 +1282,7 @@ test('a person creates an epic, not a ticket: n and the header open the form', a
   await fill('slow-one');
   // Cancel and reopen would reuse this form, and the late answer would clear it.
   await until(() => page.getByRole('button', { name: 'Cancel', exact: true }).isDisabled(), 'Cancel is live during a create');
-  await page.getByRole('button', { name: 'Board', exact: true }).click();
+  await page.getByRole('button', { name: /^Board(, |$)/ }).click();
   await page.getByRole('button', { name: 'New epic', exact: true }).click();
   const answered = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/epics'));
   release();
@@ -2680,5 +2683,195 @@ test('with a milestone open, c after connecting another through a [+] acts on th
   await until(() => colours()[loose] !== was[loose], 'c left the connected milestone alone');
   assert.deepEqual({ ...colours(), [loose]: 0 }, { ...was, [loose]: 0 });
 });
+
+const sidebar = () => page.getByRole('complementary', { name: 'Navigation' });
+const boardButton = () => sidebar().getByRole('button', { name: /^Board(, |$)/ });
+const rail = () => sidebar().getByRole('button', { name: /(Collapse|Expand) sidebar/ }).click();
+// Earlier tests leave other repositories behind: go to the one the server was started in.
+async function home() {
+  await page.evaluate(async () => {
+    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
+    location.hash = `#/${repos.find((r) => r.start)!.key}/board`;
+    localStorage.removeItem('jaira-rail');
+  });
+  await page.reload();
+  await page.locator('section.lane').first().waitFor();
+}
+
+test('a picture in markdown is a link, never fetched; the font is our own', async () => {
+  await home();
+  const id = ticket('with a picture');
+  jaira('note', id, '![x](https://example.invalid/x.png) and [![in](https://example.invalid/b.png)](https://example.invalid/l)');
+  await inLane(id, 'todo');
+  await card(id).locator('.handle').click();
+  const link = panel().getByRole('link', { name: 'x', exact: true });
+  await link.waitFor();
+  assert.equal(await link.getAttribute('href'), 'https://example.invalid/x.png');
+  assert.equal(await panel().getByRole('link', { name: 'in', exact: true }).getAttribute('href'), 'https://example.invalid/l');
+  assert.equal(await panel().locator('img').count(), 0);
+  for (const view of ['epics', 'roadmap', 'logbook', 'notes', 'settings', 'board']) {
+    await page.evaluate((v) => (location.hash = location.hash.replace(/^(#\/[^/]+)\/.*$/, `$1/${v}`)), view);
+    await page.waitForTimeout(300);
+  }
+  await until(() => page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts].some((f) => f.family.includes('Figtree') && f.status === 'loaded');
+  }), 'Figtree never loaded');
+});
+
+test('a picture in markdown keeps its address and alt text as a link would; a data: picture stays a picture', async () => {
+  await home();
+  const id = ticket('with odd pictures');
+  const dot = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  const q = 'http://h.invalid/?a=1&b=2';
+  jaira('note', id, [
+    '![a &amp; b](http://h.invalid/?a=1&amp;b=2)',
+    '![c \\* d](http://h.invalid/?a=1&b=2)',
+    '![**e**](http://h.invalid/?a=1&b=2)',
+    `![dot](${dot})`,
+    `![](${dot})`,
+    `[![linked dot](${dot})](http://h.invalid/l)`,
+    '[![f &amp; g](http://h.invalid/f.png)](http://h.invalid/m)',
+    '![script](javascript:alert(1))',
+    '![page](data:text/html,x)',
+    '![s](http://h.invalid/t.png "the &amp; title")',
+    '[![g](http://h.invalid/g.png "inner")](http://h.invalid/n)',
+  ].join(' '));
+  await inLane(id, 'todo');
+  await card(id).locator('.handle').click();
+  const note = panel().locator('p', { hasText: 'script' });
+  await note.waitFor();
+  const links = await note.locator('a').evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href'), a.getAttribute('target')]));
+  assert.deepEqual(links, [
+    ['a & b', q, '_blank'],
+    ['c * d', q, '_blank'],
+    ['e', q, '_blank'],
+    ['', 'http://h.invalid/l', '_blank'], // holds the data: picture
+    ['f & g', 'http://h.invalid/m', '_blank'],
+    ['s', 'http://h.invalid/t.png', '_blank'],
+    ['g', 'http://h.invalid/n', '_blank'],
+  ]);
+  // A picture's title stays what hovering the text shows.
+  assert.deepEqual(await note.locator('a').evaluateAll((all) => all.map((a) => a.getAttribute('title'))), [
+    null, null, null, null, null, 'the & title', 'inner',
+  ]);
+  assert.deepEqual(await note.locator('img').evaluateAll((all) => all.map((i) => [i.getAttribute('alt'), i.getAttribute('src')])), [
+    ['dot', dot], ['', dot], ['linked dot', dot],
+  ]);
+  assert.match(await note.innerText(), /script\s+page/); // nothing to follow: the alt text alone
+});
+
+test('the tile of a repository starts with a whole character', async () => {
+  // A surrogate pair, a flag, a joined emoji and a letter with a combining accent.
+  const firsts = ['\u{1F680}', '\u{1F1E9}\u{1F1EA}', '\u{1F469}\u200D\u{1F4BB}', 'E\u0301'];
+  let first = '';
+  await page.route('**/api/repos', async (route) => {
+    const res = await route.fetch();
+    const repos = (await res.json()) as { name: string }[];
+    await route.fulfill({ response: res, json: repos.map((r) => ({ ...r, name: `${first} ${r.name}` })) });
+  });
+  for (first of firsts) {
+    await home();
+    assert.equal(await sidebar().locator('.init').first().textContent(), first);
+  }
+});
+
+test('the search button opens the search, and the count follows a ticket into signoff', async () => {
+  await home();
+  const count = async () => Number(await boardButton().locator('.cnt').allInnerTexts().then((t) => t[0] ?? 0));
+  const before = await count();
+  const id = ticket('needs a person', 'signoff');
+  await until(async () => (await count()) === before + 1, `the count stayed ${before}`);
+  assert.match((await boardButton().getAttribute('aria-label'))!, new RegExp(`^Board, ${before + 1} needs? a person$`));
+  await filtered('matches nothing', id);
+  assert.equal(await count(), before + 1, 'the filter changed the count');
+  await rail();
+  assert.match((await boardButton().getAttribute('title'))!, /need/);
+  await rail();
+  await sidebar().getByRole('button', { name: 'Search', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Search all repositories', exact: true }).waitFor();
+});
+
+test('boards nest under the open repository and switch, wide and in the rail', async (t) => {
+  boardTwo(t);
+  await home();
+  // '.in': a board row. The second repository is called 'two' as well.
+  const two = () => sidebar().locator('.nav.in[title="two"]');
+  for (const narrowed of [false, true]) {
+    if (narrowed) await rail();
+    await two().click();
+    await until(() => page.url().includes('board=two'), 'the board did not switch');
+    assert.equal(await two().getAttribute('aria-current'), 'true');
+    await sidebar().getByRole('button', { name: 'default', exact: true }).click();
+    await until(async () => (await two().getAttribute('aria-current')) === null, 'the default board did not come back');
+  }
+  await rail();
+});
+
+test('Install app shows when the browser offers it, and asks', async () => {
+  const install = sidebar().getByRole('button', { name: 'Install app' });
+  assert.equal(await install.count(), 0);
+  await page.evaluate(() => {
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    Object.assign(e, { prompt: async () => ((window as { asked?: boolean }).asked = true) });
+    dispatchEvent(e);
+  });
+  await install.click();
+  assert.equal(await page.evaluate(() => (window as { asked?: boolean }).asked), true);
+});
+
+test('a broken repository keeps its dot in the rail, and long names do not widen the sidebar', async (t) => {
+  const long = `broken-${'long'.repeat(20)}`;
+  const dir = join(root, long);
+  mkdirSync(dir, { recursive: true });
+  for (const [cmd, ...args] of [['git', 'init', '-q'], [bin, 'init']]) execFileSync(cmd, args, { cwd: dir, env, stdio: 'ignore' });
+  await page.evaluate(async (root) => {
+    await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
+  }, dir);
+  rmSync(join(dir, '.jaira'), { recursive: true, force: true });
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  await home();
+  const dot = sidebar().getByRole('img', { name: 'cannot be opened' });
+  await dot.waitFor();
+  const widths = () => sidebar().evaluate((a) => [a.getBoundingClientRect().width, a.querySelector('nav')!.scrollWidth - a.querySelector('nav')!.clientWidth]);
+  assert.deepEqual(await widths(), [240, 0]);
+  await sidebar().getByRole('button', { name: new RegExp(`^${long}`) }).click();
+  await until(async () => (await boardButton().locator('.cnt').count()) === 0, 'a broken repository shows a count');
+  await rail();
+  await dot.waitFor();
+  await until(async () => String(await widths()) === '56,0', 'the rail is not 56px wide');
+  for (const name of [new RegExp(`^${long}`), /^Board/, 'Search', 'Release notes', 'Settings', /^Theme/]) {
+    assert.ok(await sidebar().getByRole('button', { name, exact: typeof name === 'string' }).count(), `no button named ${name} in the rail`);
+  }
+  await rail();
+});
+
+test('at 759px the sidebar is a drawer, at 760px it is not', async () => {
+  const narrow = await browser.newPage({ viewport: { width: 759, height: 800 } });
+  try {
+    await narrow.goto(url);
+    await narrow.locator('section.lane').first().waitFor();
+    const menu = narrow.getByRole('button', { name: 'Open menu' });
+    const side = narrow.locator('aside[aria-label="Navigation"]');
+    assert.ok(await menu.isVisible());
+    assert.ok(await side.isHidden(), 'a closed drawer is hidden, so Tab cannot reach it');
+    for (const pick of [/^Board/, 'Epics', 'Search']) {
+      await menu.click();
+      await side.getByRole('button', { name: pick, exact: typeof pick === 'string' }).click();
+      await side.waitFor({ state: 'hidden' });
+      await narrow.keyboard.press('Escape');
+    }
+    await menu.click();
+    await side.locator('nav .nav[aria-current="true"]').first().click();
+    await side.waitFor({ state: 'hidden' });
+    await narrow.setViewportSize({ width: 760, height: 800 });
+    await side.waitFor();
+    assert.ok(await menu.isHidden());
+  } finally {
+    await narrow.close();
+  }
+});
+
+test('nothing was asked of any other host', () => assert.deepEqual([...hosts], ['127.0.0.1']));
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

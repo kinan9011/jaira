@@ -135,7 +135,7 @@
   /* The drop line: the card lands on top. */
   .lane.over .cards { box-shadow: inset 0 3px 0 var(--accent); }
 
-  @media (max-width: 699px) {
+  @media (max-width: 759px) {
     .board { padding: 0.25rem 0.75rem 0.75rem; }
     .lane { flex-basis: 85vw; }
   }

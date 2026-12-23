@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { columns, nextBoard } from './columns.ts';
+import { columns, needsMe, nextBoard } from './columns.ts';
 import type { BoardLane, BoardTicket } from './types.ts';
 
 const lane = (id: string, kind: BoardLane['kind'] = 'work', extra: Partial<BoardLane> = {}): BoardLane => ({ id, name: id, kind, ...extra });
@@ -81,4 +81,21 @@ test('200 and more cards: every one is placed, filtered and counted', () => {
   const todo = Array.from({ length: 450 }, (_, i) => ({ id: `${i}`, handle: `${i}`, title: `t${i}`, status: 'todo', card: { hidden: i % 3 === 0 } }));
   const d = { lanes: [{ id: 'todo', name: 'todo', kind: 'work' }], tickets: { todo }, logbook: [] } as never;
   assert.equal(columns(d)[0].count, 300);
+});
+
+test('needs-me counts what the h key would show', () => {
+  const lanes = [lane('todo'), lane('signoff', 'human'), lane('done', 'terminal')];
+  const asks: BoardTicket = { ...tk('Q'), question: 'which?' };
+  const hidden: BoardTicket = { ...tk('H'), card: { hidden: true } as BoardTicket['card'] };
+  const cases: [string, Parameters<typeof needsMe>[0], number][] = [
+    ['empty board', { lanes: [], tickets: {} }, 0],
+    ['a lane without its list', { lanes, tickets: {} }, 0],
+    ["a person's lane", { lanes, tickets: { signoff: [tk('A'), tk('B')] } }, 2],
+    ['a question in a work lane, once in a person lane', { lanes, tickets: { todo: [asks, tk('A')], signoff: [asks] } }, 2],
+    ['the text filter does not change it', { lanes, tickets: { signoff: [hidden] } }, 1],
+  ];
+  for (const [name, data, n] of cases) assert.equal(needsMe(data), n, name);
+  const filed = { lanes, tickets: {}, logbook: [asks] };
+  assert.equal(needsMe(filed), 0, 'filed tickets are history');
+  assert.equal(needsMe(null), 0, 'still loading');
 });

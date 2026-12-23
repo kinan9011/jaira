@@ -1,19 +1,19 @@
 <script lang="ts">
-  // Our own 24px stroke icons, drawn for this page.
+  // 24px stroke icons, drawn for this page.
   const PATHS = {
-    board: 'M4 5h4v14H4zM10 5h4v9h-4zM16 5h4v6h-4z',
-    epics: 'M12 3l8 4-8 4-8-4zM4 12l8 4 8-4M4 16.5l8 4 8-4',
-    roadmap: 'M4 6h9M4 12h14M4 18h7M16 6h4M20 18h0',
-    logbook: 'M6 4h11a1 1 0 011 1v14a1 1 0 01-1 1H6zM6 4v16M10 9h5M10 13h5',
-    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',
-    notes: 'M5 4h14v12l-4 4H5zM15 20v-4h4M8 9h8M8 13h5',
-    search: 'M11 4a7 7 0 100 14 7 7 0 000-14zM16.5 16.5L20 20',
+    board: 'M4 4h3a1 1 0 011 1v14a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1zM11 4h3a1 1 0 011 1v8a1 1 0 01-1 1h-3a1 1 0 01-1-1V5a1 1 0 011-1zM18 4h2a1 1 0 011 1v11a1 1 0 01-1 1h-2a1 1 0 01-1-1V5a1 1 0 011-1z',
+    epics: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+    roadmap: 'M2.5 6a2.5 2.5 0 105 0a2.5 2.5 0 10-5 0M16.5 18a2.5 2.5 0 105 0a2.5 2.5 0 10-5 0M7.5 6H15a3 3 0 010 6H9a3 3 0 000 6h7.5',
+    logbook: 'M5 4h13v16H5zM9 4v16M12.5 8.5h2.5',
+    settings: 'M4 7h9M17 7h3M4 17h3M11 17h9M13 7a2 2 0 104 0a2 2 0 10-4 0M7 17a2 2 0 104 0a2 2 0 10-4 0',
+    notes: 'M6 3h8l4 4v14H6zM9 12h6M9 16h4',
+    search: 'M4 11a7 7 0 1014 0a7 7 0 10-14 0M20 20l-4-4',
     plus: 'M12 5v14M5 12h14',
-    sidebar: 'M4 5h16v14H4zM9 5v14',
-    close: 'M6 6l12 12M18 6L6 18',
-    sun: 'M12 8a4 4 0 100 8 4 4 0 000-8zM12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4',
-    moon: 'M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z',
-    dot: 'M12 9a3 3 0 100 6 3 3 0 000-6z',
+    sidebar: 'M5 4h14a2 2 0 012 2v12a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 4v16',
+    close: 'M18 6L6 18M6 6l12 12',
+    sun: 'M8 12a4 4 0 108 0a4 4 0 10-8 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5',
+    moon: 'M20 14.5A8.5 8.5 0 019.5 4a8.5 8.5 0 1010.5 10.5z',
+    system: 'M5 4h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM8 20h8M12 16v4',
     menu: 'M4 7h16M4 12h16M4 17h16',
     install: 'M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14',
     wide: 'M3 12h7M6 9l-3 3 3 3M21 12h-7M18 9l3 3-3 3',
@@ -28,7 +28,7 @@
   } as const;
   export type IconName = keyof typeof PATHS;
 
-  let { name, size = 18, label }: { name: IconName; size?: number; label?: string } = $props();
+  let { name, size = 16, label }: { name: IconName; size?: number; label?: string } = $props();
 </script>
 
 <svg
@@ -37,7 +37,7 @@
   viewBox="0 0 24 24"
   fill="none"
   stroke="currentColor"
-  stroke-width="1.7"
+  stroke-width="2"
   stroke-linecap="round"
   stroke-linejoin="round"
   role={label ? 'img' : undefined}

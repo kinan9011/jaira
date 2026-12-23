@@ -404,7 +404,7 @@
   .title { overflow-wrap: anywhere; }
   .where { grid-column: 2; font-size: 0.78rem; color: var(--muted); }
 
-  @media (max-width: 699px) {
+  @media (max-width: 759px) {
     .body { flex-direction: column; }
     .detail { width: auto; max-width: none; border-left: 0; border-top: 1px solid var(--line); max-height: 55%; }
   }

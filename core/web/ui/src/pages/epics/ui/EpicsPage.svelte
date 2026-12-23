@@ -218,7 +218,7 @@
   .bar { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.9rem; }
   .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.9rem; align-items: start; }
   @media (max-width: 899px) { .cols { grid-template-columns: 1fr; } }
-  @media (max-width: 699px) { .page { padding: 0 0.75rem 1rem; } }
+  @media (max-width: 759px) { .page { padding: 0 0.75rem 1rem; } }
   .error { color: var(--error); }
   .lost {
     margin: 0 0 0.9rem;

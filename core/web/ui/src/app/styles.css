@@ -1,76 +1,140 @@
-/* Tokens. The portal's names (--bg --panel --card --text --muted --line
-   --track --accent --waiting --error --lane-l --lane-c) are kept, so the epic
-   page under Epics resolves in both themes. data-theme is set on <html> by
-   the inline script in index.html before first paint. */
-:root,
-[data-theme='light'] {
-  --bg: #ffffff; --sidebar: #f7f7f6; --panel: #ffffff; --card: #ffffff; --well: #f3f3f2;
-  --text: #1c1c1a; --muted: #6e6e69; --line: #e4e4e0; --track: #ececE8; --hover: #00000009;
-  --accent: #2f6fde; --waiting: #b97a0d; --error: #b3261e;
-  --red: #c0392b;
-  --gap-blocker: #b3261e; --gap-edge: #8a5a00; --gap-limit: #6e6e69; --gap-elsewhere: #1f5fbf;
-  --flag-answer: #b3261e; --flag-signoff: #8a5a00;
-  --lane-l: 0.5; --lane-c: 0.15;
-  --shadow: 0 1px 2px #0000000d, 0 4px 16px #0000000a;
-  color-scheme: light;
+/* Tokens are Astryx theme-neutral 0.7.33 (MIT, Meta, see licences/), the font
+   Figtree (OFL), the rest is ours. data-theme is set on <html> by the inline
+   script in index.html before first paint; light-dark() follows color-scheme. */
+@font-face {
+  font-family: Figtree; font-style: normal; font-display: swap; font-weight: 300 900;
+  src: url(./fonts/figtree-latin-ext-wght-normal.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-[data-theme='dark'] {
-  --bg: #0f0f0f; --sidebar: #141414; --panel: #171717; --card: #171717; --well: #131313;
-  --text: #ececea; --muted: #8e8e88; --line: #272725; --track: #262624; --hover: #ffffff0c;
-  --accent: #7aa7ff; --waiting: #e8b14f; --error: #f2b8b5;
-  --red: #f2766f;
-  --gap-blocker: #ff8a80; --gap-edge: #f0c050; --gap-limit: #a8a8a2; --gap-elsewhere: #82b1ff;
-  --flag-answer: #ff8a80; --flag-signoff: #f0c050;
-  --lane-l: 0.8; --lane-c: 0.12;
-  --shadow: 0 1px 2px #00000080, 0 4px 16px #00000050;
-  color-scheme: dark;
+@font-face {
+  font-family: Figtree; font-style: normal; font-display: swap; font-weight: 300 900;
+  src: url(./fonts/figtree-latin-wght-normal.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 :root {
-  --radius-sm: 6px; --sidebar-w: 260px; --rail-w: 56px;
-  --ease: 180ms ease-out;
-  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  --body:light-dark(#f1f1f1,#1b1b1b);--surface:light-dark(#fff,#262626);--pop:light-dark(#fff,#2b2b2b);
+  --accent:light-dark(#1b1b1b,#f1f1f1);--on-accent:light-dark(#fff,#111);--neutral:light-dark(#0000000f,#ffffff1a);
+  --hover:light-dark(#0000000d,#ffffff0d);--press:light-dark(#0000001a,#ffffff1a);--overlay:light-dark(#00000080,#000000cc);
+  --text:light-dark(#000,#fff);--text2:light-dark(#474747,#b9b9b9);--icon2:light-dark(#6a6a6a,#9e9e9e);
+  --line:light-dark(#00000014,#ffffff1a);--line2:light-dark(#d4d4d4,#525252);--switch-off:light-dark(#c6c6c6,#5e5e5e);
+  --info:light-dark(#0074e2,#6d9cfe);--info-t:light-dark(#0067ce,#a1caff);--ok:light-dark(#198100,#64af4c);--ok-t:light-dark(#2f7d33,#90ca90);
+  --err:light-dark(#c9303a,#ff705d);--err-t:light-dark(#c0262c,#ffaea7);
+  --blue:light-dark(#1e81f0,#5aa0f8);--orange:light-dark(#d97000,#eb9352);--purple:light-dark(#9f3cb5,#b870c9);--green:light-dark(#4a984c,#85bb85);
+  --pink:light-dark(#e25796,#fd92bd);--cyan:light-dark(#00859d,#35a0b7);--red:light-dark(#ed5753,#ee736c);--teal:light-dark(#009986,#4fb1a0);
+  --indigo:light-dark(#7b80fa,#a8b2ff);--gray:light-dark(#848484,#9e9e9e);
+  --b-orange:light-dark(#ffc7a1,#503424);--t-orange:light-dark(#622700,#ffb37e);--b-red:light-dark(#ffc4be,#5b2b28);--t-red:light-dark(#76000c,#ffaea7);
+  --b-yellow:light-dark(#fae19e,#453a1c);--t-yellow:light-dark(#4b3900,#eec448);--b-green:light-dark(#bce0bb,#2b422b);--t-green:light-dark(#00490b,#90ca90);
+  --b-purple:light-dark(#f7d5ff,#4a2f51);--t-purple:light-dark(#5c0e6c,#eaacf8);--b-blue:light-dark(#b9d7ff,#253c5a);--t-blue:light-dark(#003978,#a1caff);
+  --b-gray:light-dark(#e2e2e2,#3a3a3a);--t-gray:light-dark(#1b1b1b,#d4d4d4);
+  --r-in:6px;--r-el:10px;--r-box:12px;
+  --sh-low:0 2px 4px light-dark(oklch(0 0 0/5%),oklch(0 0 0/25%)),0 4px 8px light-dark(oklch(0 0 0/10%),oklch(0 0 0/40%));
+  --sh-high:0 4px 6px light-dark(oklch(0 0 0/10%),oklch(0 0 0/50%)),0 12px 24px light-dark(oklch(0 0 0/15%),oklch(0 0 0/70%)),inset 0 0 0 1px light-dark(transparent,oklch(1 0 0/15%));
+  --fast:125ms;--med:300ms;--slow:700ms;--curve:cubic-bezier(.24,1,.4,1);
+  --sidebar-w: 240px; --rail-w: 56px;
+  --lane-l: 0.5; --lane-c: 0.15;
+  color-scheme: light dark;
 }
-@media (prefers-reduced-motion: reduce) {
-  :root { --ease: 0ms; }
+[data-theme='light'] { color-scheme: light; }
+[data-theme='dark'] { color-scheme: dark; --lane-l: 0.8; --lane-c: 0.12; }
+
+/* Old names, for the pages not redone yet. 815N4H removes this block. */
+:root {
+  --bg: var(--body); --panel: var(--surface); --card: var(--surface); --well: var(--body);
+  --muted: var(--text2); --track: var(--neutral);
+  --waiting: var(--t-orange); --gap-edge: var(--t-orange); --flag-signoff: var(--t-orange);
+  --error: var(--err-t); --gap-blocker: var(--err-t); --flag-answer: var(--err-t);
+  --gap-limit: var(--text2); --gap-elsewhere: var(--info-t);
+  --shadow: var(--sh-low); --radius-sm: var(--r-in); --ease: var(--fast) var(--curve);
 }
+
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--text);
-  font: 14px/1.45 var(--font);
+  margin: 0; background: var(--body); color: var(--text);
+  font: 400 14px/1.4286 var(--font); -webkit-font-smoothing: antialiased;
 }
-button, input { font: inherit; color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
-h2 { font-size: 1rem; margin: 0 0 0.6rem; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+h1 { font-size: 20px; line-height: 1.4; font-weight: 600; letter-spacing: -0.01em; }
+h2 { font-size: 17px; line-height: 1.4118; font-weight: 700; margin: 0 0 0.6rem; }
+h3 { font-size: 14px; line-height: 20px; font-weight: 700; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
 /* The frame of a modal dialog; each sets its own width. */
 dialog.modal {
   visibility: visible; max-height: calc(100vh - 2rem); padding: 1rem 1.1rem; /* shows over the board a wide panel hides */
-  color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--shadow);
+  color: var(--text); background: var(--pop); border: 0; border-radius: var(--r-box); box-shadow: var(--sh-high);
 }
-dialog.modal::backdrop { background: rgb(0 0 0 / 0.4); }
+dialog.modal::backdrop { background: var(--overlay); }
 /* What follows the pointer in a move drag; built off screen (features/move-ticket). */
 .drag-image {
   position: fixed; top: -100px; left: 0; display: flex; align-items: center; gap: 0.5rem; max-width: 18rem;
-  padding: 0.4rem 0.6rem; background: var(--card); color: var(--text); border: 1px solid var(--accent); border-radius: 8px;
+  padding: 0.4rem 0.6rem; background: var(--surface); color: var(--text); border: 1px solid var(--accent); border-radius: var(--r-el);
 }
 .drag-image span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.drag-image b { flex: none; min-width: 1.5rem; text-align: center; border-radius: 999px; background: var(--accent); color: var(--bg); }
+.drag-image b { flex: none; min-width: 1.5rem; text-align: center; border-radius: 99px; background: var(--accent); color: var(--on-accent); }
 
-/* Shared by the Epics view's forms and buttons: soft rounded controls, the way
-   the board's own header draws them. */
+/* Shared controls: button, badge, chip, kbd, field, segmented control, switch. */
 .btn {
-  font: inherit; font-size: 0.85rem; color: var(--text); background: var(--well);
-  border: 1px solid var(--line); border-radius: 999px; padding: 0.3rem 0.9rem; cursor: pointer;
-  transition: background var(--ease), border-color var(--ease);
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 32px; padding: 0 12px;
+  border: 0; border-radius: var(--r-el); font-weight: 500; white-space: nowrap; flex: none;
+  color: var(--text); background-color: var(--neutral);
+  transition: background-color var(--fast) var(--curve), transform var(--fast) var(--curve), opacity var(--fast);
 }
-.btn:hover { background: var(--hover); border-color: var(--muted); }
-.btn.primary { background: var(--text); color: var(--bg); border-color: var(--text); }
-.btn.primary:hover { opacity: 0.9; background: var(--text); }
-.btn:disabled { opacity: 0.5; cursor: default; }
+.btn:hover { background-image: linear-gradient(var(--hover), var(--hover)); }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: default; transform: none; }
+.btn.primary { background-color: var(--accent); color: var(--on-accent); }
+.btn.primary:hover { opacity: 0.88; }
+.btn.primary:disabled { opacity: 0.5; }
+.btn.ghost { background-color: transparent; }
+.btn.bad { background-color: var(--b-red); color: var(--t-red); }
+.btn.on { background-color: var(--accent); color: var(--on-accent); }
+.btn.ico { width: 32px; padding: 0; }
+.btn.sm { height: 28px; padding: 0 10px; }
+.btn.sm.ico { width: 28px; padding: 0; }
+.badge { display: inline-flex; align-items: center; gap: 4px; height: 20px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 500; white-space: nowrap; flex: none; background: var(--b-gray); color: var(--t-gray); }
+.badge.orange { background: var(--b-orange); color: var(--t-orange); }
+.badge.red { background: var(--b-red); color: var(--t-red); }
+.badge.yellow { background: var(--b-yellow); color: var(--t-yellow); }
+.badge.green { background: var(--b-green); color: var(--t-green); }
+.badge.purple { background: var(--b-purple); color: var(--t-purple); }
+.badge.blue { background: var(--b-blue); color: var(--t-blue); }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 4px 0 8px; border-radius: var(--r-in); background: var(--neutral); font-size: 12px; font-weight: 500; }
+.chip button { position: relative; display: grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 4px; background: none; }
+.chip button::after { content: ''; position: absolute; inset: -4px; }
+.chip button:hover { background: var(--press); }
+.kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: var(--r-in); background: var(--neutral); border-bottom: 2px solid var(--line2); font-family: var(--font); font-size: 12px; font-weight: 500; color: var(--text); flex: none; }
 .field {
-  font: inherit; color: var(--text); background: var(--well); border: 1px solid var(--line);
-  border-radius: 8px; padding: 0.35rem 0.55rem;
+  min-height: 32px; padding: 5px 10px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--line2); border-radius: var(--r-el);
+  transition: border-color var(--fast), box-shadow var(--fast);
 }
-.field:focus { border-color: var(--accent); outline: none; }
+/* The transparent outline shows in forced colours, where the shadow is dropped. */
+.field:focus { outline: 2px solid transparent; border-color: var(--info); box-shadow: 0 0 0 2px color-mix(in srgb, var(--info) 30%, transparent); }
+.field::placeholder { color: var(--text2); opacity: 1; }
+.seg { display: inline-flex; padding: 4px; border-radius: var(--r-el); background: var(--neutral); max-width: 100%; }
+.seg button { height: 24px; padding: 0 12px; border: 0; border-radius: var(--r-in); background: none; color: var(--text2); white-space: nowrap; transition: background-color var(--fast), color var(--fast); }
+.seg button[aria-pressed='true'] { background: light-dark(#fff, #525252); color: var(--text); font-weight: 600; }
+.sw { position: relative; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 99px; background: var(--switch-off); flex: none; transition: background-color var(--fast); }
+.sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform var(--med) var(--curve); }
+.sw[aria-checked='true'] { background: var(--info); }
+.sw[aria-checked='true']::after { transform: translateX(16px); }
+
+@media (max-width: 759px) {
+  .btn:not(.sm) { min-height: 44px; }
+  .btn.ico:not(.sm) { min-width: 44px; }
+  .chip button::after { inset: -10px; }
+}
+/* Motion off; what carries a state by moving keeps a still form of its own (BoardCard). */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop { animation: none !important; transition: none !important; }
+}
+/* Forced colours drop fills: controls keep an edge and their pressed state. :where leaves the focus ring alone. */
+@media (forced-colors: active) {
+  :where(.btn, dialog.modal) { outline: 1px solid transparent; }
+  .sw, .sw::after { forced-color-adjust: none; }
+  .btn.on, .seg button[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
+}

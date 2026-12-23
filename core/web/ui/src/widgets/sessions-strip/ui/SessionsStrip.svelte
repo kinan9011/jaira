@@ -48,5 +48,5 @@
   li.quiet { opacity: 0.55; }
   li.quiet .dot { color: var(--muted); }
 
-  @media (max-width: 699px) { .strip { margin: 0 0.75rem 0.5rem; } }
+  @media (max-width: 759px) { .strip { margin: 0 0.75rem 0.5rem; } }
 </style>

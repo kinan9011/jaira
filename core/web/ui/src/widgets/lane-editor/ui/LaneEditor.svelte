@@ -341,7 +341,7 @@
   button:disabled { opacity: 0.5; cursor: default; }
   button.primary { border-color: var(--accent); color: var(--accent); }
   button.danger { border-color: var(--error); color: var(--error); }
-  @media (max-width: 699px) {
+  @media (max-width: 759px) {
     li { flex-direction: column; }
     .acts { justify-content: flex-start; }
   }
