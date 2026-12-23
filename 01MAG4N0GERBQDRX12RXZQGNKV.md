@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:16:53Z
+updated-at: 2026-12-23T10:16:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-23T09:28:44Z
   proof: e2e 'Ctrl K lists recent tickets and commands; arrows wrap and Enter runs one', 'a failed search says so beside the commands'
 - [x] Lane picker, refusal dialog and key list match the design; f still asks twice
   proof: features/move-ticket/ui/{LanePicker,MoveDialog}.svelte, widgets/key-map/ui/KeyMap.svelte; e2e 'a move ends in a toast: ...; f twice moves nothing'; screenshots 1440/390 light/dark
-- [ ] A toast after a move is read out by screen readers and stays while hovered; it offers Restore only after filing or archiving
+- [x] A toast after a move is read out by screen readers and stays while hovered; it offers Restore only after filing or archiving
+  proof: shared/ui/Toast.svelte (role=status region, held by :hover/:focus-within); e2e 'a toast stays while hovered and goes after', 'File away of one, of several, and Archive offer Restore'
 - [ ] E and B open Epics and Board and are listed under ?
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
