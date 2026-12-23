@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:50:27Z
+updated-at: 2026-12-23T04:50:29.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
@@ -33,8 +33,8 @@ outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore)
 outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
 outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names every kept or left one, also when an after-done step names its handle. Checked: unusual input (handle in step text, commas in reason, unknown id, load error put into kept); concurrency (ticket left lane or board between question and answer is named); error paths and permissions unchanged by this round"
 review-summary: none
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the second full read of every filed ticket on each logbook load (LoadHeader already decodes the rejection); the separate entry builder for a ticket rejected on its ref (logbookEntry takes the place now); a second copy of the yyyy-mm-dd day code (shared/lib/time.ts localDay, used by filter.ts and the logbook); a slice(-6) in place of handleOf; in the File away dialog a once-used text helper, an h2 rule equal to the global one, and the key and close guard for a second question that a modal dialog cannot get. Left: the sort in byDay, though the server already sorts, because it is pinned by a unit test; the logbook page's own .sheet/.set styles (critique let them stand); rejection() in web_source.go still reads the file twice for the epic list and the panel, which was there before; dayLabel beside filedDay in card.ts, which differ (relative day and year against a short badge)."
