@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N5NGW6JA5X4J8VAE8R5G
 title: "Web board redesign: roadmap drawn left to right with goals"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,9 +23,16 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 13d7bc120e7ee3b008cef6e71ec506e2d327d0bf
+  - 584a409b33670c8bc4edf2a25edd15b3b2c710c1
+  - 1a98e3296e8579e67885deed3973e5808d36445e
+  - 9208a1e90556d838dfe63a8b622945f83ad6e7f4
+  - 3d65362b5f73d46bc21bb1ad1827cd1285329421
+  - 1a688d9f884bf526eadb2a23d3fad85e854fbee2
+  - 64fe273c4807c8213ace1512d97131da21f6eaa3
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T11:19:16Z
+updated-at: 2026-12-23T11:19:19.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
