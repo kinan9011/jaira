@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:11:00Z
+updated-at: 2026-12-23T16:11:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
-outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys. This round: a held Enter does nothing in dialogs, and a move of several cards names those it left out."
-outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found a held Enter could run an unseen row and left-out cards went unnamed."
-outcome-resolves: "heldPress swallows a repeating Enter on dialog buttons and inputs before any dialog sees it; cards that may not move become named rows in the move dialog, or a toast with handles when none could go. npm test 399/399, e2e 218/218, go test ./... green."
+outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. This round: picker, refusal dialog and search rows follow the board as it is now; a stale card is sent with the lane the person saw so the server refuses it by name; a push warning ended by a later Restore is no longer said."
+outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; the hunt at a356c32a found the picker reporting a lane the card had left."
+outcome-resolves: "moves.ts there()/split() count a card as already in a lane only if it was there when noted and still is. 985103b4: npm test 399, build, 87 targeted e2e on Chromium; 4 new e2e fail on a356c32a. Full e2e, Firefox and go test are the testing lane's."
 review-summary: "none"
 round: 6
 back-from: testing
