@@ -204,10 +204,12 @@ what was read).
   result closes it and a toast says how many were filed, with "Open logbook"
   and "Restore". Kept tickets, a failed push or a write not queued keep the
   dialog open with them.
-- **Toast**: one short message at the bottom of the main area (at the top at
-  phone width, clear of the panel's buttons), the newest replaces the old. It
-  is read out by screen readers, stays while hovered or focused, waits while a
-  dialog is open and goes after 5 s, 8 s with a button. Filing and archiving
+- **Toast**: a short message at the bottom of the main area (at the top at
+  phone width, clear of the panel's buttons). The newest is read out by screen
+  readers. It stays while hovered or focused, waits while a dialog is open and
+  goes after 5 s, 8 s with a button; a newer one replaces it. A message about
+  something that did not work stays until closed, and newer ones show beside
+  it. Filing and archiving
   offer "Restore", one ticket after the other; what could not be restored or
   was not pushed stays until closed. Nothing offers Undo: the server has none,
   moving back is a new checked move and a delete is final.

@@ -22,7 +22,7 @@
   import { setTerm, splitTerm } from '@/shared/lib/filterterm';
   import { neighbour } from '@/shared/lib/neighbour';
   import { correction, correctionNotice, repoListState } from '@/shared/lib/live';
-  import { globalKey, KEYS, searchKey } from '@/shared/lib/keys';
+  import { globalKey, KEYS, searchKey, type Scope } from '@/shared/lib/keys';
   import { resolve } from '@/shared/lib/theme';
   import Toast from '@/shared/ui/Toast.svelte';
   import type { View } from '@/shared/lib/route';
@@ -120,11 +120,11 @@
 
   let dialog = $state<'' | 'people' | 'milestone' | 'tags' | 'search' | 'help'>('');
   // The key that opens a picker closes it: read from the table that opens it.
-  const keyOf = (name: string) => KEYS.find((k) => k.scope === 'board' && k.name === name)!.key;
+  const keyOf = (scope: Scope, name: string) => KEYS.find((k) => k.scope === scope && k.name === name)!.key;
   const PICKERS = {
-    people: { key: 'user', own: keyOf('people'), title: 'People' },
-    milestone: { key: 'milestone', own: keyOf('milestone'), title: 'Milestones' },
-    tags: { key: 'tag', own: keyOf('tags'), title: 'Tags' },
+    people: { key: 'user', own: keyOf('board', 'people'), title: 'People' },
+    milestone: { key: 'milestone', own: keyOf('board', 'milestone'), title: 'Milestones' },
+    tags: { key: 'tag', own: keyOf('board', 'tags'), title: 'Tags' },
   } as const;
   const picker = $derived(dialog === 'people' || dialog === 'milestone' || dialog === 'tags' ? PICKERS[dialog] : null);
   // A person creates epics, not tickets: the dialog opens over any page. The
@@ -154,24 +154,23 @@
     else dialog = name;
   }
   // What Ctrl K offers beside tickets; the keys shown are the table's.
-  const keyFor = (name: string) => KEYS.find((k) => k.scope !== 'panel' && k.name === name)!.key;
   function commands(): Command[] {
     const page = (view: View, text: string, key?: string): Command => ({ text, key, run: () => pick(view) });
     const usable = !!live.repo && !repoInfo?.error;
     return [
-      ...(usable ? [{ text: 'Create epic', key: keyFor('new'), run: newEpic }] : []),
-      page('board', 'Go to the board', keyFor('board')),
-      page('epics', 'Go to Epics', keyFor('epics')),
-      page('roadmap', 'Go to the roadmap', keyFor('roadmap')),
+      ...(usable ? [{ text: 'Create epic', key: keyOf('global', 'new'), run: newEpic }] : []),
+      page('board', 'Go to the board', keyOf('global', 'board')),
+      page('epics', 'Go to Epics', keyOf('global', 'epics')),
+      page('roadmap', 'Go to the roadmap', keyOf('global', 'roadmap')),
       page('logbook', 'Go to the logbook'),
-      page('settings', 'Go to Settings', keyFor('settings')),
+      page('settings', 'Go to Settings', keyOf('global', 'settings')),
       page('notes', 'Go to the release notes'),
-      { text: 'Show only what needs me', key: keyFor('needs-me'), run: () => to({ view: 'board', ticket: '', me: true }) },
+      { text: 'Show only what needs me', key: keyOf('board', 'needs-me'), run: () => to({ view: 'board', ticket: '', me: true }) },
       {
         text: 'Switch between light and dark',
         run: () => setMode(resolve(theme.mode, matchMedia('(prefers-color-scheme: dark)').matches) === 'dark' ? 'light' : 'dark'),
       },
-      { text: 'Show the keys', key: keyFor('help'), run: () => (dialog = 'help') },
+      { text: 'Show the keys', key: keyOf('global', 'help'), run: () => (dialog = 'help') },
     ];
   }
   const touched = (): Hit[] => {

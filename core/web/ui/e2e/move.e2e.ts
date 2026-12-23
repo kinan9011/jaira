@@ -3407,8 +3407,12 @@ test('File away of one, of several, and Archive offer Restore; a refused one sta
   await toast().getByText(`Not restored: ${show(gone).handle} (no file to restore)`).waitFor();
   await page.waitForTimeout(9000);
   assert.equal(await toast().count(), 1, 'a failure faded away');
-  await toast().getByRole('button', { name: 'Close' }).click();
-  await toast().waitFor({ state: 'detached' });
+  const next = ticket('moved after a failed restore');
+  await drag(next, 'backlog');
+  await toast().getByText(`${show(next).handle} moved to Backlog`).waitFor();
+  assert.equal(await toast().getByText('Not restored:').count(), 1, 'the next move wiped the failure');
+  await toast().filter({ hasText: 'Not restored:' }).getByRole('button', { name: 'Close' }).click();
+  await until(async () => (await toast().count()) === 0, 'the move message never went');
   assert.ok(!onBoard(gone));
 });
 

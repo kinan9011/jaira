@@ -1,6 +1,6 @@
 <script lang="ts">
   import { countdown } from '@/shared/lib/toast';
-  import { toasts, type ToastAction } from '@/shared/lib/toast.svelte';
+  import { drop, toasts, type Toast, type ToastAction } from '@/shared/lib/toast.svelte';
 
   let box = $state<HTMLElement>();
   // What the live region says: empty first, so the same text is read twice,
@@ -8,31 +8,40 @@
   let said = $state('');
 
   $effect(() => {
-    const t = toasts.now;
+    void toasts.newest;
     said = '';
-    if (!t) return;
+  });
+
+  $effect(() => {
+    if (!toasts.list.length) return;
     const beat = setInterval(() => {
       const blocked = !!document.querySelector('dialog:modal');
-      if (!blocked) said = t.text;
+      if (!blocked) said = toasts.newest?.text ?? '';
       // Asked of the page each time: a flag stays set when its button goes.
-      t.left = countdown(t.left, 250, { held: box?.matches(':hover, :focus-within'), blocked });
-      if (!t.left) toasts.now = null;
+      toasts.list.forEach((t, i) => {
+        t.left = countdown(t.left, 250, { held: box?.children[i]?.matches(':hover, :focus-within'), blocked });
+      });
+      for (const t of toasts.list.filter((x) => !x.left)) drop(t);
     }, 250);
     return () => clearInterval(beat);
   });
 
-  function press(a: ToastAction) {
-    toasts.now = null;
+  function press(t: Toast, a: ToastAction) {
+    drop(t);
     a.run();
   }
 </script>
 
 <div class="said" role="status" aria-live="polite">{said}</div>
-{#if toasts.now}
-  <div class="toast" bind:this={box}>
-    <span class="text">{toasts.now.text}</span>
-    {#each toasts.now.actions as a}
-      <button class="btn sm" onclick={() => press(a)}>{a.label}</button>
+{#if toasts.list.length}
+  <div class="toasts" bind:this={box}>
+    {#each toasts.list as t (t)}
+      <div class="toast">
+        <span class="text">{t.text}</span>
+        {#each t.actions as a}
+          <button class="btn sm" onclick={() => press(t, a)}>{a.label}</button>
+        {/each}
+      </div>
     {/each}
   </div>
 {/if}
@@ -40,17 +49,21 @@
 <style>
   /* Both stay shown over the board a wide panel hides. */
   .said { position: absolute; visibility: visible; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .toast {
+  .toasts {
     position: absolute; visibility: visible; left: 50%; bottom: 20px; z-index: 50; translate: -50%;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    width: max-content; max-width: min(40rem, calc(100% - 32px)); max-height: 40vh; overflow: auto;
+  }
+  .toast {
     display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px;
-    width: max-content; max-width: min(40rem, calc(100% - 32px)); max-height: 40vh; overflow: auto; padding: 8px 8px 8px 16px;
+    flex: none; max-width: 100%; box-sizing: border-box; padding: 8px 8px 8px 16px;
     border-radius: var(--r-box); background: light-dark(#1b1b1b, #fff); color: light-dark(#fff, #111); box-shadow: var(--sh-high);
     animation: up var(--med) var(--curve);
   }
   .text { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
   .btn { color: inherit; background-color: light-dark(#ffffff26, #00000014); }
   /* At phone width the panel covers the page and its buttons sit low: the top is free. */
-  @media (max-width: 759px) { .toast { top: 64px; bottom: auto; } }
+  @media (max-width: 759px) { .toasts { top: 64px; bottom: auto; } }
   @keyframes up { from { opacity: 0; transform: translateY(16px); } }
   @media (forced-colors: active) { .toast { outline: 1px solid transparent; } }
 </style>

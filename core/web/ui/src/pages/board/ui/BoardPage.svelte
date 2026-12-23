@@ -5,7 +5,7 @@
   } from '@/entities/board';
   import { setLanes } from '@/entities/lane';
   import { Board } from '@/widgets/board';
-  import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled } from '@/features/move-ticket';
+  import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled, movedText } from '@/features/move-ticket';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
   import { handleOf } from '@/entities/ticket';
   import { say } from '@/shared/lib/toast.svelte';
@@ -133,7 +133,7 @@
       const ids = Object.keys(from);
       if (ids.length && Object.values(from).every((l) => l === to)) {
         const lane = data.lanes.find((l) => l.id === to)?.name ?? to;
-        say(ids.length === 1 ? `${handleOf(ids[0])} is already in ${lane}` : `${ids.length} tickets are already in ${lane}`);
+        say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf));
       } else void moveTo(shown, from, to);
     }}
     onclose={() => (move.picking = null)}

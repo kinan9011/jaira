@@ -40,10 +40,8 @@
         offerRestore(q.repo, filed, `${what} in the logbook`, [{ label: 'Open logbook', run: () => onlogbook(q.repo, q.board) }]);
       }
       // The toast tells a clean result; anything more stays in the dialog.
-      if (filed.length && !answer.kept.length && !pushFailure(answer) && !answer.not_queued) {
-        busy = false;
-        dlg?.close();
-      } else done = answer;
+      if (!filed.length || answer.kept.length || pushFailure(answer) || answer.not_queued) done = answer;
+      else dlg?.close();
     } catch (e) {
       error = message(e);
     } finally {
