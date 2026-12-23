@@ -128,10 +128,15 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		fail(err)
 		return
 	}
-	res, err := merge.Merge(toLF(y.mergeBase(e)), toLF(ours), toLF(theirs), lanes)
-	if err != nil {
-		fail(err)
-		return
+	base := y.mergeBase(e, sha)
+	res := &merge.Result{Merged: toLF(ours)}
+	// A ref that still is the base has nothing to merge: ours stands as it is,
+	// with no list entry we removed coming back.
+	if !bytes.Equal(toLF(base), toLF(theirs)) {
+		if res, err = merge.Merge(toLF(base), toLF(ours), toLF(theirs), lanes); err != nil {
+			fail(err)
+			return
+		}
 	}
 	merged, err := parseTicket(res.Merged)
 	if err != nil {
@@ -180,26 +185,37 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 			return
 		}
 	}
-	// Nothing left to send: settle before the file is touched. A Settle that
-	// fails after the rewrite would leave the ref's bytes under the old entry,
-	// which the next write is refused over.
-	if same {
-		if err := y.Box.Settle(e); err != nil {
-			fail(err)
-			return
-		}
-	}
-	if err := y.Box.Remember(id, out, file, []byte(e.Content)); err != nil {
-		fail(err)
-		return
-	}
-	// File first: killed before the entry is replaced, the next flush merges
-	// again to the same result.
-	if path != "" && !bytes.Equal(file, out) {
+	// File first: killed before the entry is changed, the next flush merges
+	// again to the same result. An entry that cannot be changed takes the file
+	// back with it.
+	written := path != "" && !bytes.Equal(file, out)
+	if written {
 		if err := ticket.WriteAtomic(path, out); err != nil {
 			fail(err)
 			return
 		}
+	}
+	if same {
+		err = y.Box.Settle(e)
+	} else {
+		err = y.Box.Replace(e, out, sha, e.By)
+	}
+	if err != nil {
+		if written {
+			undo := os.Remove(path)
+			if file != nil {
+				undo = ticket.WriteAtomic(path, file)
+			}
+			err = errors.Join(err, undo)
+		}
+		fail(err)
+		return
+	}
+	// Last: it marks the old file as a past state, which it only is once
+	// nothing can put it back.
+	if err := y.Box.Remember(id, out, file, []byte(e.Content)); err != nil {
+		fail(err)
+		return
 	}
 	for _, n := range res.Notes {
 		if !strings.HasPrefix(n, ticket.FieldUpdatedBy+":") && !strings.Contains(n, ": unioned") {
@@ -211,24 +227,27 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		rep.Outcome, rep.Err, rep.Winner = outbox.Sent, nil, nil
 		return
 	}
-	if err := y.Box.Replace(e, out, sha, e.By); err != nil {
-		if path != "" {
-			y.keepUnqueued(e, out) // the file has moved on from the entry
-		}
-		fail(err)
-		return
-	}
 	rep.Merged = true
 	if len(fields) > 0 {
 		rep.Outcome, rep.Fields = outbox.Held, fields
 	}
 }
 
-// mergeBase is the state both sides of a refused write started from: the file
-// before the first unsent write where the ref has carried it (a file that came
-// by 'git pull' is newer than the commit the write leased), else the leased
-// commit, else nothing, which makes every differing text a conflict.
-func (y *Syncer) mergeBase(e outbox.Entry) []byte {
+// mergeBase is the state both sides of a refused write started from: the newest
+// state on the ref that is the write or one it superseded (a push landed and the
+// entry was never settled), else the file before the first unsent write where
+// the ref has carried it (a file that came by 'git pull' is newer than the
+// commit the write leased), else the leased commit, else nothing, which makes
+// every differing text a conflict. sha is the ref's commit.
+func (y *Syncer) mergeBase(e outbox.Entry, sha string) []byte {
+	states, err := y.Repo.States(e.ID, sha)
+	if err == nil {
+		for i := len(states) - 1; i >= 0 && states[i].SHA != e.Lease; i-- {
+			if e.Continues(states[i].Content) {
+				return states[i].Content
+			}
+		}
+	}
 	if b := []byte(e.Base); len(b) > 0 && (y.Repo.Had(e.ID, b) || y.Repo.Had(e.ID, toLF(b))) {
 		return b
 	}

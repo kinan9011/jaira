@@ -112,6 +112,11 @@ type Entry struct {
 	// Lease it survives being superseded.
 	Base string `json:"base,omitempty"`
 
+	// Over is the digests of the ticket contents this write superseded. A
+	// push can land without the entry being settled, and the ref then holds
+	// one of them: the state to merge from. Goes wherever Base goes.
+	Over []string `json:"over,omitempty"`
+
 	// Merged marks a ticket write that carries a teammate's text merged in: a
 	// later write has to be built on it. It survives being superseded.
 	Merged bool `json:"merged,omitempty"`
@@ -132,6 +137,13 @@ type Migration struct {
 
 // Age is how long this write has been waiting to be sent.
 func (e Entry) Age() time.Duration { return time.Since(e.QueuedAt) }
+
+// Continues reports whether state is this write's content or one it
+// superseded. Line endings do not count.
+func (e Entry) Continues(state []byte) bool {
+	d := digest(state)
+	return d == digest([]byte(e.Content)) || slices.Contains(e.Over, d)
+}
 
 // Box is the queue for one working tree.
 type Box struct{ Dir string }
@@ -239,6 +251,13 @@ func (b *Box) queueKind(kind Kind, key, file string, op Op, content []byte, leas
 			kind == KindTicket && op == OpWrite && old.Op == OpDelete && lease != "" && !old.Merged
 		if !ownLease {
 			e.Lease, e.Base = old.Lease, old.Base
+			if kind == KindTicket && op == OpWrite && old.Op == OpWrite {
+				e.Over = old.Over
+				if d := digest([]byte(old.Content)); d != digest(content) && !slices.Contains(e.Over, d) {
+					e.Over = append(e.Over, d)
+					e.Over = e.Over[max(0, len(e.Over)-pastKept):]
+				}
+			}
 		}
 		e.QueuedAt, e.Merged = old.QueuedAt, old.Merged
 		if e.Migration == nil && e.Lease == "" {
@@ -441,7 +460,7 @@ func (b *Box) settle(seen Entry, lease *string) error {
 		return nil
 	}
 	// The migration rode on the write just sent; leased, it is not sent again.
-	now.Lease, now.Migration, now.Base, now.Merged = *lease, nil, "", false
+	now.Lease, now.Migration, now.Base, now.Over, now.Merged = *lease, nil, "", nil, false
 	return b.writeEntry(now)
 }
 
@@ -461,7 +480,7 @@ func (b *Box) Replace(seen Entry, content []byte, lease, by string) error {
 		return nil
 	}
 	e := seen
-	e.Kind, e.Content, e.Lease, e.By, e.Migration, e.Base = kind, string(content), lease, by, nil, ""
+	e.Kind, e.Content, e.Lease, e.By, e.Migration, e.Base, e.Over = kind, string(content), lease, by, nil, "", nil
 	e.Merged = true
 	e.UpdatedAt = time.Now().UTC()
 	return b.writeEntry(e)

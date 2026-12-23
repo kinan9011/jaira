@@ -508,10 +508,15 @@ func TestPullAndReleaseLeaveAQueuedWriteAlone(t *testing.T) {
 // returned repair runs; what waits there stays readable.
 func unwritableOutbox(t *testing.T, s side, sub string) (repair func()) {
 	t.Helper()
+	return unwritable(t, filepath.Join(s.syncer.Box.Dir, sub))
+}
+
+// unwritable makes the folder q unwritable until the returned repair runs.
+func unwritable(t *testing.T, q string) (repair func()) {
+	t.Helper()
 	if runtime.GOOS == "windows" || os.Getuid() == 0 {
 		t.Skip("chmod does not make a folder unwritable here")
 	}
-	q := filepath.Join(s.syncer.Box.Dir, sub)
 	chmod := func(mode os.FileMode) {
 		if err := os.Chmod(q, mode); err != nil {
 			t.Fatal(err)
@@ -616,28 +621,44 @@ func TestAForeignFileStaysRefusedBesideAnUnqueuedWrite(t *testing.T) {
 	}
 }
 
-// A push that rewrites the file and cannot replace the queue entry leaves our
-// own merge in the file: the next write goes over it.
+// A push that rewrites the file and cannot replace the queue entry is taken
+// back: file and entry stay as they were, the next write passes.
 func TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
 	ada, grace, id := entryIn(t, "merged")
 	setField(t, grace, id, "context", "AGAIN")
 	sent(t, grace)
-	unwritableOutbox(t, ada, "tickets")
+	before := fileOf(t, ada, id)
+	repair := unwritableOutbox(t, ada, "tickets")
 	if r := one(t, ada); r.Outcome != outbox.Failed {
 		t.Fatalf("want failed, got %+v", r)
 	}
-	has(t, "ada's file", fileOf(t, ada, id), "context: AGAIN")
+	if got := fileOf(t, ada, id); got != before {
+		t.Errorf("the file was rewritten:\n%s", got)
+	}
 	unqueued(t, ada, id, "after")
+	repair()
+	setField(t, ada, id, "goal", "later")
+	flush(t, ada)
+	flush(t, ada)
+	has(t, "ada's file", fileOf(t, ada, id), "context: AGAIN", "goal: later")
+}
+
+// sameOnBothSides leaves ada a waiting write whose merge is exactly grace's
+// text. Ada writes first, so grace's stamp is never the older one.
+func sameOnBothSides(t *testing.T) (ada side, id string) {
+	t.Helper()
+	ada, grace, id, _ := bothHold(t)
+	setField(t, ada, id, "goal", "SAME")
+	setField(t, grace, id, "goal", "SAME")
+	setField(t, grace, id, "question", "more")
+	sent(t, grace)
+	return ada, id
 }
 
 // The merge is exactly the teammate's text, so the entry is only settled. A
 // Settle that fails leaves file and entry alone: the next write goes through.
 func TestAMergeThatCannotSettleTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
-	ada, grace, id, _ := bothHold(t)
-	setField(t, grace, id, "goal", "SAME")
-	setField(t, grace, id, "question", "more")
-	sent(t, grace)
-	setField(t, ada, id, "goal", "SAME")
+	ada, id := sameOnBothSides(t)
 	before := fileOf(t, ada, id)
 	repair := unwritableOutbox(t, ada, "tickets")
 	if r := one(t, ada); r.Outcome != outbox.Failed {
@@ -649,4 +670,102 @@ func TestAMergeThatCannotSettleTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
 	unqueued(t, ada, id, "after")
 	repair()
 	setField(t, ada, id, "context", "later")
+}
+
+// A file that cannot be written leaves the entry queued, so the next flush
+// finishes the merge.
+func TestAMergeThatCannotWriteTheFileIsTriedAgain(t *testing.T) {
+	ada, id := sameOnBothSides(t)
+	before := fileOf(t, ada, id)
+	repair := unwritable(t, ada.store.TicketsDir())
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if got := fileOf(t, ada, id); got != before {
+		t.Errorf("the file was rewritten:\n%s", got)
+	}
+	repair()
+	sent(t, ada)
+	has(t, "ada's file", fileOf(t, ada, id), "question: more")
+	setField(t, ada, id, "context", "later")
+}
+
+// Our own push that lands and cannot be settled leaves a sent entry behind. A
+// change saved after it is not undone by merging against that entry.
+func TestASentButUnsettledWriteUndoesNothing(t *testing.T) {
+	set := func(t *testing.T, s side, id, goal, status string, tags []string) error {
+		t.Helper()
+		_, err := s.store.Mutate(id, func(tk *ticket.Ticket) error {
+			return errors.Join(tk.Doc().SetScalar("goal", goal),
+				tk.Doc().SetScalar("status", status), tk.Doc().SetList("tags", tags))
+		})
+		return err
+	}
+	for _, plain := range []bool{false, true} {
+		for _, after := range []bool{false, true} {
+			for _, team := range []bool{false, true} {
+				t.Run(fmt.Sprintf("plain=%v/after=%v/team=%v", plain, after, team), func(t *testing.T) {
+					ada, grace, id, remote := bothHold(t)
+					pull := func() {
+						if err := grace.syncer.Repo.Fetch(); err != nil {
+							t.Fatal(err)
+						}
+						gitPull(t, grace, id)
+					}
+					if err := set(t, ada, id, "ORIG", "todo", nil); err != nil {
+						t.Fatal(err)
+					}
+					sent(t, ada)
+					if err := set(t, ada, id, "MINE", "in-progress", []string{"zzt"}); err != nil {
+						t.Fatal(err)
+					}
+					if !plain {
+						pull()
+						setField(t, grace, id, "context", "TEAM")
+						sent(t, grace)
+						if r := one(t, ada); !r.Merged {
+							t.Fatalf("want merged, got %+v", r)
+						}
+					}
+					repair := unwritableOutbox(t, ada, "tickets")
+					back := func() error { return set(t, ada, id, "ORIG", "todo", nil) }
+					if !after {
+						if err := back(); err == nil {
+							t.Fatal("want the queue's error")
+						}
+					}
+					// The push lands, the entry cannot be settled.
+					_, _ = ada.syncer.Flush()
+					has(t, "the remote", remoteOf(t, remote, id), "goal: MINE")
+					if team {
+						pull()
+						setField(t, grace, id, "question", "graces")
+						sent(t, grace)
+					}
+					repair()
+					if after {
+						if err := back(); err != nil {
+							t.Fatal(err)
+						}
+					}
+					setField(t, ada, id, "title", "one more")
+					flush(t, ada)
+					flush(t, ada)
+					for what, doc := range map[string]string{"the file": fileOf(t, ada, id), "the remote": remoteOf(t, remote, id)} {
+						has(t, what, doc, "goal: ORIG", "status: todo", "one more")
+						if team {
+							has(t, what, doc, "question: graces")
+						} else if strings.Contains(doc, "zzt") {
+							// With a teammate on top core/merge keeps a removed
+							// tag, healthy outbox or not.
+							t.Errorf("%s has the removed tag again:\n%s", what, doc)
+						}
+						if !plain {
+							has(t, what, doc, "context: TEAM")
+						}
+					}
+				})
+			}
+		}
+	}
 }
