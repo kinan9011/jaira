@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:48:04Z
+updated-at: 2026-12-23T00:49:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -69,9 +69,9 @@ claimed-at: 2026-12-23T00:43:18Z
 - [x] Font files: npm pack @fontsource-variable/figtree@5.3.1 into a temp dir; copy files/figtree-latin-wght-normal.woff2 and figtree-latin-ext-wght-normal.woff2 to core/web/ui/src/app/fonts/. No package.json entry. Italic stays synthetic
 - [x] Licences: core/web/ui/licences/figtree.txt (LICENSE of that package) and core/web/ui/licences/astryx-theme-neutral.txt (LICENSE of github.com/meta/astryx, MIT, Copyright (c) 2026 Meta Platforms, Inc.; the npm package has none). scripts/third-party-notices.mjs gets vendoredEntries() with the two names "Astryx theme-neutral 0.7.33" and "Figtree 5.3.1 (font)" through the existing entry(); run --write, then --check
 - [ ] e2e, failing first: collect every page request and assert at the end of the suite, beside "no page error", that each http(s) host is 127.0.0.1; walk board, epics, roadmap, logbook, notes, settings; assert a loaded document.fonts face with family Figtree; a note with a remote image shows a link and sends nothing
-- [ ] shared/lib/markdown.ts: renderer.image returns an escaped <a href> with the alt text (or the address when alt is empty); DOMPurify still strips a javascript: address
+- [~] shared/lib/markdown.ts: renderer.image returns an escaped <a href> with the alt text (or the address when alt is empty); DOMPurify still strips a javascript: address
 - [ ] app/styles.css tokens: board.css lines 3-25 on :root as light-dark() values, @font-face for the two files (weight 300 900, unicode-range from the package index.css). color-scheme stays set by [data-theme] on <html>. Three design names clash with old ones and are renamed: --muted is dropped (same value as --body), --ease becomes --curve, --track becomes --switch-off
-- [~] app/styles.css aliases in one marked block for ticket 815N4H to remove: --bg body, --sidebar --panel --card surface, --well body, --muted text2, --track neutral, --waiting --gap-edge --flag-signoff t-orange, --error --gap-blocker --flag-answer err-t, --gap-limit text2, --gap-elsewhere info-t, --shadow sh-low, --radius-sm r-in, --ease "var(--fast) var(--curve)". --lane-l and --lane-c stay as they are
+- [ ] app/styles.css aliases in one marked block for ticket 815N4H to remove: --bg body, --sidebar --panel --card surface, --well body, --muted text2, --track neutral, --waiting --gap-edge --flag-signoff t-orange, --error --gap-blocker --flag-answer err-t, --gap-limit text2, --gap-elsewhere info-t, --shadow sh-low, --radius-sm r-in, --ease "var(--fast) var(--curve)". --lane-l and --lane-c stay as they are
 - [ ] app/styles.css controls from board.css 57-94: .btn with .primary .ghost .bad .on .ico .sm (.primary keeps its name, five callers use it), .badge with colours, .chip, .kbd, .field, .seg, .sw. .field gets no width:100% (filter bar and epic keys put it in rows). No global button reset: pages not redone rely on their own borders. .btn sets border:0 itself. Focus ring, h1-h3 sizes, dialog.modal and .drag-image use the tokens; 44px .btn below 760px; reduced motion turns every CSS animation and transition off, and the still ring of BoardCard must stay visible
 - [ ] Rename local classes that would inherit the new globals, markup and scoped CSS only: .chip in Header, shared/ui/Picker and ChipSelect, .badge in EpicList, .seg in BoardCard. Then grep src for the five names again
 - [ ] shared/ui/Icon.svelte: default 16px, stroke 2; redraw board, epics, roadmap, logbook, notes, settings, search, sidebar, close, sun, moon from the symbols in Main.dc.html 20-34 as path data and add system. Existing icon names stay
