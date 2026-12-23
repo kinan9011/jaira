@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Grid } from '@/entities/milestone';
 import {
-  BH, BW, CELL_H, CELL_W, LANE_GAP, PAD_X, PAD_Y, PLUS, arrowPath, filledCells, fillWidth, picture, settle, shortName,
-  step, targetKey, targets,
+  BH, BW, CELL_X, CELL_Y, LANE_GAP, PAD_X, PAD_Y, arrowPath, picture, settle,
+  step, targetKey, targets, type Box, type Dir, type Target,
 } from './geometry.ts';
 
 const b = (id: string, lane: number, col: number, row: number, parent = '') => ({ id, lane, col, row, parent });
@@ -24,7 +24,7 @@ test('an empty roadmap has the far [+] and nothing else', () => {
   assert.deepEqual(settle(empty, null), { kind: 'far', id: '' });
 });
 
-test('one lane is a column of rows under its top', () => {
+test('a chain runs left to right: x from the row, y from the column', () => {
   const g: Grid = {
     bubbles: [b('a', 0, 0, 0), b('b', 0, 0, 1, 'a')],
     lanes: [{ top: 'a', col: 0, width: 1 }],
@@ -32,25 +32,37 @@ test('one lane is a column of rows under its top', () => {
   };
   const p = picture(g);
   assert.deepEqual(p.boxes.a, { x: PAD_X, y: PAD_Y, w: BW, h: BH });
-  assert.equal(p.boxes.b.y, PAD_Y + CELL_H);
-  assert.equal(p.boxes.b.x, PAD_X);
-  assert.equal(p.far.x, PAD_X + CELL_W + LANE_GAP);
+  assert.deepEqual(p.boxes.b, { x: PAD_X + CELL_X, y: PAD_Y, w: BW, h: BH });
+  assert.equal(p.far.x, PAD_X);
+  assert.equal(p.far.y, PAD_Y + CELL_Y + LANE_GAP);
 });
 
-test('lanes are spaced apart and columns are absolute across them', () => {
+test('swimlanes are stacked with a line between them, and everything fits the canvas', () => {
   const p = picture(two);
-  assert.equal(p.boxes.c.x, PAD_X + CELL_W);
-  assert.equal(p.boxes.d.x, PAD_X + 2 * CELL_W + LANE_GAP);
-  assert.equal(p.far.x, PAD_X + 3 * CELL_W + 2 * LANE_GAP);
-  assert.ok(p.width > p.far.x + PLUS);
+  assert.equal(p.boxes.c.y, PAD_Y + CELL_Y);
+  assert.equal(p.boxes.d.y, PAD_Y + 2 * CELL_Y + LANE_GAP);
+  assert.equal(p.far.y, PAD_Y + 3 * CELL_Y + 2 * LANE_GAP);
+  assert.equal(p.lines.length, 1);
+  assert.ok(p.lines[0] > p.boxes.c.y + BH && p.lines[0] < p.boxes.d.y);
+  for (const t of targets(two, p, { kind: 'bubble', id: 'b' })) {
+    assert.ok(t.box.x >= 0 && t.box.x + t.box.w <= p.width, targetKey(t.target) + ' within the width');
+    assert.ok(t.box.y >= 0 && t.box.y + t.box.h <= p.height, targetKey(t.target) + ' within the height');
+  }
 });
 
-test('only the selected bubble offers [+], right with a parent, below without children', () => {
+test('every leaf offers Next to its right, the selected one with a parent a sibling below it', () => {
   const p = picture(two);
-  const kinds = (id: string) => targets(two, p, { kind: 'bubble', id }).map((t) => t.target.kind + ':' + t.target.id).filter((s) => !s.startsWith('bubble'));
-  assert.deepEqual(kinds('a'), ['far:']); // a top has no right [+], a parent no below [+]
-  assert.deepEqual(kinds('b'), ['right:b', 'below:b', 'far:']);
-  assert.deepEqual(kinds('d'), ['below:d', 'far:']);
+  const plus = (id: string) => targets(two, p, { kind: 'bubble', id }).map((t) => targetKey(t.target)).filter((s) => !s.startsWith('bubble')).sort();
+  const next = ['below:b', 'below:c', 'below:d', 'far:'];
+  assert.deepEqual(plus('a'), next); // a top has no sibling [+], a parent no Next
+  assert.deepEqual(plus('b'), [...next, 'right:b'].sort());
+  assert.deepEqual(plus('d'), next);
+  const at = targets(two, p, { kind: 'bubble', id: 'b' });
+  const box = (key: string) => at.find((t) => targetKey(t.target) === key)!.box;
+  assert.ok(box('below:b').x > p.boxes.b.x + BW);
+  assert.equal(box('below:b').y + box('below:b').h / 2, p.boxes.b.y + BH / 2);
+  assert.ok(box('right:b').y > p.boxes.b.y + BH && box('right:b').y + box('right:b').h < p.boxes.c.y);
+  assert.equal(box('right:b').x + box('right:b').w / 2, p.boxes.b.x + BW / 2);
 });
 
 test('the cursor settles on what exists', () => {
@@ -61,40 +73,95 @@ test('the cursor settles on what exists', () => {
   assert.deepEqual(settle(two, { kind: 'far', id: '' }), { kind: 'far', id: '' });
 });
 
-test('arrows: the parent arrow is an elbow, an extra one a curve, across lanes too', () => {
+test('the parent arrow runs right and bends once in the gap before the child', () => {
   const p = picture(two);
-  const sx = p.boxes.a.x + BW / 2;
-  assert.equal(arrowPath(p, { from: 'a', to: 'c', extra: false }), `M${sx} ${PAD_Y + BH}V${PAD_Y + BH + 24}H${p.boxes.c.x + BW / 2}V${p.boxes.c.y}`);
-  const cross = arrowPath(p, { from: 'c', to: 'd', extra: true });
-  assert.match(cross, /^M\d+ \d+C/);
+  const [from, to] = [p.boxes.a, p.boxes.c];
+  assert.equal(
+    arrowPath(p, { from: 'a', to: 'c', extra: false }),
+    `M${from.x + BW + 6} ${from.y + BH / 2}H${to.x - 24}V${to.y + BH / 2}H${to.x - 6}`,
+  );
   assert.equal(arrowPath(p, { from: 'a', to: 'nope', extra: true }), '');
 });
 
-test('the fill follows the terminal rule', () => {
-  assert.equal(filledCells(0, 0), 0);
-  assert.equal(filledCells(0, 5), 0);
-  assert.equal(filledCells(5, 5), 14);
-  assert.equal(filledCells(1, 40), 1, 'one of forty is never empty');
-  assert.equal(filledCells(39, 40), 13, 'all but one is never full');
-  assert.equal(filledCells(1, 2), 7);
-  assert.equal(fillWidth(5, 5, 140), 140);
-  assert.equal(fillWidth(0, 0, 140), 0);
+// The points a path of M, H and V passes, one per pixel.
+function points(d: string): [number, number][] {
+  const out: [number, number][] = [];
+  let [x, y] = [0, 0];
+  for (const [, cmd, args] of d.matchAll(/([A-Z])([^A-Z]*)/g)) {
+    assert.ok('MHV'.includes(cmd), 'a path command the sampler does not know: ' + d);
+    const n = args.trim().split(/[ ,]+/).map(Number);
+    const [tx, ty] = cmd === 'M' ? [n[0], n[1]] : cmd === 'H' ? [n[0], y] : [x, n[0]];
+    const steps = cmd === 'M' ? 1 : Math.max(1, Math.ceil(Math.abs(tx - x) + Math.abs(ty - y)));
+    for (let i = 1; i <= steps; i++) out.push([x + ((tx - x) * i) / steps, y + ((ty - y) * i) / steps]);
+    [x, y] = [tx, ty];
+  }
+  return out;
+}
+
+test('no arrow between any two milestones touches a box or a [+], or leaves the picture', () => {
+  // Every cell of two swimlanes taken, so there is a box wherever one can be; a
+  // parent off the grid, so every box offers Next and, selected, a sibling [+].
+  const bubbles = [0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3].map((col) => b(`${col}-${row}`, col >> 1, col, row, 'off')));
+  const full: Grid = { bubbles, lanes: [{ top: '0-0', col: 0, width: 2 }, { top: '2-0', col: 2, width: 2 }], arrows: [] };
+  const p = picture(full);
+  const taken = new Map<string, Box>();
+  for (const s of bubbles) {
+    for (const t of targets(full, p, { kind: 'bubble', id: s.id })) taken.set(targetKey(t.target), t.box);
+  }
+  assert.equal(taken.size, 3 * bubbles.length + 1);
+  const inside = ([x, y]: [number, number], r: Box) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  for (const from of bubbles) {
+    for (const to of bubbles) {
+      if (from === to) continue;
+      const d = arrowPath(p, { from: from.id, to: to.id, extra: true });
+      const pts = points(d);
+      const name = `${from.id} to ${to.id}: ${d}`;
+      for (const [key, r] of taken) assert.ok(!pts.some((at) => inside(at, r)), `on ${key}, ${name}`);
+      assert.ok(pts.every(([x, y]) => x >= 0 && x <= p.width && y >= 0 && y <= p.height), 'outside, ' + name);
+      const [x, y] = pts[pts.length - 1];
+      const box = p.boxes[to.id];
+      assert.ok(x === box.x - 6 && y > box.y && y < box.y + BH, 'ends at the target, ' + name);
+    }
+  }
 });
 
-test('arrow keys steer to the nearest target in that direction', () => {
-  const p = picture(two);
-  const list = targets(two, p, { kind: 'bubble', id: 'a' });
-  const at = (id: string) => ({ kind: 'bubble' as const, id });
-  assert.deepEqual(step(list, at('a'), 'down'), at('b'));
-  assert.deepEqual(step(list, at('b'), 'right'), at('c'));
-  assert.deepEqual(step(list, at('c'), 'right'), at('d'));
-  assert.deepEqual(step(list, at('a'), 'up'), at('a'), 'up on the top row stays');
-  assert.deepEqual(step(list, at('d'), 'right'), { kind: 'far', id: '' });
+test('a join that skips a milestone on its line runs below the boxes', () => {
+  const g: Grid = { bubbles: [b('a', 0, 0, 0), b('b', 0, 0, 1, 'a'), b('c', 0, 0, 2, 'b')], lanes: [{ top: 'a', col: 0, width: 1 }], arrows: [] };
+  const p = picture(g);
+  const under = points(arrowPath(p, { from: 'a', to: 'c', extra: true })).filter(([x]) => x > p.boxes.b.x && x < p.boxes.b.x + BW);
+  assert.ok(under.length > 0 && under.every(([, y]) => y > p.boxes.b.y + BH && y < p.height));
 });
 
-test('a long name is cut and says so, a short one is whole', () => {
-  assert.equal(shortName('q4'), 'q4');
-  assert.equal(shortName('x'.repeat(40)), 'x'.repeat(17) + '…');
+const bubble = (id: string): Target => ({ kind: 'bubble', id });
+const press = (g: Grid, from: Target, dir: Dir) => step(targets(g, picture(g), from), from, dir);
+
+test('arrow keys follow the picture: right to the successor, down to the sibling or the next swimlane', () => {
+  assert.deepEqual(press(two, bubble('a'), 'right'), bubble('b'));
+  assert.deepEqual(press(two, bubble('b'), 'left'), bubble('a'));
+  assert.deepEqual(press(two, bubble('b'), 'right'), { kind: 'below', id: 'b' }, 'right of a leaf is its Next');
+  assert.deepEqual(press(two, bubble('b'), 'down'), { kind: 'right', id: 'b' }, 'under the selected box is its sibling [+]');
+  assert.deepEqual(press(two, { kind: 'right', id: 'b' }, 'down'), bubble('c'));
+  assert.deepEqual(press(two, bubble('c'), 'up'), bubble('b'));
+  assert.deepEqual(press(two, bubble('a'), 'down'), bubble('d'), 'down from a top is the next swimlane');
+  assert.deepEqual(press(two, bubble('d'), 'down'), { kind: 'far', id: '' });
+  assert.deepEqual(press(two, bubble('a'), 'up'), bubble('a'), 'up on the first line stays');
+  assert.deepEqual(press(two, bubble('a'), 'left'), bubble('a'), 'left from a top stays');
+  assert.deepEqual(press(two, bubble('d'), 'left'), bubble('d'), 'the wider far [+] under it is not left of it');
+  assert.deepEqual(press(two, { kind: 'far', id: '' }, 'up'), bubble('d'));
+});
+
+test('the arrow keys reach every box and every [+]', () => {
+  const seen = new Map<string, Target>();
+  const todo: Target[] = [settle(two, null)];
+  while (todo.length) {
+    const from = todo.pop()!;
+    if (seen.has(targetKey(from))) continue;
+    seen.set(targetKey(from), from);
+    for (const dir of ['left', 'right', 'up', 'down'] as const) todo.push(press(two, from, dir));
+  }
+  assert.deepEqual([...seen.keys()].sort(), [
+    'below:b', 'below:c', 'below:d', 'bubble:a', 'bubble:b', 'bubble:c', 'bubble:d', 'far:', 'right:b', 'right:c',
+  ]);
 });
 
 // One cursor: the page focuses the element named by targetKey(sel) after every
