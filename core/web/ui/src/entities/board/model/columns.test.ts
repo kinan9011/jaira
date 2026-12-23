@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { columns, needsMe, nextBoard } from './columns.ts';
+import { columns, needsMe, nextBoard, ticketState } from './columns.ts';
 import type { BoardLane, BoardTicket } from './types.ts';
 
 const lane = (id: string, kind: BoardLane['kind'] = 'work', extra: Partial<BoardLane> = {}): BoardLane => ({ id, name: id, kind, ...extra });
@@ -98,4 +98,36 @@ test('needs-me counts what the h key would show', () => {
   const filed = { lanes, tickets: {}, logbook: [asks] };
   assert.equal(needsMe(filed), 0, 'filed tickets are history');
   assert.equal(needsMe(null), 0, 'still loading');
+});
+
+test('one state by one rule: a person, then finished, then an agent, then stopped', () => {
+  const card = {
+    blocked: false, unworked: false, band: '' as const, assignee_me: true, updated_by_me: true,
+    plan_done: 0, plan_total: 0, dod_done: 0, dod_total: 0,
+  };
+  const base: BoardTicket = { ...tk('01ABCDEF'), status: 'todo', card };
+  const work = lane('todo');
+  const person = lane('human', 'human', { requires_question: true });
+  const signoff = lane('signoff', 'human', { requires_human_exit: true });
+  const done = lane('done', 'terminal');
+  const parked = lane('blocked', 'parking');
+  const blocked = { ...card, blocked: true };
+  const busy = { ...card, band: 'agent' as const };
+  // [name, ticket, lane, a session names it, state]
+  const rows: [string, BoardTicket, BoardLane, boolean, string][] = [
+    ['nothing', base, work, false, ''],
+    ['person lane', base, person, false, 'wait'],
+    ['signoff with a session', { ...base, card: busy }, signoff, true, 'wait'],
+    ['question in a work lane beats the agent', { ...base, question: '?', card: busy }, work, true, 'wait'],
+    ['question on a finished ticket', { ...base, question: '?' }, done, true, 'wait'],
+    ['done with a session', { ...base, card: busy }, done, true, 'done'],
+    ['filed with a session', { ...base, filed: '2026-01-02' }, done, true, 'done'],
+    ['session', base, work, true, 'work'],
+    ['claim', { ...base, card: busy }, work, false, 'work'],
+    ['fresh review', { ...base, card: { ...card, band: 'review' } }, work, false, 'work'],
+    ['an agent beats blocked', { ...base, card: blocked }, work, true, 'work'],
+    ['blocked', { ...base, card: blocked }, work, false, 'stop'],
+    ['parked, a session still names it', base, parked, true, 'stop'],
+  ];
+  for (const [name, t, l, session, want] of rows) assert.equal(ticketState(t, l, session), want, name);
 });

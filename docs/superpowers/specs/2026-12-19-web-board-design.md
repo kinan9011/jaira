@@ -261,7 +261,7 @@ or blocked). An agent is at work only in a work lane, with a claim
 (`card.band` agent or review) or a session that names the ticket and has
 checkpointed within `stale_after_ms`. A quiet session is never shown.
 
-**Ring.** A ring runs round a card an agent works or a person's lane holds, in
+**Ring.** A ring runs round a card an agent works or that waits for a person, in
 the lane's colour. `c` switches it off; under `prefers-reduced-motion` it stands
 still.
 

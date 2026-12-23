@@ -1,8 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cut, filedDay, goalLine, initial, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from './card.ts';
-import { ticketState } from '../../board/model/columns.ts';
-import type { BoardLane, BoardTicket, CardInfo } from '../../board/model/types.ts';
+import { cut, filedDay, goalLine, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from './card.ts';
+import type { BoardLane, BoardTicket, CardInfo, TicketState } from '@/entities/board';
 
 const card: CardInfo = {
   blocked: false, unworked: false, band: '', assignee_me: true, updated_by_me: true,
@@ -15,47 +14,24 @@ const signoff = lane({ kind: 'human', requires_human_exit: true });
 const done = lane({ kind: 'terminal' });
 const parked = lane({ kind: 'parking' });
 
-test('one state by one rule: a person, then finished, then an agent, then stopped', () => {
-  const blocked = { ...card, blocked: true };
-  const busy = { ...card, band: 'agent' as const };
-  // [name, ticket, lane, a session names it, state]
-  const rows: [string, BoardTicket, BoardLane, boolean, string][] = [
-    ['nothing', base, lane(), false, ''],
-    ['person lane', base, person, false, 'wait'],
-    ['signoff with a session', { ...base, card: busy }, signoff, true, 'wait'],
-    ['question in a work lane beats the agent', { ...base, question: '?', card: busy }, lane(), true, 'wait'],
-    ['question on a finished ticket', { ...base, question: '?' }, done, true, 'wait'],
-    ['done with a session', { ...base, card: busy }, done, true, 'done'],
-    ['filed with a session', { ...base, filed: '2026-01-02' }, done, true, 'done'],
-    ['session', base, lane(), true, 'work'],
-    ['claim', { ...base, card: busy }, lane(), false, 'work'],
-    ['fresh review', { ...base, card: { ...card, band: 'review' } }, lane(), false, 'work'],
-    ['an agent beats blocked', { ...base, card: blocked }, lane(), true, 'work'],
-    ['blocked', { ...base, card: blocked }, lane(), false, 'stop'],
-    ['parked, a session still names it', base, parked, true, 'stop'],
-  ];
-  for (const [name, t, l, session, want] of rows) assert.equal(ticketState(t, l, session), want, name);
-});
-
 test('one badge, the first that applies', () => {
-  const badge = (t: BoardTicket, l: BoardLane, session = false) => stateBadge(t, l, ticketState(t, l, session))?.text ?? '';
+  const badge = (t: BoardTicket, l: BoardLane, state: TicketState) => stateBadge(t, l, state)?.text ?? '';
   const all = { ...base, ready: false, blocked_by: ['01XXXXXXQQQQQQ'], card: { ...card, blocked: true, unworked: true } };
-  assert.equal(badge(all, person), 'Asks you');
-  assert.equal(badge(all, signoff), 'Sign off');
-  assert.equal(badge({ ...all, question: '?' }, signoff), 'Asks you');
-  assert.equal(badge({ ...base, question: '?' }, lane()), 'Asks you');
-  assert.equal(badge(all, done), '');
-  assert.equal(badge({ ...all, filed: '2026-01-02' }, done), '');
-  assert.equal(badge(all, lane(), true), '');
-  assert.equal(badge(all, parked), 'Waiting');
-  assert.equal(badge(all, lane()), 'After QQQQQQ');
-  assert.equal(badge({ ...all, blocked_by: ['pr#12'] }, lane()), 'After PR #12');
-  assert.equal(badge({ ...all, blocked_by: ['a', 'b'] }, lane()), 'Blocked');
-  assert.equal(badge({ ...all, blocked_by: null }, lane()), 'Blocked');
-  assert.equal(badge({ ...base, ready: false, card: { ...card, unworked: true } }, lane()), 'Needs spec');
-  assert.equal(badge({ ...base, card: { ...card, unworked: true } }, lane()), 'Unworked');
-  assert.equal(badge(base, lane()), '');
-  assert.equal(badge({ ...base, card: undefined }, lane()), '');
+  assert.equal(badge(all, person, 'wait'), 'Asks you');
+  assert.equal(badge(all, signoff, 'wait'), 'Sign off');
+  assert.equal(badge({ ...all, question: '?' }, signoff, 'wait'), 'Asks you');
+  assert.equal(badge({ ...base, question: '?' }, lane(), 'wait'), 'Asks you');
+  assert.equal(badge(all, done, 'done'), '');
+  assert.equal(badge(all, lane(), 'work'), '');
+  assert.equal(badge(all, parked, 'stop'), 'Waiting');
+  assert.equal(badge(all, lane(), 'stop'), 'After QQQQQQ');
+  assert.equal(badge({ ...all, blocked_by: ['pr#12'] }, lane(), 'stop'), 'After PR #12');
+  assert.equal(badge({ ...all, blocked_by: ['a', 'b'] }, lane(), 'stop'), 'Blocked');
+  assert.equal(badge({ ...all, blocked_by: null }, lane(), 'stop'), 'Blocked');
+  assert.equal(badge({ ...base, ready: false, card: { ...card, unworked: true } }, lane(), ''), 'Needs spec');
+  assert.equal(badge({ ...base, card: { ...card, unworked: true } }, lane(), ''), 'Unworked');
+  assert.equal(badge(base, lane(), ''), '');
+  assert.equal(badge({ ...base, card: undefined }, lane(), ''), '');
 });
 
 test('where the card stands: pull, read-only, filed, unsent', () => {
@@ -101,9 +77,6 @@ test('odd text stays one line and whole characters', () => {
   assert.equal(goalLine('first line\r\nsecond\n\n  third'), 'first line second third');
   assert.equal(goalLine(undefined), '');
   assert.equal(goalLine('x'.repeat(1000)).length, 300);
-  assert.equal(initial('ada'), 'A');
-  assert.equal(initial('👩‍💻 dev'), '👩‍💻');
-  assert.equal(initial(''), '');
 });
 
 test('cut counts code points', () => {

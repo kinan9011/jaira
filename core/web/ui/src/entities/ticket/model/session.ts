@@ -1,4 +1,4 @@
-import type { BoardSession } from '../../board/model/types.ts';
+import type { BoardSession } from '@/entities/board';
 
 interface SessionLine {
   id: string;

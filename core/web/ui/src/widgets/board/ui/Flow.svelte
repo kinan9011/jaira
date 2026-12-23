@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { marks, visibleRange, type columns, type TicketState } from '@/entities/board';
+  import { markCap, marks, visibleRange, type columns, type TicketState } from '@/entities/board';
   import { laneColour } from '@/entities/lane';
 
   // The whole pipeline above the lanes: one stage per lane with a mark per
@@ -58,7 +58,7 @@
 
 <div class="flow" role="group" aria-label="Pipeline, one mark per ticket">
   <!-- A stage never gets too narrow for its marks and the +n: the map scrolls. -->
-  <div class="stages" bind:this={row} style:min-width={`${cols.length * (cols.length > 10 ? 80 : 96)}px`}>
+  <div class="stages" bind:this={row} style:min-width={`${cols.length * (markCap(cols.length) < 5 ? 80 : 96)}px`}>
     {#each cols as c (c.lane.id)}
       {@const m = marks(c.cards.filter((x) => !x.filed).map((x) => states.get(x.key) ?? ''), cols.length)}
       {@const name = `${c.title}: ${c.count} ${c.count === 1 ? 'ticket' : 'tickets'}`}

@@ -3031,8 +3031,10 @@ test('a drop low on a short or thin lane lands while the board is scrolled down,
     await page.mouse.up();
     // The move asked for names the lane; whether its gate lets it through is not this test's.
     await until(() => sent.some((m) => m.to === to && m.ids[0] === ids[i]), `no drop on ${to}`);
-    if (to === 'backlog') await onDisk(ids[i], to);
-    else await page.keyboard.press('Escape');
+    // A refusal dialog opens after the request: closed only once it is there, or it swallows the g below.
+    await until(async () => show(ids[i]).status === to || (await dialog().count()) > 0, `no answer on ${to}`);
+    if ((await dialog().count()) > 0) await page.keyboard.press('Escape');
+    await dialog().waitFor({ state: 'detached' });
   }
   await down();
   await lane('todo').locator('button.title').last().focus();
@@ -3197,3 +3199,12 @@ test('a roadmap wider and taller than the window scrolls sideways within the win
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));
+
+test('the ring also runs round a work-lane card with an open question', async () => {
+  await home();
+  const [asks, idle] = [ticket('ring asks'), ticket('ring idle')];
+  jaira('set', asks, 'question=which one?');
+  await inLane(asks, 'todo');
+  await card(asks).locator('.ring').waitFor();
+  assert.equal(await card(idle).locator('.ring').count(), 0);
+});

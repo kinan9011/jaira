@@ -1,9 +1,12 @@
 import type { TicketState } from './columns.ts';
 
+// Fewer with many lanes, whose stages are narrow; the map's stage width follows.
+export const markCap = (lanes: number) => (lanes > 10 ? 3 : 5);
+
 // The flow map draws one mark per ticket, few enough to fit a stage: the rest
 // is a number.
 export function marks(states: TicketState[], lanes: number): { shown: TicketState[]; more: number } {
-  const cap = lanes > 10 ? 3 : 5;
+  const cap = markCap(lanes);
   return { shown: states.slice(0, cap), more: Math.max(0, states.length - cap) };
 }
 

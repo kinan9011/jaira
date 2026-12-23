@@ -1,8 +1,9 @@
 <script lang="ts">
   import { slots, type BoardData, type BoardLane, type BoardTicket, type TicketState } from '@/entities/board';
-  import { goalLine, initial, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from '../model/card';
+  import { goalLine, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from '../model/card';
   import { wordsFor, type Mark } from '@/shared/lib/marks';
   import Marked from '@/shared/ui/Marked.svelte';
+  import { initial } from '@/shared/lib/initial';
 
   // One card of the board: handle, milestone and assignee; the title; the goal;
   // why it does not move, how far it is and its tags; what an agent is doing.
@@ -34,8 +35,8 @@
   const held = $derived(milestoneChips(ticket, milestones));
   const mine = $derived(ticket.card?.assignee_me ?? false);
   const hit = $derived(wordsFor(marks, 'assignee').some((w) => w && ticket.assignee?.toLowerCase().includes(w.toLowerCase())));
-  // Round a card an agent works, or one a person's lane holds.
-  const ring = $derived(band && !filed && (state === 'work' || (state === 'wait' && ticket.card?.band === 'human')));
+  // Round a card an agent works, or one that waits for a person.
+  const ring = $derived(band && !filed && (state === 'work' || state === 'wait'));
 </script>
 
 {#snippet dot(colour: number | undefined, square = false)}

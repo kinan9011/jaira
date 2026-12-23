@@ -1,5 +1,6 @@
-import type { BoardData, BoardLane, BoardTicket } from '../../board/model/types.ts';
-import type { TicketState } from '../../board/model/columns.ts';
+import type { BoardData, BoardLane, BoardTicket, TicketState } from '@/entities/board';
+import { isPR } from './full.ts';
+import { handleOf } from './handle.ts';
 
 export interface Badge {
   text: string;
@@ -42,7 +43,7 @@ export function stateBadge(t: BoardTicket, lane: BoardLane, state: TicketState):
   if (lane.kind === 'parking') return b('Waiting', 'red', t.blocked_reason || 'Parked until something outside is done.');
   if (t.card?.blocked) {
     // With several blockers the board does not say which one is still open.
-    const all = (t.blocked_by ?? []).map((e) => (/^pr#/i.test(e.trim()) ? `PR #${e.trim().slice(3)}` : e.slice(-6)));
+    const all = (t.blocked_by ?? []).map((e) => (isPR(e) ? `PR #${e.trim().slice(3)}` : handleOf(e)));
     return b(all.length === 1 ? `After ${all[0]}` : 'Blocked', 'red', all.length ? `Blocked by ${all.join(', ')}.` : 'Waiting on a blocker that is not finished.');
   }
   if (t.ready === false) return b('Needs spec', 'yellow', 'Not ready: goal, definition of done, context or assignee is missing.');
@@ -87,6 +88,3 @@ export function milestoneChips(t: BoardTicket, milestones: BoardData['milestones
   const all = milestones.filter((m) => m.members?.includes(t.id));
   return { shown: all.slice(0, 1).map((m) => ({ name: m.name, colour: m.colour > 0 ? m.colour : undefined })), rest: all.slice(1).map((m) => m.name) };
 }
-
-// The letter of an avatar: the first whole character, an emoji included.
-export const initial = (name: string) => (new Intl.Segmenter().segment(name.trim()).containing(0)?.segment ?? '').toUpperCase();

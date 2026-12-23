@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { marks, visibleRange } from './flow.ts';
+import { markCap, marks, visibleRange } from './flow.ts';
 
 const states = (n: number) => Array.from({ length: n }, () => '' as const);
 
@@ -9,6 +9,10 @@ test('one mark per ticket, at most 5 per lane, 3 with more than 10 lanes, then t
     const m = marks(states(n), lanes);
     assert.deepEqual([m.shown.length, m.more], [shown, more], `${n} tickets, ${lanes} lanes`);
   }
+});
+
+test('the cap drops past 10 lanes', () => {
+  assert.deepEqual([markCap(10), markCap(11)], [5, 3]);
 });
 
 test('the bar covers the stages of the lanes in sight', () => {
