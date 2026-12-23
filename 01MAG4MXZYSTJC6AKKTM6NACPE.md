@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:07:26Z
+updated-at: 2026-12-23T03:07:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -67,7 +67,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] MoveHost.svelte in features/move-ticket/ui: move the scope and settled effects, LanePicker and MoveDialog out of BoardPage, drawn by App while a board is loaded. The m key and the endDrag effect stay in BoardPage. Run the existing move e2e tests unchanged before going on
 - [x] PanelSlot.svelte: bar as in Main 230 (copy id, lane badge, previous, next, wide, close), body as a scrolling part plus a fixed foot; keep the resize grip, the width, Esc and the full-width phone form. Add the missing icons (up, down, copy, more) to Icon.svelte
 - [x] Split TicketPanel.svelte into Overview, Review, Notes and Links beside it, all four mounted and hidden when not chosen, with role tablist, arrow keys, Home and End; the choice is made once per opened ticket, so a live update never switches the tab. l opens Links. Widen ui/keys.test.ts to the new files, so no each block there is keyed either
-- [ ] Place every field, checked against today's panel: Overview has goal, plan, done when, context, body, after done, waiting on, question, assignee, claim, milestones, epics, tags, tier, mode, creator, changed by, dates, full id; Review has outcome, review, gaps, lane fields, last model (executed-by), commits; Links has blocked by with pull request and unknown entries, follows and all groups. Read-only, rejected, missing and not-pushed lines stay above the tabs. Write the list with its new places as a note
+- [x] Place every field, checked against today's panel: Overview has goal, plan, done when, context, body, after done, waiting on, question, assignee, claim, milestones, epics, tags, tier, mode, creator, changed by, dates, full id; Review has outcome, review, gaps, lane fields, last model (executed-by), commits; Links has blocked by with pull request and unknown entries, follows and all groups. Read-only, rejected, missing and not-pushed lines stay above the tabs. Write the list with its new places as a note
 - [ ] Decide.svelte, the box under the title: sign-off with verdict, Accept and Give back, or the question with answer field, lane choice and button; long text scrolls inside the box. Below it the reason of a blocked ticket and the agent at work (data.sessions). e2e first: accept, give back, answer, each refusal shown in the box
 - [ ] Answer write as the note 'how Answer works' says: drafts.submit with one move, or a note where the lane stays, then the question emptied with version. If emptying fails say so in the box and do not send the answer again. e2e: double press, lost request, moved by another session, new question meanwhile, a board without in-progress
 - [ ] Dialogs for Give back, Reject and Delete on the dialog.modal frame, from the box, the menu and the keys; each names the lane shown when it opened (from), keeps its text as a draft on Esc and Cancel, and shows the refusal inside. The panel's list of homeless text shows that draft while the dialog is closed
