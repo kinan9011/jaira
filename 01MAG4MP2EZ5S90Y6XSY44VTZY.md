@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:31:36Z
+updated-at: 2026-12-23T01:31:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -113,7 +113,7 @@ back-count: 1
 - [x] index.html theme-color and manifest.json colours from #0f0f0f to #1b1b1b
 - [x] npm run build, rebuild the binary, look at all pages in light and dark at 1440 and 390 plus the rail, compare with board.css and the baseline; check text contrast of --waiting, --error and button.ref on pages not redone
 - [x] Spec: Sidebar paragraph and a short paragraph on tokens, font and "no outside request" in docs/superpowers/specs/2026-12-19-web-board-design.md. core/release/notes/44VTZY.md: new look, search in the sidebar, remote images are now links
-- [ ] npm test, third-party-notices --check, full e2e and go test ./... under their locks; commit code, dist and ticket file by path; push
+- [x] npm test, third-party-notices --check, full e2e and go test ./... under their locks; commit code, dist and ticket file by path; push
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Font: Figtree in the binary, because the board is a local page that contacts no outside server and must still look like the design. Features the design leaves out stay, in the new look: nothing that works today is lost.
