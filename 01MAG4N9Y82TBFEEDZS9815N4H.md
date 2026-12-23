@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:24:35Z
+updated-at: 2026-12-23T14:24:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'up to four values are a segmented control...' and 'the ring and empty-lane switches...'; SettingsPage.svelte, shared/ui/Choice.svelte
 - [x] Compact or detailed cards, remembered by the browser
   proof: e2e 'the ring and empty-lane switches are c and z, and compact cards...'; view.svelte.ts setCompact, BoardCard.svelte
-- [ ] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
+- [x] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
+  proof: e2e 'switching a lane off asks once...'; LaneEditor.svelte; core/lane/order.go Remove
 - [ ] The Default board section and lane edit, new, publish, refresh and adopt are still there
 - [ ] All release notes are on one page, unread ones marked
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
