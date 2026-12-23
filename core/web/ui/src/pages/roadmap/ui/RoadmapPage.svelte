@@ -387,6 +387,7 @@
   .unplaced h2 { margin: 0; }
   .unplaced .muted { margin: 2px 0 10px; font-size: 12px; }
   .unplaced ul { list-style: none; margin: 0; padding: 2px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .unplaced li { width: 208px; }
   .pad { padding: 0 20px; }
 
   .detail {
@@ -418,7 +419,7 @@
   @media (max-width: 759px) {
     .body { flex-direction: column; align-items: stretch; overflow: auto; }
     .graph { flex: none; max-height: none; }
-    .unplaced li, .unplaced li :global(.box) { width: 100%; }
+    .unplaced li { width: 100%; }
     .detail { width: auto; max-width: none; max-height: none; }
   }
 </style>

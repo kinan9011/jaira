@@ -147,12 +147,11 @@ export function step(list: Placed[], from: Target, dir: Dir): Target {
 export const slotOf = (t: Target) => (t.kind === 'bubble' ? null : t.kind);
 
 // An arrow runs from the right side of a predecessor to the left side of its
-// successor, 6px clear of both, and never behind a box: it only uses the gaps
-// between the columns and the room between two lines of boxes. The parent arrow
-// is an elbow (a parent always stands one column before its child, and a subtree
-// owns its lines). An extra one, which can join any two, ends lower so it never
-// lands on the parent arrow's end: a curve when the successor is in the next
-// column, else routed between the lines.
+// successor, 6px clear of both, and never behind a box. The parent arrow is an
+// elbow (a parent always stands one column before its child, and a subtree owns
+// its lines). An extra one, which can join any two, also stays off every [+]: it
+// goes up or down on a free track beside the boxes, runs between two lines of
+// them, and ends lower so it never lands on the parent arrow's end.
 export function arrowPath(p: Pictured, a: Arrow): string {
   const from = p.boxes[a.from];
   const to = p.boxes[a.to];
@@ -162,12 +161,13 @@ export function arrowPath(p: Pictured, a: Arrow): string {
   const tx = to.x - 6;
   if (!a.extra) return `M${sx} ${sy}H${to.x - 24}V${to.y + BH / 2}H${tx}`;
   const ty = to.y + BH / 2 + 28;
-  if (to.x === from.x + CELL_X) {
-    const mid = from.x + BW + 24;
-    return `M${sx} ${sy}C${mid} ${sy} ${mid} ${ty} ${tx} ${ty}`;
-  }
+  const out = from.x + BW + 11; // between the box and its Next
+  // Left of the Next that reaches out of the column before; the first column has none.
+  const into = Math.max(to.x - 37, PAD_X - 16);
+  // In the next column the two tracks are one, and there is nothing to run between.
+  if (into === out) return `M${sx} ${sy}H${out}V${ty}H${tx}`;
   // shortcut: two such arrows share a stretch when they use the same gap; give
   // each its own track if a roadmap ever has enough joins to confuse.
-  const between = to.y < from.y ? from.y - 22 : from.y + BH + 22;
-  return `M${sx} ${sy}H${from.x + BW + 16}V${between}H${to.x - 16}V${ty}H${tx}`;
+  const between = to.y < from.y ? from.y - 4 : from.y + BH + 40; // above, or under the sibling [+]
+  return `M${sx} ${sy}H${out}V${between}H${into}V${ty}H${tx}`;
 }

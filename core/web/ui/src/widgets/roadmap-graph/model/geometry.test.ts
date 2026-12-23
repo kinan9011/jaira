@@ -83,44 +83,41 @@ test('the parent arrow runs right and bends once in the gap before the child', (
   assert.equal(arrowPath(p, { from: 'a', to: 'nope', extra: true }), '');
 });
 
-// The points a path of M, H, V and C passes, finely sampled.
+// The points a path of M, H and V passes, one per pixel.
 function points(d: string): [number, number][] {
   const out: [number, number][] = [];
-  let at: [number, number] = [0, 0];
-  for (const [, cmd, args] of d.matchAll(/([MHVC])([^MHVC]*)/g)) {
+  let [x, y] = [0, 0];
+  for (const [, cmd, args] of d.matchAll(/([A-Z])([^A-Z]*)/g)) {
+    assert.ok('MHV'.includes(cmd), 'a path command the sampler does not know: ' + d);
     const n = args.trim().split(/[ ,]+/).map(Number);
-    if (cmd === 'M') {
-      at = [n[0], n[1]];
-      out.push(at);
-      continue;
-    }
-    const c: [number, number][] =
-      cmd === 'H' ? [at, at, [n[0], at[1]], [n[0], at[1]]]
-      : cmd === 'V' ? [at, at, [at[0], n[0]], [at[0], n[0]]]
-      : [at, [n[0], n[1]], [n[2], n[3]], [n[4], n[5]]];
-    for (let i = 1; i <= 400; i++) {
-      const t = i / 400;
-      const w = [(1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3];
-      out.push([0, 1].map((k) => w.reduce((sum, x, j) => sum + x * c[j][k], 0)) as [number, number]);
-    }
-    at = c[3];
+    const [tx, ty] = cmd === 'M' ? [n[0], n[1]] : cmd === 'H' ? [n[0], y] : [x, n[0]];
+    const steps = cmd === 'M' ? 1 : Math.max(1, Math.ceil(Math.abs(tx - x) + Math.abs(ty - y)));
+    for (let i = 1; i <= steps; i++) out.push([x + ((tx - x) * i) / steps, y + ((ty - y) * i) / steps]);
+    if (cmd === 'M') out[out.length - 1] = [tx, ty];
+    [x, y] = [tx, ty];
   }
   return out;
 }
 
-test('no arrow between any two milestones goes behind a box or out of the picture', () => {
-  // Every cell of two swimlanes taken, so there is a box wherever one can be.
-  const bubbles = [0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3].map((col) => b(`${col}-${row}`, col >> 1, col, row)));
+test('no arrow between any two milestones touches a box or a [+], or leaves the picture', () => {
+  // Every cell of two swimlanes taken, so there is a box wherever one can be; a
+  // parent off the grid, so every box offers Next and, selected, a sibling [+].
+  const bubbles = [0, 1, 2, 3].flatMap((row) => [0, 1, 2, 3].map((col) => b(`${col}-${row}`, col >> 1, col, row, 'off')));
   const full: Grid = { bubbles, lanes: [{ top: '0-0', col: 0, width: 2 }, { top: '2-0', col: 2, width: 2 }], arrows: [] };
   const p = picture(full);
-  const inside = ([x, y]: [number, number], r: Box) => x > r.x && x < r.x + r.w && y > r.y && y < r.y + r.h;
+  const taken = new Map<string, Box>();
+  for (const s of bubbles) {
+    for (const t of targets(full, p, { kind: 'bubble', id: s.id })) taken.set(targetKey(t.target), t.box);
+  }
+  assert.equal(taken.size, 3 * bubbles.length + 1);
+  const inside = ([x, y]: [number, number], r: Box) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
   for (const from of bubbles) {
     for (const to of bubbles) {
       if (from === to) continue;
       const d = arrowPath(p, { from: from.id, to: to.id, extra: true });
       const pts = points(d);
       const name = `${from.id} to ${to.id}: ${d}`;
-      assert.ok(!pts.some((at) => Object.values(p.boxes).some((r) => inside(at, r))), 'behind a box, ' + name);
+      for (const [key, r] of taken) assert.ok(!pts.some((at) => inside(at, r)), `on ${key}, ${name}`);
       assert.ok(pts.every(([x, y]) => x >= 0 && x <= p.width && y >= 0 && y <= p.height), 'outside, ' + name);
       const [x, y] = pts[pts.length - 1];
       const box = p.boxes[to.id];

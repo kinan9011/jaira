@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N5NGW6JA5X4J8VAE8R5G
 title: "Web board redesign: roadmap drawn left to right with goals"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,10 +25,22 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:00:16Z
+updated-at: 2026-12-23T03:40:00.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-3316139
-claimed-at: 2026-12-23T00:43:28Z
+claimed-by: DZQ75T-1774295
+claimed-at: 2026-12-23T03:00:45Z
+outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]."
+outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it."
+outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+] (all-pairs test); meter rule (ratio.test.ts); e2e 156/156 Chromium and Firefox, npm test 321/321, go test ./... ok; dist, spec and release note updated. Checked: concurrency (live reload e2e), error paths (write paths unchanged), unusual input (long, markup, twin names, unknown colour, 0 and 399 of 400, targets in the first column and on the first and last line), permissions (no server change, text is escaped). Left for a person: branch and join, and phone width."
+review-summary: |-
+  1. core/web/ui/src/widgets/roadmap-graph/model/geometry.ts:156 arrowPath routes extra arrows into the [+] buttons: a join from a leaf runs on the left edge of its "Next" (both at box right + 16), and a join that skips a milestone runs through the sibling [+] of the selected box (line at BH+22, button at BH+8..36). Use one free track beside every box instead: go up or down at from.x+BW+11, run between lines at from.y+BH+40 (going up: from.y-4), turn up or down at to.x-37, end as now. The next-column case is then the same elbow without the middle part, so drop the curve. Checked: 0 of 240 pairs touch a box or a [+].
+  2. core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts "no arrow between any two milestones goes behind a box": it checks boxes only. Check every [+] from targets() too, with each box selected in turn, edges included.
+  3. core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte:39 repeats BW x BH as 208px/110px, and RoadmapPage.svelte:421 reaches into it with :global(.box) to undo the width. Give .box width: 100% (keep height: 110px), put width: 208px on .unplaced li in RoadmapPage and 100% there at phone width; the graph already passes its own size. The :global goes.
+  4. core/web/ui/src/entities/milestone/index.ts:7 exports ratio, which only MilestoneMeter uses, by relative path. Drop the export.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: roadmap drawn left to right with goals
@@ -57,7 +69,7 @@ claimed-at: 2026-12-23T00:43:28Z
 - [x] The meter never lies at the ends: 0 done is empty, all done is full, 1 of 400 is not empty and 399 of 400 is not full (unit test)
   proof: core/web/ui/src/entities/milestone/model/ratio.test.ts 'the meter never lies at the ends'
 - [x] Every arrow the server sends can be seen: a join that skips a milestone on the same line runs below the boxes, not behind them (geometry test)
-  proof: geometry.test.ts: 'no arrow between any two milestones goes behind a box or out of the picture', 'a join that skips a milestone on its line runs below the boxes'
+  proof: geometry.test.ts: 'no arrow between any two milestones touches a box or a [+], or leaves the picture', 'a join that skips a milestone on its line runs below the boxes'
 - [x] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
   proof: e2e 'the roadmap keeps selection, focus and the side sheet over a live reload'; geometry.test.ts 'an empty roadmap has the far [+] and nothing else'
 
@@ -109,3 +121,9 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 - **2026-12-23 00:52 · Kinan** — Phase 1 done in code. Extra arrows: the pre-process curve (+100px control points) still ran behind the skipped box, so dropped: every extra arrow not going to the next column is routed through the box-free gaps (arrowPath; test tries all pairs). PAD_X is 24, not 8, so an arrow entering a first box has room. Lane lines stay between swimlanes only, as before. For phase 2: plan step 3 still owes dropping fillWidth/filledCells/shortName (the SVG box uses them until MilestoneBox); step 5 (HTML boxes) still open; e2e already uses ArrowRight for the successor; dist not rebuilt yet, release note written (extend it).
 - **2026-12-23 02:42 · Kinan** — from the review of 44VTZY: shortName in widgets/roadmap-graph geometry.ts cuts a long name by code point, so a flag or joined emoji can be split. Plan step 3 drops shortName; if it stays, cut by grapheme.
 - **2026-12-23 03:00 · Kinan** — Phase 2: boxes are HTML <button>s over an aria-hidden SVG (two-line goal cannot be done in SVG text). Rows of the unplaced list share accessible names with boxes, so e2e scopes to [data-graph] or the region. Sheet keeps the wording 'n of m tickets done'. Seen by a person still open: a roadmap with a branch and a join, and phone width (phone scrolls the picture sideways, sheet under it).
+- **2026-12-23 03:02 · Kinan** — critique round 1 (own commits 13d7bc12 and 1a98e329; the merge 584a409b is 44VTZY's work, not judged): 1. core/web/ui/src/widgets/roadmap-graph/model/geometry.ts:156 arrowPath routes extra arrows into the [+] buttons: a join from a leaf runs on the left edge of its "Next" (both at box right + 16), and a join that skips a milestone runs through the sibling [+] of the selected box (line at BH+22, button at BH+8..36). Use one free track beside every box instead: go up or down at from.x+BW+11, run between lines at from.y+BH+40 (going up: from.y-4), turn up or down at to.x-37, end as now. The next-column case is then the same elbow without the middle part, so drop the curve. Checked: 0 of 240 pairs touch a box or a [+].
+2. core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts "no arrow between any two milestones goes behind a box": it checks boxes only. Check every [+] from targets() too, with each box selected in turn, edges included.
+3. core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte:39 repeats BW x BH as 208px/110px, and RoadmapPage.svelte:421 reaches into it with :global(.box) to undo the width. Give .box width: 100% (keep height: 110px), put width: 208px on .unplaced li in RoadmapPage and 100% there at phone width; the graph already passes its own size. The :global goes.
+4. core/web/ui/src/entities/milestone/index.ts:7 exports ratio, which only MilestoneMeter uses, by relative path. Drop the export.
+- **2026-12-23 03:02 · Kinan** — critique round 1, looked at and let stand: HTML buttons over an SVG (note 03:00), swapped axes with the server's slot names kept, hasChild counting parents only (the server's placement rule), two extra arrows sharing a stretch (shortcut comment in arrowPath), the dot and --c lines standing in both MilestoneBox and the side sheet, the meter's 4 % ends.
+- **2026-12-23 03:39 · Kinan** — critique round 1, all four closed. One change to finding 1: 'turn at to.x-37' is -13 for a target in the first column (PAD_X 24); clamped to PAD_X-16 = 8, the track used before, no Next reaches there.

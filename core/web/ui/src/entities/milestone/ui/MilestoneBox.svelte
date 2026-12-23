@@ -36,7 +36,7 @@
 <style>
   .box {
     --c: light-dark(var(--l, var(--text2)), var(--d, var(--text2)));
-    width: 208px; height: 110px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; overflow: hidden;
+    width: 100%; height: 110px; padding: 14px; display: flex; flex-direction: column; gap: 8px; text-align: left; overflow: hidden;
     border: 0; border-radius: var(--r-box); background: var(--surface); box-shadow: 0 0 0 1px var(--line);
     transition: box-shadow var(--fast);
   }
