@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:20:36.001Z
+updated-at: 2026-12-23T00:20:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
@@ -121,3 +121,4 @@ Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a r
 - **2026-12-23 00:16 · Kinan** — waiting: npm run e2e (background task bg1wbrgun) since 01:16; dist rebuilt, npm test 318/318
 - **2026-12-23 00:19 · Kinan** — waiting: fresh review agent since 01:19
 - **2026-12-23 00:20 · Kinan** — review: done at 7d7fabde
+- **2026-12-23 00:20 · Kinan** — report: Cancel inactive while an epic is being created (7d7fabde), review accepted | signoff, context 204k of 1000k, cache warm 60 min | person: DoD 6 in a browser (review-check); edge note on the form fields; no acceptance page (no claude.ai artifacts)
