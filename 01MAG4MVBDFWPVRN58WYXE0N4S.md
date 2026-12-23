@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:12Z
+updated-at: 2026-12-23T08:12:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: internal/cli/web_test.go TestWebListsLanesInBoardOrderWithKind; bot/inbox icons in Board.svelte
 - [x] Empty lanes still take drops; z, c and dragging several cards still work
   proof: core/web/ui/e2e/move.e2e.ts 'a thin empty strip takes a drop', 'z and c are quiet...', 'Ctrl-clicked cards move together with a count...'
-- [ ] The Card spec section is rewritten to the new card
+- [x] The Card spec section is rewritten to the new card
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md 'Card spec'
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
