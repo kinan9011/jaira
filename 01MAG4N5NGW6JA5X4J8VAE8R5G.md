@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:43:28Z
+updated-at: 2026-12-23T00:43:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -57,3 +57,4 @@ claimed-at: 2026-12-23T00:43:28Z
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 00:43 · Kinan** — decision (teamlead 2026-12-23): started beside 44VTZY, because Kinan asked for parallel work. Left-to-right geometry, joins and arrow keys with their tests first; the design's look follows after 44VTZY is in feat/web-board.
+- **2026-12-23 00:43 · Kinan** — dispatcher: in-progress runs in two phases. Phase 1: geometry, branches, joins, every [+] and arrow keys, tests first, committed. Then the worker reports and stops in the lane without moving the ticket. The dispatcher waits for 'merge: feat/44vtzy' in origin/feat/web-board (at most 4 h). Phase 2: merge origin/feat/web-board into feat/ae8r5g (never feat/44vtzy itself), then the design's look with 44VTZY's tokens and controls, dist, docs, release note, e2e, and the move.
