@@ -64,7 +64,9 @@ test('nothing is preselected while the answer is out, and a chosen row stays cho
   assert.equal(selected(['t:1', 'c:a'], 'c:a', false), 'c:a');
   assert.equal(selected(['t:1', 'c:a'], 'c:a', true), 'c:a');
   assert.equal(selected(['t:1'], 'c:gone', true), null);
-  assert.equal(selected(['t:1'], 'c:gone', false), 't:1');
+  // A chosen row that left selects nothing: Enter must not run another one.
+  assert.equal(selected(['t:1'], 'c:gone', false), null);
+  assert.equal(selected([], 'c:gone', false), null);
   assert.equal(selected([], null, false), null);
 });
 

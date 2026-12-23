@@ -79,8 +79,9 @@ export function matching<T extends { text: string }>(commands: T[], q: string): 
 // The selected row, by key and not by place, so rows that arrive do not slide
 // another one under the cursor. While the answer is out (pending) nothing is
 // selected that the person did not choose: Enter must not run an unseen row.
+// A chosen row that left selects nothing, for the same reason.
 export function selected(keys: string[], chosen: string | null, pending: boolean): string | null {
-  if (chosen !== null && keys.includes(chosen)) return chosen;
+  if (chosen !== null) return keys.includes(chosen) ? chosen : null;
   return pending ? null : (keys[0] ?? null);
 }
 

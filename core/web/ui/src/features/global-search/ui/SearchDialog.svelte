@@ -23,7 +23,7 @@
   // A hit of the loaded board says what the board says now.
   const live = (h: Hit): Hit => {
     const now = h.place === 'board' ? onBoard.get(keyOf(h)) : undefined;
-    return now ? { ...h, title: now.title, lane: now.lane, badge: now.badge } : h;
+    return now ? { ...h, title: now.title, lane: now.lane, badge: now.badge, board: now.board } : h;
   };
 
   let text = $state('');
@@ -31,6 +31,7 @@
   let failed = $state('');
   let chosen = $state<string | null>(null);
   let list: HTMLElement;
+  let input: HTMLInputElement;
   let timer: ReturnType<typeof setTimeout>;
 
   const empty: Answer = { results: [], more: false, errors: [] };
@@ -52,6 +53,12 @@
   const rows = $derived(groups.flatMap((g) => g.rows));
   const sel = $derived(selected(rows.map((r) => r.key), chosen, !!q && !answer));
   const run = (r: Row) => (r.hit ? onopen(r.hit) : onrun(r.command!));
+
+  // The focused row is the chosen one. If it leaves, the focus would drop to
+  // the page: hand it to the input while the row is still there.
+  $effect.pre(() => {
+    if (chosen !== null && sel === null && list?.contains(document.activeElement)) input.focus();
+  });
 
   function typed() {
     clearTimeout(timer);
@@ -98,7 +105,7 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <dialog class="modal" use:closeBeside use:open onclose={onclose} onkeydown={key} aria-label="Search all repositories">
-  <input bind:value={text} oninput={typed} placeholder="Search tickets in every repository, or type a command" aria-label="Search all repositories" />
+  <input bind:this={input} bind:value={text} oninput={typed} placeholder="Search tickets in every repository, or type a command" aria-label="Search all repositories" />
   <div class="results" bind:this={list} role="listbox" aria-label="Results">
     {#each groups as g (g.id)}
       <h3>{g.name}</h3>

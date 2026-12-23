@@ -6,3 +6,4 @@
 - Press Enter again in a dialog of 'jaira web' after holding it: a held Enter no longer runs a search row, picks a lane or presses a button.
 - Read the dialog after moving several cards in 'jaira web': it names each card that was not moved because the board changed meanwhile.
 - Read the lane picker and the refusal dialog of 'jaira web' as the board is now: if another session moved a card meanwhile, the move is refused and names the card's lane, never "already in".
+- Choose a row again in Ctrl K (⌘K) in 'jaira web' when the one you were on leaves the board: nothing is selected then, and the cursor is back in the search field.

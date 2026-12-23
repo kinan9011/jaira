@@ -4514,6 +4514,52 @@ test('a recent row of Ctrl K follows the board while the search is open', async 
   await page.keyboard.press('Escape');
 });
 
+test('a chosen or focused recent row that leaves the board selects nothing and the input takes over', async () => {
+  const input = () => search().getByRole('textbox');
+  const focused = () => input().evaluate((el) => el === document.activeElement);
+  for (const focus of [false, true]) {
+    await home();
+    ticket(`stays ${focus}`);
+    const gone = ticket(`leaves ${focus}`);
+    await card(gone).waitFor();
+    await openSearch();
+    const row = option(new RegExp(`leaves ${focus}`));
+    await row.waitFor();
+    if (focus) await row.focus();
+    else {
+      // At least one press: the row that is first by default is not chosen yet.
+      do await page.keyboard.press('ArrowDown');
+      while ((await row.getAttribute('aria-selected')) !== 'true');
+    }
+    jaira('archive', gone);
+    await row.waitFor({ state: 'detached' });
+    await until(focused, 'the input did not get the focus');
+    assert.equal(await chosen().count(), 0);
+    await page.keyboard.press('Enter');
+    assert.equal(await search().isVisible(), true);
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await chosen().count(), 1);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('a hit that moved to the shown board drops the name of its old one', async (t) => {
+  boardTwo(t);
+  await home();
+  const id = ticket('crossing boards');
+  await card(id).waitFor();
+  jaira('set', id, 'board=two');
+  await card(id).waitFor({ state: 'detached' });
+  await openSearch();
+  await page.keyboard.type('crossing boards');
+  const where = option(/crossing boards/).locator('.where');
+  await until(async () => (await where.innerText()) === 'todo · two', 'the hit never named board two');
+  jaira('set', id, 'board=default');
+  await until(async () => (await where.innerText()) === 'todo', 'the row still names board two');
+  await option(/crossing boards/).click();
+  await card(id).waitFor();
+});
+
 // The redesigned board. Last, as these fill lanes the tests above drag across.
 const many = (n: number, lane = 'todo') => Array.from({ length: n }, (_, i) => ticket(`${lane} filler ${i}`, lane));
 const inTodo = () => (JSON.parse(jaira('list', '--json')).tickets as { status: string }[]).filter((t) => t.status === 'todo').length;
