@@ -1262,10 +1262,28 @@ test('a person creates an epic, not a ticket: n and the header open the form', a
   t.after(() => own.kill());
   await page.goto(at);
   await page.locator('section.lane').first().waitFor();
-  await page.getByRole('button', { name: 'New epic' }).click();
+  await page.getByRole('button', { name: 'New epic', exact: true }).click();
   await fill('pay-later');
   await page.getByRole('heading', { name: 'pay-later' }).waitFor();
   assert.ok(jaira('epic', 'ls').includes('pay-later'));
+
+  // A create still under way leaves a form opened after it alone.
+  let release = () => {};
+  const held = new Promise<void>((done) => (release = done));
+  await page.route(/\/epics$/, async (r) => {
+    if (r.request().method() === 'POST') await held;
+    await r.continue();
+  });
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'New epic', exact: true }).click();
+  await fill('slow-one');
+  await page.getByRole('button', { name: 'Board', exact: true }).click();
+  await page.getByRole('button', { name: 'New epic', exact: true }).click();
+  const answered = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/epics'));
+  release();
+  await answered;
+  await page.waitForTimeout(500);
+  assert.equal(await name.count(), 1);
 });
 
 const selected = (id: string) => card(id).locator('.card.selected').waitFor();

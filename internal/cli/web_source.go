@@ -359,7 +359,7 @@ func (w *webSource) CreateEpic(raw, title, description string) error {
 		return fmt.Errorf("epic %s: %w", name, web.ErrExists)
 	}
 	if errors.Is(err, epic.ErrNoRefs) {
-		return fmt.Errorf("%w: %v — 'jaira share' sets one up", web.ErrInvalid, err)
+		return fmt.Errorf("%w: %v — 'git remote add origin <url>' adds one, then 'jaira share' shares the board", web.ErrInvalid, err)
 	}
 	return err
 }

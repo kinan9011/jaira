@@ -19,7 +19,8 @@
     try {
       await oncreate(name.trim(), title.trim(), description.trim());
       name = title = description = error = '';
-      epicForm.open = false;
+      // The flag is shared: a form already left must not close its successor.
+      if (!gone) epicForm.open = false;
     } catch (err) {
       error = (err as Error).message;
     } finally {
@@ -28,7 +29,11 @@
   }
 
   // A later visit to the page does not find it open.
-  onDestroy(() => (epicForm.open = false));
+  let gone = false;
+  onDestroy(() => {
+    gone = true;
+    epicForm.open = false;
+  });
   const focus = (node: HTMLInputElement) => node.focus();
 </script>
 

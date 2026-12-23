@@ -627,7 +627,7 @@ func TestWebHubPicksUpARemoteAddedAndRemovedWhileRunning(t *testing.T) {
 		return s.LastFetch
 	}
 
-	if w := create("before"); w.Code != 400 || !strings.Contains(w.Body.String(), "epics live on git refs") || !strings.Contains(w.Body.String(), "jaira share") {
+	if w := create("before"); w.Code != 400 || !strings.Contains(w.Body.String(), "epics live on git refs") || !strings.Contains(w.Body.String(), "git remote add") {
 		t.Fatalf("no remote yet: %d %s", w.Code, w.Body)
 	}
 	if !lastFetch().IsZero() {

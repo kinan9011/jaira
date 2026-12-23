@@ -64,7 +64,7 @@ Epics need a repository with a remote; a board without one has none.`,
 func epicFail(name string, err error) error {
 	switch {
 	case errors.Is(err, epic.ErrNoRefs):
-		return fail(ExitValidation, "no_refs", "%v — 'jaira share' sets one up", err)
+		return fail(ExitValidation, "no_refs", "%v — 'git remote add origin <url>' adds one, then 'jaira share' shares the board", err)
 	case errors.Is(err, epic.ErrNotFound):
 		return fail(ExitNotFound, "no_such_epic",
 			"no epic %q — 'jaira epic ls' lists them, 'jaira epic create %s' starts it", name, name)
