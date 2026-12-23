@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:16:44Z
+updated-at: 2026-12-23T17:16:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -206,3 +206,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 17:13 · Kinan** — critique round 8, on bd254bb0: read only the two fix-now points of the review at 0ba3330f and the commit that answers them; no code run. Both are answered in the code, and in the right place: selected() in model/search.ts returns null for a chosen row that is gone (the pure rule, unit tested), SearchDialog hands the focus to the input in one $effect.pre before the row leaves the DOM, live() takes now.board, which is the shown board's name. One finding, left by the fix: docs/superpowers/specs/2026-12-19-web-board-design.md:192 (Search bullet) does not describe what bd254bb0 changed, so DoD 6 is not met: it still ends at "a ticket that left it drops out of Recently touched". Add to that sentence: if it was the chosen or focused row, nothing is selected until the person presses an arrow, and the focus is in the search field. Nothing else to change. Text only: no dist rebuild and no e2e run is needed for it. Not done in one pass with optimize: 63 lines added since 0ba3330f, over 50.
 - **2026-12-23 17:14 · Kinan** — in-progress, critique round 8 finding: spec Search bullet now describes bd254bb0 (a chosen or focused row that leaves: nothing selected until an arrow or typing, focus in the search field). Text only: no dist rebuild, no suite run.
 - **2026-12-23 17:14 · Kinan** — critique round 9, on de88e497: read only the round 8 finding and the commit that answers it (spec text), checked against selected(), typed() and the focus effect in SearchDialog.svelte; no code run. Answered: the Search bullet says that a chosen or focused row that leaves selects nothing until an arrow or typing, with the focus in the search field, and that is what the code does. No new finding. Not done in one pass with optimize: over 50 lines changed since the review at 0ba3330f.
+- **2026-12-23 17:16 · Kinan** — optimize round 5, on de88e497: three small cleanups, no behaviour changed. Read closely: the two commits since 0ba3330f; the rest of the diff read once more. Checked: npm test 400, build, go build, 10 targeted search e2e on Chromium and on Firefox. Not run: full e2e, go test (no Go change); the testing lane does that on the final head. origin/feat/web-board has not moved. The claim still names an ended session (DZQ75T-35456); it was not taken with --steal.
