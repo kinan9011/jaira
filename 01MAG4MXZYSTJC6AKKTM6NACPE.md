@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:29:55.001Z
+updated-at: 2026-12-23T04:10:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-2523181
 claimed-at: 2026-12-23T03:29:46Z
@@ -138,3 +138,4 @@ Tabs stay mounted and are hidden, not removed: a half-typed field, an open picke
 7. widgets/ticket-panel/ui/Val.svelte imports PanelData from '@/entities/ticket/model/full', the only component reaching past an entity's index. Export the type from entities/ticket/index.ts and import it there. features/move-ticket/index.ts: drop the exports scope and settled, only MoveHost uses them now.
 - **2026-12-23 03:29 · Kinan** — critique round 1, let stand: the split into four mounted tabs, one dialog component for Give back, Reject and Delete, MoveHost in App, and m staying in BoardPage (pre-process note 'small points settled'), so the m on the Move button does nothing on Epics and Roadmap; the keys belong to ZQGNKV.
 For testing: the text of an answer or a give back is kept when the dialog closes or another ticket is opened, the chosen lane is not. It goes back to in-progress. After an answer landed the choice stays for the next question of the same open ticket. Check this against the acceptance rule (DoD 17).
+- **2026-12-23 04:10 · Kinan** — in-progress round 2: all seven critique findings fixed. New: POST /notes, /reject and DELETE take 'from'; /notes and /move take 'answers' (the question, emptied in the same write). Notes and Delete check 'from' inside the ticket lock. Reject checks it before Store.Reject, not inside: a CLI command in that window still wins (shortcut comment in web_write.go). A dedupe of a lost same-lane answer now also needs the question to read differently, so the same answer to the same question asked again is still written.
