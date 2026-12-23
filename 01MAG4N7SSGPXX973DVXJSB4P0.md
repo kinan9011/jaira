@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:18:25Z
+updated-at: 2026-12-23T05:18:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-532299
 claimed-at: 2026-12-23T04:50:57Z
@@ -38,7 +38,7 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Round 3 leftovers. Changed: LogbookPage asks one rule (noRestore) whether a row has Restore, it was written twice; in web_logbook_test.go a variable that hid the helper copyFiled and a UTC().Local() that did nothing are gone; four comments rewrapped. Left on purpose: FileAway loads an asked ticket again after the sweep, because that second read is what tells why it stayed; the walk over filed and rejected tickets in Filed, Search and cards looks alike but each reads another depth and orders differently; handleFileAway, roadmapWrite and writes share the push-then-answer lines, as they did before this ticket; oncancel beside the reopening onclose in the dialog, so the first Esc does not close and reopen it. No dead code found."
-hunt-verdict: "fail: bughunt done at bff95599, 6 change findings (1 blocker: a repository under a folder named archive shows every filed ticket as archived with the wrong day, web_logbook.go:46), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 4bce9b91, 1 change (edge, not a blocker: the File away dialog stays busy until the git push ends, a hung remote holds it until reload; note for the person), 2 pre-existing (old .jaira/sync folders not reported filed away: note for the person; show --notes-last: filed as MCDCNK)"
 test-verdict: "pass: at bff95599 go vet and full go test -race -count=1 RC=0, npm test RC=0, dist rebuilt with no diff, e2e 156/156 Chromium and Firefox; DoD 1-6 and 8-12 checked in tree and tests, 7 (seen by a person) left open; scratch board: file, list, restore work, 400/404/409 and unwritable logbook leave the ticket in place, two web writers file 20 tickets once, web plus CLI leaves one copy each (noisy kept lines, edge note); third-party notices check not run (no Go on host, no dependency files changed)"
 ---
 
