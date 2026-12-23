@@ -25,7 +25,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T00:36:06Z
+updated-at: 2026-12-23T00:36:11Z
 updated-by: Kinan
 ---
 
@@ -42,6 +42,7 @@ updated-by: Kinan
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
+- [ ] Answering saves the answer as a note, preselects in-progress and lets the person change the lane; a board without in-progress asks for one (decision Kinan 2026-12-23)
 
 ## Options
 
