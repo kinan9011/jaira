@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:13:42Z
+updated-at: 2026-12-23T09:19:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-2920121
 claimed-at: 2026-12-23T09:00:40Z
@@ -142,3 +142,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 09:01 · Kinan** — critique round 4: nothing left. Read only the testing blocker, the three bughunt findings, the commit that answers them (eb017aa7) and what the two merges resolved by hand (7f268caa, 6f3e55da). Chip removal: own run over 513972 removals on made-up filters, 0 changed another condition; 4 added values per filter over 500000 filters, 0 lost or missing. Popover: the teardown in Popover.svelte is the right place, all three owners (Filters, Agents, Warnings) reset one flag there. Merges: File away replaces the old to-file popover, no dead rest of it left. npm test 367 pass; e2e not rerun here. Let stand: FiltersMenu.svelte strips quotes with the same replace+trim as bare() in filterterm.ts, one line, works.
 - **2026-12-23 09:13 · Kinan** — optimize round 4: small cleanup only, no behaviour change. npm test 367/367, go test ./... exit 0, e2e Chromium 34/34 of the tests on filters, chips, popovers, page states and logbook. The full e2e was NOT run: the shared lock was taken by other tickets; the testing lane has to run it on this head.
 - **2026-12-23 09:13 · Kinan** — dispatcher: the teamlead asked for the final e2e on Chromium and on Firefox. Neither full run exists for head e8f81690; both are owed by the testing lane, on the head that goes on to review.
+- **2026-12-23 09:19 · Kinan** — hunt report: 0 findings, nothing filed | read as a diff since f2533595: App.svelte, FiltersMenu, BoardPage, filterterm.ts and its test, Popover, Board.svelte, Header, web_board.go, move.e2e.ts, the design spec; followed into file-away and web_logbook.go as callees. The new files are generated bundles, checked by rebuild: identical to the committed dist. Ran: 400000 random filters through conditions/addValue (0 mismatches, the same fuzz finds 9 in f2533595), filterterm tests 53/53, 32 selected Chromium e2e tests, go test ./internal/cli ./core/filter ./core/lane ./core/web, all green | not checked: Firefox and the rest of the e2e suite; the e2e binary was found prebuilt, it carries HEAD's UI bundle and HEAD's last commit changes no Go. The hunter saw the ticket's definition of done before the hunt, through an unfiltered jaira show
