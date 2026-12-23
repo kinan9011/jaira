@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:57:09Z
+updated-at: 2026-12-23T08:57:11.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2558658
 claimed-at: 2026-12-23T08:45:25Z
@@ -36,10 +36,10 @@ outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decis
 outcome-why: "A person could not decide on a waiting ticket without scrolling; testing found that a disabled control dropped the focus to the page, so a key pressed during a write or after a refusal could accept, close or step the ticket behind the dialog."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. The key fault is covered by four e2e tests (each dialog and the answer box, held and refused) and one unit test. Checked: npm test 337, go test ./..., e2e 183/183 Chromium and Firefox. Four categories for this change: concurrency (keys during a held write) and error paths (refused write) tested; unusual input and permissions unchanged by it. Open: DoD 9, seen by a person."
 review-summary: "Full review of 2ed105e1. The ticket panel of the web board is rebuilt. Under the title stands a box: a ticket in sign-off shows the review verdict with Accept and Give back, a ticket with an open question shows the question, an answer field and a lane choice. Long text scrolls inside the box, so the buttons stay in view. Below it are four tabs (Overview, Review, Notes, Links) that all stay loaded, so typed text survives a change; a fixed foot holds Move and a ... menu. Give back, Reject and Delete are dialogs. An answer is one server write: note, new lane and emptied question together, and only the question that was shown is emptied. Every decision names the lane the person saw, and the server refuses it with nothing written when the ticket has moved. No page key acts behind an open dialog."
-round: 5
-back-from: testing
+round: 6
+back-from: review
 back-by: lane
-back-count: 2
+back-count: 1
 review-gaps: |-
   note: edge: fix-now: core/web/ui/src/app/App.svelte:105 looks up "is this a parking lane" in the lanes of the board on screen, not of the ticket's own board; a ticket of another board parked in a lane only that board has (seen in the browser: lane "On hold") shows its badge but not the "blocked <reason>" line under the title. Use panel.ticket.panel.lanes, as panelLane just above it does, and add an e2e case
   note: edge: the lane picked for an answer or in Give back goes back to in-progress when the dialog is closed or another ticket is opened, while the typed text stays; keep the lane with the text. The lane is visible before the press
