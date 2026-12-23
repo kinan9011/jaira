@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:09:20Z
+updated-at: 2026-12-23T14:09:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -97,3 +97,4 @@ claimed-at: 2026-12-23T14:06:06Z
 - An epic's long title is cut too, but Edit shows it whole. The short name is nowhere else, so only that one changes.
 - App.svelte and BoardPage.svelte need no line in the first round. Board.svelte is left alone as well: ZQGNKV changes the import line next to the one compact cards would need.
 - Aliases: 6NACPE and ZQGNKV both still use them (checked 2026-12-23), so item 6 stays for the second round.
+- **2026-12-23 14:09 · Kinan** — pre-process: input classes. Empty: no lanes, no notes in the build, no epic name beside the title. Large: about 45 releases on one page, a 200-letter lane or epic name, a hand-written model name (dropdown). Special characters: Cyrillic in the languages; notes, lane and epic texts stay text, never markup. Two at once: another session moves a ticket into the lane being switched off (server refuses), quick double picks (the newest answer speaks for its row, tests exist), a repo switch while a write is out (tests exist). Halfway failure: a lost answer keeps what was typed (tests exist). Permissions: browser notifications blocked, unsupported or dismissed; storage switched off, where compact cards only last for the visit. CRLF, Windows and paths: not touched. Blocker rule: default.
