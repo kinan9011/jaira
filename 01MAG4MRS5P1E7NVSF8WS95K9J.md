@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:24:54Z
+updated-at: 2026-12-23T03:24:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -78,7 +78,7 @@ claimed-at: 2026-12-23T02:48:35Z
 - [x] e2e, offline: an own server with a fixed port and an unsent count routed into its board answer; kill it: notice with the count on Board and on Epics; let the automatic wait grow to 8 s, start it again on the same port, press Retry now: notice gone within 3 s and a ticket made meanwhile is on the board; the text "pushed" appears only in "to be pushed".
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md: rewrite the Header bullet (popovers, chips, count, badges, agents, picked bar), add the page states and the Retry rule (reconnects and reads again, sends nothing), key rows M/u/t, Esc, x. docs/COMMANDS.md line 57 names the "New epic" button in the header: now "Create epic". core/release/notes/S95K9J.md: one line per change, as an instruction (Filters button applies at once; chips and Clear all; agents button replaces the strip; picked bar; Retry now and Try again; search is in the sidebar; New epic is Create epic).
 - [x] Look at it in a real browser with a throwaway HOME: every state and popover, light and dark, at 1440, 900 and 390px, beside the design; reduced motion and keyboard only once. Fix what differs without reason.
-- [ ] Finish: npm test, npm run build (dist), then build the binary, npm run e2e in Chromium and the new tests in Firefox, go test ./... in docker, tick each definition-of-done item with its proof (not the "seen by a person" one), commit, push feat/s95k9j.
+- [~] Finish: npm test, npm run build (dist), then build the binary, npm run e2e in Chromium and the new tests in Firefox, go test ./... in docker, tick each definition-of-done item with its proof (not the "seen by a person" one), commit, push feat/s95k9j.
 
 ## Progress
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
