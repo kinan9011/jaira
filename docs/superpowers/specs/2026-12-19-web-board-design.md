@@ -242,6 +242,8 @@ what was read).
     empties `question`, unless it reads differently by then.
   - **Give back** is the same move with the note alone; earlier lanes that
     neither park nor wait for a question are offered, `in-progress` preselected.
+  - A lane picked for Answer or Give back stays with the typed text, also over a
+    closed dialog or another ticket, until the text is sent.
 - **Epics view**: the old portal's two columns (epics with progress, tickets in
   none), filters unchanged.
 - **Roadmap view**: the TUI `L` milestones on the same grid

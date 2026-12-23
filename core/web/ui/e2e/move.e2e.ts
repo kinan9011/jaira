@@ -657,6 +657,43 @@ test('a board without in-progress asks for a lane, and offers its own lanes', as
   assert.equal(written(id, 'that one'), 1);
 });
 
+test('a ticket parked in a lane only its own board has still shows why', async (t) => {
+  boardTwo(t);
+  const lanes = join(repo, '.jaira', 'boards', 'two', 'lanes');
+  const parked = readFileSync(join(lanes, 'blocked.md'), 'utf8').replace('id: blocked', 'id: on-hold').replace('name: Blocked', 'name: On hold');
+  writeFileSync(join(lanes, 'on-hold.md'), parked);
+  const id = ticket('parked elsewhere');
+  jaira('set', id, 'board=two');
+  jaira('move', id, '--to', 'on-hold', '--reason', 'no key yet');
+  await address(id);
+  await panel().getByText('blocked no key yet').waitFor();
+});
+
+test('the lane picked for an answer or a Give back stays with the text', async () => {
+  const id = asking('picked lane');
+  const other = ticket('picked lane, other', 'signoff');
+  await openPanel(id);
+  await answerField().fill('later');
+  await laneChoice().selectOption('todo');
+  const giveBack = () => signoffBox().getByRole('button', { name: 'Give back' }).click();
+  const choice = () => asked('Give back').getByRole('combobox');
+  await openPanel(other);
+  await giveBack();
+  await choice().selectOption('todo');
+  await closeAsked('Give back');
+  await giveBack();
+  assert.equal(await choice().inputValue(), 'todo');
+  await closeAsked('Give back');
+  await openPanel(id);
+  assert.equal(await laneChoice().inputValue(), 'todo');
+  await answerButton().click();
+  await onDisk(id, 'todo');
+  // An answer that landed leaves no choice behind for the next question.
+  jaira('set', id, 'question=and now?');
+  await questionBox().getByText('and now?').waitFor();
+  assert.equal(await laneChoice().inputValue(), 'in-progress');
+});
+
 test('Give back keeps its text on Escape, shows a refusal in the dialog and moves with the note', async () => {
   const id = ticket('given back', 'signoff');
   await openPanel(id);

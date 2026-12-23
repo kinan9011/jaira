@@ -6,7 +6,7 @@
   import { accept, ANSWER, sendAnswer } from '../model/actions.svelte';
   import { answerLanes, startLane } from '../model/panel';
   import { asks, signsOff } from '../model/places';
-  import { busyOf, draftOf, drafts, refusalOf } from '../model/store.svelte';
+  import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf } from '../model/store.svelte';
   import { autogrow } from './autogrow';
 
   let { repo, ticket, ongiveback }: { repo: string; ticket: FullTicket; ongiveback: () => void } = $props();
@@ -15,8 +15,9 @@
   const signoff = $derived(signsOff(ticket));
   const question = $derived(asks(ticket));
   const lanes = $derived(answerLanes(p.lanes));
-  let chosen = $state<string | null>(null);
-  const to = $derived(chosen ?? startLane(lanes));
+  // A pick the ticket's board no longer offers is dropped.
+  const picked = $derived(pickedLane(repo, ticket.id, 'answer'));
+  const to = $derived(lanes.some((l) => l.id === picked) ? picked! : startLane(lanes));
   const draft = $derived(draftOf(repo, ticket.id, ANSWER));
   const text = $derived(draft?.text ?? '');
   const sending = $derived(draft?.status === 'saving');
@@ -56,7 +57,7 @@
         use:autogrow={text} oninput={(e) => type(e.currentTarget.value)} {onkeydown}></textarea>
       <div class="row">
         <label class="to">Move to
-          <select class="field" value={to} disabled={sending} onchange={(e) => (chosen = e.currentTarget.value)}>
+          <select class="field" value={to} disabled={sending} onchange={(e) => pickLane(repo, ticket.id, 'answer', e.currentTarget.value)}>
             {#if !to}<option value="">choose a lane</option>{/if}
             {#each lanes as l}<option value={l.id}>{l.name}{l.id === ticket.status ? ' (stays)' : ''}</option>{/each}
           </select>

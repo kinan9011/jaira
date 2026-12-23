@@ -6,7 +6,7 @@
   import { giveBack, reject, remove } from '../model/actions.svelte';
   import { keyOf } from '../model/drafts';
   import { giveBackLanes, startLane } from '../model/panel';
-  import { busyOf, draftOf, drafts, refusalOf } from '../model/store.svelte';
+  import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf } from '../model/store.svelte';
   import { autogrow } from './autogrow';
 
   let { repo, ticket, kind, from, onclose, ongone }: {
@@ -33,8 +33,9 @@
 
   const id = $derived(ticket.id);
   const lanes = $derived(giveBackLanes(ticket.panel.lanes, from));
-  let chosen = $state<string | null>(null);
-  const to = $derived(chosen ?? startLane(lanes));
+  // A pick the ticket has since moved past is not offered any more.
+  const picked = $derived(pickedLane(repo, id, 'give-back'));
+  const to = $derived(lanes.some((l) => l.id === picked) ? picked! : startLane(lanes));
   const slot = $derived({ kind: 'new' as const, name: kind });
   const draft = $derived(draftOf(repo, id, keyOf(slot))); // none for delete
   const text = $derived(draft?.text ?? '');
@@ -80,7 +81,7 @@
   <h2>{TITLES[kind]} {ticket.handle}</h2>
   {#if kind === 'give-back'}
     <label>Move to
-      <select class="field" value={to} disabled={busy} onchange={(e) => (chosen = e.currentTarget.value)}>
+      <select class="field" value={to} disabled={busy} onchange={(e) => pickLane(repo, id, 'give-back', e.currentTarget.value)}>
         {#if !to}<option value="">choose a lane</option>{/if}
         {#each lanes as l}<option value={l.id}>{l.name}</option>{/each}
       </select>

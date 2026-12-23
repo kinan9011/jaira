@@ -90,6 +90,13 @@ export const busyOf = (repo: string, id: string, name: string) => !!under[`${at(
 export const refusalOf = (repo: string, id: string, name: string) => refusals[`${at(repo, id)}/${name}`] ?? '';
 export const noticeOf = (repo: string, id: string) => [moved[at(repo, id)], notices[at(repo, id)]].filter(Boolean).join(' ');
 
+// The lane picked for an answer or a Give back stays with the typed text: a
+// closed dialog or another ticket loses neither.
+const lanes = $state<Record<string, string>>({});
+export const pickedLane = (repo: string, id: string, name: string) => lanes[`${at(repo, id)}/${name}`];
+export const pickLane = (repo: string, id: string, name: string, lane: string) => (lanes[`${at(repo, id)}/${name}`] = lane);
+export const forgetLane = (repo: string, id: string, name: string) => delete lanes[`${at(repo, id)}/${name}`];
+
 export const unqueuedOf = (repo: string, id: string) => queuedOf(queued, repo, id);
 export const dismissUnqueued = (repo: string, id: string, milestone: string) => noteQueue(queued, repo, id, milestone);
 

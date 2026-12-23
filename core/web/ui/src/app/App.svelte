@@ -102,7 +102,6 @@
     const l = place === 'logbook' ? undefined : t.panel.lanes.find((l) => l.id === t.status);
     return { name: badgeLane({ lane: l?.name ?? t.status, place }), tint: l ? TINTS[l.kind] : '' as const };
   });
-  const parking = $derived(lanes.find((l) => l.id === panel.ticket?.status)?.kind === 'parking');
   // What the board shows besides the filter's answer: needs-me.
   const show = $derived({ needsMe: route.me });
   // j and k step over what the board shows, the open ticket included.
@@ -321,7 +320,6 @@
         loading={!panelError && (panel.loading || panel.id === '')}
         notFound={panel.notFound}
         error={panelError}
-        {parking}
         repo={live.repo}
         data={live.data}
         onclose={() => go({ ticket: '', wide: false })}

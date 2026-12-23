@@ -5,7 +5,7 @@ import type { FullTicket } from '@/entities/ticket';
 import { send, server } from '../api/write';
 import { keyOf, norm } from './drafts';
 import { answerNote } from './panel';
-import { act, drafts, unqueuedOf } from './store.svelte';
+import { act, drafts, forgetLane, unqueuedOf } from './store.svelte';
 
 export const ANSWER = keyOf({ kind: 'new', name: 'answer' });
 const GIVE_BACK = keyOf({ kind: 'new', name: 'give-back' });
@@ -21,11 +21,18 @@ export const closing = (repo: string, id: string, name: string, path: string, bo
 export const accept = (repo: string, t: FullTicket) =>
   closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status });
 
+// Once the text landed, its lane choice is spent.
+const spent = async (repo: string, id: string, name: string, sent: Promise<boolean>) => {
+  const ok = await sent;
+  if (ok) forgetLane(repo, id, name);
+  return ok;
+};
+
 // The answer is one write: the move carries the note and empties the question it
 // answers. A lane the ticket stays in moves nothing, so there the note is posted
 // by itself, and not twice when an answer was lost on its way back.
 export function sendAnswer(repo: string, id: string, to: string, from: string, question: string) {
-  return drafts.submit(repo, id, ANSWER, async (text) => {
+  return spent(repo, id, 'answer', drafts.submit(repo, id, ANSWER, async (text) => {
     drafts.requireSaved(repo, id, ANSWER);
     const note = answerNote(text, question);
     if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question });
@@ -33,14 +40,14 @@ export function sendAnswer(repo: string, id: string, to: string, from: string, q
     const last = cur.panel.notes.at(-1)?.text;
     if (cur.question !== question && last && norm(last).trim() === note) return cur;
     return send(repo, id, 'POST', '/notes', { text: note, from, answers: question });
-  });
+  }));
 }
 
 export const giveBack = (repo: string, id: string, to: string, from: string) =>
-  drafts.submit(repo, id, GIVE_BACK, (note) => {
+  spent(repo, id, 'give-back', drafts.submit(repo, id, GIVE_BACK, (note) => {
     drafts.requireSaved(repo, id, GIVE_BACK);
     return send(repo, id, 'POST', '/move', { to, from, note });
-  });
+  }));
 
 export const reject = (repo: string, id: string, from: string) =>
   drafts.submit(repo, id, REJECT, (why) => {

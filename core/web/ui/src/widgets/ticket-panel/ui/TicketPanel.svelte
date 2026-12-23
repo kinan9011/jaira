@@ -13,7 +13,7 @@
   import Overview from './Overview.svelte';
   import Review from './Review.svelte';
 
-  let { ticket, id, loading, notFound, error, parking = false, repo, data, sessions, staleAfterMs, onopen, onstep, onclose, mkey }: {
+  let { ticket, id, loading, notFound, error, repo, data, sessions, staleAfterMs, onopen, onstep, onclose, mkey }: {
     repo: string;
     // The board on screen: its tags and milestones are the pickers' rows.
     data: BoardData | null;
@@ -25,8 +25,6 @@
     loading: boolean;
     notFound: boolean;
     error: string;
-    // The ticket's lane parks work: its reason for waiting is current.
-    parking?: boolean;
     // Open another ticket in the panel (a blocker, a link).
     onopen: (id: string) => void;
     // j and k: the next or previous ticket of this one's lane.
@@ -90,6 +88,9 @@
       : {},
   );
 
+  // The ticket's lane parks work: its reason for waiting is current. Looked up
+  // in its own board's lanes, which the board on screen may not have.
+  const parking = $derived(p?.lanes.find((l) => l.id === ticket?.status)?.kind === 'parking');
   const stop = $derived(parking ? (ticket?.blocked_reason.trim() ?? '') : '');
   let now = $state(Date.now());
   $effect(() => {
