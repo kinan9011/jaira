@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:48:28Z
+updated-at: 2026-12-23T01:48:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -64,7 +64,7 @@ review-gaps: "Removed: Sidebar's once-used 'waiting' value (folded into the loop
 - [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
 - [x] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
   proof: core/web/ui/src/app/styles.css @font-face, core/web/ui/src/app/fonts/*.woff2; e2e 'a picture in markdown is a link...; the font is our own'
-- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: e2e 151/151 incl. all 144 earlier tests; only the dialog radius (12px) and the Board button selector changed; boards, dot, Install app kept in the rail
 - [x] Edge, ticket text: a remote image in markdown (note, body, epic text) is shown as a link and never fetched; one e2e test with a note holding ![x](https://example.invalid/x.png)
   proof: core/web/ui/src/shared/lib/markdown.ts renderer.image; e2e 'a picture in markdown is a link, never fetched' (red on the old build)
