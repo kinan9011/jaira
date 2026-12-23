@@ -77,7 +77,8 @@ a ticket to open it in the panel on the right.
 The "Filters" menu narrows both columns: a search over title, goal and id, a
 lane, a tag, a person (who created it, is assigned it or changed it last), where
 it lies (board, logbook, archive, rejected), the key of an epic, and a date
-range on created, last changed or filed away. Lane, tag, person, where and key
+range on created, last changed or filed away. A filed ticket (logbook,
+archive) opens but cannot be dragged. Lane, tag, person, where and key
 take several values, any of which may match; click a value in the menu to turn
 it into 'not' that value, so "not done" shows every lane but done. What is set
 shows beside the closed menu, each with an x. The filters stay in the address,

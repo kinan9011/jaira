@@ -1310,6 +1310,10 @@ test('n and the header open Create epic, and nothing typed is lost', async (t) =
   await goalBox().fill('again');
   await send().click();
   await create().getByRole('alert').filter({ hasText: 'The short name pay-later is taken' }).waitFor();
+  // The button was disabled meanwhile: no page key works under the dialog.
+  await page.keyboard.press('Shift+L');
+  assert.equal(new URL(page.url()).pathname.includes('roadmap'), false);
+  assert.equal(await page.locator('.ms-frame, #set-days').count(), 0);
   assert.equal(await nameBox().inputValue(), 'pay later');
   assert.equal(await goalBox().inputValue(), 'again');
 
@@ -1341,11 +1345,13 @@ test('n and the header open Create epic, and nothing typed is lost', async (t) =
   });
   await send().click();
   await until(() => create().getByRole('button', { name: 'Cancel' }).isDisabled(), 'Cancel is live during a create');
+  await page.keyboard.press('Shift+S');
   await nameBox().press('Enter');
   await page.keyboard.press('Escape');
   await page.keyboard.press('Escape');
   await page.waitForTimeout(300);
   assert.equal(await create().count(), 1);
+  assert.equal(await page.locator('#set-days').count(), 0);
   assert.equal(posts, 1);
   release();
   await sheet('oplata').waitFor(); // from the roadmap to the Epics view
@@ -1413,6 +1419,13 @@ test('the Filters menu narrows the Epics page, and its chips take each filter aw
   await menu.getByLabel('Add a where').selectOption({ value: 'board' }); // the placeholder is labelled board too
   await menu.getByLabel('Add a key').selectOption('AB-7');
   await menu.getByLabel('From').fill('2020-01-01');
+  // The menu opens under its button, left edges aligned.
+  const [at, under] = [await page.getByRole('button', { name: /^Filters/ }).boundingBox(), await menu.boundingBox()];
+  assert.ok(Math.abs(at!.x - under!.x) <= 2, `menu at ${under!.x}, button at ${at!.x}`);
+  // A button in the menu that removes itself leaves the focus in the menu.
+  await menu.getByRole('button', { name: 'Remove todo' }).press('Enter');
+  await until(() => menu.evaluate((d) => d.contains(document.activeElement)), 'the focus left the menu');
+  await menu.getByLabel('Add a lane').selectOption('todo');
   await page.keyboard.press('Escape');
   await menu.waitFor({ state: 'detached' });
   const q = new URL(page.url()).search;
@@ -1421,9 +1434,18 @@ test('the Filters menu narrows the Epics page, and its chips take each filter aw
     await page.getByRole('button', { name: `Remove ${chip}` }).waitFor();
   }
   await epicRow('filtered', 'filter me').waitFor({ state: 'detached' }); // the not switch
-  await page.getByRole('button', { name: 'Remove not tag: filtertag' }).click();
+  // A chip removed by keyboard gives the focus to the one that moved up.
+  const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim());
+  const chips = page.locator('.filters-row .chip button');
+  const labels = await chips.evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')));
+  const i = labels.indexOf('Remove not tag: filtertag');
+  await page.getByRole('button', { name: 'Remove not tag: filtertag' }).press('Enter');
   await epicRow('filtered', 'filter me').waitFor();
-  await page.getByRole('button', { name: 'Clear all' }).click();
+  await until(async () => (await focused()) === labels[i + 1], 'the next chip has no focus');
+  await chips.last().press('Enter');
+  await until(async () => (await focused()) === 'Clear all', 'Clear all has no focus');
+  await page.getByRole('button', { name: 'Clear all' }).press('Enter');
+  await until(async () => /^Filters/.test((await focused()) ?? ''), 'Filters has no focus');
   assert.equal(new URL(page.url()).search, '');
 });
 

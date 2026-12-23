@@ -20,7 +20,8 @@
 
   const derived = $derived(shortName(name));
   const asks = $derived(!derived && name.trim() !== '');
-  const short = $derived(derived || typed.trim());
+  // A typed name is repaired the same way; one that cannot be goes as typed, and the server says why not.
+  const short = $derived(derived || shortName(typed) || typed.trim());
   const ready = $derived(name.trim() !== '' && goal.trim() !== '' && short !== '');
 
   async function submit(e: SubmitEvent) {
@@ -28,38 +29,44 @@
     if (busy || !ready) return;
     busy = true;
     error = '';
-    // As the server files what was typed (core/tag Normalize).
-    const filed = short.toLowerCase().replace(/[\s_-]+/g, '-').replace(/^-|-$/g, '');
+    const sent = short;
     try {
-      await createEpic(into, short, name.trim(), goal.trim());
-      oncreated(into, filed);
+      await createEpic(into, sent, name.trim(), goal.trim());
+      oncreated(into, sent);
     } catch (err) {
       const e = err as Error;
       if (!(e instanceof HttpError)) error = `jaira web did not answer (${e.message}). Try again.`;
-      else if (e.status === 409) error = `The short name ${filed} is taken. Choose another name.`;
+      else if (e.status === 409) error = `The short name ${sent} is taken. Choose another name.`;
       else error = e.message;
     } finally {
       busy = false;
     }
   }
 
-  let dlg: HTMLDialogElement;
+  let dlg = $state<HTMLDialogElement>();
   function open(el: HTMLDialogElement) {
     dlg = el;
     el.showModal();
   }
   // While the write runs the dialog stays: Chrome closes on a second Esc
   // whatever oncancel says, so it is opened again.
-  const closed = () => (busy ? dlg.showModal() : onclose());
+  const closed = () => (busy ? dlg!.showModal() : onclose());
   const focus = (node: HTMLInputElement) => node.focus();
+  // A button that is disabled drops the focus to the page, where the page keys
+  // would work again: the dialog takes it back.
+  $effect(() => {
+    void busy;
+    const a = document.activeElement as HTMLButtonElement | null;
+    if (dlg && (a?.disabled || !dlg.contains(a))) dlg.focus();
+  });
 </script>
 
-<dialog class="modal" use:open onclose={closed} oncancel={(e) => busy && e.preventDefault()} aria-label="Create epic">
+<dialog class="modal" tabindex="-1" use:open onclose={closed} oncancel={(e) => busy && e.preventDefault()} aria-label="Create epic">
   <form onsubmit={submit}>
     <h2>Create epic</h2>
     <label>Name <input class="field" bind:value={name} autocomplete="off" aria-describedby="epic-short" use:focus /></label>
     <div id="epic-short">
-      {#if derived}<p class="hint">Short name: <code>{derived}</code></p>{/if}
+      {#if short}<p class="hint">Short name: <code>{short}</code></p>{/if}
     </div>
     {#if asks}
       <label>Short name <input class="field" bind:value={typed} autocomplete="off" placeholder="pay-later" aria-describedby="epic-short-why" /></label>
@@ -70,7 +77,7 @@
     </label>
     {#if error}<p class="error" role="alert">{error}</p>{/if}
     <div class="actions">
-      <button class="btn ghost" type="button" disabled={busy} onclick={() => dlg.close()}>Cancel</button>
+      <button class="btn ghost" type="button" disabled={busy} onclick={() => dlg!.close()}>Cancel</button>
       <button class="btn primary" type="submit" disabled={busy || !ready}>Create epic</button>
     </div>
   </form>
