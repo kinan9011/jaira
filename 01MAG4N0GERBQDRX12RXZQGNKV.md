@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T15:01:35Z
+updated-at: 2026-12-23T15:01:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1365948
 claimed-at: 2026-12-23T14:42:25Z
@@ -141,3 +141,4 @@ critique: one thing to change. docs/superpowers/specs/2026-12-19-web-board-desig
 The check the teamlead asked for passes: each panel action has exactly one place and none is lost. Move, Restore, File away, Archive, Raise follow-up = Foot.svelte; Accept = accept() in actions.svelte.ts, called by the Decide button and the key a; Answer = Decide.svelte; Give back, Reject, Delete = Ask.svelte. All four changes the old Actions.svelte carried (Accept toast, lane name, File away and Archive with Restore) are in the new places. The picker's 'here' and the 'already in' text went to MoveHost.svelte, nothing of them is left in BoardPage. No conflict marker, no use of a deleted part, no e2e test name lost from either side.
 Let stand, for optimize to weigh: accept() says its toast in actions.svelte.ts, while Answer and Give back say theirs in Decide.svelte and Ask.svelte. Saying it inside sendAnswer and giveBack would put all three in one file. It works as it is, so it is no finding here.
 - **2026-12-23 14:55 · Kinan** — critique round 4, on 24d248e0: read only the round 3 finding and the commit that answered it (spec text), checked against Decide.svelte, Ask.svelte and actions.svelte.ts; no code run. Answered: the moves bullet names Accept, Answer (when the lane changes) and Give back, and says that an answer that stays in its lane and a Reject say nothing. That is what the code does. No new finding. Still for optimize to weigh, from round 3: three toasts said in two layers (accept() in the model, Answer and Give back in the ui).
+- **2026-12-23 15:01 · Kinan** — optimize round 2, on 24d248e0: one cleanup, no behaviour changed. sendAnswer and giveBack take the ticket instead of its id and say the toast themselves. Checked: npm test 397, build, go build, 48 targeted e2e on Chromium (answer, Give back, Accept, Reject, toasts, Restore). Not run: full e2e, Firefox, go test; the testing lane does that once on the final head.
