@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:47:21Z
+updated-at: 2026-12-23T11:47:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2396748
 claimed-at: 2026-12-23T11:23:40Z
@@ -171,3 +171,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 11:29 · Kinan** — dispatcher, for testing: the hunt-verdict now on the ticket covers d7200ba1 only, before the XE0N4S merge. Hunt the merged head and overwrite it.
 - **2026-12-23 11:45 · Kinan** — in-progress round 7 done at 2cf5c777. Break the auto-merge hid: XE0N4S's lane snap kept the first lane in place, so at 390px 'No ticket matches' sat off screen (x=-344); Board.svelte now scrolls to 0 when a page state appears, new e2e 'at phone width the no-match message is on screen'. e2e trap: freshRepo leaves a repository 'two' that opens first, go through home(). Ran: npm test 374, go vet, gofmt and go test ./... exit 0, targeted Chromium e2e 52/52. 'a read that fails beside a board' failed once (notice gone before the Retry now click), passes alone and in the rerun; a timing race in that test. NOT run on this head: full e2e in either browser (testing owes both; 6NACPE is taken in first).
 - **2026-12-23 11:46 · Kinan** — critique round 7: nothing left. Read only the merge 2cf5c777 (git show --remerge-diff, sources, e2e and spec; dist not read) and compared it with both parents. One rule for an agent at work: atWork() in session.ts, used by workOf and sessionLines, no second copy. No change of XE0N4S is lost: outside the six files that carry both sides, its sources are identical to 8af13605. The page state sits inside .lanes and is a snap target of its own; Flow.svelte finds lanes by data-lane, so the extra first child does not shift the map. The scroll effect hangs on empty/none only, so a board re-read does not pull the board back to the left. Let stand: Board and AgentsMenu each keep a 30 s clock, so a card and the count can differ for up to 30 s when a session goes quiet; both clocks were there before the merge. For testing: 'a read that fails beside a board' failed once (note 11:45), watch it in the full runs. No test run here.
+- **2026-12-23 11:47 · Kinan** — optimize round 7: nothing to clean, no edit, no commit; head stays 2cf5c777. npm test 374/374. Not run here: go test, npm run build, e2e in either browser; testing owes both full e2e suites and a hunt on the merged head.
