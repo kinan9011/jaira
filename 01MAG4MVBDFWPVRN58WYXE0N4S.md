@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T10:23:04Z
+updated-at: 2026-12-23T10:25:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1067782
 claimed-at: 2026-12-23T10:23:04Z
@@ -157,3 +157,4 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 09:44 · Kinan** — in-progress round 3: origin/feat/web-board merged (6F39PB, S95K9J and 6NACPE not in it yet). Card state takes the lane only; the agent line class is doing-line. npm test 333/333, tsc only the 4 old errors. Full e2e and go test running, merge commit follows.
 - **2026-12-23 10:09 · Kinan** — critique: round 3, read only the repair in merge cad093cd (its --remerge-diff, dist not read) against the two testing findings: both answered at the cause, nothing left to say. ticketState and stateBadge take the lane alone; waitsForPerson stays for h and the count (dispatcher decision 09:28; VEA1MT owns the leftover question field). The agent line is doing-line, the name board.css uses, and no global rule hits either name. The spec conflict kept both sides. npm test 333 of 333. Not findings: (1) for optimize: the comment above ticketState in core/web/ui/src/entities/board/model/columns.ts has one overlong line, rewrap it. (2) for the reader at signoff: item 13 of the definition of done still says "person's lane or open question"; the 09:28 decision narrowed that to the lane, so the text and the code differ on purpose.
 - **2026-12-23 10:22 · Kinan** — optimize round 3: npm test 333 of 333, go test ./core/web/... and the Web tests of internal/cli pass, 16 board, ring, tick, drop and File away e2e tests pass in Chromium. The full e2e run was NOT done here: the shared lock was held by another ticket. Testing has to run it in both browsers; Firefox has not run since the round 3 repair.
+- **2026-12-23 10:25 · Kinan** — bughunt: pre-existing: core/web/ui/src/entities/board/model/columns.ts:30 - class: a question that was already answered still counts as waiting for a person, in every non-human lane (the count beside Board, columns.ts:48, and the h view, columns.ts:53), because no move clears the question field; example: a ticket moved to human with --question "which?" and then on to done keeps the question, so Needs me counts it (1) and h shows it until it is filed away; blame: b4befd4a, 3fe636c8, c5c578f4 (before the ticket); ran: jaira move <id> --to human --question "which?" --force, then --to done --force (status done, question still set), and needsMe()/columns() on that ticket (count 1, shown 1)
