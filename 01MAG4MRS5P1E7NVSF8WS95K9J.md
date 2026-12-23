@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:48:10Z
+updated-at: 2026-12-23T11:52:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-2396748
 claimed-at: 2026-12-23T11:23:40Z
@@ -174,3 +174,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 11:47 · Kinan** — optimize round 7: nothing to clean, no edit, no commit; head stays 2cf5c777. npm test 374/374. Not run here: go test, npm run build, e2e in either browser; testing owes both full e2e suites and a hunt on the merged head.
 - **2026-12-23 11:47 · Kinan** — dispatcher: paused in testing at 2cf5c777 (critique and optimize clean, no agent running). Waiting for 6NACPE to land in feat/web-board, as the teamlead ordered: it conflicts with this branch in App.svelte, BoardPage.svelte, move.e2e.ts and the spec, so a full round now would be void. Next steps: when core/release/notes/6NACPE.md is in origin/feat/web-board, one in-progress merge round, critique (git show --remerge-diff), optimize, testing with hunt and full e2e in Chromium and Firefox, fresh review, signoff.
 - **2026-12-23 11:48 · Kinan** — dispatcher: order changed by the teamlead: this ticket lands BEFORE 6NACPE, nothing else is merged into feat/web-board before it. The pause note above is void. Testing now, in full, on 2cf5c777: full e2e in Chromium and Firefox, npm test, go test ./..., dist equal to a fresh build, bug hunt on that head (the hunt-verdict on the ticket is old). The test 'a read that fails beside a board on screen' failed once: if it fails again, find the cause; if it passes, record both results here.
+- **2026-12-23 11:52 · Kinan** — hunt report: 0 findings (0 change, 0 pre-existing) | read whole: none new; read as a diff since d7200ba1: the merge 2cf5c777 in entities/ticket (index, session, tests), pages/board, widgets/board/Board.svelte, shared/ui/Icon.svelte, move.e2e.ts, the web-board spec, with Flow.svelte and AgentsMenu.svelte as context; dist equals a fresh vite build, 374 unit tests and 25 matching Chromium e2e tests pass, the no-match state comes into sight from a board scrolled down at 1440, 800 and 390px | not checked: Firefox, the full e2e suite, the Go suite (no listed Go file changed since d7200ba1)
