@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:52:43Z
+updated-at: 2026-12-23T06:52:45Z
 updated-by: Kinan
 ---
 
@@ -60,3 +60,4 @@ updated-by: Kinan
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Cards: the design wins over the spec rule that web and terminal cards show the same facts. The dropped facts are shown in the ticket panel (6NACPE). Features the design leaves out stay, in the new look: nothing that works today is lost. Teamlead: a ticket in several milestones shows the first one and +n, since the design draws only one.
+- **2026-12-23 06:52 · Kinan** — decision (teamlead 2026-12-23): started before S95K9J is merged, because Kinan asked for parallel work. S95K9J owns header, chips and page states; when it lands in feat/web-board, take it in. JSB4P0 (File away on the last lane) is already in. From the review of 44VTZY: Board.svelte shades every second card almost like the lane's grey in light mode; the design has no alternating shade, so drop it.
