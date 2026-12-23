@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:17Z
+updated-at: 2026-12-23T03:45:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -60,7 +60,8 @@ claimed-at: 2026-12-23T02:48:35Z
   proof: src/shared/lib/filterterm.test.ts 'conditions: ...' cases
 - [x] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
   proof: e2e 'a tick filters at once...': word typed just before the tick kept, rowless tag:ghost kept
-- [ ] every popover closes on Esc (one step per press, before the picked cards and the filter) and on a press beside it that presses nothing under it, gives the focus back, and stays inside the window at 390px and in a 500px high window
+- [x] every popover closes on Esc (one step per press, before the picked cards and the filter) and on a press beside it that presses nothing under it, gives the focus back, and stays inside the window at 390px and in a 500px high window
+  proof: e2e 'popovers stay inside a narrow and a low window' (fit, Esc, focus back), 'picked cards show a bar' (Esc order), 'a tap beside a popup closes it and presses nothing under it'
 - [ ] Retry never leaves two event streams open, also when pressed twice or during the wait for the next automatic try; an event of a closed stream changes nothing; a page load that connects shows no offline notice
 - [ ] a board read that fails with no board on screen shows the error and Try again, not "Loading" for ever; the offline and could-not-read notice shows on every view, as the header error does today
 
