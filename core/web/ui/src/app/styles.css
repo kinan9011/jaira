@@ -41,7 +41,7 @@
 
 /* Old names, for the pages not redone yet. 815N4H removes this block. */
 :root {
-  --bg: var(--body); --sidebar: var(--surface); --panel: var(--surface); --card: var(--surface); --well: var(--body);
+  --bg: var(--body); --panel: var(--surface); --card: var(--surface); --well: var(--body);
   --muted: var(--text2); --track: var(--neutral);
   --waiting: var(--t-orange); --gap-edge: var(--t-orange); --flag-signoff: var(--t-orange);
   --error: var(--err-t); --gap-blocker: var(--err-t); --flag-answer: var(--err-t);

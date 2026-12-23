@@ -68,7 +68,7 @@
 
   const repoInfo = $derived(live.repos.find((r) => r.key === live.repo));
   const listState = $derived(repoListState(live));
-  const needs = $derived(needsMe(live.data, !!repoInfo?.error));
+  const needs = $derived(needsMe(repoInfo?.error ? null : live.data));
   const lanes = $derived(live.data?.lanes ?? []);
   const same = (x: { id: string; handle: string }) => isOpen(x, route.ticket, panel);
   const ticket = $derived.by(() => {
@@ -109,12 +109,10 @@
   // The notice belongs to the address that raised it: any step away ends it.
   const to = (next: Parameters<typeof go>[0]) => {
     shell.notice = '';
+    layout.drawer = false;
     go(next);
   };
-  const pick = (v: View) => {
-    to({ view: v, ticket: '' });
-    layout.drawer = false;
-  };
+  const pick = (v: View) => to({ view: v, ticket: '' });
 
   let dialog = $state<'' | 'people' | 'milestone' | 'tags' | 'search' | 'help'>('');
   // The key that opens a picker closes it: read from the table that opens it.
@@ -174,14 +172,8 @@
     {needs}
     version={release.info?.current}
     oninstall={install.prompt ? installApp : null}
-    onrepo={(key) => {
-      layout.drawer = false;
-      to({ repo: key, board: '', ticket: '' });
-    }}
-    onboard={(b) => {
-      layout.drawer = false;
-      to({ board: b, ticket: '', view: 'board' });
-    }}
+    onrepo={(key) => to({ repo: key, board: '', ticket: '' })}
+    onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
     onsearch={() => {
       layout.drawer = false;
       dialog = 'search';

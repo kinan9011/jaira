@@ -29,9 +29,9 @@ export interface Shown {
 const waitsForPerson = (lane: BoardLane, t: BoardTicket) => lane.kind === 'human' || !!t.question;
 
 // The count ignores the text filter and the logbook. Nothing while the board
-// loads (no data yet) and for a broken repository.
-export const needsMe = (d: Pick<BoardData, 'lanes' | 'tickets'> | null, broken = false): number =>
-  !d || broken ? 0 : d.lanes.reduce((n, lane) => n + (d.tickets?.[lane.id] ?? []).filter((t) => waitsForPerson(lane, t)).length, 0);
+// loads (no data yet); the caller passes null for a broken repository.
+export const needsMe = (d: Pick<BoardData, 'lanes' | 'tickets'> | null): number =>
+  !d ? 0 : d.lanes.reduce((n, lane) => n + (d.tickets?.[lane.id] ?? []).filter((t) => waitsForPerson(lane, t)).length, 0);
 
 // The lanes of the board as columns, in order. The logbook goes under the
 // terminal lane; a ticket whose lane the board lacks is never dropped: the

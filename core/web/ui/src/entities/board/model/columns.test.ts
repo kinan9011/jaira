@@ -98,5 +98,4 @@ test('needs-me counts what the h key would show', () => {
   const filed = { lanes, tickets: {}, logbook: [asks] };
   assert.equal(needsMe(filed), 0, 'filed tickets are history');
   assert.equal(needsMe(null), 0, 'still loading');
-  assert.equal(needsMe({ lanes, tickets: { signoff: [tk('A')] } }, true), 0, 'a broken repository');
 });

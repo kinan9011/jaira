@@ -2723,11 +2723,10 @@ test('the search button opens the search, and the count follows a ticket into si
   await home();
   const count = async () => Number(await boardButton().locator('.cnt').allInnerTexts().then((t) => t[0] ?? 0));
   const before = await count();
-  ticket('needs a person', 'signoff');
+  const id = ticket('needs a person', 'signoff');
   await until(async () => (await count()) === before + 1, `the count stayed ${before}`);
   assert.match((await boardButton().getAttribute('aria-label'))!, new RegExp(`^Board, ${before + 1} needs? a person$`));
-  await page.getByRole('textbox', { name: 'Filter tickets' }).or(page.getByRole('searchbox', { name: 'Filter tickets' })).fill('matches nothing');
-  await page.waitForTimeout(500);
+  await filtered('matches nothing', id);
   assert.equal(await count(), before + 1, 'the filter changed the count');
   await rail();
   assert.match((await boardButton().getAttribute('title'))!, /need/);
@@ -2745,7 +2744,7 @@ test('boards nest under the open repository and switch, wide and in the rail', a
   for (const narrowed of [false, true]) {
     if (narrowed) await rail();
     await two().click();
-    await until(() => page.url().includes('b=two') || page.url().includes('board=two') || page.url().includes('/two'), 'the board did not switch');
+    await until(() => page.url().includes('board=two'), 'the board did not switch');
     assert.equal(await two().getAttribute('aria-current'), 'true');
     await sidebar().getByRole('button', { name: 'default', exact: true }).click();
     await until(async () => (await two().getAttribute('aria-current')) === null, 'the default board did not come back');
@@ -2781,6 +2780,8 @@ test('a broken repository keeps its dot in the rail, and long names do not widen
   await dot.waitFor();
   const widths = () => sidebar().evaluate((a) => [a.getBoundingClientRect().width, a.querySelector('nav')!.scrollWidth - a.querySelector('nav')!.clientWidth]);
   assert.deepEqual(await widths(), [240, 0]);
+  await sidebar().getByRole('button', { name: new RegExp(`^${long}`) }).click();
+  await until(async () => (await boardButton().locator('.cnt').count()) === 0, 'a broken repository shows a count');
   await rail();
   await dot.waitFor();
   await until(async () => String(await widths()) === '56,0', 'the rail is not 56px wide');
