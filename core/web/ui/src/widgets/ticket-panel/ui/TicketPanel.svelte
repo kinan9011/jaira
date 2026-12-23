@@ -342,7 +342,7 @@
       </section>
     {/if}
 
-    <Actions {repo} address={id} {ticket} {onopen} {onclose} />
+    <Actions {repo} address={id} {ticket} acceptLane={data?.lanes.find((l) => l.id === p.accept_to)?.name ?? p.accept_to} {onopen} {onclose} />
 
     <section bind:this={links} id="links">
       <h3>Links</h3>

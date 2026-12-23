@@ -2,11 +2,11 @@
   import { flip } from 'svelte/animate';
   import { crossfade } from 'svelte/transition';
   import { cursor, type columns, type BoardData } from '@/entities/board';
-  import { laneColour } from '@/entities/lane';
+  import { laneColour, laneIcon } from '@/entities/lane';
   import { BoardCard, cardFlags, milestoneColours, tagColours } from '@/entities/ticket';
   import { beginDrag, canDrag, carriesMove, dragged, endDrag, lanesOf, move, moveTo, range, startMoveDrag, toggle } from '@/features/move-ticket';
   import { counted } from '@/features/file-away';
-  import Icon, { type IconName } from '@/shared/ui/Icon.svelte';
+  import Icon from '@/shared/ui/Icon.svelte';
 
   let { data, repo, cols, band, selected = '', onopen, onfile }: {
     data: BoardData;
@@ -21,7 +21,6 @@
   // File away stands on the last lane while it holds a ticket to file.
   const toFile = $derived(counted(data, false));
   const unsent = $derived(new Set(data.unsent ?? []));
-  const KIND: Record<string, IconName> = { work: 'work', human: 'user', terminal: 'check', parking: 'pause' };
 
   // A card that changes lane slides across, one that changes place in its lane
   // glides; with motion switched off in the system both are instant.
@@ -83,7 +82,7 @@
         <span class="vname">{c.title}</span>
       {:else}
         <header>
-          <span class="kind" title={c.lane.kind}><Icon name={KIND[c.lane.kind] ?? 'work'} size={15} /></span>
+          <span class="kind" title={c.lane.kind}><Icon name={laneIcon(c.lane.kind)} size={15} /></span>
           <h2>{c.title}</h2>
           <span class="n">{c.count}</span>
           {#if c.lane.unknown}<span class="ro" title="No lane file installed for this lane">read-only</span>{/if}

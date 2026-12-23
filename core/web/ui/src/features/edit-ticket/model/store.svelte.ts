@@ -5,6 +5,8 @@ import { putPanel } from '@/entities/ticket';
 import { send, server, type Answer } from '../api/write';
 import { createDrafts, message, type Draft } from './drafts';
 import { pushFailure, watchSends, type Recorded } from '@/shared/lib/push';
+import { restoredText } from './restore';
+import { say, type ToastAction } from '@/shared/lib/toast.svelte';
 import { moveNote, notePush, noteQueue, noteRecorded, queuedOf } from './notices';
 
 let rev = $state(0);
@@ -85,6 +87,25 @@ export async function act(repo: string, id: string, name: string, fn: () => Prom
 // write runs in line, maybe after another ticket is open.
 export const post = (repo: string, id: string, name: string, path: string, body?: unknown) =>
   act(repo, id, name, () => send(repo, id, 'POST', path, body));
+
+// The toast after tickets left the board, with the way back.
+export function offerRestore(repo: string, tickets: { id: string; handle: string }[], text: string, before: ToastAction[] = []) {
+  say(text, [...before, { label: 'Restore', run: () => void restore(repo, tickets) }]);
+}
+
+// One ticket after the other: the server restores one at a time.
+async function restore(repo: string, tickets: { id: string; handle: string }[]) {
+  const back: string[] = [];
+  const stayed: { handle: string; why: string }[] = [];
+  const warnings: string[] = [];
+  for (const t of tickets) {
+    if (await post(repo, t.id, 'restore', '/restore')) {
+      back.push(t.handle);
+      warnings.push(...[noticeOf(repo, t.id), ...unqueuedOf(repo, t.id).map(([, m]) => m)].filter(Boolean));
+    } else stayed.push({ handle: t.handle, why: refusalOf(repo, t.id, 'restore') || 'a restore of it is already running' });
+  }
+  say(restoredText(back, stayed, warnings), [], stayed.length + warnings.length > 0);
+}
 
 export const busyOf = (repo: string, id: string, name: string) => !!under[`${at(repo, id)}/${name}`];
 export const refusalOf = (repo: string, id: string, name: string) => refusals[`${at(repo, id)}/${name}`] ?? '';

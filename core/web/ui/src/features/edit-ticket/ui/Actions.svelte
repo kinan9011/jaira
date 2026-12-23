@@ -6,16 +6,19 @@
   import { createTicket, send } from '../api/write';
   import { keyOf } from '../model/drafts';
   import { takes } from '../model/places';
-  import { act, busyOf, draftOf, drafts, post, refusalOf, unqueuedOf } from '../model/store.svelte';
+  import { say } from '@/shared/lib/toast.svelte';
+  import { act, busyOf, draftOf, drafts, offerRestore, post, refusalOf, unqueuedOf } from '../model/store.svelte';
   import NewText from './NewText.svelte';
 
-  let { repo, address, ticket, onopen, onclose }: {
+  let { repo, address, ticket, acceptLane, onopen, onclose }: {
     repo: string;
     // The ticket the address names now, '' when the panel is closed: the id or
     // the handle. After an await only this says where the person is; `ticket`
     // is empty once a live update has taken it away.
     address: string;
     ticket: FullTicket;
+    // The name of the lane Accept moves to.
+    acceptLane: string;
     onopen: (id: string) => void;
     onclose: () => void;
   } = $props();
@@ -33,6 +36,17 @@
       drafts.requireSaved(repo, id);
       return send(repo, id, 'POST', path, body);
     });
+
+  // Said only once the write landed; repo, id and handle are those at the click.
+  async function accept() {
+    const said = `${ticket.handle} moved to ${acceptLane}`;
+    if (await close(repo, id, 'accept', '/move', { to: p.accept_to, from: ticket.status })) say(said);
+  }
+  async function leave(name: 'logbook' | 'archive') {
+    const [at, t] = [repo, { id, handle: ticket.handle }];
+    const where = name === 'logbook' ? 'is in the logbook' : 'is archived';
+    if (await close(at, t.id, name, `/${name}`)) offerRestore(at, [t], `${t.handle} ${where}`);
+  }
 
   const stillOn = (at: string, of: string) => repo === at && !!address && of.endsWith(address.toUpperCase());
 
@@ -96,16 +110,16 @@
   <h3>Actions</h3>
   <div class="row">
     {#if p.accept_to && takes(ticket, 'move')}
-      <button class="primary" disabled={busy('accept')} onclick={() => close(repo, id, 'accept', '/move', { to: p.accept_to, from: ticket.status })}>Accept</button>
+      <button class="primary" disabled={busy('accept')} onclick={accept}>Accept</button>
     {/if}
     {#if p.follow_up && takes(ticket, 'follow-up') && !open}
       <button onclick={raise}>Raise follow-up</button>
     {/if}
     {#if p.terminal && takes(ticket, 'archive')}
-      <button disabled={busy('logbook')} onclick={() => close(repo, id, 'logbook', '/logbook')}>File away</button>
+      <button disabled={busy('logbook')} onclick={() => leave('logbook')}>File away</button>
     {/if}
     {#if takes(ticket, 'archive')}
-      <button disabled={busy('archive')} onclick={() => close(repo, id, 'archive', '/archive')}>Archive</button>
+      <button disabled={busy('archive')} onclick={() => leave('archive')}>Archive</button>
     {/if}
     {#if takes(ticket, 'delete')}
       <button class="danger" aria-expanded={deleting} onclick={() => ((deleting = !deleting), (handle = ''))}>Delete…</button>

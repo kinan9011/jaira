@@ -10,6 +10,12 @@ export interface Hit {
   place: string;
 }
 
+export interface Command {
+  text: string;
+  key?: string;
+  run: () => void;
+}
+
 export interface Answer {
   results: Hit[];
   more: boolean;
@@ -55,4 +61,29 @@ export function dialogKey(e: Press, onHit: boolean): 'up' | 'down' | 'open' | 'k
   if (e.key === 'Enter') return onHit ? null : 'open';
   // Already open: the browser's own search must not take over.
   return (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' ? 'keep' : null;
+}
+
+// The n tickets written last, a ticket with no readable date after the rest.
+export function recent<T extends { updated_at?: unknown }>(tickets: T[], n: number): T[] {
+  const at = (t: T) => Date.parse(String(t.updated_at)) || 0;
+  return [...tickets].sort((a, b) => at(b) - at(a)).slice(0, n);
+}
+
+export function matching<T extends { text: string }>(commands: T[], q: string): T[] {
+  const word = q.trim().toLowerCase();
+  return commands.filter((c) => c.text.toLowerCase().includes(word));
+}
+
+// The selected row, by key and not by place, so rows that arrive do not slide
+// another one under the cursor. While the answer is out (pending) nothing is
+// selected that the person did not choose: Enter must not run an unseen row.
+export function selected(keys: string[], chosen: string | null, pending: boolean): string | null {
+  if (chosen !== null && keys.includes(chosen)) return chosen;
+  return pending ? null : (keys[0] ?? null);
+}
+
+export function stepped(keys: string[], current: string | null, dir: 1 | -1): string | null {
+  const i = current === null ? -1 : keys.indexOf(current);
+  if (i < 0) return keys[dir === 1 ? 0 : keys.length - 1] ?? null;
+  return keys[(i + dir + keys.length) % keys.length];
 }

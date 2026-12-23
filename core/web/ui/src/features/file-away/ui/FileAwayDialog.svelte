@@ -1,7 +1,7 @@
 <script lang="ts">
   // The question, then what was done. Everything of the server is drawn as text.
   import { handleOf } from '@/entities/ticket';
-  import { draftsOf } from '@/features/edit-ticket';
+  import { draftsOf, offerRestore } from '@/features/edit-ticket';
   import { message } from '@/shared/lib/message';
   import { pushFailure } from '@/shared/lib/push';
   import { postFileAway, type Filed } from '../api/file';
@@ -32,8 +32,18 @@
     busy = true;
     error = '';
     try {
-      done = await postFileAway(q.repo, q.board, q.ids);
+      const answer = await postFileAway(q.repo, q.board, q.ids);
       ondone();
+      const { filed } = answer;
+      if (filed.length) {
+        const what = filed.length === 1 ? `${filed[0].handle} is` : `${filed.length} tickets are`;
+        offerRestore(q.repo, filed, `${what} in the logbook`, [{ label: 'Open logbook', run: () => onlogbook(q.repo, q.board) }]);
+      }
+      // The toast tells a clean result; anything more stays in the dialog.
+      if (filed.length && !answer.kept.length && !pushFailure(answer) && !answer.not_queued) {
+        busy = false;
+        dlg?.close();
+      } else done = answer;
     } catch (e) {
       error = message(e);
     } finally {
@@ -59,7 +69,7 @@
     </div>
   {:else}
     <h2 id="file-away-title">File away {n} finished {n === 1 ? 'ticket' : 'tickets'}?</h2>
-    <p>They leave {q.name} for the logbook. There is no undo; the logbook restores one ticket at a time.</p>
+    <p>They leave {q.name} for the logbook. Each can be restored from there.</p>
     {#if q.hidden}<p class="muted">The filter hides {q.hidden} of them. They are filed too.</p>{/if}
     {#if unsaved.length}<p class="error" role="alert">Unsaved text on {unsaved.join(', ')}. Save or discard it first.</p>{/if}
     {#if error}<p class="error" role="alert">{error}</p>{/if}

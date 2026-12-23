@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult } from './moves.ts';
+import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText } from './moves.ts';
 
 const t = (id: string, status: string, at = '2026-01-01T10:00:00Z') => ({ id, handle: id, title: id, status, updated_at: at });
 const board = (...ts: ReturnType<typeof t>[]) => ({
@@ -110,4 +110,17 @@ test('worthTelling', () => {
 test('a move that could not be queued is worth telling', () => {
   assert.equal(worthTelling([{ id: 'T1', moved: true }]), false);
   assert.equal(worthTelling([{ id: 'T1', moved: true, not_queued: 'held here' }]), true);
+});
+
+test('what a move that needs no dialog says', () => {
+  const r = (id: string, moved: boolean) => ({ id, moved });
+  const name = (id: string) => `H-${id}`;
+  assert.equal(movedText([r('1', true)], 'Todo', name), 'H-1 moved to Todo');
+  assert.equal(movedText([r('1', true), r('2', true)], 'Todo', name), '2 tickets moved to Todo');
+  assert.equal(movedText([r('1', false)], 'Todo', name), 'H-1 is already in Todo');
+  assert.equal(movedText([r('1', false), r('2', false)], 'Todo', name), '2 tickets are already in Todo');
+  assert.equal(movedText([r('1', false), r('2', true)], 'Todo', name), 'H-2 moved to Todo');
+  // Never "moved" for what failed or was refused.
+  assert.equal(movedText([{ id: '1', moved: false, error: 'x' }, { id: '2', moved: false, refusal: { refused: [], needs: [], force_allowed: false } }], 'Todo', name), '');
+  assert.equal(movedText([], 'Todo', name), '');
 });

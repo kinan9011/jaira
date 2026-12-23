@@ -127,3 +127,16 @@ test('z, c and b are quiet with focus inside the ticket panel; m is not, and out
   assert.equal(boardKey(press('m', { target: panel })), 'move');
   assert.deepEqual(['z', 'c', 'b', 'm'].map((k) => boardKey(press(k))), ['widen', 'band', 'board', 'move']);
 });
+
+test('E and B go to Epics and Board; lowercase b stays the next board', async () => {
+  const { globalKey, searchKey } = await import('./keys.ts');
+  assert.equal(globalKey(press('E')), 'epics');
+  assert.equal(globalKey(press('B')), 'board');
+  assert.equal(globalKey(press('b')), null);
+  assert.equal(boardKey(press('b')), 'board');
+  for (const k of ['E', 'B']) {
+    for (const where of ['input', 'textarea', '[contenteditable]', 'dialog']) assert.equal(globalKey(press(k, { target: inside(where) })), null, k);
+    for (const mod of ['ctrlKey', 'metaKey', 'altKey']) assert.equal(globalKey(press(k, { [mod]: true })), null, k);
+  }
+  assert.equal(searchKey(press('e')), false);
+});

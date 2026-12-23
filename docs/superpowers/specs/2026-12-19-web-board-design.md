@@ -178,6 +178,14 @@ what was read).
   while loading and for a broken repo. It collapses to a rail of icons and
   initials that keeps boards, dots and every button name. Below 760px it is a
   drawer; picking a repo, board, view or search closes it.
+- **Search** (Ctrl K, ⌘K): tickets and commands. Empty, it shows the four
+  tickets of the shown board written last ("Recently touched", taken from the
+  board already loaded; the server's empty search stays empty) and the
+  commands (create epic, every view, "needs me", light/dark, the key list).
+  Typed, the hits grouped by repository, then the matching commands. Arrows
+  wrap, Enter runs the selected row. While the server's answer is out nothing
+  is preselected, and a row chosen with the arrows stays chosen. A failed
+  search and a failing repository are named beside the commands.
 - **Header**: repo name, open-ticket count, the filter field (same syntax as the
   TUI `/`: `key:value`, comma for or, quotes), chips for active filters, the
   milestone, person and tag pickers, search, "Needs me", "Create epic". The
@@ -191,10 +199,18 @@ what was read).
   green, parking red (the colours of the old portal's lane filter). The header
   of the first terminal lane carries File away while the lane holds a ticket
   this clone has a file for. It asks once, with the count of the whole lane
-  (and how many of them the filter hides) and that there is no undo; it is off
-  while one of them has unsaved text. The same dialog then says how many were
-  filed, why the others stayed, and links to the logbook. While the request runs
-  it cannot be left (JSB4P0).
+  (and how many of them the filter hides); it is off while one of them has
+  unsaved text. While the request runs it cannot be left (JSB4P0). A clean
+  result closes it and a toast says how many were filed, with "Open logbook"
+  and "Restore". Kept tickets, a failed push or a write not queued keep the
+  dialog open with them.
+- **Toast**: one short message at the bottom of the main area (at the top at
+  phone width, clear of the panel's buttons), the newest replaces the old. It
+  is read out by screen readers, stays while hovered or focused, waits while a
+  dialog is open and goes after 5 s, 8 s with a button. Filing and archiving
+  offer "Restore", one ticket after the other; what could not be restored or
+  was not pushed stays until closed. Nothing offers Undo: the server has none,
+  moving back is a new checked move and a delete is final.
 - **Logbook view**: every ticket off the board (`GET logbook`), grouped by day
   (Today, Yesterday, the date; "No date" last), each with how it ended and
   Restore. A rejected ticket without a filed copy (on its ref, or its file still among
@@ -285,14 +301,15 @@ two stacked cards apart in place of a frame.
 - A card drags to any lane, including a thin empty strip, and to the Epics
   view's epic list. Dropping on its own lane does nothing.
 - A drop is a move with the same gate as `jaira move`. Refused: the card jumps
-  back and the reason is shown, naming the rule; a person can retry with
-  "force" (TUI `f`) after confirming. The page has no gate rule of its own: it
+  back and the reason is shown, naming the rule; a person can try again with
+  "Move it", or override with "Move anyway" (TUI `f`), which asks first. The page has no gate rule of its own: it
   asks exactly for the fields the refusal names in `needs` (question, reason,
   the note of a send-back, the three outcome fields).
 - One card or many go through `POST tickets/move`. When every ticket moved and
-  there is nothing to say, no dialog opens: the board shows it.
+  there is nothing to say, no dialog opens: a toast says where they went.
+  Accept in the panel does the same; picking the lane the cards are in says so.
 - Every move names the lane the person saw when they acted (drag start, `m`);
-  Retry and Force name the same one. A ticket that left it is refused and the
+  "Move it" and "Move anyway" name the same one. A ticket that left it is refused and the
   board shows where it is; moving it from there is a new decision.
 - An answer that arrives after a repo or board switch is still shown, naming
   the ticket, with nothing to retry or force.
@@ -343,6 +360,8 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `p` | repo / board switcher |
 | `L` | milestone roadmap |
 | `S` | settings |
+| `E` | epics |
+| `B` | board |
 | `r` | reload now |
 | `?` | this key map |
 

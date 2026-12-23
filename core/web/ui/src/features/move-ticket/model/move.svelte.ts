@@ -1,7 +1,9 @@
 import type { BoardData } from '@/entities/board';
+import { handleOf } from '@/entities/ticket';
+import { say } from '@/shared/lib/toast.svelte';
 import { noted, pushFailure } from '@/shared/lib/push';
 import { postMove } from '../api/move';
-import { merge, retries, worthTelling, type Group, type MoveResult, type Pendings, type Values } from './moves';
+import { merge, movedText, retries, worthTelling, type Group, type MoveResult, type Pendings, type Values } from './moves';
 import { draggable } from './select';
 
 // What one move still has to say, and what it was asked for so far.
@@ -78,7 +80,11 @@ export async function moveTo(data: BoardData, from: Record<string, string>, to: 
   if (!lane || lane.unknown) return;
   const free = draggable(data, move.pending);
   const going = Object.keys(from).filter((id) => free.has(id) && from[id] !== to);
-  if (!going.length) return;
+  if (!going.length) {
+    // Asked to go elsewhere, yet none may: a move of it is out, or it left.
+    if (Object.values(from).some((l) => l !== to)) say('Not moved: the board changed meanwhile');
+    return;
+  }
   const names: Record<string, string> = {};
   for (const t of Object.values(data.tickets).flat()) if (going.includes(t.id)) names[t.id] = `${t.handle} ${t.title}`;
   const d: Dialog = $state({ to, lane: lane.name, from, stale: false, seen: false, names, results: [], asked: {}, values: {}, pushError: '', failed: '', busy: false });
@@ -101,6 +107,7 @@ async function send(d: Dialog, groups: Group[]) {
   d.busy = true;
   d.failed = '';
   d.pushError = '';
+  const answered: MoveResult[] = [];
   for (const g of groups) for (const id of g.ids) move.pending[id] = { to: d.to, seen: 0 };
   for (const g of groups) {
     let results: MoveResult[];
@@ -120,6 +127,7 @@ async function send(d: Dialog, groups: Group[]) {
       if (updated) move.pending[id] = { to: d.to, at: updated, seen: 0 };
       else delete move.pending[id];
     }
+    answered.push(...results);
     for (const r of results) {
       const i = d.results.findIndex((x) => x.id === r.id);
       if (i < 0) d.results.push(r);
@@ -129,7 +137,11 @@ async function send(d: Dialog, groups: Group[]) {
   d.busy = false;
   d.stale = gen !== generation;
   d.seen = false;
-  if (!worthTelling(d.results, d.pushError) && !d.failed) close(d);
+  if (!worthTelling(d.results, d.pushError) && !d.failed) {
+    close(d);
+    const text = movedText(answered, d.lane, handleOf);
+    if (text) say(text);
+  }
   else if (!move.dialogs.includes(d)) move.dialogs.push(d);
   at?.refresh();
 }

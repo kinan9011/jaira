@@ -2,15 +2,25 @@
   import { closeBeside } from '@/shared/lib/beside';
   import { tick } from 'svelte';
   import { request } from '@/shared/api';
-  import { byRepo, dialogKey, newest, type Answer, type Hit } from '../model/search';
+  import { byRepo, dialogKey, matching, newest, selected, stepped, type Answer, type Command, type Hit } from '../model/search';
 
-  // Ctrl/Cmd-K: the board filter over every repository.
-  let { onopen, onclose }: { onopen: (hit: Hit) => void; onclose: () => void } = $props();
+  // Ctrl/Cmd-K: the board filter over every repository, and what the page can do.
+  let { commands, recent, onopen, onrun, onclose }: {
+    commands: Command[];
+    recent: Hit[];
+    onopen: (hit: Hit) => void;
+    onrun: (command: Command) => void;
+    onclose: () => void;
+  } = $props();
+
+  // Read once, so a live update does not shift rows under the cursor.
+  // svelte-ignore state_referenced_locally
+  const touched = recent;
 
   let text = $state('');
   let answer = $state<Answer | null>(null);
   let failed = $state('');
-  let at = $state(0);
+  let chosen = $state<string | null>(null);
   let list: HTMLElement;
   let timer: ReturnType<typeof setTimeout>;
 
@@ -18,21 +28,35 @@
   const latest = newest<{ a: Answer; error: string }>(({ a, error }) => {
     answer = a;
     failed = error;
-    at = 0;
   });
-  const groups = $derived(byRepo(answer?.results ?? []));
-  const hits = $derived(groups.flatMap((g) => g.hits));
+
+  type Row = { key: string; hit?: Hit; command?: Command };
+  const hitRow = (h: Hit): Row => ({ key: `t:${h.repo}/${h.id}`, hit: h });
+  const q = $derived(text.trim());
+  const groups = $derived.by(() => {
+    const found = q
+      ? byRepo(answer?.results ?? []).map((g) => ({ id: g.hits[0].repo, name: g.name, rows: g.hits.map(hitRow) }))
+      : [{ id: 'recent', name: 'Recently touched', rows: touched.map(hitRow) }];
+    const cmds = matching(commands, q).map((c): Row => ({ key: `c:${c.text}`, command: c }));
+    return [...found, { id: 'commands', name: 'Commands', rows: cmds }].filter((g) => g.rows.length);
+  });
+  const rows = $derived(groups.flatMap((g) => g.rows));
+  const sel = $derived(selected(rows.map((r) => r.key), chosen, !!q && !answer));
+  const found = $derived(answer?.results.length ?? 0);
+  const run = (r: Row) => (r.hit ? onopen(r.hit) : onrun(r.command!));
 
   function typed() {
     clearTimeout(timer);
     latest.drop();
     answer = null;
     failed = '';
+    chosen = null;
+    const asked = text.trim();
+    if (!asked) return;
     timer = setTimeout(() => {
-      const q = text.trim();
       void latest(async () => {
         try {
-          return { a: q ? await request<Answer>(`/api/search?q=${encodeURIComponent(q)}`) : empty, error: '' };
+          return { a: await request<Answer>(`/api/search?q=${encodeURIComponent(asked)}`), error: '' };
         } catch (e) {
           return { a: empty, error: (e as Error).message };
         }
@@ -45,15 +69,17 @@
     const act = dialogKey(e, onHit);
     if (!act) return;
     e.preventDefault();
-    if (act === 'down') at = Math.max(0, Math.min(hits.length - 1, at + 1));
-    else if (act === 'up') at = Math.max(0, at - 1);
-    else if (act === 'open' && hits[at]) onopen(hits[at]);
+    if (act === 'open') {
+      const row = rows.find((r) => r.key === sel);
+      if (row) run(row);
+    }
     if (act !== 'up' && act !== 'down') return;
+    chosen = stepped(rows.map((r) => r.key), sel, act === 'down' ? 1 : -1);
     await tick(); // the selection moves first
-    const hit = list.querySelector<HTMLElement>('[aria-selected="true"]');
-    hit?.scrollIntoView({ block: 'nearest' });
-    // A focused hit and the selected one are never two.
-    if (onHit) hit?.focus();
+    const row = list.querySelector<HTMLElement>('[aria-selected="true"]');
+    row?.scrollIntoView({ block: 'nearest' });
+    // A focused row and the selected one are never two.
+    if (onHit) row?.focus();
   }
 
   const open = (dlg: HTMLDialogElement) => {
@@ -64,34 +90,45 @@
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <dialog class="modal" use:closeBeside use:open onclose={onclose} onkeydown={key} aria-label="Search all repositories">
-  <input bind:value={text} oninput={typed} placeholder="Search all repositories" aria-label="Search all repositories" />
+  <input bind:value={text} oninput={typed} placeholder="Search tickets in every repository, or type a command" aria-label="Search all repositories" />
   <div class="results" bind:this={list} role="listbox" aria-label="Results">
-    {#each groups as g (g.hits[0].repo)}
+    {#each groups as g (g.id)}
       <h3>{g.name}</h3>
-      {#each g.hits as h (h.id)}
-        <button role="option" aria-selected={hits[at] === h} onfocus={() => (at = hits.indexOf(h))} onclick={() => onopen(h)}>
-          <span class="handle">{h.handle}</span>
-          <span class="title">{h.title}</span>
-          <span class="where">{h.lane}{h.place === 'board' ? '' : ` · ${h.place}`}{h.board ? ` · ${h.board}` : ''}</span>
+      {#each g.rows as r (r.key)}
+        <button role="option" aria-selected={sel === r.key} onfocus={() => (chosen = r.key)} onclick={() => run(r)}>
+          {#if r.hit}
+            {@const h = r.hit}
+            <span class="handle">{h.handle}</span>
+            <span class="title">{h.title}</span>
+            <span class="where">{h.lane}{h.place === 'board' ? '' : ` · ${h.place}`}{h.board ? ` · ${h.board}` : ''}</span>
+          {:else}
+            <span class="title">{r.command!.text}</span>
+            {#if r.command!.key}<span class="kbd">{r.command!.key}</span>{/if}
+          {/if}
         </button>
       {/each}
     {/each}
-    {#if failed}<p class="err">The search failed: {failed}</p>{/if}
+    {#if failed}<p class="err" role="alert">The search failed: {failed}</p>{/if}
     {#each answer?.errors ?? [] as e}<p class="err">{e.repo}: {e.error}</p>{/each}
     {#if answer?.more}<p class="note">Only the newest 50 of a repository are shown.</p>{/if}
-    {#if answer && text.trim() && hits.length === 0 && !failed}<p class="note">No ticket matches.</p>{/if}
+    {#if answer && q && !found && !failed}<p class="note">{rows.length ? 'No ticket matches.' : 'No ticket or command matches.'}</p>{/if}
   </div>
 </dialog>
 
 <style>
-  dialog.modal { width: min(40rem, 94vw); max-height: 80vh; margin-top: 8vh; padding: 0.75rem; }
-  input { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg); }
-  .results { max-height: 60vh; overflow-y: auto; }
-  h3 { margin: 0.75rem 0 0.25rem; font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-  button { display: flex; gap: 0.6rem; width: 100%; padding: 0.35rem 0.5rem; border: 0; border-radius: var(--radius-sm); background: none; text-align: left; }
-  button:hover, button[aria-selected='true'] { background: var(--hover); outline: 1px solid var(--line); }
-  .handle { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+  dialog.modal { width: min(640px, calc(100vw - 32px)); max-height: 80vh; margin-top: 12vh; padding: 0; overflow: hidden; }
+  input { width: 100%; height: 52px; padding: 0 20px; border: 0; border-bottom: 1px solid var(--line); background: none; font-size: 17px; }
+  input:focus-visible { outline: 2px solid transparent; outline-offset: -2px; border-bottom-color: var(--info); }
+  .results { padding: 8px; max-height: min(420px, 56vh); overflow-y: auto; }
+  h3 { margin: 0; padding: 8px 8px 4px; font-size: 12px; font-weight: 600; color: var(--text2); overflow-wrap: anywhere; }
+  button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; padding: 6px 8px; border: 0; border-radius: var(--r-in); background: none; text-align: left; }
+  button:hover, button[aria-selected='true'] { background: var(--hover); }
+  .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
   .title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .where, .note, .err { color: var(--muted); font-size: 0.8rem; }
-  .err { color: var(--error); overflow-wrap: anywhere; }
+  .where { max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .where, .note, .err { color: var(--text2); font-size: 12px; }
+  .note, .err { margin: 0; padding: 6px 8px; }
+  .err { color: var(--err-t); overflow-wrap: anywhere; }
+  @media (max-width: 759px) { button { min-height: 44px; } }
+  @media (forced-colors: active) { button[aria-selected='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; } button[aria-selected='true'] * { color: inherit; } }
 </style>

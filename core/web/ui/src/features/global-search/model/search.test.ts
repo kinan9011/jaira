@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { byRepo, dialogKey, newest, type Hit } from './search.ts';
+import { byRepo, dialogKey, matching, newest, recent, selected, stepped, type Hit } from './search.ts';
 
 test('an older answer arriving after a newer one is dropped', async () => {
   const got: string[] = [];
@@ -42,4 +42,38 @@ test('the keys of the dialog, and the ones it leaves alone', () => {
   // The Enter or arrow that serves an input method.
   for (const key of ['Enter', 'ArrowDown', 'ArrowUp'])
     assert.equal(dialogKey(press(key, { isComposing: true }), false), null);
+});
+
+test('recently touched: newest first, unreadable dates last, no more than asked', () => {
+  const t = (id: string, updated_at?: unknown) => ({ id, updated_at });
+  const list = [t('old', '2026-01-01T00:00:00Z'), t('none'), t('new', '2026-03-01T00:00:00Z'), t('junk', 'x'), t('mid', '2026-02-01T00:00:00Z')];
+  assert.deepEqual(recent(list, 3).map((x) => x.id), ['new', 'mid', 'old']);
+  assert.deepEqual(recent(list, 9).map((x) => x.id), ['new', 'mid', 'old', 'none', 'junk']);
+  assert.deepEqual(recent([], 4), []);
+});
+
+test('commands match anywhere in their text, any case, all for no text', () => {
+  const c = [{ text: 'Go to the board' }, { text: 'Settings' }];
+  assert.deepEqual(matching(c, '  '), c);
+  assert.deepEqual(matching(c, 'BOARD'), [c[0]]);
+  assert.deepEqual(matching(c, 'zzz'), []);
+});
+
+test('nothing is preselected while the answer is out, and a chosen row stays chosen', () => {
+  assert.equal(selected(['c:a'], null, true), null);
+  assert.equal(selected(['c:a'], null, false), 'c:a');
+  assert.equal(selected(['t:1', 'c:a'], 'c:a', false), 'c:a');
+  assert.equal(selected(['t:1', 'c:a'], 'c:a', true), 'c:a');
+  assert.equal(selected(['t:1'], 'c:gone', true), null);
+  assert.equal(selected(['t:1'], 'c:gone', false), 't:1');
+  assert.equal(selected([], null, false), null);
+});
+
+test('arrows wrap, and from nothing start at an end', () => {
+  const keys = ['a', 'b', 'c'];
+  assert.equal(stepped(keys, 'c', 1), 'a');
+  assert.equal(stepped(keys, 'a', -1), 'c');
+  assert.equal(stepped(keys, null, 1), 'a');
+  assert.equal(stepped(keys, null, -1), 'c');
+  assert.equal(stepped([], null, 1), null);
 });

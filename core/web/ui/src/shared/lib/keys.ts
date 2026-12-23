@@ -47,6 +47,8 @@ export const KEYS = [
   { scope: 'global', key: 'n', name: 'new', text: 'create epic' },
   { scope: 'global', key: 'L', name: 'roadmap', text: 'milestone roadmap' },
   { scope: 'global', key: 'S', name: 'settings', text: 'settings' },
+  { scope: 'global', key: 'E', name: 'epics', text: 'epics' },
+  { scope: 'global', key: 'B', name: 'board', text: 'board' },
   { scope: 'global', key: 'Escape', name: 'back', text: 'close the dialog or panel, then clear the picked cards, then the filter' },
   { scope: 'board', key: '/', name: 'filter', text: 'filter' },
   { scope: 'board', key: 'u', name: 'people', text: 'pick people' },

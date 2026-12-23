@@ -133,3 +133,14 @@ export function retries(
 
 export const worthTelling = (results: MoveResult[], pushError = '') =>
   !!pushError || results.some((r) => r.refusal || r.error || r.trim_error || r.not_queued);
+
+// What the toast says of an answer that needs no dialog. Only a moved ticket is
+// ever counted as moved; '' when there is nothing true to say.
+export function movedText(results: MoveResult[], lane: string, name: (id: string) => string): string {
+  const moved = results.filter((r) => r.moved);
+  const list = moved.length ? moved : results.filter((r) => !r.error && !r.refusal);
+  if (!list.length) return '';
+  const what = list.length === 1 ? name(list[0].id) : `${list.length} tickets`;
+  if (moved.length) return `${what} moved to ${lane}`;
+  return `${what} ${list.length === 1 ? 'is' : 'are'} already in ${lane}`;
+}

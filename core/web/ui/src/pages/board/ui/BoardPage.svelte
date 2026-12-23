@@ -7,6 +7,8 @@
   import { Board } from '@/widgets/board';
   import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled } from '@/features/move-ticket';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
+  import { handleOf } from '@/entities/ticket';
+  import { say } from '@/shared/lib/toast.svelte';
 
   // The lanes of the selected board with their cards. The last board stays on
   // screen when a refresh fails or the live stream drops, with a mark saying
@@ -123,10 +125,16 @@
     what={movingName(Object.keys(move.picking))}
     lanes={data.lanes}
     current={Object.values(move.picking)[0]}
+    here={new Set(Object.values(move.picking)).size === 1 ? Object.values(move.picking)[0] : ''}
     onpick={(to) => {
       const from = move.picking ?? {};
       move.picking = null;
-      void moveTo(shown, from, to);
+      // Picking the lane the cards are in moves nothing, and says so.
+      const ids = Object.keys(from);
+      if (ids.length && Object.values(from).every((l) => l === to)) {
+        const lane = data.lanes.find((l) => l.id === to)?.name ?? to;
+        say(ids.length === 1 ? `${handleOf(ids[0])} is already in ${lane}` : `${ids.length} tickets are already in ${lane}`);
+      } else void moveTo(shown, from, to);
     }}
     onclose={() => (move.picking = null)}
   />

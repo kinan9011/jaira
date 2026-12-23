@@ -17,12 +17,14 @@
   import { columns, cursor, needsMe } from '@/entities/board';
   import { addFresh, CreateEpicDialog } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
-  import { SearchDialog, type Hit } from '@/features/global-search';
+  import { recent, SearchDialog, type Command, type Hit } from '@/features/global-search';
   import { KeyMap } from '@/widgets/key-map';
   import { setTerm, splitTerm } from '@/shared/lib/filterterm';
   import { neighbour } from '@/shared/lib/neighbour';
   import { correction, correctionNotice, repoListState } from '@/shared/lib/live';
   import { globalKey, KEYS, searchKey } from '@/shared/lib/keys';
+  import { resolve } from '@/shared/lib/theme';
+  import Toast from '@/shared/ui/Toast.svelte';
   import type { View } from '@/shared/lib/route';
   import { layout, setPanelW, toggleRail } from './model/layout.svelte';
   import { install, installApp } from './model/install.svelte';
@@ -151,6 +153,33 @@
     else if (name === 'clear') go({ q: '' });
     else dialog = name;
   }
+  // What Ctrl K offers beside tickets; the keys shown are the table's.
+  const keyFor = (name: string) => KEYS.find((k) => k.scope !== 'panel' && k.name === name)!.key;
+  function commands(): Command[] {
+    const page = (view: View, text: string, key?: string): Command => ({ text, key, run: () => pick(view) });
+    const usable = !!live.repo && !repoInfo?.error;
+    return [
+      ...(usable ? [{ text: 'Create epic', key: keyFor('new'), run: newEpic }] : []),
+      page('board', 'Go to the board', keyFor('board')),
+      page('epics', 'Go to Epics', keyFor('epics')),
+      page('roadmap', 'Go to the roadmap', keyFor('roadmap')),
+      page('logbook', 'Go to the logbook'),
+      page('settings', 'Go to Settings', keyFor('settings')),
+      page('notes', 'Go to the release notes'),
+      { text: 'Show only what needs me', key: keyFor('needs-me'), run: () => to({ view: 'board', ticket: '', me: true }) },
+      {
+        text: 'Switch between light and dark',
+        run: () => setMode(resolve(theme.mode, matchMedia('(prefers-color-scheme: dark)').matches) === 'dark' ? 'light' : 'dark'),
+      },
+      { text: 'Show the keys', key: keyFor('help'), run: () => (dialog = 'help') },
+    ];
+  }
+  const touched = (): Hit[] => {
+    if (!repoInfo || repoInfo.error) return [];
+    return recent(Object.values(live.data?.tickets ?? {}).flat(), 4).map((t) => ({
+      repo: repoInfo.key, repo_name: repoInfo.name, board: live.board, id: t.id, handle: t.handle, title: t.title, lane: t.status, place: 'board',
+    }));
+  };
   function openHit(h: Hit) {
     dialog = '';
     cursor.id = h.place === 'logbook' ? `log:${h.id}` : h.id;
@@ -162,7 +191,7 @@
   onkeydown={(e) => {
     if (searchKey(e)) { e.preventDefault(); dialog = 'search'; return; }
     const k = globalKey(e);
-    if (k === 'roadmap' || k === 'settings') pick(k);
+    if (k === 'roadmap' || k === 'settings' || k === 'epics' || k === 'board') pick(k);
     else if (k === 'refresh') refresh();
     else if (k === 'help') dialog = 'help';
     else if (k === 'new') newEpic();
@@ -299,6 +328,7 @@
         {/if}
       {/if}
     </main>
+    <Toast />
   </div>
 
   {#if route.ticket}
@@ -343,7 +373,13 @@
     onclose={() => (dialog = '')}
   />
 {:else if dialog === 'search'}
-  <SearchDialog onopen={openHit} onclose={() => (dialog = '')} />
+  <SearchDialog
+    commands={commands()}
+    recent={touched()}
+    onopen={openHit}
+    onrun={(c) => { dialog = ''; c.run(); }}
+    onclose={() => (dialog = '')}
+  />
 {:else if dialog === 'help'}
   <KeyMap onclose={() => (dialog = '')} />
 {/if}
@@ -353,7 +389,7 @@
 
 <style>
   .shell { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
-  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .main.covered { position: absolute; inset: 0; visibility: hidden; }
   .view { flex: 1; min-height: 0; overflow: auto; }
   .state { padding: 1.25rem; }
