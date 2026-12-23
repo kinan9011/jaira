@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:21Z
+updated-at: 2026-12-23T09:32:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -65,6 +65,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] Toast core, test first: shared/lib/toast.ts, pure, countdown(left, ms, {held, blocked}) => left: unchanged while held (pointer or focus on it) or blocked (a modal dialog is open), never under 3000 ms after a hold ends, 0 means gone. Start 8000 ms with an action, 5000 without
 - [ ] Toast store and view: shared/lib/toast.svelte.ts with say(text, act?: {label, run}); a new say replaces the old one. shared/ui/Toast.svelte, mounted once in App inside .main: a role=status aria-live=polite region for screen readers that is always on the page, emptied first and filled only when no dialog:modal is open (so the same text twice is read twice), and the box after board.css .toast (with visibility: visible, because .main.covered hides it under the wide panel; above the panel at phone width, clear of its foot). Look of design, motion off under prefers-reduced-motion, outline in forced colours
 - [ ] Move toast in features/move-ticket/model/move.svelte.ts: send() collects the tickets this send moved; where it closes the dialog today it calls say('<HANDLE> moved to <Lane>') or say('<n> tickets moved to <Lane>'), and '<HANDLE> is already in <Lane>' when nothing moved. With a dialog to show there is no toast: the dialog lists the moved ones. Text built by a pure movedText(results, lane) in moves.ts, tested for 1, n, 0 moved and a mixed answer
+- [ ] File and archive toast: in features/edit-ticket/model/ one offerRestore(repo, tickets: {id, handle}[], text) that calls say(text, Restore). Restore posts '/restore' one ticket after the other through post(), then says '<HANDLE> is back on the board' or '<n> tickets are back on the board', or names each one that stayed with refusalOf(), and adds noticeOf()/unqueuedOf() when there is one. Pure restoredText() tested for all back, some back, none back, with a warning. Call it after a successful 'logbook' and 'archive' act of the panel (text '<HANDLE> is in the logbook' / '<HANDLE> is archived'). Reject and Delete get no toast
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
