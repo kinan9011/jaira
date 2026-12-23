@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,11 +24,25 @@ blocked-by: []
 related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
-  - 713963ce188614e2a069ffe6425f7d890a419be3
-  - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
+  - f61fe10e52dd6584a65505516ed13251b8f71dc7
+  - 713963ce188614e2a069ffe6425f7d890a419be3
+  - 66d9e193d7809ed451fb178abcaefcc4666681fa
+  - b7fb0b2c90852a7b9c59ce6c2e126edc751ef931
+  - f2649d02a1d7d1727c0768a0c21f99f10da32c10
+  - 7f3259e2fcaeb78cec17f600558b28c6faf2db41
+  - 2fc41b7e95a04f94e34c2caabe394461a11772cf
+  - 79f0d6a3f650a86c1880117d6ebc6bd296852f58
+  - 2ed105e16fbefcc26c41c7cfc000187443b33a30
+  - ca26cde4fcf545b5b38893cfeab79a108ae605d2
+  - 48df19e756888ca1a421b8a7eaff2846460f96ba
+  - bf137b6511ae57c0fd3314fe6155e9e090152898
+  - d7745312a19788053a39676f9ebd28f2c49207ce
+  - 4fed098dfe75d3e970a35069f70f87fdedf4b52c
+  - 35d4f78ab738cd0301b9466070e5c311063aedbd
+  - 9d09fa26f8bc0bb8cbff1abe32cc7d70cf168935
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:41:47Z
+updated-at: 2026-12-23T14:41:50.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
