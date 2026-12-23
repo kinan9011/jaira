@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:07:22Z
+updated-at: 2026-12-23T03:07:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -65,7 +65,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] Pure rules with unit tests first, new features/edit-ticket/model/panel.ts: firstTab(waiting), tabOf(slot), nextState(todo>doing>done>todo, superseded>todo), giveBackLanes (before the ticket's lane, no parking), answerLanes (no terminal, no parking, not a lane that itself waits for an answer), startLane (in-progress or ''), answerNote(answer, question on one line). Cases: board without in-progress, renamed lanes, empty question, CRLF, a question holding a heading
 - [x] keys.ts: panel rows a accept, R reject, X delete, with tests in keys.test.ts: quiet while typing, with Ctrl/Alt/Meta, on key repeat and with a dialog or the menu open; r still reloads
 - [x] MoveHost.svelte in features/move-ticket/ui: move the scope and settled effects, LanePicker and MoveDialog out of BoardPage, drawn by App while a board is loaded. The m key and the endDrag effect stay in BoardPage. Run the existing move e2e tests unchanged before going on
-- [ ] PanelSlot.svelte: bar as in Main 230 (copy id, lane badge, previous, next, wide, close), body as a scrolling part plus a fixed foot; keep the resize grip, the width, Esc and the full-width phone form. Add the missing icons (up, down, copy, more) to Icon.svelte
+- [x] PanelSlot.svelte: bar as in Main 230 (copy id, lane badge, previous, next, wide, close), body as a scrolling part plus a fixed foot; keep the resize grip, the width, Esc and the full-width phone form. Add the missing icons (up, down, copy, more) to Icon.svelte
 - [ ] Split TicketPanel.svelte into Overview, Review, Notes and Links beside it, all four mounted and hidden when not chosen, with role tablist, arrow keys, Home and End; the choice is made once per opened ticket, so a live update never switches the tab. l opens Links. Widen ui/keys.test.ts to the new files, so no each block there is keyed either
 - [ ] Place every field, checked against today's panel: Overview has goal, plan, done when, context, body, after done, waiting on, question, assignee, claim, milestones, epics, tags, tier, mode, creator, changed by, dates, full id; Review has outcome, review, gaps, lane fields, last model (executed-by), commits; Links has blocked by with pull request and unknown entries, follows and all groups. Read-only, rejected, missing and not-pushed lines stay above the tabs. Write the list with its new places as a note
 - [ ] Decide.svelte, the box under the title: sign-off with verdict, Accept and Give back, or the question with answer field, lane choice and button; long text scrolls inside the box. Below it the reason of a blocked ticket and the agent at work (data.sessions). e2e first: accept, give back, answer, each refusal shown in the box
