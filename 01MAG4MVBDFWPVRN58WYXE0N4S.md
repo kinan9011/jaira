@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:56:23Z
+updated-at: 2026-12-23T06:56:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3846705
 claimed-at: 2026-12-23T06:53:02Z
@@ -86,3 +86,11 @@ claimed-at: 2026-12-23T06:53:02Z
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Cards: the design wins over the spec rule that web and terminal cards show the same facts. The dropped facts are shown in the ticket panel (6NACPE). Features the design leaves out stay, in the new look: nothing that works today is lost. Teamlead: a ticket in several milestones shows the first one and +n, since the design draws only one.
 - **2026-12-23 06:52 · Kinan** — decision (teamlead 2026-12-23): started before S95K9J is merged, because Kinan asked for parallel work. S95K9J owns header, chips and page states; when it lands in feat/web-board, take it in. JSB4P0 (File away on the last lane) is already in. From the review of 44VTZY: Board.svelte shades every second card almost like the lane's grey in light mode; the design has no alternating shade, so drop it.
+- **2026-12-23 06:56 · Kinan** — Card rules (pre-process 2026-12-23).
+State badge, one, first match wins: lane.requires_question or an open question in any lane = Asks you (orange); lane.requires_human_exit = Sign off (orange); lane kind parking = Waiting (red, tooltip blocked_reason); card.blocked = After <handle> or After PR #n (red); ready false = Needs spec (yellow); card.unworked and nobody at work = Unworked (purple). A filed card has no state badge.
+After <handle> only when blocked_by has exactly one entry. With several the board answer does not say which one is still open, so the badge is Blocked and the tooltip lists them. No server field added for that.
+The design's green Answered is left out: jaira has no such state, an empty question in the human lane can also mean the move was forced.
+Place badges, beside the state: behind-ref = Pull, on-ref-only = Read-only (tooltip names 'jaira pull'), filed = Filed 2 Jan, unsent = Unsent.
+Round n only from round 2 on and not in the terminal lane or on a filed card.
+Ticks come from dod_items; superseded counts as settled, so n/m equals card.dod_done/dod_total. They must shrink: 60 ticks at 10px are wider than the card.
+At work = card.band agent or review, or a session that is not quiet and names the ticket, and only in a lane of kind work with no open question. Without a session text the line says 'Being worked on' (a claim can also be a person's).
