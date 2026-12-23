@@ -70,7 +70,7 @@
 <div class="picker" onkeydown={key}>
   <span class="chips">
     {#each rows.filter((r) => r.on) as r (r.id)}
-      <span class="chip" style:border-color={r.colour} title={r.fixed}>
+      <span class="picked-value" style:border-color={r.colour} title={r.fixed}>
         {#if r.colour}<span class="dot" style:background={r.colour}></span>{/if}{r.label}
       </span>
     {:else}<span class="muted">none</span>{/each}
@@ -102,7 +102,7 @@
 <style>
   .picker { flex: 1; min-width: 0; }
   .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
-  .chip { display: inline-flex; gap: 0.3rem; align-items: center; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; overflow-wrap: anywhere; }
+  .picked-value { display: inline-flex; gap: 0.3rem; align-items: center; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; overflow-wrap: anywhere; }
   .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: inline-block; flex: none; }
   .muted { color: var(--muted); font-size: 0.85rem; }
   button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0 0.45rem; font-size: 0.8rem; }

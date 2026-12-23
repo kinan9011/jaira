@@ -29,7 +29,7 @@
 {#snippet bar(side: string, parts: ReturnType<typeof slots>)}
   <span class="bar {side}" aria-hidden="true">
     {#each parts as p}
-      <span class="seg" style:--d={p?.dark} style:--l={p?.light} class:empty={!p}></span>
+      <span class="stripe" style:--d={p?.dark} style:--l={p?.light} class:empty={!p}></span>
     {/each}
   </span>
 {/snippet}
@@ -93,10 +93,10 @@
   .flag.ok { color: oklch(var(--lane-l) var(--lane-c) 145); }
 
   .bar { flex: none; width: 4px; display: flex; flex-direction: column; border-radius: 2px; overflow: hidden; }
-  .seg { flex: 1; background: var(--d); }
-  .seg.empty { background: transparent; }
-  :global([data-theme='light']) .seg { background: var(--l); }
-  :global([data-theme='light']) .seg.empty { background: transparent; }
+  .stripe { flex: 1; background: var(--d); }
+  .stripe.empty { background: transparent; }
+  :global([data-theme='light']) .stripe { background: var(--l); }
+  :global([data-theme='light']) .stripe.empty { background: transparent; }
 
   /* The band: a ring that runs round a card an agent works, a fresh agent
      reviews, or a person must answer. */
