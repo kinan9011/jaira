@@ -28,14 +28,14 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:34:02Z
+updated-at: 2026-12-23T14:40:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: feat/web-board with S95K9J merged in, and the panel names an agent at work by the same rule as the cards."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; S95K9J landed first, and the panel's agent line showed quiet sessions and agents outside work lanes, unlike the cards."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. After the merge: npm test 385, go vet and build, targeted e2e 65/65 Chromium and Firefox. Open: full suites in testing, DoD 9 seen by a person."
-review-summary: "none"
+review-summary: "Full review at 9d09fa26 of everything since bf137b65, with the panel files read whole. What ships: the web board's ticket panel has four tabs (Overview, Review, Notes, Links) under a box that holds the decision. A sign-off shows the verdict with Accept and Give back; a question shows an answer field, a lane choice and one button. The answer and the lane change are one write, which also empties the question. Every decision names the lane the person saw, so a ticket another session moved meanwhile is refused. Give back, Reject and Delete are dialogs and keep typed text; Move and a ... menu stand at the bottom. New since the last review: the filter menu, agents menu, cards and page states of S95K9J and XE0N4S are merged in with nothing lost on either side; a picked lane is dropped when its text is discarded or the question changes; the panel names an agent at work by the cards' rule, so a quiet session is no longer shown there."
 round: 8
 back-from: testing
 back-by: lane
