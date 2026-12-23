@@ -674,8 +674,6 @@ test('a ticket parked in a lane only its own board has still shows why', async (
 test('the lane picked for an answer or a Give back stays with the text', async () => {
   const id = asking('picked lane');
   const other = ticket('picked lane, other', 'signoff');
-  // Its walk through In Progress widens and thins that lane: a card clicked meanwhile slides from under the pointer.
-  await inLane(other, 'signoff');
   await openPanel(id);
   await answerField().fill('later');
   await laneChoice().selectOption('todo');
@@ -831,8 +829,7 @@ test('Superseded pressed twice before the save lands ends where it started', asy
   await over.click();
   assert.equal(await over.getAttribute('aria-pressed'), 'false');
   await release();
-  // The second save goes out only once the first is answered: wait for it to land.
-  await until(() => show(id).dod_items[0].state === 'todo', 'the second press never reached the disk');
+  assert.equal(show(id).dod_items[0].state, 'todo');
 });
 
 test('a dialog cannot be cancelled while it writes, and a delete never closes another ticket', async () => {
@@ -881,7 +878,7 @@ for (const [name, method, path, send] of [
 ] as const) {
   test(`no page key acts behind the ${name} dialog, while it writes or after a refusal`, async () => {
     const id = ticket(`keys behind ${name}`, 'signoff');
-    await inLane(ticket(`beside ${name}`, 'signoff'), 'signoff'); // on screen before a card is clicked
+    ticket(`beside ${name}`, 'signoff');
     await openPanel(id);
     const release = await holdBack(method, path, true);
     if (name === 'Give back') await signoffBox().getByRole('button', { name }).click();

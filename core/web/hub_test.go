@@ -29,8 +29,6 @@ type fakeBoard struct {
 	dirs []string
 	// reopen is what Scan asks of the hub.
 	reopen bool
-	// hold, when set, makes Scan wait until it is closed.
-	hold chan struct{}
 }
 
 func (f *fakeBoard) Board(board, _ string) (*Board, error) {
@@ -47,12 +45,6 @@ func (f *fakeBoard) Detail(id string) (map[string]any, error) {
 	return map[string]any{"id": id, "repo": f.name}, nil
 }
 func (f *fakeBoard) Scan() (Scanned, error) {
-	f.mu.Lock()
-	hold := f.hold
-	f.mu.Unlock()
-	if hold != nil {
-		<-hold
-	}
 	f.mu.Lock()
 	defer f.mu.Unlock()
 	return Scanned{Open: f.open, Fingerprint: f.fp, Reopen: f.reopen}, f.err
@@ -280,43 +272,6 @@ func TestHubListsABrokenRepoWithItsErrorAndServesTheRest(t *testing.T) {
 	if got := f.repos()[2]; got.Error == "" {
 		t.Errorf("a repo whose scan fails shows no error: %+v", got)
 	}
-}
-
-// A rescan scans one repository after the other. While it is stuck on the
-// first, a later one that breaks or comes back must still be listed so.
-func TestHubListsABreakAndARepairWhileTheRescanIsBusyElsewhere(t *testing.T) {
-	f := newFixture(t, "alpha", "gone")
-	f.hub.Reconcile()
-	alpha, gone := f.boards[f.root("alpha")], f.boards[f.root("gone")]
-
-	hold := make(chan struct{})
-	alpha.mu.Lock()
-	alpha.hold = hold
-	alpha.mu.Unlock()
-	done := make(chan struct{})
-	go func() { f.hub.Reconcile(); close(done) }()
-	defer func() { close(hold); <-done }()
-
-	listed := func(want bool) {
-		t.Helper()
-		var got RepoInfo
-		for end := time.Now().Add(3 * time.Second); time.Now().Before(end); time.Sleep(20 * time.Millisecond) {
-			if got = f.repos()[1]; (got.Error != "") == want {
-				return
-			}
-		}
-		t.Fatalf("broken should be %t: %+v", want, got)
-	}
-
-	// The watcher sees the files go.
-	gone.set("a", 0, errors.New("the board is not readable"))
-	if err := os.WriteFile(filepath.Join(f.root("gone"), "x"), nil, 0o644); err != nil {
-		t.Fatal(err)
-	}
-	listed(true)
-	// Nothing watches a board that was away: reading the list looks again.
-	gone.set("b", 1, nil)
-	listed(false)
 }
 
 func TestHubFollowsTheProjectList(t *testing.T) {

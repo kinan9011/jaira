@@ -6,7 +6,6 @@ import (
 	"errors"
 	"fmt"
 	"log"
-	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -200,8 +199,6 @@ type repoEntry struct {
 	stopFetch chan struct{}
 	stopWatch chan struct{}
 	closeFsn  func()
-
-	scanning sync.Mutex // one look at a time, so an older answer never lands last
 }
 
 func (h *Hub) logf(format string, args ...any) {
@@ -420,59 +417,32 @@ func (h *Hub) openEntry(e *repoEntry) (changed bool) {
 		e.mu.Unlock()
 	}
 
-	sc, listing, moved := h.look(e, hd)
-	changed = changed || listing
-	if moved {
+	sc, err := recoverRepo(hd.Board.Scan)
+	e.mu.Lock()
+	if err != nil {
+		msg := err.Error()
+		if e.err != msg {
+			h.logf("repo %s (%s): %v", e.name, e.root, err)
+			changed = true
+		}
+		e.err = msg
+		e.mu.Unlock()
+		return changed
+	}
+	if e.err != "" {
+		e.err = ""
+		changed = true
+	}
+	e.open = sc.Open
+	if e.seen && sc.Fingerprint != e.fp {
 		h.broker.publish(Event{Kind: "change", Repo: e.key})
 	}
+	e.fp, e.seen = sc.Fingerprint, true
+	e.mu.Unlock()
 	if sc.Reopen && h.reopen(e, hd) {
 		changed = true
 	}
 	return changed
-}
-
-// look scans e and records what came of it: the error, or the open count and
-// the fingerprint. listing reports whether the repository's listing changed,
-// moved whether its files did since the last look.
-//
-// Reconcile is not the only caller: it scans one repository after the other,
-// and on a busy machine this one may be seconds off.
-func (h *Hub) look(e *repoEntry, hd *Handle) (sc Scanned, listing, moved bool) {
-	e.scanning.Lock()
-	defer e.scanning.Unlock()
-	sc, err := recoverRepo(hd.Board.Scan)
-	e.mu.Lock()
-	defer e.mu.Unlock()
-	if err != nil {
-		if msg := err.Error(); e.err != msg {
-			h.logf("repo %s (%s): %v", e.name, e.root, err)
-			e.err, listing = msg, true
-		}
-		return Scanned{}, listing, false
-	}
-	listing = e.err != ""
-	moved = e.seen && sc.Fingerprint != e.fp
-	e.err, e.open, e.fp, e.seen = "", sc.Open, sc.Fingerprint, true
-	return sc, listing, moved
-}
-
-// lookAgain scans the open repositories that are listed with an error. No
-// watcher sees a board come back, and the page asks for the list on 'Try again'.
-func (h *Hub) lookAgain() {
-	h.mu.RLock()
-	all := slices.Collect(maps.Values(h.repos))
-	h.mu.RUnlock()
-	for _, e := range all {
-		e.mu.Lock()
-		hd, broken := e.handle, e.err != ""
-		e.mu.Unlock()
-		if hd == nil || !broken {
-			continue
-		}
-		if _, listing, _ := h.look(e, hd); listing {
-			h.broker.publish(Event{Kind: "repos"})
-		}
-	}
 }
 
 // reopen replaces e's handle with a fresh one. The new handle is opened first
@@ -528,13 +498,14 @@ func (e *repoEntry) watch(h *Hub, hd *Handle) {
 				return
 			case paths := <-ch:
 				sort.Strings(paths)
-				// The rescan compares against the fingerprint; look moving it
+				// The rescan compares against this fingerprint; moving it
 				// here keeps one change from arriving twice.
-				_, listing, _ := h.look(e, hd)
-				h.broker.publish(Event{Kind: "change", Repo: key, Paths: paths})
-				if listing {
-					h.broker.publish(Event{Kind: "repos"})
+				if sc, err := recoverRepo(hd.Board.Scan); err == nil {
+					e.mu.Lock()
+					e.fp, e.seen, e.open = sc.Fingerprint, true, sc.Open
+					e.mu.Unlock()
 				}
+				h.broker.publish(Event{Kind: "change", Repo: key, Paths: paths})
 			}
 		}
 	}()
@@ -586,7 +557,6 @@ func IsHello(body []byte) bool {
 }
 
 func (h *Hub) handleRepos(w http.ResponseWriter, _ *http.Request) {
-	h.lookAgain()
 	h.mu.RLock()
 	defer h.mu.RUnlock()
 	out := make([]RepoInfo, 0, len(h.order)+1)
