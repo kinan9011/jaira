@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:56:05Z
+updated-at: 2026-12-23T00:56:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -47,7 +47,8 @@ claimed-at: 2026-12-23T00:43:28Z
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [ ] Every box holds its size and stays readable for any milestone: no goal, a very long goal, a long unbroken name, markup in a name, two milestones with one name (⚠ and the ID), 0 tickets, an unknown colour; the full name is in the side sheet and in the box's accessible name (e2e)
 - [ ] The meter never lies at the ends: 0 done is empty, all done is full, 1 of 400 is not empty and 399 of 400 is not full (unit test)
-- [ ] Every arrow the server sends can be seen: a join that skips a milestone on the same line runs below the boxes, not behind them (geometry test)
+- [x] Every arrow the server sends can be seen: a join that skips a milestone on the same line runs below the boxes, not behind them (geometry test)
+  proof: geometry.test.ts: 'no arrow between any two milestones goes behind a box or out of the picture', 'a join that skips a milestone on its line runs below the boxes'
 - [ ] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
 
 ## Options
