@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:20Z
+updated-at: 2026-12-23T03:53:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
@@ -48,7 +48,8 @@ claimed-at: 2026-12-23T02:43:07Z
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md Header, Board and Logbook view paragraphs, API tables
 - [ ] seen by a person: file all, open the logbook, restore one
-- [ ] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
+- [x] File away asks once and names the count; the message afterwards names the tickets that were kept and links to the logbook (decision Kinan 2026-12-23)
+  proof: features/file-away/ui/FileAwayDialog.svelte; e2e 'File away asks with the count, files all but a held one, and the logbook restores'
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [x] File away files exactly the tickets its question counted: one that left the lane meanwhile is named and not filed, one that arrived meanwhile stays, tickets on their ref only and tickets of another board are never counted or filed, and a second identical request files nothing (Go test)
   proof: internal/cli/web_logbook_test.go TestWebFilesTheCountedTicketsOfTheLastLane, TestWebFilesAndRestoresOnASharedBoard
