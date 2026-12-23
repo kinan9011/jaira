@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:01Z
+updated-at: 2026-12-23T02:47:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -60,3 +60,4 @@ claimed-at: 2026-12-23T02:43:09Z
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 02:42 · Kinan** — teamlead 2026-12-23: blocker 44VTZY is met, merged into feat/web-board at 52f8e735; it sits in signoff for Kinan's look.
 - **2026-12-23 02:47 · Kinan** — pre-process, why the plan looks like this. Popover = a native <dialog> opened with showModal and placed under its button, not the design's "away" button: Esc, focus return, "a press beside it closes it and presses nothing under it" and "no board key fires over it" already work for dialogs (shared/lib/beside.ts, EDITABLE in shared/lib/keys.ts) and stay tested by e2e. Rejected: the popover attribute with CSS anchors (Firefox support not verified) and an absolute div (would need all four behaviours again).
+- **2026-12-23 02:47 · Kinan** — pre-process, chips. The whole filter lives in q=, so chips cover every condition in it, typed words and epic:/lane: too, not only people, milestones and tags as in the design. A chip must cut only its own value out of its own term: setTerm merges "tag:a tag:b tag:c" (all of them) into "tag:a,b" (either), so removing a chip with setTerm would widen the filter. That is why conditions() is a new function in filterterm.ts. "N shown" counts the cards drawn, logbook cards included; it can differ from the sum of the lane numbers, which leave the logbook out.
