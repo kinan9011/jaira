@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N30P7M4FPR952G6F39PB
 title: "Web board redesign: Epics page and Create epic dialog"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,23 +26,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:09Z
-updated-at: 2026-12-23T07:03:54.001Z
+updated-at: 2026-12-23T07:33:02.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3542945
 claimed-at: 2026-12-23T06:39:21Z
 outcome-what: "Epics page redone: two columns, one sheet per epic with meter and one line per ticket, x instead of Remove, one Filters menu with removable chips. Create epic is a dialog over any page (header button, n): name and goal, short name derived and shown; a created epic stays visible under a filter until the filter changes. Round 2: the dialog keeps the focus while writing and after a refusal, the Filters menu opens under its button, removing a chip or filter keeps the focus, a typed short name is repaired and shown like a derived one, help says filed tickets cannot be dragged."
 outcome-why: "Tickets took several lines, the create form was inline and asked for a terminal short name, and an active filter hid an epic just created."
 outcome-resolves: "Every definition-of-done item except 9 (seen by a person) is met and named in its proof. Look at: light, dark, phone width, one drag between epics. Choices to know: n on the Roadmap with a [+] selected still starts a milestone; on a phone the assignee and the archive mark of rejected/unfinished rows are only in the row tooltip and screen-reader text; S95K9J is not in the umbrella yet, so Popover.svelte and Icon.svelte come from its branch, Popover now with an extra align prop (keep that version at the merge). Self-check: concurrency (dialog sends once, repo fixed at opening, loads ordered), error paths (no remote, taken, network, refused drag), unusual input (short-name table, 300-char title, 40 tickets), permissions (no new server endpoint; name validated server-side, text rendered as text)."
-review-summary: |-
-  1. core/web/ui/src/features/create-epic/ui/CreateEpicDialog.svelte: pressing Create epic disables the focused button, the focus falls to the page, and page keys work under the open dialog. Seen in Chromium: S during the write goes to Settings, L after a refusal goes to the Roadmap. features/move-ticket/ui/MoveDialog.svelte:24-32 already solves this: an effect on busy gives the focus back to the dialog, which has tabindex="-1". Do the same, and press S during the held write in the e2e.
-  2. core/web/ui/src/shared/ui/Popover.svelte: it aligns right edges, but the Epics Filters button sits at the left. At 1440px the menu opens at x=8, over the sidebar, while its button is at x=260. Add an optional prop that aligns the left edges (left = b.left, kept inside the window) and set it in FiltersMenu.svelte. The default stays, so the board's menu from S95K9J does not change; at the merge keep the version with the prop.
-  3. core/web/ui/src/features/filter-tickets/ui/FiltersMenu.svelte: removing a chip by keyboard drops the focus to the page. FilterChips.svelte on origin/feat/s95k9j has remove(i): focus the chip that moved up, else Clear all. Do it that way; when the last chip goes, Clear all goes too, so focus the Filters button.
-  4. core/web/ui/src/features/create-epic/ui/CreateEpicDialog.svelte: `filed` is a second, untested copy of the server's name rule beside model/name.ts. Drop it: short = derived || shortName(typed) || typed.trim(), send short, use short in the "taken" text and in oncreated, and show "Short name: ..." for a typed name too, so what is shown is what is written. A name shortName cannot repair still reaches the server, which says why.
-  5. internal/cli/web.go: the new help text lost that a filed ticket (logbook, archive) opens but cannot be dragged. That still holds (UnassignedList.svelte); add the clause where the help lists the places.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Folded: the shared epicForm state into a local variable of App (only App used it) and with it the dialog's own copy of the repository; the empty-list box style, written twice, into app/styles.css; the date words, written twice, into DATE_WORDS; the two .mini base rules into one. Fixed: clearing fresh.scroll ran the Epics page's load a second time after every create. Removed: two classes nothing styles, an assertion that could not fail. Left: Popover's onkeydown, h3 and .item styles, unused here but used by the board's menu of S95K9J, whose file this is; .head and .count per list, the heights differ on purpose and scoped styles are the house way; a create still loads a second time when the live board data changes, which is needed; MilestoneForm's focus loss is older than this ticket."
 ---
 
 # Web board redesign: Epics page and Create epic dialog
@@ -140,3 +136,5 @@ back-count: 1
 5. internal/cli/web.go: the new help text lost that a filed ticket (logbook, archive) opens but cannot be dragged. That still holds (UnassignedList.svelte); add the clause where the help lists the places.
 - **2026-12-23 06:41 · Kinan** — critique round 1, let stand: Popover and Icon copied from S95K9J, n captured on the Roadmap, the dialog hosted in App, the marks a phone row hides (the ticket panel shows assignee and reject reason). For optimize, no send-back: TicketCard.svelte has two .mini base rules and one misindented line; .drophint/.head/.count are the same in EpicList and UnassignedList; EpicsPage loads up to three times after one create, partly because clearing fresh.scroll runs the load effect again.
 - **2026-12-23 07:03 · Kinan** — in-progress round 2: all five critique findings fixed, plus the same focus loss on Clear all and on buttons inside the Filters menu that remove themselves. Kept the per-control focus fix, not a 'modal open' guard in App's key handler: the guard would change keys for every dialog. MilestoneForm has the same disabled-button pattern; it is not in a new-to-this-ticket dialog, left alone. Ran: npm test 323/323, e2e Chromium 162/162, Firefox Epics/create/drag 14/14, go test ./... exit 0.
+- **2026-12-23 07:04 · Kinan** — critique round 2, read only the five findings of round 1 and the commit that answers them (4f0e60be): all five are addressed as asked, and the repair breaks no definition-of-done item. Nothing new to change. Let stand: the align prop on Popover (one caller today; the board's menu keeps the default at the merge with S95K9J), the focus fix per control (reason in the 07:03 note). The optimize hints in the round 1 'let stand' note are still open for optimize. No tests were run in this lane.
+- **2026-12-23 07:32 · Kinan** — optimize: cleanup only, no behaviour change. Ran: npm test 323/323, e2e Chromium 162/162, Firefox Epics and create tests 5/5, go test ./core/web/... ./internal/cli/ exit 0 (no Go source changed, so not the whole suite). origin/feat/web-board has moved on (JSB4P0 is in): not merged here, testing takes it in first and rebuilds dist.

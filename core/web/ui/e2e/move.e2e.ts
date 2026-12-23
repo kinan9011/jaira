@@ -1452,7 +1452,7 @@ test('the Filters menu narrows the Epics page, and its chips take each filter aw
 test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t) => {
   const long = 'sorted by hand '.repeat(20).trim().slice(0, 300);
   const id = ticket(long);
-  const followUp = JSON.parse(jaira('create', 'follows the long one', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e', '--follows', id, '--json')).id;
+  jaira('create', 'follows the long one', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e', '--follows', id);
   const gone = ticket('never to be done');
   await withRemote(t);
   jaira('epic', 'create', 'left-epic', '--title', 'Left epic', '--description', 'what left is for');
@@ -1540,7 +1540,6 @@ test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t)
   await sheet('left-epic').getByRole('button', { name: 'Reopen' }).click();
   await sheet('left-epic').getByRole('button', { name: 'Close' }).waitFor();
   assert.ok(asked, 'closing with unfinished tickets asks first');
-  assert.ok(followUp);
 });
 
 const selected = (id: string) => card(id).locator('.card.selected').waitFor();

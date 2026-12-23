@@ -170,7 +170,7 @@ export function choices(tickets: Ticket[]) {
   return { lanes: sorted(lanes), tags: sorted(tags), people: sorted(people) };
 }
 
-const DATE_WORDS: Record<DateField, string> = { created: 'created', updated: 'last changed', filed: 'filed away' };
+export const DATE_WORDS: Record<DateField, string> = { created: 'created', updated: 'last changed', filed: 'filed away' };
 
 // One thing that narrows the page, and the filter without it: what the chips
 // beside the closed Filters menu show and take away.

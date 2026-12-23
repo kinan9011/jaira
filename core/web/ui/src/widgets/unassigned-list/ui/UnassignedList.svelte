@@ -42,5 +42,4 @@
   h2 { margin: 0; }
   .count { font-size: 12px; color: var(--text2); font-variant-numeric: tabular-nums; }
   ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; margin: 0; }
-  .drophint { margin: 0; min-height: 56px; display: grid; place-items: center; padding: 8px; border-radius: var(--r-box); border: 1.5px dashed var(--line2); color: var(--text2); font-size: 12px; text-align: center; }
 </style>

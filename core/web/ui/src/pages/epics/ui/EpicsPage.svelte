@@ -87,8 +87,11 @@
   $effect(() => {
     void filed;
     void rev;
-    void fresh.scroll; // an epic was just created here
     untrack(load);
+  });
+  // An epic was just created here; load() clears the mark, which reads nothing.
+  $effect(() => {
+    if (fresh.scroll) untrack(load);
   });
 
   // Loads overlap — the place filter, the minute's reload, a drop — and they need

@@ -13,7 +13,7 @@
   import { SessionsStrip } from '@/widgets/sessions-strip';
   import { isOpen, loadPanel, panel } from '@/entities/ticket';
   import { columns, cursor, needsMe } from '@/entities/board';
-  import { addFresh, CreateEpicDialog, epicForm } from '@/features/create-epic';
+  import { addFresh, CreateEpicDialog } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
   import { SearchDialog, type Hit } from '@/features/global-search';
   import { KeyMap } from '@/widgets/key-map';
@@ -123,15 +123,18 @@
     tags: { key: 'tag', own: keyOf('tags'), title: 'Tags' },
   } as const;
   const picker = $derived(dialog === 'people' || dialog === 'milestone' || dialog === 'tags' ? PICKERS[dialog] : null);
-  // A person creates epics, not tickets: the dialog opens over any page.
+  // A person creates epics, not tickets: the dialog opens over any page. The
+  // repository it was opened in, '' when closed.
+  let epicRepo = $state('');
   function newEpic() {
     if (!live.repo || repoInfo?.error) return;
     layout.drawer = false;
-    epicForm.repo = live.repo;
+    epicRepo = live.repo;
   }
-  function created(repo: string, name: string) {
+  function created(name: string) {
+    const repo = epicRepo;
     addFresh(repo, name);
-    epicForm.repo = '';
+    epicRepo = '';
     to({ repo, view: 'epics', ticket: '', ...(repo === live.repo ? {} : { board: '' }) });
   }
   function act(name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
@@ -326,8 +329,8 @@
 {:else if dialog === 'help'}
   <KeyMap onclose={() => (dialog = '')} />
 {/if}
-{#if epicForm.repo}
-  <CreateEpicDialog repo={epicForm.repo} oncreated={created} onclose={() => (epicForm.repo = '')} />
+{#if epicRepo}
+  <CreateEpicDialog repo={epicRepo} oncreated={created} onclose={() => (epicRepo = '')} />
 {/if}
 
 <style>

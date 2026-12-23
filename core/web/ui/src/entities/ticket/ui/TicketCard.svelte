@@ -30,7 +30,7 @@
   const more = $derived(
     [
       `lane ${badgeLane(ticket)}`,
-    ticket.assignee && `assignee ${ticket.assignee}`,
+      ticket.assignee && `assignee ${ticket.assignee}`,
       place,
       how === 'left' && 'left unfinished',
       how === 'rejected' && `rejected: ${ticket.rejected}${ticket.rejected_why ? ` – ${ticket.rejected_why}` : ''}`,
@@ -85,7 +85,7 @@
 
 <style>
   .mini {
-    display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 6px 10px; list-style: none;
+    position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 6px 10px; list-style: none;
     border-radius: var(--r-el); background: var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; user-select: none;
   }
   .mini:hover { box-shadow: 0 0 0 1px var(--line), var(--sh-low); }
@@ -104,7 +104,6 @@
   .rejected { border-left: 3px solid var(--err); }
   .indirect { box-shadow: none; border: 1px dashed var(--line2); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .mini { position: relative; }
   @media (max-width: 759px) {
     .mini { gap: 6px; padding: 6px 8px; }
     /* A row off the board keeps its title: the marks say where it went. */

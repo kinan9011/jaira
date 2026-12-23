@@ -3,7 +3,7 @@
   import { byBoardOrder, laneColour } from '@/entities/lane';
   import Icon from '@/shared/ui/Icon.svelte';
   import Popover from '@/shared/ui/Popover.svelte';
-  import { WHERES, conditions, emptyFilter, narrows, type Filter } from '../model/filter';
+  import { DATE_WORDS, WHERES, conditions, emptyFilter, type Filter } from '../model/filter';
   import ChipSelect from './ChipSelect.svelte';
 
   let { filter = $bindable(), lanes, tags, people, keys }: {
@@ -55,7 +55,7 @@
   <Popover label="Filters" anchor={button} width={360} align="left" onclose={() => (open = false)}>
     <!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
     <form class="filters" role="search" onclick={stay} onsubmit={(e) => e.preventDefault()}>
-      <label class="q">Search <input class="field" type="search" bind:value={filter.q} placeholder="title, goal or id" /></label>
+      <label>Search <input class="field" type="search" bind:value={filter.q} placeholder="title, goal or id" /></label>
       <ChipSelect label="Lane" any="any" options={byBoardOrder(lanes)} bind:chips={filter.lane} colour={laneColour} />
       <ChipSelect label="Tag" any="any" options={tags} bind:chips={filter.tag} />
       {#if keys.length || filter.key.length}
@@ -66,9 +66,7 @@
       <div class="range" role="group" aria-label="Date">
         <span>Date</span>
         <select class="field" bind:value={filter.date} aria-label="Which date">
-          <option value="created">created</option>
-          <option value="updated">last changed</option>
-          <option value="filed">filed away</option>
+          {#each Object.entries(DATE_WORDS) as [value, words] (value)}<option {value}>{words}</option>{/each}
         </select>
         <div class="row">
           <input class="field" type="date" bind:value={filter.from} aria-label="From" />
@@ -76,7 +74,7 @@
           <input class="field" type="date" bind:value={filter.to} aria-label="To" />
         </div>
       </div>
-      {#if narrows(filter)}
+      {#if active.length}
         <button class="btn" type="button" onclick={() => (filter = emptyFilter())}>Clear</button>
       {/if}
     </form>

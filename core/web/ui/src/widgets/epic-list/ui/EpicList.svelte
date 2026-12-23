@@ -116,7 +116,6 @@
           </p>
         {:else}
           <details
-            class="rows"
             open={expanded || !folded[epic.name]}
             ontoggle={(e) => !expanded && (folded[epic.name] = !e.currentTarget.open)}
           >
@@ -162,7 +161,6 @@
   summary { cursor: pointer; color: var(--text2); font-size: 12px; }
   small { color: var(--text2); }
   .name { flex: 0 1 auto; max-width: 50%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--mono); font-size: 12px; }
-  .drophint { margin: 0; min-height: 56px; display: grid; place-items: center; padding: 8px; border-radius: var(--r-box); border: 1.5px dashed var(--line2); color: var(--text2); font-size: 12px; text-align: center; }
   /* The short name is what a person types: on a phone it goes under a long title. */
   @media (max-width: 759px) { .names { flex-wrap: wrap; row-gap: 0; } .names .name { max-width: 100%; } }
   @media (forced-colors: active) { article { outline: 1px solid transparent; } }

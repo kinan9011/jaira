@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
   import { HttpError } from '@/shared/api';
   import { createEpic } from '../api/create';
   import { shortName } from '../model/name';
@@ -7,11 +6,10 @@
   let { repo, oncreated, onclose }: {
     // The repository the dialog writes to, fixed while it is open.
     repo: string;
-    oncreated: (repo: string, name: string) => void;
+    oncreated: (name: string) => void;
     onclose: () => void;
   } = $props();
 
-  const into = untrack(() => repo);
   let name = $state('');
   let typed = $state(''); // the Short name field, for a name nothing can be derived from
   let goal = $state('');
@@ -31,8 +29,8 @@
     error = '';
     const sent = short;
     try {
-      await createEpic(into, sent, name.trim(), goal.trim());
-      oncreated(into, sent);
+      await createEpic(repo, sent, name.trim(), goal.trim());
+      oncreated(sent);
     } catch (err) {
       const e = err as Error;
       if (!(e instanceof HttpError)) error = `jaira web did not answer (${e.message}). Try again.`;

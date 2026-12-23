@@ -1,7 +1,3 @@
-// The Create epic dialog, hosted by the app so that the header and n open it
-// over any page. repo is the repository it was opened in, '' when closed.
-export const epicForm = $state({ repo: '' });
-
 // The epics created here, by name: the Epics view shows them although a filter
 // would hide them, until the person changes the filter. Kept for the tab, so a
 // reload of the page does not hide them.
