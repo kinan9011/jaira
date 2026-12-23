@@ -21,7 +21,7 @@
   });
   const lines = $derived(sessionLines(sessions, staleAfterMs, now));
   const count = $derived(liveSessions(lines));
-  const label = $derived(`${count} ${count === 1 ? 'agent' : 'agents'}`);
+  const noun = $derived(count === 1 ? 'agent' : 'agents');
 
   // Live first; each with its ticket's title and lane when this board has it.
   const list = $derived(
@@ -38,8 +38,8 @@
   let open = $state(false);
 </script>
 
-<button bind:this={button} class="btn ghost agents" aria-expanded={open} aria-label={label} title="Agents working in this repository" onclick={() => (open = true)}>
-  {#if count > 0}<span class="live" aria-hidden="true"></span>{/if}<span class="n">{count}<span class="txt">&nbsp;{count === 1 ? 'agent' : 'agents'}</span></span>
+<button bind:this={button} class="btn ghost agents" aria-expanded={open} aria-label="{count} {noun}" title="Agents working in this repository" onclick={() => (open = true)}>
+  {#if count > 0}<span class="live" aria-hidden="true"></span>{/if}<span class="n">{count}<span class="txt">&nbsp;{noun}</span></span>
 </button>
 
 {#if open}

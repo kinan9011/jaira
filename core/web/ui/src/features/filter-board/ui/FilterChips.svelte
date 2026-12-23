@@ -16,7 +16,7 @@
   const chips = $derived([
     ...(needsMe ? [{ id: 'needs-me', text: 'Needs me', drop: onneeds }] : []),
     // Keyed by what conditions() keeps apart: two chips may read the same.
-    ...conditions(q).map((c) => ({ id: `${c.key}\0${c.value.toLowerCase()}`, text: c.key ? `${c.key}: ${c.value}` : c.value, drop: () => onquery(c.without) })),
+    ...conditions(q).map((c) => ({ id: c.id, text: c.key ? `${c.key}: ${c.value}` : c.value, drop: () => onquery(c.without) })),
   ]);
 
   let row = $state<HTMLElement>();

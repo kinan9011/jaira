@@ -29,6 +29,8 @@ function terms(filter: string): string[] {
   return out;
 }
 
+const bare = (s: string) => s.replaceAll('"', '').trim();
+
 export function splitTerm(filter: string, key: string): { rest: string[]; values: string[] } {
   const rest: string[] = [];
   const values: string[] = [];
@@ -38,10 +40,7 @@ export function splitTerm(filter: string, key: string): { rest: string[]; values
       rest.push(term);
       continue;
     }
-    for (let v of splitOutsideQuotes(term.slice(at + 1), /,/)) {
-      v = v.replaceAll('"', '').trim();
-      if (v) values.push(v.toLowerCase());
-    }
+    for (const v of splitOutsideQuotes(term.slice(at + 1), /,/).map(bare)) if (v) values.push(v.toLowerCase());
   }
   return { rest, values };
 }
@@ -71,8 +70,6 @@ export function setTerm(filter: string, key: string, values: string[]): string {
 // equal to it by core/filter/testdata/terms.json.
 export const KNOWN = ['id', 'ticket', 'title', 'goal', 'context', 'assignee', 'user', 'tag', 'tags', 'milestone', 'epic', 'lane', 'status', 'body'];
 
-const bare = (s: string) => s.replaceAll('"', '').trim();
-
 // One term, taken apart: a known key's values as typed, or a word.
 function parse(term: string) {
   const at = term.indexOf(':');
@@ -82,7 +79,8 @@ function parse(term: string) {
     : { key: '', head: '', parts: [term] };
 }
 
-const same = (key: string, value: string) => `${key}\0${value.toLowerCase()}`;
+// What makes two conditions one: the same key and value, whatever the case.
+export const conditionId = (key: string, value: string) => `${key}\0${value.toLowerCase()}`;
 
 // Add value as one more alternative to the last term of key; every other term
 // stays as typed. setTerm, which merges, only writes a key the filter lacks.
@@ -101,15 +99,15 @@ export function addValue(filter: string, key: string, value: string): string {
 
 // Every condition the filter holds, one per chip, and the filter without it.
 // Unlike setTerm it never merges terms: "tag:a tag:b" asks for both.
-export function conditions(filter: string): { key: string; value: string; without: string }[] {
+export function conditions(filter: string): { id: string; key: string; value: string; without: string }[] {
   const all = terms(filter);
   const found = new Map<string, { key: string; value: string }>();
   for (const { key, parts } of all.map(parse))
-    for (const value of parts.map(bare)) if (value && !found.has(same(key, value))) found.set(same(key, value), { key, value });
+    for (const value of parts.map(bare)) if (value && !found.has(conditionId(key, value))) found.set(conditionId(key, value), { key, value });
   return [...found].map(([id, c]) => {
     const rest = all.flatMap((term, i) => {
       const { key, head, parts } = parse(term);
-      const left = parts.filter((p) => same(key, bare(p)) !== id);
+      const left = parts.filter((p) => conditionId(key, bare(p)) !== id);
       if (left.length === parts.length) return [term];
       if (!left.some(bare)) return [];
       // A value ending in a colon would take the next word as its own.
@@ -117,6 +115,6 @@ export function conditions(filter: string): { key: string; value: string; withou
       if (i < all.length - 1 && last.endsWith(':')) left[left.length - 1] = `"${last}"`;
       return [head + left.join(',')];
     });
-    return { ...c, without: rest.join(' ') };
+    return { id, ...c, without: rest.join(' ') };
   });
 }

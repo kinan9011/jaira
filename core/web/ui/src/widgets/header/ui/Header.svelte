@@ -129,7 +129,7 @@
   .open { color: var(--text2); font-size: 12px; font-variant-numeric: tabular-nums; }
   .badges { display: flex; flex-wrap: wrap; gap: 6px; }
   .badges:empty { display: none; }
-  .badges :global(button.badge) { border: 0; cursor: pointer; }
+  .badges :global(button.badge) { border: 0; }
   .grow { flex: 1; }
   .break, .menu { display: none; }
   .agents-slot, .filters-slot, .bell-slot { display: contents; }

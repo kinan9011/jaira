@@ -49,7 +49,7 @@
   .pop {
     position: fixed; margin: 0; right: auto; bottom: auto; max-width: none; padding: 8px; overflow: auto; visibility: visible;
     color: var(--text); background: var(--pop); border: 0; border-radius: var(--r-box); box-shadow: var(--sh-high);
-    font-size: 14px; font-weight: 400; text-align: left; transform-origin: top right; animation: pop var(--med) var(--curve);
+    transform-origin: top right; animation: pop var(--med) var(--curve);
   }
   .pop::backdrop { background: transparent; }
   .pop :global(h3) { margin: 0; padding: 8px 8px 4px; font-size: 12px; font-weight: 600; color: var(--text2); }

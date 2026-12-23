@@ -267,23 +267,21 @@
         {:else if repoInfo?.error}
           {@render cannotOpen()}
         {:else if listState === 'ready' && live.data}
-          <div class="state full">
-            <BoardPage
-              data={live.data}
-              repo={live.repo}
-              hold={(on) => (on ? pause() : resume())}
-              {refresh}
-              {show}
-              filter={route.q}
-              onquery={(q) => go({ q })}
-              onclear={() => go({ q: '', me: false })}
-              onaction={act}
-              notice={shell.notice}
-              ticket={ticket?.id ?? route.ticket}
-              onopen={(id) => go({ ticket: id })}
-              onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
-            />
-          </div>
+          <BoardPage
+            data={live.data}
+            repo={live.repo}
+            hold={(on) => (on ? pause() : resume())}
+            {refresh}
+            {show}
+            filter={route.q}
+            onquery={(q) => go({ q })}
+            onclear={() => go({ q: '', me: false })}
+            onaction={act}
+            notice={shell.notice}
+            ticket={ticket?.id ?? route.ticket}
+            onopen={(id) => go({ ticket: id })}
+            onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
+          />
         {:else if listState === 'ready' && live.boardError}
           <Hollow title="The board could not be read" action="Try again" busy={trying} onact={retry} alert>{live.boardError}</Hollow>
         {:else}
@@ -365,7 +363,6 @@
   .main.covered { position: absolute; inset: 0; visibility: hidden; }
   .view { flex: 1; min-height: 0; overflow: auto; }
   .state { padding: 1.25rem; }
-  .state.full { padding: 0; height: 100%; }
   .skeleton { display: flex; gap: 12px; height: 100%; padding: 4px 20px 20px; overflow: hidden; }
   .skel { flex: 0 0 288px; display: flex; flex-direction: column; gap: 8px; padding: 12px 6px; }
   .skel i { display: block; height: 112px; border-radius: var(--r-box); background: var(--neutral); animation: wait 1.6s ease-in-out infinite alternate; }
@@ -373,5 +370,4 @@
   @keyframes wait { to { opacity: 0.45; } }
   @media (max-width: 759px) { .skeleton { padding: 4px 12px 16px; } .skel { flex-basis: 82vw; } }
   .muted { color: var(--muted); }
-  code { font-family: var(--mono); }
 </style>

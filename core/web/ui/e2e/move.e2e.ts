@@ -99,7 +99,7 @@ after(async () => {
 
 beforeEach(async () => {
   await page.mouse.up(); // a failed test may have left the button down
-  await page.unrouteAll();
+  await page.unrouteAll({ behavior: 'ignoreErrors' }); // one may still be answering
   await page.goto(url);
   await page.reload();
   await page.locator('section.lane').first().waitFor();
@@ -591,7 +591,7 @@ async function inside(dlg: Locator) {
   await page.mouse.click(b.x + 4, b.y + 4);
 }
 
-const openSearch = () => page.getByRole('complementary', { name: 'Navigation' }).getByRole('button', { name: 'Search', exact: true }).click();
+const openSearch = () => sidebar().getByRole('button', { name: 'Search', exact: true }).click();
 
 test('a click beside a popup that holds nothing typed closes it, a click inside does not', async () => {
   const id = ticket('light dismiss');
@@ -1340,6 +1340,12 @@ test('z and c are quiet with focus in the panel, and work from the board beside 
   }
 });
 
+// Adds a repository to the running server and gives its key.
+const addRepo = (root: string) => page.evaluate(async (root) => {
+  const res = await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
+  return (await res.json()).key as string;
+}, root);
+
 // A second repository, served beside the first and told apart by its chat
 // model, and the first one's settings page to leave it from.
 async function repoTwo() {
@@ -1347,10 +1353,7 @@ async function repoTwo() {
   mkdirSync(join(two, '.jaira'), { recursive: true });
   for (const [cmd, ...args] of [['git', 'init', '-q'], [bin, 'init']]) execFileSync(cmd, args, { cwd: two, env, stdio: 'ignore' });
   writeFileSync(join(two, '.jaira', 'chat-model'), 'model-of-two\n');
-  const key = await page.evaluate(async (root) => {
-    const res = await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
-    return (await res.json()).key as string;
-  }, two);
+  const key = await addRepo(two);
   // Not read off the address: after an earlier test the app comes back on repo two.
   const one = await page.evaluate(async (two) => ((await (await fetch('/api/repos')).json()) as { key: string }[]).find((r) => r.key !== two)!.key, key);
   const open = (k: string) => page.evaluate((k) => (location.hash = `#/${k}/settings`), k);
@@ -2835,9 +2838,7 @@ test('a broken repository keeps its dot in the rail, and long names do not widen
   const dir = join(root, long);
   mkdirSync(dir, { recursive: true });
   for (const [cmd, ...args] of [['git', 'init', '-q'], [bin, 'init']]) execFileSync(cmd, args, { cwd: dir, env, stdio: 'ignore' });
-  await page.evaluate(async (root) => {
-    await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
-  }, dir);
+  await addRepo(dir);
   rmSync(join(dir, '.jaira'), { recursive: true, force: true });
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   await home();
@@ -2885,14 +2886,15 @@ test('at 759px the sidebar is a drawer, at 760px it is not', async () => {
 // --- the header's filter and agents, and the page states ---
 
 const menu = () => page.getByRole('dialog', { name: 'Filters' });
-const address_ = () => decodeURIComponent(page.url().replaceAll('+', ' '));
+const typedUrl = () => decodeURIComponent(page.url().replaceAll('+', ' '));
 const chip = (text: string) => page.getByRole('button', { name: `Remove filter ${text}`, exact: true });
 const notice = () => page.getByRole('status').filter({ hasText: /offline|could not be read/ });
 
 // Changes what the board answers say from now on.
 async function boardSays(change: (board: Record<string, unknown>) => void, on: Page = page) {
   await on.route(/\/board\?/, async (r) => {
-    const res = await r.fetch();
+    const res = await r.fetch().catch(() => null);
+    if (!res) return r.abort(); // the server is gone: fail as the browser would, or the page waits for ever
     const body = await res.json();
     change(body);
     await r.fulfill({ response: res, json: body });
@@ -2908,10 +2910,7 @@ async function freshRepo(t: TestContext, name: string) {
   at('git', 'config', 'user.name', 'e2e');
   at('git', 'config', 'user.email', 'e2e@example.invalid');
   at(bin, 'init');
-  const key = await page.evaluate(async (root) => {
-    const res = await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
-    return ((await res.json()) as { key: string }).key;
-  }, dir);
+  const key = await addRepo(dir);
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   return { dir, key, at, show: () => page.evaluate((k) => (location.hash = `#/${k}/board`), key) };
 }
@@ -2933,18 +2932,18 @@ test('a tick filters at once and again takes it out, u M t land in their group, 
   await page.getByRole('button', { name: /^Filters/ }).click(); // well inside the box's 200 ms
   const box = menu().getByRole('checkbox', { name: /^menutag/ });
   await box.check();
-  await until(() => address_().includes('q=menu tag:menutag'), `the tick lost the word: ${address_()}`);
+  await until(() => typedUrl().includes('q=menu tag:menutag'), `the tick lost the word: ${typedUrl()}`);
   await box.uncheck();
-  await until(() => !address_().includes('tag:') && address_().includes('q=menu'), `the untick: ${address_()}`);
+  await until(() => !typedUrl().includes('tag:') && typedUrl().includes('q=menu'), `the untick: ${typedUrl()}`);
   await page.keyboard.press('Escape');
   await menu().waitFor({ state: 'detached' });
-  assert.match(address_(), /q=menu/, 'Esc on the menu cleared the filter');
+  assert.match(typedUrl(), /q=menu/, 'Esc on the menu cleared the filter');
   // A value the board has no row for stays through a tick.
   await filterBox().fill('tag:ghost');
   await filterBox().press('Tab');
   await page.keyboard.press('t');
   await box.check();
-  await until(() => address_().includes('tag:ghost,menutag'), address_());
+  await until(() => typedUrl().includes('tag:ghost,menutag'), typedUrl());
 });
 
 test('each chip removes one filter, Clear all empties both, and the shown count counts the cards', async (t) => {
@@ -2966,17 +2965,17 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   };
   assert.equal(await counted(), 1);
   await chip('tag: y').click();
-  await until(() => address_().endsWith('q=alpha tag:x'), address_());
+  await until(() => typedUrl().endsWith('q=alpha tag:x'), typedUrl());
   await chip('tag: x').click();
   await inLane(b, 'human');
   assert.equal(await counted(), 2);
   await page.getByRole('button', { name: 'Needs me' }).click();
   await until(async () => (await counted()) === 1, 'needs me shows both');
   await chip('Needs me').click();
-  await until(() => !address_().includes('me=1'), 'the Needs me chip stayed');
+  await until(() => !typedUrl().includes('me=1'), 'the Needs me chip stayed');
   await page.getByRole('button', { name: 'Needs me' }).click();
   await page.getByRole('button', { name: 'Clear all' }).click();
-  await until(() => !address_().includes('q=') && !address_().includes('me=1'), address_());
+  await until(() => !typedUrl().includes('q=') && !typedUrl().includes('me=1'), typedUrl());
   assert.equal(await page.getByRole('button', { name: /^Remove filter/ }).count(), 0);
 
   // Typed words that read like another chip draw their own chip.
@@ -2984,12 +2983,12 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   await filterBox().fill('tag:x "tag: x" "Needs me"');
   await until(async () => (await page.getByRole('button', { name: /^Remove filter/ }).count()) === 4, 'four conditions, not four chips');
   await page.getByRole('button', { name: 'Clear all' }).click();
-  await until(() => !address_().includes('q=') && !address_().includes('me=1'), address_());
+  await until(() => !typedUrl().includes('q=') && !typedUrl().includes('me=1'), typedUrl());
 
   // A logbook card is a card drawn.
   r.at(bin, 'move', a, '--to', 'in-progress');
   r.at(bin, 'dod', a, '1', '--done', '--proof', 'x');
-  r.at('git', '-c', 'user.name=e', '-c', 'user.email=e@e', 'commit', '-q', '--allow-empty', '-m', `feat(${JSON.parse(r.at(bin, 'show', a, '--json')).handle}): x`);
+  r.at('git', 'commit', '-q', '--allow-empty', '-m', `feat(${JSON.parse(r.at(bin, 'show', a, '--json')).handle}): x`);
   r.at(bin, 'move', a, '--to', 'done', '--what', 'w', '--why', 'y', '--resolves', 'r', '--force');
   r.at(bin, 'logbook', a);
   await filterBox().fill('alpha');
@@ -3018,7 +3017,7 @@ test('the agents menu counts the live sessions, dims a quiet one and opens a tic
   assert.equal(await dlg.getByRole('button').count(), 1);
   await dlg.getByRole('button', { name: /on the ticket/ }).click();
   await dlg.waitFor({ state: 'detached' });
-  await until(() => address_().includes(`ticket=${id}`), 'the ticket did not open');
+  await until(() => typedUrl().includes(`ticket=${id}`), 'the ticket did not open');
 });
 
 test('picked cards show a bar with the count, Move and Clear', async () => {
@@ -3142,7 +3141,7 @@ test('offline says how many changes wait and never that they were pushed; Retry 
   await notice().filter({ hasText: 'Live updates are offline. 2 changes wait to be pushed.' }).waitFor();
   await page.getByRole('button', { name: 'Epics', exact: true }).click();
   await notice().waitFor();
-  await page.getByRole('button', { name: /^Board(, |$)/ }).click();
+  await boardButton().click();
   const id = ticket('made while offline');
   [own] = await serve(port);
   await page.getByRole('button', { name: 'Retry now' }).click();
@@ -3152,8 +3151,11 @@ test('offline says how many changes wait and never that they were pushed; Retry 
 });
 
 test('a read that fails beside a board on screen says so on every view', async () => {
+  let fail = false;
+  // Before the page loads: a route set while it still reads can hang that read.
+  await page.route(/\/board\?/, (r) => (fail ? r.fulfill({ status: 500, json: { error: 'disk on fire' } }) : r.continue()));
   await home();
-  await page.route(/\/board\?/, (r) => r.fulfill({ status: 500, json: { error: 'disk on fire' } }));
+  fail = true;
   await page.keyboard.press('r');
   await notice().filter({ hasText: 'The board could not be read again: disk on fire' }).waitFor();
   assert.ok(await page.locator('section.lane').count());

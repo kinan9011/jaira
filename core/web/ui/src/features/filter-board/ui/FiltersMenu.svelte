@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { slots, type BoardData } from '@/entities/board';
-  import { addValue, conditions, setTerm, splitTerm } from '@/shared/lib/filterterm';
+  import { addValue, conditionId, conditions, setTerm, splitTerm } from '@/shared/lib/filterterm';
   import { KEYS } from '@/shared/lib/keys';
   import Icon from '@/shared/ui/Icon.svelte';
   import Popover from '@/shared/ui/Popover.svelte';
@@ -37,7 +37,7 @@
   // A tick adds or takes out that one value; every other condition stays as typed.
   function pick(key: PickerKey, value: string, on: boolean) {
     if (on) return onquery(addValue(q, key, value));
-    const held = conditions(q).find((c) => c.key === key && c.value.toLowerCase() === value.toLowerCase());
+    const held = conditions(q).find((c) => c.id === conditionId(key, value));
     if (held) onquery(held.without);
   }
 

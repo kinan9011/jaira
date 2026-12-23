@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,18 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:43:53.001Z
+updated-at: 2026-12-23T05:50:34.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's. Critique round 2 fixed: a tick beside an open quote with a space after the colon no longer splits the typed condition."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (pure string function; Scan keeps non-missing stat errors), unusual input (814359 generated filters through addValue: 0 change an existing condition), permissions (no new input trusted)."
-review-summary: "1. core/web/ui/src/shared/lib/filterterm.ts addValue() (blocker, DoD 13, new in cc360a68): a space after the colon plus an open quote breaks the typed condition apart. Run: filter  tag: \"my ta  plus a tick on ui gives  tag:ui, \"my ta ; the space now stands outside quotes behind the comma, so the half-typed tag becomes a loose word that must also match (the old code gave  tag:\"my ta\",ui ). Without the space it is right:  tag:ui,\"my ta . Instead: when the term has an open quote, trim the start of that last part as the new value goes in before it, e.g. parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart()). Add one case to the \"added\" table in filterterm.test.ts: 'tag: \"b c' plus d gives 'tag:d,\"b c'."
+review-summary: "none"
 round: 3
 back-from: critique
 back-by: lane
 back-count: 2
+review-gaps: "Removed: the condition identity was written three times (filterterm.ts, FilterChips, FiltersMenu), now conditionId(); splitTerm uses bare(); the paused-or-reload branch stood twice in live.ts, now reread(); the singular/plural of agents twice in AgentsMenu; the wrapper div around BoardPage, whose CSS only undid its own padding; CSS without effect in Hollow, Popover, Header and App; in e2e the add-a-repository call three times, now addRepo(), plus the sidebar locators. Two unsteady e2e tests repaired (see note). 36 views compared old and new (1440 and 390px, light and dark): no difference beyond capture noise. Left: the one-line keyframes 'rise' in both Hollow and Notice (sharing it means styles.css, which other tickets edit); splitTerm/setTerm beside addValue/conditions (they really differ: merge against keep apart); the setTerm/Set difference for a value ending in a colon (older, critique round 2); the .sr rule in Header beside the similar one in Sidebar."
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
@@ -56,7 +57,7 @@ back-count: 2
 - [x] The update notice and the warnings are still reachable
   proof: e2e 'the warnings, to file and update badges open what they opened before'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: at cc360a68: npm test 355 pass; e2e chromium 162 pass, 10 new tests firefox pass; go test ./... all ok; dist rebuilt; core/release/notes/S95K9J.md
+  proof: at c42c5a85: npm test 356 pass; e2e chromium 162/162; go test ./... all ok; dist rebuilt; core/release/notes/S95K9J.md (Firefox last run at cc360a68: 10 new tests pass)
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Header, Popovers, Chips, Picked bar, Page states, key map
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
@@ -126,3 +127,5 @@ Checked: the five findings of round 1 and the commit that answers them (cc360a68
 How the finding was found: 14592 made-up filters through addValue, comparing conditions() before and after. 102 were wrong, all of this one kind; with the trim above, 0 are wrong.
 Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in core/filter/filter.go does not, although the comment on top of filterterm.ts says both follow the same rules. No case in terms.json covers it. The terminal board's gap is older than this ticket.
 - **2026-12-23 04:43 · Kinan** — critique round 2: fixed with the trim named in the finding. A throwaway brute force over 814359 (filter, key, value) cases compared conditions() before and after addValue: 0 wrong. No new release note line: the fault was never released and the tick line in S95K9J.md already says it. At this tree: npm test 356, e2e Chromium 162/162, go test ./... ok, dist rebuilt. Firefox not rerun (pure string function change).
+- **2026-12-23 04:44 · Kinan** — critique round 3: nothing left. Read only the finding of round 2 and the commit that answers it (c42c5a85): the trim is in addValue as named, the asked-for case is in filterterm.test.ts. An own run over 333333 made-up filters through addValue: 0 lost a condition, 0 missed the new value. npm test 356 pass. Still let stand: the setTerm / Set difference for a value ending in a colon (note of round 2).
+- **2026-12-23 05:36 · Kinan** — optimize: two e2e tests of this ticket failed now and then on a busy machine, on the code before this cleanup as well as after it. Cause is the test, not the page: (1) boardSays never answered a board read whose server had been killed, so the page waited for ever; it now aborts the request. (2) 'a read that fails beside a board on screen' set its route while the page was still reading, and Playwright then can hang the page's requests: 8 of 494 rounds failed (old binary 3 of 256, new 5 of 238), 0 of 372 with the route set before the page loads. The beforeEach unrouteAll now ignores a handler that is still answering. Known and left: Retry now joins a board read already on its way, so a read that never ends would block it; on 127.0.0.1 only the test produced that.

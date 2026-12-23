@@ -221,6 +221,11 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
     recheck = true;
     await Promise.all([loadRepos(), loadBoard()]);
   };
+  // As reloadAll, but a pause puts it off until resume.
+  const reread = () => {
+    if (s.paused) dirty = true;
+    else void reloadAll();
+  };
 
   function onEvent(kind: string, data?: string) {
     if (s.paused) {
@@ -254,8 +259,7 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
       if (es !== stream) return;
       attempt = 0;
       set({ offline: false, retrying: false });
-      if (s.paused) dirty = true;
-      else void reloadAll();
+      reread();
     };
     es.onerror = () => {
       if (es !== stream) return;
@@ -286,8 +290,7 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
       attempt = 0;
       set({ retrying: true });
       connect();
-      if (s.paused) dirty = true;
-      else void reloadAll();
+      reread();
     },
     stop() {
       running = false;

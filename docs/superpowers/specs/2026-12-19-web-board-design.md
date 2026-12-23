@@ -189,9 +189,9 @@ what was read).
   `Esc` or a press beside one closes it, presses nothing under it and gives the
   focus back.
   "Filters" holds People, Milestones and Tags; a tick applies at once, joins the
-  group's last condition as one more alternative and keeps the others. The agents button counts the sessions at work; its list
-  shows them live first, quiet ones dimmed and not counted, and a row with a
-  ticket opens it.
+  group's last condition as one more alternative and keeps the others. The
+  agents button counts the sessions at work; its list shows them live first,
+  quiet ones dimmed and not counted, and a row with a ticket opens it.
 - **Chips**: a row under the header, one per condition of the filter (and one for
   "Needs me"), each removing only itself; "Clear all"; the number of cards shown.
 - **Picked bar**: with cards picked, their count, "Move" (`m`) and "Clear".
