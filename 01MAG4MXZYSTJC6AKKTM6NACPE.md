@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T08:16:38Z
+updated-at: 2026-12-23T08:16:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1427758
 claimed-at: 2026-12-23T08:01:34Z
@@ -175,3 +175,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 08:01 · Kinan** — in-progress round 4 (testing send-back, key handlers): fixed at shared/lib/keys.ts, one 'a modal dialog is open' check for closesPanel, keyTaken, searchKey and panelKey, so every dialog is covered, MoveDialog and FileAway included. The answer box is no dialog: it keeps the focus in the field (read-only while sending), where Ctrl/Cmd-K still opens search on purpose. The Reject e2e passed before the fix too; Give back, Delete and answer failed. Left: a disabled Accept button in the sign-off box also drops focus to the page, but the panel is not modal there and accept() already ignores a second press.
 - **2026-12-23 08:02 · Kinan** — critique round 5: none. Read only the two bughunt findings of 07:07, the testing note of 07:19, commits 2fc41b7e and 79f0d6a3, and the conflict part of merge 7f3259e2. Both are answered: the check sits in shared/lib/keys.ts, and every window key handler that acts on a ticket, board or page (App, BoardPage, RoadmapPage, PanelSlot, TicketPanel) goes through it; move.e2e.ts has no doubled top-level name left. Let stand: Decide.svelte keeps the focus by hand (field.focus() and readonly), because the answer box is no dialog, so the modal check cannot cover it; pressing the button on a phone may therefore open the on-screen keyboard, not tried; the disabled Accept button dropping the focus (note of 08:01). Wording only: core/release/notes/6NACPE.md, last line, says Escape stays quiet while a dialog is open; Escape still closes the dialog, only the panel behind it stays. No test was run in this lane.
 - **2026-12-23 08:12 · Kinan** — dispatcher: the last line of core/release/notes/6NACPE.md says Escape stays quiet while a dialog is open. It is not so: Escape closes the dialog, only the panel behind it stays open. Whoever commits next on this ticket corrects that line in the same commit.
+- **2026-12-23 08:16 · Kinan** — optimize round 4: one guard folded, no behaviour changed; details in review-gaps. Checked on the rebuilt dist: npm test 337/337, go test ./core/web/... ./core/release/... exit 0, full e2e in Chromium 183/183. Not run: Firefox and the full Go suite (no Go file changed).
