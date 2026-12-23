@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:18:31Z
+updated-at: 2026-12-23T02:18:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -56,6 +56,15 @@ review-verdict-gaps: |-
   note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
   note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
   note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
+review-check: |-
+  1. In a terminal: cd /home/rukawa/orca/workspaces/jaira/44vtzy && go build -o ~/ai-tmp/jaira-44vtzy ./cmd/jaira (no Go on the host: run it in the golang:1.27 docker image).
+  2. cd into a repository with a jaira board and run ~/ai-tmp/jaira-44vtzy web --port 4800. Open the printed address. You see a grey page, white cards and a black New epic button.
+  3. seen by a person: click Board, Epics, Roadmap, Logbook, Release notes and Settings one by one. Every page is readable and nothing overlaps.
+  4. Click Theme at the bottom left until it says dark. Do step 3 again. Text is light on dark everywhere.
+  5. seen by a person, sidebar wide: from top to bottom you see logo, Search with Ctrl K, four views, repositories, then Release notes with a version, Settings, Theme. The orange number beside Board equals the cards left after you press h. Press h again.
+  6. seen by a person, rail: click the icon at the top right of the sidebar. Only icons and letter tiles remain, boards included. Hover an icon: its name appears. Click the icon again: the wide sidebar is back.
+  7. seen by a person, phone: make the window narrower than 760 pixels. The sidebar goes and a menu button appears. Click it, then click Epics: the drawer slides in and closes by itself.
+  8. Run: jaira note <a ticket id> '![x](https://example.invalid/x.png "hello")' and open that ticket. The note shows a link named x, no picture. In the browser tools, Network tab, every request goes to 127.0.0.1.
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
