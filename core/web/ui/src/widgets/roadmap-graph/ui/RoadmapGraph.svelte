@@ -83,7 +83,7 @@
 </div>
 
 <style>
-  .frame { overflow: auto; max-width: 100%; }
+  .frame { overflow: auto; max-width: 100%; max-height: 100%; }
   .canvas { position: relative; }
   svg { display: block; }
   .lane { stroke: var(--line2); stroke-dasharray: 4 4; }

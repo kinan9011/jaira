@@ -204,7 +204,8 @@ what was read).
   successor, down to the sibling or the next swimlane. A side sheet shows the
   open milestone (goal, progress, Show on board, Edit, Next colour, Remove, its
   tickets). Unplaced milestones are boxes under the picture. At phone width the
-  picture scrolls sideways in its frame and the sheet sits under it.
+  picture scrolls sideways in its frame and the sheet sits under it; opening a
+  milestone scrolls the sheet into view.
 - Dark and light follow `prefers-color-scheme`; settings override (D3).
 
 ## Card spec

@@ -44,6 +44,7 @@
   let turn = 0; // moves when another dialog is asked for: a late answer leaves that one alone
   let dlg = $state<HTMLDialogElement>();
   let graph = $state<{ focusTarget(t: Target, keep?: boolean): void }>();
+  let sheet = $state<HTMLElement>(); // the open milestone's side sheet
   let closing = false; // the dialog giving focus back must not move the selection
 
   // One native modal dialog holds whichever step is open; Escape closes it
@@ -135,6 +136,12 @@
   }
 
   const whereText = (after: string[]) => (after.length ? `after ${labelOf(after[0])}` : 'as a swimlane of its own');
+
+  // At phone width the sheet stands under the picture and the unplaced list.
+  function openSheet(id: string) {
+    detail = id;
+    void tick().then(() => sheet?.scrollIntoView({ block: 'nearest' }));
+  }
 
   // True when this [+] opened its dialog.
   async function activatePlus(t: Target) {
@@ -256,7 +263,7 @@
       sel = step(list, sel, dir);
       void tick().then(() => graph?.focusTarget(sel)); // a [+] exists once the selection is on its bubble
     } else if (e.key === 'Enter') {
-      if (sel.kind === 'bubble') detail = sel.id;
+      if (sel.kind === 'bubble') openSheet(sel.id);
       else void activatePlus(sel);
     } else if (e.key === 'e' && on) openEdit(on);
     else if (e.key === 'c' && on) void recolour(on);
@@ -292,7 +299,7 @@
         <RoadmapGraph
           bind:this={graph} {data} {sel}
           onselect={(t) => { if (!closing) sel = t; }}
-          onopen={(id) => (detail = id)}
+          onopen={openSheet}
           onplus={(t) => void activatePlus(t)}
         />
         {#if data.grid.bubbles.length === 0}
@@ -307,7 +314,7 @@
                 <li>
                   <MilestoneBox
                     milestone={m} on={detail === m.id} data-unplaced={m.id}
-                    aria-current={detail === m.id ? 'true' : undefined} onclick={() => (detail = m.id)}
+                    aria-current={detail === m.id ? 'true' : undefined} onclick={() => openSheet(m.id)}
                   />
                 </li>
               {/each}
@@ -317,7 +324,7 @@
       </div>
 
       {#if open}
-        <aside class="detail" aria-label="Milestone {open.label}" style:--l={tint?.light} style:--d={tint?.dark}>
+        <aside class="detail" bind:this={sheet} aria-label="Milestone {open.label}" style:--l={tint?.light} style:--d={tint?.dark}>
           <div class="bar">
             <span class="dot"></span>
             <h2>{open.label}</h2>
@@ -381,7 +388,7 @@
   .mark { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 20px 8px; padding: 6px 6px 6px 12px; border-radius: var(--r-el); background: var(--b-yellow); color: var(--t-yellow); overflow-wrap: anywhere; }
   .mark.error { background: var(--b-red); color: var(--t-red); }
   .body { flex: 1; min-height: 0; display: flex; align-items: flex-start; gap: 20px; padding: 4px 20px 20px; }
-  .graph { flex: 1; min-width: 0; max-height: 100%; overflow: auto; }
+  .graph { flex: 1; min-width: 0; align-self: stretch; overflow: auto; } /* a height the frame can be bounded by */
   .empty, .muted { color: var(--text2); }
   .unplaced { margin-top: 16px; }
   .unplaced h2 { margin: 0; }
@@ -418,7 +425,7 @@
 
   @media (max-width: 759px) {
     .body { flex-direction: column; align-items: stretch; overflow: auto; }
-    .graph { flex: none; max-height: none; }
+    .graph { flex: none; }
     .unplaced li { width: 100%; }
     .detail { width: auto; max-width: none; max-height: none; }
   }

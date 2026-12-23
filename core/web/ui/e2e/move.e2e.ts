@@ -2958,4 +2958,45 @@ test('every roadmap box holds its size and names its milestone, whatever its tex
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page scrolls sideways');
 });
 
+test('at phone width, opening a milestone brings its side sheet into view', async (t) => {
+  const m = await roadmaps();
+  const loose = [1, 2, 3, 4, 5].map((i) => `far${round}-${i}`);
+  for (const name of loose) jaira('milestone', 'create', name);
+  const row = (name: string) => page.getByRole('region', { name: 'Not on the roadmap' }).getByRole('button', { name: new RegExp(`^${name},`) });
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 390, height: 700 });
+  await row(loose[4]).waitFor();
+  const sheet = page.locator('aside.detail');
+  const seen = () => until(async () => {
+    const b = await sheet.boundingBox();
+    return !!b && b.y >= 0 && b.y < 500;
+  }, 'the side sheet stayed out of view');
+  for (const open of [() => m.bubble(m.a).click(), () => row(loose[0]).click(), () => m.bubble(m.a).press('Enter')]) {
+    await open();
+    await seen();
+    // The same milestone again, after scrolling away: nothing changes but the view.
+    await open();
+    await seen();
+    await page.keyboard.press('Escape');
+    await sheet.waitFor({ state: 'detached' });
+  }
+});
+
+test('a roadmap wider and taller than the window scrolls sideways within the window', async (t) => {
+  const m = await roadmaps();
+  for (let i = 0; i < 8; i++) await m.add(`lane${round}-${i}`);
+  for (let i = 0; i < 5; i++) {
+    const data = await (await page.request.get(`${url}api/repos/${page.url().split('#/')[1].split('/')[0]}/roadmap`)).json();
+    await m.add(`deep${round}-${i}`, [data.milestones.find((x: { name: string }) => x.name === (i ? `deep${round}-${i - 1}` : m.a)).id]);
+  }
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await m.bubble(`deep${round}-4`).waitFor();
+  const frame = await page.locator('[data-graph]').evaluate((f) => ({
+    bottom: f.getBoundingClientRect().bottom, wide: f.scrollWidth > f.clientWidth, tall: f.scrollHeight > f.clientHeight,
+  }));
+  assert.ok(frame.wide && frame.tall, JSON.stringify(frame));
+  assert.ok(frame.bottom <= 800, `the horizontal scrollbar is below the window: ${frame.bottom}`);
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));
