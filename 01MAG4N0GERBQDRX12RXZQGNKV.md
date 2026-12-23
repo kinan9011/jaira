@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:10Z
+updated-at: 2026-12-23T09:32:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -59,6 +59,8 @@ claimed-at: 2026-12-23T09:28:44Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Read the design (Main.dc.html 225, 274-288, 476-530, 808-866; board.css 118-122, 242-262, 281-291) and the notes 'plan 1' to 'plan 4' on this ticket. git fetch; merge origin/feat/web-board if it moved. If 6NACPE is in, the move dialogs sit in features/move-ticket/ui/MoveHost.svelte and the panel's writes in features/edit-ticket/model/actions.svelte.ts; if not, BoardPage.svelte and Actions.svelte
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
