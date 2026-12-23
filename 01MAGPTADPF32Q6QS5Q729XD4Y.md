@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T15:50:38Z
+updated-at: 2026-12-23T15:50:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -30,6 +30,9 @@ claimed-at: 2026-12-23T15:48:00Z
 ## Definition of Done
 
 - [ ] A ticket that lies in two logbook folders is shown once on the board, pinned by a Go test, and the Board page loads
+- [ ] Of two files of one ticket the board shows the one the ticket panel and the Logbook page read (FiledAwayIDs): the later folder's, and a file named for the id before a hand copy, whichever is read first; one table-driven Go test on LoggedSince covers both, the old folder name .jaira/sync/ included, and compares with LoadAnywhere
+- [ ] Acceptance rule: showing the older of two copies is better than losing the ticket. A copy inside the logbook window is shown even when the other copy is older than the window, undated or does not parse (Go test)
+- [ ] Seen in Chromium on a throwaway repo with the built binary: two folders and a hand copy each load the Board page with one filed card and no page error
 
 ## Options
 
