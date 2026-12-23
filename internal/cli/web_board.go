@@ -46,8 +46,8 @@ func openWebRepo(root string) (*web.Handle, error) {
 
 // WatchDirs are the directories a change in which the page shows live: the
 // tickets and sessions, .jaira itself, where the tag registry is rewritten,
-// the logbook, where a day's folder appears, the archive, and the milestone and lane
-// directories.
+// the logbook, where a day's folder appears, the archive, and the milestone and
+// lane directories.
 func (w *webSource) WatchDirs() []string {
 	return append([]string{w.s.TicketsDir(), w.s.SessionsDir(), w.s.LogbookDir(), w.s.ArchiveDir(), filepath.Dir(tag.Path(w.root))}, w.mdDirs()...)
 }

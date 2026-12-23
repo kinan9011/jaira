@@ -118,7 +118,7 @@ func TestWebListsATicketRejectedOnItsRef(t *testing.T) {
 		t.Fatalf("reject: %v\n%s", err, out)
 	}
 	b := hubOver(t, ada)
-	want := []string{"On the ref|ref|" + time.Now().UTC().Local().Format("2006-01-02") + "|ada|wontfix|never"}
+	want := []string{"On the ref|ref|" + time.Now().Format("2006-01-02") + "|ada|wontfix|never"}
 	if got := b.listed(); !slices.Equal(got, want) {
 		t.Errorf("list = %v; want %v", got, want)
 	}
@@ -361,8 +361,7 @@ func TestWebSeesTheArchiveChange(t *testing.T) {
 		return got.Fingerprint
 	}
 	before := scan()
-	copyFiled := filepath.Join(src.s.ArchiveDir(), "01ARZ3NDEKTSV4RRFFQ69G5FAV-pulled.md")
-	if err := os.WriteFile(copyFiled, []byte("x"), 0o644); err != nil {
+	if err := os.WriteFile(filepath.Join(src.s.ArchiveDir(), "01ARZ3NDEKTSV4RRFFQ69G5FAV-pulled.md"), []byte("x"), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if scan() == before {

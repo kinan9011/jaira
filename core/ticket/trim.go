@@ -166,9 +166,9 @@ func MergeCommits(derived, recorded []string) []string {
 // filesInLane hands them, so ref-only tickets stay where they are. prepare runs
 // on each ticket before its file moves (the callers stamp commits there); nil
 // skips it. only narrows the set to the tickets it takes, asked again under
-// each ticket's lock; nil takes the whole lane. A ticket that cannot be filed — unreadable, a stamp failure, a
-// name collision in the folder — is skipped and named rather than allowed to
-// jam the doorway: a sweep aborts on nothing, because the same failure would
+// each ticket's lock; nil takes the whole lane. A ticket that cannot be filed —
+// unreadable, a stamp failure, a name collision in the folder — is skipped and
+// named rather than allowed to jam the doorway: a sweep aborts on nothing, because the same failure would
 // repeat on every later landing and the lane would block for good. What moved
 // and what was skipped are both always reported. A ticket still owing an
 // after-done step is kept, not skipped: it comes back in kept, beside the

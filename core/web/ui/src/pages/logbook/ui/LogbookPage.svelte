@@ -28,6 +28,7 @@
     untrack(() => void shown.load(r));
   });
 
+  // The places without a Restore, and what the row says instead.
   const noRestore: Partial<Record<Entry['place'], string>> = {
     ref: '. Its file is not on this computer, so it cannot be restored here.',
     board: '. Its file is still among the tickets, so there is nothing to restore.',
@@ -70,7 +71,7 @@
           {#each g.rows as e (e.id)}
             <li class="set">
               <div class="row"><span class="id">{e.handle}</span><span class="title" title={e.title}>{e.title}</span></div>
-              {#if e.place === 'logbook' || e.place === 'archive'}
+              {#if !noRestore[e.place]}
                 <button class="btn sm" disabled={busyOf(repo, e.id, 'restore')} aria-label="Restore {e.handle}" onclick={() => restore(e)}>Restore</button>
               {/if}
               <span class="sub">{how(e)}{noRestore[e.place] ?? ''}</span>

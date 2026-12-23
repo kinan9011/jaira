@@ -64,9 +64,9 @@ func (w *webSource) Filed() ([]web.LogbookEntry, error) {
 	return out, nil
 }
 
-// logbookEntry is a ticket off the board as the page lists it. An archived ticket stores
-// no archive date and no archiver, so its last change stands in; a logbook
-// folder holds initials only, so the name is the last writer too.
+// logbookEntry is a ticket off the board as the page lists it. An archived
+// ticket stores no archive date and no archiver, so its last change stands in;
+// a logbook folder holds initials only, so the name is the last writer too.
 func logbookEntry(t *ticket.Ticket, place link.Place, who *people.List) web.LogbookEntry {
 	e := web.LogbookEntry{
 		ID: t.ID, Handle: ticket.Handle(t.ID), Title: t.Title,
