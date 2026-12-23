@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:26:44Z
+updated-at: 2026-12-23T03:26:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-23T02:43:12Z
 
 - [x] Four tabs with counts and arrow keys; the panel opens on Review for a ticket in signoff
   proof: e2e 'tabs: a sign-off opens on Review, arrows, Home and End choose'; TicketPanel.svelte tablist
-- [ ] Accept, Give back (asks for a note) and Answer work, and show a refusal in place
+- [x] Accept, Give back (asks for a note) and Answer work, and show a refusal in place
+  proof: e2e 'an answer is saved as a note', 'Give back keeps its text on Escape, shows a refusal in the dialog', 'Accept after another session sent the ticket back is refused'
 - [ ] Checklist boxes step todo, doing, done; superseded and proof can still be set
 - [ ] Every field editable today is still editable
 - [ ] Reject, Delete and Give back are dialogs; a, R and X still work
