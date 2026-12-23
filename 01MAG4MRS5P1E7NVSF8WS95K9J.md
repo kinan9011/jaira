@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:24:58Z
+updated-at: 2026-12-23T03:44:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-23T02:48:35Z
 
 ## Definition of Done
 
-- [ ] The Filters popover applies at once; u, t and M open it
+- [x] The Filters popover applies at once; u, t and M open it
+  proof: e2e/move.e2e.ts 'a tick filters at once and again takes it out, u M t land in their group'; FiltersMenu.svelte
 - [ ] Each chip removes one filter; Clear all and the shown count are right
 - [ ] The agents popover lists sessions and opens their ticket; quiet ones are dimmed and not counted
 - [ ] Picked cards show a bar with count, Move and Clear
