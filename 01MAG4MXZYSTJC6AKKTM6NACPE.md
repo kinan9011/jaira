@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:40:58Z
+updated-at: 2026-12-23T14:41:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -51,17 +51,19 @@ test-verdict: "pass: at 9d09fa26 go vet and go test -race -count=1 ./... exit 0 
 review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds at 9d09fa26, and both edges of the last review are answered. Three small edges are left. Item 9, seen by a person, is open as it should be"
 review-round: 8
 review-check: |-
-  1. In /home/rukawa/orca/workspaces/jaira/6nacpe build the binary: docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6nacpe ./cmd/jaira
+  1. Build the binary: cd /home/rukawa/orca/workspaces/jaira/6nacpe && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-6nacpe ./cmd/jaira
   2. Go to a repository with a board you can play with and run: /home/rukawa/ai-tmp/jaira-6nacpe web --port 4801. The page opens.
   3. Click a ticket in signoff. It opens on the Review tab; Accept and Give back stand under the title without scrolling.
-  4. Press Give back, type a note, press Escape. The dialog closes, the note is listed as unsaved text at the top and the ticket has not moved.
-  5. Open a ticket with a question (or type one under Overview, Question). The box "The agent asks" appears with an answer field and the lane in-progress chosen.
-  6. Type an answer and press "Answer and resume". The ticket moves to in-progress, the box is gone, and the Notes tab ends with your answer and "Question was: ...".
-  7. Open a ticket in blocked. The reason stands under the title beside a red "blocked" mark; no answer box.
-  8. Open a normal ticket. No box; press a checklist box twice: it goes to doing, then done.
-  9. Press "Theme" at the bottom left until the page is dark and look at the tickets of steps 3, 5, 7 and 8 again: all text is readable.
-  10. Make the window 390 pixels wide (F12, phone view) and look at the same four again: the panel fills the screen, the buttons of steps 3 and 5 are in view without scrolling.
-  11. Steps 3 to 10 are the definition-of-done item "seen by a person": tick it if they looked right.
+  4. Press Give back, pick another lane, type a note, press Escape. The dialog closes, the note is listed as unsaved text at the top and the ticket has not moved.
+  5. Press Discard there, then Give back again. The note is gone and the lane is back to in-progress.
+  6. Open a ticket with a question (or type one under Overview, Question). The box "The agent asks" appears with an answer field and the lane in-progress chosen.
+  7. Type an answer and press "Answer and resume". The ticket moves to in-progress, the box is gone, and the Notes tab ends with your answer and "Question was: ...".
+  8. Open a ticket in blocked. The reason stands under the title beside a red "blocked" mark; no answer box.
+  9. Open a normal ticket. No box; press a checklist box twice: it goes to doing, then done.
+  10. Open a ticket an agent is working on right now. Its card and the line under the panel's title name the same agent and the same work.
+  11. Press "Theme" at the bottom left until the page is dark and look at the tickets of steps 3, 6, 8 and 9 again: all text is readable.
+  12. Make the window 390 pixels wide (F12, phone view) and look at the same four again: the panel fills the screen, the buttons of steps 3 and 6 are in view without scrolling.
+  13. Steps 3 to 12 are the definition-of-done item "seen by a person": tick it if they looked right.
 review-verdict-gaps: |-
   note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:102 - a ticket rejected out of a work lane while its session is still fresh shows "opus: writing tests" beside "Rejected" and "Read only: filed away in the archive" (seen in the browser); nothing is written and it ends when the session goes quiet. Fix: show the agent line only where placeOf(ticket) is the board and it is not rejected
   note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:93 - a ticket in a lane its board has no file for names its agent on the card but not in the panel, because panel.lanes leaves that lane out. Fix: treat an unknown lane as a work lane there, as the board does
