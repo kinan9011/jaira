@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:14:55Z
+updated-at: 2026-12-23T14:18:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -238,3 +238,4 @@ This replaces the stop before testing: the ticket goes through to signoff.
 Let stand: the panel no longer shows a quiet session or a second one on the same ticket. That follows from the one shared rule, that line was new with this ticket (0d41e07b), and the agents menu in the header still lists every session. The cast 'as unknown as BoardTicket' in TicketPanel.svelte: ticketState reads only 'filed' and the lane there, and the ticket's own shape has no 'filed'.
 Not run here: e2e and the Go suite. The claim is another shell's (DZQ75T-581878) and was not stolen.
 - **2026-12-23 14:14 · Kinan** — optimize round 8: no code to clean; one missing release note line and one stale comment corrected, no behaviour changed; details in review-gaps. Checked: npm test 385/385 before the comment edit, session.test.ts after it, go test ./core/web/... ./core/release/... exit 0, a fresh build equals the committed dist. Not run: e2e and the full Go suite (testing lane, once). origin/feat/web-board is still 6f3e067a, already merged. The claim is another shell's (DZQ75T-581878) and was not stolen.
+- **2026-12-23 14:18 · Kinan** — bughunt: change: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:101-103 - class: the panel's agent line asks ticketState, the card's rule, with inputs the card does not have, so panel and card disagree about one ticket. The cast FullTicket as BoardTicket hides that a panel ticket has no 'filed' (it has filed_away and rejected), and the lane is looked up in panel.lanes, which leaves out a lane the board has no file for (internal/cli/web_panel.go:77), while the board adds that lane as kind work. Example 1: a ticket rejected out of in-progress while its session is younger than 20 minutes shows 'opus: at it b' with the green dot, next to 'Rejected: wontfix' and 'Read only: filed away in the archive'. Example 2: a ticket whose status is a lane without a file: the card says 'at it c / opus', the panel names no agent. Edge, not a blocker: both need a fresh session on such a ticket, nothing is written, and the session record itself is true. ran: a scratch playwright script against a real jaira web built from this source, with jaira checkpoint for three tickets; the control in in-progress agrees in card and panel (exit 0). blame: 35d4f78a names the ticket
