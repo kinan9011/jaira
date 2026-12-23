@@ -14,6 +14,8 @@ export interface BoardLane {
   requires_human_exit?: boolean;
   // A lane the board has no file for: shown after the others, read-only.
   unknown?: boolean;
+  // An agent runs the lane.
+  agentic?: boolean;
 }
 
 export type Band = '' | 'agent' | 'review' | 'human';
@@ -55,6 +57,11 @@ export interface BoardTicket {
   epics?: string[];
   // The day a logbook card was filed, 'YYYY-MM-DD'.
   filed?: string;
+  dod_items?: { state: string }[] | null;
+  round?: number;
+  question?: string;
+  blocked_by?: string[] | null;
+  blocked_reason?: string;
   [field: string]: unknown;
 }
 

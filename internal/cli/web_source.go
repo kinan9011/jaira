@@ -340,7 +340,7 @@ func webLane(l *lane.Lane) web.Lane {
 	return web.Lane{
 		ID: l.ID, Name: l.Name, Kind: kind,
 		RequiresQuestion: l.RequiresQuestion, RequiresHumanExit: l.RequiresHumanExit,
-		Unknown: l.Unknown,
+		Unknown: l.Unknown, Agentic: l.Agentic,
 	}
 }
 

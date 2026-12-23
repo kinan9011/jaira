@@ -333,9 +333,11 @@ func TestWebListsLanesInBoardOrderWithKind(t *testing.T) {
 	var lanes []web.Lane
 	webGet(t, (&web.Server{Source: src}).Handler(), "/api/lanes", &lanes)
 	kind := map[string]string{}
+	agentic := map[string]bool{}
 	var order []string
 	for _, l := range lanes {
 		kind[l.ID] = l.Kind
+		agentic[l.ID] = l.Agentic
 		order = append(order, l.ID)
 	}
 	if len(order) == 0 || order[0] != "backlog" {
@@ -344,6 +346,20 @@ func TestWebListsLanesInBoardOrderWithKind(t *testing.T) {
 	for id, want := range map[string]string{"backlog": "work", "human": "human", "signoff": "human", "done": "terminal", "blocked": "parking"} {
 		if kind[id] != want {
 			t.Errorf("%s is %q, want %q", id, kind[id], want)
+		}
+	}
+	// The page draws agent and manual lanes with different icons, on the board
+	// answer too.
+	board, err := src.Board("", "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, l := range board.Lanes {
+		agentic["board:"+l.ID] = l.Agentic
+	}
+	for id, want := range map[string]bool{"in-progress": true, "backlog": false, "todo": false, "human": false, "done": false, "blocked": false} {
+		if agentic[id] != want || agentic["board:"+id] != want {
+			t.Errorf("%s agentic = %v, on the board %v, want %v", id, agentic[id], agentic["board:"+id], want)
 		}
 	}
 }

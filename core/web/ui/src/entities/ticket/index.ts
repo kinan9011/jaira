@@ -9,6 +9,6 @@ export type { FullTicket, Item } from './model/full';
 export { fetchFull } from './api/full';
 export { blockers, linkFor, firstBlocker, commitsLabel, placeOf } from './model/full';
 export { panel, loadPanel, putPanel } from './model/panel.svelte';
-export { cardFlags, milestoneColours, tagColours, type Flag } from './model/card';
-export { sessionLines } from './model/session';
+export { milestoneChips, tagChips } from './model/card';
+export { sessionLines, workOf } from './model/session';
 export { default as BoardCard } from './ui/BoardCard.svelte';

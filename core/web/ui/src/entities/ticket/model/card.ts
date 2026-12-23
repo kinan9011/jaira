@@ -1,11 +1,9 @@
-import type { BoardData, BoardLane, BoardTicket } from '@/entities/board';
+import type { BoardData, BoardLane, BoardTicket } from '../../board/model/types.ts';
+import type { TicketState } from '../../board/model/columns.ts';
 
-export type Tone = 'warn' | 'err' | 'asks' | 'review' | 'agentic' | 'meta' | 'ok';
-
-export interface Flag {
-  id: string;
+export interface Badge {
   text: string;
-  tone: Tone;
+  tone: '' | 'orange' | 'red' | 'yellow' | 'purple' | 'blue';
   title: string;
 }
 
@@ -31,41 +29,64 @@ export function goalLine(goal: string | undefined): string {
   return (goal ?? '').replace(/\s+/g, ' ').trim().slice(0, 300);
 }
 
-// The flags of a card, in the order of the terminal board's card and with its
-// wording. State is a glyph and a word, never colour alone. Every rule that
-// needs more than the ticket and its lane arrives from the server in t.card.
-export function cardFlags(t: BoardTicket, lane: BoardLane | undefined, unsent: ReadonlySet<string>): Flag[] {
-  const out: Flag[] = [];
-  const add = (id: string, text: string, tone: Tone, title: string) => out.push({ id, text, tone, title });
-  const c = t.card;
-  if (t['behind-ref']) add('behind', '⇣ pull', 'asks', `The file here is older than its ref; this shows the ref. 'jaira pull ${t.handle}' brings the file up to it.`);
-  if (t.filed !== undefined) add('filed', `⎙ filed ${filedDay(t.filed)}`, 'ok', `In the logbook; 'jaira restore' brings it back.`);
-  if (t.ready === false) add('spec', '○ spec', 'warn', 'Not ready: goal, definition of done, context or assignee is missing.');
-  if (c?.blocked) add('blocked', '■ blocked', 'err', 'Waiting on a blocker that is not finished.');
-  if (lane?.requires_question) add('asks', '▲ asks', 'asks', 'Waits for an answer.');
-  else if (lane?.requires_human_exit) add('signoff', '◆ sign off', 'review', 'Waits for a person to accept it.');
-  if (c?.unworked) add('unworked', '◇ unworked', 'agentic', "This lane's work has not been run on the ticket yet.");
-  if (t.updated_by && c && !c.updated_by_me) add('by', `✎ ${cut(t.updated_by, 10)}`, 'asks', `Last changed by ${t.updated_by}.`);
-  if (t['on-ref-only']) add('ref', '⇢ pull', 'asks', `Only on its ref; 'jaira pull ${t.handle}' brings it here.`);
-  if (unsent.has(t.id)) add('unsent', '⇅ unsent', 'meta', 'Written here, not yet on the remote.');
-  if (c && c.plan_total > 0) add('plan', `Plan ${c.plan_done}/${c.plan_total}`, 'meta', 'Plan steps settled.');
-  if (c && c.dod_total > 0) add('dod', `DoD ${c.dod_done}/${c.dod_total}`, 'meta', 'Definition of done items settled.');
-  if (t.epics?.length) add('epic', `◈ ${cut(t.epics[0], 14)}${t.epics.length > 1 ? ` +${t.epics.length - 1}` : ''}`, 'meta', `In epic ${t.epics.join(', ')}.`);
-  const commits = t.commits?.length ?? 0;
-  if (commits > 0) add('commits', `✓ ${commits}`, 'ok', 'Commits recorded.');
-  if (t.executed_by) add('model', cut(t.executed_by, 8), 'agentic', `Last run by ${t.executed_by}.`);
+// The one badge of a card: why it does not move. state is ticketState's, so a
+// finished card and one an agent works carry none.
+export function stateBadge(t: BoardTicket, lane: BoardLane, state: TicketState): Badge | null {
+  const b = (text: string, tone: Badge['tone'], title: string) => ({ text, tone, title });
+  if (state === 'wait') {
+    return lane.requires_human_exit && !t.question && !lane.requires_question
+      ? b('Sign off', 'orange', 'Waits for a person to accept it.')
+      : b('Asks you', 'orange', t.question || 'Waits for an answer.');
+  }
+  if (state === 'done' || state === 'work') return null;
+  if (lane.kind === 'parking') return b('Waiting', 'red', t.blocked_reason || 'Parked until something outside is done.');
+  if (t.card?.blocked) {
+    // With several blockers the board does not say which one is still open.
+    const all = (t.blocked_by ?? []).map((e) => (/^pr#/i.test(e.trim()) ? `PR #${e.trim().slice(3)}` : e.slice(-6)));
+    return b(all.length === 1 ? `After ${all[0]}` : 'Blocked', 'red', all.length ? `Blocked by ${all.join(', ')}.` : 'Waiting on a blocker that is not finished.');
+  }
+  if (t.ready === false) return b('Needs spec', 'yellow', 'Not ready: goal, definition of done, context or assignee is missing.');
+  if (t.card?.unworked) return b('Unworked', 'purple', "This lane's work has not been run on the ticket yet.");
+  return null;
+}
+
+// Where the card stands beside its state.
+export function placeBadges(t: BoardTicket, unsent: ReadonlySet<string>): Badge[] {
+  const out: Badge[] = [];
+  const add = (text: string, tone: Badge['tone'], title: string) => out.push({ text, tone, title });
+  if (t['behind-ref']) add('Pull', 'blue', `The file here is older than its ref; this shows the ref. 'jaira pull ${t.handle}' brings the file up to it.`);
+  if (t['on-ref-only']) add('Read-only', '', `Only on its ref; 'jaira pull ${t.handle}' brings it here.`);
+  if (t.filed !== undefined) add(`Filed ${filedDay(t.filed)}`.trim(), '', "In the logbook; 'jaira restore' brings it back.");
+  if (unsent.has(t.id)) add('Unsent', '', 'Written here, not yet on the remote.');
   return out;
 }
 
-// The colours of a ticket's tags in order, and of the first milestones that
-// hold it in file order. 0 is "no colour" for a milestone.
-export function tagColours(t: BoardTicket, tags: BoardData['tags']): (number | undefined)[] {
-  return (t.tags ?? []).slice(0, 3).map((n) => (Object.hasOwn(tags, n) ? tags[n] : undefined));
+// One tick per definition-of-done item; superseded is settled, as in DoD n/m.
+export function ticks(t: BoardTicket): ('done' | 'doing' | '')[] {
+  return (t.dod_items ?? []).map((i) => (i.state === 'done' || i.state === 'superseded' ? 'done' : i.state === 'doing' ? 'doing' : ''));
 }
 
-export function milestoneColours(t: BoardTicket, milestones: BoardData['milestones']): (number | undefined)[] {
-  return milestones
-    .filter((m) => m.members?.includes(t.id))
-    .slice(0, 3)
-    .map((m) => (m.colour > 0 ? m.colour : undefined));
+// The round worth naming: from the second on, while the ticket is still worked.
+export function roundOf(t: BoardTicket, lane: BoardLane): number {
+  return t.filed === undefined && lane.kind !== 'terminal' && (t.round ?? 0) > 1 ? t.round! : 0;
 }
+
+export interface Chips {
+  shown: { name: string; colour: number | undefined }[];
+  rest: string[];
+}
+
+// The first two tags, and the first milestone that holds the ticket in file
+// order; the others are named behind a +n. A milestone's colour 0 is none.
+export function tagChips(t: BoardTicket, tags: BoardData['tags']): Chips {
+  const all = t.tags ?? [];
+  return { shown: all.slice(0, 2).map((name) => ({ name, colour: Object.hasOwn(tags, name) ? tags[name] : undefined })), rest: all.slice(2) };
+}
+
+export function milestoneChips(t: BoardTicket, milestones: BoardData['milestones']): Chips {
+  const all = milestones.filter((m) => m.members?.includes(t.id));
+  return { shown: all.slice(0, 1).map((m) => ({ name: m.name, colour: m.colour > 0 ? m.colour : undefined })), rest: all.slice(1).map((m) => m.name) };
+}
+
+// The letter of an avatar: the first whole character, an emoji included.
+export const initial = (name: string) => (new Intl.Segmenter().segment(name.trim()).containing(0)?.segment ?? '').toUpperCase();

@@ -24,6 +24,8 @@
     pause: 'M8.5 5v14M15.5 5v14',
     warn: 'M12 4l9 16H3zM12 10v4.5M12 17.2h0',
     file: 'M6 4h8l4 4v12H6zM14 4v4h4M9 13h6M9 16h4',
+    bot: 'M6 8h12a2 2 0 012 2v8a2 2 0 01-2 2H6a2 2 0 01-2-2v-8a2 2 0 012-2zM12 4v4M12 3.5h0M9 13h0M15 13h0M9 17h6',
+    inbox: 'M4 13l3-8h10l3 8v6H4zM4 13h5l1.5 3h3L15 13h5',
     user: 'M12 4a4 4 0 100 8 4 4 0 000-8zM5 20a7 7 0 0114 0',
   } as const;
   export type IconName = keyof typeof PATHS;

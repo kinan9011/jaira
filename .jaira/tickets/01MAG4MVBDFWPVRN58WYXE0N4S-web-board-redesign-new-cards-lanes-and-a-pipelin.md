@@ -1,0 +1,129 @@
+---
+id: 01MAG4MVBDFWPVRN58WYXE0N4S
+title: "Web board redesign: new cards, lanes and a pipeline overview"
+status: critique
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "One look at the board shows where every ticket is, which ones agents work on and which ones wait for you."
+context: |-
+  A card shows up to 13 text flags between two colour bars (entities/ticket/ui/BoardCard.svelte, entities/ticket/model/card.ts), and there is no overview once lanes scroll off screen.
+  New card: id, milestone, avatar, two-line title, goal, one badge, round, progress ticks, two tags, and what the agent is doing.
+  New above the lanes: a flow map with one mark per ticket, at most 5 per lane (3 with more than 10 lanes) and then +n; a click jumps to the lane and it takes drops.
+  Lanes become 288px, frameless, with sticky headers and one shared scroller.
+  Read Main 123-161, 422-437, 719-747 and board.css 126-179.
+  Agent text comes from `sessions` by ticket id; the round is already in the ticket JSON.
+  The board answer sends kind "work" for agent and manual lanes alike (core/web/web.go, the Lane kinds), so different icons need a new `agentic` flag.
+  Keep the browser's own drag; the e2e tests rely on it.
+  Decided by Kinan (2026-12-23): the spec's "Card spec" asks for the same facts as the terminal card. Follow the design instead: changed-by, commits, epic, last model and plan count move to the ticket panel; pull, filed and read-only stay on the card.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "The card matches the design; badge, ticks and round are unit-tested"
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-23T00:26:01Z
+updated-at: 2026-12-23T08:12:46.001Z
+updated-by: Kinan
+claimed-by: DZQ75T-343424
+claimed-at: 2026-12-23T07:28:34Z
+outcome-what: "New web board cards (one badge, ticks, round, agent line), flow map above the lanes, one-scroller 288px lanes with sticky headers, agent/manual lane icons from a new 'agentic' field, card-shaped drag image."
+outcome-why: Cards carried up to 13 flags and there was no overview once lanes scrolled off screen.
+outcome-resolves: "One look shows each ticket's place and state (card badge and flow map share ticketState); dropped facts stay in the ticket panel. Checked: concurrency (only timers and observers, cleaned up), error paths (no new writes), unusual input (unit tests and browser check), permissions (ticket text only as text nodes; drag image cloned, no innerHTML). Person still has to see: full board light/dark, drag of one and three cards, phone width, drag picture in Firefox and Chrome, edge scrolling."
+---
+
+# Web board redesign: new cards, lanes and a pipeline overview
+
+## Definition of Done
+
+- [x] The card matches the design; badge, ticks and round are unit-tested
+  proof: core/web/ui/src/entities/ticket/ui/BoardCard.svelte; card.test.ts 'one badge...', 'one tick per item...', 'the round shows from 2 on...'
+- [x] Pull, filed and read-only cards still say so on the card
+  proof: card.ts placeBadges; core/web/ui/e2e/move.e2e.ts 'a card says pull, read-only and unsent...' and 'a filed card cannot be dragged or picked'
+- [x] Flow map shows one mark per ticket, capped as in the design with +n for the rest, jumps on click, takes drops and shows the visible range
+  proof: core/web/ui/src/widgets/board/ui/Flow.svelte; flow.test.ts; core/web/ui/e2e/move.e2e.ts 'the flow map has a mark per ticket and +n...'
+- [x] Agent and manual lanes have different icons, from `agentic` in the board answer (Go test)
+  proof: internal/cli/web_test.go TestWebListsLanesInBoardOrderWithKind; bot/inbox icons in Board.svelte
+- [x] Empty lanes still take drops; z, c and dragging several cards still work
+  proof: core/web/ui/e2e/move.e2e.ts 'a thin empty strip takes a drop', 'z and c are quiet...', 'Ctrl-clicked cards move together with a count...'
+- [x] The Card spec section is rewritten to the new card
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md 'Card spec'
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 330/330; e2e Firefox 166/166, Chromium 165/166 with 'a note asked first...' passing alone; go test ./... exit 0; dist rebuilt; core/release/notes/XE0N4S.md
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: spec: Card spec, Flow map, Board bullet, API table (agentic), drag and key sections
+- [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
+- [x] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
+  proof: core/web/ui/e2e/move.e2e.ts 'a card says pull... and leaves the panel its other facts'
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: existing e2e tests unchanged and passing; ring, filter highlight, File away, logbook cards kept in BoardCard.svelte/Board.svelte
+- [x] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
+  proof: core/web/ui/e2e/move.e2e.ts 'File away stays on the thin last lane when Needs me hides all its cards'
+- [x] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane or open question) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
+  proof: entities/board/model/columns.ts ticketState; card.test.ts 'one state by one rule...'
+- [x] Odd content does not break a card or the map: no title, goal, assignee, tags, milestone or checklist; a 300-character word; a name that starts with an emoji; 0, 12 and 60 checklist items, superseded ones counted as settled; markup shown as text; 0 and 200 tickets in a lane; 14 lanes with the ticket panel open, +n never cut off
+  proof: card.test.ts 'two tags and one milestone...', 'odd text...', 'one tick per item...'; browser check: 14 lanes with panel open clipped [] for +197, 200 cards, ticket with no title/goal, 300-char word, emoji name, 60 ticks, markup as text
+- [x] A drop lands wherever the pointer is in a lane's column, also low on a short or empty lane while the board is scrolled down, and on the flow map; an unknown lane takes none on either (e2e)
+  proof: core/web/ui/e2e/move.e2e.ts 'a drop low on a short or thin lane...', flow map drop, 'text, a file ... unknown lane is no target'
+- [x] Without a mouse, with reduced motion and in forced colours: flow map buttons have a name with the ticket count, the current card is never under the sticky header, ring and marks stand still and stay visible
+  proof: Flow.svelte aria-label with count; core/web/ui/e2e/move.e2e.ts 'a drop low ... no card hides under its header'; forced-colors + reduced-motion screenshot: marks and ticks visible, ring animation none
+- [x] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
+  proof: session.test.ts 'work by ticket...' (quiet/undated session names no agent); card.ts stateBadge 'Blocked' when several blockers
+- [ ] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
+
+## Options
+
+- [ ] brainstorm
+- [x] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [x] Merge origin/feat/web-board first and look whether S95K9J and 6NACPE are in it: both edit Board.svelte/BoardPage.svelte, session.ts, web_source.go and the spec. S95K9J's 'lead' snippet (page states) must stay, drawn inside the board scroller before the lanes
+- [x] Go, test first: add Agentic (json agentic,omitempty) to web.Lane in core/web/web.go, fill it from l.Agentic in webLane (internal/cli/web_source.go). Extend TestWebListsLanesInBoardOrderWithKind (web_test.go) and one check on GET board: in-progress agentic, backlog/todo/human/done/blocked not
+- [x] entities/board: agentic on BoardLane and on lane/model/types.ts Lane; dod_items, round, question typed on BoardTicket; export waitsForPerson from columns.ts and use that one rule everywhere. laneColour: a work lane that is not agentic is var(--icon2), the agent lanes keep the hues by position
+- [x] entities/ticket/model/card.ts, tests first (card.test.ts): replace cardFlags by stateBadge(t, lane, working) = one or none, placeBadges(t, unsent) = Pull, Read-only, Filed <day>, Unsent, ticks(t), roundOf(t, lane), and tags (2) / milestone (1) each with the number left over. Order and wording: see the note 'card rules'
+- [x] entities/ticket/model/session.ts, tests first: workOf(sessions, staleAfterMs, now) = ticket id to {doing, model}, quiet sessions left out, the newest wins when two name one ticket. A 30 s clock in Board.svelte lets a silent agent go quiet, as SessionsStrip does
+- [x] entities/board/model/flow.ts, tests first (flow.test.ts): marks(column, working, lanes) = kinds plus the rest as +n (cap 5, 3 with more than 10 lanes), and visibleRange(laneRects, stageRects, left, right) = start and width of the bar
+- [x] Rewrite BoardCard.svelte to board.css 157-179: id, milestone dot and name, avatar / two-line title / goal / badge, Unsent, round, ticks with n/m, tags / doing line. Keep button.title, .handle, .card.selected, filter highlights and the ring; drop both colour bars. New icons bot, inbox in Icon.svelte
+- [x] Rewrite the layout in Board.svelte to board.css 145-155: one scroller for both axes with an inner .lanes wrapper (see the note 'why a wrapper'), 288px lanes, sticky headers, 44px thin lanes, 'Nothing here' in a widened empty lane, no alternating shade, .cur ring, faded cards while they are dragged. Agent / manual icon with a title that says which
+- [x] File away on the thin last lane: an icon button named 'File away' above the sideways name, whenever toFile.ids is not empty. The wide header keeps its text button
+- [x] New widgets/board/ui/Flow.svelte above the scroller: one button per lane (board.css 126-143), jump scrolls the lane to the middle and the board to its top, takes the drop with the same handlers as the lanes and lights up with them, bar follows scroll, resize and lane changes (ResizeObserver)
+- [x] features/move-ticket/model/drag.ts: the drag image is a tilted copy of the card with the count badge (cloneNode, no innerHTML, content-visibility off on the copy, removed in the next task). setDragImage and the browser's own drag stay
+- [x] BoardPage.svelte: j/k and arrows scroll the whole card (li) into view, with a scroll margin so the sticky header never covers it
+- [x] Phone (759px), reduced motion, forced colours: lanes min(300px, 82vw) with scroll snap, flow map scrolls sideways and has no bar, ring stands still, marks/ticks/dots keep their colour in forced colours
+- [x] e2e/move.e2e.ts: adapt selectors without dropping a check; new tests: flow map (mark per ticket, +n, jump at a narrow window, drop on a stage, bar moves), a drop low on a short and on a thin lane while the board is scrolled down, File away on the filtered and thin last lane, badges Pull / Read-only / Filed, dropped facts absent, 3 cards dragged
+- [x] Spec 2026-12-19-web-board-design.md: rewrite 'Card spec', the Board bullet, the lanes row of the API table (agentic), the drag section (flow map takes drops, picked and current look) and the c key; core/release/notes/XE0N4S.md, with a '- !' line for the facts that moved to the ticket panel
+- [x] Look at it in Chromium and Firefox, light and dark, 1440 with the panel open and closed, 390, against board.css; a board of 14 lanes and one lane of 200 cards. Rebuild dist, then the binary, then npm test, e2e in both browsers, go test ./...
+
+## Progress
+- **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Cards: the design wins over the spec rule that web and terminal cards show the same facts. The dropped facts are shown in the ticket panel (6NACPE). Features the design leaves out stay, in the new look: nothing that works today is lost. Teamlead: a ticket in several milestones shows the first one and +n, since the design draws only one.
+- **2026-12-23 06:52 · Kinan** — decision (teamlead 2026-12-23): started before S95K9J is merged, because Kinan asked for parallel work. S95K9J owns header, chips and page states; when it lands in feat/web-board, take it in. JSB4P0 (File away on the last lane) is already in. From the review of 44VTZY: Board.svelte shades every second card almost like the lane's grey in light mode; the design has no alternating shade, so drop it.
+- **2026-12-23 06:56 · Kinan** — Card rules (pre-process 2026-12-23).
+State badge, one, first match wins: lane.requires_question or an open question in any lane = Asks you (orange); lane.requires_human_exit = Sign off (orange); lane kind parking = Waiting (red, tooltip blocked_reason); card.blocked = After <handle> or After PR #n (red); ready false = Needs spec (yellow); card.unworked and nobody at work = Unworked (purple). A filed card has no state badge.
+After <handle> only when blocked_by has exactly one entry. With several the board answer does not say which one is still open, so the badge is Blocked and the tooltip lists them. No server field added for that.
+The design's green Answered is left out: jaira has no such state, an empty question in the human lane can also mean the move was forced.
+Place badges, beside the state: behind-ref = Pull, on-ref-only = Read-only (tooltip names 'jaira pull'), filed = Filed 2 Jan, unsent = Unsent.
+Round n only from round 2 on and not in the terminal lane or on a filed card.
+Ticks come from dod_items; superseded counts as settled, so n/m equals card.dod_done/dod_total. They must shrink: 60 ticks at 10px are wider than the card.
+At work = card.band agent or review, or a session that is not quiet and names the ticket, and only in a lane of kind work with no open question. Without a session text the line says 'Being worked on' (a claim can also be a person's).
+- **2026-12-23 06:56 · Kinan** — Why a wrapper, and other traps found by reading (pre-process 2026-12-23).
+board.css gives each lane min-height:100% and height:max-content. Then a short or thin lane ends after one screen, and once the board is scrolled down there is nothing under the pointer to drop on. So: .board is the scroller, inside it one .lanes flex row with min-height:100% and automatic height, lanes stretched. All lanes are then as tall as the tallest, and sticky headers hold.
+content-visibility:auto on the card clips what is drawn outside its box: put the ring at inset 0, not -1px, or it is cut. Box shadows are not clipped. contain-intrinsic-size must grow with the new card height.
+A lane lit by a drag needs a solid header background (hover tint over var(--body)); the design makes it transparent and cards show through.
+Flow map: at 14 lanes with the panel open a stage is under 50px and +n would be cut. Give stages a minimum width (about 96px with cap 5, 72px with cap 3), let the map scroll sideways in an inner row, and measure the bar against that row.
+Playwright: lane(x).hover() aims at the middle of the section, which is now as tall as the longest lane. If hold() gets flaky, hover the header or the sideways name instead.
+Tag and milestone dots: slots() already gives a dark and a light value; light-dark(l, d) works since color-scheme is set. slots() stays, five other places use it.
+- **2026-12-23 06:56 · Kinan** — Kept although the design leaves it out (rule Kinan 2026-12-23), and left out on purpose (pre-process 2026-12-23).
+Kept: the ring also for a fresh review and for a card that waits for a person, now in the lane's colour, c turns it off; the filter highlight in title, goal, id and, as a frame round the avatar, in the assignee's name (whole name in the tooltip and as accessible name); the read-only mark on a lane without a file; logbook cards under the last lane (no mark in the flow map, not counted, as today).
+More than two tags or one milestone: +n with all names in the tooltip.
+Left out: compact cards (815N4H), agents button (S95K9J, removes SessionsStrip), spring-back of a cancelled drag (the browser's own drag does not offer it).
+updated_by_me and plan_done/plan_total stay in the board answer; only the page's use on the card goes. blocker-rule and stop-after-fix are left at their defaults.
+- **2026-12-23 06:56 · Kinan** — pre-process worked while the ticket was claimed by DZQ75T-3846705 (06:53 UTC, that process is gone, no other process or changed file in this worktree). Taken to be the dispatcher that started this lane; the claim was not stolen.
+- **2026-12-23 08:12 · Kinan** — in-progress (opus was not used: cheap lane, model claude-sonnet). Seen: one full Chromium run had a single timeout in 'a note asked first...' (passes alone), one earlier run a 'not stable' click in 'm with the panel open' (did not recur in 3 full runs) - if either returns, suspect card height estimate (content-visibility contain-intrinsic-size 8rem) in the one-scroller board. 'npx tsc --noEmit' errors in markdown.ts and vite.config.ts are older than this change. New e2e tests sit at the end of the file on purpose: they fill lanes the drag tests aim at by lane centre. Claim is held by the dispatcher session, not stolen. Items 9 and 18 are for a person.

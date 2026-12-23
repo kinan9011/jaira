@@ -1,0 +1,4 @@
+- ! Look in the ticket panel of the web board for changed-by, commits, epic, last model and plan count: the cards no longer show them.
+- Read a web board card by its one badge (Asks you, Sign off, Waiting, After, Needs spec, Unworked), its definition-of-done ticks and, at its foot, what an agent is doing on it.
+- Use the flow map above the web board lanes to see every ticket at once: click a lane there to jump to it, or drop a card on it to move it.
+- Read `agentic` in the lanes of the web board's API to tell agent lanes from manual ones.

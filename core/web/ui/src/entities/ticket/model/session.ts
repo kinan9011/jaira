@@ -1,4 +1,4 @@
-import type { BoardSession } from '@/entities/board';
+import type { BoardSession } from '../../board/model/types.ts';
 
 interface SessionLine {
   id: string;
@@ -39,4 +39,14 @@ export function sessionLines(sessions: BoardSession[], staleAfterMs: number, now
         note: quiet ? `quiet ${roughAge(age)}` : '',
       };
     });
+}
+
+// What the agent on a ticket is doing, by ticket id. A session that has gone
+// quiet, or whose time cannot be read, names no agent; of two on one ticket the
+// newest counts.
+export function workOf(sessions: BoardSession[], staleAfterMs: number, now = Date.now()): Map<string, { doing: string; model: string }> {
+  const live = (sessions ?? [])
+    .filter((s) => s.ticket_id && now - Date.parse(s.updated_at) <= staleAfterMs)
+    .sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at));
+  return new Map(live.map((s) => [s.ticket_id!, { doing: s.focus ?? '', model: s.model ?? '' }]));
 }
