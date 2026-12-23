@@ -1411,9 +1411,8 @@ test('new epics are kept for each repository until the filter changes', async (t
   await withRemote(t);
   const bare = mkdtempSync(join(root, 'remote-two-'));
   run('git', 'init', '-q', '--bare', bare);
-  const { toOne, toTwo, one, two } = await repoTwo(bare);
+  const { one, two } = await repoTwo(bare);
   const epics = (key: string) => page.evaluate((k) => (location.hash = `#/${k}/epics`), key);
-  await toOne();
   await page.goto(`${new URL(page.url()).origin}/?q=nothing-matches-this#/${one}/epics`);
   await createNamed('kept in one');
   await sheet('kept-in-one').waitFor();
@@ -1422,7 +1421,6 @@ test('new epics are kept for each repository until the filter changes', async (t
   await sheet('kept-in-two').waitFor();
   await epics(one);
   await sheet('kept-in-one').waitFor();
-  await toTwo();
   await epics(two);
   await sheet('kept-in-two').waitFor();
 });

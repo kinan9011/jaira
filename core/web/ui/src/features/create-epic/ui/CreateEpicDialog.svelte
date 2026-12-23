@@ -37,8 +37,7 @@
       if (!(e instanceof HttpError) || e.status < 300) {
         const what = e instanceof HttpError ? e.message : `jaira web did not answer (${e.message})`;
         error = `${what}. The epic may already exist: look on the Epics page before you try again.`;
-      }
-      else if (e.status === 409) error = `The short name ${sent} is taken. Choose another name.`;
+      } else if (e.status === 409) error = `The short name ${sent} is taken. Choose another name.`;
       else error = e.message;
     } finally {
       busy = false;

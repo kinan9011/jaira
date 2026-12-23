@@ -1,6 +1,6 @@
-// The epics created here, by name: the Epics view shows them although a filter
-// would hide them, until the person changes the filter. Kept for the tab, so a
-// reload of the page does not hide them.
+// The epics created here, by repository and name: the Epics view shows them
+// although a filter would hide them, until the person changes the filter. Kept
+// for the tab, so a reload of the page does not hide them.
 const KEY = 'jaira.fresh-epics';
 
 type Made = { repo: string; name: string };

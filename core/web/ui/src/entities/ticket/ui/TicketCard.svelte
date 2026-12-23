@@ -93,11 +93,11 @@
   .mini:has(.title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
   .title { all: unset; pointer-events: none; flex: 1 1 8rem; min-width: 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mark, .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text2); }
+  .mark, .who { white-space: nowrap; font-size: 12px; color: var(--text2); }
   .mark { flex: none; }
-  .who { flex: 0 1 auto; }
+  .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .lane { flex: none; display: inline-flex; }
-  .via { flex: none; padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+  .via { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
   .warn { color: var(--t-orange); }
   .bad { color: var(--err-t); }
   .done .title { text-decoration: line-through; color: var(--text2); }
