@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:43:43Z
+updated-at: 2026-12-23T10:16:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-23T09:28:44Z
 
 ## Definition of Done
 
-- [ ] Search lists tickets and commands; arrows and Enter work; search errors are still shown
+- [x] Search lists tickets and commands; arrows and Enter work; search errors are still shown
+  proof: e2e 'Ctrl K lists recent tickets and commands; arrows wrap and Enter runs one', 'a failed search says so beside the commands'
 - [ ] Lane picker, refusal dialog and key list match the design; f still asks twice
 - [ ] A toast after a move is read out by screen readers and stays while hovered; it offers Restore only after filing or archiving
 - [ ] E and B open Epics and Board and are listed under ?
