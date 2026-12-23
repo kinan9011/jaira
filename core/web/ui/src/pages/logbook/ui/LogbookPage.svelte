@@ -28,6 +28,11 @@
     untrack(() => void shown.load(r));
   });
 
+  const noRestore: Partial<Record<Entry['place'], string>> = {
+    ref: '. Its file is not on this computer, so it cannot be restored here.',
+    board: '. Its file is still among the tickets, so there is nothing to restore.',
+  };
+
   const groups = $derived(byDay(list ?? []));
 
   async function restore(e: Entry) {
@@ -65,10 +70,10 @@
           {#each g.rows as e (e.id)}
             <li class="set">
               <div class="row"><span class="id">{e.handle}</span><span class="title" title={e.title}>{e.title}</span></div>
-              {#if e.place !== 'ref'}
+              {#if e.place === 'logbook' || e.place === 'archive'}
                 <button class="btn sm" disabled={busyOf(repo, e.id, 'restore')} aria-label="Restore {e.handle}" onclick={() => restore(e)}>Restore</button>
               {/if}
-              <span class="sub">{how(e)}{e.place === 'ref' ? '. Its file is not on this computer, so it cannot be restored here.' : ''}</span>
+              <span class="sub">{how(e)}{noRestore[e.place] ?? ''}</span>
               {#if refusalOf(repo, e.id, 'restore')}<span class="sub error" role="alert">{refusalOf(repo, e.id, 'restore')}</span>{/if}
             </li>
           {/each}

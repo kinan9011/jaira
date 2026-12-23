@@ -42,7 +42,9 @@
   }
 </script>
 
-<dialog class="modal" bind:this={dlg} onclose={() => (fileAway.ask = null)} aria-labelledby="file-away-title">
+<!-- The request cannot be taken back, so the dialog that reports it stays: a
+     second Esc closes a dialog whatever oncancel says, hence the reopening. -->
+<dialog class="modal" bind:this={dlg} oncancel={(e) => busy && e.preventDefault()} onclose={() => (busy ? dlg?.showModal() : (fileAway.ask = null))} aria-labelledby="file-away-title">
   {#if done}
     <div role="status"><h2 id="file-away-title">{done.filed.length} filed in the logbook</h2></div>
     {#if done.kept.length}
@@ -62,7 +64,7 @@
     {#if unsaved.length}<p class="error" role="alert">Unsaved text on {unsaved.join(', ')}. Save or discard it first.</p>{/if}
     {#if error}<p class="error" role="alert">{error}</p>{/if}
     <div class="actions">
-      <button class="btn" onclick={() => dlg?.close()}>Cancel</button>
+      <button class="btn" disabled={busy} onclick={() => dlg?.close()}>Cancel</button>
       <button class="btn primary" disabled={busy || unsaved.length > 0} onclick={file}>File away</button>
     </div>
   {/if}

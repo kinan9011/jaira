@@ -2944,6 +2944,27 @@ test('the "to file" chip asks the same question and names no command', async () 
   assert.ok(onBoard(id));
 });
 
+test('File away cannot be left while the server files', async () => {
+  await home();
+  const id = ticket('filed while watched', 'signoff');
+  jaira('move', id, '--to', 'done', '--force');
+  await inLane(id, 'done');
+  const answer = await heldWrites('POST', /\/logbook$/);
+  await lane('done').getByRole('button', { name: 'File away' }).click();
+  await asked().getByRole('button', { name: 'File away' }).click();
+  await until(async () => await asked().getByRole('button', { name: 'Cancel' }).isDisabled(), 'Cancel stayed on');
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  assert.equal(await asked().count(), 1, 'Escape closed the running dialog');
+  await answer(0, false);
+  await asked().getByRole('heading', { name: /filed in the logbook$/ }).waitFor();
+  await asked().getByRole('button', { name: 'Close' }).click();
+  await asked().waitFor({ state: 'detached' });
+  await page.unrouteAll();
+  assert.ok(!onBoard(id));
+});
+
 test('nothing was asked of any other host', () => assert.deepEqual([...hosts], ['127.0.0.1']));
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

@@ -3,6 +3,7 @@ package ticket
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"slices"
 	"sort"
 	"strings"
@@ -182,7 +183,10 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error, only 
 		}
 		// Unlike a cap, a doorway makes no ordering decision an unreadable
 		// ticket could corrupt — the readable ones still leave.
-		problems = append(problems, perr.Problems...)
+		// A caller that chose its tickets hears of those only.
+		if only == nil {
+			problems = append(problems, perr.Problems...)
+		}
 	}
 	ts := filesInLane(all, lane)
 	check := stillIn(lane)
@@ -201,6 +205,16 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error, only 
 		}
 		return ts[i].UpdatedAt.Before(ts[j].UpdatedAt)
 	})
+	// A chosen ticket is never passed over in silence: gone or moved on since
+	// the listing, it is named too. The whole lane just leaves it.
+	fail := func(t *Ticket, err error) {
+		switch {
+		case only != nil && (errors.Is(err, errLeftLane) || errors.Is(err, ErrNotFound) || errors.Is(err, fs.ErrNotExist)):
+			problems = append(problems, fmt.Sprintf("%s is no longer in %s", Handle(t.ID), lane))
+		case !errors.Is(err, errLeftLane):
+			problems = append(problems, fmt.Sprintf("%s: %v", Handle(t.ID), err))
+		}
+	}
 	for _, t := range ts {
 		// Asked before prepare, which stamps commits: a ticket that stays on
 		// the board must not be written to on the way past.
@@ -210,14 +224,11 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error, only 
 		}
 		if prepare != nil {
 			if err := prepare(t); err != nil {
-				problems = append(problems, fmt.Sprintf("%s: %v", Handle(t.ID), err))
+				fail(t, err)
 				continue
 			}
 		}
 		dst, err := s.Logbook(t.ID, folder, check)
-		if errors.Is(err, errLeftLane) {
-			continue
-		}
 		// Logbook asks again on the file as it is now: a step added since
 		// List read the lane is a keep as well, not a failure.
 		var owes *AfterDoneOpenError
@@ -226,7 +237,7 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error, only 
 			continue
 		}
 		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s: %v", Handle(t.ID), err))
+			fail(t, err)
 			continue
 		}
 		out = append(out, Trimmed{ID: t.ID, Title: t.Title, Path: dst})

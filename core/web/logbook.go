@@ -10,8 +10,9 @@ import (
 // whole last lane.
 
 // LogbookEntry is one ticket off the board. Place is "logbook" or "archive",
-// where its file lies, or "ref" for one rejected on its ref, which has no file
-// here and so no Restore. Day is YYYY-MM-DD, "" when nothing says it. Kind and
+// where its file lies, "ref" for one rejected on its ref, which has no file
+// here, or "board" for a rejected one whose file is still among the tickets;
+// neither of the two has a Restore. Day is YYYY-MM-DD, "" when nothing says it. Kind and
 // Why are set on a rejected one.
 type LogbookEntry struct {
 	ID     string `json:"id"`

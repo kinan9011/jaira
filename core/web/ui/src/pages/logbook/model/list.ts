@@ -2,12 +2,13 @@
 import { localDay } from '../../../shared/lib/time.ts';
 
 // One ticket off the board (GET /api/repos/{repo}/logbook). Place 'ref' is one
-// rejected on its ref: it has no file here, so no Restore.
+// rejected on its ref, with no file here, and 'board' one whose file is still
+// among the tickets: neither has a Restore.
 export interface Entry {
   id: string;
   handle: string;
   title: string;
-  place: 'logbook' | 'archive' | 'ref';
+  place: 'logbook' | 'archive' | 'ref' | 'board';
   day: string; // YYYY-MM-DD, '' when nothing says it
   by: string;
   kind: string; // of a rejected one: wontfix, duplicate, obsolete

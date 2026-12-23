@@ -50,7 +50,13 @@ func (w *webSource) Filed() ([]web.LogbookEntry, error) {
 			continue
 		}
 		listed[t.ID] = true
-		out = append(out, logbookEntry(t, link.PlaceRef, who))
+		// Read-only is a ticket with no file here; any other still has one
+		// among the tickets, left there by a pull.
+		place := link.PlaceBoard
+		if t.ReadOnly {
+			place = link.PlaceRef
+		}
+		out = append(out, logbookEntry(t, place, who))
 	}
 	slices.SortFunc(out, func(a, b web.LogbookEntry) int {
 		return cmp.Or(strings.Compare(b.Day, a.Day), strings.Compare(b.ID, a.ID))
@@ -100,8 +106,25 @@ func (w *webSource) FileAway(board string, ids []string) (*web.LaneFiled, error)
 	if err != nil {
 		return nil, err
 	}
+	// A handle means the ticket its id does; one that does not load stays as
+	// given and is named below.
+	var asked []string
+	for _, id := range ids {
+		if t, err := w.s.Load(id); err == nil {
+			id = t.ID
+		}
+		if !slices.Contains(asked, id) {
+			asked = append(asked, id)
+		}
+	}
+	// What the sweep took up it files or names itself.
+	swept := map[string]bool{}
 	res, err := edit.LogbookLane(w.s, lanes, coreidentity.LogbookFolder(w.s.Actor, time.Now()), func(t *ticket.Ticket) bool {
-		return lane.BoardOf(t) == board && slices.Contains(ids, t.ID)
+		ok := lane.BoardOf(t) == board && slices.Contains(asked, t.ID)
+		if ok {
+			swept[t.ID] = true
+		}
+		return ok
 	})
 	if err != nil {
 		return nil, webErr(err)
@@ -110,23 +133,17 @@ func (w *webSource) FileAway(board string, ids []string) (*web.LaneFiled, error)
 	if res.Left != nil {
 		ans.Kept = append(ans.Kept, res.Left.Problems...)
 	}
-	filed := map[string]bool{}
 	for _, f := range res.Filed {
 		ans.Filed = append(ans.Filed, web.FiledTicket{ID: f.ID, Handle: ticket.Handle(f.ID), Title: f.Title})
-		filed[f.ID] = true
 	}
-	// Every asked ticket is filed or named in kept. One still in the lane is
-	// named there with its reason; the others have left it. Asked of the store,
-	// not of the kept text: an after-done step can hold any ticket's handle.
-	for i, id := range ids {
-		if filed[id] || slices.Contains(ids[:i], id) {
+	// The rest were not in the lane: every asked ticket is filed or named.
+	for _, id := range asked {
+		if swept[id] {
 			continue
 		}
-		t, err := w.s.Load(id)
-		switch {
-		case err != nil && !errors.Is(err, ticket.ErrNotFound):
+		if _, err := w.s.Load(id); err != nil && !errors.Is(err, ticket.ErrNotFound) {
 			ans.Kept = append(ans.Kept, fmt.Sprintf("%s: %v", ticket.Handle(id), err))
-		case err != nil || t.ID != id || t.ReadOnly || t.Status != res.Lane || lane.BoardOf(t) != board:
+		} else {
 			ans.Kept = append(ans.Kept, fmt.Sprintf("%s is no longer in %s", ticket.Handle(id), res.Lane))
 		}
 	}

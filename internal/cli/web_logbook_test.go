@@ -239,3 +239,133 @@ func TestWebFilesAndRestoresOnASharedBoard(t *testing.T) {
 		t.Errorf("restored into %q", got)
 	}
 }
+
+// The place of a filed ticket is read from the folder that holds it, never from
+// the folders the repository itself lies under.
+func TestWebPlacesDoNotDependOnWhereTheRepositoryLies(t *testing.T) {
+	for _, under := range []string{"archive", "logbook", filepath.Join(ticket.DirName, "archive", "x")} {
+		t.Run(under, func(t *testing.T) {
+			b := newWriteBoardIn(t, filepath.Join(t.TempDir(), under))
+			s := webSrc(t, b.dir).s
+			fileAway(t, s, b.create("Old"), filepath.Join(ticket.LogbookSubdir, "al-20261001"), "")
+			if got, want := b.listed(), []string{"Old|logbook|2026-10-01|ada||"}; !slices.Equal(got, want) {
+				t.Errorf("list = %v; want %v", got, want)
+			}
+			open := b.create("Open")
+			tk, err := s.Load(open)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := filedAway(tk, tk.Path); got != "" {
+				t.Errorf("filedAway of a ticket on the board = %q", got)
+			}
+		})
+	}
+}
+
+// The answer names every asked ticket that did not move, judged by the view the
+// sweep took: the newer of file and ref. A handle means the same as the id.
+func TestWebFileAwayNamesATicketWhoseFileAndRefDisagree(t *testing.T) {
+	for _, c := range []struct{ name, ref, file string }{
+		{"ref moved back", "todo", "done"},
+		{"file moved back", "done", "todo"},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			t.Setenv("JAIRA_USER", "ada")
+			clone := cloneWithRemotes(t, "origin")
+			h := ticketIn(t, clone, "stale")
+			for _, args := range [][]string{{"pull", h}, {"move", h, "--to", c.ref, "--force"}} {
+				if out, err := runCLI(t, clone, args...); err != nil {
+					t.Fatalf("%v: %v\n%s", args, err, out)
+				}
+			}
+			flushRefs()
+			src := webSrc(t, clone)
+			tk, err := src.s.Load(h)
+			if err != nil {
+				t.Fatal(err)
+			}
+			fileSays(t, tk.Path, c.file, "2026-09-10T08:00:00Z")
+			ans, err := src.FileAway("", []string{tk.ID})
+			if err != nil {
+				t.Fatal(err)
+			}
+			// One line, and it names the ticket: the sweep's own reason where it
+			// has one.
+			if len(ans.Filed) != 0 || len(ans.Kept) != 1 || !strings.HasPrefix(ans.Kept[0], ticket.Handle(tk.ID)) {
+				t.Errorf("filed %v kept %q; want none filed and one line for %s", ans.Filed, ans.Kept, ticket.Handle(tk.ID))
+			}
+		})
+	}
+}
+
+// Only the asked tickets are spoken of: a broken file and a duplicate elsewhere
+// on the board are not this answer's business. An asked one that does not parse
+// is named with the reason, and a handle files what the id does.
+func TestWebFileAwaySpeaksOfTheAskedTicketsOnly(t *testing.T) {
+	b := newWriteBoard(t)
+	src := webSrc(t, b.dir)
+	done := func(title string) string {
+		id := b.create(title)
+		editTicketFile(t, src, id, "done", "", "")
+		return id
+	}
+	one, bystander, broken := done("One"), done("Bystander"), done("Broken")
+	copyFiled(t, src.s, bystander, filepath.Join(ticket.LogbookSubdir, "al-20261001"))
+	if err := os.WriteFile(filepath.Join(src.s.TicketsDir(), "01ARZ3NDEKTSV4RRFFQ69G5FAV-junk.md"), []byte("junk"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	ans := b.logbook(200, "POST", `{"board":"","ids":`+idList(ticket.Handle(one))+`}`)
+	if !slices.Equal(titles(ans), []string{"One"}) || keptText(ans) != "" {
+		t.Errorf("filed %v kept %q", titles(ans), keptText(ans))
+	}
+	tk, err := src.s.Load(broken)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(tk.Path, []byte("junk"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	ans = b.logbook(200, "POST", `{"board":"","ids":`+idList(broken)+`}`)
+	if kept := keptText(ans); len(titles(ans)) != 0 || !strings.Contains(kept, ticket.Handle(broken)) || strings.Contains(kept, "01ARZ3") || strings.Contains(kept, ticket.Handle(bystander)) {
+		t.Errorf("filed %v kept %q", titles(ans), kept)
+	}
+}
+
+// A rejected ticket whose file is still among the tickets is not "on its ref".
+func TestWebListsARejectedLeftoverAsOnTheBoard(t *testing.T) {
+	b := newWriteBoard(t)
+	src := webSrc(t, b.dir)
+	id := b.create("Leftover")
+	editTicketFile(t, src, id, "", "rejected-kind: wontfix\nrejected-why: never\nrejected-by: grace\nrejected-at: 2026-10-04T12:00:00Z\n", "")
+	if got, want := b.listed(), []string{"Leftover|board|2026-10-04|grace|wontfix|never"}; !slices.Equal(got, want) {
+		t.Errorf("list = %v; want %v", got, want)
+	}
+}
+
+// The Logbook page reads again on a change, so a file arriving in the archive
+// must be one.
+func TestWebSeesTheArchiveChange(t *testing.T) {
+	b := newWriteBoard(t)
+	src := webSrc(t, b.dir)
+	if !slices.Contains(src.WatchDirs(), src.s.ArchiveDir()) {
+		t.Errorf("the archive is not watched: %v", src.WatchDirs())
+	}
+	id := b.create("Away")
+	b.want(200, "POST", "/"+id+"/archive", `{}`)
+	scan := func() string {
+		got, err := src.Scan()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return got.Fingerprint
+	}
+	before := scan()
+	copyFiled := filepath.Join(src.s.ArchiveDir(), "01ARZ3NDEKTSV4RRFFQ69G5FAV-pulled.md")
+	if err := os.WriteFile(copyFiled, []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if scan() == before {
+		t.Error("the fingerprint did not move")
+	}
+}

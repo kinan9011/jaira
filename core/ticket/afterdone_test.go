@@ -3,6 +3,8 @@ package ticket
 import (
 	"errors"
 	"os"
+	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 )
@@ -231,5 +233,36 @@ func TestTrimLaneNamesWhatItKeeps(t *testing.T) {
 	}
 	if len(kept) != 1 || !strings.Contains(kept[0], Handle(ts[0].ID)) || !strings.Contains(kept[0], "after-done") {
 		t.Fatalf("kept = %v, want it to name %s and the step it owes", kept, Handle(ts[0].ID))
+	}
+}
+
+// A sweep told which tickets to take speaks of those only: a file it cannot
+// read is none of them, and one somebody else filed meanwhile has simply left,
+// whether the stamp or the move is what finds it gone.
+func TestFileLaneForChosenTicketsReportsNothingElse(t *testing.T) {
+	s, ts := trimStore(t, 1)
+	tk := ts[0]
+	if err := os.WriteFile(filepath.Join(s.TicketsDir(), "01ARZ3NDEKTSV4RRFFQ69G5FAV-junk.md"), []byte("junk"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, stampFails := range []bool{true, false} {
+		out, kept, err := s.FileLane("done", "as-20261214", func(*Ticket) error {
+			if _, err := s.Logbook(tk.ID, "other-20261214", nil); err != nil {
+				t.Fatal(err)
+			}
+			if !stampFails {
+				return nil
+			}
+			_, err := s.Load(tk.ID)
+			return err
+		}, func(*Ticket) bool { return true })
+		var perr *PartialError
+		want := []string{Handle(tk.ID) + " is no longer in done"}
+		if len(out) != 0 || len(kept) != 0 || !errors.As(err, &perr) || !slices.Equal(perr.Problems, want) {
+			t.Errorf("stampFails %v: out %v kept %v err %v; want only %q", stampFails, out, kept, err, want)
+		}
+		if _, err := s.Restore(filepath.Base(tk.Path)); err != nil {
+			t.Fatal(err)
+		}
 	}
 }
