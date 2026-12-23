@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T21:56:32Z
+updated-at: 2026-12-23T21:56:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
@@ -34,9 +34,9 @@ outcome-what: "Search and command palette, restyled move picker, refusal dialog 
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found that a refused Accept or Answer was silent once its panel was gone (DoD 11)."
 outcome-resolves: "Review blocker closed as a class for every panel write (tellLost), and the critique round 10 finding (Logbook Restore said twice) fixed at d17cb1eb. npm test 401, build, 16 targeted e2e on Chromium; the new Logbook test was red before the fix. Checked: error paths (refusal in row and after panel closed), concurrency (a row gone on reload stays silent, pre-existing), unusual input and permissions unchanged by this line. Not run: full e2e, Firefox in this round, go test (no Go change)."
 review-summary: "none"
-round: 12
-back-from: signoff
-back-by: person
+round: 13
+back-from: testing
+back-by: lane
 back-count: 1
 review-gaps: "Optimize of 543f88db..a9a2bf23: nothing removed. Left: ':hover' beside the pointer flag in Toast.svelte (removing it changes how a tapped toast behaves on a phone); the pointer-on-toast loop that stands twice in move.e2e.ts (one copy is frozen for 29XD4Y, fold both once that has landed); hub.go and hub_test.go (frozen, nothing superfluous seen). The gaps of the earlier review at 543f88db are in this field in commit a9a2bf23."
 test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
