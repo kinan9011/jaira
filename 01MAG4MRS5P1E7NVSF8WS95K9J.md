@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T13:38:14.001Z
+updated-at: 2026-12-23T13:38:57Z
 updated-by: Kinan
-claimed-by: DZQ75T-2396748
-claimed-at: 2026-12-23T11:23:40Z
+claimed-by: DZQ75T-57685
+claimed-at: 2026-12-23T13:38:57Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 7 merges feat/web-board (XE0N4S cards, lanes, flow map): one rule for an agent at work for cards and agents menu, and the empty and no-match screens stay on screen under the new phone lane snap (merge 2cf5c777)."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. The other redesign tickets have to live on one board with this one."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Merged head: npm test 374/374, go test ./... exit 0, targeted Chromium e2e 52/52, dist rebuilt. Unusual input: a session with an unreadable time is now no agent in both places. Concurrency, error paths, permissions: the merge resolution adds no new write or trust path. Full e2e on both browsers is owed by testing."
