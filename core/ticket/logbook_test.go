@@ -318,6 +318,10 @@ func TestLoggedSinceShowsATicketFiledTwiceOnce(t *testing.T) {
 	day := func(ago int) string { return now.AddDate(0, 0, -ago).Format("20060102") }
 	// IDs start with a digit, so "#" sorts before the named file, "copy" after.
 	const named, before, after = "", "# copy of ", "copy of "
+	// hand: a name no reference resolves, so LoadAnywhere cannot say.
+	const hand = "my-"
+	// anywhere: the file LoadAnywhere gives is shown, else copies[want].
+	const anywhere = -1
 	type copyOf struct {
 		sub, folder, prefix string
 		broken              bool
@@ -326,18 +330,19 @@ func TestLoggedSinceShowsATicketFiledTwiceOnce(t *testing.T) {
 	cases := []struct {
 		name   string
 		copies []copyOf
-		// first: the first copy is shown, not the file LoadAnywhere gives.
-		first bool
+		want   int
 	}{
-		{"two folders", []copyOf{log("aa-"+day(1), named), log("bb-"+day(0), named)}, false},
-		{"later folder, earlier day", []copyOf{log("aa-"+day(0), named), log("zz-"+day(1), named)}, false},
-		{"hand copy read first", []copyOf{log("aa-"+day(0), before), log("aa-"+day(0), named)}, false},
-		{"hand copy read last", []copyOf{log("aa-"+day(0), named), log("aa-"+day(0), after)}, false},
-		{"hand copy in a later folder", []copyOf{log("aa-"+day(1), named), log("bb-"+day(0), after)}, false},
-		{"old folder name", []copyOf{log("zz-"+day(0), named), {legacyLogbookSubdir, "aa-" + day(0), named, false}}, false},
-		{"other copy too old", []copyOf{log("aa-"+day(0), named), log("zz-"+day(40), named)}, true},
-		{"other copy undated", []copyOf{log("aa-"+day(0), named), log("nodate", named)}, true},
-		{"other copy broken", []copyOf{log("aa-"+day(0), named), {LogbookSubdir, "zz-" + day(0), named, true}}, true},
+		{"two folders", []copyOf{log("aa-"+day(1), named), log("bb-"+day(0), named)}, anywhere},
+		{"later folder, earlier day", []copyOf{log("aa-"+day(0), named), log("zz-"+day(1), named)}, anywhere},
+		{"hand copy read first", []copyOf{log("aa-"+day(0), before), log("aa-"+day(0), named)}, anywhere},
+		{"hand copy read last", []copyOf{log("aa-"+day(0), named), log("aa-"+day(0), after)}, anywhere},
+		{"hand copy in a later folder", []copyOf{log("aa-"+day(1), named), log("bb-"+day(0), after)}, anywhere},
+		{"old folder name", []copyOf{log("zz-"+day(0), named), {legacyLogbookSubdir, "aa-" + day(0), named, false}}, anywhere},
+		{"other copy too old", []copyOf{log("aa-"+day(0), named), log("zz-"+day(40), named)}, 0},
+		{"other copy undated", []copyOf{log("aa-"+day(0), named), log("nodate", named)}, 0},
+		{"other copy broken", []copyOf{log("aa-"+day(0), named), {LogbookSubdir, "zz-" + day(0), named, true}}, 0},
+		{"only hand copies, two folders", []copyOf{log("aa-"+day(0), after), log("zz-"+day(0), after)}, anywhere},
+		{"hand-named, two folders", []copyOf{log("aa-"+day(0), hand), log("zz-"+day(0), hand)}, 1},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
@@ -360,8 +365,8 @@ func TestLoggedSinceShowsATicketFiledTwiceOnce(t *testing.T) {
 				paths = append(paths, path)
 			}
 			var want string
-			if c.first {
-				want = paths[0]
+			if c.want != anywhere {
+				want = paths[c.want]
 			} else {
 				var err error
 				if _, want, err = s.LoadAnywhere(id); err != nil {

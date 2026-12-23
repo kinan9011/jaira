@@ -813,11 +813,12 @@ func (s *Store) LoggedSince(now time.Time, days int) []Logged {
 			if err != nil {
 				continue
 			}
-			// Same order as FiledAwayIDs: a later file named for the id wins.
+			// Same order as FiledAwayIDs: the later file wins, except that one
+			// named otherwise never replaces one named for the id.
 			if i, ok := at[t.ID]; !ok {
 				at[t.ID] = len(out)
 				out = append(out, Logged{Ticket: t, Day: day})
-			} else if IDFromFilename(e.Name()) == t.ID {
+			} else if IDFromFilename(e.Name()) == t.ID || IDFromFilename(filepath.Base(out[i].Ticket.Path)) != t.ID {
 				out[i] = Logged{Ticket: t, Day: day}
 			}
 		}
