@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:34:17Z
+updated-at: 2026-12-23T09:34:30Z
 updated-by: Kinan
-claimed-by: DZQ75T-2920121
-claimed-at: 2026-12-23T09:00:40Z
+claimed-by: DZQ75T-3795700
+claimed-at: 2026-12-23T09:34:30Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 4 fixed: removing a chip keeps every other condition beside a value ending in a colon; a popover whose button or data goes away stays closed; a name with double quotes unticks. feat/web-board merged in (with JSB4P0: the to-file badge opens its File away question)."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (popover teardown resets its owner's flag), unusual input (734941 chip removals over random filters: 0 changed another condition), permissions (no new input trusted). At 6f3e55da: npm test 367, e2e Chromium 172/172; go test ./... ok; Firefox ran only the chip and popover tests, before the second merge."
