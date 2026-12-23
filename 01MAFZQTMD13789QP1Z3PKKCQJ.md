@@ -19,10 +19,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:12:34.001Z
+updated-at: 2026-12-23T00:13:03Z
 updated-by: Kinan
-claimed-by: DZQ75T-1546410
-claimed-at: 2026-12-22T23:00:27Z
+claimed-by: DZQ75T-3087235
+claimed-at: 2026-12-23T00:13:03Z
 outcome-what: "Hub test asserts jaira share too; release note for the changed jaira epic hint"
 outcome-why: DoD 3 proof and a shipped message changed
 outcome-resolves: "Both critique round 3 findings"
