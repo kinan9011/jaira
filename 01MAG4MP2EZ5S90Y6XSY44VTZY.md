@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,13 +28,13 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:57:19Z
+updated-at: 2026-12-23T01:57:21.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
-outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); markdown images are links; licence notices for Astryx and Figtree. After critique: drawer closes in one place, needsMe has no flag, unused dot icon and --sidebar name gone, tighter e2e checks, release notes written as instructions"
+outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page, so address and alt text keep entities and escapes; the sidebar tile takes a whole character"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
-outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count derived from the shown board), error paths (broken repo and loading give no count, e2e), unusual input (empty, nested-in-link and javascript: images; very long repo name), permissions (remote content in markdown never loaded)"
+outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, data:, javascript:, picture in a link, emoji name, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
 review-summary: none
 round: 3
 back-from: testing
