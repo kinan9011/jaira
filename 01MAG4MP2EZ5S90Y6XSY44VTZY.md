@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:01Z
+updated-at: 2026-12-23T01:12:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -46,7 +46,8 @@ claimed-at: 2026-12-23T00:43:18Z
   proof: THIRD_PARTY_NOTICES entries 'Astryx theme-neutral 0.7.33' and 'Figtree 5.3.1 (font)'; third-party-notices.mjs --check exit 0
 - [x] Sidebar has logo, search button with Ctrl K, views with the needs-me count, repos with nested boards, version on release notes, the rail and the phone drawer
   proof: core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte; e2e 'the search button opens the search...', 'boards nest under the open repository...', 'at 759px the sidebar is a drawer...'
-- [ ] Install app and the broken-repo dot still work
+- [x] Install app and the broken-repo dot still work
+  proof: e2e 'Install app shows when the browser offers it, and asks', 'a broken repository keeps its dot in the rail...'
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
