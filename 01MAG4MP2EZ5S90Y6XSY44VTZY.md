@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:57:10Z
+updated-at: 2026-12-23T01:57:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -69,7 +69,7 @@ hunt-verdict: "fail: bughunt done at d3ee4b47, 3 change (blocker: entities in a 
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: e2e/move.e2e.ts 'a data: picture stays a picture'; full Chromium e2e 153/153
 - [x] Edge, ticket text: a remote image in markdown (note, body, epic text) is shown as a link and never fetched; one e2e test with a note holding ![x](https://example.invalid/x.png)
-  proof: core/web/ui/src/shared/lib/markdown.ts renderer.image; e2e 'a picture in markdown is a link, never fetched' (red on the old build)
+  proof: core/web/ui/src/shared/lib/markdown.ts unfetch(); e2e 'a picture in markdown is a link, never fetched'
 - [x] Edge, old pages: no component of another page inherits a new global class by accident (.chip, .badge, .seg, .kbd, .sw), and old variable names keep their old meaning (--muted is a text colour, --ease a duration plus curve, --track a fill)
   proof: local classes renamed (note, picked-value, pill, closed-mark, stripe); core/web/ui/src/app/styles.css alias block keeps --muted text, --ease duration+curve, --track fill
 - [x] Edge, needs-me count: it counts the shown board with the same rule as the h key, does not change with the text filter, and is absent at 0, while loading and for a broken repo; unit-tested
