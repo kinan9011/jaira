@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:42:31.001Z
+updated-at: 2026-12-23T09:42:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-3052701
 claimed-at: 2026-12-23T09:06:19Z
@@ -153,3 +153,4 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 09:18 · Kinan** — testing: class: one class name used for two different things inside one Svelte component, so the styles of one hit the other (BoardCard.svelte: the tick <i class="doing"> and the agent line <div class="doing">); example: card with a definition-of-done item in state doing, Chromium light and dark: that tick measures 24x15px with margin 2px -12px -12px, padding 7px 12px, display flex, border-top 1px, instead of 10x4px like the others - a blue block that overlaps the facts row (DoD 1, card matches the design); fix: give the agent line its own class as the design does (board.css .doing-line), update selectors that use .doing, and add an e2e check that every tick of a card with done, doing and open items has the same box size
 - **2026-12-23 09:28 · Kinan** — decision (dispatcher 2026-12-23), answers the hunt finding on columns.ts:39 and replaces the "open question in any lane" part of the pre-process card rules and of critique point 1: card state (badge, ring, flow map mark, all from ticketState) says a person is waited for only by the LANE: a lane that requires a question = Asks you, a lane with a human exit = Sign off. The question field alone never makes a card wait, because no move clears it, so an answered one looks the same as an open one. That is what the card did before this ticket. needsMe, isShown and the h key keep their rule (lane or question): older than this ticket, and it still finds a question a worker left in a work lane, so nothing is lost. So waitsForPerson stays for those three and ticketState asks lane.kind human. Badge, ring and map stay on one shared state. Adjust columns.test.ts, card.test.ts, the ring e2e, spec and release note.
 - **2026-12-23 09:38 · Kinan** — for the next in-progress round (dispatcher): origin/feat/web-board moved to 408e9453 (6F39PB in it). Merge it, and S95K9J if it is there by then, BEFORE fixing, so one test round covers both. Fix every occurrence of the two testing classes at once. The leftover question field itself is VEA1MT, do not fix it here.
+- **2026-12-23 09:42 · Kinan** — testing: note: origin/feat/web-board moved during this round (6F39PB merged, 408e9453) and is not in this branch; merge it in with this fix, the testing round ran without it
