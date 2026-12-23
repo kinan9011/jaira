@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:12:08Z
+updated-at: 2026-12-23T14:14:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -73,8 +73,8 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] Roadmap: failing e2e at 390px (arrow right, down and left over a branched roadmap; after each press the focused box lies fully inside the visible frame, both ways). Then in RoadmapGraph.svelte focusTarget: focus({preventScroll:true}), then scrollIntoView({block:'nearest',inline:'nearest'}), as BoardPage.svelte key() does. Keep the 'keep' rule and the preventScroll-free path of a dialog giving focus back working
 - [x] Epics: failing e2e with a 60-letter short name at 390 and 1440px (scrollWidth <= clientWidth, whole text visible). Then EpicList.svelte .name wraps (overflow-wrap: anywhere) instead of nowrap and ellipsis
 - [x] TicketCard.svelte: failing e2e at 390px over the mark combinations (route the epics answer), no child's right edge outside the li. Then in the 759px media block flex-wrap: wrap and .title flex-basis 3rem, so a row breaks only when it does not fit. The desktop row stays one line
-- [ ] Move .narrow, .sheet, .set and .sub of LogbookPage.svelte into app/styles.css (design board.css 34, 208, 228-231, 288) and use them there, so settings and notes do not copy them; compare a screenshot of the logbook before and after. The class names sub and set are scoped elsewhere (BoardCard, AgentsMenu): check those too
-- [ ] shared/ui/Choice.svelte: label id, options {value,text}, value, onpick. Up to 4 options: .seg in role=group with aria-labelledby, buttons with aria-pressed and data-value; more: select.field. A press on the value shown sends nothing. Labels in edit-settings/model/settings.ts choiceLabel (None, One per lane, One worker, Sonnet, Haiku, Opus; anything else as it is), unit test first
+- [x] Move .narrow, .sheet, .set and .sub of LogbookPage.svelte into app/styles.css (design board.css 34, 208, 228-231, 288) and use them there, so settings and notes do not copy them; compare a screenshot of the logbook before and after. The class names sub and set are scoped elsewhere (BoardCard, AgentsMenu): check those too
+- [~] shared/ui/Choice.svelte: label id, options {value,text}, value, onpick. Up to 4 options: .seg in role=group with aria-labelledby, buttons with aria-pressed and data-value; more: select.field. A press on the value shown sends nothing. Labels in edit-settings/model/settings.ts choiceLabel (None, One per lane, One worker, Sonnet, Haiku, Opus; anything else as it is), unit test first
 - [ ] SettingsPage.svelte, This browser: Theme as Choice (setMode as today), Cards as Choice, switches (.sw, role=switch, aria-checked) for the ring (toggleBand), empty lanes (toggleWiden) and Notify me (notify, toggle from features/notify). Move the bell's title texts from BellButton.svelte into features/notify/model as one function both use; under the switch it is the hint
 - [ ] Compact cards: boardView.compact in entities/board/model/view.svelte.ts, key jaira-board-cards, detailed unless 'compact' is stored, setter beside toggleBand. BoardCard.svelte reads boardView itself and leaves the goal line out, so BoardPage.svelte and Board.svelte are not touched. e2e: goal gone, still gone after reload, back with Detailed
 - [ ] SettingsPage.svelte, Board and agents: dispatch, chat model and notes language as Choice on the existing pick/picks/errors code, unchanged; days keep .field, Save, #set-days and #err-days. Keep all hint facts (file names, chatModelNote) and p.saved. Default board: the two fieldsets in a .sheet, warnings, Save default board

@@ -86,25 +86,18 @@
 
 <style>
   .page { padding: 4px 20px 40px; }
-  .narrow { max-width: 720px; display: flex; flex-direction: column; gap: 28px; }
   .narrow > p { margin: 0; }
   section { display: flex; flex-direction: column; gap: 8px; }
   h3 { margin: 0; }
-  .sheet { list-style: none; margin: 0; padding: 4px 16px; background: var(--surface); border-radius: var(--r-box); box-shadow: 0 0 0 1px var(--line); }
-  .set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .set:last-child { border: 0; }
-  .set .sub { grid-column: 1; overflow-wrap: anywhere; }
-  .set > button { grid-row: 1 / 3; grid-column: 2; }
+  .narrow ul.sheet { list-style: none; margin: 0; padding: 4px 16px; }
+  .narrow .sheet li.set { padding: 10px 0; }
   .row { display: flex; align-items: center; gap: 8px; min-width: 0; }
   .id { font-family: var(--mono); font-size: 12px; color: var(--text2); flex: none; }
   .title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .sub { font-size: 12px; color: var(--text2); }
   .muted { color: var(--text2); }
   .error, .sub.error { color: var(--err-t); }
   .back { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 759px) {
     .page { padding: 4px 12px 32px; }
-    .set { grid-template-columns: minmax(0, 1fr); }
-    .set > button { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
   }
 </style>
