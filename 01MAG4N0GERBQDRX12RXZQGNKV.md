@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:28:44Z
+updated-at: 2026-12-23T09:28:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -57,3 +57,4 @@ claimed-at: 2026-12-23T09:28:44Z
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 09:28 · Kinan** — decision (teamlead 2026-12-23): started before 6NACPE is merged, because Kinan asked for parallel work. 6NACPE owns the ticket panel and its keys (shared/lib/keys.ts is touched by both); take it in from feat/web-board when it is there, at the latest before signoff.
+- **2026-12-23 09:28 · Kinan** — decision (teamlead 2026-12-23): JSB4P0 (merged) already shows a message after File away. Bring it to this ticket's shared toast instead of keeping two kinds, if its behaviour stays the same. Beside this ticket run 6NACPE (panel and its keys), S95K9J (header, filters, picked bar) and XE0N4S (cards and lanes, keeps the browser's own drag); take them in from origin/feat/web-board as they arrive. 6NACPE must be in before signoff. Final e2e runs on Chromium and Firefox.
