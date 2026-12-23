@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: critique
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,45 +26,52 @@ tags:
 blocked-by:
   - 01MAFZQTMD13789QP1Z3PKKCQJ
 related: []
-commits: []
+commits:
+  - b4befd4a43b7f548a6a7ecfe7a622f69e994ae81
+  - 3fe636c885a360e96ab407f2df07de6075fa5cfc
+  - d3ee4b475e6398f27135f63ccf66fee93c4942f8
+  - 9f14cf66c035bc765fc8e674618a309e6d3982d2
+  - 2c8641fde5d5d0e29a7f777391979367c8ae7672
+  - 23beed8b787f6afd3aa145f59c60209b96a35d27
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:23:59.001Z
+updated-at: 2026-12-23T11:19:11Z
 updated-by: Kinan
-claimed-by: DZQ75T-507652
-claimed-at: 2026-12-23T01:57:50Z
+claimed-by: DZQ75T-1379586
+claimed-at: 2026-12-23T02:41:54Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links that keep the picture's title, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page; after review: title kept, the sidebar tile takes a whole grapheme"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, titles, data:, javascript:, picture in a link, flag and emoji names, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
-review-summary: "The web board gets one new base. app/styles.css now holds the design's colours, radii, shadows and shared controls for light and dark, and an old-names block so pages not redone yet keep working. The Figtree font is part of the binary, with its licence and the token licence in THIRD_PARTY_NOTICES. The sidebar is rebuilt: logo, search button, views, repositories with the boards nested under the open one, version beside Release notes, a narrow rail, and a drawer below 760px (was 700px) that is hidden when closed. The number beside Board uses the same function as the h key and ignores the text filter. Pictures in notes, ticket bodies and epic texts become links after the text was sanitised in a document that loads nothing, so the page asks no other host; data: pictures still show. Local class names that would have caught the new shared styles were renamed."
+review-summary: "Delta review from 2c8641fd to 23beed8b (44 changed lines, two source files, their e2e tests, rebuilt page). Two small repairs shipped. 1. A picture in a note is shown as a link; the link now keeps the picture title, so hovering it shows the same text as before. A picture inside a link hands its title to that link, unless the link has its own. 2. The letter tile of a repository in the sidebar now takes the first whole visible character, so a flag, a joined emoji or a letter with an accent is no longer cut in half. The rest of the change (new colours, embedded Figtree font, shared controls, new sidebar, licence notices) was read whole in the review of 2c8641fd and is unchanged."
 round: 4
 back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: class: attributes of a picture lost when it becomes a link - core/web/ui/src/shared/lib/markdown.ts unfetch() drops the title, so ![x](https://h.invalid/x.png "the title") has no tooltip any more; fix: copy img.title to the link when it is set, and add the case to the e2e picture test
-  note: edge: fix-now: class: first letter made of several code points - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial() cuts a flag or a joined emoji in half; fix: take the first segment of Intl.Segmenter instead of [...name][0], and use such a name in the e2e tile test
+  note: limit: the sidebar tile uses Intl.Segmenter, which Firefox has only since version 125 (April 2024); an older Firefox cannot draw the sidebar
   note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
-  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
+  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode; the old page had the same
   note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
-test-verdict: "pass: at 2c8641fd (umbrella in, pushed) npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and on Firefox, rebuilt dist equals committed, third-party-notices --check exit 0. Changed classes probed with neighbours on a scratch board in both browsers: picture addresses/alt keep entities, data: stays a picture, no outside request, no page error. Failure path: --check exits 1 on a missing licence file and on a tampered entry. The page change writes nothing, so no two-writer case. DoD 8 (seen by a person) left open for the person"
-hunt-verdict: "pass: bughunt done at 2c8641fd, 3 change (all edges, no blocker: refused picture without alt leaves nothing; picture title lost on link; multi-code-point tile initial), 0 pre-existing; notes for review and the person"
-review-verdict: "accept: no blocker; at 2c8641fd npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, rebuilt dist equals the committed one; two small edges go back once as fix-now"
-review-round: 3
+  note: elsewhere: AE8R5G - shortName in the roadmap graph's geometry.ts:182 cuts a long milestone name by code point, so a flag or joined emoji at the cut can be split; there before this change
+test-verdict: "pass: on 23beed8b npm test 319/319, npm run build leaves dist identical, go test ./... exit 0, -race on core/web and core/release exit 0, notices --check exit 0, e2e Chromium 153/153 and Firefox 153/153; scratch board: picture titles and a flag-emoji tile correct, only 127.0.0.1 asked, light/dark 1440/390 looked at; 'web --port nope' exits 2; change writes nothing, so no two-writer case; DoD 8 left for the person"
+hunt-verdict: "pass: stop-after-fix, no hunt in round 4 (change since 2c8641fd touches no lock and no file-format or command-output parser)"
+review-verdict: "accept: both fix-now edges are closed, no blocker; at 23beed8b npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, a fresh build equals the committed dist"
+review-round: 4
 review-verdict-gaps: |-
-  note: edge: fix-now: class: attributes of a picture lost when it becomes a link - core/web/ui/src/shared/lib/markdown.ts unfetch() drops the title, so ![x](https://h.invalid/x.png "the title") has no tooltip any more; fix: copy img.title to the link when it is set, and add the case to the e2e picture test
-  note: edge: fix-now: class: first letter made of several code points - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial() cuts a flag or a joined emoji in half; fix: take the first segment of Intl.Segmenter instead of [...name][0], and use such a name in the e2e tile test
+  note: limit: the sidebar tile uses Intl.Segmenter, which Firefox has only since version 125 (April 2024); an older Firefox cannot draw the sidebar
   note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
-  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
+  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode; the old page had the same
   note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
+  note: elsewhere: AE8R5G - shortName in the roadmap graph's geometry.ts:182 cuts a long milestone name by code point, so a flag or joined emoji at the cut can be split; there before this change
 review-check: |-
-  1. In a terminal: cd /home/rukawa/orca/workspaces/jaira/44vtzy && go build -o ~/ai-tmp/jaira-44vtzy ./cmd/jaira (no Go on the host: run it in the golang:1.27 docker image).
+  1. There is no Go on this machine, so build with docker. Paste: cd /home/rukawa/orca/workspaces/jaira/44vtzy && docker run --rm -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-44vtzy ./cmd/jaira
   2. cd into a repository with a jaira board and run ~/ai-tmp/jaira-44vtzy web --port 4800. Open the printed address. You see a grey page, white cards and a black New epic button.
   3. seen by a person: click Board, Epics, Roadmap, Logbook, Release notes and Settings one by one. Every page is readable and nothing overlaps.
-  4. Click Theme at the bottom left until it says dark. Do step 3 again. Text is light on dark everywhere.
+  4. seen by a person, dark: click Theme at the bottom left until it says dark. Do step 3 again. Text is light on dark everywhere.
   5. seen by a person, sidebar wide: from top to bottom you see logo, Search with Ctrl K, four views, repositories, then Release notes with a version, Settings, Theme. The orange number beside Board equals the cards left after you press h. Press h again.
   6. seen by a person, rail: click the icon at the top right of the sidebar. Only icons and letter tiles remain, boards included. Hover an icon: its name appears. Click the icon again: the wide sidebar is back.
-  7. seen by a person, phone: make the window narrower than 760 pixels. The sidebar goes and a menu button appears. Click it, then click Epics: the drawer slides in and closes by itself.
-  8. Run: jaira note <a ticket id> '![x](https://example.invalid/x.png "hello")' and open that ticket. The note shows a link named x, no picture. In the browser tools, Network tab, every request goes to 127.0.0.1.
+  7. seen by a person, phone: make the window narrower than 760 pixels. The sidebar goes and a menu button appears. Click it, then click Epics: the drawer closes by itself and Epics shows.
+  8. Run: jaira note <a ticket id> '![x](https://example.invalid/x.png "hello")' and open that ticket. The note shows a link named x, no picture. Hover the link: "hello" appears. In the browser tools, Network tab, every request goes to 127.0.0.1.
+stop-after-fix: "true"
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
@@ -85,7 +92,8 @@ review-check: |-
   proof: npm test 319/319, npm run e2e 153/153 (Chromium), go test ./... exit 0; dist rebuilt; core/release/notes/44VTZY.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Sidebar bullet and section 'Look'
-- [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
+- [x] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
   proof: core/web/ui/src/app/styles.css @font-face, core/web/ui/src/app/fonts/*.woff2; e2e 'a picture in markdown is a link...; the font is our own'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
@@ -178,3 +186,8 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial(): take the first Intl.Segmenter segment, so a flag or joined emoji stays whole; use such a name in the e2e tile test.
 Rebuild dist. Checked in this review: old and new page side by side in Chromium, light and dark, 1440 and 390px. Not run here: Firefox (testing ran it at the same commit).
 - **2026-12-23 02:23 · Kinan** — Review send-back fixed: picture title goes onto the replacement link (and onto an outer link without its own title); sidebar tile uses Intl.Segmenter. Sibling: roadmap-graph geometry.ts:182 cuts labels by code point, not this ticket's page. Checked: unusual input (entity in title, title inside a link, surrogate pair, flag, joined emoji, combining accent) by e2e; no new writes or trust. No new release-note line: titles showed before this ticket too. Chromium e2e 153/153, npm test 319/319, go test ./... exit 0. Firefox not run here. origin/feat/web-board unmoved.
+- **2026-12-23 02:24 · Kinan** — dispatcher: stop-after-fix set by me for the round on 23beed8b: under 50 changed lines, no lock, no parser. Testing still runs the full e2e on Chromium and Firefox once on this head, because signoff needs all checks green on the head commit.
+- **2026-12-23 02:24 · Kinan** — critique round 4 and optimize in one pass (30+/14- lines since 2c8641fd, no lock, no parser), read only review's two fix-now points and commit 23beed8b: both addressed, no new finding, nothing to clean up. Title: set in one place for a new and an outer link, the outer link's own title wins. Tile: the first Intl.Segmenter segment; an empty name still gives '?'. No second helper for a first letter in core/web/ui/src. npm test 319/319; a fresh vite build is identical to the committed dist. Not run here: e2e, go test, Firefox (testing does).
+- **2026-12-23 02:41 · Kinan** — review: done at 23beed8b
+- **2026-12-23 02:42 · Kinan** — report: new base for the web board (design tokens and shared controls in app/styles.css, Figtree in the binary, new sidebar with rail and phone drawer, remote pictures in notes become links); 6 commits b4befd4a..23beed8b, pushed; at 23beed8b npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and Firefox | signoff, context 266k of 1000k, cache warm 60 min after the last answer | open: definition of done 8, a person looks at all pages in light and dark and at the sidebar wide, as rail and on a phone (steps in review-check); known limit: Firefox older than 125 cannot draw the sidebar; for XE0N4S, 6F39PB and AE8R5G see review-gaps
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force
