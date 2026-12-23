@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:02:15Z
+updated-at: 2026-12-23T00:03:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -87,3 +87,4 @@ internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with
 core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
 Not asked for here: internal/cli/people.go:159 still says 'jaira share' sets a remote up; same wrong hint, older than this ticket and outside it.
 - **2026-12-23 00:02 · Kinan** — critique round 4: both round 3 findings are addressed in eafaa3a8; nothing new
+- **2026-12-23 00:03 · Kinan** — bughunt: change: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - class: the answer to a create clears and closes the form whatever was typed since; the gone check covers a form that was left, not the same form reused; example: Create "first" while the push is slow, Cancel, "New epic", type "second typed": when the answer comes the form closes and the text is gone for good. Not a blocker: only unsaved form text is lost, the first epic is written. Marked change because line 23 is from this ticket; the same steps on the "+ New epic" button did this before the ticket too, by reading the old code. ran: playwright with POST /epics held: form open before 1, after 0, reopened Name field ""
