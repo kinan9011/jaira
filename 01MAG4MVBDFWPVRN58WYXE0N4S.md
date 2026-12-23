@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:53:08.001Z
+updated-at: 2026-12-23T06:56:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3846705
 claimed-at: 2026-12-23T06:53:02Z
@@ -59,6 +59,23 @@ claimed-at: 2026-12-23T06:53:02Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Merge origin/feat/web-board first and look whether S95K9J and 6NACPE are in it: both edit Board.svelte/BoardPage.svelte, session.ts, web_source.go and the spec. S95K9J's 'lead' snippet (page states) must stay, drawn inside the board scroller before the lanes
+- [ ] Go, test first: add Agentic (json agentic,omitempty) to web.Lane in core/web/web.go, fill it from l.Agentic in webLane (internal/cli/web_source.go). Extend TestWebListsLanesInBoardOrderWithKind (web_test.go) and one check on GET board: in-progress agentic, backlog/todo/human/done/blocked not
+- [ ] entities/board: agentic on BoardLane and on lane/model/types.ts Lane; dod_items, round, question typed on BoardTicket; export waitsForPerson from columns.ts and use that one rule everywhere. laneColour: a work lane that is not agentic is var(--icon2), the agent lanes keep the hues by position
+- [ ] entities/ticket/model/card.ts, tests first (card.test.ts): replace cardFlags by stateBadge(t, lane, working) = one or none, placeBadges(t, unsent) = Pull, Read-only, Filed <day>, Unsent, ticks(t), roundOf(t, lane), and tags (2) / milestone (1) each with the number left over. Order and wording: see the note 'card rules'
+- [ ] entities/ticket/model/session.ts, tests first: workOf(sessions, staleAfterMs, now) = ticket id to {doing, model}, quiet sessions left out, the newest wins when two name one ticket. A 30 s clock in Board.svelte lets a silent agent go quiet, as SessionsStrip does
+- [ ] entities/board/model/flow.ts, tests first (flow.test.ts): marks(column, working, lanes) = kinds plus the rest as +n (cap 5, 3 with more than 10 lanes), and visibleRange(laneRects, stageRects, left, right) = start and width of the bar
+- [ ] Rewrite BoardCard.svelte to board.css 157-179: id, milestone dot and name, avatar / two-line title / goal / badge, Unsent, round, ticks with n/m, tags / doing line. Keep button.title, .handle, .card.selected, filter highlights and the ring; drop both colour bars. New icons bot, inbox in Icon.svelte
+- [ ] Rewrite the layout in Board.svelte to board.css 145-155: one scroller for both axes with an inner .lanes wrapper (see the note 'why a wrapper'), 288px lanes, sticky headers, 44px thin lanes, 'Nothing here' in a widened empty lane, no alternating shade, .cur ring, faded cards while they are dragged. Agent / manual icon with a title that says which
+- [ ] File away on the thin last lane: an icon button named 'File away' above the sideways name, whenever toFile.ids is not empty. The wide header keeps its text button
+- [ ] New widgets/board/ui/Flow.svelte above the scroller: one button per lane (board.css 126-143), jump scrolls the lane to the middle and the board to its top, takes the drop with the same handlers as the lanes and lights up with them, bar follows scroll, resize and lane changes (ResizeObserver)
+- [ ] features/move-ticket/model/drag.ts: the drag image is a tilted copy of the card with the count badge (cloneNode, no innerHTML, content-visibility off on the copy, removed in the next task). setDragImage and the browser's own drag stay
+- [ ] BoardPage.svelte: j/k and arrows scroll the whole card (li) into view, with a scroll margin so the sticky header never covers it
+- [ ] Phone (759px), reduced motion, forced colours: lanes min(300px, 82vw) with scroll snap, flow map scrolls sideways and has no bar, ring stands still, marks/ticks/dots keep their colour in forced colours
+- [ ] e2e/move.e2e.ts: adapt selectors without dropping a check; new tests: flow map (mark per ticket, +n, jump at a narrow window, drop on a stage, bar moves), a drop low on a short and on a thin lane while the board is scrolled down, File away on the filtered and thin last lane, badges Pull / Read-only / Filed, dropped facts absent, 3 cards dragged
+- [ ] Spec 2026-12-19-web-board-design.md: rewrite 'Card spec', the Board bullet, the lanes row of the API table (agentic), the drag section (flow map takes drops, picked and current look) and the c key; core/release/notes/XE0N4S.md, with a '- !' line for the facts that moved to the ticket panel
+- [ ] Look at it in Chromium and Firefox, light and dark, 1440 with the panel open and closed, 390, against board.css; a board of 14 lanes and one lane of 200 cards. Rebuild dist, then the binary, then npm test, e2e in both browsers, go test ./...
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Cards: the design wins over the spec rule that web and terminal cards show the same facts. The dropped facts are shown in the ticket panel (6NACPE). Features the design leaves out stay, in the new look: nothing that works today is lost. Teamlead: a ticket in several milestones shows the first one and +n, since the design draws only one.
