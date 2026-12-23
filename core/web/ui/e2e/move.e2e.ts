@@ -2719,6 +2719,50 @@ test('a picture in markdown is a link, never fetched; the font is our own', asyn
   }), 'Figtree never loaded');
 });
 
+test('a picture in markdown keeps its address and alt text as a link would; a data: picture stays a picture', async () => {
+  await home();
+  const id = ticket('with odd pictures');
+  const dot = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+  const q = 'http://h.invalid/?a=1&b=2';
+  jaira('note', id, [
+    '![a &amp; b](http://h.invalid/?a=1&amp;b=2)',
+    '![c \\* d](http://h.invalid/?a=1&b=2)',
+    '![**e**](http://h.invalid/?a=1&b=2)',
+    `![dot](${dot})`,
+    `![](${dot})`,
+    `[![linked dot](${dot})](http://h.invalid/l)`,
+    '[![f &amp; g](http://h.invalid/f.png)](http://h.invalid/m)',
+    '![script](javascript:alert(1))',
+    '![page](data:text/html,x)',
+  ].join(' '));
+  await inLane(id, 'todo');
+  await card(id).locator('.handle').click();
+  const note = panel().locator('p', { hasText: 'script' });
+  await note.waitFor();
+  const links = await note.locator('a').evaluateAll((all) => all.map((a) => [a.textContent, a.getAttribute('href'), a.getAttribute('target')]));
+  assert.deepEqual(links, [
+    ['a & b', q, '_blank'],
+    ['c * d', q, '_blank'],
+    ['e', q, '_blank'],
+    ['', 'http://h.invalid/l', '_blank'], // holds the data: picture
+    ['f & g', 'http://h.invalid/m', '_blank'],
+  ]);
+  assert.deepEqual(await note.locator('img').evaluateAll((all) => all.map((i) => [i.getAttribute('alt'), i.getAttribute('src')])), [
+    ['dot', dot], ['', dot], ['linked dot', dot],
+  ]);
+  assert.match(await note.innerText(), /script\s+page/); // nothing to follow: the alt text alone
+});
+
+test('the tile of a repository starts with a whole character', async () => {
+  await page.route('**/api/repos', async (route) => {
+    const res = await route.fetch();
+    const repos = (await res.json()) as { name: string }[];
+    await route.fulfill({ response: res, json: repos.map((r) => ({ ...r, name: `\u{1F680} ${r.name}` })) });
+  });
+  await home();
+  assert.equal(await sidebar().locator('.init').first().textContent(), '\u{1F680}');
+});
+
 test('the search button opens the search, and the count follows a ticket into signoff', async () => {
   await home();
   const count = async () => Number(await boardButton().locator('.cnt').allInnerTexts().then((t) => t[0] ?? 0));

@@ -329,7 +329,8 @@ tokens are Astryx theme-neutral (MIT); the font is Figtree (OFL), embedded in
 the binary. Both are named in `THIRD_PARTY_NOTICES`.
 
 The page asks nothing of any other host. An image in a note, a ticket body or an
-epic text is therefore shown as a link and never loaded.
+epic text that lives at an address is therefore shown as a link and never loaded; a
+`data:image/` picture is part of the text itself and is drawn.
 
 ## Kanzo licence rule
 

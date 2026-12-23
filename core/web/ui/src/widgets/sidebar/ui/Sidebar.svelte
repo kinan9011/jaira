@@ -40,7 +40,7 @@
 
   const isBoard = (b: string) => (b === 'default' ? board === '' : b === board);
   // A repository is a tile with its first letter; in the rail a board is too.
-  const initial = (name: string) => (name.trim()[0] ?? '?').toUpperCase();
+  const initial = (name: string) => ([...name.trim()][0] ?? '?').toUpperCase();
   const MOD_K = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K';
   const railName = $derived(rail ? 'Expand sidebar' : 'Collapse sidebar');
   const nested = $derived(boards.length > 1);

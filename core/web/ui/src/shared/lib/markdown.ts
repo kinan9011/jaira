@@ -1,16 +1,8 @@
 import DOMPurify from 'dompurify';
-import { Marked, type Token } from 'marked';
+import { Marked } from 'marked';
 
 const escapeHTML = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-// A link cannot hold a link: an image inside one becomes its alt text.
-function unimage(tokens: Token[]) {
-  for (const t of tokens) {
-    if (t.type === 'image') Object.assign(t, { type: 'text', text: escapeHTML(t.text || t.href), escaped: true, tokens: undefined });
-    else if ('tokens' in t && t.tokens) unimage(t.tokens);
-  }
-}
 
 // Raw HTML in a note is shown as the text it is, never rendered: a note is
 // written by whoever can write the board, and the page runs on loopback with
@@ -20,26 +12,41 @@ const md = new Marked({
   breaks: true,
   renderer: {
     html: ({ text }) => escapeHTML(text),
-    // Never an <img>: the page fetches nothing from outside, a picture is a
-    // link the reader may follow.
-    image: ({ href, text }) => `<a href="${escapeHTML(href)}">${escapeHTML(text || href)}</a>`,
-  },
-  walkTokens: (t) => {
-    if (t.type === 'link' && t.tokens) unimage(t.tokens);
   },
 });
 
-// A link in a note opens beside the page instead of replacing it.
-DOMPurify.addHook('afterSanitizeAttributes', (node) => {
-  if (node.tagName === 'A' && node.hasAttribute('href')) {
-    node.setAttribute('target', '_blank');
-    node.setAttribute('rel', 'noopener noreferrer');
+// The page fetches nothing from outside: a picture from an address becomes a
+// link the reader may follow. Done on the parsed page, so address and alt text
+// are exactly what marked's own renderer made of them. A data: picture is in
+// the note itself and stays.
+function unfetch(body: HTMLElement) {
+  for (const img of body.querySelectorAll('img')) {
+    const src = img.getAttribute('src') ?? '';
+    if (/^data:image\//i.test(src)) continue;
+    // A link cannot hold a link, and the link must pass what any link passes.
+    const link = src && !img.closest('a') && DOMPurify.isValidAttribute('a', 'href', src);
+    if (!link) {
+      img.replaceWith(img.alt || (img.closest('a') ? src : ''));
+      continue;
+    }
+    const a = body.ownerDocument.createElement('a');
+    a.href = src;
+    a.textContent = img.alt || src;
+    img.replaceWith(a);
   }
-});
+}
 
 // renderMarkdown turns a note into HTML that is safe to insert. Escaping the
 // raw HTML above is the first wall; DOMPurify is the second and also strips
 // javascript: links and event attributes that markdown itself can produce.
 export function renderMarkdown(text: string): string {
-  return DOMPurify.sanitize(md.parse(text, { async: false }) as string);
+  // RETURN_DOM: a body in an inert document, where no picture is loaded.
+  const body = DOMPurify.sanitize(md.parse(text, { async: false }) as string, { RETURN_DOM: true });
+  unfetch(body);
+  // A link in a note opens beside the page instead of replacing it.
+  for (const a of body.querySelectorAll('a[href]')) {
+    a.setAttribute('target', '_blank');
+    a.setAttribute('rel', 'noopener noreferrer');
+  }
+  return body.innerHTML;
 }
