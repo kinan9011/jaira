@@ -1,0 +1,54 @@
+---
+id: 01MAG4N7SSGPXX973DVXJSB4P0
+title: "Web board redesign: logbook page, and File away for all finished tickets"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A person can see what was finished or rejected, by day, and bring a ticket back."
+context: |-
+  The sidebar links to a Logbook page that only says "is coming" (app/App.svelte:272), and the header tells people to run `jaira logbook --all` in a terminal (widgets/header/ui/Header.svelte:71).
+  New: tickets grouped by day with how each ended and Restore, and a File away button on the last lane.
+  Read Main 136, 199-201, 848-851.
+  Server: Restore and filing exist per ticket only (core/web/write.go). Needed: a list endpoint, and one that files the whole last lane.
+  Reuse what `jaira logbook --all` does (internal/cli/logbook.go); do not write a second version of it.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "GET /api/repos/{repo}/logbook lists filed, archived and rejected tickets with day, who and reason (Go test)"
+tags:
+  - web
+blocked-by:
+  - 01MAG4MVBDFWPVRN58WYXE0N4S
+related: []
+commits: []
+created-at: 2026-12-23T00:26:14Z
+updated-at: 2026-12-23T00:26:14.001Z
+updated-by: Kinan
+---
+
+# Web board redesign: logbook page, and File away for all finished tickets
+
+## Definition of Done
+
+- [ ] GET /api/repos/{repo}/logbook lists filed, archived and rejected tickets with day, who and reason (Go test)
+- [ ] One endpoint files the last lane as jaira logbook --all does and names the tickets it kept (Go test)
+- [ ] The page is grouped by day, Restore works, and an empty logbook says so
+- [ ] File away is on the last lane; the terminal hint in the header is gone
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] seen by a person: file all, open the logbook, restore one
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
