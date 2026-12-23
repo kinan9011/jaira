@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:51:44Z
+updated-at: 2026-12-23T05:51:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
@@ -37,7 +37,11 @@ round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: "round 3, only 1a688d9f: the new scrollbar e2e no longer reads the roadmap again in each loop pass to turn names into ids, the server takes names (as branched() does); app code unchanged. Looked at and left: openSheet (one place for three ways of opening), the restored .frame max-height with .graph stretched (both needed), .arrow and .head in RoadmapGraph.svelte share a CSS line (not worth a new dist). Pre-existing dead code left: RoadmapPage.svelte imports 'same' and never uses it."
+review-gaps: |-
+  note: edge: core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte focusTarget - on a narrow window the arrow keys can select a box that stays cut off at the edge (measured at 390px, chain of 6: 23 of 208px visible for the 4th and 6th). Fix: after focus() call scrollIntoView({block: "nearest", inline: "nearest"}), with an e2e check at 390px.
+  note: limit: core/web/ui/src/widgets/roadmap-graph/model/geometry.ts arrowPath - dashed joins that use the same gap lie on one line, as its shortcut comment says. It takes few joins: with 7 placed milestones and 3 extra joins, all three shared a stretch and could not be told apart there; the side sheet's After line names the predecessors.
+  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join.
+  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte openSheet - on the desktop the opened sheet narrows the picture, so a clicked box near the right edge can end up out of view; the same before this ticket.
 hunt-verdict: "pass: bughunt done at 64fe273c, 1 change (edge, not a blocker: keyboard selection can leave a box partly cut off; noted), 0 pre-existing"
 test-verdict: "pass: at 64fe273c npm test 321/321, rebuilt dist identical, go vet and go test -race -count=1 ./... RC 0, e2e 158/158 Chromium and Firefox; DoD 1-6 and 8-13 checked in tree; scratch board: branch, join and skipping join drawn, goal/meter/sheet correct at 1440 and 390 light and dark; read-only milestones folder gives 500 shown on page with files unchanged; 5 rounds of 3 parallel writes all landed; DoD 7 (seen by a person) left for the person"
 review-verdict: "accept: every definition-of-done item an agent can check is met, no blocker; two small layout edges go back once as fix-now"
