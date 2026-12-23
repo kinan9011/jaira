@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:47:57Z
+updated-at: 2026-12-23T21:24:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-2925358
 claimed-at: 2026-12-23T20:35:17Z
@@ -96,3 +96,9 @@ Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a
 - **2026-12-23 20:47 · Kinan** — bughunt: pre-existing: internal/cli/web_logbook.go:38-51 (Filed) - class: two copies of one ticket, neither named for the id and named differently, are picked in Go map order, so the Logbook page row changes between reloads; example: 'copy of <id>-t.md' in aa-<today> and 'my-<id>-t.md' in zz-<today>: over 200 reads the row came from aa 170 times and from zz 30 times, title and filed day with it; blame: 0533fb31c (JSB4P0, before the ticket); ran: TestHunt2FiledOrder
 - **2026-12-23 20:47 · Kinan** — hunt report: 2 findings, 1 of them change (an edge, no blocker), both as notes on 29XD4Y | read as a diff since 618f00a3: core/ticket/store.go (LoggedSince with FiledAwayIDs, LoadAnywhere, filedPath, loadHeader), core/ticket/logbook_test.go; no diff in core/release/notes/29XD4Y.md and core/web/ui/e2e/move.e2e.ts; beyond the list, read in part: internal/cli/web_logbook.go, web_board.go, web_source.go | the round 1 blocker is fixed: its two cases fail on 618f00a3 and pass here; reading while files are replaced gave one card each time, -race clean | not checked: Windows, the browser, e2e (not run, by order), the full internal/cli and internal/tui suites. Slip: the hunter ran jaira show 29XD4Y in full before reading the skill, so goal, outcome and notes were seen and this was not a fresh read. Scripts and logs: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/hunt-r2
 - **2026-12-23 20:47 · Kinan** — bughunt: done at bdd7fa9ca2fd84178426a83fe9e6e7a47eaefb55 - 2 findings (1 change, 1 pre-existing) in 2 changed files, follow-up hunt since 618f00a3; concurrency, error paths, input, permissions checked; files: core/release/notes/29XD4Y.md core/ticket/logbook_test.go core/ticket/store.go core/web/ui/e2e/move.e2e.ts
+- **2026-12-23 21:24 · Kinan** — testing at bdd7fa9ca2fd84178426a83fe9e6e7a47eaefb55, stopped: e2e is red.
+Chromium: 208 of 209 pass. Red: 'a popover whose button or data goes away stays closed when it comes back' (core/web/ui/e2e/move.e2e.ts:3893, the heading 'This repository cannot be opened' never shows). Load at the end of the run 21. Rerun alone once: passed.
+Firefox: stopped by the teamlead's order while it ran, no result.
+Green: go test -race ./..., npm test 385 of 385.
+Cause, proven by ZQGNKV: a server fault in core/web/hub.go, already in feat/web-board, not from this ticket. Fixed on feat/zqgnkv in 18e3dccd.
+Decision (teamlead): bdd7fa9c is not accepted with this red test, the fix comes in here.
