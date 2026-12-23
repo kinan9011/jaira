@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:24:37Z
+updated-at: 2026-12-23T14:24:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -41,7 +41,8 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'the ring and empty-lane switches are c and z, and compact cards...'; view.svelte.ts setCompact, BoardCard.svelte
 - [x] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
   proof: e2e 'switching a lane off asks once...'; LaneEditor.svelte; core/lane/order.go Remove
-- [ ] The Default board section and lane edit, new, publish, refresh and adopt are still there
+- [x] The Default board section and lane edit, new, publish, refresh and adopt are still there
+  proof: e2e lane editor and default board tests; SettingsPage.svelte Default board, LaneEditor.svelte Edit/New/Publish/Refresh/Adopt
 - [ ] All release notes are on one page, unread ones marked
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
