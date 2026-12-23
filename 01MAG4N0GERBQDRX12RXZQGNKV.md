@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T14:42:25Z
+updated-at: 2026-12-23T14:52:01Z
 updated-by: Kinan
-claimed-by: DZQ75T-583446
-claimed-at: 2026-12-23T14:05:38Z
+claimed-by: DZQ75T-1365948
+claimed-at: 2026-12-23T14:42:25Z
 outcome-what: "Ctrl K lists commands and recent tickets (with the card's state badge); restyled lane picker, refusal dialog and key list; toast after moves with Restore after filing/archiving; E and B keys. Critique round 1 fixed: a staying failure message is no longer overwritten, one movedText and keyOf, FileAwayDialog condition. XE0N4S merged."
 outcome-why: "Search found tickets only and was empty until typing; a successful move said nothing."
 outcome-resolves: "DoD 1-6, 8, 10, 12-14 ticked with proof. Open: 9 (needs the full e2e round after all merges), 11 (Answer/Give back need 6NACPE), 7 and 15 seen by a person. Checked: concurrency (say replaces only self-ending toasts), error paths (failed restore stays), long names unchanged, no new input trusted."
@@ -62,7 +62,8 @@ review-gaps: "Removed: the light/dark command worked out the theme again with it
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
 - [x] Search never runs a row the person did not see selected: while the tickets are still being asked for nothing is preselected and Enter does nothing; a row chosen with the arrows stays chosen when the answer lands (unit test and e2e with a held answer)
   proof: search.test.ts 'nothing is preselected while the answer is out'; e2e 'while the answer is out nothing is preselected, and a chosen row stays chosen'
-- [ ] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
+- [x] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
+  proof: e2e/move.e2e.ts 'every move from the panel ends in a toast' and 'a move ends in a toast'; Decide.svelte answer(), Ask.svelte go(), model/actions.svelte.ts accept(), move-ticket/model/move.svelte.ts send()
 - [x] Restore out of a toast tells its result: back on the board, or which ticket stayed and why, for one ticket and for several of which some fail; a 'not pushed' or 'not queued' warning is still shown
   proof: store.svelte.ts restore() (noticeOf/unqueuedOf, stays until Close); restore.test.ts; e2e refused Restore
 - [x] Acceptance rule: showing a refused or failed write as done is worse than showing one message too many
