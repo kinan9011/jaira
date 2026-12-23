@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:54:58Z
+updated-at: 2026-12-23T11:17:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1693588
 claimed-at: 2026-12-23T10:50:30Z
@@ -39,7 +39,7 @@ back-by: lane
 back-count: "0"
 review-gaps: "Round 6: none. The only change since round 5 is two lines in one e2e test (d7200ba1, the roadmap box size is rounded); no helper in the e2e file rounds a box already, so nothing is duplicated, and the comment says why it rounds. Page code and dist are the same as at e362f487. Left, as judged in round 5: features/filter-board and features/filter-tickets each have a FiltersMenu and a chip row with the same focus rule after a removal (about 5 lines); they differ in data, labels and wrapping, so one component would change what the Epics page shows. Left: small CSS copies (.cnt in Header, Sidebar and filter-tickets; .sr; the rise keyframes) and BoardPage's .mark, now used by one line only; an older unused spot at move.e2e.ts:2448."
 test-verdict: "fail: Firefox e2e 176/177 on e362f487, roadmap box test compares 110.00003 to 110 exactly (passes on feat/web-board); green: npm test 369, go test -race ./..., vet, Chromium e2e 177/177, dist as built, scratch board empty/broken/recover; left for the person: seen by a person"
-hunt-verdict: "pass: bughunt done at e362f487, 0 change, 0 pre-existing"
+hunt-verdict: "pass: bughunt done at d7200ba1, 0 change, 0 pre-existing (follow-up over the one test change since e362f487; hunter read the test, did not run it)"
 question: ""
 ---
 
