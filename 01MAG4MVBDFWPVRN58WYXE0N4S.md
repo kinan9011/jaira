@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:40Z
+updated-at: 2026-12-23T08:12:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -123,3 +123,4 @@ More than two tags or one milestone: +n with all names in the tooltip.
 Left out: compact cards (815N4H), agents button (S95K9J, removes SessionsStrip), spring-back of a cancelled drag (the browser's own drag does not offer it).
 updated_by_me and plan_done/plan_total stay in the board answer; only the page's use on the card goes. blocker-rule and stop-after-fix are left at their defaults.
 - **2026-12-23 06:56 · Kinan** — pre-process worked while the ticket was claimed by DZQ75T-3846705 (06:53 UTC, that process is gone, no other process or changed file in this worktree). Taken to be the dispatcher that started this lane; the claim was not stolen.
+- **2026-12-23 08:12 · Kinan** — in-progress (opus was not used: cheap lane, model claude-sonnet). Seen: one full Chromium run had a single timeout in 'a note asked first...' (passes alone), one earlier run a 'not stable' click in 'm with the panel open' (did not recur in 3 full runs) - if either returns, suspect card height estimate (content-visibility contain-intrinsic-size 8rem) in the one-scroller board. 'npx tsc --noEmit' errors in markdown.ts and vite.config.ts are older than this change. New e2e tests sit at the end of the file on purpose: they fill lanes the drag tests aim at by lane centre. Claim is held by the dispatcher session, not stolen. Items 9 and 18 are for a person.
