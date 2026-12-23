@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:11:57Z
+updated-at: 2026-12-23T01:11:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -42,7 +42,8 @@ claimed-at: 2026-12-23T00:43:18Z
   proof: core/web/ui/src/app/styles.css: tokens in :root, controls .btn .badge .chip .kbd .field .seg .sw, prefers-reduced-motion block
 - [x] The page makes no request outside 127.0.0.1 (e2e)
   proof: e2e 'nothing was asked of any other host' (core/web/ui/e2e/move.e2e.ts)
-- [ ] THIRD_PARTY_NOTICES names Astryx and Figtree
+- [x] THIRD_PARTY_NOTICES names Astryx and Figtree
+  proof: THIRD_PARTY_NOTICES entries 'Astryx theme-neutral 0.7.33' and 'Figtree 5.3.1 (font)'; third-party-notices.mjs --check exit 0
 - [ ] Sidebar has logo, search button with Ctrl K, views with the needs-me count, repos with nested boards, version on release notes, the rail and the phone drawer
 - [ ] Install app and the broken-repo dot still work
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
