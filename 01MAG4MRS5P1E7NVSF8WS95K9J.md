@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T04:31:40Z
+updated-at: 2026-12-23T04:31:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-29674
 claimed-at: 2026-12-23T04:31:38Z
@@ -119,3 +119,9 @@ back-count: 1
 5. Leftovers: widgets/header/ui/Header.svelte "|| update" is always true (App always passes the snippet), so the if around .badges decides nothing and .badges:empty does its work: drop the if. widgets/board/ui/Board.svelte .lead "order: -1" does nothing, it is already first in the markup. e2e/move.e2e.ts freshRepo() reads the key back from the list by path ending; the POST answers with the key, as repoTwo() uses it.
 Let stand: native dialog as popover, chips for every condition, search button only in the sidebar, controls on the Board view only (pre-process notes 02:47); coalesced() returning a promise (in-progress note 03:24, point 4). The 'known limit' of ticks in the outcome is not let stand: it breaks DoD 13, so that item is not met until finding 1 is fixed.
 - **2026-12-23 04:30 · Kinan** — critique round 1: all five findings fixed. The Go side of the known-keys check reads matchField case lines from filter.go and demands equality, not only that each listed key is known: a key added in Go alone must fail too. addValue also quotes a value ending in ":" (setTerm now too), or it would swallow the next word. Full Go suite, npm test 355, e2e Chromium 162/162, Firefox 10/10 new tests.
+- **2026-12-23 04:31 · Kinan** — critique round 2, one finding. To change:
+1. core/web/ui/src/shared/lib/filterterm.ts addValue() (blocker, DoD 13, new in cc360a68): a space after the colon plus an open quote breaks the typed condition apart. Run: filter  tag: "my ta  plus a tick on ui gives  tag:ui, "my ta ; the space now stands outside quotes behind the comma, so the half-typed tag becomes a loose word that must also match (the old code gave  tag:"my ta",ui ). Without the space it is right:  tag:ui,"my ta . Instead: when the term has an open quote, trim the start of that last part as the new value goes in before it, e.g. parts.splice(-1, 1, quote(value), parts[parts.length - 1].trimStart()). Add one case to the "added" table in filterterm.test.ts: 'tag: "b c' plus d gives 'tag:d,"b c'.
+
+Checked: the five findings of round 1 and the commit that answers them (cc360a68), nothing else. All five are answered: ticks go through addValue, chips have their own keys, Scan() returns ErrNoStore, the known keys are compared on both sides, the leftovers are gone.
+How the finding was found: 14592 made-up filters through addValue, comparing conditions() before and after. 102 were wrong, all of this one kind; with the trim above, 0 are wrong.
+Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in core/filter/filter.go does not, although the comment on top of filterterm.ts says both follow the same rules. No case in terms.json covers it. The terminal board's gap is older than this ticket.
