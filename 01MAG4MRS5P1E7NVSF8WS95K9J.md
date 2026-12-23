@@ -25,8 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:42:40Z
+updated-at: 2026-12-23T02:43:09Z
 updated-by: Kinan
+claimed-by: DZQ75T-1389044
+claimed-at: 2026-12-23T02:43:09Z
 ---
 
 # Web board redesign: one filter menu, agents menu and clear page states in the header
