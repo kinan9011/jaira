@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T04:11:54Z
+updated-at: 2026-12-23T04:11:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3643617
 claimed-at: 2026-12-23T04:11:18Z
