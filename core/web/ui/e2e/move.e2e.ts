@@ -627,7 +627,14 @@ test('a question asked while the answer was on its way stays', async () => {
   await onDisk(id, 'in-progress');
   await questionBox().getByText('and now?').waitFor();
   assert.equal(show(id).question, 'and now?');
-  assert.equal(await panel().getByText('could not be emptied').count(), 0);
+  });
+
+test('a waiting ticket with no box still says what it waits for', async () => {
+  const id = asking('question gone');
+  jaira('set', id, 'question=');
+  await openPanel(id);
+  await panel().getByText('waiting on your answer').waitFor();
+  assert.equal(await questionBox().count(), 0);
 });
 
 test('a board without in-progress asks for a lane, and offers its own lanes', async (t) => {

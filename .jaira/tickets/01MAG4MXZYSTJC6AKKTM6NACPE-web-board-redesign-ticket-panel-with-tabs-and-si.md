@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,12 +22,28 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:20Z
+updated-at: 2026-12-23T04:10:56.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-1389486
-claimed-at: 2026-12-23T02:43:12Z
+claimed-by: DZQ75T-2523181
+claimed-at: 2026-12-23T03:29:46Z
+outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. The server adds panel.lanes, takes 'from' on notes, reject and delete, and 'answers' on notes and move, which empties the answered question in the same write. The lane picker and move dialog are drawn by App on every page."
+outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
+outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium and Firefox 165/165), npm test 328/328, go test ./... exit 0. Checked: concurrency (from-lane on every decision, inside the write for move, notes and delete, before it for reject; answer and emptied question are one write), error paths (refused and lost requests keep text; a same-lane answer is not noted twice), unusual input (CRLF, multi-line question, 300-char title, 60-line verdict, board without in-progress, waiting lane with empty question), permissions (actions offered only per places.json; server gates unchanged). DoD 9 (seen by a person) is left open."
+review-summary: |-
+  1. features/edit-ticket/model/actions.svelte.ts stillIn(): the lane check before reject, delete and a same-lane answer is a read in the browser followed by a write that names no lane, so a ticket moved in between is still rejected or deleted. The server already has this check for a move (MoveInput.From, move.CheckFrom). Let POST /reject, DELETE and POST /notes take an optional "from" in core/web/write.go, call move.CheckFrom in internal/cli/web_write.go under w.begin() (Go test each), send it from the page, delete stillIn.
+  2. features/edit-ticket/model/actions.svelte.ts sendAnswer(): the answer lands in one write and the question is emptied in a second, which costs a retry loop, the 'stuck' store and its message in Decide.svelte, and leaves the ticket in the new lane with its answered question still set. The 'stuck' line also stays after the person emptied the question. Empty it in the write that carries the note: give the move and the notes request an "answers": "<question shown>" field, and beside req.Note in core/move/move.go (not in Stage, which a refused move keeps) empty question only while it still reads so. Then drop the loop, 'stuck' and its message. Keep the check that a lost same-lane answer is not noted twice.
+  3. features/edit-ticket/model/panel.ts giveBackLanes(): offers lanes that wait for a question (human), which the gate refuses without one, and the dialog has no question field. Use answerLanes(lanes.slice(0, at)), which already leaves them out; change panel.test.ts and the spec line on Give back.
+  4. widgets/ticket-panel/ui/TicketPanel.svelte: the old panel said 'waiting on your answer' / 'waiting on your sign-off' for every ticket in such a lane. Now nothing says it where the box is absent: a human lane with an empty question, or a ticket on its ref, behind it. DoD 12 keeps it: show the line above the tabs when panel.waiting is set and neither signsOff nor asks holds, with an e2e check.
+  5. shared/lib/keys.ts panelKey(): the '[role="menu"]' test matches nothing in the page; the menu has data-menu, which nothing reads either, and TicketPanel.svelte already keeps a, R, X quiet through its 'menu' state. Drop the selector, its test case and data-menu; keep the state.
+  6. features/edit-ticket/model/panel.ts Lane and the inline lanes type in entities/ticket/model/full.ts copy BoardLane of entities/board. Use BoardLane in both. Drop '!l.unknown' in panel.ts and its test row: panel.lanes comes from set.Lanes, which never holds an unknown lane (only lane.Columns adds them).
+  7. widgets/ticket-panel/ui/Val.svelte imports PanelData from '@/entities/ticket/model/full', the only component reaching past an entity's index. Export the type from entities/ticket/index.ts and import it there. features/move-ticket/index.ts: drop the exports scope and settled, only MoveHost uses them now.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
@@ -92,7 +108,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] Styles from board.css 72-87, 117-122 and 181-204 on the existing tokens; phone targets of 44px, reduced motion, forced colours. Screenshots at 1440 and 390, light and dark, of a signoff, a question, a blocked, a normal and a filed ticket, compared with Ticket.dc.html and PhoneTicket.dc.html
 - [x] e2e/move.e2e.ts: move the helpers actions(), act() and onAccept() to the box, menu and dialogs, and the panel tests to the tab their field is on; keep every assertion. New: drafts, conflict, not-saved and not-queued survive a tab change; Accept in view at both sizes
 - [x] Spec 2026-12-19: Detail drawer, the panel row (lanes), Card facts now in the panel, key map (a, R, X), Answer and Give back. core/release/notes/6NACPE.md in the code commit, one instruction per line
-- [ ] npm test, npm run build, then the binary, npm run e2e on Chromium and Firefox, go test ./... under the locks named in common.md; commit code, dist, notes and the ticket file by path, push feat/6nacpe
+- [x] npm test, npm run build, then the binary, npm run e2e on Chromium and Firefox, go test ./... under the locks named in common.md; commit code, dist, notes and the ticket file by path, push feat/6nacpe
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Answer: boards can name lanes differently, so the design's fixed move to in-progress is only the preselected lane. Features the design leaves out stay, in the new look: nothing that works today is lost.
@@ -112,3 +128,14 @@ Question outside the human lane (testing sets one at its round limit): the box s
 Move button: the lane picker and the refusal dialog are drawn by BoardPage only, so Move would do nothing on Epics or Roadmap. They go into one small MoveHost that App draws on every page. XE0N4S edits BoardPage and ZQGNKV the dialogs: keep that change small.
 Tabs stay mounted and are hidden, not removed: a half-typed field, an open picker and a warning survive without extra code.
 - **2026-12-23 03:07 · Kinan** — in-progress: panel built. Field places: above tabs = title, read-only/rejected/missing/not-pushed lines, decision box, blocked reason, agent at work, unsaved text, follow-up form; Overview = goal, plan, done when, context, body, after done, waiting on, question, assignee, claim/milestones/epics/tags, tier, mode, creator, changed by, when, id; Review = outcome, review, gaps, lane fields, last model, commits; Links = blocked by (PR/unknown too), follows, groups. Refused Accept shows below the box, not inside, so it stays once the ticket left signoff. a/R/X are quiet while the ... menu ([data-menu]) is open. e2e fixtures: move to human from todo, not in-progress (outcomes owed).
+- **2026-12-23 03:29 · Kinan** — critique round 1, seven findings, all to fix:
+1. features/edit-ticket/model/actions.svelte.ts stillIn(): the lane check before reject, delete and a same-lane answer is a read in the browser followed by a write that names no lane, so a ticket moved in between is still rejected or deleted. The server already has this check for a move (MoveInput.From, move.CheckFrom). Let POST /reject, DELETE and POST /notes take an optional "from" in core/web/write.go, call move.CheckFrom in internal/cli/web_write.go under w.begin() (Go test each), send it from the page, delete stillIn.
+2. features/edit-ticket/model/actions.svelte.ts sendAnswer(): the answer lands in one write and the question is emptied in a second, which costs a retry loop, the 'stuck' store and its message in Decide.svelte, and leaves the ticket in the new lane with its answered question still set. The 'stuck' line also stays after the person emptied the question. Empty it in the write that carries the note: give the move and the notes request an "answers": "<question shown>" field, and beside req.Note in core/move/move.go (not in Stage, which a refused move keeps) empty question only while it still reads so. Then drop the loop, 'stuck' and its message. Keep the check that a lost same-lane answer is not noted twice.
+3. features/edit-ticket/model/panel.ts giveBackLanes(): offers lanes that wait for a question (human), which the gate refuses without one, and the dialog has no question field. Use answerLanes(lanes.slice(0, at)), which already leaves them out; change panel.test.ts and the spec line on Give back.
+4. widgets/ticket-panel/ui/TicketPanel.svelte: the old panel said 'waiting on your answer' / 'waiting on your sign-off' for every ticket in such a lane. Now nothing says it where the box is absent: a human lane with an empty question, or a ticket on its ref, behind it. DoD 12 keeps it: show the line above the tabs when panel.waiting is set and neither signsOff nor asks holds, with an e2e check.
+5. shared/lib/keys.ts panelKey(): the '[role="menu"]' test matches nothing in the page; the menu has data-menu, which nothing reads either, and TicketPanel.svelte already keeps a, R, X quiet through its 'menu' state. Drop the selector, its test case and data-menu; keep the state.
+6. features/edit-ticket/model/panel.ts Lane and the inline lanes type in entities/ticket/model/full.ts copy BoardLane of entities/board. Use BoardLane in both. Drop '!l.unknown' in panel.ts and its test row: panel.lanes comes from set.Lanes, which never holds an unknown lane (only lane.Columns adds them).
+7. widgets/ticket-panel/ui/Val.svelte imports PanelData from '@/entities/ticket/model/full', the only component reaching past an entity's index. Export the type from entities/ticket/index.ts and import it there. features/move-ticket/index.ts: drop the exports scope and settled, only MoveHost uses them now.
+- **2026-12-23 03:29 · Kinan** — critique round 1, let stand: the split into four mounted tabs, one dialog component for Give back, Reject and Delete, MoveHost in App, and m staying in BoardPage (pre-process note 'small points settled'), so the m on the Move button does nothing on Epics and Roadmap; the keys belong to ZQGNKV.
+For testing: the text of an answer or a give back is kept when the dialog closes or another ticket is opened, the chosen lane is not. It goes back to in-progress. After an answer landed the choice stays for the next question of the same open ticket. Check this against the acceptance rule (DoD 17).
+- **2026-12-23 04:10 · Kinan** — in-progress round 2: all seven critique findings fixed. New: POST /notes, /reject and DELETE take 'from'; /notes and /move take 'answers' (the question, emptied in the same write). Notes and Delete check 'from' inside the ticket lock. Reject checks it before Store.Reject, not inside: a CLI command in that window still wins (shortcut comment in web_write.go). A dedupe of a lost same-lane answer now also needs the question to read differently, so the same answer to the same question asked again is still written.

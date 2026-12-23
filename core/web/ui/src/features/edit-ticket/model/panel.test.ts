@@ -7,7 +7,7 @@ const lane = (id: string, over: object = {}) => ({ id, name: id, kind: 'work', .
 const board = [
   lane('todo'), lane('in-progress'), lane('testing'), lane('human', { kind: 'human', requires_question: true }),
   lane('signoff', { kind: 'human', requires_human_exit: true }), lane('done', { kind: 'terminal' }),
-  lane('blocked', { kind: 'parking' }), lane('elsewhere', { unknown: true }),
+  lane('blocked', { kind: 'parking' }),
 ];
 const ids = (l: { id: string }[]) => l.map((x) => x.id);
 
@@ -29,13 +29,13 @@ test('a box steps todo, doing, done and back; superseded starts again', () => {
   assert.deepEqual(['todo', 'doing', 'done', 'superseded', ''].map(nextState), ['doing', 'done', 'todo', 'todo', 'doing']);
 });
 
-test('give back goes to an earlier lane, never a parking one', () => {
-  assert.deepEqual(ids(giveBackLanes(board, 'signoff')), ['todo', 'in-progress', 'testing', 'human']);
+test('give back goes to an earlier lane, never a parking or asking one', () => {
+  assert.deepEqual(ids(giveBackLanes(board, 'signoff')), ['todo', 'in-progress', 'testing']);
   assert.deepEqual(ids(giveBackLanes(board, 'todo')), []);
   assert.deepEqual(ids(giveBackLanes(board, 'nowhere')), []);
 });
 
-test('an answer goes to no terminal, parking, asking or unknown lane', () => {
+test('an answer goes to no terminal, parking, or asking lane', () => {
   assert.deepEqual(ids(answerLanes(board)), ['todo', 'in-progress', 'testing', 'signoff']);
 });
 

@@ -3,7 +3,7 @@
 // typed text would be left behind.
 import type { FullTicket } from '@/entities/ticket';
 import { send, server } from '../api/write';
-import { keyOf, message, norm } from './drafts';
+import { keyOf, norm } from './drafts';
 import { answerNote } from './panel';
 import { act, drafts, unqueuedOf } from './store.svelte';
 
@@ -21,45 +21,18 @@ export const closing = (repo: string, id: string, name: string, path: string, bo
 export const accept = (repo: string, t: FullTicket) =>
   closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status });
 
-// The ticket as the server has it now, refused when it left the lane on screen:
-// reject, delete and a note name no lane of their own.
-async function stillIn(repo: string, id: string, lane: string) {
-  const t = await server.read(repo, id);
-  if (t.status !== lane) throw new Error(`it is in ${t.status} now, not ${lane}`);
-  return t;
-}
-
-// Answered and saved, but the question could not be emptied, per repo/ticket.
-export const stuck = $state<Record<string, string>>({});
-
-// The answer is one write: the move carries the note. A lane the ticket stays
-// in moves nothing, so there the note is posted by itself, and not twice when
-// an answer was lost on its way back.
+// The answer is one write: the move carries the note and empties the question it
+// answers. A lane the ticket stays in moves nothing, so there the note is posted
+// by itself, and not twice when an answer was lost on its way back.
 export function sendAnswer(repo: string, id: string, to: string, from: string, question: string) {
-  delete stuck[`${repo}/${id}`];
   return drafts.submit(repo, id, ANSWER, async (text) => {
     drafts.requireSaved(repo, id, ANSWER);
     const note = answerNote(text, question);
-    let t: FullTicket;
-    if (to === from) {
-      const cur = await stillIn(repo, id, from);
-      const last = cur.panel.notes.at(-1)?.text;
-      t = last && norm(last).trim() === note ? cur : await send(repo, id, 'POST', '/notes', { text: note });
-    } else t = await send(repo, id, 'POST', '/move', { to, from, note });
-    // Nothing empties the question on a move. A newer one stays. A write by
-    // somebody else in between refuses the version: look again, once.
-    for (let tries = 1; question && t.question === question; tries++) {
-      try {
-        t = await send(repo, id, 'PATCH', '', { question: '', version: t.version });
-      } catch (e) {
-        const cur = await server.read(repo, id).catch(() => null);
-        if (cur) t = cur;
-        if (cur && tries < 2) continue;
-        if (!cur || cur.question === question) stuck[`${repo}/${id}`] = message(e);
-        break;
-      }
-    }
-    return t;
+    if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question });
+    const cur = await server.read(repo, id);
+    const last = cur.panel.notes.at(-1)?.text;
+    if (cur.question !== question && last && norm(last).trim() === note) return cur;
+    return send(repo, id, 'POST', '/notes', { text: note, from, answers: question });
   });
 }
 
@@ -70,19 +43,15 @@ export const giveBack = (repo: string, id: string, to: string, from: string) =>
   });
 
 export const reject = (repo: string, id: string, from: string) =>
-  drafts.submit(repo, id, REJECT, async (why) => {
+  drafts.submit(repo, id, REJECT, (why) => {
     drafts.requireSaved(repo, id, REJECT);
-    await stillIn(repo, id, from);
-    return send(repo, id, 'POST', '/reject', { why });
+    return send(repo, id, 'POST', '/reject', { why, from });
   });
 
 // gone: the ticket left the page with it. A delete that could not be queued
 // leaves the ticket on its ref: the panel stays and says why.
 export async function remove(repo: string, id: string, from: string, confirm: string) {
-  const ok = await act(repo, id, 'delete', async () => {
-    await stillIn(repo, id, from);
-    return send(repo, id, 'DELETE', '', { confirm });
-  });
+  const ok = await act(repo, id, 'delete', () => send(repo, id, 'DELETE', '', { confirm, from }));
   if (!ok) return { ok, gone: false };
   for (const d of drafts.list(repo, id)) drafts.discard(repo, id, d.key);
   return { ok, gone: !unqueuedOf(repo, id).some(([milestone]) => !milestone) };

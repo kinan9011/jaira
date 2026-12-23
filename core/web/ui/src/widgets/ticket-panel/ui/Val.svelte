@@ -1,7 +1,7 @@
 <script lang="ts">
   // A declared field's value, or who still owes it; `from` adds the lanes that
   // declare it.
-  import type { PanelData } from '@/entities/ticket/model/full';
+  import type { PanelData } from '@/entities/ticket';
 
   let { p, field, value, from = false }: { p: PanelData; field: string; value: string; from?: boolean } = $props();
 

@@ -107,9 +107,14 @@ func (w *webSource) PatchTicket(id string, p web.TicketPatch) (web.Written, erro
 	return w.written(res.Ticket), w.saved(nil)
 }
 
-func (w *webSource) AddNote(id, text string) error {
+func (w *webSource) AddNote(id string, n web.NoteInput) error {
 	defer w.begin()()
-	_, err := edit.Note(w.s, id, text, w.s.Actor, time.Now())
+	_, err := edit.Note(w.s, id, n.Text, w.s.Actor, time.Now(), func(t *ticket.Ticket) error {
+		if err := move.CheckFrom(t, n.From); err != nil {
+			return err
+		}
+		return move.Answered(t, n.Answers)
+	})
 	return w.saved(webErr(err))
 }
 
@@ -237,6 +242,11 @@ func (w *webSource) Reject(id string, r web.Reject) error {
 	if err != nil {
 		return webErr(err)
 	}
+	// shortcut: checked before the write, not inside it, so a command run in the
+	// milliseconds between still wins; give Store.Reject a check if that bites.
+	if err := move.CheckFrom(t, r.From); err != nil {
+		return webErr(err)
+	}
 	_, err = edit.Reject(w.s, w.y, t, kind, why, r.DuplicateOf, time.Now())
 	return w.saved(webErr(err))
 }
@@ -259,8 +269,9 @@ func (w *webSource) Logbook(id string) error {
 	return w.saved(webErr(err))
 }
 
-func (w *webSource) Delete(id, confirm string) error {
+func (w *webSource) Delete(id, confirm, from string) error {
 	defer w.begin()()
-	_, _, err := edit.Delete(w.s, id, false, func(*ticket.Ticket) string { return confirm })
+	_, _, err := edit.Delete(w.s, id, false, func(*ticket.Ticket) string { return confirm },
+		func(t *ticket.Ticket) error { return move.CheckFrom(t, from) })
 	return w.saved(webErr(err))
 }

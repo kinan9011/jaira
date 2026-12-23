@@ -65,7 +65,7 @@
         <Icon name="more" size={20} />
       </button>
       {#if open}
-        <div class="pop" data-menu>
+        <div class="pop">
           {#if follows}<button onclick={pick(() => raiseFollowUp(repo, ticket))}>Raise follow-up</button>{/if}
           {#if takes(ticket, 'restore')}
             <button disabled={busy('restore')} onclick={pick(() => post(repo, id, 'restore', '/restore'))}>Restore</button>

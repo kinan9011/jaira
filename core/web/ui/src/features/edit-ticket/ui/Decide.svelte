@@ -3,7 +3,7 @@
   // in view without scrolling. A sign-off is accepted or given back, a question
   // is answered. Long text scrolls inside the box.
   import type { FullTicket } from '@/entities/ticket';
-  import { accept, ANSWER, sendAnswer, stuck } from '../model/actions.svelte';
+  import { accept, ANSWER, sendAnswer } from '../model/actions.svelte';
   import { answerLanes, startLane } from '../model/panel';
   import { asks, signsOff } from '../model/places';
   import { busyOf, draftOf, drafts, refusalOf } from '../model/store.svelte';
@@ -74,9 +74,6 @@
 {/if}
 <!-- Outside the box: a refused Accept is still told once the ticket has left signoff. -->
 {#if refused}<p class="err" role="alert">{refused}</p>{/if}
-{#if stuck[`${repo}/${ticket.id}`]}
-  <p class="err" role="alert">Your answer is saved. The question could not be emptied: {stuck[`${repo}/${ticket.id}`]}. Empty it under Overview.</p>
-{/if}
 
 <style>
   .ask {

@@ -109,12 +109,12 @@ export const controlOwns = (e: KeyLike) =>
 // them.
 export type PanelKey = Name<'panel'>;
 
-// The keys that decide about a ticket: never from a held key or the open menu.
+// The keys that decide about a ticket: never from a held key.
 const DECIDES: readonly string[] = ['accept', 'reject', 'delete'];
 
 export function panelKey(e: KeyLike & { ctrlKey?: boolean; metaKey?: boolean; altKey?: boolean; repeat?: boolean }): PanelKey | null {
   if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return null;
   if (e.target?.closest?.(EDITABLE)) return null;
   const name = named('panel', e.key);
-  return name && DECIDES.includes(name) && (e.repeat || e.target?.closest?.('[role="menu"]')) ? null : name;
+  return name && DECIDES.includes(name) && e.repeat ? null : name;
 }

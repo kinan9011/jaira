@@ -136,7 +136,7 @@ func (w *webSource) moveOne(id string, in web.MoveInput, landed *[]*ticket.Ticke
 
 	req := move.Request{
 		To: target.ID, From: in.From, Actor: w.s.Actor, ActorAliases: coreidentity.Aliases(w.root),
-		Force: in.Force, Question: question, Reason: reason, Note: note,
+		Force: in.Force, Question: question, Reason: reason, Note: note, Answers: in.Answers,
 		Stage:  stage,
 		Reload: func() (gate.Env, error) { return w.moveGateEnv(t) },
 		Folder: coreidentity.LogbookFolder(w.s.Actor, time.Now()),

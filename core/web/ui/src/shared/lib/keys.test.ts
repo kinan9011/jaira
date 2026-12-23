@@ -133,7 +133,7 @@ test('a, R and X accept, reject and delete: not while typing, held, modified or 
   for (const k of ['a', 'R', 'X']) {
     for (const over of [{ ctrlKey: true }, { metaKey: true }, { altKey: true }, { repeat: true }, { defaultPrevented: true }])
       assert.equal(panelKey(press(k, over)), null, `${k} ${JSON.stringify(over)}`);
-    for (const where of ['input', 'textarea', 'select', '[contenteditable]', 'dialog', '[role="dialog"]', '[role="menu"]'])
+    for (const where of ['input', 'textarea', 'select', '[contenteditable]', 'dialog', '[role="dialog"]'])
       assert.equal(panelKey(press(k, { target: inside(where) })), null, `${k} in ${where}`);
   }
   assert.equal(panelKey(press('j', { repeat: true })), 'j', 'stepping may repeat');

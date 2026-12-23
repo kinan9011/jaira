@@ -1,3 +1,4 @@
+import type { BoardLane } from '@/entities/board';
 import type { Note, Place } from './types';
 import { handleOf } from './handle.ts';
 
@@ -24,14 +25,7 @@ export interface LinkRef {
 // (GET /api/repos/{repo}/tickets/{id}, key panel).
 export interface PanelData {
   // The lanes of the ticket's own board, which may not be the board on screen.
-  lanes: {
-    id: string;
-    name: string;
-    kind: 'work' | 'human' | 'terminal' | 'parking';
-    requires_question?: boolean;
-    requires_human_exit?: boolean;
-    unknown?: boolean;
-  }[];
+  lanes: BoardLane[];
   notes: Note[];
   rest: string;
   waiting: 'answer' | 'sign-off' | '';

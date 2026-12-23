@@ -142,6 +142,8 @@
         <p class="flag err">Rejected: {ticket.rejected.kind}{ticket.rejected.why ? ` - ${ticket.rejected.why}` : ''}</p>
       {/if}
       <Decide {repo} {ticket} ongiveback={() => ask('give-back')} />
+      <!-- Where no box stands: an empty question, or a ticket that takes no move. -->
+      {#if p?.waiting && !signsOff(ticket) && !asks(ticket)}<p class="flag">waiting on your {p.waiting}</p>{/if}
       {#if stop}<p class="stop"><span class="badge red">blocked</span> {stop}</p>{/if}
       {#each working as s (s.id)}
         <p class="working" class:quiet={s.quiet}>

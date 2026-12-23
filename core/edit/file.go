@@ -133,7 +133,7 @@ func Referencing(s *ticket.Store, id string) ([]string, error) {
 // ticket and returns what the person typed back, which has to be its handle —
 // a caller with nothing to say returns "", which deletes nothing. A forced
 // delete skips both.
-func Delete(s *ticket.Store, id string, force bool, ask func(*ticket.Ticket) string) (t *ticket.Ticket, path string, err error) {
+func Delete(s *ticket.Store, id string, force bool, ask func(*ticket.Ticket) string, check func(*ticket.Ticket) error) (t *ticket.Ticket, path string, err error) {
 	if t, err = s.Load(id); err != nil {
 		return nil, "", err
 	}
@@ -151,7 +151,7 @@ func Delete(s *ticket.Store, id string, force bool, ask func(*ticket.Ticket) str
 			return nil, "", err
 		}
 	}
-	path, err = s.Delete(t.ID, nil)
+	path, err = s.Delete(t.ID, check)
 	return t, path, err
 }
 

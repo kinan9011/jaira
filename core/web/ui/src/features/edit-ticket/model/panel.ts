@@ -1,5 +1,6 @@
 // What the ticket panel decides without a screen: its tabs, a checklist box's
 // steps, and where Give back and Answer may send a ticket.
+import type { BoardLane } from '@/entities/board';
 import { norm, type Slot } from './drafts.ts';
 
 export const TABS = ['overview', 'review', 'notes', 'links'] as const;
@@ -17,23 +18,16 @@ export function tabOf(s: Slot): Tab | '' {
 
 export const nextState = (state: string) => (state === 'doing' ? 'done' : state === 'done' || state === 'superseded' ? 'todo' : 'doing');
 
-export interface Lane {
-  id: string;
-  name: string;
-  kind: string;
-  requires_question?: boolean;
-  unknown?: boolean;
-}
-
 // lanes are the ticket's own board's, in board order.
-export const giveBackLanes = <L extends Lane>(lanes: L[], status: string) =>
-  lanes.slice(0, Math.max(0, lanes.findIndex((l) => l.id === status))).filter((l) => l.kind !== 'parking' && !l.unknown);
+export const answerLanes = (lanes: BoardLane[]) =>
+  lanes.filter((l) => l.kind !== 'terminal' && l.kind !== 'parking' && !l.requires_question);
 
-export const answerLanes = <L extends Lane>(lanes: L[]) =>
-  lanes.filter((l) => l.kind !== 'terminal' && l.kind !== 'parking' && !l.requires_question && !l.unknown);
+// Back to an earlier lane. One that waits for a question is out: Give back asks none.
+export const giveBackLanes = (lanes: BoardLane[], status: string) =>
+  answerLanes(lanes.slice(0, Math.max(0, lanes.findIndex((l) => l.id === status))));
 
 // Kinan 2026-12-23: in-progress is only preselected; boards name lanes differently.
-export const startLane = (lanes: Lane[]) => (lanes.some((l) => l.id === 'in-progress') ? 'in-progress' : '');
+export const startLane = (lanes: BoardLane[]) => (lanes.some((l) => l.id === 'in-progress') ? 'in-progress' : '');
 
 // The question on one line: the server refuses a note whose later line reads
 // like a heading or a checklist item.
