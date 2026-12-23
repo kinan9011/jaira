@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T21:58:37Z
+updated-at: 2026-12-23T22:01:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-11626
 claimed-at: 2026-12-23T21:24:25Z
@@ -136,3 +136,4 @@ test at e2e/move.e2e.ts:3745:1
     operator: 'fail',
     diff: 'simple'
   }
+- **2026-12-23 22:01 · Kinan** — flash check, lane file: a half-saved lane file does not bring the error screen, on a7ca3637 or on bdd7fa9c. Cut to 40 bytes, empty, or garbage: the scan succeeds and the board shows a warning (core/lane/lane.go readLaneDir turns it into one). In the browser: 20 of 20 breaks per build (gaps 50 ms, 300 ms, 1 s, 5 s) without an error screen. Text, panel, dialog and drag were kept in 36 of 36 runs per build; only the answer box lost the focus after a 4 s break, on both builds. So the example in the question does not happen. The error screen needs a bigger failure: the tickets folder gone, the lanes folder or the repository unreadable. The other flash check notes use those.
