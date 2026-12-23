@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:57:17Z
+updated-at: 2026-12-23T01:57:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -60,7 +60,7 @@ hunt-verdict: "fail: bughunt done at d3ee4b47, 3 change (blocker: entities in a 
 - [x] Install app and the broken-repo dot still work
   proof: e2e 'Install app shows when the browser offers it, and asks', 'a broken repository keeps its dot in the rail...'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: npm test 319/319, npm run e2e 151/151 (Chromium), go test ./... exit 0; dist rebuilt; core/release/notes/44VTZY.md
+  proof: npm test 319/319, npm run e2e 153/153 (Chromium), go test ./... exit 0; dist rebuilt; core/release/notes/44VTZY.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Sidebar bullet and section 'Look'
 - [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
