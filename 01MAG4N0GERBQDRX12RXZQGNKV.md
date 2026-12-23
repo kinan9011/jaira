@@ -25,13 +25,18 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:35:57Z
+updated-at: 2026-12-23T10:35:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1414759
 claimed-at: 2026-12-23T10:35:57Z
 outcome-what: "Ctrl K lists commands and recently touched tickets (nothing preselected while the answer is out); new E and B keys; lane picker, refusal dialog and key list restyled; a toast after moves and Accept, with Restore after File away and Archive. Spec, release note and dist updated."
 outcome-why: "Search found tickets only and was empty until typed, and a move that worked said nothing."
 outcome-resolves: "DoD 1-6, 8-10, 12-14 ticked with proofs. 11 open: Answer and Give back arrive with 6NACPE, not yet on feat/web-board; hook say() there after merging. 7 and 15 are for a person. Self-check: concurrency (late search answers dropped, restore one at a time, say only after a landed write), errors (failed or refused restore stays until Close, never counted as back), input (long names wrap or are cut, empty lists), permissions (all ticket text drawn as text; loopback page)."
+review-summary: |-
+  1. core/web/ui/src/shared/lib/toast.svelte.ts say() keeps one slot and overwrites it always. A failed Restore is marked "stay until Close", yet the next move toast wipes it, so the person can miss which ticket did not come back. The spec says both "stays until closed" and "the newest replaces the old". Instead: keep a list; say() replaces only the toast that runs out by itself (left is finite) and leaves staying ones; Toast.svelte draws the list with {#each}, the live region says the newest. Correct the spec sentence and add a test: a move after a failed Restore leaves both messages visible.
+  2. core/web/ui/src/pages/board/ui/BoardPage.svelte (onpick) builds "X is already in LANE / n tickets are already in LANE" by hand; movedText in features/move-ticket/model/moves.ts already builds exactly that text. Instead: export movedText from the move-ticket index and call say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf)).
+  3. core/web/ui/src/app/App.svelte adds keyFor(name) 30 lines below keyOf(name), the same lookup in KEYS. keyFor also searches two scopes, and the name "board" now exists in both (B = go to board, b = next board): it is right only because the global rows stand first in the table, which the 6NACPE merge edits. Instead: one keyOf(scope, name), used by PICKERS and commands().
+  4. core/web/ui/src/features/file-away/ui/FileAwayDialog.svelte file(): the "busy = false" before dlg?.close() does nothing; the close event comes as a later task, after finally has set it. Instead: delete that line and turn the if around: if (kept, push failure, not queued or nothing filed) done = answer; else dlg?.close().
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
