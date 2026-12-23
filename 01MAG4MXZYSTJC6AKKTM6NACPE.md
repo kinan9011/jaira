@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T05:07:52Z
+updated-at: 2026-12-23T05:07:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-890126
 claimed-at: 2026-12-23T05:04:30Z
@@ -148,3 +148,4 @@ Checked with the cleanup: npm test 328/328, go test ./... exit 0, full e2e in Ch
 Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gone.
 - **2026-12-23 05:03 · Kinan** — optimize round: fixed the lost dialog (close event arrives late). Each ask now gets a fresh Ask that drops its close listener when replaced; e2e closes and presses the next key in one task, since two keypresses do not hit the gap reliably. Same pattern (onclose resets shared state) is older code in App.svelte search/help and RoadmapPage, other tickets' pages, not touched.
 - **2026-12-23 05:04 · Kinan** — critique round 3: none. Read only optimize's one finding (the lost dialog) and commit 713963ce, which answers it: a fresh Ask per opening, and a replaced one drops its close listener. Checked that the dropped listener leaves no stale 'asked': App.svelte unmounts TicketPanel when the panel closes. Let stand: the same close pattern in App.svelte and RoadmapPage, other tickets' pages (optimize round note). No test was run in this lane.
+- **2026-12-23 05:07 · Kinan** — optimize round 2: no code changed, so no commit. Checked on 713963ce: npm test 328/328; a fresh build equals the committed dist; go vet clean on the touched packages; the dialog tests, 'Give back keeps its text' and 'a board without in-progress' passed in 8 of 8 Chromium runs (before the fix 1 to 2 of 8 failed). Full e2e, Firefox and the full Go suite were not run in this lane.
