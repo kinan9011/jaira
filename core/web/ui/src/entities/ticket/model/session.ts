@@ -20,7 +20,7 @@ export function roughAge(ms: number): string {
   return `${Math.floor(m / 1440)}d`;
 }
 
-// The one rule for "an agent is at work", for the cards and the agents menu: a
+// The one rule for "an agent is at work", for cards, panel and agents menu: a
 // session that has gone quiet, or whose time cannot be read, names no agent.
 const atWork = (s: BoardSession, staleAfterMs: number, now: number) => now - Date.parse(s.updated_at) <= staleAfterMs;
 

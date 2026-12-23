@@ -2,13 +2,14 @@
   // One saved slot: a field, or an item's text, proof or state. It always is
   // the box itself, styled as text until pointed at, so leaving one field for
   // the next moves nothing under the pointer. Leaving it saves.
+  import type { Snippet } from 'svelte';
   import { keyOf, type Draft, type Slot } from '../model/drafts';
   import { draftOf, drafts } from '../model/store.svelte';
   import { autogrow } from './autogrow';
 
   let {
     repo, id, target, value, label, readonly = false, multiline = false, emptyReverts = false,
-    placeholder = '', options = null, draft = undefined, big = false, oneLine = false,
+    placeholder = '', options = null, draft = undefined, big = false, oneLine = false, control,
   }: {
     repo: string;
     id: string;
@@ -26,6 +27,8 @@
     big?: boolean;
     // A text box that wraps but where Enter saves.
     oneLine?: boolean;
+    // A control of the caller's in place of the box: given the value and a pick.
+    control?: Snippet<[string, (text: string) => void]>;
   } = $props();
 
   let focused = $state(false);
@@ -73,7 +76,9 @@
 </script>
 
 <div class="slot">
-  {#if options}
+  {#if control}
+    {@render control(shown, pick)}
+  {:else if options}
     <select aria-label={label} value={shown} disabled={readonly} onchange={(e) => pick(e.currentTarget.value)}>
       {#each options as [v, text]}<option value={v}>{text}</option>{/each}
     </select>

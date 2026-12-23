@@ -121,7 +121,9 @@ func Section(name string) (ticket.Section, bool) {
 
 // Note appends a timestamped note to a ticket's Progress section, written under
 // who. A note with no text records nothing and is refused.
-func Note(s *ticket.Store, id, text, who string, now time.Time) (*ticket.Ticket, error) {
+// Each of also runs first, inside the same write: one that fails leaves the
+// ticket unwritten.
+func Note(s *ticket.Store, id, text, who string, now time.Time, also ...func(*ticket.Ticket) error) (*ticket.Ticket, error) {
 	text, err := CleanNote("the note", strings.TrimSpace(text))
 	if err != nil {
 		return nil, err
@@ -130,6 +132,11 @@ func Note(s *ticket.Store, id, text, who string, now time.Time) (*ticket.Ticket,
 		return nil, refuse(Usage, "usage", "a note with no text records nothing")
 	}
 	return s.Mutate(id, func(t *ticket.Ticket) error {
+		for _, f := range also {
+			if err := f(t); err != nil {
+				return err
+			}
+		}
 		return ticket.AppendNote(t.Doc(), text, now, who)
 	})
 }

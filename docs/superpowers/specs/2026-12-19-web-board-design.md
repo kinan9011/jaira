@@ -96,7 +96,7 @@ failed to open is retried on each.
 | Method, path | Status | Answer |
 |---|---|---|
 | `GET /api/repos/{repo}/board?board=&q=` | built | `{board, boards, lanes[{id,name,kind,agentic?,default?}], marks[{field,text}], tickets{<lane>: [...]}, tags{name: ansi256}, milestones[{id,name,colour,status,members}], sessions, unsent[ids], warnings}`. `kind` is `work`, `human`, `terminal` or `parking`. Tickets per lane are the `jaira list --json` objects, sorted `updated_at` newest first. `q` is the terminal board's filter, evaluated by `core/filter`: the answer stays whole, a ticket or logbook card that does not match carries `card.hidden`, and `marks` lists the words a card may highlight (`field` empty for anywhere, else title, goal, id, assignee). Unknown board: 404. |
-| `GET /api/repos/{repo}/tickets/{id}` | built | The ticket as `jaira show --json` prints it, found wherever it lies (board, ref, logbook, archive), every key unchanged plus `version` and `assignee_names` (every name of the assignee, YWGZM3), plus one key, `panel`: `{notes[{at,author,text}], rest, waiting (answer\|sign-off\|""), owed{field: lane}, sources{field: [lane]}, lane_fields[{field,value}], missing[], commits{shas, source, stat}, links{<kind>: [...]}, accept_to (terminal lane of the ticket's own board, only in a human-exit lane), follow_up{title, context, assignee} (null outside a human-exit lane), claim{by, live, mine}, terminal, unknown_lane}` - the pieces the TUI detail and sign-off screens derive, computed by the same core helpers (`gitrepo.Stat`, `gate.LaneFields`, `validate.Missing`, `gate.OwedBy`, `ticket.DropLeadingTitle`/`StripChecklistSections`/`StripNotes`). `stat` is empty when git cannot produce it. Unknown id: 404. |
+| `GET /api/repos/{repo}/tickets/{id}` | built | The ticket as `jaira show --json` prints it, found wherever it lies (board, ref, logbook, archive), every key unchanged plus `version` and `assignee_names` (every name of the assignee, YWGZM3), plus one key, `panel`: `{notes[{at,author,text}], rest, waiting (answer\|sign-off\|""), owed{field: lane}, sources{field: [lane]}, lane_fields[{field,value}], missing[], commits{shas, source, stat}, links{<kind>: [...]}, accept_to (terminal lane of the ticket's own board, only in a human-exit lane), follow_up{title, context, assignee} (null outside a human-exit lane), claim{by, live, mine}, terminal, unknown_lane, lanes[{id,name,kind,agentic?,requires_question?,requires_human_exit?}] (the ticket's own board, in board order)}` - the pieces the TUI detail and sign-off screens derive, computed by the same core helpers (`gitrepo.Stat`, `gate.LaneFields`, `validate.Missing`, `gate.OwedBy`, `ticket.DropLeadingTitle`/`StripChecklistSections`/`StripNotes`). `stat` is empty when git cannot produce it. Unknown id: 404. |
 | `GET /api/repos/{repo}/logbook` | built (JSB4P0) | `{tickets[{id, handle, title, place, day, by, kind, why}]}`: every ticket off the board, newest `day` (`YYYY-MM-DD`) first, one without a day last, `[]` when none. `place` is `logbook` or `archive` (where the file lies), `ref` (rejected on its ref, no file here) or `board` (rejected, its file still in `.jaira/tickets/`); the last two have no restore. `day` and `by`: a logged ticket takes the folder's date and `updated_by`, a rejected one `rejected-at` and `rejected-by` (with `kind` and `why`), an archived one `updated_at` and `updated_by`. A ticket the board shows, a filed milestone and a file that does not parse are not listed. |
 
 ### Writes (`GET tags` planned; `move` built in 94ZZ46, the rest in V5CF3Y)
@@ -106,21 +106,21 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 
 | Method, path | CLI equivalent |
 |---|---|
-| `POST tickets/{id}/move` `{to, from?, force?, question?, reason?, note?, what?, why?, resolves?}` | `jaira move` as a person makes it; **built** (94ZZ46). Same gates and `move.Move` as the terminal board: a person's move (claims an unassigned ticket, a send-back is the person's), and a forward move out of a human-exit lane into the terminal lane is the board's accept. `question`, `reason` and the outcome are staged before the gate and kept by a refused move, as the CLI does. A refusal is 409 `{error, refused[{code, field, message}], force_allowed, needs[]}`, with `not_queued`, `queued` and `unqueued` beside it when text the move had saved was recorded; `needs` names the fields (`question`, `reason`, `note`, `what`, `why`, `resolves`) that would satisfy it. A send-back out of a person's lane without `note` is refused with `needs: [note]` and `force_allowed: false`; an unknown lane is 400 and cannot be forced; a move to the lane the ticket is in writes nothing. The move hook and plugins fire as for the CLI. `from` is the lane the client showed the ticket in: it is checked inside the write, under the ticket's lock, and a ticket that is elsewhere is 409 `{error}` naming its lane, with nothing written, no question, reason or note either. `force` does not override it, since it overrides gates and not another session's move; without `from` nothing is checked. The answer of a landed move carries `overrode[]` (what force switched off), `dod_unticked` (the size of a definition of done with no item ticked) and `trim_error` (the lane's trim or logbook filing failed after the write), each only when set. Any local request that reaches the page is a person: a bare JSON POST to loopback accepts signoff into done (decided, pinned by `TestWebAcceptIsAnyLocalRequests`) |
+| `POST tickets/{id}/move` `{to, from?, force?, question?, reason?, note?, what?, why?, resolves?, answers?}` | `jaira move` as a person makes it; **built** (94ZZ46). Same gates and `move.Move` as the terminal board: a person's move (claims an unassigned ticket, a send-back is the person's), and a forward move out of a human-exit lane into the terminal lane is the board's accept. `question`, `reason` and the outcome are staged before the gate and kept by a refused move, as the CLI does. A refusal is 409 `{error, refused[{code, field, message}], force_allowed, needs[]}`, with `not_queued`, `queued` and `unqueued` beside it when text the move had saved was recorded; `needs` names the fields (`question`, `reason`, `note`, `what`, `why`, `resolves`) that would satisfy it. A send-back out of a person's lane without `note` is refused with `needs: [note]` and `force_allowed: false`; an unknown lane is 400 and cannot be forced; a move to the lane the ticket is in writes nothing. The move hook and plugins fire as for the CLI. `from` is the lane the client showed the ticket in: it is checked inside the write, under the ticket's lock, and a ticket that is elsewhere is 409 `{error}` naming its lane, with nothing written, no question, reason or note either. `force` does not override it, since it overrides gates and not another session's move; without `from` nothing is checked. `answers` as on `notes`, emptied in the move's own write. The answer of a landed move carries `overrode[]` (what force switched off), `dod_unticked` (the size of a definition of done with no item ticked) and `trim_error` (the lane's trim or logbook filing failed after the write), each only when set. Any local request that reaches the page is a person: a bare JSON POST to loopback accepts signoff into done (decided, pinned by `TestWebAcceptIsAnyLocalRequests`) |
 | `POST tickets/move` `{ids[], to, from?{id: lane}, ...as above}` | bulk move (D10); **built** (94ZZ46). 200 `{results[{id, moved, unchanged?, refusal?, overrode?, dod_unticked?, trim_error?, error?, status?, elsewhere?, ticket?}]}` in request order, duplicates moved once (two spellings of one ticket are one result), each ticket on its own gates and its own board's lanes; `from` is per ticket, keyed by any spelling of its id (handle, full id, prefix, either letter case), and a ticket that left its lane is refused alone (`error`, `status: 409`, `elsewhere: true`, no `refusal`, so nothing offers a retry; no other 409 sets `elsewhere`, and the page keeps the typed text for those); a ticket whose `from` entries, under different spellings, name different lanes is refused alone too (`status: 400`); empty `ids` or a `from` key that names no ticket of `ids` is 400 for the whole request; one push after the batch. The answer and each of its results carry `not_queued`, `queued` and `unqueued` as above, the answer `push_error` too |
 | `POST tickets` `{title, goal, context, dod[], assignee, tags[], board?, lane?, follows?}` | `jaira create`; **built** (V5CF3Y), answers the ticket; `follows` since 7VBM68, one naming nothing is 409. Since PKKCQJ a blank `follows` is 400: a person creates epics, only a follow-up is theirs to add |
 | `PATCH tickets/{id}` `{title?, goal?, context?, assignee?, tier?, question?, mode?, waiting_on?, body?, version?}` | `jaira set`; **built** (V5CF3Y). `waiting_on` is the `blocked-reason` field. `version` is the opaque token every ticket answer (`GET tickets/{id}`, each write) carries as `version`, derived from the file's bytes, so it changes with every write, within one second too; given and no longer current: 409, checked under the write's lock (`updated_at` has a resolution of one second and is not a guard). `status`, `id`, `approved` and any other key: 400 |
-| `POST tickets/{id}/notes` `{text}` | `jaira note`; **built** (V5CF3Y) |
+| `POST tickets/{id}/notes` `{text, from?, answers?}` | `jaira note`; **built** (V5CF3Y). `from` as on a move. `answers` is the question the note answers: the same write empties it, unless it reads differently by then |
 | `PATCH tickets/{id}/dod/{n}` `{section?: dod|plan|after-done, state?, text?, proof?, version?}`, `POST tickets/{id}/dod` `{section?, items[]}` | `jaira dod`, `jaira dod --add`; **built** (V5CF3Y). Out of range: 409. `version` as for `PATCH tickets/{id}` (7VBM68): a number read before another write cannot reach another item |
 | `POST tickets/{id}/tags` `{add[], remove[]}`, `GET tags` | `jaira tag`, `jaira tags`; the POST is **built** (V5CF3Y), a new name gets a colour in `.jaira/tags`; remove has no CLI command |
 | `POST tickets/{id}/milestones` `{add[], remove[]}` | `jaira milestone add`, `rm`; **built** (V5CF3Y), a ticket may sit in several milestones so naming one drops no other. The rest of `milestones...` is planned |
 | `POST tickets/{id}/claim`, `.../release` | `jaira claim`, `jaira claim --release` (not `jaira release`, which gives the ticket back to its ref); **built** (V5CF3Y), session `web:<actor>` |
-| `POST tickets/{id}/reject` `{why, kind?, duplicate_of?}` | `jaira reject` (a person's call; the web is a person); **built** (V5CF3Y), a ref-only ticket is rejected on its ref |
+| `POST tickets/{id}/reject` `{why, kind?, duplicate_of?, from?}` | `jaira reject` (a person's call; the web is a person); **built** (V5CF3Y), a ref-only ticket is rejected on its ref |
 | `POST tickets/{id}/archive` | `jaira archive`; **built** (V5CF3Y) |
 | `POST tickets/{id}/restore` | `jaira restore`; **built** (V5CF3Y), tickets only |
 | `POST tickets/{id}/logbook` | `jaira logbook`; **built** (V5CF3Y) |
 | `POST logbook` `{board, ids[]}` | `jaira logbook --all`, narrowed to the listed tickets of one board; **built** (JSB4P0). Files those of `ids` (full ids) that stand in the last lane of `board` and have a file here, nothing else: 200 `{lane, filed[{id, handle, title}], kept[text]}`, with `queued`, `unqueued`, `not_queued` and `push_error` as above and one push after the batch. `kept` speaks of the asked tickets only and says why one stayed: an open after-done step, a file that could not be filed or read, or `<handle> is no longer in <lane>` for one that is not there any more. Empty `ids` is 400, an unknown board 404, a board without a terminal lane 409 |
-| `DELETE tickets/{id}` `{confirm: <handle>}` | `jaira delete`, handle typed back; **built** (V5CF3Y). |
+| `DELETE tickets/{id}` `{confirm: <handle>, from?}` | `jaira delete`, handle typed back, `from` as on a move; **built** (V5CF3Y). |
 | epics: `GET epics`, `POST epics`, `PATCH epics/{name}`, `POST epics/{name}/tickets`, `DELETE epics/{name}/tickets/{id}`, `POST epics/{name}/close`, `.../reopen`, `GET unassigned` | built, the old portal (D9) |
 | `GET lanes` | built (legacy shape: id, name, kind) |
 | `GET/PATCH settings` | the TUI settings screen (`S`): `logbook_days` (0..9999), `dispatch` (lanes\|worker), `chat_model` (the board's `.jaira/chat-model`), `language`, `default_board` `{lanes, options, version}` (a missing or stale `version` is 409 and nothing is written); unknown keys and out-of-range values 400, written through `settings.Update`; the theme is client-side; **built** (095710) |
@@ -226,11 +226,51 @@ what was read).
   Restore. A rejected ticket without a filed copy (on its ref, or its file still among
   the tickets) says instead why it cannot be restored here. A restore offers Open, on the ticket's own board. An empty logbook says
   so (JSB4P0).
-- **Detail drawer** (right, opened by click or `enter`): title, flags,
-  lane, assignee, tags, goal, context, DoD / plan / after-done with state and
-  proof, notes newest last, markdown body, outcome, review, links
-  (blocked-by, follows, parent, children), commits, actions (claim, move,
-  reject, archive, file away, restore, delete).
+- **Detail drawer** (right, opened by click or `enter`). From the top: a bar
+  (copy id, lane badge, previous and next ticket of the lane, wide, close),
+  the title, the decision box, the tabs, and a fixed foot.
+  - **Decision box.** A sign-off shows the review verdict, **Accept** and
+    **Give back**. A ticket with an open question, in any lane but a terminal or
+    parking one (a question left there is over), shows the question, an answer
+    field, a lane choice and one button. Long text scrolls
+    inside the box, so the buttons are in view without scrolling at 1440x900
+    and 390x844. Below it: a blocked ticket's reason and the agent at work on
+    it, by the card's rule (a work lane, a session that has not gone quiet). Both decisions are offered only where the ticket takes a move.
+  - **Tabs** Overview, Review, Notes (with their number) and Links (with their
+    number), chosen with the arrow keys, Home and End. The panel opens on
+    Review for a ticket in sign-off, else on Overview, once per opened ticket;
+    a live update never switches it. All tabs stay mounted, so drafts and
+    warnings survive a change; a tab with unsaved or refused text says so.
+    - Overview: goal, plan, done when, context, body, after done, waiting on,
+      question, assignee, claim, milestones, epics, tags, tier, mode, creator,
+      changed by, dates, full id.
+    - Review: outcome, review, gaps, lane fields, last model (`executed_by`),
+      commits.
+    - Notes: oldest folded away, newest last, and the box for a new one.
+    - Links: blocked by (pull requests and unknown entries too), follows and
+      every link group.
+  - **Checklists** are boxes: a press steps todo, doing, done, todo. A second
+    button sets superseded (and takes it back). The proof stays a field.
+  - **Foot.** **Move** (off, with the reason, where the ticket is not on the
+    board on screen) and a **...** menu: Raise follow-up, Restore, File away,
+    Archive, Reject, Delete, each only where the place takes it. The `m` hint
+    on Move stands only on the board page, where the key works.
+  - **Dialogs** for Give back (lane and note), Reject (reason) and Delete (type
+    the handle). Text typed for Give back, Reject or an answer is kept when the
+    dialog or the panel is closed, listed as unsaved text at the top, and can
+    be discarded there. Each write names the lane shown when the person acted:
+    a ticket another session moved meanwhile is refused and not moved. While a
+    dialog writes it cannot be cancelled.
+  - **Answer** is one write: `POST tickets/{id}/move {to, from, note,
+    answers}`, the note ending `Question was: <question on one line>`. `in-progress` is
+    preselected where the board has it, else no lane and the button is off.
+    Where the ticket stays in its lane the same goes to `POST notes`. The write
+    empties `question`, unless it reads differently by then.
+  - **Give back** is the same move with the note alone; earlier lanes that
+    neither park nor wait for a question are offered, `in-progress` preselected.
+  - A lane picked for Answer or Give back stays with the typed text, also over a
+    closed dialog or another ticket, until the text is sent or discarded, or
+    another question replaces the one it was picked for.
 - **Epics view**: two equal columns, one below 1180px: tickets in no epic on
   the left, one sheet per epic on the right with title, short name, Edit and
   Close or Reopen, description, external keys, text, a progress meter (done
@@ -370,9 +410,10 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `e` | edit fields in the drawer |
 | `m` | move the picked cards, else the open ticket, else the current card |
 | `f` | force a refused move, after confirming; in the refusal dialog only |
-| `x` | archive; `R` reject with a reason (restore brings either back) |
-| `X` | delete, after typing the handle back |
-| `a` | accept (on a ticket awaiting sign-off) |
+| `x` | archive (restore brings it back) |
+| `R` | in an open ticket: reject with a reason, in a dialog |
+| `X` | in an open ticket: delete, after typing the handle back in a dialog |
+| `a` | in an open ticket: accept (on a ticket awaiting sign-off) |
 | `b` | on the board: next board; in an open ticket: its first blocker |
 | `l` | linked tickets |
 | `y` | copy the full id |
@@ -381,6 +422,10 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `S` | settings |
 | `r` | reload now |
 | `?` | this key map |
+
+While a modal dialog is open no page key acts, Escape included: the dialog has
+them, also while it writes. While an answer is being sent the focus stays in the
+answer field, so the keys are quiet there too.
 
 ## Out of scope for this spec's tickets
 
