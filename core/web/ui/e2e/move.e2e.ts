@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
+import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
 import { chromium, firefox, type Browser, type Locator, type Page, type Route } from 'playwright';
 
@@ -57,8 +58,8 @@ const errors: string[] = [];
 const hosts = new Set<string>();
 
 // 'jaira web' on the board, and the address it prints.
-async function serve(): Promise<[ChildProcess, string]> {
-  const child = spawn(bin, ['web', '--port', '0', '--no-open'], { cwd: repo, env, stdio: ['ignore', 'pipe', 'pipe'] });
+async function serve(port = 0): Promise<[ChildProcess, string]> {
+  const child = spawn(bin, ['web', '--port', String(port), '--no-open'], { cwd: repo, env, stdio: ['ignore', 'pipe', 'pipe'] });
   return [child, await new Promise<string>((done, fail) => {
     const read = (chunk: Buffer) => {
       const m = /http:\/\/127\.0\.0\.1:\d+\//.exec(String(chunk));
@@ -590,16 +591,19 @@ async function inside(dlg: Locator) {
   await page.mouse.click(b.x + 4, b.y + 4);
 }
 
+const openSearch = () => page.getByRole('complementary', { name: 'Navigation' }).getByRole('button', { name: 'Search', exact: true }).click();
+
 test('a click beside a popup that holds nothing typed closes it, a click inside does not', async () => {
   const id = ticket('light dismiss');
   jaira('tag', id, 'beside');
   await page.reload();
   await inLane(id, 'todo');
   const opened: [string, () => Promise<void>][] = [
-    ['Search all repositories', () => page.getByRole('button', { name: 'Search all repositories' }).click()],
-    ['Milestones', () => page.getByRole('button', { name: 'Milestones', exact: true }).click()],
-    ['Tags', () => page.getByRole('button', { name: 'Tags', exact: true }).click()],
-    ['People', () => page.keyboard.press('u')],
+    ['Search all repositories', openSearch],
+    ['Filters', () => page.getByRole('button', { name: /^Filters/ }).click()],
+    ['Filters', () => page.keyboard.press('M')],
+    ['Filters', () => page.keyboard.press('t')],
+    ['Filters', () => page.keyboard.press('u')],
     ['Key map', () => page.keyboard.press('?')],
     ['Move to lane', async () => {
       await card(id).getByRole('button').focus();
@@ -613,12 +617,18 @@ test('a click beside a popup that holds nothing typed closes it, a click inside 
     await inside(dlg);
     await page.waitForTimeout(100);
     assert.equal(await dlg.count(), 1, `a click inside closed ${name}`);
-    if (name === 'Tags') await dlg.getByRole('checkbox', { name: 'beside' }).click();
     await beside();
     // Off the page, not only closed: a key pressed between the two is undone by the close event.
     await until(async () => (await page.locator('dialog').count()) === 0, `a click beside left ${name} open`);
   }
-  assert.doesNotMatch(decodeURIComponent(page.url()), /tag:/, 'the tick was applied');
+  // A tick applies at once; a press beside then only closes.
+  await page.keyboard.press('t');
+  const menu = page.getByRole('dialog', { name: 'Filters' });
+  await menu.getByRole('checkbox', { name: 'beside' }).click();
+  await until(() => decodeURIComponent(page.url()).includes('tag:beside'), 'the tick did not reach the address');
+  await beside();
+  await menu.waitFor({ state: 'detached' });
+  assert.match(decodeURIComponent(page.url()), /tag:beside/);
   assert.equal(show(id).status, 'todo');
 });
 
@@ -629,7 +639,7 @@ test('a tap beside a popup closes it and presses nothing under it', async () => 
     const theme = touch.getByRole('button', { name: /^Theme/ });
     const before = await theme.innerText();
     const b = (await theme.boundingBox())!;
-    for (const [name, key] of [['Search all repositories', 'Control+k'], ['Tags', 't'], ['Key map', '?']]) {
+    for (const [name, key] of [['Search all repositories', 'Control+k'], ['Filters', 't'], ['Key map', '?']]) {
       await touch.locator('section.lane').first().waitFor();
       await touch.keyboard.press(key);
       const dlg = touch.getByRole('dialog', { name, exact: true });
@@ -645,7 +655,7 @@ test('a tap beside a popup closes it and presses nothing under it', async () => 
 });
 
 test('a text selection dragged out of the search popup keeps it open', async () => {
-  await page.getByRole('button', { name: 'Search all repositories' }).click();
+  await openSearch();
   const dlg = page.getByRole('dialog', { name: 'Search all repositories', exact: true });
   const box = dlg.getByRole('textbox');
   await box.fill('select me');
@@ -1265,7 +1275,7 @@ test('a person creates an epic, not a ticket: n and the header open the form', a
   t.after(() => own.kill());
   await page.goto(at);
   await page.locator('section.lane').first().waitFor();
-  await page.getByRole('button', { name: 'New epic', exact: true }).click();
+  await page.getByRole('button', { name: 'Create epic', exact: true }).click();
   await fill('pay-later');
   await page.getByRole('heading', { name: 'pay-later' }).waitFor();
   assert.ok(jaira('epic', 'ls').includes('pay-later'));
@@ -1278,12 +1288,12 @@ test('a person creates an epic, not a ticket: n and the header open the form', a
     await r.continue();
   });
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'New epic', exact: true }).click();
+  await page.getByRole('button', { name: 'Create epic', exact: true }).click();
   await fill('slow-one');
   // Cancel and reopen would reuse this form, and the late answer would clear it.
   await until(() => page.getByRole('button', { name: 'Cancel', exact: true }).isDisabled(), 'Cancel is live during a create');
   await page.getByRole('button', { name: /^Board(, |$)/ }).click();
-  await page.getByRole('button', { name: 'New epic', exact: true }).click();
+  await page.getByRole('button', { name: 'Create epic', exact: true }).click();
   const answered = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/epics'));
   release();
   await answered;
@@ -2870,6 +2880,282 @@ test('at 759px the sidebar is a drawer, at 760px it is not', async () => {
   } finally {
     await narrow.close();
   }
+});
+
+// --- the header's filter and agents, and the page states ---
+
+const menu = () => page.getByRole('dialog', { name: 'Filters' });
+const address_ = () => decodeURIComponent(page.url().replaceAll('+', ' '));
+const chip = (text: string) => page.getByRole('button', { name: `Remove filter ${text}`, exact: true });
+const notice = () => page.getByRole('status').filter({ hasText: /offline|could not be read/ });
+
+// Changes what the board answers say from now on.
+async function boardSays(change: (board: Record<string, unknown>) => void, on: Page = page) {
+  await on.route(/\/board\?/, async (r) => {
+    const res = await r.fetch();
+    const body = await res.json();
+    change(body);
+    await r.fulfill({ response: res, json: body });
+  });
+}
+
+// A repository of its own, added to the running server and shown.
+async function freshRepo(t: TestContext, name: string) {
+  const dir = join(root, name);
+  mkdirSync(dir, { recursive: true });
+  const at = (cmd: string, ...args: string[]) => execFileSync(cmd, args, { cwd: dir, env, encoding: 'utf8', stdio: 'pipe' });
+  at('git', 'init', '-q');
+  at('git', 'config', 'user.name', 'e2e');
+  at('git', 'config', 'user.email', 'e2e@example.invalid');
+  at(bin, 'init');
+  const key = await page.evaluate(async (root) => {
+    await fetch('/api/repos', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ root }) });
+    const repos = (await (await fetch('/api/repos')).json()) as { key: string; root: string }[];
+    return repos.find((r) => r.root.endsWith(root.split('/').at(-1)!))!.key;
+  }, dir);
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  return { dir, key, at, show: () => page.evaluate((k) => (location.hash = `#/${k}/board`), key) };
+}
+
+test('a tick filters at once and again takes it out, u M t land in their group, and a word just typed stays', async () => {
+  await home();
+  const id = ticket('menu pick');
+  jaira('tag', id, 'menutag');
+  await page.reload();
+  await inLane(id, 'todo');
+  const group = () => page.evaluate(() => (document.activeElement as HTMLElement).dataset.key);
+  await page.keyboard.press('u');
+  await until(async () => (await group()) === 'user', 'u did not land in People');
+  await page.keyboard.press('t');
+  await until(async () => (await group()) === 'tag', 't did not move to Tags');
+  await page.keyboard.press('t');
+  await menu().waitFor({ state: 'detached' });
+  await filterBox().fill('menu');
+  await page.getByRole('button', { name: /^Filters/ }).click(); // well inside the box's 200 ms
+  const box = menu().getByRole('checkbox', { name: /^menutag/ });
+  await box.check();
+  await until(() => address_().includes('q=menu tag:menutag'), `the tick lost the word: ${address_()}`);
+  await box.uncheck();
+  await until(() => !address_().includes('tag:') && address_().includes('q=menu'), `the untick: ${address_()}`);
+  await page.keyboard.press('Escape');
+  await menu().waitFor({ state: 'detached' });
+  assert.match(address_(), /q=menu/, 'Esc on the menu cleared the filter');
+  // A value the board has no row for stays through a tick.
+  await filterBox().fill('tag:ghost');
+  await filterBox().press('Tab');
+  await page.keyboard.press('t');
+  await box.check();
+  await until(() => address_().includes('tag:ghost,menutag'), address_());
+});
+
+test('each chip removes one filter, Clear all empties both, and the shown count counts the cards', async (t) => {
+  const r = await freshRepo(t, 'chips');
+  const make = (title: string) => JSON.parse(r.at(bin, 'create', title, '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e', '--json')).id as string;
+  const a = make('alpha one');
+  const b = make('alpha two');
+  for (const id of [a, b]) r.at(bin, 'move', id, '--to', 'todo');
+  r.at(bin, 'tag', a, 'x', 'y');
+  r.at(bin, 'move', b, '--to', 'human', '--question', 'which?');
+  await r.show();
+  await inLane(a, 'todo');
+  await filterBox().fill('alpha tag:x tag:y');
+  await card(b).waitFor({ state: 'detached' });
+  const counted = async () => {
+    const cards = await page.locator('li[data-card]:not([inert])').count();
+    await until(async () => (await page.getByRole('status').filter({ hasText: 'shown' }).innerText()) === `${cards} shown`, `${cards} cards, the count disagrees`);
+    return cards;
+  };
+  assert.equal(await counted(), 1);
+  await chip('tag: y').click();
+  await until(() => address_().endsWith('q=alpha tag:x'), address_());
+  await chip('tag: x').click();
+  await inLane(b, 'human');
+  assert.equal(await counted(), 2);
+  await page.getByRole('button', { name: 'Needs me' }).click();
+  await until(async () => (await counted()) === 1, 'needs me shows both');
+  await chip('Needs me').click();
+  await until(() => !address_().includes('me=1'), 'the Needs me chip stayed');
+  await page.getByRole('button', { name: 'Needs me' }).click();
+  await page.getByRole('button', { name: 'Clear all' }).click();
+  await until(() => !address_().includes('q=') && !address_().includes('me=1'), address_());
+  assert.equal(await page.getByRole('button', { name: /^Remove filter/ }).count(), 0);
+
+  // A logbook card is a card drawn.
+  r.at(bin, 'move', a, '--to', 'in-progress');
+  r.at(bin, 'dod', a, '1', '--done', '--proof', 'x');
+  r.at('git', '-c', 'user.name=e', '-c', 'user.email=e@e', 'commit', '-q', '--allow-empty', '-m', `feat(${JSON.parse(r.at(bin, 'show', a, '--json')).handle}): x`);
+  r.at(bin, 'move', a, '--to', 'done', '--what', 'w', '--why', 'y', '--resolves', 'r', '--force');
+  r.at(bin, 'logbook', a);
+  await filterBox().fill('alpha');
+  await page.locator(`li[data-card="log:${a}"]`).waitFor();
+  assert.equal(await counted(), 2);
+});
+
+test('the agents menu counts the live sessions, dims a quiet one and opens a ticket', async () => {
+  await home();
+  const id = ticket('agent ticket');
+  await boardSays((b) => {
+    const at = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
+    b.stale_after_ms = 20 * 60_000;
+    b.sessions = [
+      { id: 'q', focus: 'gone quiet', updated_at: at(25) },
+      { id: 'a', focus: 'on the ticket', ticket_id: id, model: 'opus', updated_at: at(1) },
+      { id: 'b', focus: 'no ticket', updated_at: at(1) },
+    ];
+  });
+  await page.reload();
+  await page.getByRole('button', { name: '2 agents' }).click();
+  const dlg = page.getByRole('dialog', { name: 'Agents' });
+  const rows = dlg.locator('.item');
+  assert.deepEqual(await rows.locator('.doing').allInnerTexts(), ['on the ticket', 'no ticket', 'gone quiet']);
+  assert.equal(await rows.last().evaluate((e) => getComputedStyle(e).opacity), '0.55');
+  assert.equal(await dlg.getByRole('button').count(), 1);
+  await dlg.getByRole('button', { name: /on the ticket/ }).click();
+  await dlg.waitFor({ state: 'detached' });
+  await until(() => address_().includes(`ticket=${id}`), 'the ticket did not open');
+});
+
+test('picked cards show a bar with the count, Move and Clear', async () => {
+  await home();
+  const a = ticket('bar one');
+  const b = ticket('bar two');
+  await pick(a);
+  await pick(b);
+  await page.getByText('2 picked', { exact: true }).waitFor();
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  await menu().waitFor();
+  await page.keyboard.press('Escape');
+  await menu().waitFor({ state: 'detached' });
+  assert.equal(await picked().count(), 2, 'Esc on the menu also dropped the picked cards');
+  await page.getByRole('button', { name: 'Move', exact: true }).click();
+  await picker().waitFor();
+  await page.keyboard.press('Escape');
+  await picker().waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Clear', exact: true }).click();
+  assert.equal(await picked().count(), 0);
+  assert.equal(await page.getByText(/^\d+ picked$/).count(), 0);
+});
+
+test('the warnings, to file and update badges open what they opened before', async () => {
+  await home();
+  await page.route(/\/release$/, (r) => r.fulfill({ json: { current: '1.0.0', latest: '9.0.0', unread: 0, notes: [] } }));
+  await boardSays((b) => {
+    b.warnings = ['ticket X is unreadable'];
+    b.to_file = 3;
+  });
+  await page.reload();
+  await page.getByRole('button', { name: /warnings$/ }).click();
+  await page.getByRole('dialog', { name: 'Warnings' }).getByText('ticket X is unreadable').waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: '3 to file' }).click();
+  await page.getByRole('dialog', { name: 'To file' }).getByText('jaira logbook --all').waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: /9\.0\.0/ }).click();
+  await until(() => page.url().includes('/notes'), 'the update badge did not open the notes');
+});
+
+test('loading, a failed first read, no match, an empty board and a broken repository each have their screen', async (t) => {
+  await home();
+  let release = () => {};
+  const gate = new Promise<void>((done) => (release = done));
+  let fail = true;
+  await page.route(/\/board\?/, async (r) => {
+    await gate;
+    await (fail ? r.fulfill({ status: 500, json: { error: 'disk on fire' } }) : r.continue());
+  });
+  await page.reload();
+  await page.getByRole('status', { name: 'Loading the board' }).waitFor();
+  release();
+  const hollow = (title: string) => page.getByRole('heading', { name: title });
+  await hollow('The board could not be read').waitFor();
+  fail = false;
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await page.locator('section.lane').first().waitFor();
+  await page.unrouteAll();
+
+  await filterBox().fill('nothing matches this');
+  await hollow('No ticket matches').waitFor();
+  await page.getByRole('button', { name: 'Clear the filter' }).click();
+  await hollow('No ticket matches').waitFor({ state: 'detached' });
+
+  const r = await freshRepo(t, 'bare');
+  await r.show();
+  await hollow('No tickets on this board yet').waitFor();
+  rmSync(join(r.dir, '.jaira'), { recursive: true, force: true });
+  await hollow('This repository cannot be opened').waitFor();
+  await page.getByText('there, then try again').waitFor();
+  assert.ok(await page.getByRole('button', { name: 'Create epic' }).first().isDisabled());
+  r.at(bin, 'init');
+  await page.getByRole('button', { name: 'Try again' }).click();
+  await hollow('No tickets on this board yet').waitFor();
+});
+
+test('popovers stay inside a narrow and a low window, and the header never scrolls sideways', async () => {
+  for (const [width, height] of [[1440, 900], [900, 700], [390, 800], [1200, 500]]) {
+    const small = await browser.newPage({ viewport: { width, height } });
+    try {
+      await boardSays((b) => {
+        b.warnings = Array.from({ length: 40 }, (_, i) => `warning ${i} ${'long '.repeat(20)}`);
+        b.to_file = 12;
+      }, small);
+      await small.goto(url);
+      await small.locator('section.lane').first().waitFor();
+      const wide = await small.evaluate(() => [document.documentElement, document.querySelector('header')!].map((e) => e.scrollWidth - e.clientWidth));
+      assert.deepEqual(wide, [0, 0], `${width}px scrolls sideways`);
+      for (const [button, name] of [[/^Filters/, 'Filters'], [/agents?$/, 'Agents'], [/warnings$/, 'Warnings']] as const) {
+        await small.getByRole('button', { name: button }).click();
+        const dlg = small.getByRole('dialog', { name });
+        await dlg.waitFor();
+        await small.waitForTimeout(400); // the opening animation scales it
+        const b = (await dlg.boundingBox())!;
+        assert.ok(b.x >= 0 && b.y >= 0 && b.x + b.width <= width && b.y + b.height <= height, `${name} leaves the ${width}x${height} window: ${JSON.stringify(b)}`);
+        await small.keyboard.press('Escape');
+        await dlg.waitFor({ state: 'detached' });
+        assert.ok(await small.getByRole('button', { name: button }).evaluate((b) => b === document.activeElement), `${name} did not give the focus back`);
+      }
+    } finally {
+      await small.close();
+    }
+  }
+});
+
+test('offline says how many changes wait and never that they were pushed; Retry now reads again', async (t) => {
+  const port = await new Promise<number>((done) => {
+    const s = createServer().listen(0, '127.0.0.1', () => {
+      const { port } = s.address() as { port: number };
+      s.close(() => done(port));
+    });
+  });
+  let [own, at] = await serve(port);
+  t.after(() => own.kill());
+  await boardSays((b) => (b.unsent = ['a', 'b']));
+  await page.goto(at);
+  await page.locator('section.lane').first().waitFor();
+  assert.equal(await notice().count(), 0, 'a page that connects is offline');
+  own.kill();
+  await notice().filter({ hasText: 'Live updates are offline. 2 changes wait to be pushed.' }).waitFor();
+  await page.getByRole('button', { name: 'Epics', exact: true }).click();
+  await notice().waitFor();
+  await page.getByRole('button', { name: /^Board(, |$)/ }).click();
+  const id = ticket('made while offline');
+  [own] = await serve(port);
+  await page.getByRole('button', { name: 'Retry now' }).click();
+  await notice().waitFor({ state: 'detached', timeout: 3000 });
+  await card(id).waitFor();
+  assert.doesNotMatch((await page.locator('body').innerText()).replaceAll('to be pushed', ''), /\bpushed\b/);
+});
+
+test('a read that fails beside a board on screen says so on every view', async () => {
+  await home();
+  await page.route(/\/board\?/, (r) => r.fulfill({ status: 500, json: { error: 'disk on fire' } }));
+  await page.keyboard.press('r');
+  await notice().filter({ hasText: 'The board could not be read again: disk on fire' }).waitFor();
+  assert.ok(await page.locator('section.lane').count());
+  await page.getByRole('button', { name: 'Settings', exact: true }).click();
+  await notice().waitFor();
+  await page.unrouteAll();
+  await page.getByRole('button', { name: 'Retry now' }).click();
+  await notice().waitFor({ state: 'detached' });
 });
 
 test('nothing was asked of any other host', () => assert.deepEqual([...hosts], ['127.0.0.1']));

@@ -10,5 +10,5 @@ export { fetchFull } from './api/full';
 export { blockers, linkFor, firstBlocker, commitsLabel, placeOf } from './model/full';
 export { panel, loadPanel, putPanel } from './model/panel.svelte';
 export { cardFlags, milestoneColours, tagColours, type Flag } from './model/card';
-export { sessionLines } from './model/session';
+export { live as liveSessions, sessionLines } from './model/session';
 export { default as BoardCard } from './ui/BoardCard.svelte';

@@ -6,12 +6,14 @@
   import { setLanes } from '@/entities/lane';
   import { Board } from '@/widgets/board';
   import { canDrag, draggable, endDrag, LanePicker, lanesOf, move, MoveDialog, moveTo, overlay, prune, scope, settled } from '@/features/move-ticket';
+  import { FilterChips } from '@/features/filter-board';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
+  import Hollow from '@/shared/ui/Hollow.svelte';
 
   // The lanes of the selected board with their cards. The last board stays on
-  // screen when a refresh fails or the live stream drops, with a mark saying
-  // so; the store refetches by itself when the stream is back.
-  let { data, repo, hold, refresh, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction }: {
+  // screen when a refresh fails or the live stream drops; the notice above
+  // says so, and the store refetches by itself when the stream is back.
+  let { data, repo, hold, refresh, show, filter = '', onquery, onclear, notice = '', ticket = '', onopen, onboard, onaction }: {
     data: BoardData;
     repo: string;
     hold: (on: boolean) => void;
@@ -19,7 +21,8 @@
     // What the needs-me toggle and the just created ticket let through.
     show: Shown;
     filter?: string;
-    stale?: string;
+    onquery: (q: string) => void;
+    onclear: () => void; // the filter and needs-me
     notice?: string;
     ticket?: string;
     onopen: (id: string) => void;
@@ -43,7 +46,10 @@
     untrack(() => (move.pending = settled(move.pending, d)));
   });
   const cols = $derived(columns(shown, boardView.widen, show));
-  const none = $derived(!!(filter || show.needsMe) && cols.every((c) => c.cards.length === 0));
+  const count = $derived(cols.reduce((n, c) => n + c.cards.length, 0));
+  const none = $derived(!!(filter || show.needsMe) && count === 0);
+  // Nothing at all, filtered out or not.
+  const empty = $derived(!data.logbook?.length && Object.values(shown.tickets).every((l) => !l.length));
   // The cards a person can see and move: a filter hides, so it unpicks too.
   const visible = () =>
     new Set(cols.flatMap((c) => c.cards).filter((x) => canDrag(x.ticket, x.filed, move.pending)).map((x) => x.ticket.id));
@@ -108,15 +114,30 @@
 
 <div class="page">
 {#if notice}<p class="mark notice" role="status">{notice}</p>{/if}
-{#if stale}
-  <p class="mark stale" role="alert">Showing the last board that loaded. Updates are paused: {stale}</p>
+<FilterChips q={filter} needsMe={!!show.needsMe} shown={count} {onquery} onneeds={() => onaction('needs-me')} {onclear} />
+{#if move.picked.length}
+  <div class="bar">
+    <span class="count" role="status">{move.picked.length} picked</span>
+    <button class="btn sm" onclick={pick}>Move <span class="kbd" aria-hidden="true">m</span></button>
+    <button class="btn ghost sm" onclick={() => (move.picked = [])}>Clear</button>
+    <span class="hint">Drag one to move them all</span>
+  </div>
 {/if}
-{#if none}<p class="mark" role="status">No ticket matches.</p>{/if}
 {#if data.lanes.length === 0}
-  <p class="empty">No lanes are installed.</p>
+  <p class="nolanes">No lanes are installed.</p>
 {:else}
-  <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} />
+  <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} lead={empty ? blank : none ? nomatch : undefined} />
 {/if}
+{#snippet blank()}
+  <Hollow title="No tickets on this board yet" action="Create epic" primary onact={() => onaction('new')}>
+    Describe what you want as an epic. An agent writes the tickets from it.
+  </Hollow>
+{/snippet}
+{#snippet nomatch()}
+  <Hollow title="No ticket matches" action="Clear the filter" onact={onclear}>
+    Nothing on this board fits every filter. Search looks through all repositories.
+  </Hollow>
+{/snippet}
 {#if move.picking}
   <LanePicker
     what={movingName(Object.keys(move.picking))}
@@ -138,7 +159,10 @@
 <style>
   .page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
   .mark { margin: 0 1.25rem 0.5rem; padding: 0.35rem 0.7rem; border-radius: var(--radius-sm); font-size: 0.85rem; border: 1px solid var(--line); }
-  .stale { color: var(--error); border-color: currentColor; }
   .notice { color: var(--waiting); }
-  .empty { padding: 1.25rem; color: var(--muted); }
+  .nolanes { padding: 1.25rem; color: var(--muted); }
+  .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 8px; }
+  .count { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .hint { color: var(--text2); font-size: 12px; }
+  @media (max-width: 759px) { .bar { padding: 0 12px 8px; } .hint, .bar .kbd { display: none; } }
 </style>

@@ -60,3 +60,41 @@ export function setTerm(filter: string, key: string, values: string[]): string {
   }
   return rest.join(' ');
 }
+
+// The keys core/filter's matchField knows; any other "a:b" is a word.
+const KNOWN = ['id', 'ticket', 'title', 'goal', 'context', 'assignee', 'user', 'tag', 'tags', 'milestone', 'epic', 'lane', 'status', 'body'];
+
+const bare = (s: string) => s.replaceAll('"', '').trim();
+
+// One term, taken apart: a known key's values as typed, or a word.
+function parse(term: string) {
+  const at = term.indexOf(':');
+  const key = at < 0 ? '' : term.slice(0, at).toLowerCase();
+  return KNOWN.includes(key)
+    ? { key, head: term.slice(0, at + 1), parts: splitOutsideQuotes(term.slice(at + 1), /,/) }
+    : { key: '', head: '', parts: [term] };
+}
+
+const same = (key: string, value: string) => `${key}\0${value.toLowerCase()}`;
+
+// Every condition the filter holds, one per chip, and the filter without it.
+// Unlike setTerm it never merges terms: "tag:a tag:b" asks for both.
+export function conditions(filter: string): { key: string; value: string; without: string }[] {
+  const all = terms(filter);
+  const found = new Map<string, { key: string; value: string }>();
+  for (const { key, parts } of all.map(parse))
+    for (const value of parts.map(bare)) if (value && !found.has(same(key, value))) found.set(same(key, value), { key, value });
+  return [...found].map(([id, c]) => {
+    const rest = all.flatMap((term, i) => {
+      const { key, head, parts } = parse(term);
+      const left = parts.filter((p) => same(key, bare(p)) !== id);
+      if (left.length === parts.length) return [term];
+      if (!left.some(bare)) return [];
+      // A value ending in a colon would take the next word as its own.
+      const last = left[left.length - 1];
+      if (i < all.length - 1 && last.endsWith(':')) left[left.length - 1] = `"${last}"`;
+      return [head + left.join(',')];
+    });
+    return { ...c, without: rest.join(' ') };
+  });
+}

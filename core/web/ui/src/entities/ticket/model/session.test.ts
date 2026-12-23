@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { roughAge, sessionLines } from './session.ts';
+import { live, roughAge, sessionLines } from './session.ts';
 
 const now = Date.parse('2026-12-19T12:00:00Z');
 const STALE = 20 * 60_000;
@@ -28,4 +28,16 @@ test('an unreadable time is not quiet', () => {
 
 test('rough age', () => {
   assert.deepEqual([0, 59, 60, 3600, 86400, 172800].map((s) => roughAge(s * 1000)), ['moments', 'moments', '1m', '1h', '1d', '2d']);
+});
+
+test('a line keeps the whole ticket id, and only sessions that are not quiet count', () => {
+  const lines = sessionLines([
+    { id: 'a', focus: 'x', ticket_id: '01MA7AB0N5P69YHSDPQV2T196J', updated_at: at(1) },
+    { id: 'b', focus: 'y', updated_at: at(25) },
+    { id: 'c', focus: 'z', updated_at: at(2) },
+  ], STALE, now);
+  assert.equal(lines[0].ticket, '01MA7AB0N5P69YHSDPQV2T196J');
+  assert.equal(lines[1].ticket, '');
+  assert.equal(live(lines), 2);
+  assert.equal(live([]), 0);
 });

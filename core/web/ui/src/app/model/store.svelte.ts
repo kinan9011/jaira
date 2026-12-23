@@ -29,5 +29,6 @@ const controller = createLive<BoardData>(
 export const start = () => controller.start();
 export const select = (repo: string, board: string, q: string) => controller.select(repo, board, q);
 export const refresh = () => controller.refresh();
+export const reconnect = () => controller.reconnect();
 export const pause = () => controller.pause();
 export const resume = () => controller.resume();

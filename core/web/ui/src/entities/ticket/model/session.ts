@@ -4,6 +4,7 @@ interface SessionLine {
   id: string;
   quiet: boolean;
   focus: string;
+  ticket: string; // the whole id, '' with none
   handle: string;
   model: string;
   reasoning: string;
@@ -33,6 +34,7 @@ export function sessionLines(sessions: BoardSession[], staleAfterMs: number, now
         id: s.id,
         quiet,
         focus: s.focus ?? '',
+        ticket: s.ticket_id ?? '',
         handle: s.ticket_id ? s.ticket_id.slice(-6) : '',
         model: s.model ?? '',
         reasoning: s.reasoning ?? '',
@@ -40,3 +42,6 @@ export function sessionLines(sessions: BoardSession[], staleAfterMs: number, now
       };
     });
 }
+
+// How many are at work: the quiet ones are listed but not counted.
+export const live = (lines: SessionLine[]) => lines.filter((l) => !l.quiet).length;

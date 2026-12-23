@@ -176,11 +176,33 @@ what was read).
   while loading and for a broken repo. It collapses to a rail of icons and
   initials that keeps boards, dots and every button name. Below 760px it is a
   drawer; picking a repo, board, view or search closes it.
-- **Header**: repo name, open-ticket count, the filter field (same syntax as the
-  TUI `/`: `key:value`, comma for or, quotes), chips for active filters, the
-  milestone, person and tag pickers, search, "Needs me", "New epic". The
-  address carries the filter as `q=` and "Needs me" as `me=1`; a repository
-  switch clears both, a board switch keeps them.
+- **Header**: repo name, open-ticket count, badges (board warnings, tickets to
+  file, a newer release), the agents button, the filter field (same syntax as
+  the TUI `/`: `key:value`, comma for or, quotes), "Filters", "Needs me" with
+  the number waiting for a person, the bell, "Create epic" (off for a broken
+  repository). The agents button, the field, "Filters" and "Needs me" are on the
+  Board view only. Search is in the sidebar and on `Ctrl`/`Cmd`-`K`. Below 760px
+  the controls take a second row. The address carries the filter as `q=` and
+  "Needs me" as `me=1`; a repository switch clears both, a board switch keeps
+  them.
+- **Popovers**: "Filters", agents, warnings and to file open under their button.
+  `Esc` or a press beside one closes it, presses nothing under it and gives the
+  focus back.
+  "Filters" holds People, Milestones and Tags; a tick applies at once and keeps
+  the other conditions. The agents button counts the sessions at work; its list
+  shows them live first, quiet ones dimmed and not counted, and a row with a
+  ticket opens it.
+- **Chips**: a row under the header, one per condition of the filter (and one for
+  "Needs me"), each removing only itself; "Clear all"; the number of cards shown.
+- **Picked bar**: with cards picked, their count, "Move" (`m`) and "Clear".
+- **Page states**: loading is a skeleton. "No ticket matches" (with "Clear the
+  filter") and "No tickets on this board yet" (with "Create epic") stand before
+  the lanes. No repository, a list or board that cannot be read and a repository
+  that cannot be opened say so, with "Try again". Beside data on screen, and on
+  every view, a notice says that live updates are offline (with how many changes
+  wait to be pushed) or that the board could not be read again. "Retry now"
+  reconnects the event stream and reads again; it pushes nothing, jaira sends
+  waiting changes by itself.
 - **Board**: lanes left to right in the board's order, horizontal scroll. A lane
   has its name, kind icon and count, and its cards. Empty lanes are thin
   vertical strips with the name written sideways (D6); they take a drop. A
@@ -284,11 +306,12 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `j` `k` `↓` `↑` | next / previous card |
 | `g` `G` | first / last card in the lane |
 | `enter` | open the ticket in the drawer |
-| `esc` | one step per press: dialog or picker, drawer, picked cards, filter |
+| `esc` | one step per press: dialog or popover, drawer, picked cards, filter |
 | `/` | focus the filter |
-| `M` | milestone picker |
-| `u` | people picker |
-| `t` | tag picker |
+| `M` | "Filters" at Milestones |
+| `u` | "Filters" at People |
+| `t` | "Filters" at Tags |
+| `x` | in "Filters": clear the group in focus |
 | `h` | needs me: only tickets in a person's lane or with an open question |
 | `Ctrl`/`Cmd`-`K` | search all repositories |
 | `z` | thin / wide empty lanes |

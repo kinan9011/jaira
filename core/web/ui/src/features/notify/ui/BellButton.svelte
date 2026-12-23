@@ -17,17 +17,10 @@
   );
 </script>
 
-<button class="bell" class:on class:blocked aria-pressed={on} disabled={blocked && !on} {title} aria-label="Notifications" onclick={ontoggle}>
+<button class="btn ghost ico bell" class:on aria-pressed={on} disabled={blocked && !on} {title} aria-label="Notifications" onclick={ontoggle}>
   <Icon name="bell" size={16} />
 </button>
 
 <style>
-  .bell {
-    display: grid; place-items: center; padding: 0.4rem; border: 1px solid var(--line);
-    border-radius: var(--radius-sm); background: var(--panel); color: var(--muted);
-    transition: background var(--ease), border-color var(--ease);
-  }
-  .bell:hover:not(:disabled) { background: var(--hover); }
-  .bell.on { border-color: var(--waiting); color: var(--waiting); }
-  .bell.blocked { opacity: 0.4; cursor: not-allowed; }
+  .bell.on { color: var(--waiting); }
 </style>

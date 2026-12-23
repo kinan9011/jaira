@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from 'svelte';
   import { flip } from 'svelte/animate';
   import { crossfade } from 'svelte/transition';
   import { cursor, type columns, type BoardData } from '@/entities/board';
@@ -7,13 +8,14 @@
   import { beginDrag, canDrag, carriesMove, dragged, endDrag, lanesOf, move, moveTo, range, startMoveDrag, toggle } from '@/features/move-ticket';
   import Icon, { type IconName } from '@/shared/ui/Icon.svelte';
 
-  let { data, repo, cols, band, selected = '', onopen }: {
+  let { data, repo, cols, band, selected = '', onopen, lead }: {
     data: BoardData;
     repo: string;
     cols: ReturnType<typeof columns>;
     band: boolean;
     selected?: string;
     onopen: (id: string) => void;
+    lead?: Snippet; // a page state, drawn before the lanes
   } = $props();
 
   const unsent = $derived(new Set(data.unsent ?? []));
@@ -72,6 +74,7 @@
 </script>
 
 <div class="board">
+  {#if lead}<div class="lead">{@render lead()}</div>{/if}
   {#each cols as c (c.lane.id)}
     <section class="lane" class:thin={c.thin} data-lane={c.lane.id} class:over={over === c.lane.id} aria-label={c.thin ? `${c.title}, empty` : c.title} style:--lane={laneColour(c.lane.id)}
       ondragover={(e) => dragover(e, c.lane.id, c.lane.unknown)} ondragleave={dragleave} ondrop={(e) => drop(e, c.lane.id)}>
@@ -114,6 +117,7 @@
 
 <style>
   .board { display: flex; gap: 0.75rem; align-items: stretch; flex: 1; min-height: 0; padding: 0.25rem 1.25rem 1rem; overflow-x: auto; }
+  .lead { order: -1; flex: 0 1 360px; min-width: 200px; align-self: flex-start; }
   .lane {
     flex: 1 0 17rem; max-width: 26rem; min-width: 0; display: flex; flex-direction: column;
     background: var(--well); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
