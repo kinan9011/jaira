@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:16:55Z
+updated-at: 2026-12-23T10:16:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -41,7 +41,8 @@ claimed-at: 2026-12-23T09:28:44Z
   proof: features/move-ticket/ui/{LanePicker,MoveDialog}.svelte, widgets/key-map/ui/KeyMap.svelte; e2e 'a move ends in a toast: ...; f twice moves nothing'; screenshots 1440/390 light/dark
 - [x] A toast after a move is read out by screen readers and stays while hovered; it offers Restore only after filing or archiving
   proof: shared/ui/Toast.svelte (role=status region, held by :hover/:focus-within); e2e 'a toast stays while hovered and goes after', 'File away of one, of several, and Archive offer Restore'
-- [ ] E and B open Epics and Board and are listed under ?
+- [x] E and B open Epics and Board and are listed under ?
+  proof: shared/lib/keys.ts rows E and B; keys.test.ts 'E and B go to Epics and Board'; e2e 'E and B open Epics and Board, and ? lists them'
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
