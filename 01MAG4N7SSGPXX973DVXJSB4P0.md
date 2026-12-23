@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:46:44Z
+updated-at: 2026-12-23T00:46:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3315255
 claimed-at: 2026-12-23T00:43:23Z
@@ -89,3 +89,4 @@ claimed-at: 2026-12-23T00:43:23Z
 - A file that does not parse is skipped without a word, as the board, the search and the epic list do today.
 - The design has no way to open a ticket from the logbook page, so rows do not open one. The search and the board still do.
 - ZQGNKV owns the toast. Until then the result shows in the File away dialog. S95K9J owns the header and XE0N4S the lanes: the change there is one button each.
+- **2026-12-23 00:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-3315255 held it for 2 minutes; that shell is gone and the ticket had no writes since the move into this lane, so it is most likely the dispatcher's own claim. Not stolen.
