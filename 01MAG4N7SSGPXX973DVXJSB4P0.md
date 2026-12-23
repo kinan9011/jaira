@@ -25,14 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:48:44Z
+updated-at: 2026-12-23T05:48:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
 outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane; two API endpoints behind them. Round 4 fixes the review blocker: a second file carrying the same ticket id is no longer listed as a second row, which blanked the page"
 outcome-why: "A person had no way to see what was finished or rejected, or to file the last lane, without a terminal; review found one hand copy blanking the whole Logbook page"
 outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count and files exactly the counted tickets. The list answers each ticket id once: copy of a filed ticket, copy of a board ticket and a lone copy, pinned by TestWebListsEachTicketOnceWhateverItsFilesAreNamed. Ran: go test internal/cli -run TestWeb, go vet, gofmt, npm test 324/324, e2e logbook/File away 5/5 in Chromium; full suites left to testing"
-review-summary: "Full review of all commits up to 4bce9b91. The web board has a working Logbook page: it lists finished, archived and rejected tickets by day, says who and why, and brings one back with Restore. The last lane has a File away button, and from ten finished tickets on the header chip opens the same question. It asks once with the count, then files exactly the tickets it counted; a ticket that moved on, still owes a step, belongs to another board or could not be read stays and is named with the reason. The terminal hint in the header is gone. 'jaira logbook --all' and the web now share one filing function. Whether a ticket counts as archived or filed is now read from the folder that holds it, so a repository lying under a folder named archive no longer confuses the board or 'jaira show'."
+review-summary: "none"
 round: 4
 back-from: review
 back-by: lane
