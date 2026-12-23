@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T23:57:50Z
+updated-at: 2026-12-23T23:57:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1627977
 claimed-at: 2026-12-23T14:48:56Z
@@ -33,8 +33,8 @@ outcome-what: "Settings has segmented controls and switches, compact cards and l
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, and three phone-width faults came from earlier reviews."
 outcome-resolves: "DoD 1-5, 7, 8, 10-19 met with tests; npm test 386/386, e2e Chromium 219/219. Checked: concurrency (refused switch-off after another session moved a ticket in, newest pick wins), error paths (refusals at the row, notes load failure), unusual input (hand-written values, 200-letter names, 28 mark combinations), permissions (notifications blocked, unsupported, dismissed). Open: 6 (aliases, second round), 9 and 20 (person), 21 and 22 (after ZQGNKV). Only Chromium was run."
 review-summary: none
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the page padding and the section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter (on implies granted, so never blocked); one stranded and three badly wrapped comments. Left: the lane icon rule stands in entities/lane/model/icon.ts and in widgets/board/ui/Board.svelte until ZQGNKV is merged, whose branch makes Board.svelte use laneIcon; the .muted and .error rules each page has, as everywhere in this UI; EpicsPage keeps its own padding, its phone value differs. Items 6, 21 and 22 wait for the second round."
