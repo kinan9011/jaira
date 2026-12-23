@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:19:18Z
+updated-at: 2026-12-23T14:05:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3450718
 claimed-at: 2026-12-23T12:16:41Z
@@ -226,3 +226,10 @@ Let stand: a text emptied by hand, without Discard, keeps its picked lane (third
 Wording, for whoever commits next: docs/superpowers/specs/2026-12-19-web-board-design.md, row 'GET tickets/{id}', panel.lanes misses 'agentic?'; since XE0N4S webLane fills it there too.
 - **2026-12-23 12:18 · Kinan** — optimize round 7: two leftovers cleaned (a doubled import in a test, a stale row in the design spec), no behaviour changed, no built source touched; details in review-gaps. Checked: npm test 344/344, go test ./core/web/... ./core/release/... exit 0, a fresh build equals the committed dist. Not run, by the teamlead's order: e2e, the full Go suite. Testing waits for S95K9J in feat/web-board. The claim is still the critique shell's (DZQ75T-3450718) and was not stolen.
 - **2026-12-23 12:19 · Kinan** — dispatcher: stopped before testing at 4fed098d on the teamlead's order; no agent is running. Next step once S95K9J is in feat/web-board: start the testing lane, which merges feat/web-board, rebuilds dist and runs hunt and full suites once on that head, then a fresh review of everything since bf137b65, then signoff. Owed until then: full e2e in Chromium and Firefox and the hunt on anything after bf137b65.
+- **2026-12-23 14:05 · Kinan** — Merge round 2, teamlead's instruction (not a defect, no person gave this back). One in-progress round:
+1. Merge origin/feat/web-board (6f3e067a, S95K9J) into feat/6nacpe. Source conflicts in a trial merge: core/web/ui/e2e/move.e2e.ts, app/App.svelte, pages/board/ui/BoardPage.svelte. Keep both sides' behaviour. Rebuild dist, never merge it by hand.
+2. Read the auto-merged files too: the web board design spec, Popover.svelte (keep both the reopen fix and 'align'), session.ts. Look for doubled top-level names in the e2e files.
+3. One rule each: 'an agent is at work' is atWork() in session.ts, the ticket state is ticketState in columns.ts. The panel uses these and has no rule of its own.
+4. Checks in this round: npm test, go vet and go build, and targeted e2e for the panel, header, filters and dialogs in both browsers. The full suites run once, in the testing lane, on the final head.
+Known: the e2e test 'a popover whose button or data goes away' failed once in Firefox under stress and then passed 88 times. If it fails, keep the output and find the cause.
+This replaces the stop before testing: the ticket goes through to signoff.
