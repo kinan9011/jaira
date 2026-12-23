@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:01:21Z
+updated-at: 2026-12-23T00:01:23.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
@@ -29,8 +29,8 @@ outcome-resolves: "Browser test for the late answer; hub test asserts git remote
 review-summary: |-
   internal/cli/web_hub_test.go:630 the fix replaced the jaira share assertion with git remote add, but definition-of-done item 3 asks for a Go test that the message names jaira share, and its recorded proof says this test asserts it. Assert both strings
   core/release/notes/PKKCQJ.md has no line for the changed no_refs message of jaira epic (internal/cli/epics.go:67), CLI output that shipped in earlier releases; CLAUDE.md asks for a note on changed CLI output and definition-of-done item 5 covers the release note. Add one line: - When `jaira epic` says the board has no remote, run `git remote add origin <url>` first, then `jaira share`: `jaira share` alone adds no remote.
-round: 3
-back-from: testing
+round: 4
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "No edits made: the session working this lane was told not to change source files. Two one-line leftovers remain, neither changes behaviour: internal/cli/web_board.go:140 wl is used once since Lane.Default went, inline webLane(l); internal/cli/web_late_test.go:327 the 'Plain' case now also follows Source and repeats the follow-up case, drop one case and lower the expected ticket count from 3 to 2. Left on purpose: the 'jaira share' hint in web_source.go:362 beside epics.go:67 (exit-code error and HTTP error differ); the check parameter of ticket.Store.Delete, nil in production, used by offboard_race_test.go. No unused exports, e2e helpers or CSS found from the deleted form."
