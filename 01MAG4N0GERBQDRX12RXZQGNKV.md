@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:47:31Z
+updated-at: 2026-12-23T17:47:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
@@ -47,8 +47,8 @@ review-gaps: |-
   note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:139 worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
 test-verdict: "pass: at 5a21e121 npm test 400/400, fresh build equals dist, e2e Chromium 225/225, Firefox 225/225, go test -race -count=1 ./... exit 0; DoD 1-6 and 8-14 held, 7 and 15 (seen by a person) left open; own probes: chosen or focused recent row that leaves (archived, other board) selects nothing; read-only tickets dir and dead server show an error, disk unchanged, CLI exit 1; two pages and CLI plus page write at once, both land or one is refused; screenshots 1440/390 light/dark"
 hunt-verdict: "pass: bughunt done at 5a21e121 (whole), 1 change edge (note), 1 pre-existing (note for the person), 0 filed"
-review-verdict: "accept: no blocker; the diff meets every item an agent can judge, two small search edges go back once as fix-now"
-review-round: 7
+review-verdict: "send-back: DoD 11 - a refused Accept or Answer ends in silence once the panel is closed or shows another ticket"
+review-round: 9
 review-check: |-
   1. Build and start on a throwaway board (Go runs in docker here): cd /home/rukawa/orca/workspaces/jaira/zqgnkv && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-zqgnkv ./cmd/jaira ; then: export HOME=$(mktemp -d -p /home/rukawa/ai-tmp) && mkdir $HOME/repo && cd $HOME/repo && git init -q && git config user.name me && git config user.email me@example.invalid && git commit -q --allow-empty -m init && /home/rukawa/ai-tmp/jaira-zqgnkv init && for n in one two three; do /home/rukawa/ai-tmp/jaira-zqgnkv create "Ticket $n" --goal g --context c --dod d --assignee me; done && /home/rukawa/ai-tmp/jaira-zqgnkv web --port 4811 . Open the address it prints: three cards stand in Backlog. Drag one to Todo.
   2. seen by a person, search: press Ctrl K. "Recently touched" shows up to four tickets, below it the commands. Press the up arrow: the last row is marked. Type "logbook", wait until a row is marked, press Enter: the logbook opens.
@@ -59,10 +59,12 @@ review-check: |-
   7. seen by a person, the key list: press ?. Three columns: Everywhere, Board, Open ticket; E and B are listed under Everywhere. Repeat 2 to 7 in dark mode and in a narrow window.
   8. seen by a person, screen reader: start NVDA, VoiceOver or Orca and move a card. The reader speaks "<ID> moved to <lane>" once.
 review-verdict-gaps: |-
-  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:48 and model/search.ts selected() - a chosen or focused row of Recently touched that leaves the board while the search is open: the choice jumps to the first row, so the next Enter opens another ticket, and a focused row drops the focus to the page, so arrows and typing do nothing. Fix: a chosen row that is gone selects nothing, and the focus goes back to the input; change the selected() unit test and add the case to the e2e "a recent row of Ctrl K follows the board".
-  note: edge: fix-now: features/global-search/ui/SearchDialog.svelte:26 - live() takes title, lane and badge from the shown board but keeps the old board name, so a ticket moved from board two to this one reads "backlog · two" and the click opens board two without its card. Fix: take now.board as well, with an e2e case.
-  note: limit: at 390 px the toast covers part of the title of the open ticket while it lasts; it stays clear of every button.
-  note: elsewhere: features/move-ticket/model/moves.ts worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change, new ticket.
+  blocker: DoD 11 - core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:24 told() says nothing when the write is refused; the reason is drawn only in that ticket's panel. Press a on a sign-off ticket that the server refuses, then Esc or j: HTTP 409, the ticket stays in signoff, and the page shows no toast, no dialog and no message. Answer and resume does the same when the panel is closed before the reply. Reproduced on Chromium, Accept without any added delay.
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte:34 leave() - the same silence for File away and Archive from the panel: it fails, the panel is closed, nothing is said. DoD 11 does not name them. Fix: the same failure toast.
+  note: edge: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:21 - Ctrl K pressed before the board has loaded lists no recent tickets until the search is opened again. Fix: take the rows from the first list that is not empty.
+  note: limit: at 390 px the toast covers part of the open ticket's title while it lasts; it stays clear of the buttons.
+  note: elsewhere: core/web/ui/src/features/move-ticket/ui/MoveDialog.svelte:56 - the f key does nothing while the focus is in the text field, where the dialog puts it on opening; there before this change.
+  note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:139 worthTelling() - a move from the board drops the server warning dod_unticked, which the panel and the CLI show; there before this change.
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
