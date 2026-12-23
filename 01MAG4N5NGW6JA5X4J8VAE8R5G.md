@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N5NGW6JA5X4J8VAE8R5G
 title: "Web board redesign: roadmap drawn left to right with goals"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:12:39Z
+updated-at: 2026-12-23T04:12:41.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3671228
 claimed-at: 2026-12-23T04:12:26Z
@@ -33,8 +33,8 @@ outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with col
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+] (all-pairs test); meter rule (ratio.test.ts); e2e 156/156 Chromium and Firefox, npm test 321/321, go test ./... ok; dist, spec and release note updated. Checked: concurrency (live reload e2e), error paths (write paths unchanged), unusual input (long, markup, twin names, unknown colour, 0 and 399 of 400, targets in the first column and on the first and last line), permissions (no server change, text is escaped). Left for a person: branch and join, and phone width."
 review-summary: "The web roadmap is now drawn left to right instead of top to bottom: the page swaps the axes of the grid the server already sends, so web and terminal keep the same order. Each milestone is a 208x110 box (colour dot, name, done/total, two lines of goal, meter), a real button placed over an SVG that only draws arrows and lane lines. Every last milestone of a chain always shows \"Next\", the selected one a sibling [+] below it, and \"New swimlane\" stands under the picture. Extra joins run in the gaps between boxes, so none is hidden. Arrow keys follow the picture. The side sheet, the unplaced milestones (now the same boxes) and the four dialogs use the new look; Edit, Next colour, Remove and all keys are kept. No server code changed. Checked on 3d65362b: npm test 321/321, dist rebuild identical, go test ./... exit 0, 17 roadmap and milestone browser tests in Chromium, own screenshots light/dark at 1440 and 390; the full e2e run was not repeated here, the testing lane ran it on this commit."
-round: 2
-back-from: critique
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
