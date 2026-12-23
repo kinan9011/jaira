@@ -1,0 +1,57 @@
+---
+id: 01MAG4MRS5P1E7NVSF8WS95K9J
+title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A person sees what is filtered, who is working and what is wrong without opening a dialog."
+context: |-
+  Filtering takes three header buttons that open three modals (widgets/header, features/filter-board/ui/TickPicker.svelte). Agents take a whole strip above the board (widgets/sessions-strip).
+  Loading, empty and offline are single text lines in app/App.svelte and pages/board.
+  New: one Filters popover that applies at once, removable filter chips, an "N agents" popover, a bar for picked cards, and a designed screen per state.
+  Read Main 83-122, 160, 830-837 and board.css 108-124, 234-243.
+  The filter stays in the address as q=.
+  Default taken when this was filed, Kinan has not confirmed it: the design's Retry says "everything is pushed", but there is no push endpoint. Retry reconnects and re-reads; the count of waiting changes is shown without promising a push.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "The Filters popover applies at once; u, t and M open it"
+tags:
+  - web
+blocked-by:
+  - 01MAG4MP2EZ5S90Y6XSY44VTZY
+related: []
+commits: []
+created-at: 2026-12-23T00:25:59Z
+updated-at: 2026-12-23T00:25:59.001Z
+updated-by: Kinan
+---
+
+# Web board redesign: one filter menu, agents menu and clear page states in the header
+
+## Definition of Done
+
+- [ ] The Filters popover applies at once; u, t and M open it
+- [ ] Each chip removes one filter; Clear all and the shown count are right
+- [ ] The agents popover lists sessions and opens their ticket; quiet ones are dimmed and not counted
+- [ ] Picked cards show a bar with count, Move and Clear
+- [ ] Loading, empty, no match, offline and broken repo match the design; Retry and Try again re-read the board
+- [ ] The update notice and the warnings are still reachable
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] seen by a person: each state, and the header at 1440, 900 and 390px
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
