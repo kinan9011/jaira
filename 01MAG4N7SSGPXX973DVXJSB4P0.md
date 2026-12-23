@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:54:30Z
+updated-at: 2026-12-23T00:54:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3315255
 claimed-at: 2026-12-23T00:43:23Z
@@ -59,7 +59,7 @@ claimed-at: 2026-12-23T00:43:23Z
 
 - [x] COMMIT 1, server only. Failing Go tests first, in a new internal/cli/web_logbook_test.go on newWriteBoard/twoBoards (web_write_test.go, web_places_test.go), for both endpoints and every edge named in the definition of done
 - [x] core/ticket/trim.go: FileLane takes one more parameter, only func(*Ticket) bool (nil files all), applied where filesInLane lists the lane, so before the after-done check and the commit stamp. Pass nil in core/lane/settle.go and the tests in core/ticket
-- [ ] core/edit/file.go: move the body of logbookAll (terminal lane or refusal not_terminal, FileLane with StampCommits, PartialError kept apart as the tickets left behind) into edit.LogbookLane(s, lanes, folder, only). internal/cli/logbook.go calls it with only=nil and keeps its printing; holdcap_test.go stays green unchanged
+- [x] core/edit/file.go: move the body of logbookAll (terminal lane or refusal not_terminal, FileLane with StampCommits, PartialError kept apart as the tickets left behind) into edit.LogbookLane(s, lanes, folder, only). internal/cli/logbook.go calls it with only=nil and keeps its printing; holdcap_test.go stays green unchanged
 - [ ] core/web/logbook.go, built like roadmap.go: a Logbook interface on web.Handle (nil answers 404), GET and POST /api/repos/{repo}/logbook, registered in hub.go. GET answers {tickets:[{id,handle,title,place,day,by,kind,why}]}, newest day first, [] when empty. POST takes {board, ids}, both the shown board and the tickets the question counted; empty ids is 400, an unknown board 404. It answers {lane, filed:[{id,handle,title}], kept:[text]} plus queued, unqueued, not_queued and push_error, with one push after the batch as in moveMany
 - [ ] internal/cli/web_logbook.go: the list from FiledAwayIDs, LoadHeader, LogbookFolderDay and rejection(), plus RejectedOffBoard after a List. Day and who: logbook = folder date and updated_by; rejected = rejected-at and rejected-by; archived = updated_at and updated_by. Set Logbook in openWebRepo (web_board.go)
 - [ ] internal/cli/web_logbook.go: filing under w.begin() through edit.LogbookLane with only = this board and these ids; kept holds the after-done refusals, the tickets left behind with their reason, and one line per asked id that is neither filed nor named there ('X is no longer in done')
