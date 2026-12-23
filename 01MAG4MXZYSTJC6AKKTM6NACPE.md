@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:14Z
+updated-at: 2026-12-23T03:27:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -63,7 +63,8 @@ claimed-at: 2026-12-23T02:43:12Z
   proof: e2e 'an answer is saved as a note' (double press), 'a lost answer keeps the text and the lane', 'a question asked while the answer was on its way stays'
 - [x] The box, Move, the menu and a, R, X offer only what the place takes (board, ref, behind, logbook, archive, unknown lane), and a ticket of another board gets its own board's lanes (unit test over places.json, Go test for panel.lanes)
   proof: places.test.ts 'Accept, Give back and the answer field stand only where a move is taken'; web_panel_test.go TestWebPanelListsTheLanesOfTheTicketsBoard; Foot.svelte takes()
-- [ ] Text typed for Give back, Reject or an answer stays when its dialog or tab is closed: it is listed as unsaved text at the top and can be discarded there; a tab with unsaved or refused text says so on the tab (e2e)
+- [x] Text typed for Give back, Reject or an answer stays when its dialog or tab is closed: it is listed as unsaved text at the top and can be discarded there; a tab with unsaved or refused text says so on the tab (e2e)
+  proof: e2e 'Give back keeps its text on Escape', 'Reject and Delete of a ticket moved ... discarded', 'a typed note and a refused save ... the tab says so'
 - [ ] acceptance rule: a ticket left where it is with the typed text kept is the lesser mistake than a move, a rejection or a delete the person did not mean
 
 ## Options
