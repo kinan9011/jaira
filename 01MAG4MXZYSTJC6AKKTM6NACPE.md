@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T05:04:57.001Z
+updated-at: 2026-12-23T05:07:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-890126
 claimed-at: 2026-12-23T05:04:30Z
@@ -41,9 +41,9 @@ back-from: optimize
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress' (it read the Move button once, before the board refreshed).
-  Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies.
-  Open, sent back: a dialog opened right after another one closed is lost, see the note.
+  Second pass (after 713963ce): nothing to remove. The lost dialog is fixed; its listener wrapper in Ask.svelte and the key block in TicketPanel.svelte both do work and stay.
+  First pass, folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress'.
+  Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removs that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies; 'l.depth * 1' in Links.svelte, older code that only moved file.
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
