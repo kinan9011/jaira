@@ -26,14 +26,14 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:54:06Z
+updated-at: 2026-12-23T18:54:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1639947
 claimed-at: 2026-12-23T18:54:06Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. A write started in the ticket panel that is refused or fails while its reason is off screen is told in a toast that stays; a refused Restore on the Logbook page is said in its row only. Ctrl K opened before the board has loaded gets its recent rows once it has."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found that a refused Accept or Answer was silent once its panel was gone (DoD 11)."
 outcome-resolves: "Review blocker closed as a class for every panel write (tellLost), and the critique round 10 finding (Logbook Restore said twice) fixed at d17cb1eb. npm test 401, build, 16 targeted e2e on Chromium; the new Logbook test was red before the fix. Checked: error paths (refusal in row and after panel closed), concurrency (a row gone on reload stays silent, pre-existing), unusual input and permissions unchanged by this line. Not run: full e2e, Firefox in this round, go test (no Go change)."
-review-summary: "none"
+review-summary: "Full review of the whole change at 543f88db. Ctrl K now lists the four tickets written last and the page's commands; typed text finds tickets in every repository and commands, and a row is only run when it is shown as selected. The lane picker, the refusal dialog and the key list have the new look; E and B open Epics and the Board. Every move (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a short message or a dialog. Filing and archiving offer Restore, and Restore says which tickets came back and which did not. New since the last review: when a write started in the ticket panel is refused and the panel is closed or shows another ticket, a message with the ticket and the reason stays until it is closed. That closes the last review's blocker. The recent tickets also appear when Ctrl K was opened before the board had loaded. A held Enter does nothing in a dialog."
 round: 11
 back-from: critique
 back-by: lane
