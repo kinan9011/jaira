@@ -141,7 +141,7 @@ func TestSweepsLeaveTicketsThatStillOweSomething(t *testing.T) {
 		out, kept, err := s.FileLane("done", "as-20261214", func(tk *Ticket) error {
 			prepared[tk.ID] = true
 			return nil
-		})
+		}, nil)
 		if err != nil {
 			t.Fatalf("FileLane error = %v, want none: a ticket kept on purpose is no failure", err)
 		}
@@ -167,7 +167,7 @@ func TestSweepsLeaveTicketsThatStillOweSomething(t *testing.T) {
 				withAfterDone(t, s, tk.ID, StateTodo, false)
 			}
 			return nil
-		})
+		}, nil)
 		if err != nil {
 			t.Fatalf("FileLane error = %v, want none: the late step is a keep, not a failure", err)
 		}

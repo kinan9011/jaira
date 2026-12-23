@@ -1,0 +1,1 @@
+- The web board's API now lists every filed, archived and rejected ticket at `GET /api/repos/{repo}/logbook`, and `POST /api/repos/{repo}/logbook` with `{"board": "<board>", "ids": [...]}` (send it as application/json) files those tickets of that board's last lane and answers which ones it kept.

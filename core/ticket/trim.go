@@ -164,14 +164,15 @@ func MergeCommits(derived, recorded []string) []string {
 // 'jaira logbook --all', the cut somebody makes by hand. Both take what
 // filesInLane hands them, so ref-only tickets stay where they are. prepare runs
 // on each ticket before its file moves (the callers stamp commits there); nil
-// skips it. A ticket that cannot be filed — unreadable, a stamp failure, a
+// skips it. only narrows the set to the tickets it takes, asked again under
+// each ticket's lock; nil takes the whole lane. A ticket that cannot be filed — unreadable, a stamp failure, a
 // name collision in the folder — is skipped and named rather than allowed to
 // jam the doorway: a sweep aborts on nothing, because the same failure would
 // repeat on every later landing and the lane would block for good. What moved
 // and what was skipped are both always reported. A ticket still owing an
 // after-done step is kept, not skipped: it comes back in kept, beside the
 // error rather than in it, as TrimLane does.
-func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out []Trimmed, kept []string, err error) {
+func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error, only func(*Ticket) bool) (out []Trimmed, kept []string, err error) {
 	all, err := s.List()
 	var problems []string
 	if err != nil {
@@ -184,6 +185,16 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out 
 		problems = append(problems, perr.Problems...)
 	}
 	ts := filesInLane(all, lane)
+	check := stillIn(lane)
+	if only != nil {
+		ts = slices.DeleteFunc(ts, func(t *Ticket) bool { return !only(t) })
+		check = func(t *Ticket) error {
+			if !only(t) {
+				return errLeftLane
+			}
+			return stillIn(lane)(t)
+		}
+	}
 	sort.Slice(ts, func(i, j int) bool {
 		if ts[i].UpdatedAt.Equal(ts[j].UpdatedAt) {
 			return ts[i].ID < ts[j].ID
@@ -203,7 +214,7 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out 
 				continue
 			}
 		}
-		dst, err := s.Logbook(t.ID, folder, stillIn(lane))
+		dst, err := s.Logbook(t.ID, folder, check)
 		if errors.Is(err, errLeftLane) {
 			continue
 		}
