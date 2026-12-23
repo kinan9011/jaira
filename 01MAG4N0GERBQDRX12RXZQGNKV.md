@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T23:56:27Z
+updated-at: 2026-12-23T23:56:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3525027
 claimed-at: 2026-12-23T23:46:51Z
