@@ -189,7 +189,9 @@ what was read).
   repeating Enter does nothing here or in any other dialog's button or field;
   arrows may repeat. Which recent rows are listed, and their order, is fixed
   when the search opens; what a row of the shown board says follows the board,
-  and a ticket that left it drops out of "Recently touched".
+  and a ticket that left it drops out of "Recently touched". If it was the chosen
+  or focused row, nothing is selected until the person presses an arrow or types,
+  and the focus is in the search field.
 - **Header**: repo name, open-ticket count, badges (board warnings, tickets to
   file, a newer release), the agents button, the filter field (same syntax as
   the TUI `/`: `key:value`, comma for or, quotes), "Filters", "Needs me" with
