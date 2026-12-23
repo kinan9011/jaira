@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:18Z
+updated-at: 2026-12-23T01:12:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -63,7 +63,8 @@ claimed-at: 2026-12-23T00:43:18Z
   proof: local classes renamed (note, picked-value, pill, closed-mark, stripe); core/web/ui/src/app/styles.css alias block keeps --muted text, --ease duration+curve, --track fill
 - [x] Edge, needs-me count: it counts the shown board with the same rule as the h key, does not change with the text filter, and is absent at 0, while loading and for a broken repo; unit-tested
   proof: core/web/ui/src/entities/board/model/columns.ts needsMe; columns.test.ts 'needs-me counts what the h key would show'
-- [ ] Edge, sidebar content: a very long repo, board or version text is cut and does not widen the sidebar; many repos scroll while search and footer stay; in the rail the boards, the broken-repo dot and every button name are still there
+- [x] Edge, sidebar content: a very long repo, board or version text is cut and does not widen the sidebar; many repos scroll while search and footer stay; in the rail the boards, the broken-repo dot and every button name are still there
+  proof: Sidebar.svelte .nav .label and .version ellipsis, .scroll overflow; e2e 'long names do not widen the sidebar' (wide 240px, rail 56px)
 - [ ] Edge, width: at 759px the phone drawer and its menu button show, at 760px neither does; a closed drawer cannot be reached with Tab; picking a repo, board, view or search closes it (e2e)
 - [ ] Edge, Windows checkout: *.woff2 is marked binary in .gitattributes, so line-ending conversion cannot damage the font
 
