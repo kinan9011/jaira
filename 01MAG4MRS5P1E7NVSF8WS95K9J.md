@@ -25,14 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T13:55:08.001Z
+updated-at: 2026-12-23T14:04:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-57685
 claimed-at: 2026-12-23T13:38:57Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 7 merges feat/web-board (XE0N4S cards, lanes, flow map): one rule for an agent at work for cards and agents menu, and the empty and no-match screens stay on screen under the new phone lane snap (merge 2cf5c777)."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. The other redesign tickets have to live on one board with this one."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Merged head: npm test 374/374, go test ./... exit 0, targeted Chromium e2e 52/52, dist rebuilt. Unusual input: a session with an unreadable time is now no agent in both places. Concurrency, error paths, permissions: the merge resolution adds no new write or trust path. Full e2e on both browsers is owed by testing."
-review-summary: "none"
+review-summary: "Full review of a745dd26 against feat/web-board 8af13605. The three picker dialogs are now one Filters menu that filters on every tick; it edits only the value you tick and leaves the rest of the typed filter alone. A row of chips shows each condition and removes just that one. The strip of agents above the board became a header button with a list; sessions without a recent sign of life are dimmed and not counted, by the same rule the cards use. Picked cards get a bar with Move and Clear. Loading, empty, no match, unreadable board and a repository without a board each have their own screen with one button, and a notice on every view says when live updates are offline or a read failed. Retry now closes the old event stream, opens one new one and reads again; it never claims to push. On the server, a missing board folder is now always reported with the same words. Run by the reviewer: npm test 374/374, rebuilt dist equal to the commit, Go tests of core/filter and the web, filter and board tests of internal/cli green, full e2e in Chromium 184/184, 400000 random filters through chips and ticks with 0 wrong, and an own browser pass over the menus, offline, no match and broken states. Not run by the reviewer: Firefox, the full Go suite."
 round: 8
 back-from: testing
 back-by: lane
