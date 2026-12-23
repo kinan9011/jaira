@@ -16,7 +16,6 @@ export const PAD_Y = 8;
 export const NEXT = { w: 84, h: 36 }; // the successor [+], "Next"
 export const SIBLING = { w: 36, h: 28 }; // the sibling [+], icon only
 export const FAR = { w: 148, h: 36 }; // "New swimlane"
-export const FILL_CELLS = 14; // the terminal's bubble is 14 cells wide inside its border
 
 export interface Box {
   x: number;
@@ -172,26 +171,3 @@ export function arrowPath(p: Pictured, a: Arrow): string {
   const between = to.y < from.y ? from.y - 22 : from.y + BH + 22;
   return `M${sx} ${sy}H${from.x + BW + 16}V${between}H${to.x - 16}V${ty}H${tx}`;
 }
-
-// How many of a bubble's inner cells are filled for done of total, the
-// terminal's rule (filledCells in internal/tui/layerdraw.go): halfway work
-// never looks untouched or finished — one ticket done of forty is one cell, and
-// one open ticket of forty leaves one cell empty.
-export function filledCells(done: number, total: number): number {
-  if (total <= 0) return 0;
-  let n = Math.round((FILL_CELLS * done) / total);
-  if (done > 0 && done < total) n = Math.min(Math.max(n, 1), FILL_CELLS - 1);
-  return n;
-}
-
-// The width of the fill inside a bubble of this inner width.
-export const fillWidth = (done: number, total: number, inner: number) =>
-  (filledCells(done, total) / FILL_CELLS) * inner;
-
-// Where a bubble's name is cut: a long one keeps its start and says so; the
-// full name is on the bubble's label and in its detail.
-export const NAME_MAX = 18;
-export const shortName = (label: string) => {
-  const chars = [...label];
-  return chars.length > NAME_MAX ? chars.slice(0, NAME_MAX - 1).join('') + '…' : label;
-};

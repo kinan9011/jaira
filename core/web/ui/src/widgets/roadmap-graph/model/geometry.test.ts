@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import type { Grid } from '@/entities/milestone';
 import {
-  BH, BW, CELL_X, CELL_Y, LANE_GAP, PAD_X, PAD_Y, arrowPath, filledCells, fillWidth, picture, settle, shortName,
+  BH, BW, CELL_X, CELL_Y, LANE_GAP, PAD_X, PAD_Y, arrowPath, picture, settle,
   step, targetKey, targets, type Box, type Dir, type Target,
 } from './geometry.ts';
 
@@ -136,17 +136,6 @@ test('a join that skips a milestone on its line runs below the boxes', () => {
   assert.ok(under.length > 0 && under.every(([, y]) => y > p.boxes.b.y + BH && y < p.height));
 });
 
-test('the fill follows the terminal rule', () => {
-  assert.equal(filledCells(0, 0), 0);
-  assert.equal(filledCells(0, 5), 0);
-  assert.equal(filledCells(5, 5), 14);
-  assert.equal(filledCells(1, 40), 1, 'one of forty is never empty');
-  assert.equal(filledCells(39, 40), 13, 'all but one is never full');
-  assert.equal(filledCells(1, 2), 7);
-  assert.equal(fillWidth(5, 5, 140), 140);
-  assert.equal(fillWidth(0, 0, 140), 0);
-});
-
 const bubble = (id: string): Target => ({ kind: 'bubble', id });
 const press = (g: Grid, from: Target, dir: Dir) => step(targets(g, picture(g), from), from, dir);
 
@@ -177,11 +166,6 @@ test('the arrow keys reach every box and every [+]', () => {
   assert.deepEqual([...seen.keys()].sort(), [
     'below:b', 'below:c', 'below:d', 'bubble:a', 'bubble:b', 'bubble:c', 'bubble:d', 'far:', 'right:b', 'right:c',
   ]);
-});
-
-test('a long name is cut and says so, a short one is whole', () => {
-  assert.equal(shortName('q4'), 'q4');
-  assert.equal(shortName('x'.repeat(40)), 'x'.repeat(17) + '…');
 });
 
 // One cursor: the page focuses the element named by targetKey(sel) after every

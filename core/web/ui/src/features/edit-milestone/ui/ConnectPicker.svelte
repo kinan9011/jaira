@@ -17,20 +17,18 @@
 {:else}
   <ul>
     {#each choices as c (c.id)}
-      <li><button onclick={() => onpick(c.id)}>{c.label}</button></li>
+      <li><button class="btn choice" onclick={() => onpick(c.id)}>{c.label}</button></li>
     {/each}
   </ul>
 {/if}
 {#if error}<p class="error" role="alert">{error}</p>{/if}
-<div class="actions"><button onclick={oncancel}>Cancel</button></div>
+<div class="actions"><button class="btn" onclick={oncancel}>Cancel</button></div>
 
 <style>
-  h2 { margin: 0 0 0.4rem; }
-  .hint { margin: 0 0 0.6rem; color: var(--muted); font-size: 0.85rem; }
-  ul { list-style: none; margin: 0 0 0.8rem; padding: 0; display: grid; gap: 0.3rem; max-height: 50vh; overflow: auto; }
-  li button { width: 100%; text-align: left; }
-  .error { color: var(--error); overflow-wrap: anywhere; }
+  h2 { margin: 0 0 6px; }
+  .hint { margin: 0 0 10px; color: var(--text2); font-size: 12px; }
+  ul { list-style: none; margin: 0 0 12px; padding: 2px; display: grid; gap: 4px; max-height: 50vh; overflow: auto; }
+  .choice { width: 100%; height: auto; min-height: 32px; justify-content: flex-start; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .error { color: var(--err-t); overflow-wrap: anywhere; }
   .actions { display: flex; justify-content: flex-end; }
-  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 0.3rem 0.9rem; cursor: pointer; }
-  li button:hover { border-color: var(--accent); }
 </style>

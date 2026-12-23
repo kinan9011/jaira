@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:56:07Z
+updated-at: 2026-12-23T03:00:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -35,21 +35,31 @@ claimed-at: 2026-12-23T00:43:28Z
 
 ## Definition of Done
 
-- [ ] Boxes show colour dot, name, n/m, goal and progress meter
+- [x] Boxes show colour dot, name, n/m, goal and progress meter
+  proof: core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte; e2e 'every roadmap box holds its size and names its milestone'
 - [x] Branches, joins and every [+] still work; arrow keys follow the picture (geometry tests)
   proof: core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts: 'arrow keys follow the picture', 'the arrow keys reach every box and every [+]', 'every leaf offers Next'; e2e 144/144
-- [ ] The side sheet matches the design and keeps Edit
-- [ ] Milestones not placed on the roadmap are shown as boxes too
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] The side sheet matches the design and keeps Edit
+  proof: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte aside.detail with Edit; e2e saveEdit tests; screenshots light/dark 1440 and 390
+- [x] Milestones not placed on the roadmap are shown as boxes too
+  proof: RoadmapPage.svelte .unplaced uses MilestoneBox; e2e 'the roadmap lists the milestones not placed on it, and opens one'
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 321/321, e2e 156/156 Chromium and Firefox, go test ./... exit 0; dist rebuilt; core/release/notes/AE8R5G.md
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md, 'Roadmap view'
 - [ ] seen by a person: a roadmap with a branch and a join, and phone width
-- [ ] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
-- [ ] Every box holds its size and stays readable for any milestone: no goal, a very long goal, a long unbroken name, markup in a name, two milestones with one name (⚠ and the ID), 0 tickets, an unknown colour; the full name is in the side sheet and in the box's accessible name (e2e)
-- [ ] The meter never lies at the ends: 0 done is empty, all done is full, 1 of 400 is not empty and 399 of 400 is not full (unit test)
+- [x] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
+  proof: e2e 'the roadmap draws a branch and a join left to right, with every [+], and the arrows follow'
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: e2e 156/156 with no check dropped; Edit, Next colour, Remove, keys line and unplaced list kept in RoadmapPage.svelte
+- [x] Every box holds its size and stays readable for any milestone: no goal, a very long goal, a long unbroken name, markup in a name, two milestones with one name (⚠ and the ID), 0 tickets, an unknown colour; the full name is in the side sheet and in the box's accessible name (e2e)
+  proof: e2e 'every roadmap box holds its size and names its milestone, whatever its text'
+- [x] The meter never lies at the ends: 0 done is empty, all done is full, 1 of 400 is not empty and 399 of 400 is not full (unit test)
+  proof: core/web/ui/src/entities/milestone/model/ratio.test.ts 'the meter never lies at the ends'
 - [x] Every arrow the server sends can be seen: a join that skips a milestone on the same line runs below the boxes, not behind them (geometry test)
   proof: geometry.test.ts: 'no arrow between any two milestones goes behind a box or out of the picture', 'a join that skips a milestone on its line runs below the boxes'
-- [ ] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
+- [x] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
+  proof: e2e 'the roadmap keeps selection, focus and the side sheet over a live reload'; geometry.test.ts 'an empty roadmap has the far [+] and nothing else'
 
 ## Options
 
@@ -62,15 +72,15 @@ claimed-at: 2026-12-23T00:43:28Z
 
 - [x] Set up: npm ci in core/web/ui, run npm test as the baseline, confirm git status stays clean
 - [x] Failing tests in widgets/roadmap-graph/model/geometry.test.ts: x comes from row, y from col and lane; far [+] under the last lane; Next right of every leaf; sibling [+] under the selected box only; parent arrow right-to-left elbow; extra arrow; skipping join runs below; arrow keys (right=successor, down=sibling or next swimlane, left from a top stays, right from a leaf reaches its Next)
-- [~] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
-- [ ] entities/milestone: model/ratio.ts with its failing test first, ui/MilestoneMeter.svelte, ui/MilestoneBox.svelte (dot, name, n/m, two-line goal, meter); export them from index.ts
-- [ ] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
-- [ ] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
-- [ ] features/edit-milestone/ui: the four dialogs use the shared .btn and .field classes instead of their own button and input styles
-- [ ] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
-- [ ] Look at it in Chromium, light and dark, 1440 and 390px, with a branch, a join, a skipping join, two swimlanes and an unplaced milestone; compare with board.css 203-227; the page itself never scrolls sideways
-- [ ] Spec 2026-12-19-web-board-design.md: replace the Roadmap view line (188) with the new behaviour; write core/release/notes/AE8R5G.md (left to right, arrow keys turned with it, goal and progress on the box)
-- [ ] npm test, npm run build, build the binary from the new dist, npm run e2e in Chromium and Firefox, go test ./...; commit code, dist, note, spec and ticket file together and push feat/ae8r5g
+- [x] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
+- [x] entities/milestone: model/ratio.ts with its failing test first, ui/MilestoneMeter.svelte, ui/MilestoneBox.svelte (dot, name, n/m, two-line goal, meter); export them from index.ts
+- [x] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
+- [x] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
+- [x] features/edit-milestone/ui: the four dialogs use the shared .btn and .field classes instead of their own button and input styles
+- [x] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
+- [x] Look at it in Chromium, light and dark, 1440 and 390px, with a branch, a join, a skipping join, two swimlanes and an unplaced milestone; compare with board.css 203-227; the page itself never scrolls sideways
+- [x] Spec 2026-12-19-web-board-design.md: replace the Roadmap view line (188) with the new behaviour; write core/release/notes/AE8R5G.md (left to right, arrow keys turned with it, goal and progress on the box)
+- [x] npm test, npm run build, build the binary from the new dist, npm run e2e in Chromium and Firefox, go test ./...; commit code, dist, note, spec and ticket file together and push feat/ae8r5g
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
@@ -97,3 +107,5 @@ E2E: a milestone taken off the roadmap is now a box too, with the same accessibl
 4. The sheet's heading wraps instead of being cut: it is the one place that shows a long name in full.
 Edges checked: CRLF, Windows paths and file permissions do not apply, the server and the files are untouched. Two writers: the page only re-reads, as today. Blocker rule stays the default.
 - **2026-12-23 00:52 · Kinan** — Phase 1 done in code. Extra arrows: the pre-process curve (+100px control points) still ran behind the skipped box, so dropped: every extra arrow not going to the next column is routed through the box-free gaps (arrowPath; test tries all pairs). PAD_X is 24, not 8, so an arrow entering a first box has room. Lane lines stay between swimlanes only, as before. For phase 2: plan step 3 still owes dropping fillWidth/filledCells/shortName (the SVG box uses them until MilestoneBox); step 5 (HTML boxes) still open; e2e already uses ArrowRight for the successor; dist not rebuilt yet, release note written (extend it).
+- **2026-12-23 02:42 · Kinan** — from the review of 44VTZY: shortName in widgets/roadmap-graph geometry.ts cuts a long name by code point, so a flag or joined emoji can be split. Plan step 3 drops shortName; if it stays, cut by grapheme.
+- **2026-12-23 03:00 · Kinan** — Phase 2: boxes are HTML <button>s over an aria-hidden SVG (two-line goal cannot be done in SVG text). Rows of the unplaced list share accessible names with boxes, so e2e scopes to [data-graph] or the region. Sheet keeps the wording 'n of m tickets done'. Seen by a person still open: a roadmap with a branch and a join, and phone width (phone scrolls the picture sideways, sheet under it).
