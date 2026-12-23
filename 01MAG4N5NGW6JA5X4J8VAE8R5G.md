@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:54:10Z
+updated-at: 2026-12-23T03:57:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-2744477
 claimed-at: 2026-12-23T03:40:19Z
@@ -38,6 +38,7 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the second copy of the 'create a milestone' request in e2e branched() (roadmaps() now offers add with predecessors); the style prop of MilestoneBox that only forwarded; once-used values twin and text; the bubble target written out four times in RoadmapGraph; the unreachable total <= 0 check in ratio (0 done already answers 0); a test line that wrote the same point twice; the export of NEXT, SIBLING and FAR, used only inside geometry.ts. Left: EpicProgress beside MilestoneMeter - it draws done and signoff with the label in the bar, and the epics page belongs to 6F39PB, which should use MilestoneMeter if it drops the signoff part; the unused import of same in RoadmapPage.svelte and its export in roadmap-graph/index.ts, there before this ticket; the same h2, hint and error styles in the four milestone dialogs, there before; dot and --c in both box and sheet (critique let it stand). Cost: nothing worth changing."
+hunt-verdict: "pass: bughunt done at 3d65362b, 2 change (no blocker: side sheet below the fold on phone, horizontal scrollbar at the bottom of a tall wide roadmap), 1 pre-existing (picked box can hide behind the sheet), notes left for the person"
 ---
 
 # Web board redesign: roadmap drawn left to right with goals
