@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T10:50:30Z
+updated-at: 2026-12-23T10:51:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1693588
 claimed-at: 2026-12-23T10:50:30Z
@@ -159,3 +159,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 10:49 · Kinan** — report: header, Filters menu, chips, agents menu, picked bar, page states built; 44VTZY, AE8R5G, JSB4P0, 6F39PB taken in | in-progress, waiting for the teamlead; context unknown | open: the one Firefox test above, review lane not run yet, DoD 9 for a person, bare '0' on the agents button at 390px with no agent
 - **2026-12-23 10:50 · Kinan** — decision (teamlead 2026-12-23): one more round. Only the e2e test in core/web/ui/e2e/move.e2e.ts (roadmap box size, expects exactly 208 x 110) changes: it rounds the measured width and height, because Firefox reports 110.00003 for a 110px box. No page code changes. One of the three send-backs was the merge of 6F39PB and not a defect, so the lane gets its rounds back.
 - **2026-12-23 10:50 · Kinan** — dispatcher, for every lane from here to signoff (teamlead's orders): (a) scripts and output in the shared scratchpad go only into its subfolder s95k9j; a hunter you start too. (b) This round changes one e2e test, no page code. (c) testing: full e2e in Chromium and Firefox on the final head. (d) If feat/web-board is merged in again: Popover.svelte keeps both the align prop and the onclose-on-unmount effect. (e) review: write into review-gaps as an edge, for Kinan at signoff: at 390px with no agent working the agents button shows only '0'.
+- **2026-12-23 10:51 · Kinan** — in-progress round 6: only core/web/ui/e2e/move.e2e.ts (roadmap box size now rounded). Ran just that test: Chromium 1/1, Firefox 1/1; full suites in both browsers are owed by testing. Sibling exact compares left: line 769 (width, passes in both) and line 3602 (positions, not sizes).
