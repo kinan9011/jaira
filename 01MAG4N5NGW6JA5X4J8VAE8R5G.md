@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:51:47Z
+updated-at: 2026-12-23T05:51:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
@@ -44,14 +44,13 @@ review-gaps: |-
   note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte openSheet - on the desktop the opened sheet narrows the picture, so a clicked box near the right edge can end up out of view; the same before this ticket.
 hunt-verdict: "pass: bughunt done at 64fe273c, 1 change (edge, not a blocker: keyboard selection can leave a box partly cut off; noted), 0 pre-existing"
 test-verdict: "pass: at 64fe273c npm test 321/321, rebuilt dist identical, go vet and go test -race -count=1 ./... RC 0, e2e 158/158 Chromium and Firefox; DoD 1-6 and 8-13 checked in tree; scratch board: branch, join and skipping join drawn, goal/meter/sheet correct at 1440 and 390 light and dark; read-only milestones folder gives 500 shown on page with files unchanged; 5 rounds of 3 parallel writes all landed; DoD 7 (seen by a person) left for the person"
-review-verdict: "accept: every definition-of-done item an agent can check is met, no blocker; two small layout edges go back once as fix-now"
-review-round: 2
+review-verdict: "accept: no blocker; every definition-of-done item an agent can check is met at 64fe273c. Run here: npm test 321/321, fresh build equals the committed dist, go test ./... exit 0, the 20 roadmap and milestone e2e tests in Chromium and in Firefox. The full e2e suite was not rerun here; testing ran it on this same commit"
+review-round: 3
 review-verdict-gaps: |-
-  note: edge: fix-now: RoadmapPage.svelte, the max-width 759px block - on a phone the side sheet opens below the picture and all unplaced boxes, out of view, so a tap seems to do nothing (390x844, 5 unplaced: sheet at y=1508, 0px visible; before this ticket 226px were). Fix: scroll the sheet into view when a milestone is opened at that width, with an e2e check that it is visible.
-  note: edge: fix-now: RoadmapGraph.svelte .frame lost max-height: 100% - on a roadmap both wide and tall the sideways scrollbar sits at the bottom of the whole picture, out of view (1100x700: frame ends at y=2118). Fix: on the desktop let .graph be the one scroller in both directions, keep the own frame at phone width.
-  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join (pre-process note).
-  note: limit: two extra joins that use the same gap share a stretch of line (shortcut comment in geometry.ts arrowPath).
-  note: elsewhere: RoadmapPage.svelte onopen - opening the side sheet narrows the picture, and a clicked box near the right edge can end up out of view; the same before this ticket.
+  note: edge: core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte focusTarget - on a narrow window the arrow keys can select a box that stays cut off at the edge (measured at 390px, chain of 6: 23 of 208px visible for the 4th and 6th). Fix: after focus() call scrollIntoView({block: "nearest", inline: "nearest"}), with an e2e check at 390px.
+  note: limit: core/web/ui/src/widgets/roadmap-graph/model/geometry.ts arrowPath - dashed joins that use the same gap lie on one line, as its shortcut comment says. It takes few joins: with 7 placed milestones and 3 extra joins, all three shared a stretch and could not be told apart there; the side sheet's After line names the predecessors.
+  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join.
+  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte openSheet - on the desktop the opened sheet narrows the picture, so a clicked box near the right edge can end up out of view; the same before this ticket.
 review-check: |-
   1. cd /home/rukawa/orca/workspaces/jaira/ae8r5g && go build -o ~/ai-tmp/jaira-ae8r5g ./cmd/jaira (without Go on the host use the docker line in .ai/web-board-redesign/common.md)
   2. Make a throwaway board: mkdir ~/ai-tmp/road && cd ~/ai-tmp/road && export HOME=$PWD/home JAIRA_HOME=$PWD/home/.jaira && mkdir -p home && git init && git config user.name me && git config user.email me@example.invalid && git commit --allow-empty -m init && ../jaira-ae8r5g init
