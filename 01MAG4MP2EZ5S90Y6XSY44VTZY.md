@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:06Z
+updated-at: 2026-12-23T01:12:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -50,7 +50,8 @@ claimed-at: 2026-12-23T00:43:18Z
   proof: e2e 'Install app shows when the browser offers it, and asks', 'a broken repository keeps its dot in the rail...'
 - [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: npm test 319/319, npm run e2e 151/151 (Chromium), go test ./... exit 0; dist rebuilt; core/release/notes/44VTZY.md
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Sidebar bullet and section 'Look'
 - [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
 - [ ] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
 - [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
