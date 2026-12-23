@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T22:01:26Z
+updated-at: 2026-12-23T22:01:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-11626
 claimed-at: 2026-12-23T21:24:25Z
@@ -32,6 +32,7 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 2
+question: "Teamlead: the hub.go fix from ZQGNKV shows the error screen on short breaks, and it takes a typed epic edit with it (14 of 14 against 2 of 14 before). Which way on?"
 ---
 
 # Web board stays on Loading when one ticket lies in two logbook folders
