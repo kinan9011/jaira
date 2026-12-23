@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:18:42.001Z
+updated-at: 2026-12-23T00:18:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
@@ -31,10 +31,7 @@ round: 5
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/features/create-epic/ui/CreateEpicForm.svelte:21-23 - a create still under way clears and closes the form even when it was reopened meanwhile: Create, Cancel, "+ New epic", type a second epic, and the late answer deletes that text. Fix: disable Cancel while busy (line 50, disabled={busy}, as Create has it), extend the held-answer e2e case, rebuild dist
-  note: elsewhere: core/web/ui/src/pages/epics/ui/EpicsPage.svelte:68 - an active filter on the Epics page hides an epic without tickets, so one just created does not show up until the filter is cleared; there before this change
-  note: elsewhere: internal/cli/people.go:159 - without a remote it still says 'jaira share' sets one up, which it does not; there before this change
+review-gaps: "none: fix is one disabled attribute copied from the Create button, its e2e assertion and a release note line"
 test-verdict: "pass: go test -race ./... rc=0 at 79af4c4a, then internal/cli rc=0 after the fixes; npm test 318; e2e 143/144, the one Settings test flaky (3/3 alone, epic test passes); scratch board: create without follows 400 and no file, no-remote message, two parallel epic creates 200+409. DoD 6 left for a person"
 hunt-verdict: "pass: bughunt done at eafaa3a8, 1 change non-blocker and pre-existing notes for the person"
 review-verdict: "accept: definition-of-done items 1 to 5 hold, no blocker. At eafaa3a8 go test ./core/... ./internal/... passes, npm test 318/318, e2e 144/144, a fresh vite build equals the committed dist. One small fix-now edge goes back first; item 6 is the person's"
