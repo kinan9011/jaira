@@ -25,8 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:43:01Z
+updated-at: 2026-12-23T00:43:28Z
 updated-by: Kinan
+claimed-by: DZQ75T-3316139
+claimed-at: 2026-12-23T00:43:28Z
 ---
 
 # Web board redesign: roadmap drawn left to right with goals
