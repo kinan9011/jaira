@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T11:19:14Z
+updated-at: 2026-12-23T11:19:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
@@ -169,3 +169,4 @@ No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 05:36 · Kinan** — testing: note: edge: selection moved by keys onto a box partly in the frame stays cut off (bughunt 05:08; RoadmapGraph.svelte focusTarget); not a blocker - box stays selected, Enter acts on it; fix: after focus() call scrollIntoView({block:'nearest',inline:'nearest'}), e2e at 390px over a chain of 6
 - **2026-12-23 05:51 · Kinan** — review: done at 64fe273c
 - **2026-12-23 05:52 · Kinan** — report: web roadmap drawn left to right with goal and progress on each box, side sheet, unplaced milestones and dialogs in the new look; branches, joins, every [+] and Edit kept; server unchanged. Head 64fe273c, pushed, all suites green (npm 321/321, e2e 158/158 Chromium and Firefox, go test -race ok) | signoff, context 274k of 1000k (cockpit's figure for the session this dispatcher ran in), cache warm 60 min after the last answer | open: a person looks at a roadmap with a branch and a join and at phone width (steps in review-check). Edges left as notes: at phone width the arrow keys can select a box that stays cut off (23 of 208px, fix: scrollIntoView after focus in RoadmapGraph.svelte); dashed joins in the same gap share one line; on the desktop the side sheet can cover the clicked box near the right edge (before this ticket too).
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force
