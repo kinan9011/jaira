@@ -26,10 +26,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:09Z
-updated-at: 2026-12-23T07:33:02.001Z
+updated-at: 2026-12-23T07:33:26Z
 updated-by: Kinan
-claimed-by: DZQ75T-3542945
-claimed-at: 2026-12-23T06:39:21Z
+claimed-by: DZQ75T-581080
+claimed-at: 2026-12-23T07:33:26Z
 outcome-what: "Epics page redone: two columns, one sheet per epic with meter and one line per ticket, x instead of Remove, one Filters menu with removable chips. Create epic is a dialog over any page (header button, n): name and goal, short name derived and shown; a created epic stays visible under a filter until the filter changes. Round 2: the dialog keeps the focus while writing and after a refusal, the Filters menu opens under its button, removing a chip or filter keeps the focus, a typed short name is repaired and shown like a derived one, help says filed tickets cannot be dragged."
 outcome-why: "Tickets took several lines, the create form was inline and asked for a terminal short name, and an active filter hid an epic just created."
 outcome-resolves: "Every definition-of-done item except 9 (seen by a person) is met and named in its proof. Look at: light, dark, phone width, one drag between epics. Choices to know: n on the Roadmap with a [+] selected still starts a milestone; on a phone the assignee and the archive mark of rejected/unfinished rows are only in the row tooltip and screen-reader text; S95K9J is not in the umbrella yet, so Popover.svelte and Icon.svelte come from its branch, Popover now with an extra align prop (keep that version at the merge). Self-check: concurrency (dialog sends once, repo fixed at opening, loads ordered), error paths (no remote, taken, network, refused drag), unusual input (short-name table, 300-char title, 40 tickets), permissions (no new server endpoint; name validated server-side, text rendered as text)."
