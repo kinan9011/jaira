@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T08:12:25Z
+updated-at: 2026-12-23T08:12:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-343424
 claimed-at: 2026-12-23T07:28:34Z
@@ -59,7 +59,8 @@ claimed-at: 2026-12-23T07:28:34Z
   proof: core/web/ui/e2e/move.e2e.ts 'a card says pull... and leaves the panel its other facts'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: existing e2e tests unchanged and passing; ring, filter highlight, File away, logbook cards kept in BoardCard.svelte/Board.svelte
-- [ ] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
+- [x] File away stays reachable on the last lane when a filter or Needs me hides all its cards, and an empty lane drawn thin still offers it if it holds finished tickets (from the review of JSB4P0)
+  proof: core/web/ui/e2e/move.e2e.ts 'File away stays on the thin last lane when Needs me hides all its cards'
 - [ ] Every ticket state reads right on card and flow map, by one shared rule: waiting for a person (person's lane or open question) before anything else, then finished, then an agent at work, then stopped; a session that still names a ticket after it reached signoff or done never hides that (unit test over the combinations)
 - [ ] Odd content does not break a card or the map: no title, goal, assignee, tags, milestone or checklist; a 300-character word; a name that starts with an emoji; 0, 12 and 60 checklist items, superseded ones counted as settled; markup shown as text; 0 and 200 tickets in a lane; 14 lanes with the ticket panel open, +n never cut off
 - [ ] A drop lands wherever the pointer is in a lane's column, also low on a short or empty lane while the board is scrolled down, and on the flow map; an unknown lane takes none on either (e2e)
