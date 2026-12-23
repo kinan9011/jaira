@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T02:59:53Z
+updated-at: 2026-12-23T02:59:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-23T00:43:28Z
 
 ## Definition of Done
 
-- [ ] Boxes show colour dot, name, n/m, goal and progress meter
+- [x] Boxes show colour dot, name, n/m, goal and progress meter
+  proof: core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte; e2e 'every roadmap box holds its size and names its milestone'
 - [x] Branches, joins and every [+] still work; arrow keys follow the picture (geometry tests)
   proof: core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts: 'arrow keys follow the picture', 'the arrow keys reach every box and every [+]', 'every leaf offers Next'; e2e 144/144
 - [ ] The side sheet matches the design and keeps Edit
