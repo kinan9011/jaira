@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:02:27.001Z
+updated-at: 2026-12-23T04:19:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3054497
 claimed-at: 2026-12-23T03:55:18Z
@@ -37,6 +37,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: the second full read of every filed ticket on each logbook load (LoadHeader already decodes the rejection); the separate entry builder for a ticket rejected on its ref (logbookEntry takes the place now); a second copy of the yyyy-mm-dd day code (shared/lib/time.ts localDay, used by filter.ts and the logbook); a slice(-6) in place of handleOf; in the File away dialog a once-used text helper, an h2 rule equal to the global one, and the key and close guard for a second question that a modal dialog cannot get. Left: the sort in byDay, though the server already sorts, because it is pinned by a unit test; the logbook page's own .sheet/.set styles (critique let them stand); rejection() in web_source.go still reads the file twice for the epic list and the panel, which was there before; dayLabel beside filedDay in card.ts, which differ (relative day and year against a short badge)."
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
