@@ -1,7 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
-  import { firstBlocker, sessionLines, type FullTicket } from '@/entities/ticket';
-  import type { BoardData, BoardSession } from '@/entities/board';
+  import { firstBlocker, workOf, type FullTicket } from '@/entities/ticket';
+  import { ticketState, type BoardData, type BoardSession, type BoardTicket } from '@/entities/board';
   import {
     Ask, Decide, FollowUp, SavedText, TABS, Unqueued, Unsaved, accept, draftsOf, firstTab, itemsOf, noticeOf,
     readOnly, refusalOf, shownInRow, signsOff, asks, tabOf, takes, type Draft, type Tab,
@@ -90,14 +90,17 @@
 
   // The ticket's lane parks work: its reason for waiting is current. Looked up
   // in its own board's lanes, which the board on screen may not have.
-  const parking = $derived(p?.lanes.find((l) => l.id === ticket?.status)?.kind === 'parking');
+  const lane = $derived(p?.lanes.find((l) => l.id === ticket?.status));
+  const parking = $derived(lane?.kind === 'parking');
   const stop = $derived(parking ? (ticket?.blocked_reason.trim() ?? '') : '');
   let now = $state(Date.now());
   $effect(() => {
     const t = setInterval(() => (now = Date.now()), 30_000);
     return () => clearInterval(t);
   });
-  const working = $derived(sessionLines(sessions.filter((s) => !!ticket && s.ticket_id === ticket.id), staleAfterMs, now));
+  // The card's line, by the card's rule: who is at work, and only where ticketState says work.
+  const agent = $derived(ticket && lane && ticketState(ticket as unknown as BoardTicket, lane, true) === 'work'
+    ? workOf(sessions, staleAfterMs, now).get(ticket.id) : undefined);
 
   function tabs(e: KeyboardEvent) {
     const at = TABS.indexOf(tab);
@@ -151,12 +154,9 @@
       <!-- Where no box stands: an empty question, or a ticket that takes no move. -->
       {#if p?.waiting && !signsOff(ticket) && !asks(ticket)}<p class="flag">waiting on your {p.waiting}</p>{/if}
       {#if stop}<p class="stop"><span class="badge red">blocked</span> {stop}</p>{/if}
-      {#each working as s (s.id)}
-        <p class="working" class:quiet={s.quiet}>
-          <span class="dot" aria-hidden="true">{s.quiet ? '○' : '●'}</span>
-          {s.model || 'An agent'}{s.focus ? `: ${s.focus}` : ' is working on this'}{s.note ? ` (${s.note})` : ''}
-        </p>
-      {/each}
+      {#if agent}
+        <p class="working"><span class="dot" aria-hidden="true">●</span> {agent.model || 'An agent'}{agent.doing ? `: ${agent.doing}` : ' is working on this'}</p>
+      {/if}
       {#if p && p.missing.length > 0}<p class="flag">Before this can start: {p.missing.join(', ')}</p>{/if}
       <Unsaved list={homeless} />
       <FollowUp {repo} {stillOn} {ticket} {onopen} />
@@ -220,7 +220,6 @@
   .stop { overflow-wrap: anywhere; max-height: 20vh; overflow: auto; }
   .working { color: var(--text2); overflow-wrap: anywhere; }
   .working .dot { color: var(--ok); }
-  .working.quiet { opacity: 0.55; }
   .tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--surface); z-index: 3; }
   .tabs button { position: relative; display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0; border: 0; background: none; color: var(--text2); font-weight: 500; }
   .tabs button[aria-selected='true'] { color: var(--text); }

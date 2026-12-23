@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: testing
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,17 +28,17 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:18:55.001Z
+updated-at: 2026-12-23T14:12:00.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-3450718
-claimed-at: 2026-12-23T12:16:41Z
-outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: the blocked reason is looked up in the ticket's own board, and a lane picked for an answer or Give back stays with the typed text."
-outcome-why: "A person could not decide on a waiting ticket without scrolling; review found that a ticket of another board parked in that board's own lane lost its blocked reason, and that a picked lane fell back to in-progress while the text stayed."
-outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. Both review edges have an e2e test that failed before the fix. Checked: npm test 337, go test core/web and core/release, full e2e 185/185 Chromium and Firefox. Concurrency: a pick the ticket's lanes no longer offer is ignored. Error paths: a refused write keeps text and lane. Unusual input and permissions unchanged. Open: DoD 9, seen by a person."
+claimed-by: DZQ75T-581878
+claimed-at: 2026-12-23T14:05:31Z
+outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: feat/web-board with S95K9J merged in, and the panel names an agent at work by the same rule as the cards."
+outcome-why: "A person could not decide on a waiting ticket without scrolling; S95K9J landed first, and the panel's agent line showed quiet sessions and agents outside work lanes, unlike the cards."
+outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. After the merge: npm test 385, go vet and build, targeted e2e 65/65 Chromium and Firefox. Open: full suites in testing, DoD 9 seen by a person."
 review-summary: "none"
-round: 7
-back-from: signoff
-back-by: person
+round: 8
+back-from: testing
+back-by: lane
 back-count: 1
 review-gaps: |-
   Round 7 (merge round since bf137b65). Removed: a second import of globalKey in core/web/ui/src/shared/lib/keys.test.ts, already imported at the top. Corrected: the panel.lanes row in docs/superpowers/specs/2026-12-19-web-board-design.md, which missed agentic and showed optional keys as always there.
@@ -225,3 +225,12 @@ Suites on the committed head: npm test 344/344. go test ./... exit 0, run before
 Let stand: a text emptied by hand, without Discard, keeps its picked lane (third case of the 09:51 hunt; the round asked only for discard and a changed question, and the lane is visible before the press). Not run here: e2e and the Go suite.
 Wording, for whoever commits next: docs/superpowers/specs/2026-12-19-web-board-design.md, row 'GET tickets/{id}', panel.lanes misses 'agentic?'; since XE0N4S webLane fills it there too.
 - **2026-12-23 12:18 · Kinan** — optimize round 7: two leftovers cleaned (a doubled import in a test, a stale row in the design spec), no behaviour changed, no built source touched; details in review-gaps. Checked: npm test 344/344, go test ./core/web/... ./core/release/... exit 0, a fresh build equals the committed dist. Not run, by the teamlead's order: e2e, the full Go suite. Testing waits for S95K9J in feat/web-board. The claim is still the critique shell's (DZQ75T-3450718) and was not stolen.
+- **2026-12-23 12:19 · Kinan** — dispatcher: stopped before testing at 4fed098d on the teamlead's order; no agent is running. Next step once S95K9J is in feat/web-board: start the testing lane, which merges feat/web-board, rebuilds dist and runs hunt and full suites once on that head, then a fresh review of everything since bf137b65, then signoff. Owed until then: full e2e in Chromium and Firefox and the hunt on anything after bf137b65.
+- **2026-12-23 14:05 · Kinan** — Merge round 2, teamlead's instruction (not a defect, no person gave this back). One in-progress round:
+1. Merge origin/feat/web-board (6f3e067a, S95K9J) into feat/6nacpe. Source conflicts in a trial merge: core/web/ui/e2e/move.e2e.ts, app/App.svelte, pages/board/ui/BoardPage.svelte. Keep both sides' behaviour. Rebuild dist, never merge it by hand.
+2. Read the auto-merged files too: the web board design spec, Popover.svelte (keep both the reopen fix and 'align'), session.ts. Look for doubled top-level names in the e2e files.
+3. One rule each: 'an agent is at work' is atWork() in session.ts, the ticket state is ticketState in columns.ts. The panel uses these and has no rule of its own.
+4. Checks in this round: npm test, go vet and go build, and targeted e2e for the panel, header, filters and dialogs in both browsers. The full suites run once, in the testing lane, on the final head.
+Known: the e2e test 'a popover whose button or data goes away' failed once in Firefox under stress and then passed 88 times. If it fails, keep the output and find the cause.
+This replaces the stop before testing: the ticket goes through to signoff.
+- **2026-12-23 14:11 · Kinan** — Merge round 2, in-progress: origin/feat/web-board 6f3e067a (S95K9J) merged. App/BoardPage: S95K9J's page states, with MoveHost kept (BoardPage takes no hold/refresh). e2e: the Epics drag step uses S95K9J's alert observer, which also covers our wait-for-reload fix. The panel's agent line had its own rule (any lane, quiet sessions too); it now uses workOf()/atWork() and ticketState, e2e red on the old panel first. The lane badge is the lane's name and kind, not a ticket state, so unchanged. Checked: npm test 385/385, go vet and go build ./... exit 0, go test core/web core/release core/filter ok, targeted e2e 65/65 Chromium and Firefox (the popover test passed in both). NOT run: full e2e, full Go suite (testing lane).

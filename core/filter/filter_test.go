@@ -3,6 +3,7 @@ package filter
 import (
 	"encoding/json"
 	"os"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -41,6 +42,36 @@ func TestSplitAndSetShareTheTableWithThePage(t *testing.T) {
 		if got := Set(c.Filter, c.Key, c.Values...); got != c.Out {
 			t.Errorf("%s: Set = %q, want %q", c.Name, got, c.Out)
 		}
+	}
+}
+
+// The page draws one chip per known key from the table's list, so the list has
+// to be exactly what matchField's switch names.
+func TestKeysShareTheTableWithThePage(t *testing.T) {
+	raw, err := os.ReadFile("testdata/terms.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var table struct{ Keys []string }
+	if err := json.Unmarshal(raw, &table); err != nil {
+		t.Fatal(err)
+	}
+	src, err := os.ReadFile("filter.go")
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, body, _ := strings.Cut(string(src), "func matchField(")
+	body, _, _ = strings.Cut(body, "\n}")
+	var known []string
+	for _, c := range regexp.MustCompile(`(?m)^\s*case (".*):`).FindAllStringSubmatch(body, -1) {
+		for _, k := range regexp.MustCompile(`"([^"]*)"`).FindAllStringSubmatch(c[1], -1) {
+			known = append(known, k[1])
+		}
+	}
+	slices.Sort(known)
+	slices.Sort(table.Keys)
+	if !slices.Equal(known, table.Keys) {
+		t.Errorf("matchField knows %q, testdata/terms.json lists %q", known, table.Keys)
 	}
 }
 
