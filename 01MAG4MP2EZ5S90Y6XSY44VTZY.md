@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:24:13Z
+updated-at: 2026-12-23T02:24:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -179,3 +179,4 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial(): take the first Intl.Segmenter segment, so a flag or joined emoji stays whole; use such a name in the e2e tile test.
 Rebuild dist. Checked in this review: old and new page side by side in Chromium, light and dark, 1440 and 390px. Not run here: Firefox (testing ran it at the same commit).
 - **2026-12-23 02:23 · Kinan** — Review send-back fixed: picture title goes onto the replacement link (and onto an outer link without its own title); sidebar tile uses Intl.Segmenter. Sibling: roadmap-graph geometry.ts:182 cuts labels by code point, not this ticket's page. Checked: unusual input (entity in title, title inside a link, surrogate pair, flag, joined emoji, combining accent) by e2e; no new writes or trust. No new release-note line: titles showed before this ticket too. Chromium e2e 153/153, npm test 319/319, go test ./... exit 0. Firefox not run here. origin/feat/web-board unmoved.
+- **2026-12-23 02:24 · Kinan** — dispatcher: stop-after-fix set by me for the round on 23beed8b: under 50 changed lines, no lock, no parser. Testing still runs the full e2e on Chromium and Firefox once on this head, because signoff needs all checks green on the head commit.
