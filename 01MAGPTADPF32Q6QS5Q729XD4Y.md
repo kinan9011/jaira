@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T21:24:25Z
+updated-at: 2026-12-23T21:25:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-11626
 claimed-at: 2026-12-23T21:24:25Z
@@ -106,3 +106,4 @@ Decision (teamlead): bdd7fa9c is not accepted with this red test, the fix comes 
 1. core/web/hub.go and core/web/hub_test.go from 18e3dccd (checked: applies cleanly).
 2. From 8cb1de04 the waits in core/web/ui/e2e/move.e2e.ts for tests that exist here. Leave out a hunk whose test or helper is not on this branch ('a toast stays while hovered' does not apply).
 Not the ZQGNKV ticket file, not its release note: that lands with ZQGNKV. The text stays identical so that ZQGNKV merges without a conflict. Name both source commits in the commit message.
+- **2026-12-23 21:25 · Kinan** — in-progress round 3 done: core/web/hub.go and hub_test.go from 18e3dccd, and three e2e waits from 8cb1de04 (picked lane, Superseded twice, page keys). Added and removed lines equal the source commits. gofmt, go vet, go test -race ./core/web pass (docker, 2 cpus); the 6 filtered e2e tests pass in Chromium. Not run: whole e2e, Firefox, full Go suite. No release note: it lands with ZQGNKV.
