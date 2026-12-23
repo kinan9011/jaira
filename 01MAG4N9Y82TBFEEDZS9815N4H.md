@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:24:43Z
+updated-at: 2026-12-23T14:24:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -57,7 +57,8 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'at phone width no combination of marks takes an epic ticket row out of its frame' (Chromium); TicketCard.svelte media block
 - [x] a choice of up to four values is a segmented control, a longer one (also when the file holds a hand-written value) a dropdown; the value the file holds is always shown, and a refused pick goes back to it with the server's words under its row; unit test and e2e
   proof: settings.test.ts 'a known choice reads as words...'; e2e 'up to four values are a segmented control...' and 'a refused ... goes back to the saved value'
-- [ ] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
+- [x] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
+  proof: e2e 'switching a lane off asks once, switching on is one click, and a lane with tickets stays on...'
 - [ ] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
 - [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
