@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:43:58Z
+updated-at: 2026-12-23T14:44:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -50,7 +50,8 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: full e2e 194/194 (Chromium), npm test 375/375; no existing assertion dropped
 - [x] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
   proof: e2e 'at phone width the arrow keys scroll the selected roadmap box fully into view'; RoadmapGraph.svelte focusTarget
 - [x] A long epic short name can be read in full on the epic's sheet (EpicList.svelte), also without a mouse
