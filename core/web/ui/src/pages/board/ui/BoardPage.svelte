@@ -13,7 +13,7 @@
   // The lanes of the selected board with their cards. The last board stays on
   // screen when a refresh fails or the live stream drops; the notice above
   // says so, and the store refetches by itself when the stream is back.
-  let { data, repo, hold, refresh, show, filter = '', onquery, onclear, notice = '', ticket = '', onopen, onboard, onaction, onfile }: {
+  let { data, repo, hold, refresh, show, filter = '', onquery, onclear, notice = '', ticket = '', onopen, onboard, onaction, onfile, onnew }: {
     data: BoardData;
     repo: string;
     hold: (on: boolean) => void;
@@ -28,7 +28,8 @@
     onopen: (id: string) => void;
     onboard: (name: string) => void;
     onfile: () => void; // File away was pressed on the last lane
-    onaction: (name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') => void;
+    onnew: () => void; // Create epic on the empty board
+    onaction: (name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') => void;
   } = $props();
 
   // Lane colours come from the board's order.
@@ -96,7 +97,7 @@
     else if (k === 'band') toggleBand();
     else if (ticket) return; // an open ticket's panel owns the keys: b is its first blocker
     else if (k === 'board') onboard(untrack(() => nextBoard(data.boards, data.board)));
-    else if (k === 'new' || k === 'filter' || k === 'people' || k === 'milestone' || k === 'tags' || k === 'needs-me') onaction(k);
+    else if (k === 'filter' || k === 'people' || k === 'milestone' || k === 'tags' || k === 'needs-me') onaction(k);
     else if (isCursorKey(k)) {
       const id = moveCursor(cols, cursor.id, k);
       if (!id) return;
@@ -130,7 +131,7 @@
   <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} {onfile} lead={empty ? blank : none ? nomatch : undefined} />
 {/if}
 {#snippet blank()}
-  <Hollow title="No tickets on this board yet" action="Create epic" primary onact={() => onaction('new')}>
+  <Hollow title="No tickets on this board yet" action="Create epic" primary onact={onnew}>
     Describe what you want as an epic. An agent writes the tickets from it.
   </Hollow>
 {/snippet}

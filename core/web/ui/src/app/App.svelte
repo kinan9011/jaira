@@ -15,7 +15,7 @@
   import { AgentsMenu } from '@/widgets/agents-menu';
   import { isOpen, loadPanel, panel } from '@/entities/ticket';
   import { columns, cursor, needsMe } from '@/entities/board';
-  import { epicForm } from '@/features/create-epic';
+  import { addFresh, CreateEpicDialog } from '@/features/create-epic';
   import { FiltersMenu, type PickerKey } from '@/features/filter-board';
   import { SearchDialog, type Hit } from '@/features/global-search';
   import { KeyMap } from '@/widgets/key-map';
@@ -142,18 +142,25 @@
     void [route.repo, route.board, route.view];
     menu = '';
   });
-  // A person creates epics, not tickets: the form sits on the Epics view.
+  // A person creates epics, not tickets: the dialog opens over any page. The
+  // repository it was opened in, '' when closed.
+  let epicRepo = $state('');
   function newEpic() {
     if (!live.repo || repoInfo?.error) return;
-    epicForm.open = true;
-    to({ view: 'epics', ticket: '' });
+    layout.drawer = false;
+    epicRepo = live.repo;
+  }
+  function created(name: string) {
+    const repo = epicRepo;
+    addFresh(repo, name);
+    epicRepo = '';
+    to({ repo, view: 'epics', ticket: '', ...(repo === live.repo ? {} : { board: '' }) });
   }
   function askFile() {
     if (live.data) askFileAway(live.repo, live.data, route.me);
   }
-  function act(name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
-    if (name === 'new') newEpic();
-    else if (name === 'filter') {
+  function act(name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
+    if (name === 'filter') {
       const box = document.getElementById('board-filter') as HTMLInputElement | null;
       box?.focus();
       box?.select();
@@ -175,6 +182,7 @@
     if (k === 'roadmap' || k === 'settings') pick(k);
     else if (k === 'refresh') refresh();
     else if (k === 'help') dialog = 'help';
+    else if (k === 'new') newEpic();
     else return;
     e.preventDefault();
   }}
@@ -284,6 +292,7 @@
             onclear={() => go({ q: '', me: false })}
             onaction={act}
             onfile={askFile}
+            onnew={newEpic}
             notice={shell.notice}
             ticket={ticket?.id ?? route.ticket}
             onopen={(id) => go({ ticket: id })}
@@ -375,6 +384,9 @@
   <SearchDialog onopen={openHit} onclose={() => (dialog = '')} />
 {:else if dialog === 'help'}
   <KeyMap onclose={() => (dialog = '')} />
+{/if}
+{#if epicRepo}
+  <CreateEpicDialog repo={epicRepo} oncreated={created} onclose={() => (epicRepo = '')} />
 {/if}
 
 <style>

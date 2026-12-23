@@ -1255,50 +1255,329 @@ test('Esc takes the picker, then the selection, then the filter; a card the filt
   assert.equal(show(hidden).status, 'todo');
 });
 
-test('a person creates an epic, not a ticket: n and the header open the form', async (t) => {
-  assert.equal(await page.getByRole('button', { name: /New ticket/ }).count(), 0);
-  const name = page.getByLabel('Name', { exact: true });
-  const fill = async (epic: string) => {
-    await name.fill(epic);
-    await page.getByRole('button', { name: 'Create', exact: true }).click();
-  };
-  await page.keyboard.press('n');
-  await fill('no-remote');
-  await page.getByRole('alert').filter({ hasText: 'jaira share' }).waitFor();
-
-  const bare = join(root, 'epics.git');
+// Epics live on a remote's refs: a bare one, and a 'jaira web' of its own that
+// has it from its start.
+async function withRemote(t: TestContext): Promise<string> {
+  const bare = mkdtempSync(join(root, 'remote-'));
   run('git', 'init', '-q', '--bare', bare);
   run('git', 'remote', 'add', 'origin', bare);
   t.after(() => run('git', 'remote', 'remove', 'origin'));
   run('git', 'push', '-q', 'origin', 'HEAD');
-  const [own, at] = await serve(); // the remote is there from its start
+  const [own, at] = await serve();
   t.after(() => own.kill());
   await page.goto(at);
   await page.locator('section.lane').first().waitFor();
-  await page.getByRole('button', { name: 'Create epic', exact: true }).click();
-  await fill('pay-later');
-  await page.getByRole('heading', { name: 'pay-later' }).waitFor();
+  return at;
+}
+
+const create = () => page.getByRole('dialog', { name: 'Create epic' });
+const nameBox = () => create().getByLabel('Name', { exact: true });
+const goalBox = () => create().getByLabel(/What it should achieve/);
+const send = () => create().getByRole('button', { name: 'Create epic' });
+const headerCreate = () => page.locator('header').getByRole('button', { name: 'Create epic' });
+async function createNamed(name: string) {
+  await headerCreate().click();
+  await nameBox().fill(name);
+  await goalBox().fill('a goal');
+  await send().click();
+  await create().waitFor({ state: 'detached' });
+}
+const sheet = (name: string) => page.locator(`article[data-epic="${name}"]`);
+const epicRow = (name: string, title: string) => sheet(name).locator('li.mini').filter({ hasText: title });
+const loose = () => page.locator('section').filter({ has: page.getByRole('heading', { name: 'In no epic' }) });
+const members = (name: string) => jaira('epic', 'show', name);
+// A drag that starts on the title, which takes no pointer itself: the row does.
+async function dragTitle(row: Locator, to: Locator) {
+  const [r, title] = [(await row.boundingBox())!, (await row.locator('.title').boundingBox())!];
+  await row.dragTo(to, { sourcePosition: { x: title.x - r.x + 4, y: title.y - r.y + title.height / 2 } });
+}
+
+test('n and the header open Create epic, and nothing typed is lost', async (t) => {
+  assert.equal(await page.getByRole('button', { name: /New ticket|New epic/ }).count(), 0);
+  // No remote yet: the dialog says so and keeps the text.
+  await page.keyboard.press('n');
+  await nameBox().fill('No Remote');
+  assert.equal(await send().isDisabled(), true);
+  await goalBox().fill('a goal');
+  await send().click();
+  await create().getByRole('alert').filter({ hasText: 'jaira share' }).waitFor();
+  assert.equal(await nameBox().inputValue(), 'No Remote');
+  await create().getByRole('button', { name: 'Cancel' }).click();
+
+  await withRemote(t);
+  await page.keyboard.press('n');
+  await nameBox().fill('Pay  Later');
+  await create().getByText('Short name: pay-later').waitFor();
+  await goalBox().fill('pay after delivery');
+  await send().click();
+  await sheet('pay-later').getByRole('heading', { name: 'Pay  Later' }).waitFor();
+  await sheet('pay-later').getByText('No tickets yet. Your teamlead proposes them.').waitFor();
   assert.ok(jaira('epic', 'ls').includes('pay-later'));
 
-  // A create still under way leaves a form opened after it alone.
+  // n on the Epics page: a taken name is refused and both texts stay.
+  await page.keyboard.press('n');
+  await nameBox().fill('pay later');
+  await goalBox().fill('again');
+  await send().click();
+  await create().getByRole('alert').filter({ hasText: 'The short name pay-later is taken' }).waitFor();
+  // The button was disabled meanwhile: no page key works under the dialog.
+  await page.keyboard.press('Shift+L');
+  assert.equal(new URL(page.url()).pathname.includes('roadmap'), false);
+  assert.equal(await page.locator('.ms-frame, #set-days').count(), 0);
+  assert.equal(await nameBox().inputValue(), 'pay later');
+  assert.equal(await goalBox().inputValue(), 'again');
+
+  // A request that does not arrive.
+  await page.route(/\/epics$/, (r) => (r.request().method() === 'POST' ? r.abort() : r.continue()));
+  await send().click();
+  await create().getByRole('alert').filter({ hasText: 'jaira web did not answer' }).waitFor();
+  await create().getByRole('alert').filter({ hasText: 'may already exist' }).waitFor();
+  assert.equal(await goalBox().inputValue(), 'again');
+  await page.unrouteAll();
+  await page.route(/\/epics$/, (r) => (r.request().method() === 'POST' ? r.fulfill({ status: 200, body: '{"cut' }) : r.continue()));
+  await send().click();
+  await create().getByRole('alert').filter({ hasText: /broke off.*may already exist/ }).waitFor();
+  await page.unrouteAll();
+  await page.keyboard.press('Escape');
+  await create().waitFor({ state: 'detached' });
+
+  // While the write runs it is sent once and the dialog stays.
+  await page.getByRole('button', { name: 'Roadmap' }).click();
+  await headerCreate().click();
+  // A name with letters outside Latin asks for the short name.
+  await nameBox().fill('Оплата');
+  await goalBox().fill('a goal');
+  assert.equal(await send().isDisabled(), true);
+  await create().getByLabel('Short name', { exact: true }).fill('oplata');
+  let posts = 0;
   let release = () => {};
   const held = new Promise<void>((done) => (release = done));
   await page.route(/\/epics$/, async (r) => {
-    if (r.request().method() === 'POST') await held;
+    if (r.request().method() !== 'POST') return r.continue();
+    posts++;
+    await held;
     await r.continue();
   });
+  await send().click();
+  await until(() => create().getByRole('button', { name: 'Cancel' }).isDisabled(), 'Cancel is live during a create');
+  await page.keyboard.press('Shift+S');
+  await nameBox().press('Enter');
   await page.keyboard.press('Escape');
-  await page.getByRole('button', { name: 'Create epic', exact: true }).click();
-  await fill('slow-one');
-  // Cancel and reopen would reuse this form, and the late answer would clear it.
-  await until(() => page.getByRole('button', { name: 'Cancel', exact: true }).isDisabled(), 'Cancel is live during a create');
-  await page.getByRole('button', { name: /^Board(, |$)/ }).click();
-  await page.getByRole('button', { name: 'Create epic', exact: true }).click();
-  const answered = page.waitForResponse((r) => r.request().method() === 'POST' && r.url().endsWith('/epics'));
+  await page.keyboard.press('Escape');
+  await page.waitForTimeout(300);
+  assert.equal(await create().count(), 1);
+  assert.equal(await page.locator('#set-days').count(), 0);
+  assert.equal(posts, 1);
   release();
-  await answered;
-  await page.waitForTimeout(500);
-  assert.equal(await name.count(), 1);
+  await sheet('oplata').waitFor(); // from the roadmap to the Epics view
+  assert.equal(await create().count(), 0);
+});
+
+test('the dialog writes to the repository it was opened in', async (t) => {
+  await withRemote(t);
+  const { toOne, toTwo, one } = await repoTwo();
+  await toOne();
+  await page.locator('#set-days').waitFor();
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await headerCreate().click();
+  await nameBox().fill('stays in one');
+  await goalBox().fill('a goal');
+  await toTwo(); // the back button can change the repository under the dialog
+  await send().click();
+  await sheet('stays-in-one').waitFor();
+  assert.ok(page.url().includes(`#/${one}/epics`), page.url());
+  assert.ok(jaira('epic', 'ls').includes('stays-in-one'));
+});
+
+test('a created epic stays under a filter until the person changes it', async (t) => {
+  const member = ticket('a member of old one');
+  const later = ticket('hidden from the fresh epic');
+  const at = await withRemote(t);
+  jaira('epic', 'create', 'old-one', '--description', 'd');
+  jaira('epic', 'add', 'old-one', member);
+  await page.goto(`${at}?q=nothing-matches-this#/${new URL(page.url()).hash.split('/')[1]}/epics`);
+  await page.getByRole('button', { name: 'Remove search: nothing-matches-this' }).waitFor();
+  await createNamed('first fresh');
+  await sheet('first-fresh').waitFor();
+  await createNamed('second fresh');
+  await sheet('second-fresh').waitFor();
+  assert.equal(await sheet('old-one').count(), 0);
+  await page.reload();
+  await sheet('first-fresh').waitFor();
+  await sheet('second-fresh').waitFor();
+  // Its ticket is hidden by the filter: not an epic without tickets.
+  jaira('epic', 'add', 'first-fresh', later);
+  await page.reload();
+  await sheet('first-fresh').getByText('No ticket of this epic matches the filter.').waitFor();
+  assert.equal(await sheet('first-fresh').getByText('No tickets yet').count(), 0);
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  await page.getByRole('dialog', { name: 'Filters' }).getByLabel('Search').fill('nothing-at-all');
+  await sheet('first-fresh').waitFor({ state: 'detached' });
+  await sheet('second-fresh').waitFor({ state: 'detached' });
+});
+
+test('new epics are kept for each repository until the filter changes', async (t) => {
+  await withRemote(t);
+  const bare = mkdtempSync(join(root, 'remote-two-'));
+  run('git', 'init', '-q', '--bare', bare);
+  const { one, two } = await repoTwo(bare);
+  const epics = (key: string) => page.evaluate((k) => (location.hash = `#/${k}/epics`), key);
+  await page.goto(`${new URL(page.url()).origin}/?q=nothing-matches-this#/${one}/epics`);
+  await createNamed('kept in one');
+  await sheet('kept-in-one').waitFor();
+  await epics(two);
+  await createNamed('kept in two');
+  await sheet('kept-in-two').waitFor();
+  await epics(one);
+  await sheet('kept-in-one').waitFor();
+  await epics(two);
+  await sheet('kept-in-two').waitFor();
+});
+
+test('the Filters menu narrows the Epics page, and its chips take each filter away', async (t) => {
+  const id = ticket('filter me');
+  jaira('tag', id, 'filtertag');
+  await withRemote(t);
+  jaira('epic', 'create', 'filtered', '--description', 'd', '--external', 'AB-7 https://example.invalid/7');
+  jaira('epic', 'add', 'filtered', id);
+  await page.getByRole('button', { name: 'Epics' }).click();
+  await epicRow('filtered', 'filter me').waitFor();
+  await page.getByRole('button', { name: /^Filters/ }).click();
+  const menu = page.getByRole('dialog', { name: 'Filters' });
+  await menu.getByLabel('Add a lane').selectOption('todo');
+  await menu.getByLabel('Add a tag').selectOption('filtertag');
+  await menu.getByRole('button', { name: 'filtertag', exact: true }).click(); // not
+  await menu.getByLabel('Add a person').selectOption('e2e');
+  await menu.getByLabel('Add a where').selectOption({ value: 'board' }); // the placeholder is labelled board too
+  await menu.getByLabel('Add a key').selectOption('AB-7');
+  await menu.getByLabel('From').fill('2020-01-01');
+  // The menu opens under its button, left edges aligned.
+  const [at, under] = [await page.getByRole('button', { name: /^Filters/ }).boundingBox(), await menu.boundingBox()];
+  assert.ok(Math.abs(at!.x - under!.x) <= 2, `menu at ${under!.x}, button at ${at!.x}`);
+  // A button in the menu that removes itself leaves the focus in the menu.
+  await menu.getByRole('button', { name: 'Remove todo' }).press('Enter');
+  await until(() => menu.evaluate((d) => d.contains(document.activeElement)), 'the focus left the menu');
+  await menu.getByLabel('Add a lane').selectOption('todo');
+  await page.keyboard.press('Escape');
+  await menu.waitFor({ state: 'detached' });
+  const q = new URL(page.url()).search;
+  for (const part of ['lane=todo', 'not-tag=filtertag', 'person=e2e', 'where=board', 'key=AB-7', 'from=2020-01-01']) assert.ok(q.includes(part), `${part} in ${q}`);
+  for (const chip of ['lane: todo', 'not tag: filtertag', 'person: e2e', 'where: board', 'key: AB-7', 'created: from 2020-01-01']) {
+    await page.getByRole('button', { name: `Remove ${chip}` }).waitFor();
+  }
+  await epicRow('filtered', 'filter me').waitFor({ state: 'detached' }); // the not switch
+  // A chip removed by keyboard gives the focus to the one that moved up.
+  const focused = () => page.evaluate(() => document.activeElement?.getAttribute('aria-label') ?? document.activeElement?.textContent?.trim());
+  const chips = page.locator('.filters-row .chip button');
+  const labels = await chips.evaluateAll((all) => all.map((b) => b.getAttribute('aria-label')));
+  const i = labels.indexOf('Remove not tag: filtertag');
+  await page.getByRole('button', { name: 'Remove not tag: filtertag' }).press('Enter');
+  await epicRow('filtered', 'filter me').waitFor();
+  await until(async () => (await focused()) === labels[i + 1], 'the next chip has no focus');
+  await chips.last().press('Enter');
+  await until(async () => (await focused()) === 'Clear all', 'Clear all has no focus');
+  await page.getByRole('button', { name: 'Clear all' }).press('Enter');
+  await until(async () => /^Filters/.test((await focused()) ?? ''), 'Filters has no focus');
+  assert.equal(new URL(page.url()).search, '');
+});
+
+test('the Epics page: one line a ticket, drag, x, meter, close, edit', async (t) => {
+  const long = 'sorted by hand '.repeat(20).trim().slice(0, 300);
+  const id = ticket(long);
+  jaira('create', 'follows the long one', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e', '--follows', id);
+  const gone = ticket('never to be done '.repeat(10).trim());
+  await withRemote(t);
+  jaira('epic', 'create', 'rather-long-name', '--title', 'A very long epic title '.repeat(8).trim(), '--description', 'd');
+  jaira('epic', 'create', 'left-epic', '--title', 'Left epic', '--description', 'what left is for');
+  jaira('epic', 'create', 'right-epic', '--external', 'JIRA-9 https://example.invalid/9');
+  jaira('epic', 'set', 'right-epic', '--body', 'the long text');
+  jaira('epic', 'add', 'left-epic', gone);
+  jaira('reject', gone, '--why', 'not wanted', '--force');
+  // Earlier tests leave long lists: tall enough that no drag has to scroll.
+  await page.setViewportSize({ width: 4200, height: 8000 });
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.getByRole('button', { name: 'Epics' }).click();
+  const inLoose = loose().locator('li.mini').filter({ hasText: 'sorted by hand' });
+  await inLoose.waitFor();
+
+  await epicRow('left-epic', 'never to be done').getByText('rejected', { exact: true }).waitFor();
+  assert.match((await epicRow('left-epic', 'never to be done').getAttribute('title'))!, /not wanted/);
+
+  // Loose to epic, epic to epic and back: every drag starts on the title.
+  await dragTitle(inLoose, sheet('left-epic'));
+  await epicRow('left-epic', 'sorted by hand').waitFor();
+  assert.ok(members('left-epic').includes(long));
+  for (const width of [1440, 1180, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const box = (await epicRow('left-epic', 'sorted by hand').boundingBox())!;
+    assert.ok(box.height <= 46, `a row is ${box.height}px at ${width}`);
+    assert.equal(await page.evaluate(() => document.querySelector('main.view')!.scrollWidth <= document.querySelector('main.view')!.clientWidth), true, `sideways scroll at ${width}`);
+    // Titles give way: no mark and no short name is cut off, no row spills over.
+    const cut = await page.evaluate(() => [...document.querySelectorAll('.mini, .mini .mark, article .name')]
+      .filter((el) => el.scrollWidth > el.clientWidth).map((el) => el.textContent!.trim().slice(0, 40)));
+    assert.deepEqual(cut, [], `cut off at ${width}`);
+  }
+  await page.setViewportSize({ width: 4200, height: 8000 });
+  // The follow-up is counted through it: no x, no drag, and its member named.
+  const follow = epicRow('left-epic', 'follows the long one');
+  await follow.getByRole('button', { name: /^via / }).waitFor();
+  assert.equal(await follow.getByRole('button', { name: /^Take / }).count(), 0);
+  assert.equal(await follow.getAttribute('draggable'), 'false');
+
+  await dragTitle(epicRow('left-epic', 'sorted by hand'), sheet('right-epic'));
+  await epicRow('right-epic', 'sorted by hand').waitFor();
+  await until(() => !members('left-epic').includes(long), 'still in the first epic');
+  await dragTitle(epicRow('right-epic', 'sorted by hand'), loose());
+  await inLoose.waitFor();
+  assert.ok(!members('right-epic').includes(long));
+
+  // A failed and a refused write leave the ticket where it really is.
+  for (const answer of [null, { status: 409, json: { error: 'refused by the server' } }]) {
+    await page.route(/\/epics\/[^/]+\/tickets$/, (r) => (answer ? r.fulfill(answer) : r.abort()));
+    await dragTitle(inLoose, sheet('right-epic'));
+    await page.getByRole('alert').first().waitFor();
+    await page.waitForTimeout(300);
+    assert.equal(await inLoose.count(), 1);
+    await page.unrouteAll();
+  }
+
+  await dragTitle(inLoose, sheet('right-epic'));
+  await epicRow('right-epic', 'sorted by hand').waitFor();
+  await sheet('right-epic').getByText('0 of 2 done').waitFor();
+  await sheet('right-epic').getByRole('link', { name: 'JIRA-9' }).waitFor();
+  await sheet('right-epic').getByText('Text', { exact: true }).click();
+  await sheet('right-epic').getByText('the long text').waitFor();
+  await page.getByText(/Last sync:/).waitFor();
+  // A click on the row opens the ticket.
+  await epicRow('right-epic', 'sorted by hand').locator('.handle').click();
+  await panel().waitFor();
+  await page.keyboard.press('Escape');
+
+  await sheet('right-epic').getByRole('button', { name: /^Take / }).click();
+  await inLoose.waitFor();
+
+  await sheet('right-epic').getByRole('button', { name: 'Edit' }).click();
+  await sheet('right-epic').getByLabel('Title').fill('Right epic');
+  await sheet('right-epic').getByRole('button', { name: 'Save' }).click();
+  await sheet('right-epic').getByRole('heading', { name: 'Right epic' }).waitFor();
+
+  let asked = '';
+  page.once('dialog', (d) => {
+    asked = d.message();
+    void d.accept();
+  });
+  await sheet('left-epic').getByRole('button', { name: 'Close' }).click();
+  await sheet('left-epic').waitFor({ state: 'detached' });
+  await page.getByRole('button', { name: 'Show closed (1)' }).click();
+  await sheet('left-epic').getByText('Closed', { exact: true }).waitFor();
+  // Answered inside the page: a confirm() raised by a drop hangs Playwright's Firefox.
+  await page.evaluate(() => (window.confirm = () => true));
+  await dragTitle(inLoose, sheet('left-epic'));
+  await epicRow('left-epic', 'sorted by hand').waitFor();
+  await sheet('left-epic').getByRole('button', { name: 'Reopen' }).click();
+  await sheet('left-epic').getByRole('button', { name: 'Close' }).waitFor();
+  assert.ok(asked, 'closing with unfinished tickets asks first');
 });
 
 const selected = (id: string) => card(id).locator('.card.selected').waitFor();
@@ -1348,11 +1627,12 @@ const addRepo = (root: string) => page.evaluate(async (root) => {
 
 // A second repository, served beside the first and told apart by its chat
 // model, and the first one's settings page to leave it from.
-async function repoTwo() {
+async function repoTwo(remote?: string) {
   const two = join(root, 'two');
   mkdirSync(join(two, '.jaira'), { recursive: true });
   for (const [cmd, ...args] of [['git', 'init', '-q'], [bin, 'init']]) execFileSync(cmd, args, { cwd: two, env, stdio: 'ignore' });
   writeFileSync(join(two, '.jaira', 'chat-model'), 'model-of-two\n');
+  if (remote) execFileSync('git', ['remote', 'add', 'origin', remote], { cwd: two, env, stdio: 'ignore' });
   const key = await addRepo(two);
   // Not read off the address: after an earlier test the app comes back on repo two.
   const one = await page.evaluate(async (two) => ((await (await fetch('/api/repos')).json()) as { key: string }[]).find((r) => r.key !== two)!.key, key);
@@ -3093,6 +3373,7 @@ test('a popover whose button or data goes away stays closed when it comes back',
 });
 
 test('loading, a failed first read, no match, an empty board and a broken repository each have their screen', async (t) => {
+  ticket('something the filter can miss'); // an empty board would win over "no match"
   await home();
   let release = () => {};
   const gate = new Promise<void>((done) => (release = done));
@@ -3119,6 +3400,10 @@ test('loading, a failed first read, no match, an empty board and a broken reposi
   const r = await freshRepo(t, 'bare');
   await r.show();
   await hollow('No tickets on this board yet').waitFor();
+  await page.locator('.hollow').getByRole('button', { name: 'Create epic' }).click();
+  await page.getByRole('dialog', { name: 'Create epic' }).waitFor();
+  await page.keyboard.press('Escape');
+  await page.getByRole('dialog').waitFor({ state: 'detached' });
   rmSync(join(r.dir, '.jaira'), { recursive: true, force: true });
   await hollow('This repository cannot be opened').waitFor();
   await page.getByText('there, then try again').waitFor();
