@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:00:05Z
+updated-at: 2026-12-23T09:00:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3358324
 claimed-at: 2026-12-23T06:30:53Z
-outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states (loading, empty, no match, offline, broken repo) replace the three picker dialogs and the sessions strip. Critique round 1 fixed: a tick adds one value and leaves other conditions as typed, chips with the same text no longer crash, a removed .jaira is reported as no board on every system, the chip keys are checked against the server's. Critique round 2 fixed: a tick beside an open quote with a space after the colon no longer splits the typed condition."
+outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 4 fixed: removing a chip keeps every other condition beside a value ending in a colon; a popover whose button or data goes away stays closed; a name with double quotes unticks. feat/web-board merged in (with JSB4P0: the to-file badge opens its File away question)."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog."
-outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items. Item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (pure string function; Scan keeps non-missing stat errors), unusual input (814359 generated filters through addValue: 0 change an existing condition), permissions (no new input trusted)."
+outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person: each state, header at 1440, 900, 390px) stays open. Checked concurrency (no new shared state), error paths (popover teardown resets its owner's flag), unusual input (734941 chip removals over random filters: 0 changed another condition), permissions (no new input trusted). At 6f3e55da: npm test 367, e2e Chromium 172/172; go test ./... ok; Firefox ran only the chip and popover tests, before the second merge."
 review-summary: "none"
 round: 4
 back-from: testing
