@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:12:06Z
+updated-at: 2026-12-23T14:12:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -55,7 +55,8 @@ claimed-at: 2026-12-23T14:06:06Z
 - [ ] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
 - [ ] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
 - [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
-- [ ] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
+- [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
+  proof: same e2e, 28 combinations; TicketCard.svelte
 - [ ] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
 
