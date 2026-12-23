@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T21:46:44Z
+updated-at: 2026-12-23T21:46:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
@@ -255,3 +255,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 21:46 · Kinan** — frozen part: core/web/hub.go, lookAgain, edge: it throws away 'moved'. If a broken repository comes back with other content and GET /api/repos sees that first, only 'repos' is published and the 'change' that Reconcile would have sent never comes. A page that never saw the error keeps its old board until the next change; one that saw it reads again, so the window is small. Provoke (fake board): Reconcile with fingerprint a, Scan fails, Reconcile, Scan gives b, GET /api/repos, Reconcile: events are 'repos' only; without the GET they are 'change' and 'repos'. Fix: publish 'change' when moved, as openEntry does.
 - **2026-12-23 21:46 · Kinan** — frozen part: core/web/hub.go, handleRepos, edge: the repository list now waits for a scan of every broken repository, and for a scan of it already running. One whose Scan hangs (a dead network mount) keeps the list of all repositories from answering; before, the list never scanned. Provoke: a repository listed with an error, make its Scan block, GET /api/repos: no answer after 2 s, answers once the scan is released.
 - **2026-12-23 21:46 · Kinan** — frozen part: core/web/hub.go, lookAgain, edge: a repository that was broken when jaira web started has no handle and is skipped, so 'Try again' after a repair still shows the error until the next rescan, as before this change. Provoke: Open fails, Reconcile, repair, GET /api/repos twice: error both times; gone after Reconcile. The release note speaks of a repository that stops opening, so it is not wrong.
+- **2026-12-23 21:46 · Kinan** — frozen part: core/web/ui/e2e/move.e2e.ts, 'a toast stays while hovered and goes after' (8cb1de04), edge: its comment 'a mouse move straight after a drag may not reach the page' was never proven, and the watcher that records why :hover was lost (about 10 lines) was for finding cause (5), which is found. Both can go once 29XD4Y has landed. The other waits and TestHubListsABreakAndARepairWhileTheRescanIsBusyElsewhere are right. No blocker in the frozen parts.
