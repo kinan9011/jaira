@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:33:49Z
+updated-at: 2026-12-23T14:33:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -46,7 +46,7 @@ review-gaps: |-
   note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a text emptied by hand, without Discard, keeps its picked lane; the lane is visible before the press
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
-hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 9d09fa26, 1 change (edge: agent line vs card on a rejected or lane-less ticket, noted), 0 pre-existing, 0 filed"
 test-verdict: "pass: at 9d09fa26 go vet and go test -race -count=1 ./... exit 0 (42 packages), npm test 385/385, fresh dist equals the committed one, full e2e 208/208 Chromium and Firefox. Scratch board over HTTP: answer moves and empties the question; stale lane, wrong confirm, missing reject reason and read-only tickets dir are refused with nothing written; of two parallel answers one lands, one 409; answer after delete 404. DoD 1-8 and 10-17 hold; DoD 9 (seen by a person) left for the person"
 review-verdict: "accept: no blocker; every definition-of-done item an agent can prove holds at bf137b65. The full e2e was red once on an Epics page timeout and green on the rerun. Item 9, seen by a person, is open as it should be"
 review-round: 6
