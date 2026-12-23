@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:34:28Z
+updated-at: 2026-12-23T20:34:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -81,3 +81,4 @@ Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a
 - **2026-12-23 20:34 · Kinan** — bughunt: pre-existing: core/ticket/store.go:1301 and 1519 (FiledAwayIDs, LoadAnywhere) - class: a filed ticket is looked up by file name only and without a fallback, so a card or Logbook row that is shown cannot be opened; examples: my-ticket.md with a valid id in the logbook: the board shows the card, the panel answers 404 and jaira show exits "not found"; a good <id>-t.md in one folder and an unreadable one of the same name in a later folder: the card shows, the panel answers 500 "frontmatter block is not terminated"; blame: fe864ec70, 44fdb5a45 (before the ticket); ran: jaira web + curl /api/repos/<key>/tickets/<id>, jaira show
 - **2026-12-23 20:34 · Kinan** — bughunt: pre-existing: core/ticket/store.go:1765 and 1791 (write) - class: the ref and the lock are keyed by the file name, not by the id in the file, so a renamed ticket writes to another ref; example: rename <id>-refnamed.md to my-ticket.md, then jaira note: exit 0, but the note goes to refs/jaira/tickets/my and refs/jaira/tickets/<id> stays without it, so teammates do not get it on the ticket. Filing uses t.ID and is right; blame: older than the ticket; ran: jaira pull, mv, jaira note, git ls-remote on a throwaway bare remote
 - **2026-12-23 20:34 · Kinan** — bughunt: pre-existing: core/ticket/store.go:631 (Logbook), same pattern at 663 (LogbookMilestone) and 939 (RestoreFrom) - class: a plain os.Rename between the main checkout and the linked worktree the logbook lies in fails across file systems; example: shared board, main checkout on disk, worktree on another mount: jaira logbook <id> exits 1 with "invalid cross-device link" and the ticket can never be filed from there. Nothing is lost. 663 and 939 read only; blame: e8bbe2de6 (before the ticket); ran: jaira logbook in docker with a tmpfs worktree
+- **2026-12-23 20:34 · Kinan** — bughunt: pre-existing: core/ticket/store.go:631 (Logbook), same pattern at 436 (archive, read only) - class: filing a symlinked ticket moves the target and leaves the link dangling, although Delete removes both; example: .jaira/tickets/<id>-linked.md linking to notes/: jaira logbook exits 0, and from then on every listing warns "1 ticket(s) could not be read"; blame: e8bbe2de6 (before the ticket); ran: jaira logbook, jaira list
