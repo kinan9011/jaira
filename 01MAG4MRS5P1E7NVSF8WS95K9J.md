@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:02Z
+updated-at: 2026-12-23T03:45:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -45,7 +45,8 @@ claimed-at: 2026-12-23T02:48:35Z
   proof: e2e 'picked cards show a bar with the count, Move and Clear'
 - [x] Loading, empty, no match, offline and broken repo match the design; Retry and Try again re-read the board
   proof: e2e 'loading, a failed first read, no match, an empty board and a broken repository each have their screen'; 'offline says how many changes wait'
-- [ ] The update notice and the warnings are still reachable
+- [x] The update notice and the warnings are still reachable
+  proof: e2e 'the warnings, to file and update badges open what they opened before'
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: each state, and the header at 1440, 900 and 390px
