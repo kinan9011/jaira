@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,10 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T10:34:17Z
+updated-at: 2026-12-23T10:34:19.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
+outcome-what: "Ctrl K lists commands and recently touched tickets (nothing preselected while the answer is out); new E and B keys; lane picker, refusal dialog and key list restyled; a toast after moves and Accept, with Restore after File away and Archive. Spec, release note and dist updated."
+outcome-why: "Search found tickets only and was empty until typed, and a move that worked said nothing."
+outcome-resolves: "DoD 1-6, 8-10, 12-14 ticked with proofs. 11 open: Answer and Give back arrive with 6NACPE, not yet on feat/web-board; hook say() there after merging. 7 and 15 are for a person. Self-check: concurrency (late search answers dropped, restore one at a time, say only after a landed write), errors (failed or refused restore stays until Close, never counted as back), input (long names wrap or are cut, empty lists), permissions (all ticket text drawn as text; loopback page)."
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
