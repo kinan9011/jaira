@@ -28,10 +28,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T10:22:36.001Z
+updated-at: 2026-12-23T10:23:04Z
 updated-by: Kinan
-claimed-by: DZQ75T-3963449
-claimed-at: 2026-12-23T09:42:54Z
+claimed-by: DZQ75T-1067782
+claimed-at: 2026-12-23T10:23:04Z
 outcome-what: "New web board cards, lanes and flow map. Round 3: origin/feat/web-board (6F39PB) merged; card and flow map take 'a person is waited for' from the lane alone; the card's agent line has its own class doing-line, so the doing tick keeps its size."
 outcome-why: "A card must show at a glance where a ticket stands. No move clears the question field, so answered tickets showed 'Asks you' in every later lane; one class name styled both the doing tick and the agent line."
 outcome-resolves: "Both send-back classes fixed at the cause (columns.ts ticketState, BoardCard.svelte class), covered by columns.test.ts, card.test.ts and two e2e tests in move.e2e.ts; spec and release note updated. npm test 333/333, e2e 173/173 in Chromium, go test ./... pass, dist rebuilt. Checked: unusual input (question left in work, parking, terminal, filed, person lane); the change adds no writes, concurrency, error paths or permissions. Siblings: no other class is used for two things in BoardCard, Board or Flow. Firefox not run this round. Items 9 and 18 are for a person."
