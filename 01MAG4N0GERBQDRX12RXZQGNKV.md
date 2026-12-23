@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T15:51:09.001Z
+updated-at: 2026-12-23T15:51:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-2382543
 claimed-at: 2026-12-23T15:28:10Z
@@ -155,3 +155,4 @@ Let stand, for optimize to weigh: accept() says its toast in actions.svelte.ts, 
 - **2026-12-23 15:44 · Kinan** — in-progress, round after review: heldPress (shared/lib/keys.ts) swallows a repeating Enter on any dialog button or input in a window capture handler (App.svelte), so one rule covers search, lane picker, refusal dialog, key list. Left-out cards go into the move's results as error rows, so the dialog names them; all left out stays a toast, now with handles. dod_unticked left as note (pre-existing). Left as before: '?' held still toggles the key list.
 - **2026-12-23 15:45 · Kinan** — critique round 5, on 2c2c47c6: read only the two points the dispatcher sent back at 15:27, the commit that answers them, and the optimize edit 53a905c3; no code run. Both are answered. (1) Held Enter: one heldPress rule in keys.ts, caught once in App.svelte before any dialog, covers search, lane picker, refusal dialog and key list; arrows still repeat. (2) Left-out cards: split() in moves.ts, shown as rows of the existing move dialog, or a toast with handles when none could go. Cards that were read-only from the start cannot be picked or dragged, so 'the board changed meanwhile' is true. 53a905c3 keeps the three panel toasts in one place (told in actions.svelte.ts). No new finding. Left alone, on the 15:44 note: held '?' toggles the key list, dod_unticked is pre-existing. Not small enough for one pass with optimize (101 lines added).
 - **2026-12-23 15:51 · Kinan** — optimize round 3, on 2c2c47c6: two small cleanups, no behaviour changed. Checked: npm test 399, build, go build, 90 targeted e2e on Chromium (moves, refusals, picker, held Enter, left-out cards, toasts, Restore, Ctrl K). Not run: full e2e, Firefox, go test; the testing lane does that on the final head. The claim still named the ended critique session (DZQ75T-2382543); it was not taken with --steal.
+- **2026-12-23 15:51 · Kinan** — dispatcher, for this testing round: head a356c32a. The full round and the hunt run again on it, whole: the results of 53a905c3 do not count for it. Before a change finding is called an edge, hold it against every definition-of-done item, 10, 11 and 13 above all: an unmet item is a blocker under blocker_rule.
