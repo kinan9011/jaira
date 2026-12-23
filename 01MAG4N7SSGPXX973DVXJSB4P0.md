@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T06:43:19Z
+updated-at: 2026-12-23T06:43:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
@@ -38,7 +38,7 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: "round 4 (0533fb31), whole diff read again: removed a parameter of the test helper in TestWebListsEachTicketOnceWhateverItsFilesAreNamed that every caller passed the same value for; no product code changed. Left: (1) Filed() keeps its own loop beside cards() (web_source.go:251) and Search (web_search.go:56): the three differ in what they return, how much of a file they read and which copy wins, and the other two still key by the file name (note of 05:48); (2) the first listed[id] check in Filed() looks double beside listed[t.ID] but saves reading the file of a ticket the board shows; (3) byDay sorts a list the server already sorts: one line, pinned by its test. Checks: go test ./internal/cli exit 0, go vet clean, npm test 324/324; no e2e run, no page or server code changed"
-hunt-verdict: "pass: bughunt done at 4bce9b91, 1 change (edge, not a blocker: the File away dialog stays busy until the git push ends, a hung remote holds it until reload; note for the person), 2 pre-existing (old .jaira/sync folders not reported filed away: note for the person; show --notes-last: filed as MCDCNK)"
+hunt-verdict: "pass: bughunt done at 39e8de48, 2 change findings, both edges, not blockers (hand-renamed or copied files only, nothing lost): a lone 'copy of' row offers Restore that answers 409; a damaged named file beside an intact copy drops the row. 0 pre-existing. Both notes left for review and the person"
 test-verdict: "pass: head 39e8de48 (umbrella with AE8R5G merged, dist rebuilt): go test -race ./... RC=0, go vet linux+windows, gofmt, npm test 326/326, e2e 162/162 in Chromium and in Firefox; DoD 1-6 and 8-13 checked against the tree; scratch board over the API: empty logbook, bad requests 400/404, read-only logbook keeps and names the ticket, two parallel File away and File away beside 'jaira logbook --all' file each ticket once. Not run: third-party-notices --check (needs Go on the host; this ticket adds no dependency). DoD 7 (seen by a person) left for Kinan"
 review-verdict: "send-back: a crash - one copied file with the same ticket id in the archive or logbook blanks the whole Logbook page; every definition-of-done item an agent can check is met"
 review-round: 3
