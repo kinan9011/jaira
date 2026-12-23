@@ -104,7 +104,8 @@
       cursor.id = id;
       const card = document.querySelector<HTMLElement>(`[data-card="${id}"]:not([inert]) button.title`); // not the crossfade twin
       card?.focus({ preventScroll: true });
-      card?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      // The whole card, not only its title; the board's scroll padding keeps it clear of the lane header.
+      card?.closest('li')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else return; // Enter is the focused card's own press
     e.preventDefault();
   }

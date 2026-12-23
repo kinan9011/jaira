@@ -91,7 +91,7 @@ export function placeOf(t: Pick<FullTicket, 'on-ref-only' | 'filed_away'>): Plac
   return t.filed_away.replaceAll('\\', '/').includes('/archive/') ? 'archive' : 'logbook';
 }
 
-const isPR = (s: string) => /^pr#/i.test(s.trim());
+export const isPR = (s: string) => /^pr#/i.test(s.trim());
 
 // The resolved link a hand-written entry names. link.Relations builds one link
 // per entry: under the entry's own text when nothing matched or the handle was

@@ -12,6 +12,8 @@ const files = [
   'widgets/agents-menu/ui/AgentsMenu.svelte',
   'features/filter-board/ui/FiltersMenu.svelte',
   'features/filter-board/ui/FilterChips.svelte',
+  'widgets/board/ui/Flow.svelte',
+  'features/move-ticket/model/drag.ts',
   'widgets/header/ui/Header.svelte',
   'pages/board/ui/BoardPage.svelte',
 ];

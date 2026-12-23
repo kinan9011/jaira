@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N5NGW6JA5X4J8VAE8R5G
 title: "Web board redesign: roadmap drawn left to right with goals"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,41 +23,52 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 13d7bc120e7ee3b008cef6e71ec506e2d327d0bf
+  - 584a409b33670c8bc4edf2a25edd15b3b2c710c1
+  - 1a98e3296e8579e67885deed3973e5808d36445e
+  - 9208a1e90556d838dfe63a8b622945f83ad6e7f4
+  - 3d65362b5f73d46bc21bb1ad1827cd1285329421
+  - 1a688d9f884bf526eadb2a23d3fad85e854fbee2
+  - 64fe273c4807c8213ace1512d97131da21f6eaa3
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:46:57.001Z
+updated-at: 2026-12-23T11:19:22Z
 updated-by: Kinan
-claimed-by: DZQ75T-295194
-claimed-at: 2026-12-23T04:43:55Z
+claimed-by: DZQ75T-2265927
+claimed-at: 2026-12-23T05:51:42Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]. Opening a milestone scrolls the side sheet into view; a wide and tall picture keeps its horizontal scrollbar in the window."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it. Review found the sheet out of view at phone width."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+]; meter rule (ratio.test.ts); sheet in view at 390px and scrollbar in view at 1280x800 (two new e2e tests); e2e 158/158 Chromium and Firefox, npm test and go test ./... ok; dist, spec and release note updated. Checked: concurrency (a reload between tap and scroll leaves no sheet, the scroll is skipped), error paths (write paths unchanged), unusual input (many unplaced milestones, 9 swimlanes and depth 6), permissions (no server change). Left for a person: branch and join, and phone width."
-review-summary: "none"
+review-summary: "Full review of the whole change at 64fe273c. The web roadmap is now drawn left to right: a chain runs to the right, branches and swimlanes go down. The server is untouched; the page swaps the two axes of the same grid the terminal uses, so both show the same order. Each milestone is a 208x110 box with colour dot, name, done/total, two lines of goal and a progress meter, so order, goal and progress are readable without opening anything. Every last milestone has a Next button, the selected one a small + below it, and New swimlane stands under the picture. Extra joins are dashed lines that run in the gaps between boxes, never behind one. Milestones not on the roadmap are the same boxes under the picture. The side sheet has the new look with goal, meter, Edit and the ticket rows; opening a milestone scrolls the sheet into view on a phone, and a large roadmap keeps its sideways scrollbar in the window. The four milestone dialogs use the shared buttons and fields. Writes, refusals and live reload are unchanged."
 round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: "round 3, only 1a688d9f: the new scrollbar e2e no longer reads the roadmap again in each loop pass to turn names into ids, the server takes names (as branched() does); app code unchanged. Looked at and left: openSheet (one place for three ways of opening), the restored .frame max-height with .graph stretched (both needed), .arrow and .head in RoadmapGraph.svelte share a CSS line (not worth a new dist). Pre-existing dead code left: RoadmapPage.svelte imports 'same' and never uses it."
-hunt-verdict: "pass: bughunt done at 3d65362b, 2 change (no blocker: side sheet below the fold on phone, horizontal scrollbar at the bottom of a tall wide roadmap), 1 pre-existing (picked box can hide behind the sheet), notes left for the person"
-test-verdict: "pass: at 3d65362b go test -race -count=1 ./... RC=0, go vet ok, npm test 321/321, build leaves dist unchanged, e2e 156/156 Chromium and Firefox; DoD 1-6 and 8-13 verified; exercised on a scratch board (branch, join, skipping join, 2 swimlanes, unplaced, arrow keys, light/dark 1440/390); read-only milestones dir gives HTTP 500, message shown, file unchanged; page colour write and CLI goal write in parallel both landed; DoD 7 (seen by a person) left open for the person"
-review-verdict: "accept: every definition-of-done item an agent can check is met, no blocker; two small layout edges go back once as fix-now"
-review-round: 2
+review-gaps: |-
+  note: edge: core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte focusTarget - on a narrow window the arrow keys can select a box that stays cut off at the edge (measured at 390px, chain of 6: 23 of 208px visible for the 4th and 6th). Fix: after focus() call scrollIntoView({block: "nearest", inline: "nearest"}), with an e2e check at 390px.
+  note: limit: core/web/ui/src/widgets/roadmap-graph/model/geometry.ts arrowPath - dashed joins that use the same gap lie on one line, as its shortcut comment says. It takes few joins: with 7 placed milestones and 3 extra joins, all three shared a stretch and could not be told apart there; the side sheet's After line names the predecessors.
+  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join.
+  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte openSheet - on the desktop the opened sheet narrows the picture, so a clicked box near the right edge can end up out of view; the same before this ticket.
+hunt-verdict: "pass: bughunt done at 64fe273c, 1 change (edge, not a blocker: keyboard selection can leave a box partly cut off; noted), 0 pre-existing"
+test-verdict: "pass: at 64fe273c npm test 321/321, rebuilt dist identical, go vet and go test -race -count=1 ./... RC 0, e2e 158/158 Chromium and Firefox; DoD 1-6 and 8-13 checked in tree; scratch board: branch, join and skipping join drawn, goal/meter/sheet correct at 1440 and 390 light and dark; read-only milestones folder gives 500 shown on page with files unchanged; 5 rounds of 3 parallel writes all landed; DoD 7 (seen by a person) left for the person"
+review-verdict: "accept: no blocker; every definition-of-done item an agent can check is met at 64fe273c. Run here: npm test 321/321, fresh build equals the committed dist, go test ./... exit 0, the 20 roadmap and milestone e2e tests in Chromium and in Firefox. The full e2e suite was not rerun here; testing ran it on this same commit"
+review-round: 3
 review-verdict-gaps: |-
-  note: edge: fix-now: RoadmapPage.svelte, the max-width 759px block - on a phone the side sheet opens below the picture and all unplaced boxes, out of view, so a tap seems to do nothing (390x844, 5 unplaced: sheet at y=1508, 0px visible; before this ticket 226px were). Fix: scroll the sheet into view when a milestone is opened at that width, with an e2e check that it is visible.
-  note: edge: fix-now: RoadmapGraph.svelte .frame lost max-height: 100% - on a roadmap both wide and tall the sideways scrollbar sits at the bottom of the whole picture, out of view (1100x700: frame ends at y=2118). Fix: on the desktop let .graph be the one scroller in both directions, keep the own frame at phone width.
-  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join (pre-process note).
-  note: limit: two extra joins that use the same gap share a stretch of line (shortcut comment in geometry.ts arrowPath).
-  note: elsewhere: RoadmapPage.svelte onopen - opening the side sheet narrows the picture, and a clicked box near the right edge can end up out of view; the same before this ticket.
+  note: edge: core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte focusTarget - on a narrow window the arrow keys can select a box that stays cut off at the edge (measured at 390px, chain of 6: 23 of 208px visible for the 4th and 6th). Fix: after focus() call scrollIntoView({block: "nearest", inline: "nearest"}), with an e2e check at 390px.
+  note: limit: core/web/ui/src/widgets/roadmap-graph/model/geometry.ts arrowPath - dashed joins that use the same gap lie on one line, as its shortcut comment says. It takes few joins: with 7 placed milestones and 3 extra joins, all three shared a stretch and could not be told apart there; the side sheet's After line names the predecessors.
+  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join.
+  note: elsewhere: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte openSheet - on the desktop the opened sheet narrows the picture, so a clicked box near the right edge can end up out of view; the same before this ticket.
 review-check: |-
-  1. cd /home/rukawa/orca/workspaces/jaira/ae8r5g && go build -o ~/ai-tmp/jaira-ae8r5g ./cmd/jaira (without Go on the host use the docker line in .ai/web-board-redesign/common.md)
-  2. Make a throwaway board: mkdir ~/ai-tmp/road && cd ~/ai-tmp/road && export HOME=$PWD/home JAIRA_HOME=$PWD/home/.jaira && mkdir -p home && git init && git config user.name me && git config user.email me@example.invalid && git commit --allow-empty -m init && ../jaira-ae8r5g init
-  3. Run: J=../jaira-ae8r5g; $J milestone create alpha --goal "first round" --after ""; $J milestone create beta --goal "second" --after alpha; $J milestone create gamma --goal "third" --after beta; $J milestone create delta --goal "joins" --after gamma,alpha; $J milestone create eps --goal "branch" --after alpha; $J milestone create loose --goal "not placed"
+  1. Build: cd /home/rukawa/orca/workspaces/jaira/ae8r5g && go build -o ~/ai-tmp/jaira-ae8r5g ./cmd/jaira (without Go on the host use the docker line in /home/rukawa/projects/jaira/.ai/web-board-redesign/common.md)
+  2. Open a new terminal and make a throwaway board: mkdir -p ~/ai-tmp/road2/home && cd ~/ai-tmp/road2 && J=~/ai-tmp/jaira-ae8r5g && export HOME=$PWD/home JAIRA_HOME=$PWD/home/.jaira && git init && git config user.name me && git config user.email me@example.invalid && git commit --allow-empty -m init && $J init
+  3. Fill it: $J milestone create alpha --goal "first round" --after ""; $J milestone create beta --goal second --after alpha; $J milestone create gamma --goal third --after beta; $J milestone create delta --goal joins --after gamma,alpha; $J milestone create eps --goal branch --after alpha; $J milestone create loose --goal "not placed"
   4. Run: $J web --port 0. Open the address it prints and click Roadmap on the left.
-  5. Seen by a person, branch and join: alpha, beta, gamma, delta stand in one line from left to right; eps stands under beta with a solid arrow from alpha; a dashed arrow runs from alpha below beta and gamma to delta, never behind a box.
-  6. Click beta. A dark ring is round it, a small + is under it, and the sheet on the right shows its goal, progress and Edit.
-  7. Press Right, then Left. The ring goes to gamma and back to beta. Press Down twice. It goes to the small +, then to eps.
-  8. Look under the picture: loose is a box under "Not on the roadmap".
-  9. Seen by a person, phone width: make the window 390px wide (F12, device view). The picture scrolls sideways, the page does not. Tap beta: its sheet must come into view.
+  5. Seen by a person, branch and join: alpha, beta, gamma, delta stand in one line from left to right. eps stands under beta with a solid arrow from alpha. A dashed arrow runs from alpha below beta and gamma to delta, never behind a box.
+  6. Each box shows its goal and 0/0 without a click. loose is a box under "Not on the roadmap".
+  7. Click beta. A ring is round it, a small + is under it, and the sheet on the right shows goal, progress and Edit.
+  8. Press Right, then Left. The ring goes to gamma and back to beta. Press Down twice. It goes to the small +, then to eps.
+  9. Seen by a person, phone width: press F12, open the device view, set 390px. The picture scrolls sideways, the page does not. Tap beta: its sheet comes into view.
+  10. Stop the server with Ctrl-C and close the terminal.
 ---
 
 # Web board redesign: roadmap drawn left to right with goals
@@ -76,7 +87,8 @@ review-check: |-
   proof: npm test 321/321, e2e 156/156 Chromium and Firefox, go test ./... exit 0; dist rebuilt; core/release/notes/AE8R5G.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md, 'Roadmap view'
-- [ ] seen by a person: a roadmap with a branch and a join, and phone width
+- [x] seen by a person: a roadmap with a branch and a join, and phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
   proof: e2e 'the roadmap draws a branch and a join left to right, with every [+], and the arrows follow'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
@@ -158,3 +170,10 @@ No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 04:39 · Kinan** — Review fix-now closed: openSheet() in RoadmapPage scrolls the sheet into view (box, unplaced box, Enter; also when the same milestone is tapped again). Bughunt change 2 closed too: .graph is stretched again so .frame's max-height binds and its horizontal scrollbar stays in the window. Left: the pre-existing hunt finding (box hidden behind the sheet on desktop). Both new e2e checks were red on 3d65362b. Screenshots not retaken; the e2e measures positions at 390 and 1280.
 - **2026-12-23 04:44 · Kinan** — critique round 3 (only 1a688d9f against the review fix-now and bughunt change 2; 66 lines without dist, so optimize stays its own pass): both closed, nothing new. openSheet is the one place all three ways of opening use, and scrollIntoView with block nearest is what BoardPage, SearchDialog and LaneEditor do. The frame limit is the line the ticket had dropped (52f8e735), with .graph stretched so it has a height to count from. Let stand: the pre-existing box behind the sheet on desktop (note 03:54). Read only, no tests run in this lane.
 - **2026-12-23 04:46 · Kinan** — optimize round 3: one test cleanup in core/web/ui/e2e/move.e2e.ts, no app change, so dist and release note stay. Checked with a binary built from this tree: npm test 321/321, roadmap e2e 15/15 in Chromium and in Firefox. NOT run here: the full e2e suite and go test ./...; testing owes both.
+- **2026-12-23 05:08 · Kinan** — bughunt: change: core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte:25-28 (focusTarget, called from RoadmapPage.svelte:264 and :177) with the left-to-right geometry in model/geometry.ts:9,44 - class: a move of the selection onto a box that is already partly in the frame; focus() alone leaves it cut off at the edge, the browser scrolls only when the box is wholly outside. Example: 390x800, a chain of 6, Right arrow from the first box: every second box is selected with 23 of its 208px visible, name out of sight (360: 8px, 430: 43px, 600: 24px, 1000: 84px, 1280: 108px at worst). The build before the ticket (52f8e735) showed the whole box at every one of these widths in Chromium. Not a blocker: a strip of the box stays visible and Enter acts on the right milestone. ran: playwright probe with 500ms between keys, new build in Chromium and Firefox, old build in Chromium (exit 0)
+- **2026-12-23 05:08 · Kinan** — hunt report: 1 finding, 1 change, 0 blockers, a note on AE8R5G; the two change findings of the first hunt no longer reproduce | read whole: none, no new source file; read as a diff since 3d65362b: RoadmapPage.svelte, RoadmapGraph.svelte, move.e2e.ts, release note, spec; dist rebuilt from source and identical; npm test 321/321, e2e 158/158 in Chromium and in Firefox | not checked: go test (no Go file changed since 3d65362b), a real phone; one Firefox run of my own scratch probe failed and passed on the rerun, its cause was not looked into
+- **2026-12-23 05:08 · Kinan** — bughunt: done at 64fe273c - 1 finding (1 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/AE8R5G.md core/web/ui/dist/assets/index-BLoTzS6F.js core/web/ui/dist/assets/index-BZsldUmW.css core/web/ui/dist/assets/index-CPmRcQdc.js core/web/ui/dist/assets/index-CPwPhJZn.js core/web/ui/dist/assets/index-CeLEarkL.css core/web/ui/dist/assets/index-CmIB5KdV.js core/web/ui/dist/assets/index-Crx3Tva2.css core/web/ui/dist/assets/index-DXIjtou2.css core/web/ui/dist/assets/index-g0af4tuQ.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/entities/milestone/index.ts core/web/ui/src/entities/milestone/model/ratio.test.ts core/web/ui/src/entities/milestone/model/ratio.ts core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte core/web/ui/src/entities/milestone/ui/MilestoneMeter.svelte core/web/ui/src/features/edit-milestone/ui/ChoosePlus.svelte core/web/ui/src/features/edit-milestone/ui/ConfirmRemove.svelte core/web/ui/src/features/edit-milestone/ui/ConnectPicker.svelte core/web/ui/src/features/edit-milestone/ui/MilestoneForm.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts core/web/ui/src/widgets/roadmap-graph/model/geometry.ts core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte docs/superpowers/specs/2026-12-19-web-board-design.md
+- **2026-12-23 05:36 · Kinan** — testing: note: edge: selection moved by keys onto a box partly in the frame stays cut off (bughunt 05:08; RoadmapGraph.svelte focusTarget); not a blocker - box stays selected, Enter acts on it; fix: after focus() call scrollIntoView({block:'nearest',inline:'nearest'}), e2e at 390px over a chain of 6
+- **2026-12-23 05:51 · Kinan** — review: done at 64fe273c
+- **2026-12-23 05:52 · Kinan** — report: web roadmap drawn left to right with goal and progress on each box, side sheet, unplaced milestones and dialogs in the new look; branches, joins, every [+] and Edit kept; server unchanged. Head 64fe273c, pushed, all suites green (npm 321/321, e2e 158/158 Chromium and Firefox, go test -race ok) | signoff, context 274k of 1000k (cockpit's figure for the session this dispatcher ran in), cache warm 60 min after the last answer | open: a person looks at a roadmap with a branch and a join and at phone width (steps in review-check). Edges left as notes: at phone width the arrow keys can select a box that stays cut off (23 of 208px, fix: scrollIntoView after focus in RoadmapGraph.svelte); dashed joins in the same gap share one line; on the desktop the side sheet can cover the clicked box near the right edge (before this ticket too).
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force

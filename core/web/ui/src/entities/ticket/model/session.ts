@@ -20,6 +20,10 @@ export function roughAge(ms: number): string {
   return `${Math.floor(m / 1440)}d`;
 }
 
+// The one rule for "an agent is at work", for the cards and the agents menu: a
+// session that has gone quiet, or whose time cannot be read, names no agent.
+const atWork = (s: BoardSession, staleAfterMs: number, now: number) => now - Date.parse(s.updated_at) <= staleAfterMs;
+
 // One line per session that has a focus or a ticket; the others say nothing.
 // One that has not checkpointed for staleAfterMs (the server's rule) is dimmed,
 // not removed: a crashed session's last focus is still the most useful thing.
@@ -28,8 +32,7 @@ export function sessionLines(sessions: BoardSession[], staleAfterMs: number, now
     .filter((s) => s.focus || s.ticket_id)
     .map((s) => {
       const t = Date.parse(s.updated_at);
-      const age = Number.isNaN(t) ? 0 : now - t;
-      const quiet = age > staleAfterMs;
+      const quiet = !atWork(s, staleAfterMs, now);
       return {
         id: s.id,
         quiet,
@@ -38,10 +41,19 @@ export function sessionLines(sessions: BoardSession[], staleAfterMs: number, now
         handle: s.ticket_id ? s.ticket_id.slice(-6) : '',
         model: s.model ?? '',
         reasoning: s.reasoning ?? '',
-        note: quiet ? `quiet ${roughAge(age)}` : '',
+        note: !quiet ? '' : Number.isNaN(t) ? 'quiet' : `quiet ${roughAge(now - t)}`,
       };
     });
 }
 
 // How many are at work: the quiet ones are listed but not counted.
 export const live = (lines: SessionLine[]) => lines.filter((l) => !l.quiet).length;
+
+// What the agent on a ticket is doing, by ticket id; of two on one ticket the
+// newest counts.
+export function workOf(sessions: BoardSession[], staleAfterMs: number, now = Date.now()): Map<string, { doing: string; model: string }> {
+  const working = (sessions ?? [])
+    .filter((s) => s.ticket_id && atWork(s, staleAfterMs, now))
+    .sort((a, b) => Date.parse(a.updated_at) - Date.parse(b.updated_at));
+  return new Map(working.map((s) => [s.ticket_id!, { doing: s.focus ?? '', model: s.model ?? '' }]));
+}
