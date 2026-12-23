@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T15:08:14Z
+updated-at: 2026-12-23T15:27:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1365948
 claimed-at: 2026-12-23T14:42:25Z
@@ -59,7 +59,8 @@ review-gaps: "Round 2, after the merges of S95K9J and 6NACPE. Removed: the toast
 - [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
 - [x] No message offers Undo; filing and archiving offer Restore (decision Kinan 2026-12-23)
   proof: features/edit-ticket/model/store.svelte.ts offerRestore; e2e 'File away of one, of several, and Archive offer Restore' asserts no Undo
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: testing at 53a905c3: e2e chromium 216/216 and firefox 216/216, no test name of origin/feat/web-board dropped (151 to 159); critique round 3 found each panel action once
 - [x] Search never runs a row the person did not see selected: while the tickets are still being asked for nothing is preselected and Enter does nothing; a row chosen with the arrows stays chosen when the answer lands (unit test and e2e with a held answer)
   proof: search.test.ts 'nothing is preselected while the answer is out'; e2e 'while the answer is out nothing is preselected, and a chosen row stays chosen'
 - [x] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
