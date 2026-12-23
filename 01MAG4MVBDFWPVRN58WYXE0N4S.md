@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:19:49Z
+updated-at: 2026-12-23T11:19:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -187,3 +187,4 @@ Let stand: the 30 s clock in Board.svelte beside the one in SessionsStrip (S95K9
 - **2026-12-23 11:16 · Kinan** — review: done at fb056b5d
 - **2026-12-23 11:16 · Kinan** — report: new cards, 288px lanes in one scroller, flow map and agentic lane icons, pushed at fb056b5d with 6F39PB taken in; S95K9J was not in feat/web-board yet, so whoever merges second resolves Board.svelte, BoardPage.svelte, session.ts and the spec, and rebuilds dist | signoff, context 100k of 1000k, cache warm 60 min after the last answer | open for a person: DoD 9 and 18 (look and drag), and DoD 13: the card asks by its lane only, an open question in a work lane shows only in Needs me and h (follow-up VEA1MT)
 - **2026-12-23 11:18 · Kinan** — decision (Kinan 2026-12-23, by accepting the ticket): definition-of-done item 13 holds in its narrower form. A card says Asks you only in a person's lane; an open question in a work lane shows only in Needs me and under h, until VEA1MT is done.
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force
