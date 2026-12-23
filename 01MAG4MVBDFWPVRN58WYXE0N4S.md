@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:19:46Z
+updated-at: 2026-12-23T11:19:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -105,7 +105,8 @@ review-check: |-
   proof: Flow.svelte aria-label with count; core/web/ui/e2e/move.e2e.ts 'a drop low ... no card hides under its header'; forced-colors + reduced-motion screenshot: marks and ticks visible, ring animation none
 - [x] Acceptance rule: naming no blocker is better than naming a wrong one, and showing no agent is better than showing one that has stopped
   proof: session.test.ts 'work by ticket...' (quiet/undated session names no agent); card.ts stateBadge 'Blocked' when several blockers
-- [ ] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
+- [x] seen by a person: the tilted drag picture of one and of three cards follows the pointer in Firefox and Chrome, and dragging to the edge scrolls the board
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 
 ## Options
 
