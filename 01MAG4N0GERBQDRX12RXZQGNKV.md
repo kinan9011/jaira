@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T21:48:56Z
+updated-at: 2026-12-23T21:48:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
@@ -38,13 +38,7 @@ round: 12
 back-from: signoff
 back-by: person
 back-count: 1
-review-gaps: |-
-  note: edge: core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:27 told() and widgets/ticket-panel/ui/Foot.svelte:37 leave() - a write that lands with a warning ("Moved, but not filed away", "not pushed yet", "could not be queued") tells the warning only in the panel. Accept, then close the panel before the answer: the toast says "moved to Done" and nothing of the warning; it shows again only when that ticket is reopened. The move itself did land, and it was silent before this ticket too. Fix: when the panel no longer shows the ticket, add noticeOf and unqueuedOf to the toast and let it stay, as Restore does.
-  note: edge: core/web/ui/src/pages/logbook/ui/LogbookPage.svelte:45 - Restore pressed on the Logbook page, then another page opened, then the server refuses: no message until the Logbook is opened again. Fix: tell it in a toast when the page is no longer shown.
-  note: edge: core/web/ui/src/features/global-search/ui/SearchDialog.svelte:52 - Ctrl K pressed before the repository list has answered: "Create epic" arrives on top and takes the selection from "Go to the board". The new row is drawn as selected and nothing is written. Fix: keep the row that had the selection, as for the late recent tickets.
-  note: limit: when the answer of a write is lost on the way (connection cut), the message says "not accepted: Failed to fetch" although the server may have done it; the board shows the true lane.
-  note: limit: at 390 px a message that stays covers most of the open ticket's title until it is closed; it stays clear of the action buttons and the tabs.
-  note: elsewhere: core/web/ui/src/features/move-ticket/model/moves.ts:10 - a drag or m drops the server's warning that no definition-of-done item is ticked; there before this change, new ticket
+review-gaps: "Optimize of 543f88db..a9a2bf23: nothing removed. Left: ':hover' beside the pointer flag in Toast.svelte (removing it changes how a tapped toast behaves on a phone); the pointer-on-toast loop that stands twice in move.e2e.ts (one copy is frozen for 29XD4Y, fold both once that has landed); hub.go and hub_test.go (frozen, nothing superfluous seen). The gaps of the earlier review at 543f88db are in this field in commit a9a2bf23."
 test-verdict: "pass: at 543f88db npm test 401/401, vite build equals committed dist, go vet + go test -race ./... RC=0, e2e chromium 238/239 and firefox 238/239 (one other-ticket timing test each, 3/3 green alone). DoD 1-6, 8-14 hold; 7 and 15 (seen by a person) left open. Probed 176 cases (11 write paths x refused/failed/late/answer-lost x panel closed/other ticket/page/repo) plus File away dialog and toast Restore: every refusal and failure is visible; two parallel moves/restores: one lands, one refused. Edges noted: lost answer says not done; two places say a refused Restore twice; refused Logbook Restore silent after leaving the page"
 hunt-verdict: "pass: bughunt done at 543f88db, 2 change (both edges, no blocker, notes for the person), 0 pre-existing, 0 filed"
 review-verdict: "accept: the definition of done is met and the last review's blocker is closed (a refused Accept, Answer, Give back or filing is told when its panel is gone, checked against the real server); no blocker found, three edges noted"
