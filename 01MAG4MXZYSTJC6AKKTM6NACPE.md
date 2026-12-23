@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T04:11:57Z
+updated-at: 2026-12-23T04:35:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3643617
 claimed-at: 2026-12-23T04:11:18Z
@@ -37,6 +37,10 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: |-
+  Folded: the lane-list loop in internal/cli/web_panel.go and web_source.go into webLanes; the 'archive' badge rule in App.svelte into the existing badgeLane, its nested tint conditions into a table; the two dialog-draft checks in TicketPanel.svelte. Removed: locals that only copied props and a key conditional in Ask.svelte, the exports GIVE_BACK and REJECT, a once-used value in Overview.svelte, CSS repeated by .scroll > * or by the base rule, dynamic imports and a second place table in places.test.ts, two stale comments. Fixed a race in the e2e test 'a board without in-progress' (it read the Move button once, before the board refreshed).
+  Left: the 30-second clock in both TicketPanel.svelte and SessionsStrip.svelte (five lines; sharing needs a new module); --flag-answer and --flag-signoff in styles.css, unused now, because 815N4H removes that whole block; giveBack and reject in actions.svelte.ts, alike but with different bodies.
+  Open, sent back: a dialog opened right after another one closed is lost, see the note.
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
