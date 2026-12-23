@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T09:32:28Z
+updated-at: 2026-12-23T09:32:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-3727671
 claimed-at: 2026-12-23T09:28:44Z
@@ -68,6 +68,7 @@ claimed-at: 2026-12-23T09:28:44Z
 - [ ] File and archive toast: in features/edit-ticket/model/ one offerRestore(repo, tickets: {id, handle}[], text) that calls say(text, Restore). Restore posts '/restore' one ticket after the other through post(), then says '<HANDLE> is back on the board' or '<n> tickets are back on the board', or names each one that stayed with refusalOf(), and adds noticeOf()/unqueuedOf() when there is one. Pure restoredText() tested for all back, some back, none back, with a warning. Call it after a successful 'logbook' and 'archive' act of the panel (text '<HANDLE> is in the logbook' / '<HANDLE> is archived'). Reject and Delete get no toast
 - [ ] FileAwayDialog: after an answer call offerRestore for done.filed ('<n> tickets are in the logbook'). Nothing kept, no push error, not_queued empty: close the dialog, the toast tells it. Otherwise the dialog stays as today with its list, errors, Close and Open logbook, and the toast waits behind it. Open logbook must stay reachable in the clean case too: note 'plan 3'. Change the question's 'There is no undo; ...' to 'They leave <Lane> for the logbook, where each can be restored.' Keep: Esc cannot leave it while filing, unsaved text blocks it, hidden count
 - [ ] Search model, test first (features/global-search/model/search.ts): recent(tickets, n) newest updated_at first, unreadable dates last; matching(commands, q) case-insensitive on the text, all for an empty q; selected(keys, chosen, pending) => chosen while it is still listed, else null while pending, else the first key; stepped(keys, current, dir) wraps at both ends, down from nothing is the first, up from nothing the last
+- [ ] SearchDialog.svelte: props commands: {text, key, run}[] and recent: Hit[] (read once when it opens, so a live update does not shift rows under the cursor). Empty box: 'Recently touched' (4) then 'Commands'. Typed: today's repository groups, then 'Commands'. Failed search, errors per repository and 'Only the newest 50' stay shown, also beside matching commands; 'No ticket matches.' when only commands match, 'No ticket or command matches.' when nothing does. Look: .big-in, .hits, .item, width 640, margin-top 12vh. Keep aria-label 'Search all repositories', role option/listbox, closeBeside, the input-method guard
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Undo: the server has none, and a move back is a new checked move. The person moves the ticket again. Features the design leaves out stay, in the new look: nothing that works today is lost.
