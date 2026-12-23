@@ -26,14 +26,14 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:42:49Z
+updated-at: 2026-12-23T17:47:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
 outcome-what: "Search and command palette, restyled move picker, refusal dialog and key list, a toast after every move, E and B keys, held Enter ignored in dialogs, left-out cards named. Picker, refusal dialog and search rows follow the board; a stale card is sent with the lane the person saw so the server refuses it by name. The dialog and picker name no lane from an unanswered move. This round: a chosen or focused recent search row that leaves the board selects nothing and the focus returns to the input; a hit moved to the shown board takes its board name. Then the spec's Search bullet was brought up to that behaviour."
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found Enter could open another ticket after a row left, and a row naming its old board."
 outcome-resolves: "Search lists tickets and commands with arrows and Enter, errors shown. Both review fix-now lines closed: npm test 400/400; e2e Chromium 225/225; Firefox 224/225 with the one failure a fault in the new test, fixed and rerun with the 8 search tests in both browsers. Checked for the change: concurrency (row removed or moved by another writer), error and input cases unchanged, no new trusted input. Not run: full go test (core/web and core/release only). After that only the design spec changed (DoD 6, critique round 8): no dist rebuild, no suite run."
-review-summary: "none"
+review-summary: "Ctrl K in 'jaira web' now lists the last written tickets and every page command beside the ticket hits; the selection follows a row and not a place, so Enter runs only a row the person saw marked. The lane picker, the refusal dialog and the key list have the new look; a refusal is named in the title, the override asks once more, and a dialog says where a card is now if another session moved it. A new shared toast tells where moved tickets went, is read out by screen readers, waits behind dialogs, and offers Restore after File away and Archive. E and B open Epics and Board. Full review (77 lines changed since 0ba3330f); both edges of that review are closed. What is missing: a refused Accept or Answer says nothing once its panel is closed."
 round: 9
 back-from: critique
 back-by: lane
