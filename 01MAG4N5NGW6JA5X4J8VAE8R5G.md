@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:12:37Z
+updated-at: 2026-12-23T04:12:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-3671228
 claimed-at: 2026-12-23T04:12:26Z
@@ -159,3 +159,4 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 - **2026-12-23 04:12 · Kinan** — review: fix-now: 1. core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte: at 759px and less the opened side sheet is out of view; scroll it into view when a milestone is opened, and check that in e2e at 390px.
 2. core/web/ui/src/widgets/roadmap-graph/ui/RoadmapGraph.svelte .frame and RoadmapPage.svelte .graph: the sideways scrollbar of a wide and tall roadmap is out of view; on the desktop let .graph scroll both ways, keep the own frame at phone width.
 No blocker, the verdict is accept. Rebuild dist after the change.
+- **2026-12-23 04:12 · Kinan** — review: done at 3d65362b
