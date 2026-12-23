@@ -344,8 +344,8 @@
   p, h3 { margin: 0; }
   h3 { margin-top: 8px; font-size: 12px; color: var(--text2); }
   .editor .sheet { list-style: none; margin: 0; padding: 4px 16px; }
-  li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
-  li:last-child { border: 0; }
+  .sheet > li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 48px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+  .sheet > li:last-child { border: 0; }
   .what { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
   .what > div { min-width: 0; }
   .what strong { font-weight: 500; }

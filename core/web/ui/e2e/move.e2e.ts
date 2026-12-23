@@ -4099,4 +4099,56 @@ test('switching a lane off asks once, switching on is one click, and a lane with
   assert.equal(await editor().getByRole('button', { name: 'Keep' }).count(), 0);
 });
 
+// The release notes page over an answer made up here.
+async function notesAnswer(answer: { status?: number; json?: object } | 'never', t: TestContext) {
+  await page.route(/\/release$/, (r) => (r.request().method() !== 'GET' ? r.fulfill({ status: 204 }) : answer === 'never' ? undefined : r.fulfill(answer)));
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 1000, height: 500 });
+  await page.evaluate(async () => {
+    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
+    location.hash = `#/${repos.find((r) => r.start)!.key}/notes`;
+  });
+  await page.reload(); // the answer is asked for again
+}
+
+test('the release notes are all on one page, unread ones marked, and the arrow keys go through them', async (t) => {
+  const changes = (v: string) => Array.from({ length: 8 }, (_, i) => ({ text: `${v} change ${i} with \`code\` <b>not markup</b>`, important: i === 0 }));
+  const notes = ['Unreleased', '0.9.0', '0.8.0', '0.7.0', '0.6.0'].map((version) => ({ version, changes: changes(version) }));
+  await notesAnswer({ json: { current: '0.9.0', since: '0.8.0', unread: 2, notes } }, t);
+  const heading = (name: string) => page.getByRole('heading', { name, exact: true });
+  await heading('0.6.0').waitFor();
+  assert.deepEqual(await page.locator('.notes h2').allInnerTexts(), ['Next release', '0.9.0', '0.8.0', '0.7.0', '0.6.0']);
+  await page.getByText('since 0.8.0 · 2 unread').waitFor();
+  assert.deepEqual(await page.locator('.notes .head').allInnerTexts().then((all) => all.map((h) => /New/.test(h.replace('New release', '')))), [true, true, false, false, false]);
+  assert.match(await page.locator('.notes .head').first().innerText(), /On this branch/);
+  assert.equal(await page.locator('.notes li').count(), 40);
+  assert.equal(await page.locator('.notes li.important .bang').count(), 5);
+  assert.equal(await page.locator('.notes code').count(), 40);
+  assert.equal(await page.locator('.notes b').count(), 0);
+  const top = async (name: string) => {
+    await until(async () => { const b = await heading(name).boundingBox(); return !!b && b.y >= 0 && b.y < 140; }, `${name} never reached the top`);
+  };
+  for (const [key, want] of [['ArrowLeft', '0.9.0'], ['ArrowLeft', '0.8.0'], ['ArrowRight', '0.9.0'], ['ArrowRight', 'Next release'], ['ArrowRight', 'Next release'], ['ArrowLeft', '0.9.0']]) {
+    await page.keyboard.press(key);
+    await top(want);
+  }
+  // Scrolled by hand, the keys go on from what is on screen.
+  await heading('0.7.0').evaluate((h) => h.scrollIntoView({ block: 'start' }));
+  await page.keyboard.press('ArrowRight');
+  await top('0.8.0');
+});
+
+test('the release notes say loading, a failed load and no notes', async (t) => {
+  for (const [answer, text] of [
+    ['never', 'Loading…'],
+    [{ status: 500, json: { error: 'boom' } }, 'The release notes could not be loaded.'],
+    [{ json: { current: '1.0.0', unread: 0, notes: [] } }, 'This build carries no release notes.'],
+  ] as const) {
+    await page.unrouteAll({ behavior: 'ignoreErrors' });
+    await page.goto(url);
+    await notesAnswer(answer, t);
+    await page.locator('.notes').getByText(text).waitFor();
+  }
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));

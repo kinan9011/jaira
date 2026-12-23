@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:25:06Z
+updated-at: 2026-12-23T14:44:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -43,12 +43,15 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'switching a lane off asks once...'; LaneEditor.svelte; core/lane/order.go Remove
 - [x] The Default board section and lane edit, new, publish, refresh and adopt are still there
   proof: e2e lane editor and default board tests; SettingsPage.svelte Default board, LaneEditor.svelte Edit/New/Publish/Refresh/Adopt
-- [ ] All release notes are on one page, unread ones marked
+- [x] All release notes are on one page, unread ones marked
+  proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: full e2e 194/194 (Chromium), npm test 375/375; no existing assertion dropped
 - [x] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
   proof: e2e 'at phone width the arrow keys scroll the selected roadmap box fully into view'; RoadmapGraph.svelte focusTarget
 - [x] A long epic short name can be read in full on the epic's sheet (EpicList.svelte), also without a mouse
@@ -61,12 +64,15 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'switching a lane off asks once, switching on is one click, and a lane with tickets stays on...'
 - [x] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
   proof: e2e 'the Notify me switch is the header's bell...'; notify.svelte.ts notifyState
-- [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
+- [x] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
+  proof: e2e 'the release notes are all on one page...' and 'the release notes say loading, a failed load and no notes'
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
   proof: same e2e, 28 combinations; TicketCard.svelte
 - [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
   proof: switch-off question in LaneEditor.svelte; TicketCard.svelte wraps at phone width; e2e for both
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
+- [ ] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
+- [ ] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
 
 ## Options
 
@@ -89,10 +95,10 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
 - [x] LaneEditor.svelte rows as the design: one .sheet, 48px rows with icon in the lane's colour, name, id, source, tier, drifted, description, then Edit, Publish, Refresh, up, down, switch; at 390px the controls go under the name. Lanes that are off follow under their own heading with Edit and a switch that is off. laneColour(id, lanes = board.lanes) takes the editor's lanes, so another board's colours stay. Take entities/lane/model/icon.ts and its index line byte for byte from origin/feat/zqgnkv, and the 'up' icon line from origin/feat/6nacpe, so the merges are clean
 - [x] LaneEditor.svelte behaviour: switch off opens the question that Remove opens today (Switch off / Keep), switch on is addLane; the answer of a write is shown under the row it is about, else on top; after a write the focus returns to the control pressed (busy disables it) or, when the row changed lists, to its switch. New lane, file form, shared, adopt, warnings, refusals in the new look with .btn, .badge, .field
-- [~] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
-- [ ] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
-- [ ] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
-- [ ] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
+- [x] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
+- [x] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
+- [x] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
+- [~] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
 - [ ] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
 
 ## Progress
@@ -111,3 +117,4 @@ claimed-at: 2026-12-23T14:06:06Z
 - Aliases: 6NACPE and ZQGNKV both still use them (checked 2026-12-23), so item 6 stays for the second round.
 - **2026-12-23 14:09 · Kinan** — pre-process: input classes. Empty: no lanes, no notes in the build, no epic name beside the title. Large: about 45 releases on one page, a 200-letter lane or epic name, a hand-written model name (dropdown). Special characters: Cyrillic in the languages; notes, lane and epic texts stay text, never markup. Two at once: another session moves a ticket into the lane being switched off (server refuses), quick double picks (the newest answer speaks for its row, tests exist), a repo switch while a write is out (tests exist). Halfway failure: a lost answer keeps what was typed (tests exist). Permissions: browser notifications blocked, unsupported or dismissed; storage switched off, where compact cards only last for the visit. CRLF, Windows and paths: not touched. Blocker rule: default.
 - **2026-12-23 14:11 · Kinan** — in-progress: the roadmap arrow failure reproduced as guessed: focus() alone leaves the box partly outside the .frame at 390px; preventScroll + scrollIntoView(nearest) fixes it. All three edges reproduced by failing e2e before the fix.
+- **2026-12-23 14:42 · Kinan** — teamlead 2026-12-23, through the dispatcher: definition-of-done items 21 and 22 (from the review of 6NACPE) are done in the second round, together with item 6, after ZQGNKV is merged into feat/web-board, because ZQGNKV changes TicketPanel.svelte too. Open items 6, 21 and 22 are no finding in the first critique and optimize round. 6NACPE is in feat/web-board (7d0f28a4): it is merged into this branch once the first round's in-progress work is committed. Stop before testing until ZQGNKV is in. The final report names the head sha and, for that head, e2e Chromium, e2e Firefox, npm test, go test, hunt and review verdict. The items 'seen by a person' stay open; the teamlead carries out the acceptance.
