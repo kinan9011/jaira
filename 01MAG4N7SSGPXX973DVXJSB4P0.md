@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:59:40.001Z
+updated-at: 2026-12-23T05:00:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-532299
 claimed-at: 2026-12-23T04:50:57Z
@@ -135,3 +135,4 @@ Read and let stand: one shared sweep with a filter (pre-process note), kept line
 - **2026-12-23 04:30 · Kinan** — testing: note: edge: class: a File away that races 'jaira logbook --all' in another process lists tickets the other one filed as load errors in kept; example: 20 counted, web filed 13, kept holds 'REVFB8: REVFB8: ticket: not found' although each ticket is filed exactly once, nothing lost; fix: in internal/cli/web_logbook.go treat a not-found line of the sweep as 'is no longer in done' (same function as the bughunt kept findings)
 - **2026-12-23 04:50 · Kinan** — testing: sent back for the hunt blocker (bughunt: change: blocker, web_logbook.go:46; class: place read from the absolute path; test with a repository under a folder named archive). The other five bughunt: change: notes and my edge note ride along; look first at the stale-ref case in web_logbook.go:121-132, it touches DoD 10 (a ticket neither filed nor named).
 - **2026-12-23 04:59 · Kinan** — in-progress after testing: all six bughunt change: notes and the testing edge are fixed in fcceec8b. Choices: FileLane with a chosen set now reports only those tickets (one line each, gone or moved included; whole-lane 'logbook --all' unchanged). Same path-substring fault was in 'jaira show' (tickets.go filedAway), fixed with it. A rejected leftover file gets place 'board' (no Restore). Esc twice closes a dialog despite oncancel, hence showModal in onclose. Not tried: two logbook files with the same frontmatter id (hunt's 'not checked' line).
+- **2026-12-23 05:00 · Kinan** — critique round 3: nothing to change. Read only fcceec8b against the six bughunt: change: notes and the testing edge; each is answered: (1) place comes from ticket.InArchive/InLogbook, one rule that link.PlaceOf and 'jaira show' share; (2) stale ref: a ticket the sweep took up is filed or named by the sweep, every other asked one by FileAway, handles are resolved first; (3) kept holds asked tickets only; (4) the dialog stays while busy; (5) a rejected leftover is place board; (6) the archive is watched and in the fingerprint; (edge) filed elsewhere meanwhile reads 'is no longer in done'. The fix is in FileLane, not around it, and 'jaira logbook --all' (only = nil) keeps its wording. Read, not run. Let stand: the design doc still says 'full ids' for POST logbook; handles work too, the page sends full ids. Claim held by DZQ75T-532299 (about 9 minutes old, likely the dispatcher's); not stolen.
