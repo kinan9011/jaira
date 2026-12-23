@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:02:48Z
+updated-at: 2026-12-23T16:10:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3227750
 claimed-at: 2026-12-23T16:02:48Z
@@ -65,8 +65,8 @@ hunt-verdict: "fail: bughunt done at a356c32a, 2 change (1 blocker MoveHost.svel
   proof: testing at 53a905c3: e2e chromium 216/216 and firefox 216/216, no test name of origin/feat/web-board dropped (151 to 159); critique round 3 found each panel action once
 - [x] Search never runs a row the person did not see selected: while the tickets are still being asked for nothing is preselected and Enter does nothing; a row chosen with the arrows stays chosen when the answer lands (unit test and e2e with a held answer)
   proof: e2e 'a held Enter runs no search row and picks no lane'; keys.test.ts 'a held Enter presses nothing in a dialog'; existing held-answer search tests
-- [ ] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
-  proof: e2e 'a move of several cards names those it left out'; move.svelte.ts moveTo; full e2e 218/218
+- [x] Every way the page moves a ticket (drag, m, Move it, a forced move, Accept, Answer, Give back) ends in a toast or a dialog, never in silence; a toast that arrives while a dialog is open waits until the dialog is gone
+  proof: move.svelte.ts send()/moveTo, actions.svelte.ts told(); e2e 'the lane picker judges by the board as it is now', 'a move of several cards names those it left out'
 - [x] Restore out of a toast tells its result: back on the board, or which ticket stayed and why, for one ticket and for several of which some fail; a 'not pushed' or 'not queued' warning is still shown
   proof: store.svelte.ts restore() (noticeOf/unqueuedOf, stays until Close); restore.test.ts; e2e refused Restore
 - [ ] Acceptance rule: showing a refused or failed write as done is worse than showing one message too many
