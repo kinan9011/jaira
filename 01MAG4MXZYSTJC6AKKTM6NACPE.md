@@ -28,14 +28,14 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T12:16:41Z
+updated-at: 2026-12-23T12:17:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3450718
 claimed-at: 2026-12-23T12:16:41Z
 outcome-what: "Ticket panel with Overview, Review, Notes and Links tabs, a decision box (Accept and Give back, or an answer field), dialogs and a foot with Move and a ... menu. This round: the blocked reason is looked up in the ticket's own board, and a lane picked for an answer or Give back stays with the typed text."
 outcome-why: "A person could not decide on a waiting ticket without scrolling; review found that a ticket of another board parked in that board's own lane lost its blocked reason, and that a picked lane fell back to in-progress while the text stayed."
 outcome-resolves: "Decision is in view without scrolling; answer saves a note and moves. Both review edges have an e2e test that failed before the fix. Checked: npm test 337, go test core/web and core/release, full e2e 185/185 Chromium and Firefox. Concurrency: a pick the ticket's lanes no longer offer is ignored. Error paths: a refused write keeps text and lane. Unusual input and permissions unchanged. Open: DoD 9, seen by a person."
-review-summary: "Full review at bf137b65. The ticket panel now has a bar (copy id, lane badge, previous/next, wide, close), the title, a decision box, four tabs and a fixed foot. The box shows the review verdict with Accept and Give back for a sign-off, or the agent's question with an answer field and a lane choice; long text scrolls inside it, so the buttons stay in view. An answer is one write: it moves the ticket, saves the answer as a note and empties the question, unless a newer question was asked. Give back, Reject and Delete are dialogs. Each decision names the lane the person saw, and the server refuses it when the ticket has left that lane. Checklists became boxes with a separate superseded button. All tabs stay mounted and typed text is kept, listed and marked on its tab. While a dialog is open no page key acts. The last fix round took the parking reason from the ticket's own board and keeps a picked lane with the text; both earlier edges are answered."
+review-summary: "none"
 round: 7
 back-from: signoff
 back-by: person
