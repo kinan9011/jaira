@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:59:23Z
+updated-at: 2026-12-23T10:03:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-3795700
 claimed-at: 2026-12-23T09:34:30Z
@@ -150,3 +150,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 09:57 · Kinan** — critique round 5: nothing left. Read only the hand-made part of merge de84086e (git show --remerge-diff) against the brief for round 5. One Popover.svelte with the align prop and our teardown onclose; all four owners (Filters on Board and on Epics, Agents, Warnings) only reset a flag there. BoardPage's onnew prop is the right place: act() handles filter actions, and the header uses the same newEpic. No conflict marker, no TickPicker / epicForm / SessionsStrip left, no 'logbook --all' hint in the UI. One e2e test of our side is gone on purpose: it drove the old inline epic form, 6F39PB's dialog test replaces it. npm test 369 pass; e2e and Go not rerun here, dist not rebuilt or compared.
 - **2026-12-23 09:59 · Kinan** — optimize round 5: only a release note line went, no source or dist change since de84086e, so the 177/177 Chromium e2e of round 5 still speaks for the page. npm test 369/369, go test core/release core/web core/filter ok. e2e, Firefox and the full Go suite not run here; the testing lane owes them on this head.
 - **2026-12-23 09:59 · Kinan** — dispatcher: head for this testing round is e362f487. Owed on it: full e2e on Chromium and full e2e on Firefox (teamlead's order), go test ./..., npm test, dist equal to a fresh build, and a bug hunt.
+- **2026-12-23 10:03 · Kinan** — hunt report: 0 findings | nothing read whole; read as a diff since e8f81690: App.svelte, BoardPage.svelte, Popover.svelte, index.html with its bundle, move.e2e.ts, COMMANDS.md, the web board spec, the release note; the merged Create epic dialog, epics page and key table were read only where these files call them. Bundle rebuilt from source and identical, 369 unit tests pass, 21 of 21 selected browser tests pass in Chromium | not run: Go tests (no Go toolchain on this host; the only Go change since the last hunt is help text in internal/cli/web.go), the rest of the browser suite, Firefox; the browser tests used a copy of the binary in /home/rukawa/ai-tmp/s95k9j-test.R28L, checked only for embedding this commit's bundle
