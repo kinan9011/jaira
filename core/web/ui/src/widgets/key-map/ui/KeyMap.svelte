@@ -44,7 +44,6 @@
   dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; align-items: center; margin: 0; }
   dt { display: flex; }
   dd { margin: 0; }
-  kbd { display: inline-flex; }
   code { font-family: var(--mono); font-size: 12px; }
   p { margin: 0 0 4px; font-size: 12px; color: var(--text2); }
   button { margin-top: 12px; }

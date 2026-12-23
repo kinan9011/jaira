@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: in-progress
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,22 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T11:20:05Z
+updated-at: 2026-12-23T11:25:30.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-1414759
-claimed-at: 2026-12-23T10:35:57Z
-outcome-what: "Ctrl K lists commands and recently touched tickets (nothing preselected while the answer is out); new E and B keys; lane picker, refusal dialog and key list restyled; a toast after moves and Accept, with Restore after File away and Archive. Spec, release note and dist updated."
-outcome-why: "Search found tickets only and was empty until typed, and a move that worked said nothing."
-outcome-resolves: "DoD 1-6, 8-10, 12-14 ticked with proofs. 11 open: Answer and Give back arrive with 6NACPE, not yet on feat/web-board; hook say() there after merging. 7 and 15 are for a person. Self-check: concurrency (late search answers dropped, restore one at a time, say only after a landed write), errors (failed or refused restore stays until Close, never counted as back), input (long names wrap or are cut, empty lists), permissions (all ticket text drawn as text; loopback page)."
-review-summary: |-
-  1. core/web/ui/src/shared/lib/toast.svelte.ts say() keeps one slot and overwrites it always. A failed Restore is marked "stay until Close", yet the next move toast wipes it, so the person can miss which ticket did not come back. The spec says both "stays until closed" and "the newest replaces the old". Instead: keep a list; say() replaces only the toast that runs out by itself (left is finite) and leaves staying ones; Toast.svelte draws the list with {#each}, the live region says the newest. Correct the spec sentence and add a test: a move after a failed Restore leaves both messages visible.
-  2. core/web/ui/src/pages/board/ui/BoardPage.svelte (onpick) builds "X is already in LANE / n tickets are already in LANE" by hand; movedText in features/move-ticket/model/moves.ts already builds exactly that text. Instead: export movedText from the move-ticket index and call say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf)).
-  3. core/web/ui/src/app/App.svelte adds keyFor(name) 30 lines below keyOf(name), the same lookup in KEYS. keyFor also searches two scopes, and the name "board" now exists in both (B = go to board, b = next board): it is right only because the global rows stand first in the table, which the 6NACPE merge edits. Instead: one keyOf(scope, name), used by PICKERS and commands().
-  4. core/web/ui/src/features/file-away/ui/FileAwayDialog.svelte file(): the "busy = false" before dlg?.close() does nothing; the close event comes as a later task, after finally has set it. Instead: delete that line and turn the if around: if (kept, push failure, not queued or nothing filed) done = answer; else dlg?.close().
+claimed-by: DZQ75T-2362550
+claimed-at: 2026-12-23T11:21:39Z
+outcome-what: "Ctrl K lists commands and recent tickets (with the card's state badge); restyled lane picker, refusal dialog and key list; toast after moves with Restore after filing/archiving; E and B keys. Critique round 1 fixed: a staying failure message is no longer overwritten, one movedText and keyOf, FileAwayDialog condition. XE0N4S merged."
+outcome-why: "Search found tickets only and was empty until typing; a successful move said nothing."
+outcome-resolves: "DoD 1-6, 8, 10, 12-14 ticked with proof. Open: 9 (needs the full e2e round after all merges), 11 (Answer/Give back need 6NACPE), 7 and 15 seen by a person. Checked: concurrency (say replaces only self-ending toasts), error paths (failed restore stays), long names unchanged, no new input trusted."
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: the light/dark command worked out the theme again with its own matchMedia, it now reads the theme already set on the page (app/model/theme.svelte.ts); the rule 'repository is usable' stood twice in App.svelte (newEpic, commands), now once; SearchDialog: a counter used once and a condition that was always true; KeyMap: a kbd style .kbd already sets. Added an e2e check of the light/dark command, which had none. Left: the 'all cards are in this lane' check stands twice in BoardPage (here, onpick), joining it costs more lines than it saves; movedText's guard for failed or refused tickets cannot be reached from its callers today, kept because of DoD 13 and its unit test; the hidden-text CSS now stands in four components (Toast, TicketCard, Header, Sidebar), the other three are older and belong to other tickets; LogbookPage and restoredText share the words 'is back on the board' but do different things (row with Open, toast for several)."
 ---
 
 # Web board redesign: search with commands, clearer move dialogs, short confirmations
@@ -122,3 +119,5 @@ Let stand: hits grouped by repository and nothing preselected (plan 1); toast ti
 - **2026-12-23 10:59 · Kinan** — critique round 1: all four fixed, uncommitted until full e2e is through. Toasts are now a list: say() replaces only the self-ending one, staying ones remain (pure added() in shared/lib/toast.ts; toasts.newest feeds the live region, so closing a toast does not re-read an older one). movedText reused, keyOf(scope,name), FileAwayDialog if turned around. npm test 340 pass, build ok. e2e/go queued on the shared locks.
 - **2026-12-23 11:17 · Kinan** — decision (teamlead 2026-12-23): XE0N4S is merged into feat/web-board (6e861538). Merge it into feat/zqgnkv before in-progress ends, so critique reads the real code. Expected source conflicts: core/web/ui/e2e/move.e2e.ts, widgets/board/ui/Board.svelte, the web board design spec. Keep both sides; rebuild dist, never merge it by hand. XE0N4S brought one shared state rule (ticketState in entities/board/model/columns.ts) and new card parts: reuse them in search results and the move dialog where they show a ticket. 6NACPE and S95K9J must also be in before signoff; look at feat/web-board again right before the final full test round. If they are not there then, finish the lanes up to testing and let the dispatcher ask the teamlead before the full round. Temporary files go in a subfolder zqgnkv of the shared scratchpad.
 - **2026-12-23 11:20 · Kinan** — merged origin/feat/web-board (6e861538). laneIcon now takes the lane (agent/manual icons from XE0N4S) and is shared by board and picker. ticketState/stateBadge reused for 'Recently touched' rows only: server search hits carry no card facts, and the move dialog shows names plus refusal reasons, no state of its own. After the merge: npm test 345, build, 20 targeted e2e on Chromium. Not run after the merge: full e2e, Firefox, go test. DoD 11 waits for 6NACPE.
+- **2026-12-23 11:22 · Kinan** — critique round 2, on 0cc2ba7e: read only the four round 1 findings, the fix d062eea3 and what the merge 0cc2ba7e adapted; no code run. All four are answered: toast list keeps staying messages (unit test and e2e), movedText reused in BoardPage, one keyOf(scope, name), FileAwayDialog condition turned around. The merge puts laneIcon in one place for board and picker and reuses ticketState/stateBadge for Recently touched. No new finding. Still open, known: DoD 11 (Answer/Give back wait for 6NACPE), DoD 9 (full e2e, Firefox and go test after the merges).
+- **2026-12-23 11:25 · Kinan** — optimize: four small cleanups, no behaviour changed. Checked: npm test 345 pass, build, go build, 21 targeted e2e on Chromium (search, keys, toasts, file away, epics, picker). Not run: full e2e, Firefox, go test; the testing lane does that after taking in feat/web-board, which has moved by the 'filed away' merges up to 8af13605. The claim still named the critique session (DZQ75T-2362550), which had ended; it was not taken with --steal.

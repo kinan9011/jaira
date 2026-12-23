@@ -23,7 +23,6 @@
   import { neighbour } from '@/shared/lib/neighbour';
   import { correction, correctionNotice, repoListState } from '@/shared/lib/live';
   import { globalKey, KEYS, searchKey, type Scope } from '@/shared/lib/keys';
-  import { resolve } from '@/shared/lib/theme';
   import Toast from '@/shared/ui/Toast.svelte';
   import type { View } from '@/shared/lib/route';
   import { layout, setPanelW, toggleRail } from './model/layout.svelte';
@@ -130,8 +129,9 @@
   // A person creates epics, not tickets: the dialog opens over any page. The
   // repository it was opened in, '' when closed.
   let epicRepo = $state('');
+  const usable = $derived(!!live.repo && !repoInfo?.error);
   function newEpic() {
-    if (!live.repo || repoInfo?.error) return;
+    if (!usable) return;
     layout.drawer = false;
     epicRepo = live.repo;
   }
@@ -156,7 +156,6 @@
   // What Ctrl K offers beside tickets; the keys shown are the table's.
   function commands(): Command[] {
     const page = (view: View, text: string, key?: string): Command => ({ text, key, run: () => pick(view) });
-    const usable = !!live.repo && !repoInfo?.error;
     return [
       ...(usable ? [{ text: 'Create epic', key: keyOf('global', 'new'), run: newEpic }] : []),
       page('board', 'Go to the board', keyOf('global', 'board')),
@@ -168,7 +167,7 @@
       { text: 'Show only what needs me', key: keyOf('board', 'needs-me'), run: () => to({ view: 'board', ticket: '', me: true }) },
       {
         text: 'Switch between light and dark',
-        run: () => setMode(resolve(theme.mode, matchMedia('(prefers-color-scheme: dark)').matches) === 'dark' ? 'light' : 'dark'),
+        run: () => setMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'),
       },
       { text: 'Show the keys', key: keyOf('global', 'help'), run: () => (dialog = 'help') },
     ];

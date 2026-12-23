@@ -42,7 +42,6 @@
   });
   const rows = $derived(groups.flatMap((g) => g.rows));
   const sel = $derived(selected(rows.map((r) => r.key), chosen, !!q && !answer));
-  const found = $derived(answer?.results.length ?? 0);
   const run = (r: Row) => (r.hit ? onopen(r.hit) : onrun(r.command!));
 
   function typed() {
@@ -112,7 +111,7 @@
     {#if failed}<p class="err" role="alert">The search failed: {failed}</p>{/if}
     {#each answer?.errors ?? [] as e}<p class="err">{e.repo}: {e.error}</p>{/each}
     {#if answer?.more}<p class="note">Only the newest 50 of a repository are shown.</p>{/if}
-    {#if answer && q && !found && !failed}<p class="note">{rows.length ? 'No ticket matches.' : 'No ticket or command matches.'}</p>{/if}
+    {#if answer && !answer.results.length && !failed}<p class="note">{rows.length ? 'No ticket matches.' : 'No ticket or command matches.'}</p>{/if}
   </div>
 </dialog>
 

@@ -3283,6 +3283,13 @@ test('Ctrl K lists recent tickets and commands; arrows wrap and Enter runs one',
   await page.keyboard.press('Enter');
   await search().waitFor({ state: 'detached' });
   await until(() => page.url().includes('/logbook'), 'the command did not run');
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  for (const want of (await theme()) === 'dark' ? ['light', 'dark'] : ['dark', 'light']) {
+    await openSearch();
+    await searchBox().fill('light and dark');
+    await option(/Switch between light and dark/).click();
+    await until(async () => (await theme()) === want, `the page is not ${want}`);
+  }
 });
 
 test('while the answer is out nothing is preselected, and a chosen row stays chosen', async () => {
