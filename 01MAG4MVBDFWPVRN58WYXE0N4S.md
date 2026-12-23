@@ -24,13 +24,11 @@ context: |-
 definition-of-done: "The card matches the design; badge, ticks and round are unit-tested"
 tags:
   - web
-blocked-by:
-  - 01MAG4MP2EZ5S90Y6XSY44VTZY
-  - 01MAG4MRS5P1E7NVSF8WS95K9J
+blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T06:52:36Z
+updated-at: 2026-12-23T06:52:38Z
 updated-by: Kinan
 ---
 
