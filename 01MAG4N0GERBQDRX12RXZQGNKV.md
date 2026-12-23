@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T11:25:30.001Z
+updated-at: 2026-12-23T11:25:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-2362550
 claimed-at: 2026-12-23T11:21:39Z
@@ -121,3 +121,4 @@ Let stand: hits grouped by repository and nothing preselected (plan 1); toast ti
 - **2026-12-23 11:20 · Kinan** — merged origin/feat/web-board (6e861538). laneIcon now takes the lane (agent/manual icons from XE0N4S) and is shared by board and picker. ticketState/stateBadge reused for 'Recently touched' rows only: server search hits carry no card facts, and the move dialog shows names plus refusal reasons, no state of its own. After the merge: npm test 345, build, 20 targeted e2e on Chromium. Not run after the merge: full e2e, Firefox, go test. DoD 11 waits for 6NACPE.
 - **2026-12-23 11:22 · Kinan** — critique round 2, on 0cc2ba7e: read only the four round 1 findings, the fix d062eea3 and what the merge 0cc2ba7e adapted; no code run. All four are answered: toast list keeps staying messages (unit test and e2e), movedText reused in BoardPage, one keyOf(scope, name), FileAwayDialog condition turned around. The merge puts laneIcon in one place for board and picker and reuses ticketState/stateBadge for Recently touched. No new finding. Still open, known: DoD 11 (Answer/Give back wait for 6NACPE), DoD 9 (full e2e, Firefox and go test after the merges).
 - **2026-12-23 11:25 · Kinan** — optimize: four small cleanups, no behaviour changed. Checked: npm test 345 pass, build, go build, 21 targeted e2e on Chromium (search, keys, toasts, file away, epics, picker). Not run: full e2e, Firefox, go test; the testing lane does that after taking in feat/web-board, which has moved by the 'filed away' merges up to 8af13605. The claim still named the critique session (DZQ75T-2362550), which had ended; it was not taken with --steal.
+- **2026-12-23 11:25 · Kinan** — dispatcher: stands in testing at 18bc96bd, testing not started. 6NACPE and S95K9J are both still in in-progress and not in feat/web-board. Next, once both are merged: merge origin/feat/web-board, give Answer and Give back their toast (DoD 11, plan step 14), rebuild dist, then testing with the full round on Chromium and Firefox, go test and the bug hunt. The merge needs source changes, so it goes through in-progress first.
