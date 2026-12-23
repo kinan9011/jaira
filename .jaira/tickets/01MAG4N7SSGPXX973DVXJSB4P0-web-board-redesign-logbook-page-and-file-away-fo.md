@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,13 +25,22 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:35.001Z
+updated-at: 2026-12-23T04:01:36Z
 updated-by: Kinan
-claimed-by: DZQ75T-1388515
-claimed-at: 2026-12-23T02:43:07Z
+claimed-by: DZQ75T-3054497
+claimed-at: 2026-12-23T03:55:18Z
 outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them"
 outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
 outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names the kept ones; Go, unit and e2e tests cover it"
+review-summary: |-
+  1. internal/cli/web_logbook.go FileAway decides whether an asked ticket is named by searching its handle in the joined kept text. An open after-done step "close 4D5BRZ" on a held ticket hides that 4D5BRZ left the lane: it is neither filed nor named (breaks the "is named and not filed" criterion; proven with a throwaway test). Do not match prose: for each asked id not in res.Filed, load it from the store and add "is no longer in <lane>" when it is missing, has no file here, or its lane or board is another one.
+  2. core/web/ui/src/pages/logbook/model/list.ts how() runs .replace(/,(?=$|:)/, '') over the line with the person's reason in it: why "too big, slow," loses its last comma, "same as foo,: bar" loses one too. Build the head without a stray comma (add the comma after "won't fix" only when there is a name) and drop the regex.
+  3. core/web/ui/src/features/file-away/model/count.ts writes the shown/hidden rule of entities/board/model/columns.ts a second time, in a shorter form that holds only for a terminal lane. Take the rule out of columns() as one exported function (lane, ticket, show) and use it in both places.
+  4. core/web/ui/src/app/App.svelte has the same onfile lambda twice (Header and BoardPage). Make it one function, as newEpic is, and pass that.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
@@ -106,3 +115,11 @@ outcome-resolves: "The page lists finished and rejected tickets by day and bring
 - **2026-12-23 00:46 · Kinan** — Claim: this lane did not take the claim. 'jaira claim' said DZQ75T-3315255 held it for 2 minutes; that shell is gone and the ticket had no writes since the move into this lane, so it is most likely the dispatcher's own claim. Not stolen.
 - **2026-12-23 00:54 · Kinan** — Commit 1 (server, plan 1-8) is done; go test ./... green. Next: plan 9, wait for 44VTZY in origin/feat/web-board, then the page. For the page: POST /logbook takes full ticket ids; 'kept' also carries the board's unreadable and duplicate-file lines, as jaira logbook --all prints them, so a list of kept lines can be longer than count minus filed; place 'ref' means no Restore. Old quirk, not changed: POST tickets/{id}/restore on a ticket rejected on its ref answers 404 '. is not in the archive' (core/edit/file.go Restore: empty path equals the missing map entry).
 - **2026-12-23 03:53 · Kinan** — Page done. Looked at it in Chromium light/dark, 1440/390px against board.css. Small points for others: (1) the File away button sits in the lane header, so a filter that hides every card of Done turns the lane thin and the button goes with it; the chip (10+) still asks. (2) the header filter box shows on the Logbook page and does nothing there (as on Roadmap): S95K9J owns the header. (3) e2e: earlier tests register a second repository, so a new test must call home() first. (4) kept lines are the CLI's wording and name 'jaira dod' commands.
+- **2026-12-23 03:55 · Kinan** — critique round 1, four findings to change:
+1. internal/cli/web_logbook.go FileAway decides whether an asked ticket is named by searching its handle in the joined kept text. An open after-done step "close 4D5BRZ" on a held ticket hides that 4D5BRZ left the lane: it is neither filed nor named (breaks the "is named and not filed" criterion; proven with a throwaway test). Do not match prose: for each asked id not in res.Filed, load it from the store and add "is no longer in <lane>" when it is missing, has no file here, or its lane or board is another one.
+2. core/web/ui/src/pages/logbook/model/list.ts how() runs .replace(/,(?=$|:)/, '') over the line with the person's reason in it: why "too big, slow," loses its last comma, "same as foo,: bar" loses one too. Build the head without a stray comma (add the comma after "won't fix" only when there is a name) and drop the regex.
+3. core/web/ui/src/features/file-away/model/count.ts writes the shown/hidden rule of entities/board/model/columns.ts a second time, in a shorter form that holds only for a terminal lane. Take the rule out of columns() as one exported function (lane, ticket, show) and use it in both places.
+4. core/web/ui/src/app/App.svelte has the same onfile lambda twice (Header and BoardPage). Make it one function, as newEpic is, and pass that.
+Test for 1: a held ticket whose after-done step names the handle of an asked ticket that left the lane. Test for 2: a won't-fix reason ending in a comma, with a name.
+Read and let stand: one shared sweep with a filter (pre-process note), kept lines in the CLI's wording and the board's unreadable files among them (note 00:54, 03:53), the button leaving with a thin lane (note 03:53), result in the dialog until ZQGNKV has the toast, file-away importing draftsOf from edit-ticket, the page's own .sheet/.set styles.
+- **2026-12-23 04:01 · Kinan** — critique round 1, all four fixed. (1) FileAway now asks the store about each asked id that was not filed, never the kept text; a load error other than not-found is put into kept with its text, so no id is silent even if that repeats a problem line. (2) how() builds the head without a stray comma, regex gone. (3) isShown() in entities/board columns is the one shown rule; count.ts imports the model file directly, because the slice index pulls view.svelte.ts, which node --test cannot load. (4) App.svelte askFile(). Claim was held by another shell (DZQ75T-3054497, moments old, likely the dispatcher's); not stolen.

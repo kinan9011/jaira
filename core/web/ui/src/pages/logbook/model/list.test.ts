@@ -24,4 +24,11 @@ test('how a ticket ended', () => {
   assert.equal(how(e({ place: 'archive', kind: 'wontfix', by: 'Ada', why: 'no <b>' })), "Rejected, won't fix, by Ada: no <b>");
   assert.equal(how(e({ place: 'archive', kind: 'duplicate' })), 'Rejected as duplicate');
   assert.equal(how(e({ place: 'ref', kind: 'obsolete', why: 'gone' })), 'Rejected as obsolete: gone');
+  assert.equal(how(e({ kind: 'wontfix' })), "Rejected, won't fix");
+  assert.equal(how(e({ kind: 'wontfix', why: 'no' })), "Rejected, won't fix: no");
+  // The reason is the person's: no comma of it is touched.
+  for (const why of ['too big, slow,', 'same as foo,: bar']) {
+    assert.equal(how(e({ kind: 'wontfix', why })), `Rejected, won't fix: ${why}`);
+    assert.equal(how(e({ kind: 'obsolete', by: 'Ada', why })), `Rejected as obsolete by Ada: ${why}`);
+  }
 });

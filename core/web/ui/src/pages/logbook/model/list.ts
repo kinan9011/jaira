@@ -37,6 +37,6 @@ export function byDay(list: Entry[], now = new Date()): { day: string; label: st
 export function how(e: Entry): string {
   const by = e.by ? ` by ${e.by}` : '';
   if (!e.kind) return e.place === 'archive' ? `Archived${by}` : `Done, filed${by}`;
-  const head = e.kind === 'wontfix' ? `Rejected, won't fix,${by}` : `Rejected as ${e.kind}${by}`;
-  return (e.why ? `${head}: ${e.why}` : head).replace(/,(?=$|:)/, '');
+  const head = e.kind === 'wontfix' ? `Rejected, won't fix${by && `,${by}`}` : `Rejected as ${e.kind}${by}`;
+  return e.why ? `${head}: ${e.why}` : head;
 }

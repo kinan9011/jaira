@@ -131,6 +131,9 @@
     epicForm.open = true;
     to({ view: 'epics', ticket: '' });
   }
+  function askFile() {
+    if (live.data) askFileAway(live.repo, live.data, route.me);
+  }
   function act(name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
     if (name === 'new') newEpic();
     else if (name === 'filter') {
@@ -202,7 +205,7 @@
       {error}
       warnings={live.data?.warnings ?? []}
       toFile={live.data?.to_file ?? 0}
-      onfile={() => live.data && askFileAway(live.repo, live.data, route.me)}
+      onfile={askFile}
       onmenu={() => (layout.drawer = true)}
     >
       {#snippet extra()}
@@ -249,7 +252,7 @@
               notice={shell.notice}
               ticket={ticket?.id ?? route.ticket}
               onopen={(id) => go({ ticket: id })}
-              onfile={() => live.data && askFileAway(live.repo, live.data, route.me)}
+              onfile={askFile}
               onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
             />
           {:else}

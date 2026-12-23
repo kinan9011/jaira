@@ -164,7 +164,7 @@ func TestWebFilesTheCountedTicketsOfTheLastLane(t *testing.T) {
 	if out, err := runCLI(t, b.dir, "set", other, "board=two"); err != nil {
 		t.Fatalf("set board: %v\n%s", err, out)
 	}
-	b.want(200, "POST", "/"+holds+"/dod", `{"section":"after-done","items":["upload it"]}`)
+	b.want(200, "POST", "/"+holds+"/dod", `{"section":"after-done","items":["close `+ticket.Handle(left)+` and `+ticket.Handle(other)+`"]}`)
 	// Left the lane between the question and the answer.
 	editTicketFile(t, src, left, "todo", "", "")
 	// The folder holds the name already, so this one cannot be filed.

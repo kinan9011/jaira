@@ -115,15 +115,23 @@ func (w *webSource) FileAway(board string, ids []string) (*web.LaneFiled, error)
 	if res.Left != nil {
 		ans.Kept = append(ans.Kept, res.Left.Problems...)
 	}
-	// Every asked ticket is in one of the two lists: what neither names is
-	// not in the lane any more.
-	named := strings.Join(ans.Kept, "\n")
+	filed := map[string]bool{}
 	for _, f := range res.Filed {
 		ans.Filed = append(ans.Filed, web.FiledTicket{ID: f.ID, Handle: ticket.Handle(f.ID), Title: f.Title})
-		named += "\n" + f.ID
+		filed[f.ID] = true
 	}
+	// Every asked ticket is filed or named in kept. One still in the lane is
+	// named there with its reason; the others have left it. Asked of the store,
+	// not of the kept text: an after-done step can hold any ticket's handle.
 	for i, id := range ids {
-		if !slices.Contains(ids[:i], id) && !strings.Contains(named, ticket.Handle(id)) {
+		if filed[id] || slices.Contains(ids[:i], id) {
+			continue
+		}
+		t, err := w.s.Load(id)
+		switch {
+		case err != nil && !errors.Is(err, ticket.ErrNotFound):
+			ans.Kept = append(ans.Kept, fmt.Sprintf("%s: %v", ticket.Handle(id), err))
+		case err != nil || t.ID != id || t.ReadOnly || t.Status != res.Lane || lane.BoardOf(t) != board:
 			ans.Kept = append(ans.Kept, fmt.Sprintf("%s is no longer in %s", ticket.Handle(id), res.Lane))
 		}
 	}
