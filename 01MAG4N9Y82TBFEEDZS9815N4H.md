@@ -1,0 +1,63 @@
+---
+id: 01MAG4N9Y82TBFEEDZS9815N4H
+title: "Web board redesign: settings and release notes in the new look"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Every setting is visible and changed in one click, and the redesign is complete."
+context: |-
+  Settings are dropdowns, the ring and the empty-lane width exist only as keys c and z, and release notes show one version at a time.
+  New: segmented controls and switches, compact or detailed cards, lane rows with up, down and on/off, and all release notes on one page.
+  Code: pages/settings, widgets/lane-editor, features/release-notes/ui, entities/board/model/view.svelte.ts.
+  Read Main 203-223, 852-854 and board.css 228-232.
+  Long choice lists stay a dropdown. Logbook days keep a Save button, so a half-typed number is not saved.
+  This ticket comes last because it removes the old CSS variable aliases the first redesign ticket kept.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "Segmented controls, plus switches for ring, empty lanes and notifications"
+tags:
+  - web
+blocked-by:
+  - 01MAG4MRS5P1E7NVSF8WS95K9J
+  - 01MAG4MVBDFWPVRN58WYXE0N4S
+  - 01MAG4MXZYSTJC6AKKTM6NACPE
+  - 01MAG4N0GERBQDRX12RXZQGNKV
+  - 01MAG4N30P7M4FPR952G6F39PB
+  - 01MAG4N5NGW6JA5X4J8VAE8R5G
+  - 01MAG4N7SSGPXX973DVXJSB4P0
+related: []
+commits: []
+created-at: 2026-12-23T00:26:16Z
+updated-at: 2026-12-23T00:26:17Z
+updated-by: Kinan
+---
+
+# Web board redesign: settings and release notes in the new look
+
+## Definition of Done
+
+- [ ] Segmented controls, plus switches for ring, empty lanes and notifications
+- [ ] Compact or detailed cards, remembered by the browser
+- [ ] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
+- [ ] The Default board section and lane edit, new, publish, refresh and adopt are still there
+- [ ] All release notes are on one page, unread ones marked
+- [ ] The old CSS variable aliases are gone from app/styles.css and unused
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] seen by a person: settings and release notes in light, dark and at phone width
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
