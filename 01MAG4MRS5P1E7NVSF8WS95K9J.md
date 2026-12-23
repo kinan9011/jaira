@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T03:45:15Z
+updated-at: 2026-12-23T03:45:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1519834
 claimed-at: 2026-12-23T02:48:35Z
@@ -58,7 +58,8 @@ claimed-at: 2026-12-23T02:48:35Z
   proof: e2e chromium: every earlier test passes with only selectors updated (162/162); search stays in the sidebar, warnings/to file/update are badges
 - [x] chips hold for every filter the box can hold: several words, "two words", key:a,b, the same key twice (tag:a tag:b stays "both" when a third is removed), upper case, a name with a comma, a key without a value yet, an open quote; unit tests in filterterm.test.ts cover each
   proof: src/shared/lib/filterterm.test.ts 'conditions: ...' cases
-- [ ] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
+- [x] ticking in the Filters popover keeps every other condition as typed, also a value the board has no row for, and text typed into the box less than 200 ms before is not lost
+  proof: e2e 'a tick filters at once...': word typed just before the tick kept, rowless tag:ghost kept
 - [ ] every popover closes on Esc (one step per press, before the picked cards and the filter) and on a press beside it that presses nothing under it, gives the focus back, and stays inside the window at 390px and in a 500px high window
 - [ ] Retry never leaves two event streams open, also when pressed twice or during the wait for the next automatic try; an event of a closed stream changes nothing; a page load that connects shows no offline notice
 - [ ] a board read that fails with no board on screen shows the error and Try again, not "Loading" for ever; the offline and could-not-read notice shows on every view, as the header error does today
