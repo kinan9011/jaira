@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T17:13:38Z
+updated-at: 2026-12-23T17:13:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -34,8 +34,8 @@ outcome-what: "Search and command palette, restyled move picker, refusal dialog 
 outcome-why: "Ctrl K reaches any ticket or page and a move says plainly what happened or what is missing; review found Enter could open another ticket after a row left, and a row naming its old board."
 outcome-resolves: "Search lists tickets and commands with arrows and Enter, errors shown. Both review fix-now lines closed: npm test 400/400; e2e Chromium 225/225; Firefox 224/225 with the one failure a fault in the new test, fixed and rerun with the 8 search tests in both browsers. Checked for the change: concurrency (row removed or moved by another writer), error and input cases unchanged, no new trusted input. Not run: full go test (core/web and core/release only)."
 review-summary: "docs/superpowers/specs/2026-12-19-web-board-design.md:192 (Search bullet) does not describe what bd254bb0 changed, so DoD 6 is not met: it still ends at \"a ticket that left it drops out of Recently touched\". Add to that sentence: if it was the chosen or focused row, nothing is selected until the person presses an arrow, and the focus is in the search field. Nothing else to change."
-round: 8
-back-from: review
+round: 9
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
