@@ -33,7 +33,6 @@
   let input: HTMLInputElement;
   let timer: ReturnType<typeof setTimeout>;
 
-  const empty: Answer = { results: [], more: false, errors: [] };
   const latest = newest<{ a: Answer; error: string }>(({ a, error }) => {
     answer = a;
     failed = error;
@@ -84,7 +83,7 @@
         try {
           return { a: await request<Answer>(`/api/search?q=${encodeURIComponent(asked)}`), error: '' };
         } catch (e) {
-          return { a: empty, error: (e as Error).message };
+          return { a: { results: [], more: false, errors: [] }, error: (e as Error).message };
         }
       });
     }, 200);

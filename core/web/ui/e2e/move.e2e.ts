@@ -4815,8 +4815,6 @@ test('every tick of a card has the same box, the doing one too', async () => {
   assert.equal(new Set(boxes).size, 1, boxes.join(' | '));
 });
 
-test('no page error in any of it', () => assert.deepEqual(errors, []));
-
 // A write of the panel that is refused after its reason left the screen is told
 // in a toast that stays.
 async function refusedGone(id: string, method: string, path: RegExp, start: () => Promise<unknown>, leave: () => Promise<unknown>, said: string) {
@@ -4920,18 +4918,15 @@ test('Ctrl K opened before the board has loaded lists the recent tickets when it
   await home();
   const id = ticket('late board');
   await inLane(id, 'todo');
-  let release = () => {};
-  const gate = new Promise<void>((r) => (release = r));
-  await page.route((u) => u.pathname.endsWith('/board'), async (r) => {
-    await gate;
-    await r.continue();
-  });
+  const release = await holdBack('GET', /\/board$/);
   await page.reload();
   await page.getByRole('button', { name: 'Search', exact: true }).first().waitFor();
   await openSearch();
   await chosen().waitFor();
   const before = await chosen().innerText();
-  release();
+  await release();
   await option(/late board/).waitFor();
   assert.equal(await chosen().innerText(), before, 'the rows that arrive do not take the choice');
 });
+
+test('no page error in any of it', () => assert.deepEqual(errors, []));
