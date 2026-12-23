@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:10Z
+updated-at: 2026-12-23T02:47:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -60,6 +60,8 @@ claimed-at: 2026-12-23T02:43:09Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Global rules. Paths are under core/web/ui/src/. Use the tokens and .btn/.badge/.chip/.kbd of app/styles.css, no new dependency, plain words in UI text. Look: board.css and Main.dc.html in the main checkout, .ai/web-board-design/. Do not restyle cards, lanes, the panel, search or move dialogs. Each step: failing test first, then code, then npm test; commit code and ticket file together.
 
 ## Progress
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
