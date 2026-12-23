@@ -24,8 +24,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T02:42:48Z
+updated-at: 2026-12-23T02:43:12Z
 updated-by: Kinan
+claimed-by: DZQ75T-1389486
+claimed-at: 2026-12-23T02:43:12Z
 ---
 
 # Web board redesign: ticket panel with tabs, and sign-off or answer on top
