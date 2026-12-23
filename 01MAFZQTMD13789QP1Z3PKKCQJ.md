@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,13 +19,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-22T23:47:00.001Z
+updated-at: 2026-12-23T00:00:53.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1546410
 claimed-at: 2026-12-22T23:00:27Z
-outcome-what: "Critique round 1 fixed: delete-with-version and Lane.Default removed, filterBy inlined, COMMANDS wording and e2e comment corrected"
-outcome-why: Leftovers of the deleted create form
-outcome-resolves: "All five findings; Go, node and browser tests green"
+outcome-what: "Both bughunt findings fixed: the form closes only its own instance; the no-remote hint names git remote add (web and CLI)"
+outcome-why: Hint did not cure the refusal; a late answer closed a newer form
+outcome-resolves: "Browser test for the late answer; hub test asserts git remote add"
 review-summary: none
 round: 3
 back-from: testing
