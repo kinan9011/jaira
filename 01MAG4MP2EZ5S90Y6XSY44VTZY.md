@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:46:43Z
+updated-at: 2026-12-23T00:46:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -63,6 +63,28 @@ claimed-at: 2026-12-23T00:43:18Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Baseline: build the binary from this worktree, run npm test and the full e2e once, take screenshots of all pages (light, dark, 1440, 390) in a throwaway HOME for the later comparison
+- [ ] .gitattributes FIRST: add "core/web/ui/**/*.woff2 binary" beside the png line, before any font file is staged
+- [ ] Font files: npm pack @fontsource-variable/figtree@5.3.1 into a temp dir; copy files/figtree-latin-wght-normal.woff2 and figtree-latin-ext-wght-normal.woff2 to core/web/ui/src/app/fonts/. No package.json entry. Italic stays synthetic
+- [ ] Licences: core/web/ui/licences/figtree.txt (LICENSE of that package) and core/web/ui/licences/astryx-theme-neutral.txt (LICENSE of github.com/meta/astryx, MIT, Copyright (c) 2026 Meta Platforms, Inc.; the npm package has none). scripts/third-party-notices.mjs gets vendoredEntries() with the two names "Astryx theme-neutral 0.7.33" and "Figtree 5.3.1 (font)" through the existing entry(); run --write, then --check
+- [ ] e2e, failing first: collect every page request and assert at the end of the suite, beside "no page error", that each http(s) host is 127.0.0.1; walk board, epics, roadmap, logbook, notes, settings; assert a loaded document.fonts face with family Figtree; a note with a remote image shows a link and sends nothing
+- [ ] shared/lib/markdown.ts: renderer.image returns an escaped <a href> with the alt text (or the address when alt is empty); DOMPurify still strips a javascript: address
+- [ ] app/styles.css tokens: board.css lines 3-25 on :root as light-dark() values, @font-face for the two files (weight 300 900, unicode-range from the package index.css). color-scheme stays set by [data-theme] on <html>. Three design names clash with old ones and are renamed: --muted is dropped (same value as --body), --ease becomes --curve, --track becomes --switch-off
+- [ ] app/styles.css aliases in one marked block for ticket 815N4H to remove: --bg body, --sidebar --panel --card surface, --well body, --muted text2, --track neutral, --waiting --gap-edge --flag-signoff t-orange, --error --gap-blocker --flag-answer err-t, --gap-limit text2, --gap-elsewhere info-t, --shadow sh-low, --radius-sm r-in, --ease "var(--fast) var(--curve)". --lane-l and --lane-c stay as they are
+- [ ] app/styles.css controls from board.css 57-94: .btn with .primary .ghost .bad .on .ico .sm (.primary keeps its name, five callers use it), .badge with colours, .chip, .kbd, .field, .seg, .sw. .field gets no width:100% (filter bar and epic keys put it in rows). No global button reset: pages not redone rely on their own borders. .btn sets border:0 itself. Focus ring, h1-h3 sizes, dialog.modal and .drag-image use the tokens; 44px .btn below 760px; reduced motion turns every CSS animation and transition off, and the still ring of BoardCard must stay visible
+- [ ] Rename local classes that would inherit the new globals, markup and scoped CSS only: .chip in Header, shared/ui/Picker and ChipSelect, .badge in EpicList, .seg in BoardCard. Then grep src for the five names again
+- [ ] shared/ui/Icon.svelte: default 16px, stroke 2; redraw board, epics, roadmap, logbook, notes, settings, search, sidebar, close, sun, moon from the symbols in Main.dc.html 20-34 as path data and add system. Existing icon names stay
+- [ ] entities/board/model/columns.ts: unit tests first, then export waitsForPerson(lane, ticket) used by columns() and needsMe(data): number over data.tickets. Cases: person lane, question in a work lane, card.hidden still counted, logbook not counted, empty board 0
+- [ ] widgets/sidebar/ui/Sidebar.svelte rebuilt to Main 54-79 and board.css 97-122: logo svg, find button (text Search, kbd Ctrl K or ⌘K on Mac/iPad, aria-keyshortcuts), views, repos with initial tile, open count or red dot, boards nested under the open repo when it has more than one, footer Install app, Release notes with version, Settings, Theme. New props: needs, version, onsearch. aria-current on view, repo, board. The empty and failed repo texts stay
+- [ ] Sidebar rail: icons and tiles only, board tiles stay (the design drops them), red dot on the tile, needs-me count goes into the Board button name and title. Theme button name still starts with "Theme"; the search button must not be named "Search all repositories", the header icon has that name
+- [ ] App.svelte passes needsMe(live.data), release.info?.current and onsearch; repo, board and search also close the drawer. Clicking a repo keeps the current view as today
+- [ ] Narrow width 700 to 760 in one go: NARROW in layout.svelte.ts and the seven max-width:699px rules (Header, Sidebar, SessionsStrip, Board, LaneEditor, EpicsPage, RoadmapPage) become 759px. Drawer above PanelSlot (z 40/41), visibility:hidden when closed. e2e at 759 and 760
+- [ ] e2e for the sidebar: search button opens the dialog, count follows a ticket into signoff, nested boards switch the board wide and in the rail, a synthetic beforeinstallprompt shows Install app and calls prompt(), a repo that cannot be opened shows the dot wide and in the rail. Update the selector { name: "Board", exact } near line 1282 to allow the count
+- [ ] index.html theme-color and manifest.json colours from #0f0f0f to #1b1b1b
+- [ ] npm run build, rebuild the binary, look at all pages in light and dark at 1440 and 390 plus the rail, compare with board.css and the baseline; check text contrast of --waiting, --error and button.ref on pages not redone
+- [ ] Spec: Sidebar paragraph and a short paragraph on tokens, font and "no outside request" in docs/superpowers/specs/2026-12-19-web-board-design.md. core/release/notes/44VTZY.md: new look, search in the sidebar, remote images are now links
+- [ ] npm test, third-party-notices --check, full e2e and go test ./... under their locks; commit code, dist and ticket file by path; push
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Font: Figtree in the binary, because the board is a local page that contacts no outside server and must still look like the design. Features the design leaves out stay, in the new look: nothing that works today is lost.
