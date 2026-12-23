@@ -9,16 +9,16 @@ goal: "One look at the board shows where every ticket is, which ones agents work
 context: |-
   A card shows up to 13 text flags between two colour bars (entities/ticket/ui/BoardCard.svelte, entities/ticket/model/card.ts), and there is no overview once lanes scroll off screen.
   New card: id, milestone, avatar, two-line title, goal, one badge, round, progress ticks, two tags, and what the agent is doing.
-  New above the lanes: a flow map with one mark per ticket; a click jumps to the lane and it takes drops.
+  New above the lanes: a flow map with one mark per ticket, at most 5 per lane (3 with more than 10 lanes) and then +n; a click jumps to the lane and it takes drops.
   Lanes become 288px, frameless, with sticky headers and one shared scroller.
   Read Main 123-161, 422-437, 719-747 and board.css 126-179.
   Agent text comes from `sessions` by ticket id; the round is already in the ticket JSON.
   The board answer sends kind "work" for agent and manual lanes alike (core/web/web.go, the Lane kinds), so different icons need a new `agentic` flag.
   Keep the browser's own drag; the e2e tests rely on it.
-  Default taken when this was filed, Kinan has not confirmed it: the spec's "Card spec" asks for the same facts as the terminal card. Follow the design instead: changed-by, commits, epic, last model and plan count move to the ticket panel; pull, filed and read-only stay on the card.
-  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Decided by Kinan (2026-12-23): the spec's "Card spec" asks for the same facts as the terminal card. Follow the design instead: changed-by, commits, epic, last model and plan count move to the ticket panel; pull, filed and read-only stay on the card.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
   Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
-  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
   Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
   The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
 definition-of-done: "The card matches the design; badge, ticks and round are unit-tested"
@@ -30,7 +30,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T00:35:43Z
+updated-at: 2026-12-23T00:35:45Z
 updated-by: Kinan
 ---
 
