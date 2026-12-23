@@ -25,18 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T11:21:39Z
+updated-at: 2026-12-23T11:22:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-2362550
 claimed-at: 2026-12-23T11:21:39Z
 outcome-what: "Ctrl K lists commands and recent tickets (with the card's state badge); restyled lane picker, refusal dialog and key list; toast after moves with Restore after filing/archiving; E and B keys. Critique round 1 fixed: a staying failure message is no longer overwritten, one movedText and keyOf, FileAwayDialog condition. XE0N4S merged."
 outcome-why: "Search found tickets only and was empty until typing; a successful move said nothing."
 outcome-resolves: "DoD 1-6, 8, 10, 12-14 ticked with proof. Open: 9 (needs the full e2e round after all merges), 11 (Answer/Give back need 6NACPE), 7 and 15 seen by a person. Checked: concurrency (say replaces only self-ending toasts), error paths (failed restore stays), long names unchanged, no new input trusted."
-review-summary: |-
-  1. core/web/ui/src/shared/lib/toast.svelte.ts say() keeps one slot and overwrites it always. A failed Restore is marked "stay until Close", yet the next move toast wipes it, so the person can miss which ticket did not come back. The spec says both "stays until closed" and "the newest replaces the old". Instead: keep a list; say() replaces only the toast that runs out by itself (left is finite) and leaves staying ones; Toast.svelte draws the list with {#each}, the live region says the newest. Correct the spec sentence and add a test: a move after a failed Restore leaves both messages visible.
-  2. core/web/ui/src/pages/board/ui/BoardPage.svelte (onpick) builds "X is already in LANE / n tickets are already in LANE" by hand; movedText in features/move-ticket/model/moves.ts already builds exactly that text. Instead: export movedText from the move-ticket index and call say(movedText(ids.map((id) => ({ id, moved: false })), lane, handleOf)).
-  3. core/web/ui/src/app/App.svelte adds keyFor(name) 30 lines below keyOf(name), the same lookup in KEYS. keyFor also searches two scopes, and the name "board" now exists in both (B = go to board, b = next board): it is right only because the global rows stand first in the table, which the 6NACPE merge edits. Instead: one keyOf(scope, name), used by PICKERS and commands().
-  4. core/web/ui/src/features/file-away/ui/FileAwayDialog.svelte file(): the "busy = false" before dlg?.close() does nothing; the close event comes as a later task, after finally has set it. Instead: delete that line and turn the if around: if (kept, push failure, not queued or nothing filed) done = answer; else dlg?.close().
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
