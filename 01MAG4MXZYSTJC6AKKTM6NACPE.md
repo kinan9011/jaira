@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T11:23:37Z
+updated-at: 2026-12-23T11:23:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1484069
 claimed-at: 2026-12-23T10:40:56Z
@@ -41,7 +41,8 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  round 6, only ca26cde4 is new since the last optimize. Folded: the rule 'the picked lane while it is still offered, else in-progress' stood twice, in Ask.svelte and Decide.svelte; it now sits once in startLane (features/edit-ticket/model/panel.ts) with two unit checks. Left: 'parking' in TicketPanel.svelte and panelLane in App.svelte both look up the ticket's lane, but App leaves the logbook out and needs name and tint, so they differ. Left: picks are a map of their own beside the drafts, because a lane can be picked before any text exists. Nothing dead found: the parking prop is gone everywhere. Still open from the review:
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a picked lane is forgotten only when a send lands; after Discard, or when another question replaces the old one, the next answer or Give back starts on the old pick instead of in-progress. The lane is visible before the press. Fix: forget it when the text is discarded or the question changes
+  note: edge: core/web/ui/e2e/move.e2e.ts:1969 (came in with 6F39PB) - the Epics page test timed out once on its last drag in a full Chromium run under load; it then passed 6 of 6 alone and in a second full run (190 of 190). The cause is not known. Fix: let the step wait for the reload after the refused write before it drags
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at bf137b65, 1 change edge (a picked lane outlives discarded or replaced text; note on the ticket, not a blocker), 0 pre-existing"
