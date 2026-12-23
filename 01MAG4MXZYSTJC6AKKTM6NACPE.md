@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:07:33Z
+updated-at: 2026-12-23T03:07:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -70,7 +70,7 @@ claimed-at: 2026-12-23T02:43:12Z
 - [x] Place every field, checked against today's panel: Overview has goal, plan, done when, context, body, after done, waiting on, question, assignee, claim, milestones, epics, tags, tier, mode, creator, changed by, dates, full id; Review has outcome, review, gaps, lane fields, last model (executed-by), commits; Links has blocked by with pull request and unknown entries, follows and all groups. Read-only, rejected, missing and not-pushed lines stay above the tabs. Write the list with its new places as a note
 - [x] Decide.svelte, the box under the title: sign-off with verdict, Accept and Give back, or the question with answer field, lane choice and button; long text scrolls inside the box. Below it the reason of a blocked ticket and the agent at work (data.sessions). e2e first: accept, give back, answer, each refusal shown in the box
 - [x] Answer write as the note 'how Answer works' says: drafts.submit with one move, or a note where the lane stays, then the question emptied with version. If emptying fails say so in the box and do not send the answer again. e2e: double press, lost request, moved by another session, new question meanwhile, a board without in-progress
-- [ ] Dialogs for Give back, Reject and Delete on the dialog.modal frame, from the box, the menu and the keys; each names the lane shown when it opened (from), keeps its text as a draft on Esc and Cancel, and shows the refusal inside. The panel's list of homeless text shows that draft while the dialog is closed
+- [x] Dialogs for Give back, Reject and Delete on the dialog.modal frame, from the box, the menu and the keys; each names the lane shown when it opened (from), keeps its text as a draft on Esc and Cancel, and shows the refusal inside. The panel's list of homeless text shows that draft while the dialog is closed
 - [ ] Foot: Move (off with a reason where the ticket is not on the board on screen) and the ... menu with Raise follow-up, Restore, File away, Archive, Reject, Delete; Esc closes the menu and not the panel, focus goes back to its button, refusals stand above the foot. The follow-up form stays inline, above the tabs
 - [ ] Checklist: a box button that steps the state (role checkbox, mixed for doing) and a small Superseded button per item, both through the existing state draft so conflict and not-saved messages stay; SavedText takes the control in place of its select. Test two fast steps: the item ends on done, not on doing
 - [ ] Styles from board.css 72-87, 117-122 and 181-204 on the existing tokens; phone targets of 44px, reduced motion, forced colours. Screenshots at 1440 and 390, light and dark, of a signoff, a question, a blocked, a normal and a filed ticket, compared with Ticket.dc.html and PhoneTicket.dc.html
