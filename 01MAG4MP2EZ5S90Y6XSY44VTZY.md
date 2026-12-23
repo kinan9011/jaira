@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:50:46Z
+updated-at: 2026-12-23T00:50:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -79,7 +79,7 @@ claimed-at: 2026-12-23T00:43:18Z
 - [x] widgets/sidebar/ui/Sidebar.svelte rebuilt to Main 54-79 and board.css 97-122: logo svg, find button (text Search, kbd Ctrl K or ⌘K on Mac/iPad, aria-keyshortcuts), views, repos with initial tile, open count or red dot, boards nested under the open repo when it has more than one, footer Install app, Release notes with version, Settings, Theme. New props: needs, version, onsearch. aria-current on view, repo, board. The empty and failed repo texts stay
 - [ ] Sidebar rail: icons and tiles only, board tiles stay (the design drops them), red dot on the tile, needs-me count goes into the Board button name and title. Theme button name still starts with "Theme"; the search button must not be named "Search all repositories", the header icon has that name
 - [x] App.svelte passes needsMe(live.data), release.info?.current and onsearch; repo, board and search also close the drawer. Clicking a repo keeps the current view as today
-- [ ] Narrow width 700 to 760 in one go: NARROW in layout.svelte.ts and the seven max-width:699px rules (Header, Sidebar, SessionsStrip, Board, LaneEditor, EpicsPage, RoadmapPage) become 759px. Drawer above PanelSlot (z 40/41), visibility:hidden when closed. e2e at 759 and 760
+- [x] Narrow width 700 to 760 in one go: NARROW in layout.svelte.ts and the seven max-width:699px rules (Header, Sidebar, SessionsStrip, Board, LaneEditor, EpicsPage, RoadmapPage) become 759px. Drawer above PanelSlot (z 40/41), visibility:hidden when closed. e2e at 759 and 760
 - [ ] e2e for the sidebar: search button opens the dialog, count follows a ticket into signoff, nested boards switch the board wide and in the rail, a synthetic beforeinstallprompt shows Install app and calls prompt(), a repo that cannot be opened shows the dot wide and in the rail. Update the selector { name: "Board", exact } near line 1282 to allow the count
 - [ ] index.html theme-color and manifest.json colours from #0f0f0f to #1b1b1b
 - [ ] npm run build, rebuild the binary, look at all pages in light and dark at 1440 and 390 plus the rail, compare with board.css and the baseline; check text contrast of --waiting, --error and button.ref on pages not redone
