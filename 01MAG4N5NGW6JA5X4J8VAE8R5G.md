@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T05:52:32Z
+updated-at: 2026-12-23T11:19:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-2265927
 claimed-at: 2026-12-23T05:51:42Z
@@ -80,7 +80,8 @@ review-check: |-
   proof: npm test 321/321, e2e 156/156 Chromium and Firefox, go test ./... exit 0; dist rebuilt; core/release/notes/AE8R5G.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md, 'Roadmap view'
-- [ ] seen by a person: a roadmap with a branch and a join, and phone width
+- [x] seen by a person: a roadmap with a branch and a join, and phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
   proof: e2e 'the roadmap draws a branch and a join left to right, with every [+], and the arrows follow'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
