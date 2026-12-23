@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:23:59.001Z
+updated-at: 2026-12-23T02:24:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -65,6 +65,7 @@ review-check: |-
   6. seen by a person, rail: click the icon at the top right of the sidebar. Only icons and letter tiles remain, boards included. Hover an icon: its name appears. Click the icon again: the wide sidebar is back.
   7. seen by a person, phone: make the window narrower than 760 pixels. The sidebar goes and a menu button appears. Click it, then click Epics: the drawer slides in and closes by itself.
   8. Run: jaira note <a ticket id> '![x](https://example.invalid/x.png "hello")' and open that ticket. The note shows a link named x, no picture. In the browser tools, Network tab, every request goes to 127.0.0.1.
+stop-after-fix: "true"
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
