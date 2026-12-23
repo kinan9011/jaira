@@ -28,38 +28,43 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:41:54Z
+updated-at: 2026-12-23T02:41:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-1379586
 claimed-at: 2026-12-23T02:41:54Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links that keep the picture's title, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page; after review: title kept, the sidebar tile takes a whole grapheme"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, titles, data:, javascript:, picture in a link, flag and emoji names, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
-review-summary: "none"
+review-summary: "Delta review from 2c8641fd to 23beed8b (44 changed lines, two source files, their e2e tests, rebuilt page). Two small repairs shipped. 1. A picture in a note is shown as a link; the link now keeps the picture title, so hovering it shows the same text as before. A picture inside a link hands its title to that link, unless the link has its own. 2. The letter tile of a repository in the sidebar now takes the first whole visible character, so a flag, a joined emoji or a letter with an accent is no longer cut in half. The rest of the change (new colours, embedded Figtree font, shared controls, new sidebar, licence notices) was read whole in the review of 2c8641fd and is unchanged."
 round: 4
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: none
+review-gaps: |-
+  note: limit: the sidebar tile uses Intl.Segmenter, which Firefox has only since version 125 (April 2024); an older Firefox cannot draw the sidebar
+  note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
+  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode; the old page had the same
+  note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
+  note: elsewhere: AE8R5G - shortName in the roadmap graph's geometry.ts:182 cuts a long milestone name by code point, so a flag or joined emoji at the cut can be split; there before this change
 test-verdict: "pass: on 23beed8b npm test 319/319, npm run build leaves dist identical, go test ./... exit 0, -race on core/web and core/release exit 0, notices --check exit 0, e2e Chromium 153/153 and Firefox 153/153; scratch board: picture titles and a flag-emoji tile correct, only 127.0.0.1 asked, light/dark 1440/390 looked at; 'web --port nope' exits 2; change writes nothing, so no two-writer case; DoD 8 left for the person"
 hunt-verdict: "pass: stop-after-fix, no hunt in round 4 (change since 2c8641fd touches no lock and no file-format or command-output parser)"
-review-verdict: "accept: no blocker; at 2c8641fd npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, rebuilt dist equals the committed one; two small edges go back once as fix-now"
-review-round: 3
+review-verdict: "accept: both fix-now edges are closed, no blocker; at 23beed8b npm test 319/319, go test ./... exit 0, Chromium e2e 153/153, notices check exit 0, a fresh build equals the committed dist"
+review-round: 4
 review-verdict-gaps: |-
-  note: edge: fix-now: class: attributes of a picture lost when it becomes a link - core/web/ui/src/shared/lib/markdown.ts unfetch() drops the title, so ![x](https://h.invalid/x.png "the title") has no tooltip any more; fix: copy img.title to the link when it is set, and add the case to the e2e picture test
-  note: edge: fix-now: class: first letter made of several code points - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial() cuts a flag or a joined emoji in half; fix: take the first segment of Intl.Segmenter instead of [...name][0], and use such a name in the e2e tile test
+  note: limit: the sidebar tile uses Intl.Segmenter, which Firefox has only since version 125 (April 2024); an older Firefox cannot draw the sidebar
   note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
-  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
+  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode; the old page had the same
   note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
+  note: elsewhere: AE8R5G - shortName in the roadmap graph's geometry.ts:182 cuts a long milestone name by code point, so a flag or joined emoji at the cut can be split; there before this change
 review-check: |-
-  1. In a terminal: cd /home/rukawa/orca/workspaces/jaira/44vtzy && go build -o ~/ai-tmp/jaira-44vtzy ./cmd/jaira (no Go on the host: run it in the golang:1.27 docker image).
+  1. There is no Go on this machine, so build with docker. Paste: cd /home/rukawa/orca/workspaces/jaira/44vtzy && docker run --rm -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-44vtzy ./cmd/jaira
   2. cd into a repository with a jaira board and run ~/ai-tmp/jaira-44vtzy web --port 4800. Open the printed address. You see a grey page, white cards and a black New epic button.
   3. seen by a person: click Board, Epics, Roadmap, Logbook, Release notes and Settings one by one. Every page is readable and nothing overlaps.
-  4. Click Theme at the bottom left until it says dark. Do step 3 again. Text is light on dark everywhere.
+  4. seen by a person, dark: click Theme at the bottom left until it says dark. Do step 3 again. Text is light on dark everywhere.
   5. seen by a person, sidebar wide: from top to bottom you see logo, Search with Ctrl K, four views, repositories, then Release notes with a version, Settings, Theme. The orange number beside Board equals the cards left after you press h. Press h again.
   6. seen by a person, rail: click the icon at the top right of the sidebar. Only icons and letter tiles remain, boards included. Hover an icon: its name appears. Click the icon again: the wide sidebar is back.
-  7. seen by a person, phone: make the window narrower than 760 pixels. The sidebar goes and a menu button appears. Click it, then click Epics: the drawer slides in and closes by itself.
-  8. Run: jaira note <a ticket id> '![x](https://example.invalid/x.png "hello")' and open that ticket. The note shows a link named x, no picture. In the browser tools, Network tab, every request goes to 127.0.0.1.
+  7. seen by a person, phone: make the window narrower than 760 pixels. The sidebar goes and a menu button appears. Click it, then click Epics: the drawer closes by itself and Epics shows.
+  8. Run: jaira note <a ticket id> '![x](https://example.invalid/x.png "hello")' and open that ticket. The note shows a link named x, no picture. Hover the link: "hello" appears. In the browser tools, Network tab, every request goes to 127.0.0.1.
 stop-after-fix: "true"
 ---
 
