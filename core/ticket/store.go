@@ -343,6 +343,19 @@ func (s *Store) TicketsDir() string { return filepath.Join(s.dir(), TicketsSubdi
 // ArchiveDir is where archived tickets live.
 func (s *Store) ArchiveDir() string { return filepath.Join(s.dir(), ArchiveSubdir) }
 
+// InArchive reports whether path is a file in a board's archive.
+func InArchive(path string) bool {
+	dir := filepath.Dir(path)
+	return filepath.Base(dir) == ArchiveSubdir && filepath.Base(filepath.Dir(dir)) == DirName
+}
+
+// InLogbook reports whether path is a file in a day's folder of a board's
+// logbook.
+func InLogbook(path string) bool {
+	dir := filepath.Dir(filepath.Dir(path))
+	return filepath.Base(dir) == LogbookSubdir && filepath.Base(filepath.Dir(dir)) == DirName
+}
+
 // SharedDir is where lanes published to teammates live. Nothing creates this
 // directory at init: an empty shared/ folder committed to every board that
 // never publishes a lane would be its own kind of confusion.

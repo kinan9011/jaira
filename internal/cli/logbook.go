@@ -129,26 +129,15 @@ func logbookAll(s *ticket.Store, w, errw io.Writer) error {
 	if err != nil {
 		return err
 	}
-	terminal := env.Lanes.Terminal()
-	if terminal == nil {
-		return fail(ExitValidation, "not_terminal", "this board has no terminal lane, so nothing can be finished into the logbook")
-	}
-	var skipped string
-	filed, kept, err := s.FileLane(terminal.ID, logbookFolder(), func(t *ticket.Ticket) error {
-		_, err := s.StampCommits(t, env.DeriveCommits)
-		return err
-	})
+	res, err := edit.LogbookLane(s, env.Lanes, logbookFolder(), nil)
 	if err != nil {
-		// One unreadable file must not hold the rest of the cut hostage: the
-		// readable tickets still leave, and the problem is reported rather
-		// than swallowed. Refusing the whole cut would leave somebody entering
-		// hours with no way through but 'git mv'.
-		var pe *ticket.PartialError
-		if !errors.As(err, &pe) {
-			return err
-		}
-		skipped = pe.Error()
-		fmt.Fprintf(errw, "jaira: warning: %v\n", pe)
+		return err
+	}
+	filed, kept := res.Filed, res.Kept
+	var skipped string
+	if res.Left != nil {
+		skipped = res.Left.Error()
+		fmt.Fprintf(errw, "jaira: warning: %v\n", res.Left)
 	}
 	if g.jsonOut {
 		// One rendering of a filed ticket, shared with the sweep 'move' reports
@@ -157,27 +146,27 @@ func logbookAll(s *ticket.Store, w, errw io.Writer) error {
 		// The handle it carries is why the reader wants it — the next thing an
 		// agent does after a cut is name what it filed in a commit message,
 		// which is written by handle.
-		res := map[string]any{"filed": trimmedJSON(filed), "count": len(filed), "lane": terminal.ID}
+		ans := map[string]any{"filed": trimmedJSON(filed), "count": len(filed), "lane": res.Lane}
 		// A cut that skipped something is still a successful cut, so the
 		// skipping rides along with the result rather than replacing it.
 		// 'move' carries its sweep failure the same way (flow.go, trim_error),
 		// and prose on stderr is the one channel a --json reader does not read.
 		if len(kept) > 0 {
-			res["kept"] = kept
+			ans["kept"] = kept
 		}
 		if skipped != "" {
-			res["trim_error"] = skipped
+			ans["trim_error"] = skipped
 		}
-		return emit(w, res)
+		return emit(w, ans)
 	}
 	for _, k := range kept {
-		fmt.Fprintf(w, "kept in %s: %s\n", terminal.ID, k)
+		fmt.Fprintf(w, "kept in %s: %s\n", res.Lane, k)
 	}
 	if len(filed) == 0 {
-		fmt.Fprintf(w, "nothing in %s to file\n", terminal.ID)
+		fmt.Fprintf(w, "nothing in %s to file\n", res.Lane)
 		return nil
 	}
-	fmt.Fprintf(w, "filed %d ticket(s) from %s:\n", len(filed), terminal.ID)
+	fmt.Fprintf(w, "filed %d ticket(s) from %s:\n", len(filed), res.Lane)
 	for _, f := range filed {
 		fmt.Fprintf(w, "  %-8s %s\n", ticket.Handle(f.ID), filepath.Base(f.Path))
 	}

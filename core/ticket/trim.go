@@ -3,6 +3,7 @@ package ticket
 import (
 	"errors"
 	"fmt"
+	"io/fs"
 	"slices"
 	"sort"
 	"strings"
@@ -164,14 +165,15 @@ func MergeCommits(derived, recorded []string) []string {
 // 'jaira logbook --all', the cut somebody makes by hand. Both take what
 // filesInLane hands them, so ref-only tickets stay where they are. prepare runs
 // on each ticket before its file moves (the callers stamp commits there); nil
-// skips it. A ticket that cannot be filed — unreadable, a stamp failure, a
-// name collision in the folder — is skipped and named rather than allowed to
-// jam the doorway: a sweep aborts on nothing, because the same failure would
+// skips it. only narrows the set to the tickets it takes, asked again under
+// each ticket's lock; nil takes the whole lane. A ticket that cannot be filed —
+// unreadable, a stamp failure, a name collision in the folder — is skipped and
+// named rather than allowed to jam the doorway: a sweep aborts on nothing, because the same failure would
 // repeat on every later landing and the lane would block for good. What moved
 // and what was skipped are both always reported. A ticket still owing an
 // after-done step is kept, not skipped: it comes back in kept, beside the
 // error rather than in it, as TrimLane does.
-func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out []Trimmed, kept []string, err error) {
+func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error, only func(*Ticket) bool) (out []Trimmed, kept []string, err error) {
 	all, err := s.List()
 	var problems []string
 	if err != nil {
@@ -181,15 +183,38 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out 
 		}
 		// Unlike a cap, a doorway makes no ordering decision an unreadable
 		// ticket could corrupt — the readable ones still leave.
-		problems = append(problems, perr.Problems...)
+		// A caller that chose its tickets hears of those only.
+		if only == nil {
+			problems = append(problems, perr.Problems...)
+		}
 	}
 	ts := filesInLane(all, lane)
+	check := stillIn(lane)
+	if only != nil {
+		ts = slices.DeleteFunc(ts, func(t *Ticket) bool { return !only(t) })
+		check = func(t *Ticket) error {
+			if !only(t) {
+				return errLeftLane
+			}
+			return stillIn(lane)(t)
+		}
+	}
 	sort.Slice(ts, func(i, j int) bool {
 		if ts[i].UpdatedAt.Equal(ts[j].UpdatedAt) {
 			return ts[i].ID < ts[j].ID
 		}
 		return ts[i].UpdatedAt.Before(ts[j].UpdatedAt)
 	})
+	// A chosen ticket is never passed over in silence: gone or moved on since
+	// the listing, it is named too. The whole lane just leaves it.
+	fail := func(t *Ticket, err error) {
+		switch {
+		case only != nil && (errors.Is(err, errLeftLane) || errors.Is(err, ErrNotFound) || errors.Is(err, fs.ErrNotExist)):
+			problems = append(problems, fmt.Sprintf("%s is no longer in %s", Handle(t.ID), lane))
+		case !errors.Is(err, errLeftLane):
+			problems = append(problems, fmt.Sprintf("%s: %v", Handle(t.ID), err))
+		}
+	}
 	for _, t := range ts {
 		// Asked before prepare, which stamps commits: a ticket that stays on
 		// the board must not be written to on the way past.
@@ -199,14 +224,11 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out 
 		}
 		if prepare != nil {
 			if err := prepare(t); err != nil {
-				problems = append(problems, fmt.Sprintf("%s: %v", Handle(t.ID), err))
+				fail(t, err)
 				continue
 			}
 		}
-		dst, err := s.Logbook(t.ID, folder, stillIn(lane))
-		if errors.Is(err, errLeftLane) {
-			continue
-		}
+		dst, err := s.Logbook(t.ID, folder, check)
 		// Logbook asks again on the file as it is now: a step added since
 		// List read the lane is a keep as well, not a failure.
 		var owes *AfterDoneOpenError
@@ -215,7 +237,7 @@ func (s *Store) FileLane(lane, folder string, prepare func(*Ticket) error) (out 
 			continue
 		}
 		if err != nil {
-			problems = append(problems, fmt.Sprintf("%s: %v", Handle(t.ID), err))
+			fail(t, err)
 			continue
 		}
 		out = append(out, Trimmed{ID: t.ID, Title: t.Title, Path: dst})

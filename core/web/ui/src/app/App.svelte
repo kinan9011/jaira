@@ -4,6 +4,8 @@
   import { BellButton, notify, toggle as toggleNotify, watch as watchNotify } from '@/features/notify';
   import { NotesPage, release, UpdatePill, watchRelease } from '@/features/release-notes';
   import { BoardPage } from '@/pages/board';
+  import { LogbookPage } from '@/pages/logbook';
+  import { askFileAway, fileAway, FileAwayDialog } from '@/features/file-away';
   import { RoadmapPage, withMilestone } from '@/pages/roadmap';
   import { SettingsPage } from '@/pages/settings';
   import { Sidebar } from '@/widgets/sidebar';
@@ -137,6 +139,9 @@
     epicRepo = '';
     to({ repo, view: 'epics', ticket: '', ...(repo === live.repo ? {} : { board: '' }) });
   }
+  function askFile() {
+    if (live.data) askFileAway(live.repo, live.data, route.me);
+  }
   function act(name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
     if (name === 'filter') {
       const box = document.getElementById('board-filter') as HTMLInputElement | null;
@@ -208,6 +213,7 @@
       {error}
       warnings={live.data?.warnings ?? []}
       toFile={live.data?.to_file ?? 0}
+      onfile={askFile}
       onmenu={() => (layout.drawer = true)}
     >
       {#snippet extra()}
@@ -254,6 +260,7 @@
               notice={shell.notice}
               ticket={ticket?.id ?? route.ticket}
               onopen={(id) => go({ ticket: id })}
+              onfile={askFile}
               onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
             />
           {:else}
@@ -273,6 +280,15 @@
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}
+      {:else if route.view === 'logbook'}
+        {#if live.repo && !repoInfo?.error}
+          <!-- Keyed on the repo, as the Epics view. -->
+          {#key live.repo}
+            <LogbookPage repo={live.repo} refresh={live.data} onopen={(b, id) => to({ view: 'board', board: b, ticket: id, q: '', me: false })} />
+          {/key}
+        {:else}
+          <div class="state"><p class="muted">{repoInfo?.error ?? 'Select a repository.'}</p></div>
+        {/if}
       {:else if route.view === 'notes'}
         <NotesPage repo={live.repo} />
       {:else if route.view === 'settings'}
@@ -281,8 +297,6 @@
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}
-      {:else}
-        <div class="state"><p class="muted">The {route.view} view is coming.</p></div>
       {/if}
     </main>
   </div>
@@ -314,6 +328,10 @@
     </PanelSlot>
   {/if}
 </div>
+
+{#if fileAway.ask}
+  <FileAwayDialog onlogbook={(repo, board) => to({ repo, board: board === 'default' ? '' : board, view: 'logbook', ticket: '' })} ondone={refresh} />
+{/if}
 
 {#if picker && live.data}
   <TickPicker

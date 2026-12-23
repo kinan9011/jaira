@@ -11,7 +11,7 @@
   // The lanes of the selected board with their cards. The last board stays on
   // screen when a refresh fails or the live stream drops, with a mark saying
   // so; the store refetches by itself when the stream is back.
-  let { data, repo, hold, refresh, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction }: {
+  let { data, repo, hold, refresh, show, filter = '', stale = '', notice = '', ticket = '', onopen, onboard, onaction, onfile }: {
     data: BoardData;
     repo: string;
     hold: (on: boolean) => void;
@@ -24,6 +24,7 @@
     ticket?: string;
     onopen: (id: string) => void;
     onboard: (name: string) => void;
+    onfile: () => void; // File away was pressed on the last lane
     onaction: (name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') => void;
   } = $props();
 
@@ -115,7 +116,7 @@
 {#if data.lanes.length === 0}
   <p class="empty">No lanes are installed.</p>
 {:else}
-  <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} />
+  <Board data={shown} {repo} {cols} band={boardView.band} selected={ticket} {onopen} {onfile} />
 {/if}
 {#if move.picking}
   <LanePicker

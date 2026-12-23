@@ -100,6 +100,9 @@ type Handle struct {
 	// Roadmap takes the milestone roadmap's reads and writes of
 	// /api/repos/{repo}/roadmap and .../milestones...; nil answers them 404.
 	Roadmap Roadmap
+	// Logbook takes the logbook's read and File away of
+	// /api/repos/{repo}/logbook; nil answers them 404.
+	Logbook Logbook
 	// Config takes the settings and lane editor of /api/repos/{repo}/settings
 	// and .../lane-editor...; nil answers them 404.
 	Config Config
@@ -524,6 +527,7 @@ func (h *Hub) Handler() http.Handler {
 	mux.HandleFunc("POST /api/repos/{repo}/release/seen", h.handleReleaseSeen)
 	h.writeRoutes(mux)
 	h.roadmapRoutes(mux)
+	h.logbookRoutes(mux)
 	h.configRoutes(mux)
 	mux.HandleFunc("/api/repos/{repo}/{rest...}", h.handleRepoAPI)
 	mux.Handle("/", getOnly(pageHandler()))

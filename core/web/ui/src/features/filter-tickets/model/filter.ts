@@ -1,4 +1,5 @@
 import type { Ticket } from '@/entities/ticket';
+import { localDay } from '../../../shared/lib/time.ts';
 
 // Where the place filter puts a ticket. A ticket only on its ref is on the
 // board for everybody who fetches; a rejected one is apart from the archive
@@ -117,9 +118,7 @@ function passes(chips: Chip[], carried: (string | undefined)[]): boolean {
 function day(iso: string | undefined): string {
   if (!iso) return '';
   const d = new Date(iso);
-  if (isNaN(d.getTime())) return '';
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  return isNaN(d.getTime()) ? '' : localDay(d);
 }
 
 const dateOf = (t: Ticket, f: DateField) => day(f === 'created' ? t.created_at : f === 'updated' ? t.updated_at : t.filed_at);
