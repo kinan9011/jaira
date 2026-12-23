@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T11:20:10.001Z
+updated-at: 2026-12-23T11:21:39Z
 updated-by: Kinan
-claimed-by: DZQ75T-1414759
-claimed-at: 2026-12-23T10:35:57Z
+claimed-by: DZQ75T-2362550
+claimed-at: 2026-12-23T11:21:39Z
 outcome-what: "Ctrl K lists commands and recent tickets (with the card's state badge); restyled lane picker, refusal dialog and key list; toast after moves with Restore after filing/archiving; E and B keys. Critique round 1 fixed: a staying failure message is no longer overwritten, one movedText and keyOf, FileAwayDialog condition. XE0N4S merged."
 outcome-why: "Search found tickets only and was empty until typing; a successful move said nothing."
 outcome-resolves: "DoD 1-6, 8, 10, 12-14 ticked with proof. Open: 9 (needs the full e2e round after all merges), 11 (Answer/Give back need 6NACPE), 7 and 15 seen by a person. Checked: concurrency (say replaces only self-ending toasts), error paths (failed restore stays), long names unchanged, no new input trusted."
