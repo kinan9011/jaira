@@ -2,11 +2,11 @@
   import { slots } from '@/entities/board';
   import type { Roadmap } from '@/entities/milestone';
   import {
-    BH, BW, CELL_W, LANE_GAP, PAD_X, PAD_Y, arrowPath, fillWidth, picture, same, shortName, targetKey, targets, type Target,
+    BH, BW, PAD_X, arrowPath, fillWidth, picture, same, shortName, targetKey, targets, type Target,
   } from '../model/geometry';
 
-  // The milestone roadmap as SVG: a bubble per placed milestone filled by
-  // done/total, an arrow to each predecessor (the parent solid, further ones
+  // The milestone roadmap as SVG, left to right: a box per placed milestone
+  // filled by done/total, an arrow from each predecessor (the parent solid, further ones
   // dashed) and the [+] targets. Names and counts are text nodes, never markup.
   // The picture scrolls inside its own frame, so a large roadmap never widens
   // the page.
@@ -37,6 +37,7 @@
   const list = $derived(targets(data.grid, p, sel));
   const plus = $derived(list.filter((t) => t.target.kind !== 'bubble'));
   const inner = BW - 6;
+  const plusText: Record<string, string> = { below: 'Next', far: 'New swimlane' };
 
   const plusLabel = (t: Target) => {
     if (t.kind === 'far') return 'Add a milestone as a swimlane of its own';
@@ -65,14 +66,13 @@
 <div class="frame" bind:this={frame}>
   <svg width={p.width} height={p.height} viewBox="0 0 {p.width} {p.height}" role="group" aria-label="Milestone roadmap">
     <defs>
-      <marker id="roadmap-head" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
-        <path d="M0 0L9 4.5L0 9z" class="head" />
+      <marker id="roadmap-head" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto" markerUnits="userSpaceOnUse">
+        <path d="M2 1L7 4.5L2 8" class="head" />
       </marker>
     </defs>
 
-    {#each data.grid.lanes.slice(0, -1) as l, i (l.top)}
-      {@const x = PAD_X + (l.col + l.width) * CELL_W + i * LANE_GAP + LANE_GAP / 2}
-      <line class="lane" x1={x} x2={x} y1={PAD_Y / 2} y2={p.height - PAD_Y / 2} />
+    {#each p.lines as y (y)}
+      <line class="lane" x1={PAD_X} x2={p.width - PAD_X} y1={y} y2={y} />
     {/each}
 
     {#each data.grid.arrows as a (a.from + '>' + a.to)}
@@ -103,6 +103,9 @@
     {/each}
 
     {#each plus as t (targetKey(t.target))}
+      {@const text = plusText[t.target.kind]}
+      {@const x = t.box.x + (text ? 18 : t.box.w / 2)}
+      {@const y = t.box.y + t.box.h / 2}
       <g
         class="plus" class:selected={same(sel, t.target)} role="button" tabindex="0" aria-label={plusLabel(t.target)}
         data-target={targetKey(t.target)} onfocus={() => focused(t.target)}
@@ -111,7 +114,8 @@
       >
         <title>{plusLabel(t.target)}</title>
         <rect x={t.box.x} y={t.box.y} width={t.box.w} height={t.box.h} rx="7" />
-        <path d="M{t.box.x + 8} {t.box.y + t.box.h / 2}h{t.box.w - 16}M{t.box.x + t.box.w / 2} {t.box.y + 8}v{t.box.h - 16}" />
+        <path d="M{x - 6} {y}h12M{x} {y - 6}v12" />
+        {#if text}<text x={x + 14} y={y + 4}>{text}</text>{/if}
       </g>
     {/each}
   </svg>
@@ -121,9 +125,9 @@
   .frame { overflow: auto; max-width: 100%; max-height: 100%; }
   svg { display: block; }
   .lane { stroke: var(--line); stroke-dasharray: 2 5; }
-  .arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; }
+  .arrow { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
   .arrow.extra { stroke-dasharray: 6 4; }
-  .head { fill: var(--muted); }
+  .head { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 
   .bubble { cursor: pointer; --c: var(--l, var(--muted)); }
   :global([data-theme='dark']) .bubble { --c: var(--d, var(--muted)); }
@@ -138,6 +142,7 @@
   .plus { cursor: pointer; }
   .plus rect { fill: var(--panel); stroke: var(--line); stroke-dasharray: 3 3; }
   .plus path { stroke: var(--muted); stroke-width: 1.6; fill: none; }
+  .plus text { fill: var(--muted); font-size: 12px; }
   .plus:hover rect, .plus.selected rect { stroke: var(--accent); stroke-dasharray: none; }
   .plus:focus-visible { outline: none; }
   .plus:focus-visible rect { stroke: var(--accent); stroke-width: 2; stroke-dasharray: none; }

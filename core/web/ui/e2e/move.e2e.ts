@@ -2648,7 +2648,7 @@ for (const start of ['a placed', 'an unplaced']) {
     else await page.getByRole('button', { name: new RegExp(`^${loose} `) }).click();
     await page.locator('aside.detail').waitFor();
     await m.bubble(m.a).focus();
-    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowRight');
     await page.keyboard.press('n');
     await page.getByLabel('Name', { exact: true }).fill(fresh);
     await press('Create');
@@ -2669,7 +2669,7 @@ test('with a milestone open, c after connecting another through a [+] acts on th
   const colours = () => Object.fromEntries((JSON.parse(jaira('milestone', 'ls', '--json')).milestones as { name: string; color: number }[]).map((x) => [x.name, x.color]));
   await m.bubble(m.a).press('Enter');
   await page.locator('aside.detail').waitFor();
-  await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('ArrowRight');
   await page.keyboard.press('Enter');
   await modal().getByRole('button', { name: /^Connect/ }).click();
   await modal().getByRole('button', { name: loose }).click();

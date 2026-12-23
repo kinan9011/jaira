@@ -1,0 +1,99 @@
+---
+id: 01MAG4N5NGW6JA5X4J8VAE8R5G
+title: "Web board redesign: roadmap drawn left to right with goals"
+status: in-progress
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "The roadmap shows order, goal and progress of each milestone without opening it."
+context: |-
+  Roadmap bubbles show only a name and a count, and run top to bottom (widgets/roadmap-graph).
+  New: 208px boxes with goal and progress, left to right, and a side sheet for the open milestone.
+  Code: pages/roadmap, widgets/roadmap-graph, features/edit-milestone/ui.
+  Read Main 180-197, 771-780, board.css 218-227 and Roadmap.dc.html.
+  The order still comes from the server (milestone.Layout), so web and terminal agree.
+  Decided by Kinan (2026-12-23): the design draws plain chains, but real roadmaps branch and join. Keep branches, joins and every [+], in the design's look.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "Boxes show colour dot, name, n/m, goal and progress meter"
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-23T00:26:12Z
+updated-at: 2026-12-23T00:56:07Z
+updated-by: Kinan
+claimed-by: DZQ75T-3316139
+claimed-at: 2026-12-23T00:43:28Z
+---
+
+# Web board redesign: roadmap drawn left to right with goals
+
+## Definition of Done
+
+- [ ] Boxes show colour dot, name, n/m, goal and progress meter
+- [x] Branches, joins and every [+] still work; arrow keys follow the picture (geometry tests)
+  proof: core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts: 'arrow keys follow the picture', 'the arrow keys reach every box and every [+]', 'every leaf offers Next'; e2e 144/144
+- [ ] The side sheet matches the design and keeps Edit
+- [ ] Milestones not placed on the roadmap are shown as boxes too
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] seen by a person: a roadmap with a branch and a join, and phone width
+- [ ] Branches, joins and every [+] are kept, drawn left to right with the design's boxes (decision Kinan 2026-12-23)
+- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [ ] Every box holds its size and stays readable for any milestone: no goal, a very long goal, a long unbroken name, markup in a name, two milestones with one name (⚠ and the ID), 0 tickets, an unknown colour; the full name is in the side sheet and in the box's accessible name (e2e)
+- [ ] The meter never lies at the ends: 0 done is empty, all done is full, 1 of 400 is not empty and 399 of 400 is not full (unit test)
+- [x] Every arrow the server sends can be seen: a join that skips a milestone on the same line runs below the boxes, not behind them (geometry test)
+  proof: geometry.test.ts: 'no arrow between any two milestones goes behind a box or out of the picture', 'a join that skips a milestone on its line runs below the boxes'
+- [ ] Selection, focus and the open side sheet survive a live reload, and a milestone removed elsewhere hands the selection on; an empty roadmap still offers New swimlane (geometry tests and the existing e2e)
+
+## Options
+
+- [ ] brainstorm
+- [x] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [x] Set up: npm ci in core/web/ui, run npm test as the baseline, confirm git status stays clean
+- [x] Failing tests in widgets/roadmap-graph/model/geometry.test.ts: x comes from row, y from col and lane; far [+] under the last lane; Next right of every leaf; sibling [+] under the selected box only; parent arrow right-to-left elbow; extra arrow; skipping join runs below; arrow keys (right=successor, down=sibling or next swimlane, left from a top stays, right from a leaf reaches its Next)
+- [~] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
+- [ ] entities/milestone: model/ratio.ts with its failing test first, ui/MilestoneMeter.svelte, ui/MilestoneBox.svelte (dot, name, n/m, two-line goal, meter); export them from index.ts
+- [ ] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
+- [ ] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
+- [ ] features/edit-milestone/ui: the four dialogs use the shared .btn and .field classes instead of their own button and input styles
+- [ ] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
+- [ ] Look at it in Chromium, light and dark, 1440 and 390px, with a branch, a join, a skipping join, two swimlanes and an unplaced milestone; compare with board.css 203-227; the page itself never scrolls sideways
+- [ ] Spec 2026-12-19-web-board-design.md: replace the Roadmap view line (188) with the new behaviour; write core/release/notes/AE8R5G.md (left to right, arrow keys turned with it, goal and progress on the box)
+- [ ] npm test, npm run build, build the binary from the new dist, npm run e2e in Chromium and Firefox, go test ./...; commit code, dist, note, spec and ticket file together and push feat/ae8r5g
+
+## Progress
+- **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 00:43 · Kinan** — decision (teamlead 2026-12-23): started beside 44VTZY, because Kinan asked for parallel work. Left-to-right geometry, joins and arrow keys with their tests first; the design's look follows after 44VTZY is in feat/web-board.
+- **2026-12-23 00:43 · Kinan** — dispatcher: in-progress runs in two phases. Phase 1: geometry, branches, joins, every [+] and arrow keys, tests first, committed. Then the worker reports and stops in the lane without moving the ticket. The dispatcher waits for 'merge: feat/44vtzy' in origin/feat/web-board (at most 4 h). Phase 2: merge origin/feat/web-board into feat/ae8r5g (never feat/44vtzy itself), then the design's look with 44VTZY's tokens and controls, dist, docs, release note, e2e, and the move.
+- **2026-12-23 00:46 · Kinan** — Pre-process: how the roadmap turns, and why.
+SERVER: unchanged. Layout keeps row = depth, col = branch. The page swaps the axes: x from row, y from col plus lane. The slot names right/below/far are the server's (connectable?kind=) and stay, although "below" (successor) is now drawn to the right and "right" (sibling) below. Say so in a comment in geometry.ts.
+NUMBERS (px): BW 208, BH 110 (14 padding, 20 name, 8, 40 goal, 8, 6 meter, 14), CELL_X 256 (box + 48 wire), CELL_Y 154, LANE_GAP 20, PAD 8.
+- box: x = PAD + row*CELL_X, y = PAD + col*CELL_Y + lane*LANE_GAP.
+- Next (kind below): x = box right + 16, 84 x 36, centred on the box. Offered by EVERY leaf, always, as the design draws it; today only the selected one has it. settle() is unchanged.
+- sibling (kind right): 36 x 28, icon only, 8 under the selected box, centred. Only the selected box that has a parent, as today.
+- far: "New swimlane", 148 x 36, x = PAD, y = PAD + cols*CELL_Y + lanes*LANE_GAP. Dashed lane line after every lane at PAD + (col+width)*CELL_Y + i*LANE_GAP + LANE_GAP/2.
+- canvas wide enough for Next of the deepest leaf and for the far button.
+WIRES: 1.5px, round, colour --muted, open chevron head, 6px clear of both boxes. Parent arrow: elbow with its bend in the middle of the 48px gap; that gap never holds a box, and a subtree owns its rows, so it crosses nothing. Extra arrow: dashed curve that ends 28px under the middle of the target's left side. Control length max(40, dx/2) forwards, fixed 48 backwards (dx/2 would swing out of the picture on the left). When both boxes are on the same line and more than one step apart, push both control points down by 100: the curve then passes about 75px below the middle, in the gap between the rows. Straight, it would be hidden behind the boxes between.
+STEP: keep the score (along + 2*across, in cells) but a candidate counts only when it lies wholly past the cursor's edge in that direction (gap >= 0). Without it, Left from a swimlane top jumps to the narrower far button, whose centre is further left.
+HTML OVER SVG: a goal of two lines with an ellipsis cannot be done in SVG text. Buttons also give Enter and Space for free: remove the onkeydown handlers, or a press acts twice.
+METER: ratio = done/total, and for work in between kept within 0.04..0.96. Replaces the terminal's 14 cells, keeps its promise. Same component in the box and the sheet.
+TOKENS: 44VTZY runs at the same time and is not merged. Use today's variable names (it keeps them as aliases) and the shared .btn, .btn.primary, .field; do not edit app/styles.css here. After taking in the umbrella compare with the design again.
+E2E: a milestone taken off the roadmap is now a box too, with the same accessible name. bubble() must be scoped to [data-graph] or its count()==0 checks fail.
+- **2026-12-23 00:46 · Kinan** — Small points settled in pre-process, each easy to change:
+1. Phone: the design stacks a chain vertically with full-width boxes. That cannot show a branch or a join. Taken: the picture stays left to right and scrolls sideways in its own frame, the side sheet sits under it, unplaced boxes take the full width. Alternative for Kinan: a second, vertical picture for the phone (more code, a second set of arrow-key rules).
+2. Unplaced boxes also get the meter, which the design leaves out, because the definition of done asks for progress on boxes.
+3. Swimlanes are 64px apart instead of the design's 40px, to leave room for the sibling [+] and for skipping joins.
+4. The sheet's heading wraps instead of being cut: it is the one place that shows a long name in full.
+Edges checked: CRLF, Windows paths and file permissions do not apply, the server and the files are untouched. Two writers: the page only re-reads, as today. Blocker rule stays the default.
+- **2026-12-23 00:52 · Kinan** — Phase 1 done in code. Extra arrows: the pre-process curve (+100px control points) still ran behind the skipped box, so dropped: every extra arrow not going to the next column is routed through the box-free gaps (arrowPath; test tries all pairs). PAD_X is 24, not 8, so an arrow entering a first box has room. Lane lines stay between swimlanes only, as before. For phase 2: plan step 3 still owes dropping fillWidth/filledCells/shortName (the SVG box uses them until MilestoneBox); step 5 (HTML boxes) still open; e2e already uses ArrowRight for the successor; dist not rebuilt yet, release note written (extend it).

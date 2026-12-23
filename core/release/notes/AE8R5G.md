@@ -1,0 +1,2 @@
+- ! On the web roadmap, read a chain from left to right: the Right arrow key now goes to the next milestone, and Down goes to the milestone below or the next swimlane.
+- On the web roadmap, use "Next" beside the last milestone of a chain to add a successor, and "New swimlane" under the picture to start a new chain.
