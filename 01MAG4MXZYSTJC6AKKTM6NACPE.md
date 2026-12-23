@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:07Z
+updated-at: 2026-12-23T03:27:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -57,7 +57,8 @@ claimed-at: 2026-12-23T02:43:12Z
   proof: Overview.svelte changed by, Pickers epics; Review.svelte commits and Last model; Checklist.svelte plan n/m
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: npm run e2e 164/164 with every old assertion kept; fields placed per the in-progress note
-- [ ] Accept, Give back and the answer field with its button are in view without scrolling at 1440x900 and 390x844, also with a 300-character title and a 60-line question or verdict (e2e)
+- [x] Accept, Give back and the answer field with its button are in view without scrolling at 1440x900 and 390x844, also with a 300-character title and a 60-line question or verdict (e2e)
+  proof: e2e 'the decision is in view without scrolling, on a screen and a phone'
 - [ ] An answer is written once: a double press sends one, a refused or lost request keeps the text and the lane choice, a ticket another session moved meanwhile is refused and not moved; after it landed the question field is empty, unless somebody asked a new question meanwhile (e2e)
 - [ ] The box, Move, the menu and a, R, X offer only what the place takes (board, ref, behind, logbook, archive, unknown lane), and a ticket of another board gets its own board's lanes (unit test over places.json, Go test for panel.lanes)
 - [ ] Text typed for Give back, Reject or an answer stays when its dialog or tab is closed: it is listed as unsaved text at the top and can be discarded there; a tab with unsaved or refused text says so on the tab (e2e)
