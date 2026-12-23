@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:06:06Z
+updated-at: 2026-12-23T14:06:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -61,3 +61,4 @@ claimed-at: 2026-12-23T14:06:06Z
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Default board, lane edit, new, publish, refresh and adopt stay, although the design leaves them out. Features the design leaves out stay, in the new look: nothing that works today is lost.
 - **2026-12-23 14:05 · Kinan** — teamlead 2026-12-23: started before 6NACPE and ZQGNKV are merged, to save time. Settings, lane rows, release notes and the three added edges (from the reviews of AE8R5G and 6F39PB) can be built now. Definition-of-done item 6 (old CSS variable aliases) comes last, after both are in feat/web-board, because their branches may still use the aliases. blocked-by was cleared for that reason only.
+- **2026-12-23 14:06 · Kinan** — dispatcher: order of work. Now: everything except definition-of-done item 6 (old CSS variable aliases). Leave the aliases in app/styles.css and item 6 unticked until 6NACPE and ZQGNKV are merged into feat/web-board; then a second in-progress round removes them. An open item 6 is therefore no finding in the first critique and optimize round. Full suites run in testing; before that, targeted tests.
