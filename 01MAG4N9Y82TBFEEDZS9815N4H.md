@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:24:33Z
+updated-at: 2026-12-23T14:24:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-23T14:06:06Z
 
 - [x] Segmented controls, plus switches for ring, empty lanes and notifications
   proof: e2e 'up to four values are a segmented control...' and 'the ring and empty-lane switches...'; SettingsPage.svelte, shared/ui/Choice.svelte
-- [ ] Compact or detailed cards, remembered by the browser
+- [x] Compact or detailed cards, remembered by the browser
+  proof: e2e 'the ring and empty-lane switches are c and z, and compact cards...'; view.svelte.ts setCompact, BoardCard.svelte
 - [ ] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
 - [ ] The Default board section and lane edit, new, publish, refresh and adopt are still there
 - [ ] All release notes are on one page, unread ones marked
