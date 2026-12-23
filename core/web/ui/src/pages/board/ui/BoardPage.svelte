@@ -24,7 +24,7 @@
     ticket?: string;
     onopen: (id: string) => void;
     onboard: (name: string) => void;
-    onaction: (name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') => void;
+    onaction: (name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') => void;
   } = $props();
 
   // Lane colours come from the board's order.
@@ -89,7 +89,7 @@
     else if (k === 'band') toggleBand();
     else if (ticket) return; // an open ticket's panel owns the keys: b is its first blocker
     else if (k === 'board') onboard(untrack(() => nextBoard(data.boards, data.board)));
-    else if (k === 'new' || k === 'filter' || k === 'people' || k === 'milestone' || k === 'tags' || k === 'needs-me') onaction(k);
+    else if (k === 'filter' || k === 'people' || k === 'milestone' || k === 'tags' || k === 'needs-me') onaction(k);
     else if (isCursorKey(k)) {
       const id = moveCursor(cols, cursor.id, k);
       if (!id) return;

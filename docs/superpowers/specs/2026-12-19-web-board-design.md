@@ -178,7 +178,7 @@ what was read).
   drawer; picking a repo, board, view or search closes it.
 - **Header**: repo name, open-ticket count, the filter field (same syntax as the
   TUI `/`: `key:value`, comma for or, quotes), chips for active filters, the
-  milestone, person and tag pickers, search, "Needs me", "New epic". The
+  milestone, person and tag pickers, search, "Needs me", "Create epic". The
   address carries the filter as `q=` and "Needs me" as `me=1`; a repository
   switch clears both, a board switch keeps them.
 - **Board**: lanes left to right in the board's order, horizontal scroll. A lane
@@ -191,8 +191,19 @@ what was read).
   proof, notes newest last, markdown body, outcome, review, links
   (blocked-by, follows, parent, children), commits, actions (claim, move,
   reject, archive, file away, restore, delete).
-- **Epics view**: the old portal's two columns (epics with progress, tickets in
-  none), filters unchanged.
+- **Epics view**: two equal columns, one below 1180px: tickets in no epic on
+  the left, one sheet per epic on the right with title, short name, Edit and
+  Close or Reopen, description, external keys, text, a progress meter (done
+  green, signoff orange) and one line per ticket (x takes it out; a follow-up
+  has none). The filters sit in one `Filters` menu, what is set shows beside it
+  with an x each, and the address keeps them (`?q=`, `lane=`, `not-lane=` and
+  so on). An empty epic says "No tickets yet. Your teamlead proposes them."
+- **Create epic**: a dialog over any page (header button or `n`) with Name and
+  "What it should achieve", both required. The short name is derived from the
+  name (core/tag rule; ä ö ü ß become ae oe ue ss) and shown under it; a name
+  with letters outside Latin, or with nothing left, shows a Short name field.
+  A taken name, a missing remote or a lost request keeps the text. A new epic
+  stays visible under an active filter until the filter changes.
 - **Roadmap view**: the TUI `L` milestones on the same grid
   (`milestone.Layout`), drawn left to right: depth runs to the right, branches
   and swimlanes downwards. A milestone is a 208px box with colour dot, name,
@@ -305,7 +316,7 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `Ctrl`/`Cmd`-`K` | search all repositories |
 | `z` | thin / wide empty lanes |
 | `c` | band on / off |
-| `n` | new epic; in the drawer: a follow-up |
+| `n` | create epic, on every page (on the Roadmap, with a `[+]` selected, it is a new milestone there); in the drawer: a follow-up |
 | `e` | edit fields in the drawer |
 | `m` | move the picked cards, else the open ticket, else the current card |
 | `f` | force a refused move, after confirming; in the refusal dialog only |

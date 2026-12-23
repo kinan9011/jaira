@@ -25,6 +25,8 @@
     warn: 'M12 4l9 16H3zM12 10v4.5M12 17.2h0',
     file: 'M6 4h8l4 4v12H6zM14 4v4h4M9 13h6M9 16h4',
     user: 'M12 4a4 4 0 100 8 4 4 0 000-8zM5 20a7 7 0 0114 0',
+    filter: 'M4 5h16l-6 7.5V19l-4-2v-4.5z',
+    down: 'M6 9l6 6 6-6',
   } as const;
   export type IconName = keyof typeof PATHS;
 

@@ -1,5 +1,6 @@
 <script lang="ts">
   import { age, date } from '@/shared/lib';
+  import Icon from '@/shared/ui/Icon.svelte';
   import { behindRef } from '../model/behind';
   import type { Ticket } from '../model/types';
   import { placeLabel, badgeLane, fate } from '../model/place';
@@ -7,12 +8,15 @@
   import { handleOf } from '../model/handle';
   import { LaneBadge } from '@/entities/lane';
 
+  // One ticket on the Epics page, one line: the title is cut, the marks stay.
+  // What the line has no room for is in the row's tooltip and in text for a
+  // screen reader.
   let { ticket, draggable = false, ondragstart, onopen, onremove, removeLabel = 'Remove' }: {
     ticket: Ticket;
     draggable?: boolean;
     ondragstart?: (e: DragEvent) => void;
     onopen?: (id: string) => void;
-    // Set, the card carries a button that takes the ticket out of where it
+    // Set, the row carries a button that takes the ticket out of where it
     // is listed: a tap does what a drag does, where there is no drag.
     onremove?: () => void;
     // What the button says to a screen reader.
@@ -20,78 +24,93 @@
   } = $props();
 
   const how = $derived(fate(ticket));
+  const place = $derived(ticket.place && ticket.place !== 'board' ? placeLabel(ticket.place) : '');
+  // The row's mark is the short word; the tooltip has the whole one.
+  const MARKS: Record<string, string> = { ref: 'only on ref', logbook: 'logbook', archive: 'archive' };
+  const more = $derived(
+    [
+      `lane ${badgeLane(ticket)}`,
+    ticket.assignee && `assignee ${ticket.assignee}`,
+      place,
+      how === 'left' && 'left unfinished',
+      how === 'rejected' && `rejected: ${ticket.rejected}${ticket.rejected_why ? ` – ${ticket.rejected_why}` : ''}`,
+      ticket.created_at && `created ${date(ticket.created_at)}`,
+      ticket.updated_at && `untouched ${age(ticket.updated_at)}`,
+      ticket.behind_ref && behindRef(ticket.handle),
+      !ticket.direct && `counted through ${ticket.via ? handleOf(ticket.via) : 'follows/parent'}: take that one out to remove this`,
+    ].filter(Boolean) as string[],
+  );
+  // A button of the row does its own thing, not the row's.
+  const own = (e: Event, act: () => void) => {
+    e.stopPropagation();
+    act();
+  };
 </script>
 
+<!-- The whole row opens on a click, and Enter on the title button bubbles here.
+     The button takes no pointer: Firefox starts no drag from one. -->
+<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 <li
-  class="card"
+  class="mini"
   class:done={how === 'done'}
   class:left={how === 'left'}
   class:rejected={how === 'rejected'}
   class:indirect={!ticket.direct}
+  title={[ticket.title, ...more].join('\n')}
+  onclick={() => onopen?.(ticket.id)}
   {draggable}
   {ondragstart}
 >
   <span class="handle">{ticket.handle}</span>
-  <button class="title" onclick={() => onopen?.(ticket.id)}>{ticket.title}</button>
-  <LaneBadge lane={badgeLane(ticket)} />
-  {#if onremove}
-    <button class="remove" aria-label={removeLabel} title={removeLabel} onclick={onremove}>Remove</button>
-  {/if}
-  {#if ticket.assignee}
-    <span class="assignee" title={ticket.assignee}>{shortAssignee(ticket.assignee)}</span>
-  {/if}
-  {#if ticket.place && ticket.place !== 'board'}
-    <span class="where">{placeLabel(ticket.place)}{#if how === 'left'}{' · left unfinished'}{/if}</span>
-  {/if}
-  {#if how === 'rejected'}
-    <span class="why">rejected: {ticket.rejected}{#if ticket.rejected_why}{' – '}{ticket.rejected_why}{/if}</span>
-  {/if}
-  {#if ticket.created_at || ticket.updated_at || ticket.behind_ref}
-    <span class="dates">
-      {#if ticket.created_at}<time datetime={ticket.created_at}>created {date(ticket.created_at)}</time>{/if}
-      {#if ticket.created_at && ticket.updated_at} · {/if}
-      {#if ticket.updated_at}<time datetime={ticket.updated_at} title="Time since the ticket was last written">untouched {age(ticket.updated_at)}</time>{/if}
-      {#if ticket.behind_ref} · <span class="behind" title={behindRef(ticket.handle)}>file behind ref</span>{/if}
-    </span>
-  {/if}
+  <button class="title">{ticket.title}</button>
+  <span class="sr">{more.join(', ')}</span>
   {#if !ticket.direct}
     <!-- It has no line in the epic to take out: the member it hangs off has. -->
-    <span class="via">
-      {#if ticket.via}
-        counted through
-        <button class="link" title="Open the member whose line brings this ticket in" onclick={() => onopen?.(ticket.via!)}>{handleOf(ticket.via)}</button>
-        (follows/parent) — take that one out to remove this
-      {:else}
-        via follows/parent
-      {/if}
-    </span>
+    {#if ticket.via}
+      <button class="mark via" title="Counted through {handleOf(ticket.via)}: open it" onclick={(e) => own(e, () => onopen?.(ticket.via!))}>via {handleOf(ticket.via)}</button>
+    {:else}
+      <span class="mark">via follows/parent</span>
+    {/if}
+  {/if}
+  {#if place}<span class="mark" class:where={how === 'rejected' || how === 'left'}>{MARKS[ticket.place] ?? place}</span>{/if}
+  {#if how === 'left'}<span class="mark">unfinished</span>{/if}
+  {#if how === 'rejected'}<span class="mark bad">rejected</span>{/if}
+  {#if ticket.behind_ref}<span class="mark warn">file behind ref</span>{/if}
+  {#if ticket.assignee}<span class="who">{shortAssignee(ticket.assignee)}</span>{/if}
+  <span class="lane" class:off={place !== '' && ticket.place !== 'ref'}><LaneBadge lane={badgeLane(ticket)} /></span>
+  {#if onremove}
+    <button class="btn ghost ico sm" aria-label={removeLabel} title={removeLabel} onclick={(e) => own(e, onremove)}><Icon name="close" size={14} /></button>
   {/if}
 </li>
 
 <style>
-  .card {
-    display: grid;
-    grid-template-columns: auto 1fr auto auto;
-    gap: 0.5rem;
-    align-items: baseline;
-    padding: 0.5rem 0.7rem;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--card);
-    list-style: none;
+  .mini {
+    display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 6px 10px; list-style: none;
+    border-radius: var(--r-el); background: var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; user-select: none;
   }
-  .card[draggable='true'] { cursor: grab; }
-  .handle { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
-  .title { all: unset; cursor: pointer; overflow-wrap: anywhere; }
-  .title:hover, .title:focus-visible { text-decoration: underline; }
-  .via, .where, .why, .assignee, .dates { grid-column: 2 / -1; font-size: 0.75rem; color: var(--muted); }
-  .behind { color: var(--waiting); }
-  .done .title { text-decoration: line-through; color: var(--muted); }
+  .mini:hover { box-shadow: 0 0 0 1px var(--line), var(--sh-low); }
+  .mini[draggable='true'] { cursor: grab; }
+  .mini:has(.title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
+  .title { all: unset; pointer-events: none; flex: 1 1 8rem; min-width: 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mark, .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--text2); }
+  .who { flex: 0 1 auto; }
+  .lane { flex: none; display: inline-flex; }
+  .via { flex: none; padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
+  .warn { color: var(--t-orange); }
+  .bad { color: var(--err-t); }
+  .done .title { text-decoration: line-through; color: var(--text2); }
   .left { opacity: 0.6; }
-  .rejected { border-left: 3px solid var(--error); }
-  .why { color: var(--error); overflow-wrap: anywhere; }
-  .indirect { border-style: dashed; }
-  .remove { font: inherit; font-size: 0.75rem; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 0.2rem 0.5rem; min-height: 1.75rem; cursor: pointer; }
-  .remove:hover, .remove:focus-visible { color: inherit; border-color: currentColor; }
-  .link { all: unset; cursor: pointer; font-family: ui-monospace, monospace; text-decoration: underline; }
+  .rejected { border-left: 3px solid var(--err); }
+  .indirect { box-shadow: none; border: 1px dashed var(--line2); }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .mini { position: relative; }
+  @media (max-width: 759px) {
+    .mini { gap: 6px; padding: 6px 8px; }
+    /* A row off the board keeps its title: the marks say where it went. */
+    .who, .where, .lane.off { display: none; }
+    .title { flex-basis: 5rem; }
+    .btn.ico { min-width: 44px; height: 44px; margin: -6px -8px -6px -4px; }
+  }
+  @media (forced-colors: active) { .mini { outline: 1px solid transparent; } }
 </style>

@@ -14,9 +14,12 @@
 
 <DropTarget ondropticket={(t) => t.from && onremove(t.from, t.id)}>
   <section>
-    <h2>Tickets in no epic <small>{tickets.length}</small></h2>
+    <div class="head">
+      <h2>In no epic</h2>
+      <span class="count">{tickets.length}</span>
+    </div>
     {#if tickets.length === 0}
-      <p class="empty">{empty}</p>
+      <p class="drophint">{empty}</p>
     {:else}
       <ul>
         {#each tickets as ticket (ticket.id)}
@@ -34,9 +37,10 @@
 </DropTarget>
 
 <style>
-  section { min-height: 8rem; padding: 0.75rem; border-radius: 16px; background: var(--well); }
-  h2 { display: flex; align-items: baseline; gap: 0.5rem; margin: 0.1rem 0.25rem 0.75rem; font-size: 0.95rem; font-weight: 600; }
-  ul { display: grid; gap: 0.5rem; padding: 0; margin: 0; }
-  small { color: var(--muted); font-weight: normal; }
-  .empty { margin: 0.25rem; color: var(--muted); }
+  section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; min-height: 8rem; min-width: 0; }
+  .head { display: flex; align-items: center; gap: 8px; height: 40px; }
+  h2 { margin: 0; }
+  .count { font-size: 12px; color: var(--text2); font-variant-numeric: tabular-nums; }
+  ul { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 0; margin: 0; }
+  .drophint { margin: 0; min-height: 56px; display: grid; place-items: center; padding: 8px; border-radius: var(--r-box); border: 1.5px dashed var(--line2); color: var(--text2); font-size: 12px; text-align: center; }
 </style>

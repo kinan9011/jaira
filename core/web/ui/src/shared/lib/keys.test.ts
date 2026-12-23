@@ -43,6 +43,10 @@ test('a board key with a modifier, while typing or already handled is not one', 
 test('L and S are the roadmap and settings keys everywhere, but not while typing or with a modifier', async () => {
   const { globalKey } = await import('./keys.ts');
   assert.equal(globalKey(press('L')), 'roadmap');
+  // n creates an epic on every page, also with the focus in a ticket panel.
+  assert.equal(globalKey(press('n')), 'new');
+  assert.equal(globalKey(press('n', { target: inside('[data-ticket-panel]') })), 'new');
+  for (const where of ['input', 'textarea', 'dialog']) assert.equal(globalKey(press('n', { target: inside(where) })), null, where);
   assert.equal(globalKey(press('l')), null);
   assert.equal(globalKey(press('S')), 'settings');
   assert.equal(globalKey(press('s')), null);
