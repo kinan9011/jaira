@@ -25,8 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T00:42:57Z
+updated-at: 2026-12-23T00:43:23Z
 updated-by: Kinan
+claimed-by: DZQ75T-3315255
+claimed-at: 2026-12-23T00:43:23Z
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
