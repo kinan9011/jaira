@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T02:47:45Z
+updated-at: 2026-12-23T02:47:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389044
 claimed-at: 2026-12-23T02:43:09Z
@@ -75,6 +75,7 @@ claimed-at: 2026-12-23T02:43:09Z
 - [ ] App.svelte wiring: act people/milestone/tags sets the menu group instead of a dialog; close the menu when repo, board or view changes; Clear all sets q and me; delete PICKERS, SessionsStrip and TickPicker leftovers; no dead code left (grep connected, sessions-strip, TickPicker, onpick, stale).
 - [ ] e2e/move.e2e.ts, selectors: People/Milestones/Tags become the dialog "Filters" reached by u, M, t and the button; search is opened from the sidebar; "New epic" button is "Create epic". Keep every check; the tick in the "beside" test now asserts tag:beside IS in the address.
 - [ ] e2e, new tests: a tick filters at once and un-ticks again, u/t/M land in their group; typing and at once ticking keeps the word; each chip removes one, Needs me too, Clear all empties both, "<n> shown" equals the cards counted on the page, with a logbook card; agents menu with a live, a quiet and a ticketless session (board answer routed): count, dimming, open ticket; picked bar Move and Clear; to-file, warnings and update badge open what they opened before (routed); loading (held answer), empty board, no match, broken repository repaired then Try again, failed first board read then Try again; popovers inside the window at 390px and 500px height; no horizontal scroll of the header at 1440, 900, 390px.
+- [ ] e2e, offline: an own server with a fixed port and an unsent count routed into its board answer; kill it: notice with the count on Board and on Epics; let the automatic wait grow to 8 s, start it again on the same port, press Retry now: notice gone within 3 s and a ticket made meanwhile is on the board; the text "pushed" appears only in "to be pushed".
 
 ## Progress
 - **2026-12-23 00:35 · Kinan** — Decisions by Kinan, 2026-12-23. Retry: no push endpoint is added; jaira sends waiting changes by itself. Features the design leaves out stay, in the new look: nothing that works today is lost.
