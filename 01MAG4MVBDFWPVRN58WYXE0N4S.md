@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:16:01Z
+updated-at: 2026-12-23T11:16:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -45,6 +45,11 @@ review-gaps: |-
   note: elsewhere: VEA1MT - an already answered question still counts in Needs me and under h (columns.ts waitsForPerson), there before this change
 hunt-verdict: "pass: bughunt done at fb056b5d, 0 change, 1 pre-existing (answered question still counts in Needs me and h; note left for the person)"
 test-verdict: "pass: at fb056b5d npm test 333/333, build leaves dist unchanged, go vet and go test -race ./... RC=0, e2e 173/173 in Chromium and in Firefox. DoD 1-8 and 10-17 covered by those suites and the tree; previous round's two classes fixed (e2e tick size and answered-question tests). Scratch board seen in Chromium: badges, ticks, agent line, flow map +5, markup as text, no page errors; a board read with one unreadable ticket file answered 200 with the lanes. The change adds no writes, so no two-writer run. DoD 9 and 18 left for a person."
+review-verdict: "accept: no blocker and no defect found; the one place where the code is narrower than the text (DoD 13, open question in a work lane) is a recorded decision for the person to confirm"
+review-round: 3
+review-verdict-gaps: |-
+  note: limit: DoD 13 says an open question counts as waiting for a person in any lane, but the code goes by the lane only (columns.ts ticketState): a question a worker leaves in a work lane shows no Asks you, no ring and no diamond, only the Needs me count and h find it. Decided by the dispatcher on 2026-12-23 09:28, not by Kinan, because no move clears an answered question and finished cards then said Asks you; accept it, or widen the rule again once VEA1MT is done
+  note: elsewhere: VEA1MT - an already answered question still counts in Needs me and under h (columns.ts waitsForPerson), there before this change
 ---
 
 # Web board redesign: new cards, lanes and a pipeline overview
