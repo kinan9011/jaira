@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:48:34Z
+updated-at: 2026-12-23T01:48:36.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
@@ -36,8 +36,8 @@ outcome-what: "New design tokens, embedded Figtree and shared controls in app/st
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count derived from the shown board), error paths (broken repo and loading give no count, e2e), unusual input (empty, nested-in-link and javascript: images; very long repo name), permissions (remote content in markdown never loaded)"
 review-summary: none
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Removed: Sidebar's once-used 'waiting' value (folded into the loop) and the defaults of 'needs' and 'version', which App always passes; two doubled page reloads in the e2e suite. Rewrapped one long comment in third-party-notices.mjs. Looked for a second copy of the needs-a-person rule: features/notify/model/arrivals.ts tests the same two things, but per event and with the lane name, so it stays its own. Left alone: size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats the colours of .btn.primary, because merging the rules would change which one wins beside .ghost and .bad; .side.rail in the sidebar's phone rule can never match, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens. No dead icon, no unused old name, no costly path found."
