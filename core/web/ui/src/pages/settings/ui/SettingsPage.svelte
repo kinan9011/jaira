@@ -132,6 +132,15 @@
   }
 </script>
 
+{#snippet choiceRow(id: string, name: string, options: { value: string; text: string }[], value: string, onpick: (v: string) => void, hint: string, error = '')}
+  <div class="set">
+    <strong id="{id}-label">{name}</strong>
+    <Choice {id} labelledby="{id}-label" {options} {value} {onpick} />
+    <span class="sub">{hint}</span>
+    {#if error}<p class="error wide" role="alert">{error}</p>{/if}
+  </div>
+{/snippet}
+
 {#snippet toggleRow(id: string, name: string, on: boolean, flip: () => void, hint: string, disabled = false)}
   <div class="set">
     <strong id="{id}-label">{name}</strong>
@@ -147,16 +156,8 @@
     <section>
       <h2>This browser</h2>
       <div class="sheet">
-        <div class="set">
-          <strong id="set-theme-label">Theme</strong>
-          <Choice id="set-theme" labelledby="set-theme-label" options={THEMES} value={mode} onpick={(v) => onmode(v as Mode)} />
-          <span class="sub">Follows the system, or stays light or dark. Remembered by this browser only, like the other rows here.</span>
-        </div>
-        <div class="set">
-          <strong id="set-cards-label">Cards</strong>
-          <Choice id="set-cards" labelledby="set-cards-label" options={DENSITIES} value={boardView.compact ? 'compact' : 'detailed'} onpick={(v) => setCompact(v === 'compact')} />
-          <span class="sub">Detailed adds the goal line under each title.</span>
-        </div>
+        {@render choiceRow('set-theme', 'Theme', THEMES, mode, (v) => onmode(v as Mode), 'Follows the system, or stays light or dark. Remembered by this browser only, like the other rows here.')}
+        {@render choiceRow('set-cards', 'Cards', DENSITIES, boardView.compact ? 'compact' : 'detailed', (v) => setCompact(v === 'compact'), 'Detailed adds the goal line under each title.')}
         {@render toggleRow('set-ring', 'Ring around worked cards', boardView.band, toggleBand, 'A moving ring marks each card an agent is on or that waits for you. On the board: c.')}
         {@render toggleRow('set-widen', 'Keep empty lanes wide', boardView.widen, toggleWiden, 'Off, an empty lane shrinks to a strip that still takes a drop. On the board: z.')}
         {@render toggleRow('set-notify', 'Notify me', bell.on, () => void toggleNotify(), bell.title, bell.disabled)}
@@ -172,26 +173,12 @@
           <p class="saved" role="status">{saved}</p>
         </div>
         <div class="sheet">
-          <div class="set">
-            <strong id="set-dispatch-label">Agents per ticket</strong>
-            <Choice id="set-dispatch" labelledby="set-dispatch-label" options={options(s.dispatch_choices)} value={picks.dispatch ?? s.dispatch} onpick={(v) => pick('dispatch', v)} />
-            <span class="sub">One per lane: a new agent for each (jaira-dispatcher). One worker: one agent carries the ticket, only a fresh-context lane such as review gets a new one (jaira-worker).</span>
-            {#if errors.dispatch}<p class="error wide" role="alert">{errors.dispatch}</p>{/if}
-          </div>
-
-          <div class="set">
-            <strong id="set-model-label">Chat model</strong>
-            <Choice id="set-model" labelledby="set-model-label" options={options(withCurrent(s.chat_model_choices, s.chat_model))} value={picks.chat_model ?? s.chat_model} onpick={(v) => pick('chat_model', v)} />
-            <span class="sub">The model the cockpit's explain and discuss chats start on, for everybody on this board (.jaira/chat-model). {chatModelNote(s)}</span>
-            {#if errors.chat_model}<p class="error wide" role="alert">{errors.chat_model}</p>{/if}
-          </div>
-
-          <div class="set">
-            <strong id="set-lang-label">Notes language</strong>
-            <Choice id="set-lang" labelledby="set-lang-label" options={options(withCurrent(s.language_choices, s.language))} value={picks.language ?? s.language} onpick={(v) => pick('language', v)} />
-            <span class="sub">The language the cockpit shows a review's notes in, rewritten short by a cheap model, for you only. None shows them as the ticket has them.</span>
-            {#if errors.language}<p class="error wide" role="alert">{errors.language}</p>{/if}
-          </div>
+          {@render choiceRow('set-dispatch', 'Agents per ticket', options(s.dispatch_choices), picks.dispatch ?? s.dispatch, (v) => pick('dispatch', v),
+            'One per lane: a new agent for each (jaira-dispatcher). One worker: one agent carries the ticket, only a fresh-context lane such as review gets a new one (jaira-worker).', errors.dispatch)}
+          {@render choiceRow('set-model', 'Chat model', options(withCurrent(s.chat_model_choices, s.chat_model)), picks.chat_model ?? s.chat_model, (v) => pick('chat_model', v),
+            `The model the cockpit's explain and discuss chats start on, for everybody on this board (.jaira/chat-model). ${chatModelNote(s)}`, errors.chat_model)}
+          {@render choiceRow('set-lang', 'Notes language', options(withCurrent(s.language_choices, s.language)), picks.language ?? s.language, (v) => pick('language', v),
+            "The language the cockpit shows a review's notes in, rewritten short by a cheap model, for you only. None shows them as the ticket has them.", errors.language)}
 
           <form class="set" onsubmit={saveDays}>
             <label for="set-days"><strong>Logbook on the board</strong></label>
@@ -252,11 +239,9 @@
   .error { color: var(--err-t); overflow-wrap: anywhere; }
   .wide { grid-column: 1 / -1; }
   .warn { color: var(--t-orange); font-size: 12px; overflow-wrap: anywhere; }
-  .days { display: flex; align-items: center; gap: 8px; justify-self: end; }
+  .days { display: flex; align-items: center; gap: 8px; }
   .days input { width: 72px; font-variant-numeric: tabular-nums; }
   .days input[aria-invalid='true'] { border-color: var(--err); }
-  .sw { justify-self: end; }
-  .sw:disabled { opacity: 0.5; cursor: default; }
   .sheet > .boxes, .sheet > .sub { margin-bottom: 12px; }
   .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 12px; }
   fieldset { border: 1px solid var(--line); border-radius: var(--r-el); padding: 4px 12px 10px; margin: 0; min-width: 0; }
@@ -266,6 +251,5 @@
   code { font-family: var(--mono); font-size: 12px; color: var(--text2); }
   @media (max-width: 759px) {
     .page { padding: 4px 12px 32px; }
-    .days, .sw { justify-self: start; }
   }
 </style>

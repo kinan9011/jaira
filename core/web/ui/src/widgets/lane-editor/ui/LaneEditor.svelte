@@ -114,7 +114,7 @@
       stale = false;
       void reveal();
     } catch (e) {
-      if (mine === visit) msg = { text: (e as Error).message, error: true };
+      if (mine === visit) msg = { text: (e as Error).message, error: true, lane: l.id };
     } finally {
       if (mine === visit) busy = false;
     }
@@ -350,10 +350,8 @@
   .what > div { min-width: 0; }
   .what strong { font-weight: 500; }
   .mark { display: flex; padding-top: 2px; flex: none; }
-  .sub { font-size: 12px; color: var(--text2); }
   .badge { max-width: 100%; overflow: hidden; }
   .acts { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; align-items: center; }
-  .sw:disabled { opacity: 0.5; cursor: default; }
   .confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: flex-end; flex: 1 1 100%; }
   .msg { flex: 1 1 100%; overflow-wrap: anywhere; }
   code { font-family: var(--mono); font-size: 12px; color: var(--text2); }

@@ -3464,12 +3464,16 @@ const sidebar = () => page.getByRole('complementary', { name: 'Navigation' });
 const boardButton = () => sidebar().getByRole('button', { name: /^Board(, |$)/ });
 const rail = () => sidebar().getByRole('button', { name: /(Collapse|Expand) sidebar/ }).click();
 // Earlier tests leave other repositories behind: go to the one the server was started in.
-async function home() {
-  await page.evaluate(async () => {
+// A view of the repository the server was started in.
+const openStart = (view: string, on: Page = page) =>
+  on.evaluate(async (view) => {
     const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
-    location.hash = `#/${repos.find((r) => r.start)!.key}/board`;
-    localStorage.removeItem('jaira-rail');
-  });
+    location.hash = `#/${repos.find((r) => r.start)!.key}/${view}`;
+  }, view);
+
+async function home() {
+  await openStart('board');
+  await page.evaluate(() => localStorage.removeItem('jaira-rail'));
   await page.reload();
   await page.locator('section.lane').first().waitFor();
 }
@@ -4415,10 +4419,7 @@ async function epicsAnswer(t: TestContext, epic: object, width: number) {
   await page.route(/\/epics$/, (r) => r.request().method() !== 'GET' ? r.continue() : r.fulfill({ json: [{ name: 'e', title: 'An epic', description: '', body: '', text: '', done: 0, signoff: 0, total: 1, tickets: [], closed: false, external: [], ...epic }] }));
   t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
   await page.setViewportSize({ width, height: 800 });
-  await page.evaluate(async () => {
-    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
-    location.hash = `#/${repos.find((r) => r.start)!.key}/epics`;
-  });
+  await openStart('epics');
 }
 
 for (const width of [390, 1440]) {
@@ -4456,10 +4457,7 @@ test('at phone width no combination of marks takes an epic ticket row out of its
 
 // The Settings page of the repository the server was started in.
 async function settings(on: Page = page) {
-  await on.evaluate(async () => {
-    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
-    location.hash = `#/${repos.find((r) => r.start)!.key}/settings`;
-  });
+  await openStart('settings', on);
   await on.locator('#set-days').waitFor();
 }
 
@@ -4576,15 +4574,22 @@ test('switching a lane off asks once, switching on is one click, and a lane with
   assert.equal(await editor().getByRole('button', { name: 'Keep' }).count(), 0);
 });
 
+test('a lane file that cannot be read says so at the row whose Edit was pressed', async (t) => {
+  t.after(() => page.unrouteAll({ behavior: 'ignoreErrors' }));
+  await home();
+  await settings();
+  await page.route('**/lane-editor/lanes/*/file', (r) => r.fulfill({ status: 500, json: { error: 'file gone' } }));
+  const row = laneRow(1);
+  await row.getByRole('button', { name: 'Edit' }).click();
+  await row.getByRole('alert').getByText('file gone').waitFor();
+});
+
 // The release notes page over an answer made up here.
 async function notesAnswer(answer: { status?: number; json?: object } | 'never', t: TestContext) {
   await page.route(/\/release$/, (r) => (r.request().method() !== 'GET' ? r.fulfill({ status: 204 }) : answer === 'never' ? undefined : r.fulfill(answer)));
   t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
   await page.setViewportSize({ width: 1000, height: 500 });
-  await page.evaluate(async () => {
-    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
-    location.hash = `#/${repos.find((r) => r.start)!.key}/notes`;
-  });
+  await openStart('notes');
   await page.reload(); // the answer is asked for again
 }
 
@@ -4596,7 +4601,7 @@ test('the release notes are all on one page, unread ones marked, and the arrow k
   await heading('0.6.0').waitFor();
   assert.deepEqual(await page.locator('.notes h2').allInnerTexts(), ['Next release', '0.9.0', '0.8.0', '0.7.0', '0.6.0']);
   await page.getByText('since 0.8.0 · 2 unread').waitFor();
-  assert.deepEqual(await page.locator('.notes .head').allInnerTexts().then((all) => all.map((h) => /New/.test(h.replace('New release', '')))), [true, true, false, false, false]);
+  assert.deepEqual(await page.locator('.notes .head').allInnerTexts().then((all) => all.map((h) => /New/.test(h))), [true, true, false, false, false]);
   assert.match(await page.locator('.notes .head').first().innerText(), /On this branch/);
   assert.equal(await page.locator('.notes li').count(), 40);
   assert.equal(await page.locator('.notes li.important .bang').count(), 5);

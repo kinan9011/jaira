@@ -12,21 +12,19 @@
 </script>
 
 {#if options.length <= 4}
-  <div class="seg choice" {id} role="group" aria-labelledby={labelledby}>
+  <div class="seg" {id} role="group" aria-labelledby={labelledby}>
     {#each options as o (o.value)}
       <button type="button" data-value={o.value} aria-pressed={o.value === value} onclick={() => o.value !== value && onpick(o.value)}>{o.text}</button>
     {/each}
   </div>
 {:else}
-  <select class="field choice" {id} aria-labelledby={labelledby} {value} onchange={(e) => onpick(e.currentTarget.value)}>
+  <select class="field" {id} aria-labelledby={labelledby} {value} onchange={(e) => onpick(e.currentTarget.value)}>
     {#each options as o (o.value)}<option value={o.value}>{o.text}</option>{/each}
   </select>
 {/if}
 
 <style>
-  .choice { justify-self: end; }
   @media (max-width: 759px) {
-    .choice { justify-self: start; }
     .seg button { height: 36px; padding: 0 10px; }
   }
 </style>
