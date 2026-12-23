@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T14:08:49Z
+updated-at: 2026-12-23T14:42:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-583446
 claimed-at: 2026-12-23T14:05:38Z
@@ -131,3 +131,4 @@ Neither goes through act(): both use drafts.submit, so the older plan 'hook into
 (d) BoardPage.svelte onpick 'already in LANE' toast (movedText) moves to features/move-ticket/ui/MoveHost.svelte, which now owns LanePicker (also pass 'here'); keep movedText exported from move-ticket/index.ts. 
 Trial merge conflicts today: dist/index.html, e2e/move.e2e.ts, App.svelte, edit-ticket/index.ts, Actions.svelte (modify/delete), move-ticket/index.ts, BoardPage.svelte, shared/lib/keys.test.ts.
 - **2026-12-23 14:08 · Kinan** — merge round done at 76e602ea. origin/feat/web-board 6f3e067a (S95K9J) merged, both sides kept, dist rebuilt from source, pushed. One extra fix: both sides had a const openSearch in e2e/move.e2e.ts; S95K9J's is now clickSearch. Passed: npm test 386, build, go build, go vet core/web + internal/cli, go test core/filter + core/web, 35 targeted e2e on Chromium (search, keys, toasts, move dialogs, filters menu, chips, popovers). NOT run: full e2e, Firefox, full go test, screenshots. Ticket stays in in-progress; next round when 6NACPE is in feat/web-board (see note 'DoD 11 prep').
+- **2026-12-23 14:42 · Kinan** — decision (teamlead 2026-12-23), brief for this in-progress round: 6NACPE is in feat/web-board (7d0f28a4). (1) Merge origin/feat/web-board, keep both sides, rebuild dist. 6NACPE deletes Actions.svelte: move the Accept, File away and Archive toasts to the new places named in the note 'DoD 11 prep', do not drop them. (2) Finish DoD 11: toast for Answer and Give back, with e2e tests. (3) Look at the toast beside S95K9J's header notice and over the new panel's buttons at 390 px and 1440 px, light and dark, in real screenshots. (4) npm test, build, go test of the touched packages, targeted e2e. Commit, push, move to critique as usual.
