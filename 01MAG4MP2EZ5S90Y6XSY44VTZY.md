@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:50:29Z
+updated-at: 2026-12-23T00:50:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
@@ -73,7 +73,7 @@ claimed-at: 2026-12-23T00:43:18Z
 - [x] app/styles.css tokens: board.css lines 3-25 on :root as light-dark() values, @font-face for the two files (weight 300 900, unicode-range from the package index.css). color-scheme stays set by [data-theme] on <html>. Three design names clash with old ones and are renamed: --muted is dropped (same value as --body), --ease becomes --curve, --track becomes --switch-off
 - [x] app/styles.css aliases in one marked block for ticket 815N4H to remove: --bg body, --sidebar --panel --card surface, --well body, --muted text2, --track neutral, --waiting --gap-edge --flag-signoff t-orange, --error --gap-blocker --flag-answer err-t, --gap-limit text2, --gap-elsewhere info-t, --shadow sh-low, --radius-sm r-in, --ease "var(--fast) var(--curve)". --lane-l and --lane-c stay as they are
 - [x] app/styles.css controls from board.css 57-94: .btn with .primary .ghost .bad .on .ico .sm (.primary keeps its name, five callers use it), .badge with colours, .chip, .kbd, .field, .seg, .sw. .field gets no width:100% (filter bar and epic keys put it in rows). No global button reset: pages not redone rely on their own borders. .btn sets border:0 itself. Focus ring, h1-h3 sizes, dialog.modal and .drag-image use the tokens; 44px .btn below 760px; reduced motion turns every CSS animation and transition off, and the still ring of BoardCard must stay visible
-- [~] Rename local classes that would inherit the new globals, markup and scoped CSS only: .chip in Header, shared/ui/Picker and ChipSelect, .badge in EpicList, .seg in BoardCard. Then grep src for the five names again
+- [x] Rename local classes that would inherit the new globals, markup and scoped CSS only: .chip in Header, shared/ui/Picker and ChipSelect, .badge in EpicList, .seg in BoardCard. Then grep src for the five names again
 - [ ] shared/ui/Icon.svelte: default 16px, stroke 2; redraw board, epics, roadmap, logbook, notes, settings, search, sidebar, close, sun, moon from the symbols in Main.dc.html 20-34 as path data and add system. Existing icon names stay
 - [ ] entities/board/model/columns.ts: unit tests first, then export waitsForPerson(lane, ticket) used by columns() and needsMe(data): number over data.tickets. Cases: person lane, question in a work lane, card.hidden still counted, logbook not counted, empty board 0
 - [ ] widgets/sidebar/ui/Sidebar.svelte rebuilt to Main 54-79 and board.css 97-122: logo svg, find button (text Search, kbd Ctrl K or ⌘K on Mac/iPad, aria-keyshortcuts), views, repos with initial tile, open count or red dot, boards nested under the open repo when it has more than one, footer Install app, Release notes with version, Settings, Theme. New props: needs, version, onsearch. aria-current on view, repo, board. The empty and failed repo texts stay
