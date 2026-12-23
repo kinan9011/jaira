@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T09:49:02.001Z
+updated-at: 2026-12-23T09:49:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-3439900
 claimed-at: 2026-12-23T09:20:44Z
@@ -202,3 +202,4 @@ Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gon
 - **2026-12-23 09:19 · Kinan** — in-progress round 6 (review send-back): fixed both edges. Parking is now derived in TicketPanel from the ticket's own panel.lanes (the 'parking' prop from App is gone). A picked Answer/Give back lane lives in the store beside the drafts and is forgotten once the text landed. Two new e2e tests failed on the old build first. Full e2e 185/185 Chromium and Firefox; go test only core/web and core/release (no Go file changed). The claim was held by another shell (DZQ75T-2558658) and was not stolen.
 - **2026-12-23 09:20 · Kinan** — critique round 6: none. Read only the two edges of the review at 2ed105e1 (App.svelte:105 parking, picked lane) and commit ca26cde4 that answers them. Both are answered: parking is derived in TicketPanel.svelte from the ticket's own panel.lanes and the prop from App.svelte is gone; the picked lane lives in store.svelte.ts and is dropped after a landed write. A refused write or an ignored second press returns false from drafts.submit, so it keeps the pick. Let stand: the pick is a map of its own and not a field of the draft, because a lane can be picked before any text exists; pressing Discard on the text leaves the pick, which stays visible beside the next answer until the page is reloaded. No test was run in this lane. The fix is about 100 changed lines outside .jaira, so optimize is its own lane.
 - **2026-12-23 09:49 · Kinan** — optimize round 6: one duplicate folded into startLane, no behaviour changed; details in review-gaps. Checked on the rebuilt dist: npm test 337/337, go test ./core/web/... ./core/release/... exit 0, full e2e in Chromium 185/185. Not run: Firefox and the full Go suite (no Go file changed). For testing: origin/feat/web-board is 7 commits ahead; merge it and rebuild core/web/ui/dist before the checks.
+- **2026-12-23 09:49 · Kinan** — dispatcher: origin/feat/web-board moved to 408e9453 (6F39PB, epics, merged). The testing lane merges it into feat/6nacpe first and rebuilds dist, so hunt and suites run on the merged head. After the merge check for doubled top-level names in core/web/ui/e2e (that broke the suite at 7f3259e2) and that the epics page still opens the ticket panel.
