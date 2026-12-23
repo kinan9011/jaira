@@ -2984,11 +2984,8 @@ test('at phone width, opening a milestone brings its side sheet into view', asyn
 
 test('a roadmap wider and taller than the window scrolls sideways within the window', async (t) => {
   const m = await roadmaps();
-  for (let i = 0; i < 8; i++) await m.add(`lane${round}-${i}`);
-  for (let i = 0; i < 5; i++) {
-    const data = await (await page.request.get(`${url}api/repos/${page.url().split('#/')[1].split('/')[0]}/roadmap`)).json();
-    await m.add(`deep${round}-${i}`, [data.milestones.find((x: { name: string }) => x.name === (i ? `deep${round}-${i - 1}` : m.a)).id]);
-  }
+  for (let i = 0; i < 8; i++) await m.add(`lane${round}-${i}`, []);
+  for (let i = 0; i < 5; i++) await m.add(`deep${round}-${i}`, [i ? `deep${round}-${i - 1}` : m.a]);
   t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
   await page.setViewportSize({ width: 1280, height: 800 });
   await m.bubble(`deep${round}-4`).waitFor();

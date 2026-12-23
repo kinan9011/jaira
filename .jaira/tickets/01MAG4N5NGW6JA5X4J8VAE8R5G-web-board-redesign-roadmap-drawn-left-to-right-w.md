@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N5NGW6JA5X4J8VAE8R5G
 title: "Web board redesign: roadmap drawn left to right with goals"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,24 +25,19 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:39:47.001Z
+updated-at: 2026-12-23T04:46:57.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-3671228
-claimed-at: 2026-12-23T04:12:26Z
+claimed-by: DZQ75T-295194
+claimed-at: 2026-12-23T04:43:55Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]. Opening a milestone scrolls the side sheet into view; a wide and tall picture keeps its horizontal scrollbar in the window."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it. Review found the sheet out of view at phone width."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+]; meter rule (ratio.test.ts); sheet in view at 390px and scrollbar in view at 1280x800 (two new e2e tests); e2e 158/158 Chromium and Firefox, npm test and go test ./... ok; dist, spec and release note updated. Checked: concurrency (a reload between tap and scroll leaves no sheet, the scroll is skipped), error paths (write paths unchanged), unusual input (many unplaced milestones, 9 swimlanes and depth 6), permissions (no server change). Left for a person: branch and join, and phone width."
-review-summary: "The web roadmap is now drawn left to right instead of top to bottom: the page swaps the axes of the grid the server already sends, so web and terminal keep the same order. Each milestone is a 208x110 box (colour dot, name, done/total, two lines of goal, meter), a real button placed over an SVG that only draws arrows and lane lines. Every last milestone of a chain always shows \"Next\", the selected one a sibling [+] below it, and \"New swimlane\" stands under the picture. Extra joins run in the gaps between boxes, so none is hidden. Arrow keys follow the picture. The side sheet, the unplaced milestones (now the same boxes) and the four dialogs use the new look; Edit, Next colour, Remove and all keys are kept. No server code changed. Checked on 3d65362b: npm test 321/321, dist rebuild identical, go test ./... exit 0, 17 roadmap and milestone browser tests in Chromium, own screenshots light/dark at 1440 and 390; the full e2e run was not repeated here, the testing lane ran it on this commit."
+review-summary: "none"
 round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: edge: fix-now: RoadmapPage.svelte, the max-width 759px block - on a phone the side sheet opens below the picture and all unplaced boxes, out of view, so a tap seems to do nothing (390x844, 5 unplaced: sheet at y=1508, 0px visible; before this ticket 226px were). Fix: scroll the sheet into view when a milestone is opened at that width, with an e2e check that it is visible.
-  note: edge: fix-now: RoadmapGraph.svelte .frame lost max-height: 100% - on a roadmap both wide and tall the sideways scrollbar sits at the bottom of the whole picture, out of view (1100x700: frame ends at y=2118). Fix: on the desktop let .graph be the one scroller in both directions, keep the own frame at phone width.
-  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join (pre-process note).
-  note: limit: two extra joins that use the same gap share a stretch of line (shortcut comment in geometry.ts arrowPath).
-  note: elsewhere: RoadmapPage.svelte onopen - opening the side sheet narrows the picture, and a clicked box near the right edge can end up out of view; the same before this ticket.
+review-gaps: "round 3, only 1a688d9f: the new scrollbar e2e no longer reads the roadmap again in each loop pass to turn names into ids, the server takes names (as branched() does); app code unchanged. Looked at and left: openSheet (one place for three ways of opening), the restored .frame max-height with .graph stretched (both needed), .arrow and .head in RoadmapGraph.svelte share a CSS line (not worth a new dist). Pre-existing dead code left: RoadmapPage.svelte imports 'same' and never uses it."
 hunt-verdict: "pass: bughunt done at 3d65362b, 2 change (no blocker: side sheet below the fold on phone, horizontal scrollbar at the bottom of a tall wide roadmap), 1 pre-existing (picked box can hide behind the sheet), notes left for the person"
 test-verdict: "pass: at 3d65362b go test -race -count=1 ./... RC=0, go vet ok, npm test 321/321, build leaves dist unchanged, e2e 156/156 Chromium and Firefox; DoD 1-6 and 8-13 verified; exercised on a scratch board (branch, join, skipping join, 2 swimlanes, unplaced, arrow keys, light/dark 1440/390); read-only milestones dir gives HTTP 500, message shown, file unchanged; page colour write and CLI goal write in parallel both landed; DoD 7 (seen by a person) left open for the person"
 review-verdict: "accept: every definition-of-done item an agent can check is met, no blocker; two small layout edges go back once as fix-now"
@@ -161,3 +156,5 @@ Edges checked: CRLF, Windows paths and file permissions do not apply, the server
 No blocker, the verdict is accept. Rebuild dist after the change.
 - **2026-12-23 04:12 · Kinan** — review: done at 3d65362b
 - **2026-12-23 04:39 · Kinan** — Review fix-now closed: openSheet() in RoadmapPage scrolls the sheet into view (box, unplaced box, Enter; also when the same milestone is tapped again). Bughunt change 2 closed too: .graph is stretched again so .frame's max-height binds and its horizontal scrollbar stays in the window. Left: the pre-existing hunt finding (box hidden behind the sheet on desktop). Both new e2e checks were red on 3d65362b. Screenshots not retaken; the e2e measures positions at 390 and 1280.
+- **2026-12-23 04:44 · Kinan** — critique round 3 (only 1a688d9f against the review fix-now and bughunt change 2; 66 lines without dist, so optimize stays its own pass): both closed, nothing new. openSheet is the one place all three ways of opening use, and scrollIntoView with block nearest is what BoardPage, SearchDialog and LaneEditor do. The frame limit is the line the ticket had dropped (52f8e735), with .graph stretched so it has a height to count from. Let stand: the pre-existing box behind the sheet on desktop (note 03:54). Read only, no tests run in this lane.
+- **2026-12-23 04:46 · Kinan** — optimize round 3: one test cleanup in core/web/ui/e2e/move.e2e.ts, no app change, so dist and release note stay. Checked with a binary built from this tree: npm test 321/321, roadmap e2e 15/15 in Chromium and in Firefox. NOT run here: the full e2e suite and go test ./...; testing owes both.
