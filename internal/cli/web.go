@@ -56,28 +56,34 @@ sync and the writes that sort tickets) answer under /api/repos/{repo}/ only;
 the root /api/epics and its siblings of earlier versions are gone.
 
 The Epics view shows the epics of the repository selected in the sidebar and
-switches with it. On the right are the
-epics, each with its description and how many of its tickets are done; on the
-left are the open tickets that belong to no epic. Drag a ticket onto an epic to
-put it there, onto another epic to move it, or back to the left to take it out
-— or press "Remove" on its card in the epic, which takes it out with one tap,
-on a phone too, and a filed-away ticket as well, as 'jaira epic rm' does.
-"+ New epic" starts one, as 'jaira epic create' does, and "Edit" on an epic
-rewrites its title, description and text, as 'jaira epic set' does. Its text
-sits folded under the description; click "Text" to read it. A ticket that
-counts only because it follows a member has no line of its own and cannot be
-dragged or removed: its card says which member brings it in, and taking that
-one out takes both. Click a ticket to open it in the panel on the right.
+switches with it. On the right are the epics, each with its description, a
+meter of how many of its tickets are done and one line per ticket; on the left
+are the open tickets that belong to no epic. Drag a ticket onto an epic to put
+it there, onto another epic to move it, or back to the left to take it out — or
+press the x on its line in the epic, which takes it out with one tap, on a
+phone too, and a filed-away ticket as well, as 'jaira epic rm' does.
 
-The bar above both columns filters them: a search over title, goal and id, a
-lane, a tag, a person (who created it, is assigned it or changed it last), and
-a date range on created, last changed or filed away. Lane, tag and person take
-several values, any of which may match; click a value to turn it into 'not'
-that value, so "not done" shows every lane but done. "All tickets ever" adds
-every ticket in no epic that ever existed — finished, only on a ref, or filed
-in the logbook or the archive — each saying where it lies; a filed ticket
-opens but cannot be dragged. The filters stay in the address, so a link shows
-the same list.
+"Create epic" in the header of every view, or n (on the Roadmap with a [+]
+selected, n is a new milestone there), opens a dialog that asks for a
+name and what the epic should achieve, and writes it as 'jaira epic create'
+does (it needs a remote). The short name the terminal knows the epic by is
+derived from the name and shown under it. "Edit" on an epic rewrites its title,
+description and text, as 'jaira epic set' does. Its text sits folded under the
+description; click "Text" to read it. A ticket that counts only because it
+follows a member has no line of its own and cannot be dragged or removed: its
+line says which member brings it in, and taking that one out takes both. Click
+a ticket to open it in the panel on the right.
+
+The "Filters" menu narrows both columns: a search over title, goal and id, a
+lane, a tag, a person (who created it, is assigned it or changed it last), where
+it lies (board, logbook, archive, rejected), the key of an epic, and a date
+range on created, last changed or filed away. A filed ticket (logbook,
+archive) opens but cannot be dragged. Lane, tag, person, where and key
+take several values, any of which may match; click a value in the menu to turn
+it into 'not' that value, so "not done" shows every lane but done. What is set
+shows beside the closed menu, each with an x. The filters stay in the address,
+so a link shows the same list. An epic just created stays in the list although
+a filter would hide it, until you change the filter.
 
 Every lane has a colour of its own, the same on each ticket's badge and in
 the lane filter: the lanes where agents work take theirs from their place in

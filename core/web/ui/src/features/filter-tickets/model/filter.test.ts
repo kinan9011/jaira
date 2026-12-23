@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { addChip, emptyFilter, epicPasses, fromQuery, matches, narrows, removeChip, toggleChip, toQuery, wantsFiled, whereOf } from './filter.ts';
+import { addChip, emptyFilter, conditions, epicPasses, fromQuery, matches, narrows, removeChip, toggleChip, toQuery, wantsFiled, whereOf } from './filter.ts';
 
 const ticket = (lane: string, tags: string[], assignee?: string) => ({
   id: lane + tags.join(),
@@ -120,4 +120,20 @@ test('the key filter matches the keys of the epics a ticket counts towards', () 
   assert.ok(epicPasses(['Jira-1'], f));
   assert.ok(!epicPasses([], f));
   assert.ok(epicPasses([], emptyFilter()));
+});
+
+test('conditions lists what narrows the page, and each can be taken away alone', () => {
+  assert.deepEqual(conditions(emptyFilter()), []);
+  const f = fromQuery('?q=pay&lane=todo&not-tag=web&person=me&where=logbook&key=AB-1&date=updated&from=2027-01-01');
+  const all = conditions(f);
+  assert.deepEqual(all.map((c) => c.text), [
+    'search: pay', 'lane: todo', 'not tag: web', 'person: me', 'where: logbook', 'key: AB-1', 'last changed: from 2027-01-01',
+  ]);
+  for (const c of all) {
+    assert.deepEqual(conditions(c.without).map((x) => x.text), all.map((x) => x.text).filter((t) => t !== c.text), c.text);
+  }
+  assert.equal(conditions(fromQuery('?to=2027-02-01'))[0].text, 'created: to 2027-02-01');
+  for (const q of ['', '?q=a', '?from=2027-01-01', '?all=1', '?not-lane=x']) {
+    assert.equal(conditions(fromQuery(q)).length > 0, narrows(fromQuery(q)), q);
+  }
 });

@@ -16,7 +16,7 @@
   import { SessionsStrip } from '@/widgets/sessions-strip';
   import { badgeLane, isOpen, loadPanel, panel, placeOf } from '@/entities/ticket';
   import { columns, cursor, needsMe } from '@/entities/board';
-  import { epicForm } from '@/features/create-epic';
+  import { addFresh, CreateEpicDialog } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
   import { SearchDialog, type Hit } from '@/features/global-search';
   import { KeyMap } from '@/widgets/key-map';
@@ -134,18 +134,25 @@
     tags: { key: 'tag', own: keyOf('tags'), title: 'Tags' },
   } as const;
   const picker = $derived(dialog === 'people' || dialog === 'milestone' || dialog === 'tags' ? PICKERS[dialog] : null);
-  // A person creates epics, not tickets: the form sits on the Epics view.
+  // A person creates epics, not tickets: the dialog opens over any page. The
+  // repository it was opened in, '' when closed.
+  let epicRepo = $state('');
   function newEpic() {
     if (!live.repo || repoInfo?.error) return;
-    epicForm.open = true;
-    to({ view: 'epics', ticket: '' });
+    layout.drawer = false;
+    epicRepo = live.repo;
+  }
+  function created(name: string) {
+    const repo = epicRepo;
+    addFresh(repo, name);
+    epicRepo = '';
+    to({ repo, view: 'epics', ticket: '', ...(repo === live.repo ? {} : { board: '' }) });
   }
   function askFile() {
     if (live.data) askFileAway(live.repo, live.data, route.me);
   }
-  function act(name: 'new' | 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
-    if (name === 'new') newEpic();
-    else if (name === 'filter') {
+  function act(name: 'filter' | 'people' | 'milestone' | 'tags' | 'needs-me' | 'clear') {
+    if (name === 'filter') {
       const box = document.getElementById('board-filter') as HTMLInputElement | null;
       box?.focus();
       box?.select();
@@ -167,6 +174,7 @@
     if (k === 'roadmap' || k === 'settings') pick(k);
     else if (k === 'refresh') refresh();
     else if (k === 'help') dialog = 'help';
+    else if (k === 'new') newEpic();
     else return;
     e.preventDefault();
   }}
@@ -354,6 +362,9 @@
   <SearchDialog onopen={openHit} onclose={() => (dialog = '')} />
 {:else if dialog === 'help'}
   <KeyMap onclose={() => (dialog = '')} />
+{/if}
+{#if epicRepo}
+  <CreateEpicDialog repo={epicRepo} oncreated={created} onclose={() => (epicRepo = '')} />
 {/if}
 
 <style>
