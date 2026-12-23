@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T16:49:17Z
+updated-at: 2026-12-23T16:49:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-35456
 claimed-at: 2026-12-23T16:48:54Z
@@ -49,7 +49,7 @@ review-round: 7
 review-check: |-
   1. Build and start on a throwaway board (Go runs in docker here): cd /home/rukawa/orca/workspaces/jaira/zqgnkv && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-zqgnkv ./cmd/jaira ; then: export HOME=$(mktemp -d -p /home/rukawa/ai-tmp) && mkdir $HOME/repo && cd $HOME/repo && git init -q && git config user.name me && git config user.email me@example.invalid && git commit -q --allow-empty -m init && /home/rukawa/ai-tmp/jaira-zqgnkv init && for n in one two three; do /home/rukawa/ai-tmp/jaira-zqgnkv create "Ticket $n" --goal g --context c --dod d --assignee me; done && /home/rukawa/ai-tmp/jaira-zqgnkv web --port 4811 . Open the address it prints: three cards stand in Backlog. Drag one to Todo.
   2. seen by a person, search: press Ctrl K. "Recently touched" shows up to four tickets, below it the commands. Press the up arrow: the last row is marked. Type "logbook", wait until a row is marked, press Enter: the logbook opens.
-  3. seen by a person, a refused move: press B, drag a Todo card to the Human lane. A dialog says "<ID> cannot move to ... yet" with the reason in a red box and a field "Question for the person". "Move it" is grey until you type.
+  3. seen by a person, a refused move: press B, drag a Todo card to the lane HITL. A dialog says "<ID> cannot move to HITL yet" with the reason in a red box and a field "Question for the person". "Move it" is grey until you type.
   4. seen by a person, a forced move: press Tab until you are out of the text field, press f twice. Nothing moves; the dialog asks. Press "Yes, override the rule": the card moves and a message at the bottom says so.
   5. seen by a person, a toast: drag a card to Backlog. "<ID> moved to Backlog" shows for about 5 seconds; hold the pointer on it and it stays.
   6. Open a card, press "..." and Archive. The message has a Restore button; press it: "<ID> is back on the board".
