@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N7SSGPXX973DVXJSB4P0
 title: "Web board redesign: logbook page, and File away for all finished tickets"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -25,10 +25,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T03:53:29Z
+updated-at: 2026-12-23T03:53:35.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1388515
 claimed-at: 2026-12-23T02:43:07Z
+outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them"
+outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
+outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names the kept ones; Go, unit and e2e tests cover it"
 ---
 
 # Web board redesign: logbook page, and File away for all finished tickets
