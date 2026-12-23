@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T02:59:45Z
+updated-at: 2026-12-23T02:59:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -67,7 +67,7 @@ claimed-at: 2026-12-23T00:43:28Z
 - [x] RoadmapGraph.svelte: wires and lane lines as an aria-hidden SVG, boxes and [+] as HTML buttons placed over it by geometry; root carries data-graph; keep data-target, aria-pressed, focusTarget and the accessible names
 - [x] RoadmapPage.svelte: side sheet in the design's look with Show on board, Edit, Next colour, Remove, the After line and one-line ticket rows; unplaced milestones as MilestoneBox; acted() looks for [data-graph] instead of svg; the keys line stays
 - [x] features/edit-milestone/ui: the four dialogs use the shared .btn and .field classes instead of their own button and input styles
-- [ ] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
+- [x] e2e: scope bubble() to [data-graph], find the far [+] by its name, ArrowDown becomes ArrowRight where it meant the successor, unplaced rows found by '^name,'; drop no check; add a branch-and-join roadmap (positions, every [+], arrow keys) and the box edge cases
 - [ ] Look at it in Chromium, light and dark, 1440 and 390px, with a branch, a join, a skipping join, two swimlanes and an unplaced milestone; compare with board.css 203-227; the page itself never scrolls sideways
 - [ ] Spec 2026-12-19-web-board-design.md: replace the Roadmap view line (188) with the new behaviour; write core/release/notes/AE8R5G.md (left to right, arrow keys turned with it, goal and progress on the box)
 - [ ] npm test, npm run build, build the binary from the new dist, npm run e2e in Chromium and Firefox, go test ./...; commit code, dist, note, spec and ticket file together and push feat/ae8r5g
