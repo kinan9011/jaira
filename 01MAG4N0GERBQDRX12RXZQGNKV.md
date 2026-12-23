@@ -26,19 +26,14 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T22:44:28Z
+updated-at: 2026-12-23T22:44:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-1852080
 claimed-at: 2026-12-23T22:44:28Z
 outcome-what: "The four findings of the 22:37 critique and the replaced-handle edge in look() are fixed: release note line, design spec, toast e2e test trimmed, one pointer helper, hub.go records no answer for a replaced handle."
 outcome-why: "Critique sent the round back: the note claimed more than measured, the spec lacked the new behaviour, the test carried unproven code, and a late scan of an old handle could list an error again."
 outcome-resolves: "go vet and go test -race ./core/web pass; TestHubDropsTheAnswerForAReplacedHandle was red before the fix; both toast tests pass in Chromium and Firefox. Not run: full Go suite, full e2e, npm test."
-review-summary: |-
-  core/release/notes/ZQGNKV.md: 'mostly not shown' is false (45 of 84; again 17 of 40), say a short break can still show for a moment
-  docs/superpowers/specs/2026-12-19-web-board-design.md: describe the second look (1.5 s) and that GET /api/repos scans broken repositories again (1 s at most)
-  core/web/ui/e2e/move.e2e.ts, 'a toast stays while hovered and goes after': remove the unproven comment and the :hover watcher
-  core/web/ui/e2e/move.e2e.ts: one helper for the pointer loop that stands twice
-  core/web/hub.go look(): record nothing if e.handle != hd, a late answer of a replaced handle lands on the new one (edge)
+review-summary: none
 round: 14
 back-from: critique
 back-by: lane
