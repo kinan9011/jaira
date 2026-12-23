@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T15:50:36Z
+updated-at: 2026-12-23T15:50:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -51,3 +51,6 @@ Only files inside the logbook window are compared. If the FiledAwayIDs file is o
   at[t.ID] = len(out)
 Sorting stays after it. Do not call FiledAwayIDs there: it reads every folder of the history, and the terminal board runs LoggedSince on every reload.
 Callers of LoggedSince, all of them: internal/cli/web_board.go:170 (web board) and internal/tui/logbook.go:78 (terminal board, which draws two cards today). Both want one card per ticket, neither needs a change. No UI source and no core/web/ui/dist change: the key log:<id> is right once the list has no repeats.
+- **2026-12-23 15:50 · Kinan** — reproduced in Chromium on the unfixed build of 7d0f28a4: filed once loads; two folders, and a hand copy in one folder, both stay on the grey placeholder with each_key_duplicate. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts, run as 'node --experimental-strip-types /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts <binary> <outdir>'; it makes a throwaway HOME and repo per case and prints loads, the card text and page errors. Unfixed results: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/before.
+Its fourth case, twice-in-tickets (two files of one id in .jaira/tickets/), blanks the page as well. Other source (Store.List, not the logbook), so it is a follow-up ticket and will still fail after this fix.
+Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a hand copy as a second hit. LoggedPerDay (the launcher's activity count) counts files, so a ticket filed twice counts twice there; no page breaks on it.
