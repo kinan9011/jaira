@@ -10,9 +10,7 @@ const escapeHTML = (s: string) =>
 const md = new Marked({
   gfm: true,
   breaks: true,
-  renderer: {
-    html: ({ text }) => escapeHTML(text),
-  },
+  renderer: { html: ({ text }) => escapeHTML(text) },
 });
 
 // The page fetches nothing from outside: a picture from an address becomes a
@@ -24,15 +22,13 @@ function unfetch(body: HTMLElement) {
     const src = img.getAttribute('src') ?? '';
     if (/^data:image\//i.test(src)) continue;
     // A link cannot hold a link, and the link must pass what any link passes.
-    const link = src && !img.closest('a') && DOMPurify.isValidAttribute('a', 'href', src);
-    if (!link) {
-      img.replaceWith(img.alt || (img.closest('a') ? src : ''));
-      continue;
-    }
-    const a = body.ownerDocument.createElement('a');
-    a.href = src;
-    a.textContent = img.alt || src;
-    img.replaceWith(a);
+    const linked = img.closest('a');
+    if (src && !linked && DOMPurify.isValidAttribute('a', 'href', src)) {
+      const a = body.ownerDocument.createElement('a');
+      a.href = src;
+      a.textContent = img.alt || src;
+      img.replaceWith(a);
+    } else img.replaceWith(img.alt || (linked ? src : ''));
   }
 }
 

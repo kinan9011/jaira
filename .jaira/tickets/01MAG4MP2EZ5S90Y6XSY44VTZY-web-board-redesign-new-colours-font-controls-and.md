@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,10 +28,10 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:57:21.001Z
+updated-at: 2026-12-23T02:03:08.001Z
 updated-by: Kinan
-claimed-by: DZQ75T-4014755
-claimed-at: 2026-12-23T01:25:23Z
+claimed-by: DZQ75T-507652
+claimed-at: 2026-12-23T01:57:50Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); pictures from an address in markdown are links, data: pictures still show; licence notices for Astryx and Figtree. After critique: drawer closes in one place. After testing: the picture is swapped on the parsed page, so address and alt text keep entities and escapes; the sidebar tile takes a whole character"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail, the broken-repo dot and inline data: pictures. Checked: concurrency (no new writes), error paths (broken repo and loading give no count), unusual input (entities, escapes, emphasis, data:, javascript:, picture in a link, emoji name, long names), permissions (only 127.0.0.1 asked; no data: or javascript: link)"
@@ -40,7 +40,7 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Removed: Sidebar's once-used 'waiting' value (folded into the loop) and the defaults of 'needs' and 'version', which App always passes; two doubled page reloads in the e2e suite. Rewrapped one long comment in third-party-notices.mjs. Looked for a second copy of the needs-a-person rule: features/notify/model/arrivals.ts tests the same two things, but per event and with the lane name, so it stays its own. Left alone: size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats the colours of .btn.primary, because merging the rules would change which one wins beside .ghost and .bad; .side.rail in the sidebar's phone rule can never match, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens. No dead icon, no unused old name, no costly path found."
+review-gaps: "Second pass (after testing's send-back, commit 9f14cf66): in shared/lib/markdown.ts folded the doubled lookup of the surrounding link and the early continue into one if/else, and undid a reformatting of the renderer line; same behaviour. No second copy of the picture swap or of the first-character rule in the UI sources; the two picture tests check different things (nothing fetched; address and alt text) and stay. First pass: removed Sidebar's once-used 'waiting' value and the defaults of 'needs' and 'version', two doubled page reloads in e2e; rewrapped a comment in third-party-notices.mjs. Left alone: features/notify/model/arrivals.ts has a similar needs-a-person test, but per event; size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats .btn.primary's colours, merging would change which rule wins; .side.rail in the sidebar's phone rule never matches, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens."
 test-verdict: "fail: definition of done 10 - inline data:image pictures, shown before, are now neither shown nor clickable. Rest green at d3ee4b47: go vet + go test -race RC=0, npm test 319/319, e2e 151/151 Chromium and Firefox, dist rebuilt identical, notices --check RC=0; scratch board: image neighbours in note, body and epic text give 0 img and only 127.0.0.1, broken repo has no count (e2e), change writes nothing so no two-writer pass"
 hunt-verdict: "fail: bughunt done at d3ee4b47, 3 change (blocker: entities in a picture address are escaped twice, the link goes elsewhere; edges: data: pictures, emoji initial), 0 pre-existing"
 ---
@@ -143,3 +143,5 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 - **2026-12-23 01:48 · Kinan** — testing: class: the image renderer in core/web/ui/src/shared/lib/markdown.ts does not treat address and alt the way marked's own renderers do, and turns every image into a link. Examples: ![a &amp; b](http://h.invalid/?a=1&amp;b=2) links to a literal "amp;b" parameter (hunter blocker, confirmed with marked in node); alt "c \* d" and "**b**" show as source; an inline data:image picture, shown before this ticket, is now an <a> without href (empty alt prints the whole base64), which breaks definition of done 10. Fix at the cause: build address and alt the way marked's link renderer does (no second escaping of entities, rendered alt text); keep data:image/ pictures as <img> (they ask no host; definition of done 11 is about remote images), every other address a link; same in unimage() for a picture inside a link. Test over the class: entities, backslash escapes, emphasis, plain &, data:, javascript:, picture inside a link.
 - **2026-12-23 01:48 · Kinan** — testing: note: edge: sidebar tile initial takes half a surrogate pair (repo or board name starting with an emoji shows a broken glyph); Sidebar.svelte initial(); fix: [...name.trim()][0]. Rides along with this round (hunter note 01:41).
 - **2026-12-23 01:57 · Kinan** — Testing send-back fixed. Dead end avoided: patching marked's image renderer means copying its escaping; instead marked renders <img> and shared/lib/markdown.ts swaps it in DOMPurify's inert DOM (RETURN_DOM, nothing loads). data:image/ stays <img>; other data: and javascript: addresses become the alt text only (never a link: isValidAttribute). Sibling check for the split surrogate: only Sidebar initial(); card.ts cut() already counts whole characters. Checked: unusual input (entities, escapes, emphasis, data:, javascript:, image in link, emoji name) by e2e; permissions (e2e still sees only 127.0.0.1); no writes, so no concurrency or new error path. Not run: Firefox (testing does). Umbrella not merged here.
+- **2026-12-23 01:58 · Kinan** — critique round 3, read only testing's send-back and commit 9f14cf66 that answers it: image renderer class and sidebar tile are both addressed, no new finding. Swapping the <img> after sanitising is the right place: marked keeps doing its own escaping and unimage() is gone. Checked in DOMPurify 3.4.16: RETURN_DOM returns the body of its DOMParser document and does not import it into the page, so no picture loads before the swap; isValidAttribute applies the same address rule as a normal link; renderMarkdown is the only caller of DOMPurify, so dropping the hook leaves nobody without target/rel. Read only: no test, build or e2e was run in this lane. Let stand: a picture with neither alt text nor a usable address shows nothing.
+- **2026-12-23 02:03 · Kinan** — optimize round 2: one cleanup in shared/lib/markdown.ts, dist rebuilt. npm test 319/319, full Chromium e2e and go test ./... exit 0. Not run: Firefox. Umbrella not merged here; testing does both.
