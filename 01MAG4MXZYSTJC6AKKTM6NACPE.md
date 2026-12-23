@@ -25,7 +25,7 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T04:35:18Z
+updated-at: 2026-12-23T04:35:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3643617
 claimed-at: 2026-12-23T04:11:18Z
@@ -137,3 +137,9 @@ Tabs stay mounted and are hidden, not removed: a half-typed field, an open picke
 For testing: the text of an answer or a give back is kept when the dialog closes or another ticket is opened, the chosen lane is not. It goes back to in-progress. After an answer landed the choice stays for the next question of the same open ticket. Check this against the acceptance rule (DoD 17).
 - **2026-12-23 04:10 · Kinan** — in-progress round 2: all seven critique findings fixed. New: POST /notes, /reject and DELETE take 'from'; /notes and /move take 'answers' (the question, emptied in the same write). Notes and Delete check 'from' inside the ticket lock. Reject checks it before Store.Reject, not inside: a CLI command in that window still wins (shortcut comment in web_write.go). A dedupe of a lost same-lane answer now also needs the question to read differently, so the same answer to the same question asked again is still written.
 - **2026-12-23 04:11 · Kinan** — critique round 2: none. Read only the seven findings of round 1 and commit 1405c063, which answers all seven. Let stand: Reject checks 'from' just before its write and not inside it (round 1 asked for no more; the shortcut comment in internal/cli/web_write.go names the gap).
+- **2026-12-23 04:35 · Kinan** — optimize: sent back for one defect, not a cleanup because the fix changes behaviour. After Escape or Cancel on Reject, Give back or Delete, a second dialog opened at once (R, Escape, X) does not appear and the key press is lost.
+Cause: the browser sends a dialog's 'close' event a moment after it closed. If X sets 'asked' in TicketPanel.svelte in between, the late event of the first dialog runs onclose and sets asked to null. Ask.svelte is also reused for the new kind, and its showModal effect does not run again.
+Proof: X sent before the 'close' event gives 0 Delete dialogs, X sent 100 ms after it gives 1. The e2e test 'a accepts, R and X open their dialogs' fails from it: 2 of 8 runs on 1405c063, so it was there before this lane; 1 of 8 after it.
+Fix to consider: a new Ask per opening ({#key asked}), whose onclose clears 'asked' only while it is still its own. Add an e2e check that presses the key before the 'close' event.
+Checked with the cleanup: npm test 328/328, go test ./... exit 0, full e2e in Chromium 164/165; the one failure was the test race fixed here, which passed in 3 reruns. Full e2e not rerun after that test edit, Firefox not run.
+Claim not taken: DZQ75T-3643617 held it, the critique lane's shell, which is gone.
