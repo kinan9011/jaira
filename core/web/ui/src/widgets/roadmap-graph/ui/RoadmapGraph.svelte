@@ -24,7 +24,10 @@
   // it is outside the graph.
   export function focusTarget(t: Target, keep = false) {
     if (keep && !frame.contains(document.activeElement)) return;
-    frame.querySelector<HTMLElement>(`[data-target="${CSS.escape(targetKey(t))}"]`)?.focus();
+    const el = frame.querySelector<HTMLElement>(`[data-target="${CSS.escape(targetKey(t))}"]`);
+    // focus() alone may leave a box half outside a narrow frame.
+    el?.focus({ preventScroll: true });
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
   const focused = (t: Target) => {
     if (!same(sel, t)) onselect(t);

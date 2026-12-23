@@ -3906,4 +3906,70 @@ test('every tick of a card has the same box, the doing one too', async () => {
   assert.equal(new Set(boxes).size, 1, boxes.join(' | '));
 });
 
+// The box of the focused element lies wholly inside the roadmap frame and the window.
+const focusSeen = () => page.evaluate(() => {
+  const el = document.activeElement!.getBoundingClientRect();
+  const f = document.querySelector('[data-graph]')!.getBoundingClientRect();
+  const [left, top] = [Math.max(f.left, 0), Math.max(f.top, 0)];
+  const [right, bottom] = [Math.min(f.right, innerWidth), Math.min(f.bottom, innerHeight)];
+  return el.left >= left - 1 && el.right <= right + 1 && el.top >= top - 1 && el.bottom <= bottom + 1;
+});
+
+test('at phone width the arrow keys scroll the selected roadmap box fully into view', async (t) => {
+  const m = await roadmaps();
+  await branched(m);
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 390, height: 700 });
+  await m.bubble(m.a).focus();
+  const keys = ['ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowDown', 'ArrowDown', 'ArrowDown'];
+  for (const [i, key] of keys.entries()) {
+    await page.keyboard.press(key);
+    await until(focusSeen, `${i} ${key}: the focused box is not fully in view`);
+  }
+});
+
+// The Epics page over an answer made up here.
+async function epicsAnswer(t: TestContext, epic: object, width: number) {
+  await page.route(/\/epics$/, (r) => r.request().method() !== 'GET' ? r.continue() : r.fulfill({ json: [{ name: 'e', title: 'An epic', description: '', body: '', text: '', done: 0, signoff: 0, total: 1, tickets: [], closed: false, external: [], ...epic }] }));
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width, height: 800 });
+  await page.evaluate(async () => {
+    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
+    location.hash = `#/${repos.find((r) => r.start)!.key}/epics`;
+  });
+}
+
+for (const width of [390, 1440]) {
+  test(`a long epic short name can be read in full at ${width}px`, async (t) => {
+    for (const name of ['n'.repeat(200), 'a-rather-long-epic-name-that-someone-typed-in-one-go-2027-q1']) {
+      await epicsAnswer(t, { name, title: 'A title that is long enough to take most of the line it stands on' }, width);
+      const small = page.locator('article small.name').filter({ hasText: name });
+      await small.waitFor();
+      const [cut, inside] = await small.evaluate((el) => [el.scrollWidth > el.clientWidth, el.getBoundingClientRect().right <= el.closest('article')!.getBoundingClientRect().right]);
+      assert.deepEqual([cut, inside], [false, true], name);
+      await page.unrouteAll();
+      await page.goto(url);
+    }
+  });
+}
+
+test('at phone width no combination of marks takes an epic ticket row out of its frame', async (t) => {
+  const tickets: object[] = [];
+  for (const direct of [true, false])
+    for (const via of direct ? [''] : ['', '01ABCDEFGHJKMNPQRSTVWXYZ12'])
+      for (const [place, done, rejected] of [['board', false, ''], ['ref', false, ''], ['logbook', false, ''], ['logbook', true, ''], ['archive', false, ''], ['archive', false, 'duplicate']] as const)
+        for (const behind_ref of [false, true]) {
+          const n = String(tickets.length).padStart(2, '0');
+          tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}ABCD`.slice(0, 6), title: `A ticket with a title long enough to be cut ${n}`, lane: 'in-progress', done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee: 'Somebody With A Long Name' });
+        }
+  await epicsAnswer(t, { tickets, total: tickets.length }, 390);
+  await page.locator('article li.mini').nth(tickets.length - 1).waitFor();
+  const out = await page.locator('article li.mini').evaluateAll((rows) => rows.flatMap((li) => {
+    const r = li.getBoundingClientRect();
+    const bad = [...li.children].filter((c) => !c.classList.contains('sr') && c.getClientRects().length > 0 && (c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().left < r.left - 0.5));
+    return bad.length || r.right > innerWidth ? [`${li.textContent!.replace(/\s+/g, ' ')}: ${bad.map((c) => c.className)}`] : [];
+  }));
+  assert.deepEqual(out, []);
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));

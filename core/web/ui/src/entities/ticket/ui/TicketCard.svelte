@@ -106,10 +106,11 @@
   .indirect { box-shadow: none; border: 1px dashed var(--line2); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   @media (max-width: 759px) {
-    .mini { gap: 6px; padding: 6px 8px; }
+    /* A second line is better than a cut row. */
+    .mini { flex-wrap: wrap; gap: 6px; padding: 6px 8px; }
     /* A row off the board keeps its title: the marks say where it went. */
     .who, .where, .lane.off { display: none; }
-    .title { flex-basis: 5rem; }
+    .title { flex-basis: 3rem; }
     .btn.ico { min-width: 44px; height: 44px; margin: -6px -8px -6px -4px; }
   }
   @media (forced-colors: active) { .mini { outline: 1px solid transparent; } }
