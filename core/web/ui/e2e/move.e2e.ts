@@ -3876,19 +3876,24 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   await inLane(a, 'todo');
   await filterBox().fill('alpha tag:x tag:y');
   await card(b).waitFor({ state: 'detached' });
-  const counted = async () => {
-    const cards = await page.locator('li[data-card]:not([inert])').count();
-    await until(async () => (await page.getByRole('status').filter({ hasText: 'shown' }).innerText()) === `${cards} shown`, `${cards} cards, the count disagrees`);
-    return cards;
-  };
-  assert.equal(await counted(), 1);
+  // Cards and text are read in one go, and again on each try: a board read that
+  // overlaps 'jaira logbook' holds the ticket twice until the next answer.
+  const counted = (want: number) =>
+    until(async () => {
+      const [cards, said] = await page.evaluate(() => [
+        document.querySelectorAll('li[data-card]:not([inert])').length,
+        document.querySelector('.chips [role="status"]')?.textContent?.trim(),
+      ]);
+      return cards === want && said === `${want} shown`;
+    }, `want ${want} cards and the count to say so`);
+  await counted(1);
   await chip('tag: y').click();
   await until(() => typedUrl().endsWith('q=alpha tag:x'), typedUrl());
   await chip('tag: x').click();
   await inLane(b, 'human');
-  assert.equal(await counted(), 2);
+  await counted(2);
   await page.getByRole('button', { name: 'Needs me' }).click();
-  await until(async () => (await counted()) === 1, 'needs me shows both');
+  await counted(1);
   await chip('Needs me').click();
   await until(() => !typedUrl().includes('me=1'), 'the Needs me chip stayed');
   await page.getByRole('button', { name: 'Needs me' }).click();
@@ -3911,7 +3916,7 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   r.at(bin, 'logbook', a);
   await filterBox().fill('alpha');
   await page.locator(`li[data-card="log:${a}"]`).waitFor();
-  assert.equal(await counted(), 2);
+  await counted(2);
 });
 
 test('the agents menu counts the live sessions, dims a quiet one and opens a ticket', async () => {
