@@ -11,10 +11,10 @@ context: |-
   New: tabs Overview, Review, Notes and Links; a box on top with either Accept and Give back or the question and an answer field; Move and a "..." menu at the bottom.
   Read Main 229-270, 782-805, board.css 181-204, and Ticket.dc.html and PhoneTicket.dc.html for the states.
   Fields the design leaves out: body, after-done, tier, mode, creator and waiting-on go in Overview; lane fields and executed-by in Review; follow-up, Restore, Reject, Archive, File away and Delete in "...".
-  Default taken when this was filed, Kinan has not confirmed it: "Answer and resume" in the design always moves to in-progress. Save the answer as a note, preselect in-progress if the board has that lane, otherwise ask for the lane.
-  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (line numbers below are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Decided by Kinan (2026-12-23): "Answer and resume" in the design always moves to in-progress. Save the answer as a note, preselect in-progress if the board has that lane, otherwise ask for the lane.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
   Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
-  Rule for all nine redesign tickets: a feature that exists today and is missing from the design stays, in the new look.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
   Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
   The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
 definition-of-done: Four tabs with counts and arrow keys; the panel opens on Review for a ticket in signoff
@@ -25,7 +25,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T00:36:04Z
+updated-at: 2026-12-23T00:36:06Z
 updated-by: Kinan
 ---
 
