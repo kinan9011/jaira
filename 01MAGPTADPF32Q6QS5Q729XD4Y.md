@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T20:35:17Z
+updated-at: 2026-12-23T20:42:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-2925358
 claimed-at: 2026-12-23T20:35:17Z
@@ -41,7 +41,7 @@ back-count: 1
 - [x] A ticket that lies in two logbook folders is shown once on the board, pinned by a Go test, and the Board page loads
   proof: TestLoggedSinceShowsATicketFiledTwiceOnce/two_folders (core/ticket/logbook_test.go); e2e 'a ticket in two logbook folders is one card on the board' (core/web/ui/e2e/move.e2e.ts)
 - [x] Of two files of one ticket the board shows the one the ticket panel and the Logbook page read (FiledAwayIDs): the later folder's, and a file named for the id before a hand copy, whichever is read first; one table-driven Go test on LoggedSince covers both, the old folder name .jaira/sync/ included, and compares with LoadAnywhere
-  proof: TestLoggedSinceShowsATicketFiledTwiceOnce: two_folders, later_folder, hand_copy_*, old_folder_name compare Path with LoadAnywhere
+  proof: TestLoggedSinceShowsATicketFiledTwiceOnce (core/ticket/logbook_test.go): two_folders, later_folder, hand_copy_*, only_hand_copies, old_folder_name compare Path with LoadAnywhere; hand-named,_two_folders expects the later folder
 - [x] Acceptance rule: showing the older of two copies is better than losing the ticket. A copy inside the logbook window is shown even when the other copy is older than the window, undated or does not parse (Go test)
   proof: TestLoggedSinceShowsATicketFiledTwiceOnce: other_copy_too_old, other_copy_undated, other_copy_broken
 - [x] Seen in Chromium on a throwaway repo with the built binary: two folders and a hand copy each load the Board page with one filed card and no page error
