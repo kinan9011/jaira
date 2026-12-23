@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:12:30Z
+updated-at: 2026-12-23T04:12:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3671228
 claimed-at: 2026-12-23T04:12:26Z
@@ -45,6 +45,14 @@ review-gaps: |-
   note: elsewhere: RoadmapPage.svelte onopen - opening the side sheet narrows the picture, and a clicked box near the right edge can end up out of view; the same before this ticket.
 hunt-verdict: "pass: bughunt done at 3d65362b, 2 change (no blocker: side sheet below the fold on phone, horizontal scrollbar at the bottom of a tall wide roadmap), 1 pre-existing (picked box can hide behind the sheet), notes left for the person"
 test-verdict: "pass: at 3d65362b go test -race -count=1 ./... RC=0, go vet ok, npm test 321/321, build leaves dist unchanged, e2e 156/156 Chromium and Firefox; DoD 1-6 and 8-13 verified; exercised on a scratch board (branch, join, skipping join, 2 swimlanes, unplaced, arrow keys, light/dark 1440/390); read-only milestones dir gives HTTP 500, message shown, file unchanged; page colour write and CLI goal write in parallel both landed; DoD 7 (seen by a person) left open for the person"
+review-verdict: "accept: every definition-of-done item an agent can check is met, no blocker; two small layout edges go back once as fix-now"
+review-round: 2
+review-verdict-gaps: |-
+  note: edge: fix-now: RoadmapPage.svelte, the max-width 759px block - on a phone the side sheet opens below the picture and all unplaced boxes, out of view, so a tap seems to do nothing (390x844, 5 unplaced: sheet at y=1508, 0px visible; before this ticket 226px were). Fix: scroll the sheet into view when a milestone is opened at that width, with an e2e check that it is visible.
+  note: edge: fix-now: RoadmapGraph.svelte .frame lost max-height: 100% - on a roadmap both wide and tall the sideways scrollbar sits at the bottom of the whole picture, out of view (1100x700: frame ends at y=2118). Fix: on the desktop let .graph be the one scroller in both directions, keep the own frame at phone width.
+  note: limit: at phone width the picture stays left to right and scrolls sideways; the design stacks a chain vertically, which cannot show a branch or a join (pre-process note).
+  note: limit: two extra joins that use the same gap share a stretch of line (shortcut comment in geometry.ts arrowPath).
+  note: elsewhere: RoadmapPage.svelte onopen - opening the side sheet narrows the picture, and a clicked box near the right edge can end up out of view; the same before this ticket.
 ---
 
 # Web board redesign: roadmap drawn left to right with goals
