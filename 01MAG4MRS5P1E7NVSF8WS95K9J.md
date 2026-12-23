@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MRS5P1E7NVSF8WS95K9J
 title: "Web board redesign: one filter menu, agents menu and clear page states in the header"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -23,9 +23,22 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 7bb88711bcfab8a0bd2fc1f411c7f0a32302ce5e
+  - cc360a688f235510bd74b49e788eca9baba6f66c
+  - c42c5a85b3d6ddf23931848c2301b5aa3be71922
+  - f25335952c46fc2350408d08e9ea7f13834c9976
+  - eb017aa79d18aa4171cb685fe9ed27f35b4d98fb
+  - 7f268caac99e13811a0928e9ee822a3ce6a3a33b
+  - 6f3e55da27f71d9701dd6cb52db2f9f56663cb44
+  - e8f81690f1454c89c2c5ec0603b979aae311c9a9
+  - de84086ed4689da42e102cb4e44838610c28a94d
+  - e362f487c80b6d9325318c7f5175c45192aa7ee2
+  - d7200ba18a27e1f583e1ccda9f4c189dbceb3943
+  - 2cf5c77794214c88fb73e0ef4bc98660888cd4f4
+  - a745dd26fe6a794862ca0daef2178f30f242249e
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T14:20:07Z
+updated-at: 2026-12-23T14:20:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-57685
 claimed-at: 2026-12-23T13:38:57Z
