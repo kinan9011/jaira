@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T11:19:24Z
+updated-at: 2026-12-23T11:19:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3825585
 claimed-at: 2026-12-23T06:51:46Z
@@ -174,3 +174,4 @@ Read and let stand: one shared sweep with a filter (pre-process note), kept line
 - **2026-12-23 06:51 · Kinan** — review: checked at 39e8de48: go vet and go test for core/ticket, edit, link, lane, web, release and internal/cli (Web, Logbook, Filed, Archive, Restore) pass; npm test 326/326; core/web/ui/dist is identical to a fresh build; the 6 matching File away, logbook and host browser tests pass in Chromium; page looked at in light 1440 px and dark 390 px; cross-origin POST refused with 403. Full e2e and full Go suite not run again here, testing ran both on this same commit. origin/feat/web-board has nothing newer.
 - **2026-12-23 06:51 · Kinan** — review: done at 39e8de48
 - **2026-12-23 06:52 · Kinan** — report: Logbook page by day with Restore, File away on the last lane and on the header chip, both through the code of jaira logbook --all; review verdict accept at 39e8de48, all suites green there (e2e 162/162 in Chromium and Firefox) | signoff, context unknown | open: item 7, seen by a person (steps in review-check); four edge notes in review-gaps. Follow-ups filed: 29XD4Y (board stays on Loading when a ticket lies in two logbook folders), MCDCNK (show --notes-last).
+- **2026-12-23 11:19 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session; the move to done was carried out for them with --force
