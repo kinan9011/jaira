@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:46:22Z
+updated-at: 2026-12-23T00:46:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -60,6 +60,7 @@ claimed-at: 2026-12-23T00:43:28Z
 
 - [ ] Set up: npm ci in core/web/ui, run npm test as the baseline, confirm git status stays clean
 - [ ] Failing tests in widgets/roadmap-graph/model/geometry.test.ts: x comes from row, y from col and lane; far [+] under the last lane; Next right of every leaf; sibling [+] under the selected box only; parent arrow right-to-left elbow; extra arrow; skipping join runs below; arrow keys (right=successor, down=sibling or next swimlane, left from a top stays, right from a leaf reaches its Next)
+- [ ] Rewrite geometry.ts to pass them (numbers and formulas in the pre-process note); drop fillWidth, filledCells, shortName and their tests
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Roadmap: real roadmaps branch and join, and web and terminal must show the same order. Features the design leaves out stay, in the new look: nothing that works today is lost.
