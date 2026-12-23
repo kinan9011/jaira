@@ -24,7 +24,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:26:53Z
+updated-at: 2026-12-23T03:26:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-1389486
 claimed-at: 2026-12-23T02:43:12Z
@@ -44,7 +44,8 @@ claimed-at: 2026-12-23T02:43:12Z
   proof: Overview.svelte keeps title, goal, context, assignee, tier, mode, question, waiting on, body, checklists, pickers; npm run e2e 164/164
 - [x] Reject, Delete and Give back are dialogs; a, R and X still work
   proof: e2e 'a accepts, R and X open their dialogs', 'a delete that could not be queued'; Ask.svelte
-- [ ] Drafts and the not-saved and not-queued warnings survive a tab change (e2e)
+- [x] Drafts and the not-saved and not-queued warnings survive a tab change (e2e)
+  proof: e2e 'a typed note and a refused save survive a tab change', 'typing in the panel ... text' (conflict across tabs), 'a milestone write that was not queued stays' (Notes tab)
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
 - [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
 - [ ] seen by a person: a signoff, a question, a blocked and a normal ticket, in light and dark and at phone width
