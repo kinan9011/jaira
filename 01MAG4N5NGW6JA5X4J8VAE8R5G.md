@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T00:46:43Z
+updated-at: 2026-12-23T00:46:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-3316139
 claimed-at: 2026-12-23T00:43:28Z
@@ -88,3 +88,9 @@ HTML OVER SVG: a goal of two lines with an ellipsis cannot be done in SVG text. 
 METER: ratio = done/total, and for work in between kept within 0.04..0.96. Replaces the terminal's 14 cells, keeps its promise. Same component in the box and the sheet.
 TOKENS: 44VTZY runs at the same time and is not merged. Use today's variable names (it keeps them as aliases) and the shared .btn, .btn.primary, .field; do not edit app/styles.css here. After taking in the umbrella compare with the design again.
 E2E: a milestone taken off the roadmap is now a box too, with the same accessible name. bubble() must be scoped to [data-graph] or its count()==0 checks fail.
+- **2026-12-23 00:46 · Kinan** — Small points settled in pre-process, each easy to change:
+1. Phone: the design stacks a chain vertically with full-width boxes. That cannot show a branch or a join. Taken: the picture stays left to right and scrolls sideways in its own frame, the side sheet sits under it, unplaced boxes take the full width. Alternative for Kinan: a second, vertical picture for the phone (more code, a second set of arrow-key rules).
+2. Unplaced boxes also get the meter, which the design leaves out, because the definition of done asks for progress on boxes.
+3. Swimlanes are 64px apart instead of the design's 40px, to leave room for the sibling [+] and for skipping joins.
+4. The sheet's heading wraps instead of being cut: it is the one place that shows a long name in full.
+Edges checked: CRLF, Windows paths and file permissions do not apply, the server and the files are untouched. Two writers: the page only re-reads, as today. Blocker rule stays the default.
