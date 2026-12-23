@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T05:43:22.001Z
+updated-at: 2026-12-23T05:44:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1800279
 claimed-at: 2026-12-23T05:35:49Z
@@ -92,6 +92,7 @@ review-check: |-
   proof: internal/cli/web_logbook_test.go TestWebListsTheLogbook, TestWebListsATicketRejectedOnItsRef
 - [x] acceptance rule: leaving a ticket on the board is the lesser mistake than filing one the person was not asked about
   proof: files only the ids counted at the question (features/file-away/model/form.svelte.ts snapshot; TestWebFilesTheCountedTicketsOfTheLastLane)
+- [ ] The logbook list answers each ticket id at most once, whatever the files are named: a 'copy of ...' file beside a filed ticket, beside a ticket on the board, or alone; Restore on the row brings the properly named file back (Go test)
 
 ## Options
 
