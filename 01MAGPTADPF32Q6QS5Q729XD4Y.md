@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T15:50:48.001Z
+updated-at: 2026-12-23T15:50:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-2723295
 claimed-at: 2026-12-23T15:48:00Z
@@ -64,3 +64,4 @@ Callers of LoggedSince, all of them: internal/cli/web_board.go:170 (web board) a
 - **2026-12-23 15:50 · Kinan** — reproduced in Chromium on the unfixed build of 7d0f28a4: filed once loads; two folders, and a hand copy in one folder, both stay on the grey placeholder with each_key_duplicate. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts, run as 'node --experimental-strip-types /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/browser.mts <binary> <outdir>'; it makes a throwaway HOME and repo per case and prints loads, the card text and page errors. Unfixed results: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/before.
 Its fourth case, twice-in-tickets (two files of one id in .jaira/tickets/), blanks the page as well. Other source (Store.List, not the logbook), so it is a follow-up ticket and will still fail after this fix.
 Left alone, known from JSB4P0: search (internal/cli/web_search.go:56) can list a hand copy as a second hit. LoggedPerDay (the launcher's activity count) counts files, so a ticket filed twice counts twice there; no page breaks on it.
+- **2026-12-23 15:50 · Kinan** — correction to the decision note: Restore does not pick a file here. It refuses a ticket that lies in two logbook folders and names both ('is in more than one logbook folder', RestoreFrom in core/ticket/store.go), and that stays so. The reason for the choice is unchanged: panel and Logbook page read the FiledAwayIDs file.
