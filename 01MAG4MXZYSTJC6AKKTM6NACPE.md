@@ -25,10 +25,10 @@ related: []
 commits:
   - 0d41e07b47ce1a84d19e6f8fe08b23ae24ec7721
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T03:27:33.001Z
+updated-at: 2026-12-23T03:29:46Z
 updated-by: Kinan
-claimed-by: DZQ75T-1389486
-claimed-at: 2026-12-23T02:43:12Z
+claimed-by: DZQ75T-2523181
+claimed-at: 2026-12-23T03:29:46Z
 outcome-what: "The web board's ticket panel has a bar, a box under the title (Accept/Give back, or question with answer field and lane), tabs Overview/Review/Notes/Links, a foot with Move and a '...' menu, checklist boxes, dialogs for Give back/Reject/Delete and keys a/R/X. Server adds panel.lanes. The lane picker and move dialog are drawn by App on every page."
 outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
 outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium and Firefox 164/164), npm test 328/328, go test ./... exit 0. Checked: concurrency (from-lane on every decision, stillIn before reject/delete/note, double press, question version), error paths (refused and lost requests keep text; a failed question emptying is said, answer not resent), unusual input (CRLF, multi-line question put on one line, 300-char title, 60-line verdict, board without in-progress), permissions (actions offered only per places.json; server gates unchanged). DoD 9 (seen by a person: signoff, question, blocked, normal ticket, light/dark, phone) is left open."
