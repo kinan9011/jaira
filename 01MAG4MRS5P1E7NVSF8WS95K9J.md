@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:23:21.001Z
+updated-at: 2026-12-23T11:23:40Z
 updated-by: Kinan
-claimed-by: DZQ75T-1693588
-claimed-at: 2026-12-23T10:50:30Z
+claimed-by: DZQ75T-2396748
+claimed-at: 2026-12-23T11:23:40Z
 outcome-what: "One Filters menu, filter chips, agents menu, picked-card bar and page states replace the three picker dialogs and the sessions strip. Round 5 merged feat/web-board (6F39PB). Round 6 changes one e2e test: the roadmap box size is rounded before comparing; no page code."
 outcome-why: "A person should see what is filtered, who is working and what is wrong without opening a dialog. Firefox reports 110.00003 for a 110px box, so the test failed on a correct page."
 outcome-resolves: "DoD 1-8 and 10-16 met, proofs on the items; item 9 (seen by a person) stays open. Round 6: the roadmap box test passes in Chromium and Firefox. Concurrency, error paths, unusual input, permissions: a test-only change touches none of them. Full e2e on both browsers, npm test and go test are owed by testing on this head."
