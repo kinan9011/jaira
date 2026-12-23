@@ -28,7 +28,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T11:19:01Z
+updated-at: 2026-12-23T11:19:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-2272198
 claimed-at: 2026-12-23T11:15:56Z
@@ -87,7 +87,8 @@ review-check: |-
   proof: npm test 330/330; e2e Firefox 166/166, Chromium 165/166 with 'a note asked first...' passing alone; go test ./... exit 0; dist rebuilt; core/release/notes/XE0N4S.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: spec: Card spec, Flow map, Board bullet, API table (agentic), drag and key sections
-- [ ] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
+- [x] seen by a person: a full board in light and dark, a drag of one and of three cards, phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session
 - [x] Changed-by, commits, epic, last model and plan count are not on the card; pull, filed and read-only are (decision Kinan 2026-12-23)
   proof: core/web/ui/e2e/move.e2e.ts 'a card says pull... and leaves the panel its other facts'
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
