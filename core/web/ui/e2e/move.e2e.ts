@@ -1611,6 +1611,32 @@ test('a refusal left open says where its ticket has gone', async () => {
   await dialog().getByText('It is not on the board now.').waitFor();
 });
 
+test('a move still out does not say where the ticket is, whether it is then refused or fails', async () => {
+  for (const [i, end] of ['refused', 'failed'].entries()) {
+    const id = ticket(`held retry ${end}`);
+    await inLane(id, 'todo');
+    await drag(id, 'human');
+    await dialog().waitFor();
+    await dialog().getByLabel('Question for the person').fill('which?');
+    let release = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    await page.route('**/tickets/move', async (r) => {
+      await gate;
+      if (i) await r.abort();
+      else await r.fulfill({ json: { results: [{ id, moved: false, status: 409, error: 'not today' }] } });
+    });
+    await button('Move it').click();
+    await inLane(id, 'human');
+    assert.equal(await dialog().getByText(/It is in .* now/).count(), 0);
+    release();
+    await dialog().getByText('not today').or(dialog().getByRole('alert')).first().waitFor();
+    await inLane(id, 'todo');
+    assert.equal(await dialog().getByText(/It is in .* now/).count(), 0);
+    await page.unroute('**/tickets/move');
+    await button('Leave it there').click();
+  }
+});
+
 test('Retry after another session moved the ticket writes nothing', async () => {
   const id = ticket('retried late');
   await drag(id, 'human');

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText, split, there } from './moves.ts';
+import { neededFields, merge, overlay, ready, retries, settled, worthTelling, type MoveResult, movedText, split, there, answered } from './moves.ts';
 
 const t = (id: string, status: string, at = '2026-01-01T10:00:00Z') => ({ id, handle: id, title: id, status, updated_at: at });
 const board = (...ts: ReturnType<typeof t>[]) => ({
@@ -17,6 +17,13 @@ test('overlay puts a pending card on top of its target lane and leaves the data 
   assert.deepEqual(o.tickets.todo, []);
   assert.deepEqual(d.tickets.todo.map((x) => x.id), ['a']);
   assert.equal(overlay(d, { gone: { to: 'done', seen: 0 } }).tickets.done.length, 1);
+});
+
+test('answered: what the page says of a lane counts no move still out', () => {
+  const d = board(t('a', 'todo'), t('b', 'todo'));
+  const o = overlay(d, answered({ a: { to: 'done', seen: 0 }, b: { to: 'done', at: '2026-01-01T10:00:05Z', seen: 0 } }));
+  assert.deepEqual(o.tickets.todo.map((x) => x.id), ['a']);
+  assert.deepEqual(o.tickets.done.map((x) => x.id), ['b']);
 });
 
 test('settled: an older board answer keeps the overlay, the move or a later write drops it', () => {

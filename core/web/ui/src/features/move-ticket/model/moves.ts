@@ -67,6 +67,11 @@ export function overlay<D extends Tickets>(data: D, pending: Pendings): D {
   return { ...data, tickets };
 }
 
+// The moves the server has answered. What the page says of a ticket's lane
+// counts these only: one still out may yet be refused or fail.
+export const answered = (pending: Pendings): Pendings =>
+  Object.fromEntries(Object.entries(pending).filter(([, p]) => p.at !== undefined));
+
 // Called once per new board answer. updated_at need not differ between two
 // lanes, so an equal time in another lane may be the old answer; one load is in flight at most,
 // so the second answer since the move is fresh whatever it says.

@@ -6,7 +6,7 @@
   import { handleOf } from '@/entities/ticket';
   import { say } from '@/shared/lib/toast.svelte';
   import { move, moveTo, scope } from '../model/move.svelte';
-  import { movedText, overlay, settled, there } from '../model/moves';
+  import { answered, movedText, overlay, settled, there } from '../model/moves';
   import { lanesOf } from '../model/select';
   import LanePicker from './LanePicker.svelte';
   import MoveDialog from './MoveDialog.svelte';
@@ -37,9 +37,10 @@
     const t = Object.values(shown.tickets).flat().find((t) => t.id === ids[0]);
     return t ? `${t.handle} ${t.title}` : handleOf(ids[0] ?? '');
   };
-  // Where the picked cards are now, not where they were when m was pressed: the
-  // marks and the words follow the board. What is sent names the noted lanes.
-  const at = $derived(move.picking ? lanesOf(shown.tickets, Object.keys(move.picking)) : {});
+  // Where the cards are now, not where they were when m was pressed: the marks
+  // and the words follow the server. What is sent names the noted lanes.
+  const known = $derived(overlay(data, answered(move.pending)));
+  const at = $derived(move.picking ? lanesOf(known.tickets, Object.keys(move.picking)) : {});
   const here = $derived.by(() => {
     const lanes = Object.keys(move.picking ?? {}).map((id) => at[id]);
     return new Set(lanes).size === 1 ? (lanes[0] ?? '') : '';
@@ -67,5 +68,5 @@
   />
 {/if}
 {#if move.dialogs[0]}
-  {#key move.dialogs[0]}<MoveDialog d={move.dialogs[0]} lanes={data.lanes} now={lanesOf(shown.tickets, move.dialogs[0].results.map((r) => r.id))} />{/key}
+  {#key move.dialogs[0]}<MoveDialog d={move.dialogs[0]} lanes={data.lanes} now={lanesOf(known.tickets, move.dialogs[0].results.map((r) => r.id))} />{/key}
 {/if}
