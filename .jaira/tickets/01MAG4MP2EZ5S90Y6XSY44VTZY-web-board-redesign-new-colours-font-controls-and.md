@@ -1,0 +1,115 @@
+---
+id: 01MAG4MP2EZ5S90Y6XSY44VTZY
+title: "Web board redesign: new colours, font, controls and sidebar"
+status: in-progress
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Every page uses the design's colours, type and controls, and the sidebar looks like the design."
+context: |-
+  The web board does not look like the design Kinan made for it. This ticket is the base the other eight build on.
+  Colours sit in app/styles.css, which has only .btn and .field; most components style their own buttons.
+  New: near-black/white accent, grey page with white surfaces, hairline shadows, radii 6/10/12, Figtree, 32px buttons, badge, chip, kbd, switch, segmented control.
+  Sidebar order becomes logo, search, views, then repos with their boards nested.
+  Read board.css 1-106 and Main 54-79.
+  Keep the old CSS variable names as aliases so pages not redone yet still work; the settings ticket removes them.
+  The tokens come from Astryx theme-neutral 0.7.33 (MIT), so they need a licence notice.
+  Decided by Kinan (2026-12-23): the design loads Figtree from Google Fonts; ship the font file inside the binary instead, because the page is local-only.
+  Design: https://claude.ai/code/artifact/22132825-aab4-4e8e-b871-19eaf19d8f62 (private to Kinan). Local copy in the main checkout, not in git: .ai/web-board-design/. Main.dc.html is the working page (the Main line numbers in this text are its lines), board.css the styles; the other .dc.html files only open Main in one state.
+  Match how it looks, built from the existing Svelte components. Do not copy the design's own runtime or its sample data. UI paths are under core/web/ui/src/.
+  Rule for all nine redesign tickets, decided by Kinan (2026-12-23): a feature that exists today and is missing from the design stays, in the new look.
+  Branch off feat/web-board and merge back there. Every ticket rebuilds core/web/ui/dist, so merge one at a time and rebuild.
+  The e2e suite finds elements by today's labels and classes. Update the selectors, never drop what a test checks.
+definition-of-done: "The design's tokens and shared control classes are in app/styles.css, for light and dark, with motion off under reduced motion"
+tags:
+  - web
+blocked-by:
+  - 01MAFZQTMD13789QP1Z3PKKCQJ
+related: []
+commits: []
+created-at: 2026-12-23T00:25:56Z
+updated-at: 2026-12-23T01:12:26Z
+updated-by: Kinan
+claimed-by: DZQ75T-3314183
+claimed-at: 2026-12-23T00:43:18Z
+---
+
+# Web board redesign: new colours, font, controls and sidebar
+
+## Definition of Done
+
+- [x] The design's tokens and shared control classes are in app/styles.css, for light and dark, with motion off under reduced motion
+  proof: core/web/ui/src/app/styles.css: tokens in :root, controls .btn .badge .chip .kbd .field .seg .sw, prefers-reduced-motion block
+- [x] The page makes no request outside 127.0.0.1 (e2e)
+  proof: e2e 'nothing was asked of any other host' (core/web/ui/e2e/move.e2e.ts)
+- [x] THIRD_PARTY_NOTICES names Astryx and Figtree
+  proof: THIRD_PARTY_NOTICES entries 'Astryx theme-neutral 0.7.33' and 'Figtree 5.3.1 (font)'; third-party-notices.mjs --check exit 0
+- [x] Sidebar has logo, search button with Ctrl K, views with the needs-me count, repos with nested boards, version on release notes, the rail and the phone drawer
+  proof: core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte; e2e 'the search button opens the search...', 'boards nest under the open repository...', 'at 759px the sidebar is a drawer...'
+- [x] Install app and the broken-repo dot still work
+  proof: e2e 'Install app shows when the browser offers it, and asks', 'a broken repository keeps its dot in the rail...'
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: npm test 319/319, npm run e2e 151/151 (Chromium), go test ./... exit 0; dist rebuilt; core/release/notes/44VTZY.md
+- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+  proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Sidebar bullet and section 'Look'
+- [ ] seen by a person: all pages in light and dark; the sidebar wide, as rail and on a phone
+- [x] Figtree is embedded in the binary; the page loads no font from outside (decision Kinan 2026-12-23)
+  proof: core/web/ui/src/app/styles.css @font-face, core/web/ui/src/app/fonts/*.woff2; e2e 'a picture in markdown is a link...; the font is our own'
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: e2e 151/151 incl. all 144 earlier tests; only the dialog radius (12px) and the Board button selector changed; boards, dot, Install app kept in the rail
+- [x] Edge, ticket text: a remote image in markdown (note, body, epic text) is shown as a link and never fetched; one e2e test with a note holding ![x](https://example.invalid/x.png)
+  proof: core/web/ui/src/shared/lib/markdown.ts renderer.image; e2e 'a picture in markdown is a link, never fetched' (red on the old build)
+- [x] Edge, old pages: no component of another page inherits a new global class by accident (.chip, .badge, .seg, .kbd, .sw), and old variable names keep their old meaning (--muted is a text colour, --ease a duration plus curve, --track a fill)
+  proof: local classes renamed (note, picked-value, pill, closed-mark, stripe); core/web/ui/src/app/styles.css alias block keeps --muted text, --ease duration+curve, --track fill
+- [x] Edge, needs-me count: it counts the shown board with the same rule as the h key, does not change with the text filter, and is absent at 0, while loading and for a broken repo; unit-tested
+  proof: core/web/ui/src/entities/board/model/columns.ts needsMe; columns.test.ts 'needs-me counts what the h key would show'
+- [x] Edge, sidebar content: a very long repo, board or version text is cut and does not widen the sidebar; many repos scroll while search and footer stay; in the rail the boards, the broken-repo dot and every button name are still there
+  proof: Sidebar.svelte .nav .label and .version ellipsis, .scroll overflow; e2e 'long names do not widen the sidebar' (wide 240px, rail 56px)
+- [x] Edge, width: at 759px the phone drawer and its menu button show, at 760px neither does; a closed drawer cannot be reached with Tab; picking a repo, board, view or search closes it (e2e)
+  proof: e2e 'at 759px the sidebar is a drawer, at 760px it is not'
+- [x] Edge, Windows checkout: *.woff2 is marked binary in .gitattributes, so line-ending conversion cannot damage the font
+  proof: .gitattributes: core/web/ui/**/*.woff2 binary (git check-attr: text unset)
+
+## Options
+
+- [ ] brainstorm
+- [x] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [x] Baseline: build the binary from this worktree, run npm test and the full e2e once, take screenshots of all pages (light, dark, 1440, 390) in a throwaway HOME for the later comparison
+- [x] .gitattributes FIRST: add "core/web/ui/**/*.woff2 binary" beside the png line, before any font file is staged
+- [x] Font files: npm pack @fontsource-variable/figtree@5.3.1 into a temp dir; copy files/figtree-latin-wght-normal.woff2 and figtree-latin-ext-wght-normal.woff2 to core/web/ui/src/app/fonts/. No package.json entry. Italic stays synthetic
+- [x] Licences: core/web/ui/licences/figtree.txt (LICENSE of that package) and core/web/ui/licences/astryx-theme-neutral.txt (LICENSE of github.com/meta/astryx, MIT, Copyright (c) 2026 Meta Platforms, Inc.; the npm package has none). scripts/third-party-notices.mjs gets vendoredEntries() with the two names "Astryx theme-neutral 0.7.33" and "Figtree 5.3.1 (font)" through the existing entry(); run --write, then --check
+- [x] e2e, failing first: collect every page request and assert at the end of the suite, beside "no page error", that each http(s) host is 127.0.0.1; walk board, epics, roadmap, logbook, notes, settings; assert a loaded document.fonts face with family Figtree; a note with a remote image shows a link and sends nothing
+- [x] shared/lib/markdown.ts: renderer.image returns an escaped <a href> with the alt text (or the address when alt is empty); DOMPurify still strips a javascript: address
+- [x] app/styles.css tokens: board.css lines 3-25 on :root as light-dark() values, @font-face for the two files (weight 300 900, unicode-range from the package index.css). color-scheme stays set by [data-theme] on <html>. Three design names clash with old ones and are renamed: --muted is dropped (same value as --body), --ease becomes --curve, --track becomes --switch-off
+- [x] app/styles.css aliases in one marked block for ticket 815N4H to remove: --bg body, --sidebar --panel --card surface, --well body, --muted text2, --track neutral, --waiting --gap-edge --flag-signoff t-orange, --error --gap-blocker --flag-answer err-t, --gap-limit text2, --gap-elsewhere info-t, --shadow sh-low, --radius-sm r-in, --ease "var(--fast) var(--curve)". --lane-l and --lane-c stay as they are
+- [x] app/styles.css controls from board.css 57-94: .btn with .primary .ghost .bad .on .ico .sm (.primary keeps its name, five callers use it), .badge with colours, .chip, .kbd, .field, .seg, .sw. .field gets no width:100% (filter bar and epic keys put it in rows). No global button reset: pages not redone rely on their own borders. .btn sets border:0 itself. Focus ring, h1-h3 sizes, dialog.modal and .drag-image use the tokens; 44px .btn below 760px; reduced motion turns every CSS animation and transition off, and the still ring of BoardCard must stay visible
+- [x] Rename local classes that would inherit the new globals, markup and scoped CSS only: .chip in Header, shared/ui/Picker and ChipSelect, .badge in EpicList, .seg in BoardCard. Then grep src for the five names again
+- [x] shared/ui/Icon.svelte: default 16px, stroke 2; redraw board, epics, roadmap, logbook, notes, settings, search, sidebar, close, sun, moon from the symbols in Main.dc.html 20-34 as path data and add system. Existing icon names stay
+- [x] entities/board/model/columns.ts: unit tests first, then export waitsForPerson(lane, ticket) used by columns() and needsMe(data): number over data.tickets. Cases: person lane, question in a work lane, card.hidden still counted, logbook not counted, empty board 0
+- [x] widgets/sidebar/ui/Sidebar.svelte rebuilt to Main 54-79 and board.css 97-122: logo svg, find button (text Search, kbd Ctrl K or ⌘K on Mac/iPad, aria-keyshortcuts), views, repos with initial tile, open count or red dot, boards nested under the open repo when it has more than one, footer Install app, Release notes with version, Settings, Theme. New props: needs, version, onsearch. aria-current on view, repo, board. The empty and failed repo texts stay
+- [x] Sidebar rail: icons and tiles only, board tiles stay (the design drops them), red dot on the tile, needs-me count goes into the Board button name and title. Theme button name still starts with "Theme"; the search button must not be named "Search all repositories", the header icon has that name
+- [x] App.svelte passes needsMe(live.data), release.info?.current and onsearch; repo, board and search also close the drawer. Clicking a repo keeps the current view as today
+- [x] Narrow width 700 to 760 in one go: NARROW in layout.svelte.ts and the seven max-width:699px rules (Header, Sidebar, SessionsStrip, Board, LaneEditor, EpicsPage, RoadmapPage) become 759px. Drawer above PanelSlot (z 40/41), visibility:hidden when closed. e2e at 759 and 760
+- [x] e2e for the sidebar: search button opens the dialog, count follows a ticket into signoff, nested boards switch the board wide and in the rail, a synthetic beforeinstallprompt shows Install app and calls prompt(), a repo that cannot be opened shows the dot wide and in the rail. Update the selector { name: "Board", exact } near line 1282 to allow the count
+- [x] index.html theme-color and manifest.json colours from #0f0f0f to #1b1b1b
+- [x] npm run build, rebuild the binary, look at all pages in light and dark at 1440 and 390 plus the rail, compare with board.css and the baseline; check text contrast of --waiting, --error and button.ref on pages not redone
+- [ ] Spec: Sidebar paragraph and a short paragraph on tokens, font and "no outside request" in docs/superpowers/specs/2026-12-19-web-board-design.md. core/release/notes/44VTZY.md: new look, search in the sidebar, remote images are now links
+- [ ] npm test, third-party-notices --check, full e2e and go test ./... under their locks; commit code, dist and ticket file by path; push
+
+## Progress
+- **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Font: Figtree in the binary, because the board is a local page that contacts no outside server and must still look like the design. Features the design leaves out stay, in the new look: nothing that works today is lost.
+- **2026-12-23 00:46 · Kinan** — Why the plan looks like this.
+- Remote images: ticket markdown can load https images today (marked + DOMPurify allow <img>). That breaks 'no request outside 127.0.0.1', so they become links. The picture is no longer shown inline; Kinan's rule that the page contacts no outside server decides it.
+- light-dark(): Vite 8 rewrites it for older browsers into variables set where color-scheme is declared. Tried with the bundled lightningcss on our :root / [data-theme=dark] pair: works, custom properties included.
+- .gitattributes pins core/web/ui/** to text eol=lf. A .woff2 falls under it and would be damaged, so the binary line comes first.
+- Vite's licence list knows only JS modules, so font and tokens need entries of their own in the notices script.
+- Rejected: @fontsource as a dependency (no new dependency; two files, 30 KB, are enough).
+- Rejected: the design's automatic rail between 760 and 1180px. It would override the width the person chose; the rail stays as they left it.
+- The design hides boards in the rail. Today they are there, so they stay.
+- Header keeps its own search icon; S95K9J owns the header.
+- **2026-12-23 01:12 · Kinan** — Settled while building. Astryx licence text is from github.com/meta/astryx (the npm package has none). third-party-notices.mjs needs node and go together: the golang image with the host node mounted at /usr/local/bin/node works. Image inside a link becomes its alt text (a link cannot hold a link). Added forced-colours outlines, since .btn lost its border. Looked at all views light/dark 1440 and 390 plus rail and drawer, old build beside new: on Epics the grey column boxes now blend into the grey page (that page belongs to 6F39PB); header wrap of the New epic button at 390px is the same as before. Not run: Firefox. 'Many repos scroll' is checked by CSS only, no test.

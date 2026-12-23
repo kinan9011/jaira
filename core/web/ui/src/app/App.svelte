@@ -12,7 +12,7 @@
   import { TicketPanel } from '@/widgets/ticket-panel';
   import { SessionsStrip } from '@/widgets/sessions-strip';
   import { isOpen, loadPanel, panel } from '@/entities/ticket';
-  import { columns, cursor } from '@/entities/board';
+  import { columns, cursor, needsMe } from '@/entities/board';
   import { epicForm } from '@/features/create-epic';
   import { rows, TickPicker } from '@/features/filter-board';
   import { SearchDialog, type Hit } from '@/features/global-search';
@@ -68,6 +68,7 @@
 
   const repoInfo = $derived(live.repos.find((r) => r.key === live.repo));
   const listState = $derived(repoListState(live));
+  const needs = $derived(needsMe(live.data, !!repoInfo?.error));
   const lanes = $derived(live.data?.lanes ?? []);
   const same = (x: { id: string; handle: string }) => isOpen(x, route.ticket, panel);
   const ticket = $derived.by(() => {
@@ -170,9 +171,21 @@
     {rail}
     drawer={layout.drawer}
     mode={theme.mode}
+    {needs}
+    version={release.info?.current}
     oninstall={install.prompt ? installApp : null}
-    onrepo={(key) => to({ repo: key, board: '', ticket: '' })}
-    onboard={(b) => to({ board: b, ticket: '', view: 'board' })}
+    onrepo={(key) => {
+      layout.drawer = false;
+      to({ repo: key, board: '', ticket: '' });
+    }}
+    onboard={(b) => {
+      layout.drawer = false;
+      to({ board: b, ticket: '', view: 'board' });
+    }}
+    onsearch={() => {
+      layout.drawer = false;
+      dialog = 'search';
+    }}
     onview={pick}
     onmode={setMode}
     onrail={toggleRail}

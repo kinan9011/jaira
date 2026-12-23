@@ -165,9 +165,17 @@ filter, a row of rounded lane columns. Only the structure and proportions are
 taken from them; no Kanzo code or CSS is copied (see the licence rule, also for
 what was read).
 
-- **Sidebar** (collapsible): the repo list from `/api/repos` with the open count
-  and a dot for an error; board switcher for the repo; links to Board, Epics,
-  Milestone roadmap, Settings; "Install app" when the browser offers it.
+- **Sidebar**, top to bottom: logo; a search button (Ctrl K, ⌘K on Mac) that
+  opens the search across repositories; the views (Board, Epics, Roadmap,
+  Logbook); the repo list from `/api/repos`, each with its initial, the open
+  count or a red dot for an error, and the boards nested under the shown one
+  when it has more than one; at the foot "Install app" when the browser offers
+  it, Release notes with the running version, Settings, Theme. Board carries the
+  number of tickets of the shown board that wait for a person (the rule of `h`:
+  a person's lane or an open question), whatever the filter says; nothing at 0,
+  while loading and for a broken repo. It collapses to a rail of icons and
+  initials that keeps boards, dots and every button name. Below 760px it is a
+  drawer; picking a repo, board, view or search closes it.
 - **Header**: repo name, open-ticket count, the filter field (same syntax as the
   TUI `/`: `key:value`, comma for or, quotes), chips for active filters, the
   milestone, person and tag pickers, search, "Needs me", "New epic". The
@@ -311,6 +319,17 @@ action; the web keeps the same letters. Not active while a text field has focus.
   next fetch (a minute), as the CLI does.
 - Non-loopback binding or TLS.
 - Replacing the TUI.
+
+## Look
+
+Colours, radii, shadows and the shared controls (`.btn`, `.badge`, `.chip`,
+`.kbd`, `.field`, `.seg`, `.sw`) live in `core/web/ui/src/app/styles.css`, for
+light and dark; reduced motion turns every animation and transition off. The
+tokens are Astryx theme-neutral (MIT); the font is Figtree (OFL), embedded in
+the binary. Both are named in `THIRD_PARTY_NOTICES`.
+
+The page asks nothing of any other host. An image in a note, a ticket body or an
+epic text is therefore shown as a link and never loaded.
 
 ## Kanzo licence rule
 

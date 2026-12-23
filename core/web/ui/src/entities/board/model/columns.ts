@@ -25,6 +25,14 @@ export interface Shown {
   open?: string; // the ticket in the panel, for stepping from it
 }
 
+// The one rule for "waits for a person": the h key, and the count beside Board.
+const waitsForPerson = (lane: BoardLane, t: BoardTicket) => lane.kind === 'human' || !!t.question;
+
+// The count ignores the text filter and the logbook. Nothing while the board
+// loads (no data yet) and for a broken repository.
+export const needsMe = (d: Pick<BoardData, 'lanes' | 'tickets'> | null, broken = false): number =>
+  !d || broken ? 0 : d.lanes.reduce((n, lane) => n + (d.tickets?.[lane.id] ?? []).filter((t) => waitsForPerson(lane, t)).length, 0);
+
 // The lanes of the board as columns, in order. The logbook goes under the
 // terminal lane; a ticket whose lane the board lacks is never dropped: the
 // server adds a trailing unknown lane for it, drawn as '? <lane>'.
@@ -32,7 +40,7 @@ export function columns(d: Pick<BoardData, 'lanes' | 'tickets' | 'logbook'>, wid
   const terminal = d.lanes.find((l) => l.kind === 'terminal')?.id;
   return d.lanes.map((lane) => {
     const shown = (t: BoardTicket) =>
-      t.id === show.open || (!t.card?.hidden && (!show.needsMe || lane.kind === 'human' || !!t.question));
+      t.id === show.open || (!t.card?.hidden && (!show.needsMe || waitsForPerson(lane, t)));
     const own = (d.tickets?.[lane.id] ?? []).filter(shown);
     const cards: Card[] = own.map((ticket) => ({ key: ticket.id, ticket, filed: false }));
     if (lane.id === terminal) {

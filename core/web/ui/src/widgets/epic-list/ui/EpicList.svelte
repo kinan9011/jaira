@@ -65,7 +65,7 @@
     <DropTarget ondropticket={(t) => drop(epic, t.id, t.from)}>
       <article class:closed={epic.closed}>
         <header>
-          <h3>{epic.title}{#if nameBeside(epic)} <small class="name" title="the name to type into 'jaira epic …'">{nameBeside(epic)}</small>{/if}{#if epic.closed} <span class="badge">closed</span>{/if}</h3>
+          <h3>{epic.title}{#if nameBeside(epic)} <small class="name" title="the name to type into 'jaira epic …'">{nameBeside(epic)}</small>{/if}{#if epic.closed} <span class="closed-mark">closed</span>{/if}</h3>
           <EpicProgress done={epic.done} signoff={epic.signoff} total={epic.total} />
         </header>
         {#if editing === epic.name}
@@ -146,7 +146,7 @@
   .md :global(p) { margin: 0.3rem 0; }
   .actions { display: flex; gap: 0.4rem; margin-top: 0.4rem; }
   .closed { opacity: 0.7; }
-  .badge { font-size: 0.75rem; font-weight: normal; color: var(--muted); background: var(--well); border-radius: 999px; padding: 0 0.5rem; }
+  .closed-mark { font-size: 0.75rem; font-weight: normal; color: var(--muted); background: var(--well); border-radius: 999px; padding: 0 0.5rem; }
   .closed-toggle { margin-left: 0.25rem; color: var(--muted); font-size: 0.85rem; }
   summary { cursor: pointer; color: var(--muted); font-size: 0.85rem; }
   small { color: var(--muted); font-weight: normal; }
