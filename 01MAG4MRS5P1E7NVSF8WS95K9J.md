@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T13:45:52Z
+updated-at: 2026-12-23T13:55:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-57685
 claimed-at: 2026-12-23T13:38:57Z
@@ -38,8 +38,8 @@ back-from: testing
 back-by: lane
 back-count: 2
 review-gaps: "Round 8: none, no edit. Since round 7 only a745dd26 came in, one e2e file (core/web/ui/e2e/move.e2e.ts), no page code; the whole source diff against feat/web-board (8af13605) was read again. watchPress, pressed and holdRepos all have callers, nothing older in the file does the same, tsc finds no unused name of this change (one older one, the parameter m at move.e2e.ts:2476 from 7JB5TH, left alone). Left: the hold exists twice in kind, holdRepos for the repository list (needs the server's own answer kept) and a plain route for board and event reads (needs only an error); one helper for both would take more options than it saves lines. Left: the reload and the alert observer in the Epics test, needed until MGB4P5 is fixed. Left, as judged in round 7: the 30 s clock in Board.svelte and AgentsMenu.svelte, the two .live dots, the two FiltersMenu and chip rows (filter-board, filter-tickets), small CSS copies and BoardPage's .mark."
-test-verdict: "fail: e2e 'a read that fails beside a board on screen' races its own setup (Chromium 183/184, Retry button gone before the click); Firefox 183/184 (Epics drag, seen once); npm test and go test -race green"
-hunt-verdict: "pass: bughunt done at 2cf5c777, 0 change, 0 pre-existing"
+test-verdict: "pass: at a745dd26 (umbrella 8af13605 merged): npm test 374/374, build leaves dist as committed, go vet and gofmt clean, go test -race -count=1 ./... exit 0, e2e Chromium 184/184 and Firefox 184/184 (the popover test that failed once in Firefox passed in both). Only move.e2e.ts changed since the last hunt. Scratch board: Try again and Retry now each send a read on click, also while it still fails, and the error stays up. No two-writer run: the change since 2cf5c777 writes nothing. DoD 1-8 and 10-16 covered by the green suites, item 9 (seen by a person) left open for the person."
+hunt-verdict: "pass: bughunt done at a745dd26, 0 change, 0 pre-existing"
 question: ""
 ---
 
