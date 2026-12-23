@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MXZYSTJC6AKKTM6NACPE
 title: "Web board redesign: ticket panel with tabs, and sign-off or answer on top"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T06:01:05Z
+updated-at: 2026-12-23T06:01:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-890126
 claimed-at: 2026-12-23T05:04:30Z
@@ -36,8 +36,8 @@ outcome-what: "The web board's ticket panel has a bar, a box under the title (Ac
 outcome-why: "Accept sat far down one long scroll and an agent's question had no answer field."
 outcome-resolves: "DoD 1-8 and 10-17 proven by e2e (Chromium 166/166, Firefox 166/166), npm test 328/328, go test ./... exit 0. Checked for the last fix: concurrency (late close event against a new dialog, also same kind twice), error paths (refusal still shows in the dialog), unusual input and permissions unchanged by it. DoD 9 (seen by a person) is left open."
 review-summary: none
-round: 3
-back-from: optimize
+round: 4
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
