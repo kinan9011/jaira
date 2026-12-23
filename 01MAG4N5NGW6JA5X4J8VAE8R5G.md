@@ -25,14 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T04:43:55Z
+updated-at: 2026-12-23T04:44:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-295194
 claimed-at: 2026-12-23T04:43:55Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]. Opening a milestone scrolls the side sheet into view; a wide and tall picture keeps its horizontal scrollbar in the window."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it. Review found the sheet out of view at phone width."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+]; meter rule (ratio.test.ts); sheet in view at 390px and scrollbar in view at 1280x800 (two new e2e tests); e2e 158/158 Chromium and Firefox, npm test and go test ./... ok; dist, spec and release note updated. Checked: concurrency (a reload between tap and scroll leaves no sheet, the scroll is skipped), error paths (write paths unchanged), unusual input (many unplaced milestones, 9 swimlanes and depth 6), permissions (no server change). Left for a person: branch and join, and phone width."
-review-summary: "The web roadmap is now drawn left to right instead of top to bottom: the page swaps the axes of the grid the server already sends, so web and terminal keep the same order. Each milestone is a 208x110 box (colour dot, name, done/total, two lines of goal, meter), a real button placed over an SVG that only draws arrows and lane lines. Every last milestone of a chain always shows \"Next\", the selected one a sibling [+] below it, and \"New swimlane\" stands under the picture. Extra joins run in the gaps between boxes, so none is hidden. Arrow keys follow the picture. The side sheet, the unplaced milestones (now the same boxes) and the four dialogs use the new look; Edit, Next colour, Remove and all keys are kept. No server code changed. Checked on 3d65362b: npm test 321/321, dist rebuild identical, go test ./... exit 0, 17 roadmap and milestone browser tests in Chromium, own screenshots light/dark at 1440 and 390; the full e2e run was not repeated here, the testing lane ran it on this commit."
+review-summary: "none"
 round: 3
 back-from: review
 back-by: lane
