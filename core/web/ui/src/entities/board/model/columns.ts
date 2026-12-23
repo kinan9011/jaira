@@ -33,14 +33,17 @@ const waitsForPerson = (lane: BoardLane, t: BoardTicket) => lane.kind === 'human
 export const needsMe = (d: Pick<BoardData, 'lanes' | 'tickets'> | null): number =>
   !d ? 0 : d.lanes.reduce((n, lane) => n + (d.tickets?.[lane.id] ?? []).filter((t) => waitsForPerson(lane, t)).length, 0);
 
+// Whether a ticket of lane is on the board under show.
+export const isShown = (lane: BoardLane, t: BoardTicket, show: Shown): boolean =>
+  t.id === show.open || (!t.card?.hidden && (!show.needsMe || waitsForPerson(lane, t)));
+
 // The lanes of the board as columns, in order. The logbook goes under the
 // terminal lane; a ticket whose lane the board lacks is never dropped: the
 // server adds a trailing unknown lane for it, drawn as '? <lane>'.
 export function columns(d: Pick<BoardData, 'lanes' | 'tickets' | 'logbook'>, widen = false, show: Shown = {}): Column[] {
   const terminal = d.lanes.find((l) => l.kind === 'terminal')?.id;
   return d.lanes.map((lane) => {
-    const shown = (t: BoardTicket) =>
-      t.id === show.open || (!t.card?.hidden && (!show.needsMe || waitsForPerson(lane, t)));
+    const shown = (t: BoardTicket) => isShown(lane, t, show);
     const own = (d.tickets?.[lane.id] ?? []).filter(shown);
     const cards: Card[] = own.map((ticket) => ({ key: ticket.id, ticket, filed: false }));
     if (lane.id === terminal) {
