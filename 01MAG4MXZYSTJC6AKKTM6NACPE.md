@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:40:53Z
+updated-at: 2026-12-23T14:40:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -41,9 +41,9 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Round 8 (merge round 2, 35d4f78a). Nothing dead or doubled found: no unused import, local or style in the page sources, no doubled or unused top-level name in the e2e file, no Go source changed by hand. Corrected, text only: the release note missed the agent line under the title; the comment on atWork in core/web/ui/src/entities/ticket/model/session.ts did not name the panel, which uses that rule since the merge.
-  Looked at and left: overlay(data, move.pending) in BoardPage, MoveHost and Foot (each needs the moved cards, and App would have to pass them around); the cast to BoardTicket in TicketPanel.svelte (ticketState reads only filed and card there, which a full ticket lacks); the lane badge colours in App.svelte beside ticketState (a lane's kind and a ticket's state are two different things); discard in store.svelte.ts beside drafts.discard (only the listed-text button can hold a picked lane).
-  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a text emptied by hand, without Discard, keeps its picked lane; the lane is visible before the press
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:102 - a ticket rejected out of a work lane while its session is still fresh shows "opus: writing tests" beside "Rejected" and "Read only: filed away in the archive" (seen in the browser); nothing is written and it ends when the session goes quiet. Fix: show the agent line only where placeOf(ticket) is the board and it is not rejected
+  note: edge: core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte:93 - a ticket in a lane its board has no file for names its agent on the card but not in the panel, because panel.lanes leaves that lane out. Fix: treat an unknown lane as a work lane there, as the board does
+  note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:97 - a text emptied by hand, without Discard, keeps its picked lane for the next answer or Give back; the lane is visible before the press. Fix: forget the lane when its draft is emptied
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
 hunt-verdict: "pass: bughunt done at 9d09fa26, 1 change (edge: agent line vs card on a rejected or lane-less ticket, noted), 0 pre-existing, 0 filed"
