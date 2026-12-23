@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T00:35:55Z
+updated-at: 2026-12-23T00:36:00Z
 updated-by: Kinan
 ---
 
@@ -57,4 +57,4 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Font: Figtree in the binary, because the board is a local page that contacts no outside server and must still look like the design. Features the design leaves out stay, in the new look: nothing that works today is lost.
