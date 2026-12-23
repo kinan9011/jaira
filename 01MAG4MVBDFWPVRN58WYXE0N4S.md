@@ -28,21 +28,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:01Z
-updated-at: 2026-12-23T09:06:39Z
+updated-at: 2026-12-23T09:06:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-3052701
 claimed-at: 2026-12-23T09:06:19Z
 outcome-what: "New web board cards (one badge, ticks, round, agent line), flow map above the lanes, one-scroller 288px lanes with sticky headers, agent/manual lane icons from a new 'agentic' field, card-shaped drag image."
 outcome-why: Cards carried up to 13 flags and there was no overview once lanes scrolled off screen.
 outcome-resolves: "One look shows each ticket's place and state (card badge and flow map share ticketState); dropped facts stay in the ticket panel. Checked: concurrency (only timers and observers, cleaned up), error paths (no new writes), unusual input (unit tests and browser check), permissions (ticket text only as text nodes; drag image cloned, no innerHTML). Person still has to see: full board light/dark, drag of one and three cards, phone width, drag picture in Firefox and Chrome, edge scrolling."
-review-summary: |-
-  core/web/ui/src/entities/ticket/ui/BoardCard.svelte:38 (ring): asks ticket.card.band a second time beside the shared state, so an open question in a work lane is "wait" on the badge and the map but has no ring, against the pre-process note (ring also for a card that waits for a person). Use state === "work" || state === "wait" and drop the band check; the spec sentence about the ring then says "an agent works or that waits for a person".
-  core/web/ui/src/entities/ticket/model/card.ts:45 (stateBadge): writes the PR test and the last-six rule again. Export isPR from ./full.ts and use it with handleOf from ./handle.ts, both in the same folder.
-  core/web/ui/src/entities/ticket/model/card.ts:92 (initial): the same Intl.Segmenter line is in widgets/sidebar/ui/Sidebar.svelte:44. Keep one, in shared/lib/initial.ts, and import it in both; the sidebar keeps its "?" for an empty name (initial(name) || "?").
-  core/web/ui/src/entities/ticket/model/card.ts:1-2, session.ts:1, card.test.ts:4-5: reach into another entity by ../../board/model/. Type imports are erased, so go back to import type from "@/entities/board" as every other model file does. Move the ticketState table test to entities/board/model/columns.test.ts, where the rule lives; the badge test in card.test.ts passes the state in as a literal.
-  core/web/ui/src/entities/ticket/index.ts:12: exports tagChips and milestoneChips, which only BoardCard.svelte uses, by a relative import. Delete the line.
-  core/web/ui/src/widgets/board/ui/Flow.svelte (min-width, "cols.length > 10 ? 80 : 96"): repeats the threshold of entities/board/model/flow.ts:6; if one changes, +n is cut off. Export the cap from flow.ts (markCap(lanes)) and pick the width from it.
-  core/web/ui/src/shared/ui/Icon.svelte:22: the "work" icon has no user since bot and inbox replaced it. Delete it.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
