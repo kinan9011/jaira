@@ -3,7 +3,7 @@
   // "...". Each is offered where the API takes it.
   import type { FullTicket } from '@/entities/ticket';
   import type { BoardData } from '@/entities/board';
-  import { busyOf, closing, draftOf, keyOf, post, raiseFollowUp, readOnly, refusalOf, takes } from '@/features/edit-ticket';
+  import { busyOf, closing, draftOf, keyOf, offerRestore, post, raiseFollowUp, readOnly, refusalOf, takes } from '@/features/edit-ticket';
   import { draggable, lanesOf, move, overlay } from '@/features/move-ticket';
   import Icon from '@/shared/ui/Icon.svelte';
 
@@ -28,6 +28,14 @@
 
   const follows = $derived(!!p.follow_up && takes(ticket, 'follow-up') && !draftOf(repo, id, keyOf({ kind: 'new', name: 'follow-up:open' })));
   const any = $derived(follows || takes(ticket, 'archive') || takes(ticket, 'restore') || takes(ticket, 'reject') || takes(ticket, 'delete'));
+
+  // repo, id and handle are those at the click: the panel may show another ticket
+  // by the time the write lands.
+  async function leave(name: 'logbook' | 'archive') {
+    const [at, t] = [repo, { id, handle: ticket.handle }];
+    const where = name === 'logbook' ? 'is in the logbook' : 'is archived';
+    if (await closing(at, t.id, name, `/${name}`)) offerRestore(at, [t], `${t.handle} ${where}`);
+  }
 
   let menu = $state<HTMLElement>();
   let more = $state<HTMLButtonElement>();
@@ -72,10 +80,10 @@
             <button disabled={busy('restore')} onclick={pick(() => post(repo, id, 'restore', '/restore'))}>Restore</button>
           {/if}
           {#if p.terminal && takes(ticket, 'archive')}
-            <button disabled={busy('logbook')} onclick={pick(() => closing(repo, id, 'logbook', '/logbook'))}>File away</button>
+            <button disabled={busy('logbook')} onclick={pick(() => leave('logbook'))}>File away</button>
           {/if}
           {#if takes(ticket, 'archive')}
-            <button disabled={busy('archive')} onclick={pick(() => closing(repo, id, 'archive', '/archive'))}>Archive</button>
+            <button disabled={busy('archive')} onclick={pick(() => leave('archive'))}>Archive</button>
           {/if}
           {#if takes(ticket, 'reject')}<button onclick={pick(() => onask('reject'))}>Reject…</button>{/if}
           {#if takes(ticket, 'delete')}<button class="bad" onclick={pick(() => onask('delete'))}>Delete…</button>{/if}

@@ -14,15 +14,16 @@
   import { PanelSlot } from '@/widgets/panel-slot';
   import { TicketPanel } from '@/widgets/ticket-panel';
   import { AgentsMenu } from '@/widgets/agents-menu';
-  import { badgeLane, isOpen, loadPanel, panel, placeOf } from '@/entities/ticket';
-  import { columns, cursor, needsMe } from '@/entities/board';
+  import { badgeLane, isOpen, loadPanel, panel, placeOf, stateBadge, workOf } from '@/entities/ticket';
+  import { columns, cursor, needsMe, ticketState } from '@/entities/board';
   import { addFresh, CreateEpicDialog } from '@/features/create-epic';
   import { FiltersMenu, type PickerKey } from '@/features/filter-board';
-  import { SearchDialog, type Hit } from '@/features/global-search';
+  import { recent, SearchDialog, type Command, type Hit } from '@/features/global-search';
   import { KeyMap } from '@/widgets/key-map';
   import { neighbour } from '@/shared/lib/neighbour';
   import { correction, correctionNotice, repoListState } from '@/shared/lib/live';
-  import { globalKey, searchKey } from '@/shared/lib/keys';
+  import { globalKey, heldPress, KEYS, searchKey, type Scope } from '@/shared/lib/keys';
+  import Toast from '@/shared/ui/Toast.svelte';
   import type { View } from '@/shared/lib/route';
   import Hollow from '@/shared/ui/Hollow.svelte';
   import Notice from './ui/Notice.svelte';
@@ -151,11 +152,14 @@
     void [route.repo, route.board, route.view];
     menu = '';
   });
+  // Keys shown beside the commands are read from the table that handles them.
+  const keyOf = (scope: Scope, name: string) => KEYS.find((k) => k.scope === scope && k.name === name)!.key;
   // A person creates epics, not tickets: the dialog opens over any page. The
   // repository it was opened in, '' when closed.
   let epicRepo = $state('');
+  const usable = $derived(!!live.repo && !repoInfo?.error);
   function newEpic() {
-    if (!live.repo || repoInfo?.error) return;
+    if (!usable) return;
     layout.drawer = false;
     epicRepo = live.repo;
   }
@@ -177,6 +181,37 @@
     else if (name === 'clear') go({ q: '' });
     else menu = name === 'people' ? 'user' : name === 'tags' ? 'tag' : name;
   }
+  // What Ctrl K offers beside tickets.
+  function commands(): Command[] {
+    const page = (view: View, text: string, key?: string): Command => ({ text, key, run: () => pick(view) });
+    return [
+      ...(usable ? [{ text: 'Create epic', key: keyOf('global', 'new'), run: newEpic }] : []),
+      page('board', 'Go to the board', keyOf('global', 'board')),
+      page('epics', 'Go to Epics', keyOf('global', 'epics')),
+      page('roadmap', 'Go to the roadmap', keyOf('global', 'roadmap')),
+      page('logbook', 'Go to the logbook'),
+      page('settings', 'Go to Settings', keyOf('global', 'settings')),
+      page('notes', 'Go to the release notes'),
+      { text: 'Show only what needs me', key: keyOf('board', 'needs-me'), run: () => to({ view: 'board', ticket: '', me: true }) },
+      {
+        text: 'Switch between light and dark',
+        run: () => setMode(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'),
+      },
+      { text: 'Show the keys', key: keyOf('global', 'help'), run: () => (dialog = 'help') },
+    ];
+  }
+  const touched = (): Hit[] => {
+    if (!repoInfo || repoInfo.error) return [];
+    const data = live.data;
+    const work = workOf(data?.sessions ?? [], data?.stale_after_ms ?? 0);
+    // All of them, newest first: the dialog keeps the rows it opened with.
+    return recent(Object.values(data?.tickets ?? {}).flat()).map((t) => {
+      // The card's own badge; a hit the server finds carries no card facts.
+      const lane = data!.lanes.find((l) => l.id === t.status);
+      const badge = lane && stateBadge(t, lane, ticketState(t, lane, work.has(t.id)));
+      return { repo: repoInfo.key, repo_name: repoInfo.name, board: live.board, id: t.id, handle: t.handle, title: t.title, lane: t.status, place: 'board', badge };
+    });
+  };
   function openHit(h: Hit) {
     dialog = '';
     cursor.id = h.place === 'logbook' ? `log:${h.id}` : h.id;
@@ -185,10 +220,14 @@
 </script>
 
 <svelte:window
+  onkeydowncapture={(e) => {
+    // Before any dialog sees it.
+    if (heldPress(e)) { e.preventDefault(); e.stopPropagation(); }
+  }}
   onkeydown={(e) => {
     if (searchKey(e)) { e.preventDefault(); dialog = 'search'; return; }
     const k = globalKey(e);
-    if (k === 'roadmap' || k === 'settings') pick(k);
+    if (k === 'roadmap' || k === 'settings' || k === 'epics' || k === 'board') pick(k);
     else if (k === 'refresh') refresh();
     else if (k === 'help') dialog = 'help';
     else if (k === 'new') newEpic();
@@ -346,6 +385,7 @@
         {/if}
       {/if}
     </main>
+    <Toast />
   </div>
 
   {#snippet cannotOpen()}
@@ -397,7 +437,13 @@
 {/if}
 
 {#if dialog === 'search'}
-  <SearchDialog onopen={openHit} onclose={() => (dialog = '')} />
+  <SearchDialog
+    commands={commands()}
+    recent={touched()}
+    onopen={openHit}
+    onrun={(c) => { dialog = ''; c.run(); }}
+    onclose={() => (dialog = '')}
+  />
 {:else if dialog === 'help'}
   <KeyMap onclose={() => (dialog = '')} />
 {/if}
@@ -407,7 +453,7 @@
 
 <style>
   .shell { display: flex; height: 100vh; height: 100dvh; overflow: hidden; }
-  .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .main { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; }
   .main.covered { position: absolute; inset: 0; visibility: hidden; }
   .view { flex: 1; min-height: 0; overflow: auto; }
   .state { padding: 1.25rem; }

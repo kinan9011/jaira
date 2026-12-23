@@ -82,7 +82,7 @@ paths are under one origin, `http://127.0.0.1:4747`.
 |---|---|---|
 | `GET /api/hello` | built | `{"app":"jaira-web","version","pid"}`. How a second `jaira web` tells a jaira server from anything else on the port. |
 | `POST /api/repos` | built | `{"root": abs path}` serves one more repository until the hub stops. Behind the usual write guard plus a loopback peer check; body at most 64 KiB (413). Relative path or malformed body 400, a root that is not a jaira board 422 (not kept, not listed). Answers the `RepoInfo`; a listed root adds nothing. |
-| `GET /api/repos` | built | `[{key, name, root, open, start?, hidden?, error?}]` in project-list order. `open` is the open-ticket count; `start` is true on the repo `jaira web` was started in. A repo that cannot be opened is listed with `error`; the others serve. A start repo the project list does not hold (a linked worktree) is appended last with `start` and `hidden`, so the UI knows it; the UI never lists or selects it. |
+| `GET /api/repos` | built | `[{key, name, root, open, start?, hidden?, error?}]` in project-list order. `open` is the open-ticket count; `start` is true on the repo `jaira web` was started in. A repo that cannot be opened is listed with `error`; the others serve. Before it answers, it scans again the open repositories listed with an error and waits 1 s at most. A start repo the project list does not hold (a linked worktree) is appended last with `start` and `hidden`, so the UI knows it; the UI never lists or selects it. |
 | `GET /api/events` | built | Server-sent events, below. |
 | `GET /api/search?q=` | built (YWGZM3) | The board filter (`core/filter`) over every ticket of every listed repository: all boards, refs, logbook, archive, and rejected tickets that lie on no board. `place` is `board`, `ref`, `logbook`, `archive` or `rejected`. `{results[{repo, repo_name, board, id, handle, title, lane, place, updated_at}], more, errors[{repo, error}]}`, newest first, at most 50 per repository (`more` says one had more). A repository that cannot be opened, or takes over 5 s, is named in `errors` and the others still answer. An empty `q` finds nothing. |
 
@@ -155,6 +155,8 @@ data: {"paths":null}
   2 s that compares a fingerprint (id, board, lane, `updated_at`, ref marks, the
   outbox and the session files) to catch ref moves and a missed inotify event.
   A CLI write in another terminal reaches the stream within 1 s.
+  A failed scan seen by the watcher is listed only if a second look 1.5 s later
+  fails too; the rescan lists it at once.
 - A client that disconnects ends its goroutine. A slow client never blocks the
   watcher or another client: events wait in a per-client set keyed by repo and
   kind, so a burst reaches it as one event. A comment is sent every 15 s.
@@ -178,6 +180,22 @@ what was read).
   while loading and for a broken repo. It collapses to a rail of icons and
   initials that keeps boards, dots and every button name. Below 760px it is a
   drawer; picking a repo, board, view or search closes it.
+- **Search** (Ctrl K, ⌘K): tickets and commands. Empty, it shows the four
+  tickets of the shown board written last ("Recently touched", taken from the
+  board already loaded; the server's empty search stays empty) and the
+  commands (create epic, every view, "needs me", light/dark, the key list).
+  Typed, the hits grouped by repository, then the matching commands. Arrows
+  wrap, Enter runs the selected row. While the server's answer is out nothing
+  is preselected, and a row chosen with the arrows stays chosen. A failed
+  search and a failing repository are named beside the commands. A held,
+  repeating Enter does nothing here or in any other dialog's button or field;
+  arrows may repeat. Which recent rows are listed, and their order, is fixed
+  when the search opens; what a row of the shown board says follows the board,
+  and a ticket that left it drops out of "Recently touched". If it was the chosen
+  or focused row, nothing is selected until the person presses an arrow or types,
+  and the focus is in the search field. Opened before the board has loaded, the
+  rows are those of the first list that has any, and they do not take the choice
+  from the row that has it.
 - **Header**: repo name, open-ticket count, badges (board warnings, tickets to
   file, a newer release), the agents button, the filter field (same syntax as
   the TUI `/`: `key:value`, comma for or, quotes), "Filters", "Needs me" with
@@ -216,11 +234,24 @@ what was read).
   grey, human amber, terminal
   green, parking red (the colours of the old portal's lane filter). The header
   of the first terminal lane (the thin strip too, as an icon) carries File away
-  while the lane holds a ticket this clone has a file for. It asks once, with the count of the whole lane
-  (and how many of them the filter hides) and that there is no undo; it is off
-  while one of them has unsaved text. The same dialog then says how many were
-  filed, why the others stayed, and links to the logbook. While the request runs
-  it cannot be left (JSB4P0).
+  while the lane holds a ticket this clone has a file for. It asks once, with
+  the count of the whole lane (and how many of them the filter hides); it is
+  off while one of them has unsaved text. While the request runs it cannot be left (JSB4P0). A clean
+  result closes it and a toast says how many were filed, with "Open logbook"
+  and "Restore". Kept tickets, a failed push or a write not queued keep the
+  dialog open with them.
+- **Toast**: a short message at the bottom of the main area (at the top at
+  phone width, clear of the panel's buttons). The newest is read out by screen
+  readers. It stays while hovered or focused, waits while a dialog is open and
+  goes after 5 s, 8 s with a button; a newer one replaces it. A message about
+  something that did not work (a restore that failed or was not pushed) stays
+  until closed, and newer ones show beside it. Filing and archiving offer
+  "Restore", one ticket after the other. Nothing offers Undo: the server has none,
+  moving back is a new checked move and a delete is final. A write started in the
+  ticket panel that is refused or fails while its reason is off screen (panel
+  closed, another ticket shown, a repository or page switched; for Delete, its
+  dialog gone) is told in a toast that stays, with the ticket's handle and the
+  reason. A reason on screen is not said again.
 - **Logbook view**: every ticket off the board (`GET logbook`), grouped by day
   (Today, Yesterday, the date; "No date" last), each with how it ended and
   Restore. A rejected ticket without a filed copy (on its ref, or its file still among
@@ -360,15 +391,25 @@ cards have no mark.
   flow map, and to the Epics
   view's epic list. Dropping on its own lane does nothing.
 - A drop is a move with the same gate as `jaira move`. Refused: the card jumps
-  back and the reason is shown, naming the rule; a person can retry with
-  "force" (TUI `f`) after confirming. The page has no gate rule of its own: it
+  back and the reason is shown, naming the rule; a person can try again with
+  "Move it", or override with "Move anyway" (TUI `f`), which asks first. The page has no gate rule of its own: it
   asks exactly for the fields the refusal names in `needs` (question, reason,
   the note of a send-back, the three outcome fields).
 - One card or many go through `POST tickets/move`. When every ticket moved and
-  there is nothing to say, no dialog opens: the board shows it.
+  there is nothing to say, no dialog opens: a toast says where they went.
+  Accept, Answer (when the lane changes) and Give back in the panel do the same;
+  an answer that stays in its lane and a Reject say nothing. Picking the lane the
+  cards are in says so. A card of a move that may not go any more (gone,
+  read-only, a move of it still out) is named: in the dialog beside the moved
+  ones, or in a toast when none could go.
 - Every move names the lane the person saw when they acted (drag start, `m`);
-  Retry and Force name the same one. A ticket that left it is refused and the
+  "Move it" and "Move anyway" name the same one. A ticket that left it is refused and the
   board shows where it is; moving it from there is a new decision.
+- What the picker and the refusal dialog say and mark follows the board as it is
+  now: "it is here" moves with the cards, a refusal whose ticket left says where
+  it is. A card is "already in" a lane only if it was there when the person
+  looked and still is; any other card is sent with the lane seen, so the server
+  names where it is.
 - An answer that arrives after a repo or board switch is still shown, naming
   the ticket, with nothing to retry or force.
 - A ticket that is read-only (`on-ref-only`, `behind-ref`, in the logbook) is
@@ -420,6 +461,8 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `p` | repo / board switcher |
 | `L` | milestone roadmap |
 | `S` | settings |
+| `E` | epics |
+| `B` | board |
 | `r` | reload now |
 | `?` | this key map |
 

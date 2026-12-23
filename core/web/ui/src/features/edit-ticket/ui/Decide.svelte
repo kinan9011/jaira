@@ -29,7 +29,7 @@
   function answer() {
     if (!text.trim() || !to || sending) return;
     field?.focus();
-    void sendAnswer(repo, ticket.id, to, ticket.status, ticket.question);
+    void sendAnswer(repo, ticket, to);
   }
   function onkeydown(e: KeyboardEvent) {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) {

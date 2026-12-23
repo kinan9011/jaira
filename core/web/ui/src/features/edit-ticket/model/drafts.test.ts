@@ -587,3 +587,19 @@ test('a write that closes the ticket goes ahead after the save before it, not af
   await close('new/reject');
   await assert.rejects(close(), /you have unsaved text/);
 });
+
+test('a refused save, a conflict and a refused submit are reported, each with its reason', async () => {
+  const f = fake();
+  const lost: string[] = [];
+  const d = createDrafts(f.server, () => {}, () => {}, (_r, id, key, why) => lost.push(`${id} ${key}: ${why}`));
+  const goal = { kind: 'field', name: 'goal' } as const;
+  d.type('r', 'T1', goal, 'mine', 'goal');
+  f.fail.push(http(500, 'disk full'));
+  await d.save('r', 'T1', keyOf(goal));
+  d.type('r', 'T1', goal, 'mine again', 'goal');
+  f.other({ goal: 'theirs' });
+  await d.save('r', 'T1', keyOf(goal));
+  d.type('r', 'T1', { kind: 'new', name: 'reject' }, 'why', '');
+  await d.submit('r', 'T1', 'new/reject', async () => { throw http(409, 'moved'); });
+  assert.deepEqual(lost, ['T1 field/goal: disk full', 'T1 field/goal: it was changed meanwhile', 'T1 new/reject: moved']);
+});

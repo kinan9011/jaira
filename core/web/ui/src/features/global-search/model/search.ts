@@ -1,3 +1,4 @@
+import type { Badge } from '@/entities/ticket';
 // The answers of GET /api/search. Pure.
 export interface Hit {
   repo: string;
@@ -8,6 +9,13 @@ export interface Hit {
   title: string;
   lane: string;
   place: string;
+  badge?: Badge | null; // only a ticket of the loaded board has one
+}
+
+export interface Command {
+  text: string;
+  key?: string;
+  run: () => void;
 }
 
 export interface Answer {
@@ -55,4 +63,30 @@ export function dialogKey(e: Press, onHit: boolean): 'up' | 'down' | 'open' | 'k
   if (e.key === 'Enter') return onHit ? null : 'open';
   // Already open: the browser's own search must not take over.
   return (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' ? 'keep' : null;
+}
+
+// The ticket written last first, a ticket with no readable date after the rest.
+export function recent<T extends { updated_at?: unknown }>(tickets: T[]): T[] {
+  const at = (t: T) => Date.parse(String(t.updated_at)) || 0;
+  return [...tickets].sort((a, b) => at(b) - at(a));
+}
+
+export function matching<T extends { text: string }>(commands: T[], q: string): T[] {
+  const word = q.trim().toLowerCase();
+  return commands.filter((c) => c.text.toLowerCase().includes(word));
+}
+
+// The selected row, by key and not by place, so rows that arrive do not slide
+// another one under the cursor. While the answer is out (pending) nothing is
+// selected that the person did not choose: Enter must not run an unseen row.
+// A chosen row that left selects nothing, for the same reason.
+export function selected(keys: string[], chosen: string | null, pending: boolean): string | null {
+  if (chosen !== null) return keys.includes(chosen) ? chosen : null;
+  return pending ? null : (keys[0] ?? null);
+}
+
+export function stepped(keys: string[], current: string | null, dir: 1 | -1): string | null {
+  const i = current === null ? -1 : keys.indexOf(current);
+  if (i < 0) return keys[dir === 1 ? 0 : keys.length - 1] ?? null;
+  return keys[(i + dir + keys.length) % keys.length];
 }
