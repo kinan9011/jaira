@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T09:13:26.001Z
+updated-at: 2026-12-23T09:13:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-2920121
 claimed-at: 2026-12-23T09:00:40Z
@@ -141,3 +141,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 09:00 · Kinan** — in-progress round 4: fixed the testing blocker (chip removal beside a value ending in ':') and both hunter edges (popover reopening: fixed once in Popover.svelte; names with double quotes: quote() strips them, so they untick). Such a name still matches no card: core/filter drops quotes and compares the full name (older, outside this ticket). Two merges of feat/web-board. With JSB4P0 the header's to-file badge now opens its File away question; the To file popover of this ticket is gone, and a broken repository on Logbook shows the same 'cannot be opened' screen as Board/Epics. e2e trap: showing a just-added repo before the sidebar lists it lands on the first repo (freshRepo show() now waits).
 - **2026-12-23 09:01 · Kinan** — critique round 4: nothing left. Read only the testing blocker, the three bughunt findings, the commit that answers them (eb017aa7) and what the two merges resolved by hand (7f268caa, 6f3e55da). Chip removal: own run over 513972 removals on made-up filters, 0 changed another condition; 4 added values per filter over 500000 filters, 0 lost or missing. Popover: the teardown in Popover.svelte is the right place, all three owners (Filters, Agents, Warnings) reset one flag there. Merges: File away replaces the old to-file popover, no dead rest of it left. npm test 367 pass; e2e not rerun here. Let stand: FiltersMenu.svelte strips quotes with the same replace+trim as bare() in filterterm.ts, one line, works.
 - **2026-12-23 09:13 · Kinan** — optimize round 4: small cleanup only, no behaviour change. npm test 367/367, go test ./... exit 0, e2e Chromium 34/34 of the tests on filters, chips, popovers, page states and logbook. The full e2e was NOT run: the shared lock was taken by other tickets; the testing lane has to run it on this head.
+- **2026-12-23 09:13 · Kinan** — dispatcher: the teamlead asked for the final e2e on Chromium and on Firefox. Neither full run exists for head e8f81690; both are owed by the testing lane, on the head that goes on to review.
