@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T23:22:39Z
+updated-at: 2026-12-23T23:26:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -148,3 +148,4 @@ The findings on hub.go in the notes above (lookAgain, short breaks) belong to ZQ
 Firefox at a7ca3637 was stopped on order after 52 passed tests, no whole run, no verdict. Logs and scripts for ZQGNKV: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r3 and /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/flash
 - **2026-12-23 22:08 · Kinan** — in-progress round 4: a7ca3637 undone with git revert (hub.go, hub_test.go, three e2e waits); the ticket file keeps its notes. Outside .jaira the tree equals bdd7fa9c. ZQGNKV lands the hub.go change. go test core/ticket core/web internal/cli internal/tui pass (docker, 2 cpus); no e2e, no full suite. Outcome fields already describe only this ticket's own change, left as they are.
 - **2026-12-23 22:08 · Kinan** — critique and optimize at e8b20a3e, by the dispatcher: not judged anew. The tree outside .jaira is byte for byte the one of bdd7fa9c (git diff is empty), which both lanes judged in round 2 with no findings. The hub.go text they judged in round 3 is gone from this branch. Waiting in testing for the teamlead: ZQGNKV lands first, then the umbrella comes in, then the full round, a hunt line for that head and the fresh review.
+- **2026-12-23 23:26 · Kinan** — bughunt: pre-existing: internal/cli/web_search.go:70 - class: search looks a filed ticket up by the id in its file name, not by the id in the file, so a ticket with a hand copy under another name comes back twice, and the Ctrl K dialog keys its rows by ticket id (core/web/ui/src/features/global-search/ui/SearchDialog.svelte, keyOf). Reached with the original on the board, in the logbook or in the archive. Two logbook folders with the same file name are fine. Example: "copy of <id>-t.md" beside "<id>-t.md": /api/search gives the id twice, the page throws each_key_duplicate and the dialog shows no rows at all, commands included. blame: e33b6a976 (2026-12-21, before the ticket); before ZQGNKV the dialog was already keyed by h.id. ran: a Chromium probe on the binary of 2a36ac43 and on one built from the parent of 9661930d, copy in .jaira/archive: same error on both
