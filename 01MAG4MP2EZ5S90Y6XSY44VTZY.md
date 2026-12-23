@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:18:27Z
+updated-at: 2026-12-23T02:18:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -40,7 +40,12 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Second pass (after testing's send-back, commit 9f14cf66): in shared/lib/markdown.ts folded the doubled lookup of the surrounding link and the early continue into one if/else, and undid a reformatting of the renderer line; same behaviour. No second copy of the picture swap or of the first-character rule in the UI sources; the two picture tests check different things (nothing fetched; address and alt text) and stay. First pass: removed Sidebar's once-used 'waiting' value and the defaults of 'needs' and 'version', two doubled page reloads in e2e; rewrapped a comment in third-party-notices.mjs. Left alone: features/notify/model/arrivals.ts has a similar needs-a-person test, but per event; size={16} on icons in Header and BellButton, now the default (S95K9J owns the header); .btn.on repeats .btn.primary's colours, merging would change which rule wins; .side.rail in the sidebar's phone rule never matches, was there before; ten colour tokens, --ok, --ok-t and --slow have no user yet, the definition of done asks for the design's tokens."
+review-gaps: |-
+  note: edge: fix-now: class: attributes of a picture lost when it becomes a link - core/web/ui/src/shared/lib/markdown.ts unfetch() drops the title, so ![x](https://h.invalid/x.png "the title") has no tooltip any more; fix: copy img.title to the link when it is set, and add the case to the e2e picture test
+  note: edge: fix-now: class: first letter made of several code points - core/web/ui/src/widgets/sidebar/ui/Sidebar.svelte initial() cuts a flag or a joined emoji in half; fix: take the first segment of Intl.Segmenter instead of [...name][0], and use such a name in the e2e tile test
+  note: limit: a picture with neither alt text nor an address a link may have (file:, javascript:) shows nothing; before this change it was an image without an address, equally unreadable
+  note: elsewhere: XE0N4S - core/web/ui/src/widgets/board/ui/Board.svelte:130 every second card is shaded to almost the lane's own grey in light mode (240 beside 241); the old page had the same (241 beside 243)
+  note: elsewhere: 6F39PB - the filter row on Epics is wider than a 390px phone (438px, 457px before this change)
 test-verdict: "pass: at 2c8641fd (umbrella in, pushed) npm test 319/319, go test ./... exit 0, e2e 153/153 on Chromium and on Firefox, rebuilt dist equals committed, third-party-notices --check exit 0. Changed classes probed with neighbours on a scratch board in both browsers: picture addresses/alt keep entities, data: stays a picture, no outside request, no page error. Failure path: --check exits 1 on a missing licence file and on a tampered entry. The page change writes nothing, so no two-writer case. DoD 8 (seen by a person) left open for the person"
 hunt-verdict: "pass: bughunt done at 2c8641fd, 3 change (all edges, no blocker: refused picture without alt leaves nothing; picture title lost on link; multi-code-point tile initial), 0 pre-existing; notes for review and the person"
 ---
