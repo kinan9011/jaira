@@ -28,7 +28,7 @@ commits:
   - f61fe10e52dd6584a65505516ed13251b8f71dc7
   - 1405c0634bff19da1dd338897e32522e0bc6ba27
 created-at: 2026-12-23T00:26:04Z
-updated-at: 2026-12-23T14:13:18.001Z
+updated-at: 2026-12-23T14:14:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-581878
 claimed-at: 2026-12-23T14:05:31Z
@@ -41,8 +41,8 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Round 7 (merge round since bf137b65). Removed: a second import of globalKey in core/web/ui/src/shared/lib/keys.test.ts, already imported at the top. Corrected: the panel.lanes row in docs/superpowers/specs/2026-12-19-web-board-design.md, which missed agentic and showed optional keys as always there.
-  Looked at and left: the lane badge colours in App.svelte beside ticketState (a lane's kind and a ticket's state are two different things); discard in store.svelte.ts beside drafts.discard (only the listed-text button can hold a picked lane); l.depth * 1 in Links.svelte (older than this ticket, only moved).
+  Round 8 (merge round 2, 35d4f78a). Nothing dead or doubled found: no unused import, local or style in the page sources, no doubled or unused top-level name in the e2e file, no Go source changed by hand. Corrected, text only: the release note missed the agent line under the title; the comment on atWork in core/web/ui/src/entities/ticket/model/session.ts did not name the panel, which uses that rule since the merge.
+  Looked at and left: overlay(data, move.pending) in BoardPage, MoveHost and Foot (each needs the moved cards, and App would have to pass them around); the cast to BoardTicket in TicketPanel.svelte (ticketState reads only filed and card there, which a full ticket lacks); the lane badge colours in App.svelte beside ticketState (a lane's kind and a ticket's state are two different things); discard in store.svelte.ts beside drafts.discard (only the listed-text button can hold a picked lane).
   note: edge: core/web/ui/src/features/edit-ticket/model/store.svelte.ts:95 - a text emptied by hand, without Discard, keeps its picked lane; the lane is visible before the press
   note: limit: internal/cli/web_write.go Reject checks the lane just before its write, not inside it; a command run in those milliseconds still wins, the comment there says so
   note: limit: a question left on a ticket in a middle lane is still asked, because nothing on the ticket tells an answered one from an open one; done and blocked lanes do not ask
