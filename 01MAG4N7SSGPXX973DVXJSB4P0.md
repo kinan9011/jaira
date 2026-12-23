@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:14Z
-updated-at: 2026-12-23T04:50:29.001Z
+updated-at: 2026-12-23T04:50:58Z
 updated-by: Kinan
-claimed-by: DZQ75T-3054497
-claimed-at: 2026-12-23T03:55:18Z
+claimed-by: DZQ75T-532299
+claimed-at: 2026-12-23T04:50:57Z
 outcome-what: "Web board: a Logbook page (tickets off the board by day, Restore) and File away for the whole last lane, from the lane header and the 'N to file' chip; two API endpoints behind them. Critique round 1 fixed: left tickets are found by asking the store, a reject reason keeps its commas, one shown rule for board and File away, one File away handler in App"
 outcome-why: "The Logbook link said 'is coming' and filing needed 'jaira logbook --all' in a terminal"
 outcome-resolves: "The page lists finished and rejected tickets by day and brings one back; File away asks once with the count, files exactly the counted tickets and names every kept or left one, also when an after-done step names its handle. Checked: unusual input (handle in step text, commas in reason, unknown id, load error put into kept); concurrency (ticket left lane or board between question and answer is named); error paths and permissions unchanged by this round"
