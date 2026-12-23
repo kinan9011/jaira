@@ -1,7 +1,7 @@
 ---
 id: 01MAFZQTMD13789QP1Z3PKKCQJ
 title: "Web board: people create epics, the teamlead creates the tickets"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,9 +17,15 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - ae982aa682079efa391b19faeffcc3dea045dfbd
+  - b296a7b3ada6f3249b7f7694580b20eacc170a06
+  - 79af4c4aedf0d9edc567aa85601de16a4427ee1f
+  - 5ff4c2860255cc2f1b676f1d6ec12648af6af82e
+  - eafaa3a846b98453ec8dd5ebab0079bacab79db1
+  - 7d7fabde3fe8d0fe638920f85ddad66adf9d7583
 created-at: 2026-12-22T23:00:16Z
-updated-at: 2026-12-23T00:41:55Z
+updated-at: 2026-12-23T00:41:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-3087235
 claimed-at: 2026-12-23T00:13:03Z
