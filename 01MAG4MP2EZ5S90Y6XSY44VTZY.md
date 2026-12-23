@@ -28,20 +28,14 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:31:42.001Z
+updated-at: 2026-12-23T01:32:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-4014755
 claimed-at: 2026-12-23T01:25:23Z
 outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); markdown images are links; licence notices for Astryx and Figtree. After critique: drawer closes in one place, needsMe has no flag, unused dot icon and --sidebar name gone, tighter e2e checks, release notes written as instructions"
 outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
 outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count derived from the shown board), error paths (broken repo and loading give no count, e2e), unusual input (empty, nested-in-link and javascript: images; very long repo name), permissions (remote content in markdown never loaded)"
-review-summary: |-
-  core/web/ui/src/app/App.svelte:109-189 closes the drawer in four places (pick, onrepo, onboard, onsearch); every sidebar step except search already goes through to() - put "layout.drawer = false" into to(), drop it from pick, and onrepo/onboard are one-liners again as before
-  core/web/ui/src/entities/board/model/columns.ts:33 needsMe has a flag parameter "broken" whose only effect is to return 0, which null data already does - drop it, call needsMe(repoInfo?.error ? null : live.data) in App.svelte:71, and drop the flag case from columns.test.ts (the e2e broken-repo test can assert no .cnt when that repo is open)
-  core/web/ui/src/shared/ui/Icon.svelte:17 icon "dot" has no user left since the theme button uses "system" - delete it
-  core/web/ui/src/app/styles.css:51 the old name --sidebar has no user left (Sidebar.svelte was the only one) - delete it from the old-names block
-  core/web/ui/e2e/move.e2e.ts:2748 accepts b=two, board=two or /two; the last one also matches the second repository, which is called two as well, so a switch to the wrong thing passes. route.ts format() writes board=two and nothing else - assert that alone. Line 2729 guesses between two roles; use the existing filterBox() from line 1173, and wait for the card to go (filtered(), line 1174) instead of a fixed 500 ms
-  core/release/notes/44VTZY.md lines 1, 2 and 4 record what changed; CLAUDE.md asks for an instruction to the reader - e.g. "Look for search and the views at the top of the web board sidebar, and for boards under their repository; the number beside Board is how many tickets wait for a person."
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
