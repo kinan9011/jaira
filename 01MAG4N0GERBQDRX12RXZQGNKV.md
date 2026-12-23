@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T22:37:00Z
+updated-at: 2026-12-23T22:37:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-639512
 claimed-at: 2026-12-23T21:46:29Z
@@ -265,3 +265,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 (3) core/web/ui/e2e/move.e2e.ts, 'a toast stays while hovered and goes after': settles the frozen part. Take out the comment 'A mouse move straight after a drag may not reach the page' (never proven) and the :hover watcher (box, the page.evaluate with setInterval, lost). Keep the 6 s wait and the count of 1.
 (4) same file: the loop 'move until the pointer is on the toast' stands twice, there and in 'a toast stays under a resting pointer while the board changes after a drag'. One helper beside toast() for both, same bounded until().
 Edge, one line, take it along: core/web/hub.go, look(): a scan still running on a handle that reopen() has replaced writes its answer onto the new one, against the comment 'an older answer never lands last'. Provoke: lookAgain on a hanging scan, reopen, release the scan: the error is listed again until the next rescan (2 s). Fix: once e.mu is held, return with nothing recorded if e.handle != hd. Tried in a scratch copy: the late answer no longer lands, all TestHub tests pass with -race.
+- **2026-12-23 22:37 · Kinan** — critique, what was checked and stands. Second look: a lasting break with one file event and no rescan was listed 3 of 3 after 1.7 s, its repair seen after 0.2 s. Close with the timer due and a scan hanging: no scan and no event afterwards; the one goroutine left ends with the scan. 12 s of breaks, reopens, rescans and list reads at once under -race: quiet, right end state, no goroutine left. Two short breaks within 1.5 s, the first repaired without a file event, can be listed as one: let stand. Every part of hub.go is needed: hold, the timer that events do not push back and the one-scan rule each fail a Go test when taken out; clearing the timer after a good scan has no test, it stops an old timer from listing a later short break. No smaller shape found. Frozen part 'broken when jaira web started has no handle': answered, stays as it is; the next rescan opens it within about 2 s and the release line speaks of a repository that stops opening. The frozen parts about the lost change and the hanging list are repaired. Cause (6) test: a build that shows one too many once tag:x is gone fails it in Chromium and Firefox, the unchanged build passes in both. For the teamlead, not a finding: the hub could hold a short break back in the rescan too, then the error screen would not come for a 1 s break at all; the 22:02 decision limits it to the watcher.
