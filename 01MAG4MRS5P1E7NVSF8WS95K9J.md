@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:25:59Z
-updated-at: 2026-12-23T11:47:45Z
+updated-at: 2026-12-23T11:48:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-2396748
 claimed-at: 2026-12-23T11:23:40Z
@@ -173,3 +173,4 @@ Not a finding, let stand: setTerm now quotes a value ending in ":", but Set in c
 - **2026-12-23 11:46 · Kinan** — critique round 7: nothing left. Read only the merge 2cf5c777 (git show --remerge-diff, sources, e2e and spec; dist not read) and compared it with both parents. One rule for an agent at work: atWork() in session.ts, used by workOf and sessionLines, no second copy. No change of XE0N4S is lost: outside the six files that carry both sides, its sources are identical to 8af13605. The page state sits inside .lanes and is a snap target of its own; Flow.svelte finds lanes by data-lane, so the extra first child does not shift the map. The scroll effect hangs on empty/none only, so a board re-read does not pull the board back to the left. Let stand: Board and AgentsMenu each keep a 30 s clock, so a card and the count can differ for up to 30 s when a session goes quiet; both clocks were there before the merge. For testing: 'a read that fails beside a board' failed once (note 11:45), watch it in the full runs. No test run here.
 - **2026-12-23 11:47 · Kinan** — optimize round 7: nothing to clean, no edit, no commit; head stays 2cf5c777. npm test 374/374. Not run here: go test, npm run build, e2e in either browser; testing owes both full e2e suites and a hunt on the merged head.
 - **2026-12-23 11:47 · Kinan** — dispatcher: paused in testing at 2cf5c777 (critique and optimize clean, no agent running). Waiting for 6NACPE to land in feat/web-board, as the teamlead ordered: it conflicts with this branch in App.svelte, BoardPage.svelte, move.e2e.ts and the spec, so a full round now would be void. Next steps: when core/release/notes/6NACPE.md is in origin/feat/web-board, one in-progress merge round, critique (git show --remerge-diff), optimize, testing with hunt and full e2e in Chromium and Firefox, fresh review, signoff.
+- **2026-12-23 11:48 · Kinan** — dispatcher: order changed by the teamlead: this ticket lands BEFORE 6NACPE, nothing else is merged into feat/web-board before it. The pause note above is void. Testing now, in full, on 2cf5c777: full e2e in Chromium and Firefox, npm test, go test ./..., dist equal to a fresh build, bug hunt on that head (the hunt-verdict on the ticket is old). The test 'a read that fails beside a board on screen' failed once: if it fails again, find the cause; if it passes, record both results here.
