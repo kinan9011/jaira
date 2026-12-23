@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:46:37Z
+updated-at: 2026-12-23T14:46:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -46,7 +46,8 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] All release notes are on one page, unread ones marked
   proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: head 8347cea7: npm test 375/375, e2e 194/194 Chromium, go test ./... exit 0, dist equals a fresh build, core/release/notes/815N4H.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
