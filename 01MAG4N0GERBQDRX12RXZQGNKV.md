@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-23T18:46:14Z
+updated-at: 2026-12-23T18:46:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-771534
 claimed-at: 2026-12-23T17:42:49Z
@@ -228,3 +228,4 @@ Nothing else raised; the server naming a lane by its id in an error row is as be
 - **2026-12-23 18:46 · Kinan** — testing: note: hunt sorted at 543f88db, no blocker, held against every definition-of-done item. (1) edge: Ctrl K before /api/repos has answered: 'Create epic' arrives on top and takes the selection (SearchDialog.svelte:52,63); the marked row is visible, nothing is written (item 10 holds). (2) edge: Restore pressed on the Logbook page, person leaves, server refuses: silent until back on the Logbook (LogbookPage.svelte:45). Restore is not among the moves item 11 lists and it was silent before the ticket too, but it does miss the dispatcher's wish that every refused write is visible. Fix if wanted: tell it by toast when the page is no longer shown.
 - **2026-12-23 18:46 · Kinan** — testing: note: edge: a write that landed but whose answer was lost is reported as not done ('<H> not archived: Failed to fetch', same for Accept, Answer, Give back, Reject, Delete, File away, Restore) although the disk has it. Seen with a forced abort after the server wrote; on a local server this needs the connection to die in between. It errs the way item 13 prefers. Fix if wanted: on a network error (no HTTP status) say 'may not have been <done>' for the class.
 - **2026-12-23 18:46 · Kinan** — testing: note: edge: said twice in two places: Restore refused from the panel menu, then the Logbook page opened before the answer (toast plus the row); Restore out of a toast refused while the panel shows that ticket (toast plus the panel line).
+- **2026-12-23 18:46 · Kinan** — testing: note: load flakes in the full e2e at 543f88db, both tests of other tickets, both pass 3 of 3 alone: Chromium 'Superseded pressed twice before the save lands ends where it started' (6NACPE), Firefox 'a popover whose button or data goes away stays closed when it comes back' (S95K9J).
