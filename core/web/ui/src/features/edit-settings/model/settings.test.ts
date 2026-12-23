@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { boardTicks, chatModelNote, parseDays, selection, settle, unsent, withCurrent, withTicks } from './settings.ts';
+import { boardTicks, chatModelNote, choiceLabel, parseDays, selection, settle, unsent, withCurrent, withTicks } from './settings.ts';
 import type { Settings, SettingsPatch } from './types.ts';
 import { createShown } from '../../../shared/lib/shown.ts';
 
@@ -16,6 +16,11 @@ test('a value written by hand stays in the choices', () => {
   assert.deepEqual(withCurrent(['', 'opus'], 'opus'), ['', 'opus']);
   assert.deepEqual(withCurrent(['', 'opus'], ''), ['', 'opus']);
   assert.deepEqual(withCurrent(['', 'opus'], 'claude-x'), ['', 'opus', 'claude-x']);
+});
+
+test('a known choice reads as words, a hand-written one as it is', () => {
+  for (const [v, text] of [['', 'None'], ['none', 'None'], ['lanes', 'One per lane'], ['worker', 'One worker'], ['sonnet', 'Sonnet'], ['haiku', 'Haiku'], ['opus', 'Opus'], ['Deutsch', 'Deutsch'], ['Русский', 'Русский'], ['claude-x', 'claude-x'], ['constructor', 'constructor']])
+    assert.equal(choiceLabel(v), text, v);
 });
 
 test('the default board selection is what is on', () => {

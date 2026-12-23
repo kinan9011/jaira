@@ -240,7 +240,7 @@ func (w *webSource) editor(set *lane.Set, msg string, msgErr bool, id string) (*
 		}
 	}
 	row := func(l *lane.Lane) web.LaneRow {
-		return web.LaneRow{ID: l.ID, Name: l.Name, Description: l.Description, Source: w.laneSource(l), Tier: l.ModelTier, Drifted: drift[l.ID]}
+		return web.LaneRow{ID: l.ID, Name: l.Name, Description: l.Description, Source: w.laneSource(l), Tier: l.ModelTier, Drifted: drift[l.ID], Kind: webLane(l).Kind, Agentic: l.Agentic}
 	}
 	for _, l := range set.Lanes {
 		d.Lanes = append(d.Lanes, row(l))

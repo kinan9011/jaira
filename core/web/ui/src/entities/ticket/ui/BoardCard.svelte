@@ -1,11 +1,12 @@
 <script lang="ts">
-  import { slots, type BoardData, type BoardLane, type BoardTicket, type TicketState } from '@/entities/board';
+  import { boardView, slots, type BoardData, type BoardLane, type BoardTicket, type TicketState } from '@/entities/board';
   import { goalLine, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from '../model/card';
   import { wordsFor, type Mark } from '@/shared/lib/marks';
   import Marked from '@/shared/ui/Marked.svelte';
   import { initial } from '@/shared/lib/initial';
 
-  // One card of the board: handle, milestone and assignee; the title; the goal;
+  // One card of the board: handle, milestone and assignee; the title; the goal
+  // (not on compact cards);
   // why it does not move, how far it is and its tags; what an agent is doing.
   // Everything of the ticket is drawn as text, never as markup.
   let { ticket, lane, state, agent, unsent, tags, milestones, band = false, selected = false, filed = false, marks = [], onopen }: {
@@ -59,7 +60,7 @@
     {/if}
   </div>
   <button class="title"><span class="clamp"><Marked text={ticket.title} words={wordsFor(marks, 'title')} /></span></button>
-  {#if goal}<p class="goal cut"><Marked text={goal} words={wordsFor(marks, 'goal')} /></p>{/if}
+  {#if goal && !boardView.compact}<p class="goal cut"><Marked text={goal} words={wordsFor(marks, 'goal')} /></p>{/if}
   <div class="row facts">
     {#if badge}<span class="badge {badge.tone}" title={badge.title}>{badge.text}</span>{/if}
     {#each beside as b (b.text)}<span class="badge {b.tone}" title={b.title}>{b.text}</span>{/each}

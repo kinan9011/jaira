@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T14:14:02Z
+updated-at: 2026-12-23T14:25:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-588637
 claimed-at: 2026-12-23T14:06:06Z
@@ -35,10 +35,14 @@ claimed-at: 2026-12-23T14:06:06Z
 
 ## Definition of Done
 
-- [ ] Segmented controls, plus switches for ring, empty lanes and notifications
-- [ ] Compact or detailed cards, remembered by the browser
-- [ ] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
-- [ ] The Default board section and lane edit, new, publish, refresh and adopt are still there
+- [x] Segmented controls, plus switches for ring, empty lanes and notifications
+  proof: e2e 'up to four values are a segmented control...' and 'the ring and empty-lane switches...'; SettingsPage.svelte, shared/ui/Choice.svelte
+- [x] Compact or detailed cards, remembered by the browser
+  proof: e2e 'the ring and empty-lane switches are c and z, and compact cards...'; view.svelte.ts setCompact, BoardCard.svelte
+- [x] Lane rows have up, down and on/off; switching off a lane that holds tickets is refused
+  proof: e2e 'switching a lane off asks once...'; LaneEditor.svelte; core/lane/order.go Remove
+- [x] The Default board section and lane edit, new, publish, refresh and adopt are still there
+  proof: e2e lane editor and default board tests; SettingsPage.svelte Default board, LaneEditor.svelte Edit/New/Publish/Refresh/Adopt
 - [ ] All release notes are on one page, unread ones marked
 - [ ] The old CSS variable aliases are gone from app/styles.css and unused
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
@@ -51,13 +55,17 @@ claimed-at: 2026-12-23T14:06:06Z
   proof: e2e 'a long epic short name can be read in full at 390px/1440px'; EpicList.svelte .name
 - [x] At 390px an epic's ticket row that counts through another ticket and says its file is behind the ref stays inside its frame (TicketCard.svelte; checked in a browser)
   proof: e2e 'at phone width no combination of marks takes an epic ticket row out of its frame' (Chromium); TicketCard.svelte media block
-- [ ] a choice of up to four values is a segmented control, a longer one (also when the file holds a hand-written value) a dropdown; the value the file holds is always shown, and a refused pick goes back to it with the server's words under its row; unit test and e2e
-- [ ] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
-- [ ] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
+- [x] a choice of up to four values is a segmented control, a longer one (also when the file holds a hand-written value) a dropdown; the value the file holds is always shown, and a refused pick goes back to it with the server's words under its row; unit test and e2e
+  proof: settings.test.ts 'a known choice reads as words...'; e2e 'up to four values are a segmented control...' and 'a refused ... goes back to the saved value'
+- [x] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
+  proof: e2e 'switching a lane off asks once, switching on is one click, and a lane with tickets stays on...'
+- [x] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
+  proof: e2e 'the Notify me switch is the header's bell...'; notify.svelte.ts notifyState
 - [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
   proof: same e2e, 28 combinations; TicketCard.svelte
-- [ ] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
+- [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
+  proof: switch-off question in LaneEditor.svelte; TicketCard.svelte wraps at phone width; e2e for both
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
 
 ## Options
@@ -74,14 +82,14 @@ claimed-at: 2026-12-23T14:06:06Z
 - [x] Epics: failing e2e with a 60-letter short name at 390 and 1440px (scrollWidth <= clientWidth, whole text visible). Then EpicList.svelte .name wraps (overflow-wrap: anywhere) instead of nowrap and ellipsis
 - [x] TicketCard.svelte: failing e2e at 390px over the mark combinations (route the epics answer), no child's right edge outside the li. Then in the 759px media block flex-wrap: wrap and .title flex-basis 3rem, so a row breaks only when it does not fit. The desktop row stays one line
 - [x] Move .narrow, .sheet, .set and .sub of LogbookPage.svelte into app/styles.css (design board.css 34, 208, 228-231, 288) and use them there, so settings and notes do not copy them; compare a screenshot of the logbook before and after. The class names sub and set are scoped elsewhere (BoardCard, AgentsMenu): check those too
-- [~] shared/ui/Choice.svelte: label id, options {value,text}, value, onpick. Up to 4 options: .seg in role=group with aria-labelledby, buttons with aria-pressed and data-value; more: select.field. A press on the value shown sends nothing. Labels in edit-settings/model/settings.ts choiceLabel (None, One per lane, One worker, Sonnet, Haiku, Opus; anything else as it is), unit test first
-- [ ] SettingsPage.svelte, This browser: Theme as Choice (setMode as today), Cards as Choice, switches (.sw, role=switch, aria-checked) for the ring (toggleBand), empty lanes (toggleWiden) and Notify me (notify, toggle from features/notify). Move the bell's title texts from BellButton.svelte into features/notify/model as one function both use; under the switch it is the hint
-- [ ] Compact cards: boardView.compact in entities/board/model/view.svelte.ts, key jaira-board-cards, detailed unless 'compact' is stored, setter beside toggleBand. BoardCard.svelte reads boardView itself and leaves the goal line out, so BoardPage.svelte and Board.svelte are not touched. e2e: goal gone, still gone after reload, back with Detailed
-- [ ] SettingsPage.svelte, Board and agents: dispatch, chat model and notes language as Choice on the existing pick/picks/errors code, unchanged; days keep .field, Save, #set-days and #err-days. Keep all hint facts (file names, chatModelNote) and p.saved. Default board: the two fieldsets in a .sheet, warnings, Save default board
-- [ ] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
-- [ ] LaneEditor.svelte rows as the design: one .sheet, 48px rows with icon in the lane's colour, name, id, source, tier, drifted, description, then Edit, Publish, Refresh, up, down, switch; at 390px the controls go under the name. Lanes that are off follow under their own heading with Edit and a switch that is off. laneColour(id, lanes = board.lanes) takes the editor's lanes, so another board's colours stay. Take entities/lane/model/icon.ts and its index line byte for byte from origin/feat/zqgnkv, and the 'up' icon line from origin/feat/6nacpe, so the merges are clean
-- [ ] LaneEditor.svelte behaviour: switch off opens the question that Remove opens today (Switch off / Keep), switch on is addLane; the answer of a write is shown under the row it is about, else on top; after a write the focus returns to the control pressed (busy disables it) or, when the row changed lists, to its switch. New lane, file form, shared, adopt, warnings, refusals in the new look with .btn, .badge, .field
-- [ ] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
+- [x] shared/ui/Choice.svelte: label id, options {value,text}, value, onpick. Up to 4 options: .seg in role=group with aria-labelledby, buttons with aria-pressed and data-value; more: select.field. A press on the value shown sends nothing. Labels in edit-settings/model/settings.ts choiceLabel (None, One per lane, One worker, Sonnet, Haiku, Opus; anything else as it is), unit test first
+- [x] SettingsPage.svelte, This browser: Theme as Choice (setMode as today), Cards as Choice, switches (.sw, role=switch, aria-checked) for the ring (toggleBand), empty lanes (toggleWiden) and Notify me (notify, toggle from features/notify). Move the bell's title texts from BellButton.svelte into features/notify/model as one function both use; under the switch it is the hint
+- [x] Compact cards: boardView.compact in entities/board/model/view.svelte.ts, key jaira-board-cards, detailed unless 'compact' is stored, setter beside toggleBand. BoardCard.svelte reads boardView itself and leaves the goal line out, so BoardPage.svelte and Board.svelte are not touched. e2e: goal gone, still gone after reload, back with Detailed
+- [x] SettingsPage.svelte, Board and agents: dispatch, chat model and notes language as Choice on the existing pick/picks/errors code, unchanged; days keep .field, Save, #set-days and #err-days. Keep all hint facts (file names, chatModelNote) and p.saved. Default board: the two fieldsets in a .sheet, warnings, Save default board
+- [x] Server: LaneRow in core/web/config.go gets kind and agentic, filled in row() of internal/cli/web_config.go; Go test in web_config_test.go first; type in entities/lane/model/editor.ts
+- [x] LaneEditor.svelte rows as the design: one .sheet, 48px rows with icon in the lane's colour, name, id, source, tier, drifted, description, then Edit, Publish, Refresh, up, down, switch; at 390px the controls go under the name. Lanes that are off follow under their own heading with Edit and a switch that is off. laneColour(id, lanes = board.lanes) takes the editor's lanes, so another board's colours stay. Take entities/lane/model/icon.ts and its index line byte for byte from origin/feat/zqgnkv, and the 'up' icon line from origin/feat/6nacpe, so the merges are clean
+- [x] LaneEditor.svelte behaviour: switch off opens the question that Remove opens today (Switch off / Keep), switch on is addLane; the answer of a write is shown under the row it is about, else on top; after a write the focus returns to the control pressed (busy disables it) or, when the row changed lists, to its switch. New lane, file form, shared, adopt, warnings, refusals in the new look with .btn, .badge, .field
+- [~] NotesPage.svelte: all versions under each other, one section per version in a .sheet, h2 with a blue New badge for the first release.unread; 'Unreleased' reads Next release with the badge On this branch; keep 'since x, n unread', important, code, the three texts. Arrow keys scroll the next older or newer heading to the top; the pager goes. Marking as read stays as it is
 - [ ] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
 - [ ] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
 - [ ] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push

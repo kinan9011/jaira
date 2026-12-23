@@ -5,7 +5,7 @@
 import { after, before, beforeEach, test, type TestContext } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { cpSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:net';
 import { join, resolve } from 'node:path';
@@ -1707,11 +1707,17 @@ const boardOf = (db: { lanes: Ticked; options: Ticked }, flip = false) => ({
   options: db.options.filter((o) => o.on).map((o) => o.name),
 });
 
-// Saves the dispatch row, after which the page reads the settings again.
-const flipDispatch = async () => {
-  const dispatch = page.locator('#set-dispatch');
-  await dispatch.selectOption((await dispatch.inputValue()) === 'worker' ? 'lanes' : 'worker');
+// A Settings choice is a segmented control, or a dropdown past four values: the
+// value it shows, those it offers, and a pick.
+const shownValue = (c: Locator) => c.evaluate((el) => (el instanceof HTMLSelectElement ? el.value : el.querySelector('[aria-pressed="true"]')?.getAttribute('data-value') ?? 'nothing pressed'));
+const offered = (c: Locator) => c.evaluate((el) => Array.from(el.querySelectorAll('option, button'), (o) => (o.getAttribute('data-value') ?? (o as HTMLOptionElement).value)));
+const choose = async (c: Locator, value: string) => {
+  if (await c.evaluate((el) => el instanceof HTMLSelectElement)) await c.selectOption(value);
+  else await c.locator(`button[data-value="${value}"]`).click();
 };
+const flip = async (c: Locator) => choose(c, (await shownValue(c)) === 'worker' ? 'lanes' : 'worker');
+// Saves the dispatch row, after which the page reads the settings again.
+const flipDispatch = () => flip(page.locator('#set-dispatch'));
 
 test('a settings answer of a repo left behind is dropped, and the switch empties the page', async () => {
   const { toTwo, toOne } = await repoTwo();
@@ -1725,26 +1731,26 @@ test('a settings answer of a repo left behind is dropped, and the switch empties
   await days.fill('7');
   await box.click();
   const reads = await holdBack('GET', /\/settings$/);
-  await page.locator('#set-model').selectOption({ index: 1 });
+  await choose(model, (await offered(model))[1]);
   await toTwo();
   await days.waitFor({ state: 'detached' });
   assert.equal(await page.locator('.boxes input').count(), 0);
   await reads();
   await days.waitFor();
   await release();
-  assert.deepEqual([await model.inputValue(), await saved.innerText()], ['model-of-two', '']);
+  assert.deepEqual([await shownValue(model), await saved.innerText()], ['model-of-two', '']);
   assert.deepEqual([await days.inputValue(), await box.isChecked()], before);
 
   // 'Saved' and a refusal of one repo are gone in the other.
   await toOne();
   await days.waitFor();
-  await page.locator('#set-dispatch').selectOption('worker');
+  await choose(page.locator('#set-dispatch'), 'worker');
   await saved.getByText('Saved').waitFor();
   await days.fill('x');
   await days.press('Enter');
   await page.locator('#err-days').waitFor();
   await toTwo();
-  await until(async () => (await days.count()) === 1 && (await model.inputValue()) === 'model-of-two', 'repo two never shown');
+  await until(async () => (await days.count()) === 1 && (await shownValue(model)) === 'model-of-two', 'repo two never shown');
   assert.deepEqual([await saved.innerText(), await page.locator('#err-days').count(), await days.inputValue()], ['', 0, before[0]]);
 });
 
@@ -1758,13 +1764,13 @@ test('a save, landed or refused, keeps typed days and unsaved ticks', async () =
   const ticked = await box.isChecked();
   const kept = async () => assert.deepEqual([await days.inputValue(), await box.isChecked()], ['7', ticked]);
 
-  await dispatch.selectOption((await dispatch.inputValue()) === 'worker' ? 'lanes' : 'worker');
+  await flip(dispatch);
   await page.locator('p.saved').getByText('Saved').waitFor();
   await page.waitForTimeout(500); // the read after the save
   await kept();
 
   await page.route('**/settings', (r) => (r.request().method() === 'PATCH' ? r.fulfill({ status: 400, json: { error: 'refused' } }) : r.continue()));
-  await dispatch.selectOption((await dispatch.inputValue()) === 'worker' ? 'lanes' : 'worker');
+  await flip(dispatch);
   await page.getByRole('alert').getByText('refused').waitFor();
   await kept();
   await days.press('Enter'); // its own row refused
@@ -1889,7 +1895,7 @@ test('a value typed back while a save of a left repo is out hides nothing saved 
   await days.fill('5');
   await days.press('Enter');
   await toTwo();
-  await until(async () => (await page.locator('#set-model').inputValue()) === 'model-of-two', 'repo two never shown');
+  await until(async () => (await shownValue(page.locator('#set-model'))) === 'model-of-two', 'repo two never shown');
   await days.fill('6');
   await days.fill('28');
   await release();
@@ -1944,23 +1950,22 @@ test('Save default board waits for its own answer', async () => {
   await patchElsewhere(one, { default_board: boardOf(was.default_board) });
 });
 
-// A value of the select other than the ones named.
-const otherValue = async (select: Locator, ...not: string[]) =>
-  (await select.locator('option').evaluateAll((os) => os.map((o) => (o as HTMLOptionElement).value))).find((v) => !not.includes(v))!;
+// A value of the choice other than the ones named.
+const otherValue = async (select: Locator, ...not: string[]) => (await offered(select)).find((v) => !not.includes(v))!;
 
 for (const [row, id] of [['agents per ticket', '#set-dispatch'], ['chat model', '#set-model'], ['notes language', '#set-lang']]) {
   test(`a refused ${row} goes back to the saved value`, async () => {
     await repoTwo();
     await page.reload();
     const select = page.locator(id);
-    const alert = page.locator('.row', { has: select }).getByRole('alert');
-    const was = await select.inputValue();
+    const alert = page.locator('.set', { has: select }).getByRole('alert');
+    const was = await shownValue(select);
     await page.route('**/settings', (r) => (r.request().method() === 'PATCH' ? r.fulfill({ status: 409, json: { error: 'refused' } }) : r.continue()));
-    await select.selectOption(await otherValue(select, was));
+    await choose(select, await otherValue(select, was));
     await alert.getByText('refused').waitFor();
-    await until(async () => (await select.inputValue()) === was, 'the refused value stays selected');
+    await until(async () => (await shownValue(select)) === was, 'the refused value stays selected');
     await page.waitForTimeout(500); // the read after the save
-    assert.deepEqual([await select.inputValue(), await alert.innerText()], [was, 'refused']);
+    assert.deepEqual([await shownValue(select), await alert.innerText()], [was, 'refused']);
   });
 }
 
@@ -1968,23 +1973,23 @@ test('an older refusal does not take away a newer pick', async () => {
   const { one } = await repoTwo();
   await page.reload();
   const select = page.locator('#set-lang');
-  const was = await select.inputValue();
+  const was = await shownValue(select);
   const first = await otherValue(select, was);
   const second = await otherValue(select, was, first);
   // Each PATCH waits for its own answer: the first is refused while the second is out.
   const held: Route[] = [];
   await page.route('**/settings', (r) => (r.request().method() === 'PATCH' ? void held.push(r) : r.continue()));
-  await select.selectOption(first);
-  await select.selectOption(second);
+  await choose(select, first);
+  await choose(select, second);
   await until(() => held.length === 2, 'two saves never sent');
   await held[0].fulfill({ status: 409, json: { error: 'refused' } });
   await page.getByRole('alert').getByText('refused').waitFor();
   await page.waitForTimeout(500);
-  assert.equal(await select.inputValue(), second, 'the newer pick is taken away');
+  assert.equal(await shownValue(select), second, 'the newer pick is taken away');
   await held[1].continue();
   await page.locator('p.saved').getByText('Saved').waitFor();
   await page.waitForTimeout(500);
-  assert.deepEqual([await select.inputValue(), (await settingsOf(one)).language], [second, second]);
+  assert.deepEqual([await shownValue(select), (await settingsOf(one)).language], [second, second]);
   await page.unrouteAll();
   await patchElsewhere(one, { language: was });
 });
@@ -2000,13 +2005,13 @@ for (const [name, order, stands] of [
     const { one } = await repoTwo();
     await page.reload();
     const select = page.locator('#set-lang');
-    const was = await select.inputValue();
+    const was = await shownValue(select);
     const first = await otherValue(select, was);
     const second = await otherValue(select, was, first);
     const held: Route[] = [];
     await page.route('**/settings', (r) => (r.request().method() === 'PATCH' ? void held.push(r) : r.continue()));
-    await select.selectOption(first);
-    await select.selectOption(second);
+    await choose(select, first);
+    await choose(select, second);
     await until(() => held.length === 2, 'two saves never sent');
     for (const [i, error] of order) {
       const answered = page.waitForResponse((r) => r.request().method() === 'PATCH');
@@ -2052,7 +2057,7 @@ test('a refusal is told after the same row was answered in another repository', 
   await days.fill('5');
   await days.press('Enter');
   await toTwo();
-  await until(async () => (await page.locator('#set-model').inputValue()) === 'model-of-two', 'repo two never shown');
+  await until(async () => (await shownValue(page.locator('#set-model'))) === 'model-of-two', 'repo two never shown');
   await days.fill('abc');
   await days.press('Enter');
   await error.waitFor();
@@ -2068,13 +2073,13 @@ test('a save answered while another repository is shown keeps an older refusal o
   const { one, toOne, toTwo } = await repoTwo();
   await page.reload();
   const select = page.locator('#set-lang');
-  const was = await select.inputValue();
+  const was = await shownValue(select);
   const first = await otherValue(select, was);
   const second = await otherValue(select, was, first);
   const held: Route[] = [];
   await page.route((u) => u.pathname.endsWith(`/repos/${one}/settings`), (r) => (r.request().method() === 'PATCH' ? void held.push(r) : r.fallback()));
-  await select.selectOption(first);
-  await select.selectOption(second);
+  await choose(select, first);
+  await choose(select, second);
   await until(() => held.length === 2, 'two saves never sent');
   const answer = async (send: Promise<void>) => {
     const answered = page.waitForResponse((r) => r.request().method() === 'PATCH');
@@ -2082,14 +2087,14 @@ test('a save answered while another repository is shown keeps an older refusal o
     await answered;
     await page.waitForTimeout(500);
   };
-  const modelShown = () => page.locator('#set-model').inputValue();
+  const modelShown = () => shownValue(page.locator('#set-model'));
   await toTwo();
   await until(async () => (await modelShown()) === 'model-of-two', 'repo two never shown');
   await answer(held[1].continue());
   await toOne();
   await until(async () => (await select.count()) === 1 && (await modelShown()) !== 'model-of-two', 'repo one never shown');
   await answer(held[0].fulfill({ status: 409, json: { error: 'refused' } }));
-  assert.deepEqual([await page.getByRole('alert').allInnerTexts(), await select.inputValue()], [[], second]);
+  assert.deepEqual([await page.getByRole('alert').allInnerTexts(), await shownValue(select)], [[], second]);
   await page.unrouteAll();
   await patchElsewhere(one, { language: was });
 });
@@ -2098,17 +2103,17 @@ test('a pick whose answer is lost shows what was saved', async () => {
   const { one } = await repoTwo();
   await page.reload();
   const select = page.locator('#set-lang');
-  const was = await select.inputValue();
+  const was = await shownValue(select);
   const picked = await otherValue(select, was);
   await page.route('**/settings', async (r) => {
     if (r.request().method() !== 'PATCH') return r.continue();
     await r.fetch();
     await r.abort();
   });
-  await select.selectOption(picked);
+  await choose(select, picked);
   await page.getByRole('alert').waitFor();
   await page.waitForTimeout(500); // the read after the save
-  assert.deepEqual([await select.inputValue(), (await settingsOf(one)).language], [picked, picked]);
+  assert.deepEqual([await shownValue(select), (await settingsOf(one)).language], [picked, picked]);
   await page.unrouteAll();
   await patchElsewhere(one, { language: was });
 });
@@ -2127,7 +2132,7 @@ const moveElsewhere = (key: string, id: string, delta: number) =>
 // Switches to repo two and waits for its own editor.
 async function lanesOfTwo(toTwo: () => Promise<unknown>) {
   await toTwo();
-  await until(async () => (await page.locator('#set-model').inputValue()) === 'model-of-two' && (await laneRow(0).count()) === 1, 'repo two never shown');
+  await until(async () => (await shownValue(page.locator('#set-model'))) === 'model-of-two' && (await laneRow(0).count()) === 1, 'repo two never shown');
 }
 
 for (const [what, method, path, refuse] of [
@@ -2156,13 +2161,13 @@ for (const [what, method, path, refuse] of [
       await editor().getByRole('button', { name: 'Reload from disk' }).waitFor();
     }
     const release = await holdBack(method, held, refuse);
-    if (move) await page.getByRole('button', { name: `Move ${id} right` }).click();
+    if (move) await page.getByRole('button', { name: `Move ${id} down` }).click();
     else if (what.startsWith('Edit')) await laneRow(0).getByRole('button', { name: 'Edit' }).click();
     else if (what.startsWith('Save')) await editor().getByRole('button', { name: 'Save', exact: true }).click();
     else await editor().getByRole('button', { name: 'Reload from disk' }).click();
 
     await lanesOfTwo(toTwo);
-    assert.ok(await laneRow(0).getByRole('button', { name: /^Move .* right$/ }).isEnabled(), 'Move right waits for repo one');
+    assert.ok(await laneRow(0).getByRole('button', { name: /^Move .* down$/ }).isEnabled(), 'Move down waits for repo one');
     assert.ok(await laneRow(0).getByRole('button', { name: 'Edit' }).isEnabled(), 'Edit waits for repo one');
     if (what === 'Edit answer') {
       await laneRow(1).getByRole('button', { name: 'Edit' }).click();
@@ -2202,7 +2207,7 @@ test('a repo switch closes the lane file and its questions', async (t) => {
     await laneRow(0).waitFor();
   };
 
-  await laneRow(0).getByRole('button', { name: 'Remove' }).click();
+  await laneRow(0).getByRole('switch').click();
   await editor().getByRole('button', { name: 'New lane…' }).click();
   await textarea().fill('typed for repo one');
   assert.equal(await editor().getByRole('button', { name: 'Keep' }).count(), 1, id);
@@ -2220,7 +2225,7 @@ test('a move still out when the repo is left is shown on coming back', async () 
   const [id, next] = await lanesOf(one);
   await laneRow(0).waitFor();
   const release = await holdBack('POST', new RegExp(`/repos/${one}/lane-editor/lanes/[^/]+/move$`));
-  await page.getByRole('button', { name: `Move ${id} right` }).click();
+  await page.getByRole('button', { name: `Move ${id} down` }).click();
   await lanesOfTwo(toTwo);
   await toOne();
   await laneRow(0).locator('code', { hasText: id }).waitFor();
@@ -2320,13 +2325,13 @@ for (const what of ['move', 'save']) {
       await textarea().fill(`${content}\naway\n`);
     }
     const release = await holdBack(what === 'move' ? 'POST' : 'PUT', new RegExp(`/repos/${one}/lane-editor/lanes/[^/]+/(move|file)$`), true);
-    if (what === 'move') await page.getByRole('button', { name: `Move ${id} right` }).click();
+    if (what === 'move') await page.getByRole('button', { name: `Move ${id} down` }).click();
     else await inEditor('Save');
     await lanesOfTwo(toTwo);
     await toOne();
     await laneRow(0).locator('code', { hasText: id }).waitFor();
     await release();
-    await alertSays(what === 'move' ? `Move ${id} right failed: refused` : `Save ${id} failed: refused`);
+    await alertSays(what === 'move' ? `Move ${id} down failed: refused` : `Save ${id} failed: refused`);
     if (what === 'save') {
       await openAgain().click();
       assert.equal(await textarea().inputValue(), `${content}\naway\n`);
@@ -3970,6 +3975,128 @@ test('at phone width no combination of marks takes an epic ticket row out of its
     return bad.length || r.right > innerWidth ? [`${li.textContent!.replace(/\s+/g, ' ')}: ${bad.map((c) => c.className)}`] : [];
   }));
   assert.deepEqual(out, []);
+});
+
+// The Settings page of the repository the server was started in.
+async function settings(on: Page = page) {
+  await on.evaluate(async () => {
+    const repos = (await (await fetch('/api/repos')).json()) as { key: string; start?: boolean }[];
+    location.hash = `#/${repos.find((r) => r.start)!.key}/settings`;
+  });
+  await on.locator('#set-days').waitFor();
+}
+
+test('up to four values are a segmented control, a hand-written one makes five a dropdown, and both show and keep what the file holds', async () => {
+  const { two } = await repoTwo();
+  const model = page.locator('#set-model');
+  await settings();
+  assert.deepEqual([await model.getAttribute('role'), (await offered(model)).length], ['group', 4]);
+  assert.equal(await page.locator('#set-theme [aria-pressed="true"]').innerText(), 'System');
+  await page.evaluate((k) => (location.hash = `#/${k}/settings`), two);
+  await until(async () => (await shownValue(model)) === 'model-of-two', 'repo two never shown');
+  assert.equal(await model.evaluate((el) => el.tagName), 'SELECT');
+  await page.route('**/settings', (r) => (r.request().method() === 'PATCH' ? r.fulfill({ status: 409, json: { error: 'refused' } }) : r.continue()));
+  await choose(model, 'haiku');
+  await page.locator('.set', { has: model }).getByRole('alert').getByText('refused').waitFor();
+  await until(async () => (await shownValue(model)) === 'model-of-two', 'the refused value stays selected');
+  await page.unrouteAll();
+});
+
+test('the ring and empty-lane switches are c and z, and compact cards leave the goal out until Detailed', async (t) => {
+  const id = ticket('a card with a goal');
+  await home();
+  await inLane(id, 'todo');
+  const goal = card(id).locator('.goal');
+  await goal.waitFor();
+  t.after(() => page.evaluate(() => ['jaira-board-cards', 'jaira-board-band', 'jaira-board-widen'].forEach((k) => localStorage.removeItem(k))));
+  await settings();
+  for (const [sw, key, on] of [['#set-ring', 'jaira-board-band', 'true'], ['#set-widen', 'jaira-board-widen', 'false']]) {
+    assert.equal(await page.locator(sw).getAttribute('aria-checked'), on, sw);
+    await page.locator(sw).click();
+    assert.equal(await page.locator(sw).getAttribute('aria-checked'), on === 'true' ? 'false' : 'true', sw);
+    assert.equal(await page.evaluate((k) => localStorage.getItem(k), key), on === 'true' ? '0' : '1', key);
+  }
+  await choose(page.locator('#set-cards'), 'compact');
+  await home();
+  await card(id).waitFor();
+  assert.equal(await goal.count(), 0);
+  assert.equal(await page.locator('section.lane.thin').count(), 0, 'empty lanes stay wide');
+  await settings();
+  await choose(page.locator('#set-cards'), 'detailed');
+  await home();
+  await goal.waitFor();
+});
+
+test('the Notify me switch is the bell: off with its reason where the browser will not, off after a dismissed question', async () => {
+  for (const [permission, answer, checked, disabled, says] of [
+    ['unsupported', '', 'false', true, 'This browser has no notifications'],
+    ['denied', '', 'false', true, 'blocked for this site'],
+    ['default', 'default', 'false', false, 'Click to turn on'],
+    ['default', 'granted', 'true', false, 'Notifications on'],
+  ] as const) {
+    const context = await browser.newContext();
+    await context.addInitScript(([permission, answer]) => {
+      const fake = permission === 'unsupported' ? undefined : { permission, requestPermission: async () => answer };
+      Object.defineProperty(window, 'Notification', { value: fake, configurable: true });
+    }, [permission, answer] as const);
+    const own = await context.newPage();
+    own.setDefaultTimeout(8000);
+    await own.goto(url);
+    await settings(own);
+    const sw = own.getByRole('switch', { name: 'Notify me' });
+    if (!disabled) await sw.click();
+    await own.waitForTimeout(200);
+    assert.deepEqual([await sw.getAttribute('aria-checked'), await sw.isDisabled()], [checked, disabled], `${permission}/${answer}`);
+    await own.locator('#set-notify-hint').filter({ hasText: says }).waitFor();
+    assert.equal(await own.getByRole('button', { name: 'Notifications', exact: true }).getAttribute('aria-pressed'), checked);
+    await context.close();
+  }
+});
+
+test('switching a lane off asks once, switching on is one click, and a lane with tickets stays on with the reason at its row', async (t) => {
+  const lane = '---\nid: mate-check\nname: Mate check\ndescription: d\nagentic: false\n---\n\n# Prompt\n\np\n';
+  mkdirSync(join(env.JAIRA_HOME!, 'lanes'), { recursive: true });
+  const file = join(env.JAIRA_HOME!, 'lanes', 'mate-check.md');
+  writeFileSync(file, lane);
+  t.after(() => {
+    rmSync(join(repo, '.jaira', 'lanes', 'mate-check.md'), { force: true });
+    rmSync(file, { force: true });
+  });
+  await home();
+  await settings();
+  const row = editor().locator('li[data-lane="mate-check"]');
+  const sw = row.getByRole('switch');
+  const state = async (checked: string) => {
+    await until(async () => (await sw.getAttribute('aria-checked')) === checked && (await sw.isEnabled()), `never ${checked}`);
+  };
+  const boardHas = () => existsSync(join(repo, '.jaira', 'lanes', 'mate-check.md'));
+  await state('false');
+  await sw.click();
+  await state('true');
+  assert.ok(boardHas());
+  assert.ok(await sw.evaluate((el) => el === document.activeElement), 'the focus did not follow the switch');
+
+  await sw.click();
+  await row.getByRole('button', { name: 'Keep' }).click();
+  await state('true');
+  assert.equal(await row.getByRole('button', { name: 'Keep' }).count(), 0);
+  assert.ok(boardHas(), 'Keep removed the lane');
+
+  // Another session moves a ticket in while the question is open.
+  await sw.click();
+  const id = ticket('moved in', 'mate-check');
+  await row.getByRole('button', { name: 'Switch off', exact: true }).click();
+  await row.getByRole('alert').waitFor();
+  assert.match(await row.getByRole('alert').innerText(), /ticket/);
+  await state('true');
+  assert.ok(boardHas());
+
+  jaira('move', id, '--to', 'todo');
+  await sw.click();
+  await row.getByRole('button', { name: 'Switch off', exact: true }).click();
+  await state('false');
+  assert.ok(!boardHas());
+  assert.equal(await editor().getByRole('button', { name: 'Keep' }).count(), 0);
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

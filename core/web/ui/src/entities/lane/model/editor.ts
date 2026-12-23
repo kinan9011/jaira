@@ -1,3 +1,5 @@
+import type { Lane } from './types';
+
 // What /api/repos/<repo>/lane-editor answers: the board's lanes in order, the
 // lanes it could add, the lanes teammates published, and what the loader warned
 // about. A write answers the same, with a message and the lane it concerned.
@@ -8,6 +10,8 @@ export interface LaneRow {
   source: 'project' | 'catalogue' | 'built-in';
   tier: string;
   drifted: boolean;
+  kind: Lane['kind'];
+  agentic: boolean;
 }
 
 export interface SharedRow {

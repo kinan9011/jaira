@@ -366,6 +366,35 @@ func TestWebLaneActionsAgreeWithTheCLI(t *testing.T) {
 	b.want(404, "DELETE", "/lane-editor/lanes/"+add, nil)
 }
 
+func TestWebLaneEditorRowsSayKindAndAgentic(t *testing.T) {
+	b := newCfgBoard(t)
+	rows := func() map[string]string {
+		ans := b.want(200, "GET", "/lane-editor", nil)
+		out := map[string]string{}
+		for _, list := range []string{"lanes", "available"} {
+			for _, r := range ans[list].([]any) {
+				row := r.(map[string]any)
+				out[row["id"].(string)] = fmt.Sprint(row["kind"], " ", row["agentic"])
+			}
+		}
+		return out
+	}
+	want := map[string]string{"todo": "work false", "in-progress": "work true", "human": "human false", "done": "terminal false", "blocked": "parking false"}
+	check := func() {
+		t.Helper()
+		got := rows()
+		for id, w := range want {
+			if got[id] != w {
+				t.Errorf("%s = %q, want %q", id, got[id], w)
+			}
+		}
+	}
+	check()
+	// A lane taken off the board says the same from the list it can be added from.
+	b.want(200, "DELETE", "/lane-editor/lanes/human", nil)
+	check()
+}
+
 func TestWebLaneRemoveRefusesALaneHoldingTickets(t *testing.T) {
 	b := newCfgBoard(t)
 	wb := hubOver(t, b.dir)
