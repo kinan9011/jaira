@@ -28,7 +28,7 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T02:03:03Z
+updated-at: 2026-12-23T02:03:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-507652
 claimed-at: 2026-12-23T01:57:50Z
@@ -144,3 +144,4 @@ Let stand: image-to-link in markdown.ts (note 00:46), the vendored font and hand
 - **2026-12-23 01:48 · Kinan** — testing: note: edge: sidebar tile initial takes half a surrogate pair (repo or board name starting with an emoji shows a broken glyph); Sidebar.svelte initial(); fix: [...name.trim()][0]. Rides along with this round (hunter note 01:41).
 - **2026-12-23 01:57 · Kinan** — Testing send-back fixed. Dead end avoided: patching marked's image renderer means copying its escaping; instead marked renders <img> and shared/lib/markdown.ts swaps it in DOMPurify's inert DOM (RETURN_DOM, nothing loads). data:image/ stays <img>; other data: and javascript: addresses become the alt text only (never a link: isValidAttribute). Sibling check for the split surrogate: only Sidebar initial(); card.ts cut() already counts whole characters. Checked: unusual input (entities, escapes, emphasis, data:, javascript:, image in link, emoji name) by e2e; permissions (e2e still sees only 127.0.0.1); no writes, so no concurrency or new error path. Not run: Firefox (testing does). Umbrella not merged here.
 - **2026-12-23 01:58 · Kinan** — critique round 3, read only testing's send-back and commit 9f14cf66 that answers it: image renderer class and sidebar tile are both addressed, no new finding. Swapping the <img> after sanitising is the right place: marked keeps doing its own escaping and unimage() is gone. Checked in DOMPurify 3.4.16: RETURN_DOM returns the body of its DOMParser document and does not import it into the page, so no picture loads before the swap; isValidAttribute applies the same address rule as a normal link; renderMarkdown is the only caller of DOMPurify, so dropping the hook leaves nobody without target/rel. Read only: no test, build or e2e was run in this lane. Let stand: a picture with neither alt text nor a usable address shows nothing.
+- **2026-12-23 02:03 · Kinan** — optimize round 2: one cleanup in shared/lib/markdown.ts, dist rebuilt. npm test 319/319, full Chromium e2e and go test ./... exit 0. Not run: Firefox. Umbrella not merged here; testing does both.
