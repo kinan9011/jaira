@@ -25,18 +25,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:12Z
-updated-at: 2026-12-23T03:40:19Z
+updated-at: 2026-12-23T03:40:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-2744477
 claimed-at: 2026-12-23T03:40:19Z
 outcome-what: "Web roadmap drawn left to right. 208x110 milestone boxes with colour dot, name, n/m, goal and meter; side sheet in the new look; unplaced milestones as boxes; dialogs use the shared button and field styles. Branches, joins and every [+] kept; extra arrows run on free tracks beside and between the boxes, off every [+]."
 outcome-why: "The roadmap showed only a name and a count and ran top to bottom; order, goal and progress of a milestone were not visible without opening it."
 outcome-resolves: "Boxes and sheet show goal and progress; arrow keys follow the picture (geometry.test.ts); no extra arrow touches a box or a [+] (all-pairs test); meter rule (ratio.test.ts); e2e 156/156 Chromium and Firefox, npm test 321/321, go test ./... ok; dist, spec and release note updated. Checked: concurrency (live reload e2e), error paths (write paths unchanged), unusual input (long, markup, twin names, unknown colour, 0 and 399 of 400, targets in the first column and on the first and last line), permissions (no server change, text is escaped). Left for a person: branch and join, and phone width."
-review-summary: |-
-  1. core/web/ui/src/widgets/roadmap-graph/model/geometry.ts:156 arrowPath routes extra arrows into the [+] buttons: a join from a leaf runs on the left edge of its "Next" (both at box right + 16), and a join that skips a milestone runs through the sibling [+] of the selected box (line at BH+22, button at BH+8..36). Use one free track beside every box instead: go up or down at from.x+BW+11, run between lines at from.y+BH+40 (going up: from.y-4), turn up or down at to.x-37, end as now. The next-column case is then the same elbow without the middle part, so drop the curve. Checked: 0 of 240 pairs touch a box or a [+].
-  2. core/web/ui/src/widgets/roadmap-graph/model/geometry.test.ts "no arrow between any two milestones goes behind a box": it checks boxes only. Check every [+] from targets() too, with each box selected in turn, edges included.
-  3. core/web/ui/src/entities/milestone/ui/MilestoneBox.svelte:39 repeats BW x BH as 208px/110px, and RoadmapPage.svelte:421 reaches into it with :global(.box) to undo the width. Give .box width: 100% (keep height: 110px), put width: 208px on .unplaced li in RoadmapPage and 100% there at phone width; the graph already passes its own size. The :global goes.
-  4. core/web/ui/src/entities/milestone/index.ts:7 exports ratio, which only MilestoneMeter uses, by relative path. Drop the export.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
