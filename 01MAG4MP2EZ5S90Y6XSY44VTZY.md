@@ -1,7 +1,7 @@
 ---
 id: 01MAG4MP2EZ5S90Y6XSY44VTZY
 title: "Web board redesign: new colours, font, controls and sidebar"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -28,10 +28,13 @@ blocked-by:
 related: []
 commits: []
 created-at: 2026-12-23T00:25:56Z
-updated-at: 2026-12-23T01:12:26Z
+updated-at: 2026-12-23T01:12:35.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3314183
 claimed-at: 2026-12-23T00:43:18Z
+outcome-what: "New design tokens, embedded Figtree and shared controls in app/styles.css; sidebar rebuilt (logo, Ctrl K search, views with needs-me count, repos with nested boards, version, rail, drawer below 760px); markdown images are links; licence notices for Astryx and Figtree"
+outcome-why: Base of the web board redesign the other eight tickets build on; the page must contact no outside server
+outcome-resolves: "Every page takes the design's colours, type and controls, and the sidebar matches the design while keeping Install app, boards in the rail and the broken-repo dot. Checked: concurrency (no new writes; count is derived from the shown board, null on repo switch), error paths (broken repo and loading give no count), unusual input (empty, nested-in-link, reference and javascript: images; very long repo name), permissions (remote content in markdown is never loaded)"
 ---
 
 # Web board redesign: new colours, font, controls and sidebar
