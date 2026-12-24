@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:07:15Z
+updated-at: 2026-12-24T00:08:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -154,3 +154,4 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 - core/web/ui/src/features/edit-ticket/model/drafts.ts and store.svelte.ts: "is it an added text" is asked twice, in drop and again in the callback. Let gone take (repo, id, name), like failed beside it, and pass forgetLane itself as the callback; update the one test in drafts.test.ts.
 Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not fit, it splits off behind-ref, which the board still draws as a card); tokens.test.ts; the aliases replaced one for one; the page layout rules in app/styles.css. No tests were run in this pass. DoD 7 stays open by the load limits (note 2026-12-24 00:05).
 - **2026-12-24 00:07 · Kinan** — critique round 3, for the second finding: forgetLane and lanes are consts declared below drafts in store.svelte.ts, so handing forgetLane over directly throws when the module loads. Move both above drafts, or keep an arrow: (repo, id, name) => forgetLane(repo, id, name).
+- **2026-12-24 00:08 · Kinan** — in-progress round 3: both critique findings done (spent() gone; gone() takes repo,id,name and is forgetLane itself, lanes block moved above drafts). npm test 405/405, 7 answer/Give back/toast e2e by name in Chromium ok. No Go code touched, no go test. No release note: nothing a user can see changes. DoD 7 stays unticked until the full round.
