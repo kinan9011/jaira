@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:41:08Z
+updated-at: 2026-12-24T00:44:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -63,8 +63,8 @@ hunt-verdict: "fail: bughunt done at 2928668a, 1 change blocker: text typed in a
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
-- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
-  proof: full e2e 194/194 (Chromium), npm test 375/375; no existing assertion dropped
+- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+  proof: e2e 'text in a focused ticket box is saved to its own repo when the address moves to another' (Chromium); 15 settings/lanes/notes/link e2e by name Chromium; npm test 405/405; no existing assertion dropped
 - [x] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
   proof: e2e 'at phone width the arrow keys scroll the selected roadmap box fully into view'; RoadmapGraph.svelte focusTarget
 - [x] A long epic short name can be read in full on the epic's sheet (EpicList.svelte), also without a mouse
