@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:10:24Z
+updated-at: 2026-12-24T02:19:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -251,3 +251,4 @@ The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of it
 Let stand: min-width: 0 beside overflow: hidden in LaneBadge.svelte is not needed by CSS, but it is how a dozen other cut texts here are written. NotesPage.svelte is the only page that sets the shared scroller to the top, so no second copy exists. toggle() asks notifyState().on, the rule bell and switch use.
 Older than this change, left alone in notify.svelte.ts: the "unsupported or denied" return in toggle() is covered by the "not granted" return two lines on, and watch() spells out the wanted-and-granted rule itself.
 Checked: npm test 405/405; a fresh UI build equals core/web/ui/dist. No browser or Go test run here (critique ran the epic ones by name on this head); the whole round is the testing lane's. Testing was not started. The test and hunt verdicts on the ticket are still the old ones from 2dca48ec.
+- **2026-12-24 02:19 · Kinan** — bughunt: change: core/web/ui/src/entities/ticket/ui/TicketCard.svelte:95,99,100 with core/web/ui/src/entities/lane/ui/LaneBadge.svelte:17-19 - class: flex-shrink 1000 against 1 still gives the lane name its share of every shortage, a fraction of a pixel, and text-overflow: ellipsis then cuts whole letters; it hits an ordinary lane name whenever the row has to shrink at all while title and assignee still have room to give. example: epic ticket row, title 'Short', lane in-progress, mark 'file behind ref', assignee 'Somebody With A Long Name', window 1280px: the pill lacks 0.05px and reads 'in-progre…'; at 1440px the same with 'only on ref' + 'file behind ref'. Same class at its end: once title and assignee are at their minimum the lane name takes the rest, at 1280px 'via follows/parent' + archive + rejected + 'file behind ref' leaves 'p…' of pre-process (at 2dca48ec such a row ran out of its frame instead). The e2e test of this row cannot see the sub-pixel case: scrollWidth and clientWidth are whole numbers and come out equal. Not a blocker: a label is cut, the row's tooltip and screen reader text have the lane whole. ran: own Playwright script against jaira web with mocked /epics, 840 rows; at 1440px chromium 356 and firefox 136 rows have a lane name short by under 1px, with the dist of 2dca48ec 0 in both; ellipsis seen on screenshots of both browsers
