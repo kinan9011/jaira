@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,13 +24,13 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:27:34Z
+updated-at: 2026-12-24T06:27:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
 outcome-what: "Leaving a lane that requires a question now empties the question field, once in core/move.Move, and keeps its text as one 'Question was:' note. The web board and the terminal board tell Move which question their screen showed ('none' included): only that one is emptied; jaira move and an older page keep the read at move time. An open question in any lane but the terminal one says Asks you (card, ring, flow map, count, h), signoff and parked tickets included; a parked ticket offers its parking lane preselected. Spec, docs, skills, release note and dist updated."
 outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer. Emptying it must not take along a question nobody has read."
-outcome-resolves: "All DoD items ticked: a move out of a question lane empties the field and keeps the text; a question set in a work lane, given with --question, or not shown on the screen stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points and the hunter's blocker closed; the custom-lane contract edge is a documented limit, no code. Categories: concurrency (question set between screen and write at every caller, two movers), error paths (refused move), unusual input (none shown, blank, multi-line), permissions (no new right). This round: npm test 407/407, go vet, go test -race core/move core/web internal/cli internal/tui core/release ok, affected e2e Chromium 113/113, Firefox 112 pass 1 skip; whole suites left to testing."
+outcome-resolves: "All DoD items ticked: a move out of a question lane empties the field and keeps the text; a question set in a work lane, given with --question, or not shown on the screen stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points and the hunter's blocker closed; the custom-lane contract edge is a documented limit, no code. Categories: concurrency (question set between screen and write at every caller, two movers), error paths (refused move), unusual input (none shown, blank, multi-line), permissions (no new right). This round: npm test 407/407, go vet, go test -race core/move core/web internal/cli internal/tui core/release ok, affected e2e Chromium 113/113, Firefox 112 pass 1 skip; whole suites left to testing. Review fix-now closed: the 6NACPE release note no longer says a blocked ticket offers no answer box; go test ./core/release ok."
 review-summary: "A ticket that leaves a lane which asks a person a question (human on the shipped board) now has its question field emptied in the same write that moves it, and the text is kept as one line 'Question was: ...' in the move's note. It happens in one place, core/move/move.go closeQuestion, so jaira move, the web board and the terminal board all get it, forced moves and parking included. A question set in any other lane is not touched, and neither is one given with the move or one bound for another asking lane. The web page and the terminal board now also send the question they had read when the person acted; if another session has asked something new since, that new question stays open and unnoted. Because a filled field now means an open question, the web board uses one rule for card badge, ring, flow map, the count and the h key: a person's lane or a non-blank question waits for a person, except in the last lane. Signoff with an open question says Asks you, and a parked ticket offers the answer box with its parked lane preselected. Checked at dae06f86: go test -race over core and internal, npm test 407, 60 matching e2e tests each in Chromium and Firefox, a fresh UI build equal to the committed one, and jaira move by hand on a throwaway board."
 round: 5
 back-from: review
