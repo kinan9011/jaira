@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:05:14Z
+updated-at: 2026-12-24T00:05:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -84,7 +84,8 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
 - [x] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
   proof: features/edit-ticket/model/panel.test.ts 'the lane an agent line is judged by'; e2e 'the panel names an agent at work by the card'
-- [ ] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
+- [x] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
+  proof: drafts.test.ts 'every way an added text leaves the store is told'; e2e 'the lane picked for an answer or a Give back stays with the text'
 
 ## Options
 
