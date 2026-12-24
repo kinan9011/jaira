@@ -115,6 +115,7 @@ const dialog = () => page.getByRole('dialog', { name: /^Move to/ });
 const picker = () => page.getByRole('dialog', { name: 'Move to lane' });
 const picked = () => page.locator('li.picked:not([inert])');
 const button = (name: string) => dialog().getByRole('button', { name, exact: true });
+const override = () => dialog().getByRole('button', { name: /^Yes, override (the rule|these rules)$/ });
 
 // The page answers before the disk is read, so the disk is asked until it agrees.
 async function until(check: () => boolean | Promise<boolean>, what: string) {
@@ -197,26 +198,26 @@ test('a refused drop snaps back with the reasons; force asks again and moves', a
   assert.equal(show(id).status, 'in-progress');
   assert.equal(await dialog().locator('img').count(), 0);
   assert.equal(await page.evaluate(() => (window as { pwned?: number }).pwned), undefined);
-  assert.ok(await button('Retry').isDisabled());
-  await button('Force (f)').focus();
+  assert.ok(await button('Move it').isDisabled());
+  await button('Move anyway').focus();
   await page.keyboard.press('f');
   await dialog().getByText(/This overrides \d+ refusal/).waitFor();
   assert.equal(show(id).status, 'in-progress', 'nothing moves before the second confirm');
-  await button('Yes, force').click();
+  await override().click();
   await onDisk(id, 'signoff');
   await inLane(id, 'signoff');
   await dialog().waitFor({ state: 'detached' });
 });
 
-for (const [to, label, field] of [['human', 'Question', 'question'], ['blocked', 'Reason', 'blocked_reason']]) {
+for (const [to, label, field] of [['human', 'Question for the person', 'question'], ['blocked', 'What it waits on', 'blocked_reason']]) {
   test(`a drop into ${to} asks for the ${label.toLowerCase()}, and a blank one is none`, async () => {
     const id = ticket(`into ${to}`);
     await drag(id, to);
     const input = dialog().getByLabel(label);
     await input.fill('  \n ');
-    assert.ok(await button('Retry').isDisabled());
+    assert.ok(await button('Move it').isDisabled());
     await input.fill('which one?');
-    await button('Retry').click();
+    await button('Move it').click();
     await onDisk(id, to);
     assert.equal(show(id)[field], 'which one?');
     await dialog().waitFor({ state: 'detached' });
@@ -227,7 +228,7 @@ test('out of signoff asks what is still open and stores it as a note', async () 
   const id = ticket('send back', 'signoff');
   await drag(id, 'in-progress');
   await dialog().getByLabel('What is still open').fill('the edge case');
-  await button('Retry').click();
+  await button('Move it').click();
   await onDisk(id, 'in-progress');
   assert.match(readFileSync(file(id), 'utf8'), /the edge case/);
 });
@@ -241,13 +242,13 @@ test('a retried note the server rejects keeps its field and text', async () => {
     await note.fill(bad);
     await beside();
     assert.equal(await note.inputValue(), bad, 'a click beside the move dialog lost the text');
-    await button('Retry').click();
+    await button('Move it').click();
     await dialog().getByText('rephrase it').waitFor();
     assert.equal(await note.inputValue(), bad);
     assert.equal(show(id).status, 'signoff');
   }
   await note.fill('still open:\nthe empty case');
-  await button('Retry').click();
+  await button('Move it').click();
   await onDisk(id, 'in-progress');
   assert.match(readFileSync(file(id), 'utf8'), /the empty case/);
   await dialog().waitFor({ state: 'detached' });
@@ -262,14 +263,14 @@ test('a forced text the server rejects keeps its field, text, Retry and Force', 
     t.value = 'a\u0007b';
     t.dispatchEvent(new Event('input', { bubbles: true }));
   });
-  await button('Force (f)').click();
-  await button('Yes, force').click();
+  await button('Move anyway').click();
+  await override().click();
   await dialog().getByText('U+0007').waitFor();
   assert.equal(await what.inputValue(), 'a\u0007b');
-  assert.equal(await button('Retry').count(), 1);
+  assert.equal(await button('Move it').count(), 1);
   await what.fill('ab');
-  await button('Force (f)').click();
-  await button('Yes, force').click();
+  await button('Move anyway').click();
+  await override().click();
   await onDisk(id, 'signoff');
   assert.equal(show(id).outcome.what, 'ab');
 });
@@ -281,19 +282,19 @@ for (const press of ['Retry', 'Force']) {
     const id = ticket(`corrected ${press}`);
     await drag(id, 'done');
     for (const label of ['What was done', 'Why', 'How it resolves the ticket']) await dialog().getByLabel(label).fill('first');
-    await button('Retry').click();
+    await button('Move it').click();
     // Refused again by the gates, and the text is on the ticket now.
     await until(() => show(id).outcome?.what === 'first', 'the first retry never stored the outcome');
     const what = dialog().getByLabel('What was done');
     await what.fill('corrected');
     if (press === 'Force') {
-      await button('Force (f)').click();
-      await button('Yes, force').click();
-    } else await button('Retry').click();
+      await button('Move anyway').click();
+      await override().click();
+    } else await button('Move it').click();
     await dialog().getByText('already holds').waitFor();
     assert.equal(await what.inputValue(), 'corrected');
-    assert.equal(await button('Retry').count(), 1);
-    assert.equal(await button('Force (f)').count(), 1);
+    assert.equal(await button('Move it').count(), 1);
+    assert.equal(await button('Move anyway').count(), 1);
     assert.equal(show(id).status, 'todo');
   });
 }
@@ -316,11 +317,11 @@ test('a retry whose request fails as a whole keeps the field, its text, Retry an
   for (const [says, answered] of answers) {
     await page.unrouteAll();
     await page.route('**/tickets/move', answered);
-    await button('Retry').click();
+    await button('Move it').click();
     await dialog().getByText(new RegExp(says)).waitFor();
     assert.equal(await what.inputValue(), 'typed', says);
-    assert.equal(await button('Retry').count(), 1, says);
-    assert.equal(await button('Force (f)').count(), 1, says);
+    assert.equal(await button('Move it').count(), 1, says);
+    assert.equal(await button('Move anyway').count(), 1, says);
   }
 });
 
@@ -343,11 +344,11 @@ test('a retry on a file older than its ref keeps the note until the pull', async
   await note.fill('a long note');
   const current = readFileSync(file(id), 'utf8');
   writeFileSync(file(id), current.replace(/^updated-at: .*$/m, 'updated-at: 2000-01-01T00:00:00Z'));
-  await button('Retry').click();
+  await button('Move it').click();
   await dialog().getByText('jaira pull').waitFor();
   assert.equal(await note.inputValue(), 'a long note');
   jaira('pull', id);
-  await button('Retry').click();
+  await button('Move it').click();
   await onDisk(id, 'todo');
   assert.match(readFileSync(file(id), 'utf8'), /a long note/);
 });
@@ -360,18 +361,18 @@ test('in a bulk retry one ticket is rejected for its text while the other moves'
   await drag(ids[0], 'human');
   const note = dialog().getByLabel('What is still open');
   await note.fill('open:\n# heading');
-  await dialog().getByLabel('Question').fill('which?');
-  await button('Retry').click();
+  await dialog().getByLabel('Question for the person').fill('which?');
+  await button('Move it').click();
   await onDisk(ids[1], 'human');
   await dialog().getByText('rephrase it').waitFor();
   assert.equal(await note.inputValue(), 'open:\n# heading');
   assert.equal(show(ids[0]).status, 'signoff');
   await note.fill('open');
-  await button('Retry').click();
+  await button('Move it').click();
   // Now the gate asks it for the question, which is still there from before.
-  await dialog().getByLabel('Question').waitFor();
-  assert.equal(await dialog().getByLabel('Question').inputValue(), 'which?');
-  await button('Retry').click();
+  await dialog().getByLabel('Question for the person').waitFor();
+  assert.equal(await dialog().getByLabel('Question for the person').inputValue(), 'which?');
+  await button('Move it').click();
   await onDisk(ids[0], 'human');
 });
 
@@ -381,11 +382,11 @@ test('a note asked first survives a later gate refusal and the force', async () 
   await dialog().getByLabel('What is still open').fill('kept across refusals');
   const release = await stall();
   const inDialog = () => page.evaluate(() => !!document.activeElement?.closest('dialog'));
-  await button('Retry').click();
+  await button('Move it').click();
   await page.waitForTimeout(200); // the disabled button has dropped its focus
   assert.ok(await inDialog(), 'focus stays in the dialog while the retry is under way');
   release();
-  await dialog().getByLabel('Question').waitFor();
+  await dialog().getByLabel('Question for the person').waitFor();
   assert.equal(await dialog().getByLabel('What is still open').inputValue(), 'kept across refusals');
   assert.ok(await inDialog(), 'and after it');
   await page.keyboard.press('m');
@@ -396,7 +397,7 @@ test('a note asked first survives a later gate refusal and the force', async () 
   await button('No').click();
   assert.ok(await inDialog(), 'and back out of it');
   await page.keyboard.press('f');
-  await button('Yes, force').click();
+  await override().click();
   await onDisk(id, 'human');
   assert.match(readFileSync(file(id), 'utf8'), /kept across refusals/);
 });
@@ -409,10 +410,10 @@ test('a board switched during a retry of two groups still sends the second', asy
   for (const id of ids) await pick(id);
   await drag(ids[0], 'human');
   await dialog().getByLabel('What is still open').fill('open');
-  await dialog().getByLabel('Question').fill('for both groups');
+  await dialog().getByLabel('Question for the person').fill('for both groups');
   const release = await stall();
   sent = [];
-  await button('Retry').click();
+  await button('Move it').click();
   const onTwo = page.waitForResponse((r) => r.url().includes('/board?board=two'));
   await page.evaluate(() => (location.hash += '?board=two'));
   assert.equal((await onTwo).status(), 200, 'the second board is there');
@@ -423,7 +424,7 @@ test('a board switched during a retry of two groups still sends the second', asy
   await onDisk(ids[1], 'human');
   assert.deepEqual(sent.map((m) => m.ids), [[ids[0]], [ids[1]]]);
   await dialog().getByText('group note').waitFor();
-  assert.equal(await button('Retry').count(), 0);
+  assert.equal(await button('Move it').count(), 0);
 });
 
 test('signoff to done is accept', async () => {
@@ -674,6 +675,8 @@ test('a ticket parked in a lane only its own board has still shows why', async (
 test('the lane picked for an answer or a Give back stays with the text', async () => {
   const id = asking('picked lane');
   const other = ticket('picked lane, other', 'signoff');
+  // Its walk through In Progress widens and thins that lane: a card clicked meanwhile slides from under the pointer.
+  await inLane(other, 'signoff');
   await openPanel(id);
   await answerField().fill('later');
   await laneChoice().selectOption('todo');
@@ -829,7 +832,8 @@ test('Superseded pressed twice before the save lands ends where it started', asy
   await over.click();
   assert.equal(await over.getAttribute('aria-pressed'), 'false');
   await release();
-  assert.equal(show(id).dod_items[0].state, 'todo');
+  // The second save goes out only once the first is answered: wait for it to land.
+  await until(() => show(id).dod_items[0].state === 'todo', 'the second press never reached the disk');
 });
 
 test('a dialog cannot be cancelled while it writes, and a delete never closes another ticket', async () => {
@@ -878,7 +882,7 @@ for (const [name, method, path, send] of [
 ] as const) {
   test(`no page key acts behind the ${name} dialog, while it writes or after a refusal`, async () => {
     const id = ticket(`keys behind ${name}`, 'signoff');
-    ticket(`beside ${name}`, 'signoff');
+    await inLane(ticket(`beside ${name}`, 'signoff'), 'signoff'); // on screen before a card is clicked
     await openPanel(id);
     const release = await holdBack(method, path, true);
     if (name === 'Give back') await signoffBox().getByRole('button', { name }).click();
@@ -980,12 +984,12 @@ test('Ctrl-clicked cards move together with a count; one refusal does not block 
   await onDisk(ids[2], 'human');
   assert.equal(await page.evaluate(() => (window as { badge?: string }).badge), '3');
   await dialog().getByText('bulk one').waitFor();
-  assert.equal(await dialog().getByText('refused', { exact: true }).count(), 2);
+  assert.equal(await dialog().locator('.refuse').count(), 2);
   assert.equal(await dialog().getByText('moved', { exact: true }).count(), 1);
   assert.equal(show(ids[0]).status, 'todo');
   await inLane(ids[0], 'todo');
-  await dialog().getByLabel('Question').fill('for both');
-  await button('Retry').click();
+  await dialog().getByLabel('Question for the person').fill('for both');
+  await button('Move it').click();
   await onDisk(ids[0], 'human');
   await onDisk(ids[1], 'human');
   assert.equal(show(ids[2]).question, 'already asked');
@@ -1023,6 +1027,50 @@ test('m opens the lane picker and moves the focused card', async () => {
   await picker().waitFor({ state: 'detached' });
 });
 
+test('a move of several cards names those it left out', async () => {
+  const gone = ticket('left out', 'in-progress');
+  const stays = ticket('goes along', 'in-progress');
+  await pick(gone);
+  await pick(stays);
+  await page.keyboard.press('m');
+  await picker().waitFor();
+  jaira('archive', gone);
+  await card(gone).waitFor({ state: 'detached' });
+  await picker().getByRole('button', { name: 'Backlog' }).click();
+  await onDisk(stays, 'backlog');
+  await dialog().getByRole('listitem').filter({ hasText: gone.slice(-6) }).filter({ hasText: 'Not moved: the board changed meanwhile' }).waitFor();
+  await dialog().getByRole('listitem').filter({ hasText: 'goes along' }).filter({ hasText: 'moved' }).waitFor();
+});
+
+test('a held Enter runs no search row and picks no lane', async () => {
+  const id = ticket('not by a held key');
+  await inLane(id, 'todo');
+  await sidebar().getByRole('button', { name: 'Search', exact: true }).focus();
+  await page.keyboard.down('Enter');
+  await search().getByRole('heading', { name: 'Recently touched' }).waitFor();
+  await page.keyboard.down('Enter'); // a repeat
+  await page.keyboard.down('ArrowDown');
+  await page.keyboard.down('ArrowDown'); // arrows may repeat
+  await search().getByRole('option').nth(2).and(page.locator('[aria-selected="true"]')).waitFor();
+  await search().getByRole('option').first().focus();
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  await page.keyboard.up('ArrowDown');
+  assert.equal(await search().count(), 1);
+  assert.doesNotMatch(page.url(), /ticket=/);
+  await page.keyboard.press('Escape');
+
+  // Held on the panel's Move button: the picker opens and stays.
+  await openPanel(id);
+  await panel().getByRole('button', { name: 'Move', exact: true }).focus();
+  await page.keyboard.down('Enter');
+  await picker().waitFor();
+  await page.keyboard.down('Enter');
+  await page.keyboard.up('Enter');
+  assert.equal(await picker().count(), 1);
+  assert.deepEqual(sent, []);
+});
+
 // A click in the dimmed page beside a dialog, and one on its own padding.
 const beside = () => page.mouse.click(5, 500);
 async function inside(dlg: Locator) {
@@ -1030,7 +1078,7 @@ async function inside(dlg: Locator) {
   await page.mouse.click(b.x + 4, b.y + 4);
 }
 
-const openSearch = () => sidebar().getByRole('button', { name: 'Search', exact: true }).click();
+const clickSearch = () => sidebar().getByRole('button', { name: 'Search', exact: true }).click();
 
 test('a click beside a popup that holds nothing typed closes it, a click inside does not', async () => {
   const id = ticket('light dismiss');
@@ -1038,7 +1086,7 @@ test('a click beside a popup that holds nothing typed closes it, a click inside 
   await page.reload();
   await inLane(id, 'todo');
   const opened: [string, () => Promise<void>][] = [
-    ['Search all repositories', openSearch],
+    ['Search all repositories', clickSearch],
     ['Filters', () => page.getByRole('button', { name: /^Filters/ }).click()],
     ['Filters', () => page.keyboard.press('M')],
     ['Filters', () => page.keyboard.press('t')],
@@ -1094,7 +1142,7 @@ test('a tap beside a popup closes it and presses nothing under it', async () => 
 });
 
 test('a text selection dragged out of the search popup keeps it open', async () => {
-  await openSearch();
+  await clickSearch();
   const dlg = page.getByRole('dialog', { name: 'Search all repositories', exact: true });
   const box = dlg.getByRole('textbox');
   await box.fill('select me');
@@ -1500,7 +1548,7 @@ test('a drag of a card another session moved meanwhile is refused, and the new l
   await elsewhere(ids[0], 'in-progress');
   await inLane(ids[0], 'in-progress');
   await onDisk(ids[1], 'backlog');
-  assert.equal(await button('Force (f)').count(), 0);
+  assert.equal(await button('Move anyway').count(), 0);
 });
 
 test('the lane picker moves from the lane shown when m was pressed', async () => {
@@ -1515,12 +1563,89 @@ test('the lane picker moves from the lane shown when m was pressed', async () =>
   await elsewhere(id, 'in-progress');
 });
 
+test('the lane picker judges by the board as it is now, and sends the lane seen', async () => {
+  const note = () => picker().getByRole('button').filter({ hasText: 'it is here' });
+  const open = async (id: string) => {
+    await card(id).getByRole('button').focus();
+    await page.keyboard.press('m');
+    await picker().waitFor();
+    assert.match(await note().innerText(), /Todo/);
+  };
+  // Moved away from the target, then to it: the mark follows, the pick is sent
+  // with the lane seen and the server says where the ticket is.
+  for (const [to, target] of [['backlog', 'Todo'], ['backlog', 'Backlog']]) {
+    const id = ticket(`moved under the picker, then ${target}`);
+    await inLane(id, 'todo');
+    await open(id);
+    jaira('move', id, '--to', to);
+    await inLane(id, to);
+    await until(async () => /Backlog/.test(await note().innerText()), 'the mark stayed in the old lane');
+    sent = [];
+    await picker().getByRole('button', { name: target }).click();
+    await elsewhere(id, 'backlog');
+    assert.deepEqual(sent.map((b) => b.from), [{ [id]: 'todo' }]);
+    assert.doesNotMatch(await page.locator('body').innerText(), /already in/);
+    await button('Close').click();
+  }
+  // Two cards, one moved out of the target: it is named, not dropped.
+  const out = ticket('left the target');
+  const goes = ticket('goes to the target', 'backlog');
+  await inLane(out, 'todo');
+  await pick(out);
+  await pick(goes);
+  await page.keyboard.press('m');
+  await picker().waitFor();
+  jaira('move', out, '--to', 'backlog');
+  await inLane(out, 'backlog');
+  await picker().getByRole('button', { name: 'Todo' }).click();
+  await onDisk(goes, 'todo');
+  await dialog().getByRole('listitem').filter({ hasText: 'left the target' }).filter({ hasText: 'it is in backlog now' }).waitFor();
+  assert.equal(show(out).status, 'backlog');
+});
+
+test('a refusal left open says where its ticket has gone', async () => {
+  const id = ticket('gone under the refusal');
+  await inLane(id, 'todo');
+  await drag(id, 'human');
+  await dialog().waitFor();
+  jaira('move', id, '--to', 'backlog');
+  await dialog().getByText('It is in Backlog now.').waitFor();
+  jaira('archive', id);
+  await dialog().getByText('It is not on the board now.').waitFor();
+});
+
+test('a move still out does not say where the ticket is, whether it is then refused or fails', async () => {
+  for (const [i, end] of ['refused', 'failed'].entries()) {
+    const id = ticket(`held retry ${end}`);
+    await inLane(id, 'todo');
+    await drag(id, 'human');
+    await dialog().waitFor();
+    await dialog().getByLabel('Question for the person').fill('which?');
+    let release = () => {};
+    const gate = new Promise<void>((r) => (release = r));
+    await page.route('**/tickets/move', async (r) => {
+      await gate;
+      if (i) await r.abort();
+      else await r.fulfill({ json: { results: [{ id, moved: false, status: 409, error: 'not today' }] } });
+    });
+    await button('Move it').click();
+    await inLane(id, 'human');
+    assert.equal(await dialog().getByText(/It is in .* now/).count(), 0);
+    release();
+    await dialog().getByText('not today').or(dialog().getByRole('alert')).first().waitFor();
+    await inLane(id, 'todo');
+    assert.equal(await dialog().getByText(/It is in .* now/).count(), 0);
+    await page.unroute('**/tickets/move');
+    await button('Leave it there').click();
+  }
+});
+
 test('Retry after another session moved the ticket writes nothing', async () => {
   const id = ticket('retried late');
   await drag(id, 'human');
-  await dialog().getByLabel('Question').fill('too late?');
+  await dialog().getByLabel('Question for the person').fill('too late?');
   jaira('move', id, '--to', 'in-progress');
-  await button('Retry').click();
+  await button('Move it').click();
   await elsewhere(id, 'in-progress');
   assert.equal(show(id).question, '');
 });
@@ -1528,9 +1653,9 @@ test('Retry after another session moved the ticket writes nothing', async () => 
 test('Force after another session moved the ticket does not undo that move', async () => {
   const id = ticket('forced late', 'in-progress');
   await drag(id, 'signoff');
-  await button('Force (f)').click();
+  await button('Move anyway').click();
   jaira('move', id, '--to', 'backlog');
-  await button('Yes, force').click();
+  await override().click();
   await elsewhere(id, 'backlog');
 });
 
@@ -1568,8 +1693,8 @@ test('a refusal that arrives after a board switch is still shown, with nothing t
   assert.equal((await onTwo).status(), 200);
   release();
   await dialog().getByText('answered elsewhere').waitFor();
-  await dialog().getByText('refused', { exact: true }).waitFor();
-  assert.equal(await button('Retry').count() + (await button('Force (f)').count()), 0);
+  await dialog().locator('.refuse').waitFor();
+  assert.equal(await button('Move it').count() + (await button('Move anyway').count()), 0);
   assert.equal(await dialog().locator('textarea').count(), 0);
   await page.keyboard.press('f');
   assert.equal(await dialog().getByText(/This overrides/).count(), 0);
@@ -1583,7 +1708,7 @@ test('a refusal left open across a board switch is not shown twice', async (t) =
   const id = ticket('seen already');
   await page.reload();
   await drag(id, 'human');
-  await dialog().getByLabel('Question').waitFor();
+  await dialog().getByLabel('Question for the person').waitFor();
   await page.evaluate(() => (location.hash += '?board=two'));
   await dialog().waitFor({ state: 'detached' });
   await page.waitForTimeout(500);
@@ -1699,7 +1824,7 @@ test('Esc takes the picker, then the selection, then the filter; a card the filt
   assert.equal(await picked().count(), 0);
   assert.equal(await filterBox().inputValue(), 'quokka');
   await drag(seen, 'human'); // snaps back under the filter
-  await dialog().getByLabel('Question').waitFor();
+  await dialog().getByLabel('Question for the person').waitFor();
   await inLane(seen, 'backlog');
   // Over the move dialog: no search, no picker, no filter.
   for (const key of ['Control+k', 'm', '/', 'j']) await page.keyboard.press(key);
@@ -3751,19 +3876,24 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   await inLane(a, 'todo');
   await filterBox().fill('alpha tag:x tag:y');
   await card(b).waitFor({ state: 'detached' });
-  const counted = async () => {
-    const cards = await page.locator('li[data-card]:not([inert])').count();
-    await until(async () => (await page.getByRole('status').filter({ hasText: 'shown' }).innerText()) === `${cards} shown`, `${cards} cards, the count disagrees`);
-    return cards;
-  };
-  assert.equal(await counted(), 1);
+  // Cards and text are read in one go, and again on each try: a board read that
+  // overlaps 'jaira logbook' holds the ticket twice until the next answer.
+  const counted = (want: number) =>
+    until(async () => {
+      const [cards, said] = await page.evaluate(() => [
+        document.querySelectorAll('li[data-card]:not([inert])').length,
+        document.querySelector('.chips [role="status"]')?.textContent?.trim(),
+      ]);
+      return cards === want && said === `${want} shown`;
+    }, `want ${want} cards and the count to say so`);
+  await counted(1);
   await chip('tag: y').click();
   await until(() => typedUrl().endsWith('q=alpha tag:x'), typedUrl());
   await chip('tag: x').click();
   await inLane(b, 'human');
-  assert.equal(await counted(), 2);
+  await counted(2);
   await page.getByRole('button', { name: 'Needs me' }).click();
-  await until(async () => (await counted()) === 1, 'needs me shows both');
+  await counted(1);
   await chip('Needs me').click();
   await until(() => !typedUrl().includes('me=1'), 'the Needs me chip stayed');
   await page.getByRole('button', { name: 'Needs me' }).click();
@@ -3786,7 +3916,7 @@ test('each chip removes one filter, Clear all empties both, and the shown count 
   r.at(bin, 'logbook', a);
   await filterBox().fill('alpha');
   await page.locator(`li[data-card="log:${a}"]`).waitFor();
-  assert.equal(await counted(), 2);
+  await counted(2);
 });
 
 test('the agents menu counts the live sessions, dims a quiet one and opens a ticket', async () => {
@@ -4052,7 +4182,7 @@ test('File away asks with the count, files all but a held one, and the logbook r
   const open = lane('done').getByRole('button', { name: 'File away' });
   await open.click();
   await filing().getByRole('heading', { name: 'File away 3 finished tickets?' }).waitFor();
-  await filing().getByText('There is no undo').waitFor();
+  await filing().getByText('Each can be restored from there.').waitFor();
   await filing().getByRole('button', { name: 'Cancel' }).click();
   await filing().waitFor({ state: 'detached' });
   assert.ok(onBoard(plain) && onBoard(rest) && onBoard(held));
@@ -4125,6 +4255,346 @@ test('File away cannot be left while the server files', async () => {
   await filing().waitFor({ state: 'detached' });
   await page.unrouteAll();
   assert.ok(!onBoard(id));
+});
+
+const search = () => page.getByRole('dialog', { name: 'Search all repositories', exact: true });
+const searchBox = () => search().getByRole('textbox');
+const option = (name: string | RegExp) => search().getByRole('option', { name });
+const chosen = () => search().locator('[role="option"][aria-selected="true"]');
+const toast = () => page.locator('.toast');
+// Moved and hovered again until the page says the pointer is on the toast.
+const restOnToast = () =>
+  until(async () => {
+    await page.mouse.move(5, 500);
+    await toast().hover();
+    return toast().evaluate((t) => t.matches(':hover'));
+  }, 'the pointer never got onto the toast');
+const said = () => page.locator('.said[role="status"]');
+const openSearch = async () => {
+  await page.keyboard.press('Control+k');
+  await search().waitFor();
+};
+
+test('Ctrl K lists recent tickets and commands; arrows wrap and Enter runs one', async () => {
+  await home();
+  const id = ticket('touched last');
+  await inLane(id, 'todo');
+  await openSearch();
+  await search().getByRole('heading', { name: 'Recently touched' }).waitFor();
+  await option(/touched last/).waitFor();
+  await page.keyboard.press('ArrowUp'); // from the first row up to the last
+  assert.match(await chosen().innerText(), /Show the keys/);
+  await page.keyboard.press('ArrowDown');
+  assert.match(await chosen().innerText(), /touched last/);
+  await searchBox().fill('go to the logbook');
+  await until(async () => (await chosen().count()) === 1, 'nothing selected');
+  await page.keyboard.press('Enter');
+  await search().waitFor({ state: 'detached' });
+  await until(() => page.url().includes('/logbook'), 'the command did not run');
+  const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
+  for (const want of (await theme()) === 'dark' ? ['light', 'dark'] : ['dark', 'light']) {
+    await openSearch();
+    await searchBox().fill('light and dark');
+    await option(/Switch between light and dark/).click();
+    await until(async () => (await theme()) === want, `the page is not ${want}`);
+  }
+});
+
+test('while the answer is out nothing is preselected, and a chosen row stays chosen', async () => {
+  await home();
+  const id = ticket('slow to find board');
+  await inLane(id, 'todo');
+  let release = () => {};
+  const gate = new Promise<void>((r) => (release = r));
+  await page.route('**/api/search?*', async (r) => {
+    await gate;
+    await r.continue();
+  });
+  await openSearch();
+  await searchBox().fill('board');
+  await option(/Go to the board/).waitFor();
+  assert.equal(await chosen().count(), 0);
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  assert.equal(await search().count(), 1, 'Enter ran a row nobody chose');
+  await page.keyboard.press('ArrowDown');
+  assert.match(await chosen().innerText(), /Go to the board/);
+  release();
+  await option(/slow to find board/).waitFor();
+  assert.match(await chosen().innerText(), /Go to the board/);
+  assert.equal(await chosen().count(), 1);
+});
+
+test('a failed search says so beside the commands', async () => {
+  await home();
+  await page.route('**/api/search?*', (r) => r.fulfill({ status: 500, json: { error: 'index gone' } }));
+  await openSearch();
+  await searchBox().fill('logbook');
+  await search().getByRole('alert').getByText('The search failed: index gone').waitFor();
+  await option(/Go to the logbook/).waitFor();
+  assert.equal(await search().getByText('No ticket matches.').count(), 0);
+});
+
+test('E and B open Epics and Board, and ? lists them', async () => {
+  await home();
+  await page.keyboard.press('E');
+  await until(() => page.url().includes('/epics'), 'E opened no Epics');
+  await page.keyboard.press('B');
+  await until(() => page.url().includes('/board'), 'B opened no board');
+  await page.keyboard.press('?');
+  const keys = page.getByRole('dialog', { name: 'Key map' });
+  for (const [key, text] of [['E', 'epics'], ['B', 'board']]) await keys.locator(`dt:has-text("${key}") + dd`).getByText(text, { exact: true }).waitFor();
+});
+
+test('a move ends in a toast: drag, m, Move anyway; f twice moves nothing; a refusal has none', async () => {
+  await home();
+  const id = ticket('told');
+  const handle = show(id).handle;
+  await drag(id, 'backlog');
+  await toast().getByText(`${handle} moved to Backlog`).waitFor();
+  await said().getByText(`${handle} moved to Backlog`).waitFor({ state: 'attached' });
+  await inLane(id, 'backlog');
+  await card(id).getByRole('button').focus();
+  await page.keyboard.press('m');
+  await picker().getByRole('button', { name: 'Backlog', exact: true }).click();
+  await toast().getByText(`${handle} is already in Backlog`).waitFor();
+
+  const other = ticket('refused one', 'in-progress');
+  await drag(other, 'signoff');
+  await dialog().getByRole('heading', { name: `${show(other).handle} cannot move to Human Review yet` }).waitFor();
+  assert.equal(await toast().getByText(show(other).handle).count(), 0);
+  await dialog().focus();
+  await page.keyboard.press('f');
+  await page.keyboard.press('f');
+  await override().waitFor();
+  await page.waitForTimeout(500);
+  assert.equal(show(other).status, 'in-progress', 'f alone moved it');
+  await override().click();
+  await onDisk(other, 'signoff');
+  await toast().getByText(`${show(other).handle} moved to Human Review`).waitFor();
+});
+
+test('every move from the panel ends in a toast: Answer, Give back, Accept and a; a saved answer and a Reject do not', async () => {
+  await home();
+  const moved = async (id: string, lane: string) => {
+    await toast().getByText(`${show(id).handle} moved to ${lane}`).waitFor();
+    await said().getByText(`${show(id).handle} moved to ${lane}`).waitFor({ state: 'attached' });
+  };
+  const quiet = async () => {
+    await page.waitForTimeout(500);
+    assert.equal(await toast().count(), 0);
+  };
+
+  const answered = ticket('told on answer', 'todo');
+  jaira('set', answered, 'question=Blue or green?');
+  await openPanel(answered);
+  await laneChoice().selectOption('todo'); // stays: a note, no move
+  await answerField().fill('later');
+  await answerButton().click();
+  await until(() => written(answered, 'later') === 1, 'the answer was not saved');
+  await quiet();
+  jaira('set', answered, 'question=Now?');
+  await answerField().waitFor();
+  await laneChoice().selectOption('in-progress');
+  await answerField().fill('now');
+  await answerButton().click();
+  await onDisk(answered, 'in-progress');
+  await moved(answered, 'Implementing');
+
+  const back = ticket('told on give back', 'signoff');
+  await openPanel(back);
+  await signoffBox().getByRole('button', { name: 'Give back' }).click();
+  await asked('Give back').getByRole('textbox').fill('not yet');
+  await asked('Give back').getByRole('button', { name: 'Give back' }).click();
+  await onDisk(back, 'in-progress');
+  await moved(back, 'Implementing');
+
+  for (const press of [() => signoffBox().getByRole('button', { name: 'Accept' }).click(), () => page.keyboard.press('a')]) {
+    const id = ticket('told on accept', 'signoff');
+    await openPanel(id);
+    await press();
+    await onDisk(id, 'done');
+    await moved(id, 'Done');
+  }
+
+  await home();
+  const rejected = ticket('rejected quietly');
+  await openPanel(rejected);
+  await more('Reject…');
+  await asked('Reject').getByLabel('Reason to reject').fill('duplicate');
+  await asked('Reject').getByRole('button', { name: 'Reject', exact: true }).click();
+  await asked('Reject').waitFor({ state: 'detached' });
+  await quiet();
+});
+
+test('a toast stays while hovered and goes after', async () => {
+  await home();
+  const id = ticket('hovered');
+  await drag(id, 'backlog');
+  await restOnToast();
+  await page.waitForTimeout(6000);
+  assert.equal(await toast().count(), 1, 'it left under the pointer');
+  await page.mouse.move(5, 500);
+  await toast().waitFor({ state: 'detached', timeout: 10000 });
+});
+
+test('a toast stays under a resting pointer while the board changes after a drag', async () => {
+  await home();
+  // Firefox can drop :hover, with no leave, when a card leaves a lane after a drag. Not in a page's
+  // first round, so a few rounds.
+  for (let round = 1; round <= 3; round++) {
+    await page.reload();
+    await page.locator('section.lane').first().waitFor();
+    const id = ticket(`resting ${round}`);
+    await drag(id, 'backlog');
+    await restOnToast();
+    // Two cards come, one leaves its lane.
+    ticket(`beside ${round}`);
+    const other = ticket(`leaving ${round}`);
+    await inLane(other, 'todo');
+    jaira('move', other, '--to', 'backlog');
+    await inLane(other, 'backlog');
+    await page.waitForTimeout(6000);
+    assert.equal(await toast().count(), 1, `round ${round}: it left under the pointer`);
+    await page.mouse.move(5, 500);
+    await toast().waitFor({ state: 'detached', timeout: 10000 });
+  }
+});
+
+test('File away of one, of several, and Archive offer Restore; a refused one stays said', async () => {
+  await home();
+  jaira('logbook', '--all');
+  // What an earlier test left held in done would keep the dialog open.
+  for (const t of (JSON.parse(jaira('list', '--json')) as { tickets?: { id: string; status: string }[] }).tickets ?? []) {
+    if (t.status === 'done') jaira('move', t.id, '--to', 'todo', '--force');
+  }
+  const done = (title: string) => {
+    const id = ticket(title, 'signoff');
+    jaira('move', id, '--to', 'done', '--force');
+    return id;
+  };
+  const restore = () => toast().getByRole('button', { name: 'Restore', exact: true });
+  const fileAway = async (id: string) => {
+    await inLane(id, 'done');
+    await lane('done').getByRole('button', { name: 'File away' }).click();
+    await filing().getByRole('button', { name: 'File away' }).click();
+    await filing().waitFor({ state: 'detached' });
+  };
+  const one = done('filed alone');
+  await fileAway(one);
+  await toast().getByText(`${show(one).handle} is in the logbook`).waitFor();
+  await toast().getByRole('button', { name: 'Open logbook' }).waitFor();
+  assert.ok(!(await page.locator('body').innerText()).includes('Undo'));
+  await restore().click();
+  await toast().getByText(`${show(one).handle} is back on the board`).waitFor();
+  assert.ok(onBoard(one));
+
+  const two = done('filed in two');
+  await inLane(two, 'done');
+  await fileAway(two);
+  await toast().getByText('2 tickets are in the logbook').waitFor();
+  await restore().click();
+  await toast().getByText('2 tickets are back on the board').waitFor();
+  assert.ok(onBoard(one) && onBoard(two));
+
+  const gone = ticket('archived from the panel');
+  await inLane(gone, 'todo');
+  await card(gone).locator('.handle').click();
+  await more('Archive');
+  await toast().getByText(`${show(gone).handle} is archived`).waitFor();
+  await page.route('**/tickets/*/restore', (r) => r.fulfill({ status: 409, json: { error: 'no file to restore' } }));
+  await restore().click();
+  await toast().getByText(`Not restored: ${show(gone).handle} (no file to restore)`).waitFor();
+  await page.waitForTimeout(9000);
+  assert.equal(await toast().count(), 1, 'a failure faded away');
+  const next = ticket('moved after a failed restore');
+  await drag(next, 'backlog');
+  await toast().getByText(`${show(next).handle} moved to Backlog`).waitFor();
+  assert.equal(await toast().getByText('Not restored:').count(), 1, 'the next move wiped the failure');
+  await toast().filter({ hasText: 'Not restored:' }).getByRole('button', { name: 'Close' }).click();
+  await until(async () => (await toast().count()) === 0, 'the move message never went');
+  assert.ok(!onBoard(gone));
+});
+
+test('a push warning a later Restore ended is not said', async () => {
+  await home();
+  const ids = [ticket('first restored'), ticket('second restored')];
+  for (const id of ids) {
+    jaira('move', id, '--to', 'done', '--force');
+    await inLane(id, 'done');
+  }
+  await lane('done').getByRole('button', { name: 'File away' }).click();
+  await filing().getByRole('button', { name: 'File away' }).click();
+  await filing().waitFor({ state: 'detached' });
+  let n = 0;
+  await page.route('**/tickets/*/restore', async (r) => {
+    const answer = await r.fetch();
+    const body = await answer.json();
+    if (n++ === 0) body.push_error = 'remote unreachable';
+    await r.fulfill({ response: answer, json: body });
+  });
+  await toast().getByRole('button', { name: 'Restore', exact: true }).click();
+  await toast().getByText(/tickets are back on the board/).waitFor();
+  assert.ok(!(await toast().innerText()).includes('remote unreachable'), 'an ended warning was said');
+});
+
+test('a recent row of Ctrl K follows the board while the search is open', async () => {
+  await home();
+  const id = ticket('watched in search');
+  const other = ticket('archived under search');
+  await inLane(other, 'todo');
+  await openSearch();
+  await option(/watched in search.*todo/).waitFor();
+  jaira('move', id, '--to', 'backlog');
+  await option(/watched in search.*backlog/).waitFor();
+  jaira('archive', other);
+  await option(/archived under search/).waitFor({ state: 'detached' });
+  await page.keyboard.press('Escape');
+});
+
+test('a chosen or focused recent row that leaves the board selects nothing and the input takes over', async () => {
+  const focused = () => searchBox().evaluate((el) => el === document.activeElement);
+  for (const focus of [false, true]) {
+    await home();
+    ticket(`stays ${focus}`);
+    const gone = ticket(`leaves ${focus}`);
+    await card(gone).waitFor();
+    await openSearch();
+    const row = option(new RegExp(`leaves ${focus}`));
+    await row.waitFor();
+    if (focus) await row.focus();
+    else {
+      // At least one press: the row that is first by default is not chosen yet.
+      do await page.keyboard.press('ArrowDown');
+      while ((await row.getAttribute('aria-selected')) !== 'true');
+    }
+    jaira('archive', gone);
+    await row.waitFor({ state: 'detached' });
+    await until(focused, 'the input did not get the focus');
+    assert.equal(await chosen().count(), 0);
+    await page.keyboard.press('Enter');
+    assert.equal(await search().isVisible(), true);
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await chosen().count(), 1);
+    await page.keyboard.press('Escape');
+  }
+});
+
+test('a hit that moved to the shown board drops the name of its old one', async (t) => {
+  boardTwo(t);
+  await home();
+  const id = ticket('crossing boards');
+  await card(id).waitFor();
+  jaira('set', id, 'board=two');
+  await card(id).waitFor({ state: 'detached' });
+  await openSearch();
+  await page.keyboard.type('crossing boards');
+  const where = option(/crossing boards/).locator('.where');
+  await until(async () => (await where.innerText()) === 'todo · two', 'the hit never named board two');
+  jaira('set', id, 'board=default');
+  await until(async () => (await where.innerText()) === 'todo', 'the row still names board two');
+  await option(/crossing boards/).click();
+  await card(id).waitFor();
 });
 
 // The redesigned board. Last, as these fill lanes the tests above drag across.
@@ -4381,6 +4851,121 @@ test('every tick of a card has the same box, the doing one too', async () => {
   const boxes = await card(id).locator('.ticks i').evaluateAll((all) => all.map((i) => `${(i as HTMLElement).offsetWidth}x${(i as HTMLElement).offsetHeight} ${getComputedStyle(i).margin}`));
   assert.equal(boxes.length, 3);
   assert.equal(new Set(boxes).size, 1, boxes.join(' | '));
+});
+
+// A write of the panel that is refused after its reason left the screen is told
+// in a toast that stays.
+async function refusedGone(id: string, method: string, path: RegExp, start: () => Promise<unknown>, leave: () => Promise<unknown>, said: string) {
+  const release = await holdBack(method, path, true);
+  await start();
+  await leave();
+  await release();
+  const told = toast().filter({ hasText: `${show(id).handle} ${said}: refused` });
+  await told.waitFor();
+  assert.equal(await told.count(), 1);
+  await told.getByRole('button', { name: 'Close' }).click();
+  await told.waitFor({ state: 'detached' });
+}
+// By the address, which a modal dialog cannot block.
+const closePanel = async () => {
+  await page.evaluate(() => (location.hash = location.hash.replace(/[?&]ticket=[^&]*/, '')));
+  await panel().waitFor({ state: 'detached' });
+};
+
+for (const [name, lane, method, path, start, said] of [
+  ['Accept', 'signoff', 'POST', /\/move$/, () => signoffBox().getByRole('button', { name: 'Accept', exact: true }).click(), 'not accepted'],
+  ['the a key', 'signoff', 'POST', /\/move$/, () => page.keyboard.press('a'), 'not accepted'],
+  ['Give back', 'signoff', 'POST', /\/move$/, async () => {
+    await signoffBox().getByRole('button', { name: 'Give back' }).click();
+    await asked('Give back').getByRole('textbox').fill('not yet');
+    await asked('Give back').getByRole('button', { name: 'Give back' }).click();
+  }, 'not given back'],
+  ['Reject', 'todo', 'POST', /\/reject$/, () => rejectWith('not this'), 'not rejected'],
+  ['Delete', 'todo', 'DELETE', /\/tickets\/[^/]+$/, async (handle: string) => {
+    await more('Delete…');
+    await asked('Delete').getByRole('textbox').fill(handle);
+    await asked('Delete').getByRole('button', { name: 'Delete for good' }).click();
+  }, 'not deleted'],
+  ['File away', 'done', 'POST', /\/logbook$/, () => more('File away'), 'not filed away'],
+  ['Archive', 'todo', 'POST', /\/archive$/, () => more('Archive'), 'not archived'],
+  ['Follow-up', 'signoff', 'POST', /\/tickets$/, async () => {
+    await more('Raise follow-up');
+    await panel().getByRole('button', { name: 'Save follow-up' }).click();
+  }, 'follow-up not saved'],
+] as const) {
+  test(`${name} refused with the panel closed is told in a toast that stays`, async () => {
+    await home();
+    const id = ticket(`unseen ${name}`, lane === 'done' ? 'signoff' : lane);
+    if (lane === 'done') jaira('move', id, '--to', 'done', '--force');
+    await openPanel(id);
+    await refusedGone(id, method, path, () => start(show(id).handle), closePanel, said);
+  });
+}
+
+for (const [name, to, path] of [['an answer', 'in-progress', /\/move$/], ['a note that answers', 'todo', /\/notes$/]] as const) {
+  test(`${name} refused with the panel closed is told in a toast that stays`, async () => {
+    await home();
+    // A question asked in todo: a lane an answer can stay in.
+    const id = ticket(`unseen ${name}`);
+    jaira('set', id, 'question=Blue or green?');
+    await openPanel(id);
+    await refusedGone(id, 'POST', path, async () => {
+      await answerField().fill('green');
+      await laneChoice().selectOption(to);
+      await answerButton().click();
+    }, closePanel, 'answer not sent');
+  });
+}
+
+test('Restore from the panel menu refused with the panel closed is told in a toast', async () => {
+  await home();
+  const id = ticket('unseen restore');
+  await openPanel(id);
+  jaira('archive', id);
+  await panel().getByRole('button', { name: 'More actions' }).waitFor();
+  await refusedGone(id, 'POST', /\/restore$/, () => more('Restore'), closePanel, 'not restored');
+});
+
+test('Restore refused on the Logbook page says why in its row, not in a toast too', async () => {
+  await home();
+  const id = ticket('stays filed');
+  jaira('archive', id);
+  await page.route((u) => u.pathname.endsWith('/restore'), (r) => r.fulfill({ status: 409, json: { error: 'refused' } }));
+  await toView('logbook');
+  await page.getByRole('button', { name: `Restore ${show(id).handle}` }).click();
+  await page.getByRole('alert').getByText('refused').waitFor();
+  assert.equal(await toast().count(), 0);
+});
+
+test('a refusal for a ticket the panel no longer shows is told, one on screen is not told twice', async () => {
+  await home();
+  const id = ticket('unseen under j', 'signoff');
+  const other = ticket('the next one', 'signoff');
+  await inLane(other, 'signoff'); // on screen before a card is clicked
+  await openPanel(id);
+  await refusedGone(id, 'POST', /\/move$/, () => page.keyboard.press('a'), () => openPanel(other), 'not accepted');
+  await page.unrouteAll();
+  await openPanel(id);
+  const release = await holdBack('POST', /\/move$/, true);
+  await signoffBox().getByRole('button', { name: 'Accept', exact: true }).click();
+  await release();
+  await panel().getByRole('alert').getByText('refused').waitFor();
+  assert.equal(await toast().count(), 0);
+});
+
+test('Ctrl K opened before the board has loaded lists the recent tickets when it arrives', async () => {
+  await home();
+  const id = ticket('late board');
+  await inLane(id, 'todo');
+  const release = await holdBack('GET', /\/board$/);
+  await page.reload();
+  await page.getByRole('button', { name: 'Search', exact: true }).first().waitFor();
+  await openSearch();
+  await chosen().waitFor();
+  const before = await chosen().innerText();
+  await release();
+  await option(/late board/).waitFor();
+  assert.equal(await chosen().innerText(), before, 'the rows that arrive do not take the choice');
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));

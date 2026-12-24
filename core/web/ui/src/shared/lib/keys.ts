@@ -16,6 +16,11 @@ const owned = (e: KeyLike) => !!e.target?.closest?.(EDITABLE) || modal();
 
 export const closesPanel = (e: KeyLike) => e.key === 'Escape' && !e.defaultPrevented && !owned(e);
 
+// A repeating Enter would press a button or submit a field of a dialog the
+// person has not read: the press that opened it is still down.
+export const heldPress = (e: KeyLike & { repeat?: boolean }) =>
+  e.key === 'Enter' && !!e.repeat && !!e.target?.closest?.('dialog :is(button, input)');
+
 // The board's own keys, the terminal board's: z widens the empty lanes, c
 // turns the band round a worked card off, b goes to the next board, m moves a
 // card. Never while typing, and never with a modifier (Ctrl-C is copy).
@@ -50,6 +55,8 @@ export const KEYS = [
   { scope: 'global', key: 'n', name: 'new', text: 'create epic' },
   { scope: 'global', key: 'L', name: 'roadmap', text: 'milestone roadmap' },
   { scope: 'global', key: 'S', name: 'settings', text: 'settings' },
+  { scope: 'global', key: 'E', name: 'epics', text: 'epics' },
+  { scope: 'global', key: 'B', name: 'board', text: 'board' },
   { scope: 'global', key: 'Escape', name: 'back', text: 'close the dialog or panel, then clear the picked cards, then the filter' },
   { scope: 'board', key: '/', name: 'filter', text: 'filter' },
   { scope: 'board', key: 'u', name: 'people', text: 'pick people' },

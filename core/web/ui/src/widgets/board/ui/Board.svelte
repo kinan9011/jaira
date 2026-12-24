@@ -3,11 +3,11 @@
   import { flip } from 'svelte/animate';
   import { crossfade } from 'svelte/transition';
   import { cursor, ticketState, type columns, type BoardData } from '@/entities/board';
-  import { laneColour } from '@/entities/lane';
+  import { laneColour, laneIcon } from '@/entities/lane';
   import { BoardCard, workOf } from '@/entities/ticket';
   import { beginDrag, canDrag, carriesMove, dragged, endDrag, lanesOf, move, moveTo, range, startMoveDrag, toggle } from '@/features/move-ticket';
   import { counted } from '@/features/file-away';
-  import Icon, { type IconName } from '@/shared/ui/Icon.svelte';
+  import Icon from '@/shared/ui/Icon.svelte';
   import Flow from './Flow.svelte';
 
   let { data, repo, cols, band, selected = '', onopen, onfile, lead }: {
@@ -24,8 +24,6 @@
   // File away stands on the last lane while it holds a ticket to file.
   const toFile = $derived(counted(data, false));
   const unsent = $derived(new Set(data.unsent ?? []));
-  const KIND: Record<string, IconName> = { human: 'user', terminal: 'check', parking: 'pause' };
-
   // Looked at again now and then: a session that goes quiet changes nothing on
   // disk, and its card must stop naming an agent all the same.
   let now = $state(Date.now());
@@ -112,7 +110,7 @@
       {:else}
         {@const agentic = c.lane.kind === 'work' && c.lane.agentic}
         <header>
-          <span class="kind" title={c.lane.kind !== 'work' ? c.lane.kind : agentic ? 'agent lane' : 'manual lane'}><Icon name={KIND[c.lane.kind] ?? (agentic ? 'bot' : 'inbox')} size={15} /></span>
+          <span class="kind" title={c.lane.kind !== 'work' ? c.lane.kind : agentic ? 'agent lane' : 'manual lane'}><Icon name={laneIcon(c.lane)} size={15} /></span>
           <h2 title={c.title}>{c.title}</h2>
           <span class="n">{c.count}</span>
           {#if c.lane.unknown}<span class="ro" title="No lane file installed for this lane">read-only</span>{/if}
