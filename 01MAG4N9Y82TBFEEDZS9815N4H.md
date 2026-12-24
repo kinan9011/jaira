@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:23:43Z
+updated-at: 2026-12-24T00:23:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -77,7 +77,7 @@ hunt-verdict: "fail: release-notes arrow keys jump to a wrong (newer) version wh
   proof: e2e 'switching a lane off asks once, switching on is one click, and a lane with tickets stays on...'
 - [x] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
   proof: e2e 'the Notify me switch is the header's bell...'; notify.svelte.ts notifyState
-- [x] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
+- [ ] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
   proof: e2e 'the release notes are all on one page...' and 'the release notes say loading, a failed load and no notes'
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
   proof: same e2e, 28 combinations; TicketCard.svelte
