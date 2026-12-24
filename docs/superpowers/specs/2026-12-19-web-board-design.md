@@ -346,6 +346,8 @@ what was read).
   lane's file and asks once; switching on is one click; a lane that holds
   tickets is refused at its row. Under them: New lane, the lane file, the lanes
   teammates shared and the loader's warnings.
+- A read of Settings or of its lane editor that failed is tried again on the
+  next board change, which a reconnect brings too; typed text stays.
 - **Release notes**: every version on one page, newest first, the unread ones
   marked New; what is not released yet reads "Next release, On this branch".
   A line to act on is marked, backticks are code. The left arrow key brings the

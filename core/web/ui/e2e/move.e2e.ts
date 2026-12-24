@@ -2301,6 +2301,47 @@ const flip = async (c: Locator) => choose(c, (await shownValue(c)) === 'worker' 
 // Saves the dispatch row, after which the page reads the settings again.
 const flipDispatch = () => flip(page.locator('#set-dispatch'));
 
+// Reads too many at once wait for a connection, and Chromium fails a waiting one
+// when a network interface changes, as when a docker container starts.
+test('the settings of another repo opened from a board read nothing of the repo left', async () => {
+  const { one, two } = await repoTwo();
+  await page.evaluate((k) => (location.hash = `#/${k}/board`), two);
+  await page.locator('section.lane').first().waitFor();
+  const asked: string[] = [];
+  const note = (r: { url(): string }) => void asked.push(new URL(r.url()).pathname);
+  page.on('request', note);
+  await page.evaluate((k) => (location.hash = `#/${k}/settings`), one);
+  await page.locator('#set-days').waitFor();
+  page.off('request', note);
+  assert.deepEqual(asked.filter((p) => /\/(settings|lane-editor)$/.test(p)).sort(), [`/api/repos/${one}/lane-editor`, `/api/repos/${one}/settings`]);
+});
+
+test('a failed read of the settings page or the lane editor is read again on the next board change', async (t) => {
+  let down = true;
+  await page.route(/\/(settings|lane-editor)$/, (r) => (down && r.request().method() === 'GET' ? r.fulfill({ status: 500, json: { error: 'net gone' } }) : r.continue()));
+  await openStart('settings');
+  await page.reload(); // a first read, nothing kept from an earlier test
+  const failed = page.getByRole('alert').getByText('net gone');
+  await until(async () => (await failed.count()) === 2, 'both reads never failed');
+  down = false;
+  jaira('create', 'read again', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e');
+  await page.locator('#set-days').waitFor();
+  await page.locator('.editor li[data-lane]').first().waitFor();
+  await until(async () => (await failed.count()) === 0, 'the message stayed');
+  // A later read that fails leaves what was typed, and so does the one after it.
+  await page.locator('#set-days').fill('77');
+  down = true;
+  jaira('create', 'fails again', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e');
+  await flipDispatch(); // the save reads again, and that fails
+  await failed.first().waitFor();
+  down = false;
+  jaira('create', 'and back', '--goal', 'g', '--context', 'c', '--dod', 'd', '--assignee', 'e2e');
+  await until(async () => (await failed.count()) === 0, 'the message stayed');
+  assert.equal(await page.locator('#set-days').inputValue(), '77');
+  await flipDispatch(); // as it was, for the tests after this one
+  await page.locator('p.saved').getByText('Saved').waitFor();
+});
+
 test('a settings answer of a repo left behind is dropped, and the switch empties the page', async () => {
   const { toTwo, toOne } = await repoTwo();
   const days = page.locator('#set-days');

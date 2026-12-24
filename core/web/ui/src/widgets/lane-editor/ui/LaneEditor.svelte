@@ -15,10 +15,11 @@
   // action names a lane by id; the server resolves it and refuses what the CLI
   // would refuse, and its message is shown as it said it. Lane edits work on
   // the default board's lanes.
-  let { repo, board = '', onwrite }: {
+  let { repo, board = '', onwrite, rev }: {
     repo: string;
     board?: string; // the board the page shows; '' is the default
     onwrite: () => void; // the page re-reads the board: settings.json and the catalogue are not watched
+    rev: unknown; // changes whenever the live board reloads
   } = $props();
 
   type Edit = { mode: 'edit' | 'new'; id: string; content: string; version: string; builtin: boolean; path: string };
@@ -59,6 +60,12 @@
     return () => {
       visit++;
     };
+  });
+
+  // A failed read is tried again, as on the Settings page.
+  $effect(() => {
+    void rev;
+    untrack(() => loadError && void shown.load(repo));
   });
 
   // One action at a time: its answer is the editor as it reads now.

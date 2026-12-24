@@ -38,7 +38,8 @@
 
   // The address is the source of truth: whatever it says is what the store is
   // asked for. The store answers with what actually exists...
-  $effect(() => {
+  // Before the page is drawn: drawn first, a new view would read the repo just left.
+  $effect.pre(() => {
     select(route.repo, route.board, route.q);
   });
   // ...and when that differs (repo removed, board unknown) the address is
@@ -379,7 +380,7 @@
         <NotesPage repo={live.repo} />
       {:else if route.view === 'settings'}
         {#if live.repo}
-          <SettingsPage repo={live.repo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} />
+          <SettingsPage repo={live.repo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} rev={live.data} />
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}

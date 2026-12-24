@@ -17,12 +17,13 @@
   // this browser's own: theme, cards, ring (c), empty lanes (z) and the bell's
   // notifications. A row saves when it changes and shows the server's refusal
   // under itself.
-  let { repo, board = '', mode, onmode, onwrite }: {
+  let { repo, board = '', mode, onmode, onwrite, rev }: {
     repo: string;
     board?: string;
     mode: Mode;
     onmode: (m: Mode) => void;
     onwrite: () => void; // a write that changes what the board shows: the page re-reads it
+    rev: unknown; // changes whenever the live board reloads
   } = $props();
 
   // s holds only what the server said; what is typed or ticked and not saved
@@ -57,6 +58,13 @@
       saved = '';
       void shown.load(r);
     });
+  });
+
+  // A read that failed is tried again on the next board change, which a
+  // reconnect brings too. What is typed lives apart from s and stays.
+  $effect(() => {
+    void rev;
+    untrack(() => loadError && void shown.load(repo));
   });
 
   // Of the saves of a row that were answered, the newest speaks for it: an older
@@ -223,7 +231,7 @@
     <section>
       <h2>Lanes</h2>
       <p class="muted">The order here is the order on the board. A lane that holds tickets cannot be switched off.</p>
-      <LaneEditor {repo} {board} {onwrite} />
+      <LaneEditor {repo} {board} {onwrite} {rev} />
     </section>
   </div>
 </div>
