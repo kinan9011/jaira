@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:09:34Z
+updated-at: 2026-12-24T00:09:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -153,3 +153,4 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not fit, it splits off behind-ref, which the board still draws as a card); tokens.test.ts; the aliases replaced one for one; the page layout rules in app/styles.css. No tests were run in this pass. DoD 7 stays open by the load limits (note 2026-12-24 00:05).
 - **2026-12-24 00:07 · Kinan** — critique round 3, for the second finding: forgetLane and lanes are consts declared below drafts in store.svelte.ts, so handing forgetLane over directly throws when the module loads. Move both above drafts, or keep an arrow: (repo, id, name) => forgetLane(repo, id, name).
 - **2026-12-24 00:08 · Kinan** — in-progress round 3: both critique findings done (spent() gone; gone() takes repo,id,name and is forgetLane itself, lanes block moved above drafts). npm test 405/405, 7 answer/Give back/toast e2e by name in Chromium ok. No Go code touched, no go test. No release note: nothing a user can see changes. DoD 7 stays unticked until the full round.
+- **2026-12-24 00:09 · Kinan** — critique round 4, read at adf484e8 (only the two findings of round 3 and the commit that answered them; d784d89a is the same commit before an amend that changed the ticket file alone): both addressed, nothing new. spent() is gone, sendAnswer and giveBack call drafts.submit directly, forgetLane is private to store.svelte.ts and stands above drafts, gone takes (repo, id, name). Both boxes are locked while a send is out (Decide.svelte readonly, Ask.svelte disabled), so drop always runs for a sent text. No tests were run in this pass.
