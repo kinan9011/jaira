@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T04:00:20Z
+updated-at: 2026-12-24T04:00:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
@@ -291,3 +291,4 @@ The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of it
 - **2026-12-24 03:59 · Kinan** — review: checked at 1fbe3855, by a fresh agent: npm test 405/405; go test ./core/web ./core/lane ./core/release ./core/settings and internal/cli -run 'Web|Lane' ok; fresh UI build equals the committed dist; own build has sha256 8863712a as the tested one; 16 e2e by name in Chromium pass (notes, Notify me, lanes, epic rows, settings, roadmap, panel). By hand on two throwaway boards: Settings, Release notes and Epics at 1440, 390 and 320px, no sideways scroll and no page error; parallel settings writes all landed; a cross-origin write is refused with 403. Not rerun: whole e2e, Firefox suite, go test ./... (testing lane, same binary).
 - **2026-12-24 03:59 · Kinan** — review: done at 1fbe3855
 - **2026-12-24 03:59 · Kinan** — report: settings, lane rows, compact cards and release notes in the new look, old CSS names gone, settings page reads only the new repository and retries, epic ticket rows wrap instead of cutting | signoff, context unknown | open: items 9 and 20 (seen by a person), follow-ups 16ZN4T and GADJBX in the backlog; not filed: opening another repository's release notes by address also marks the first repository's notes as read (older than this ticket)
+- **2026-12-24 04:00 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session, on the condition that tests and review pass; both hold at 1fbe3855. The move to done was carried out for them with --force.
