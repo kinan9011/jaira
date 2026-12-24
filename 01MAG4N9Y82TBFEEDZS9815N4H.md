@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:07:06Z
+updated-at: 2026-12-24T00:07:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -153,3 +153,4 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 - core/web/ui/src/features/edit-ticket/model/actions.svelte.ts: spent() does a second time what 07276fe7 moved into the store (drafts.drop tells gone, which calls forgetLane). The answer box is readonly and the Give back box disabled while the send is out, so the text that lands is the text that was sent and drop always runs. Delete spent() and its comment, call drafts.submit directly in sendAnswer and giveBack, and make forgetLane private to store.svelte.ts.
 - core/web/ui/src/features/edit-ticket/model/drafts.ts and store.svelte.ts: "is it an added text" is asked twice, in drop and again in the callback. Let gone take (repo, id, name), like failed beside it, and pass forgetLane itself as the callback; update the one test in drafts.test.ts.
 Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not fit, it splits off behind-ref, which the board still draws as a card); tokens.test.ts; the aliases replaced one for one; the page layout rules in app/styles.css. No tests were run in this pass. DoD 7 stays open by the load limits (note 2026-12-24 00:05).
+- **2026-12-24 00:07 · Kinan** — critique round 3, for the second finding: forgetLane and lanes are consts declared below drafts in store.svelte.ts, so handing forgetLane over directly throws when the module loads. Move both above drafts, or keep an arrow: (repo, id, name) => forgetLane(repo, id, name).
