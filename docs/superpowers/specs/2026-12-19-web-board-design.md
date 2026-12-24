@@ -308,9 +308,9 @@ what was read).
   the left, one sheet per epic on the right with title, short name, Edit and
   Close or Reopen, description, external keys, text, a progress meter (done
   green, signoff orange) and one line per ticket (x takes it out; a follow-up
-  has none). A long short name wraps, so it can be read whole; at phone width a
-  ticket's line takes a second one when its marks do not fit, and a lane name
-  too long for the line ends in an ellipsis. The filters sit in one `Filters` menu, what is set shows beside it
+  has none). A long short name wraps, so it can be read whole. At any width a
+  ticket's line takes a second one when its marks and lane do not fit; the lane
+  pill is at most 12rem wide, and a longer lane name ends in an ellipsis. The filters sit in one `Filters` menu, what is set shows beside it
   with an x each, and the address keeps them (`?q=`, `lane=`, `not-lane=` and
   so on). An empty epic says "No tickets yet. Your teamlead proposes them."
 - **Create epic**: a dialog over any page (header button or `n`) with Name and
@@ -336,7 +336,8 @@ what was read).
   by it): theme, cards (Detailed or Compact), and switches for the ring (`c`),
   wide empty lanes (`z`) and Notify me, which is the header's bell: off,
   disabled and with the reason where the browser blocks or lacks notifications.
-  A click turns it off only while it shows on; otherwise it asks the browser.
+  A click turns it off only while it shows on; otherwise it turns it on, and
+  asks the browser first where the browser has not been answered yet.
   *Board and agents*: agents per ticket, chat model, notes language and logbook
   days (days have a Save button). A choice of up to four values is a segmented
   control, a longer one (also a hand-written value) a dropdown; a row saves when
