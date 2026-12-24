@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:05:18Z
+updated-at: 2026-12-24T00:05:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -56,7 +56,7 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
   proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [x] The old CSS variable aliases are gone from app/styles.css and unused
   proof: app/tokens.test.ts; 'Old names' block gone from app/styles.css
-- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: head 8347cea7: npm test 375/375, e2e 194/194 Chromium, go test ./... exit 0, dist equals a fresh build, core/release/notes/815N4H.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
