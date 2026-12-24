@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:26:53Z
+updated-at: 2026-12-24T00:26:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -175,3 +175,4 @@ First half: the patch /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/
 Second half: the smallest way; reuse how the roadmap and the logbook read again on a board change. If it needs more than a few lines, stop: set the question field and say why.
 A line in the release note, dist rebuilt. Then critique, optimize, targeted tests, a hunt on the change, and stop in testing; the whole browser runs come after K5M5X2's.
 Start Go containers with --network=host from now on, so they do not change the network during browser runs.
+- **2026-12-24 00:26 · Kinan** — in-progress round 4: hunt blocker fixed, only that one. NotesPage.svelte: the version being read is the last one whose heading reached the top of main.view (the scroller under the 56px header, not the window); after a key the count holds while scrollTop stays where the jump left it, as the last short releases never reach the top. Both arrows step from the version being read, so Right from inside 0.6.2 goes to 0.6.3, not back to 0.6.2's own heading. npm test 405/405, the three 'release notes' e2e tests in Chromium and Firefox ok; new one seen failing on the old build. No Go code touched. No new release note: line 9 of 815N4H.md already says what the arrows do, and no release ever had the fault. origin/feat/web-board adds only merge commits, no code, so not merged. Other hunt findings stay notes (teamlead). DoD 7 unticked.
