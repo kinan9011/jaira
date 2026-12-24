@@ -495,7 +495,10 @@ func StampRejection(t *Ticket, kind, why, by, duplicateOf string, now time.Time)
 	// One line, however it was typed: the archive listing prints the reason
 	// indented under its file, and a second line would read as an entry of
 	// its own.
-	why = strings.Join(strings.Fields(why), " ")
+	//
+	// The home directory is hidden here and not only in Mutate: a rejection on
+	// the ref never passes the store.
+	why = HideHomeIn(strings.Join(strings.Fields(why), " "))
 	if duplicateOf != "" {
 		kind = RejectDuplicate
 	}
@@ -546,6 +549,10 @@ func (s *Store) Delete(id string) (string, error) {
 		return "", err
 	}
 	if err := onlyOnRef(t); err != nil {
+		return "", err
+	}
+	// The ref goes with the file, and with it whatever is on it by now.
+	if err := s.CheckFresh(t); err != nil {
 		return "", err
 	}
 	real, err := filepath.EvalSymlinks(t.Path)
@@ -997,11 +1004,34 @@ func (s *Store) StateDir() string { return s.stateDir() }
 //
 // Keyed by working tree rather than by repository: two clones of the same project
 // are two separate sets of in-flight work, and a session focused on one has
-// nothing to say about the other.
+// nothing to say about the other. The key is the resolved path: under two
+// spellings one tree had two outboxes, and a write refused in the one went out
+// from the other, over the write that had won.
 func (s *Store) stateDir() string {
 	home, ok := s.stateHome()
 	if !ok {
 		return home
+	}
+	return filepath.Join(home, "state", stateKey(s.RealRoot()))
+}
+
+// RealRoot is Root with its symlinks resolved: the one name a working tree has
+// however it was entered. A tree that cannot be resolved, because it has been
+// removed, keeps the name it is known by.
+func (s *Store) RealRoot() string {
+	if real, err := filepath.EvalSymlinks(s.Root); err == nil {
+		return real
+	}
+	return s.Root
+}
+
+// OldStateDir is where an older build kept this tree's state when it was entered
+// through a symlink: that build keyed the directory by the path as spelled. It is
+// "" when Root is spelled without one. outbox.Adopt takes over what lies there.
+func (s *Store) OldStateDir() string {
+	home, ok := s.stateHome()
+	if !ok || s.RealRoot() == s.Root {
+		return ""
 	}
 	return filepath.Join(home, "state", stateKey(s.Root))
 }
@@ -1656,11 +1686,15 @@ func (s *Store) Create(fields map[string]string, lists map[string][]string, body
 	if id == "" {
 		return nil, errors.New("ticket: cannot create without an id")
 	}
-	path := filepath.Join(s.TicketsDir(), Filename(id, fields[FieldTitle]))
+	// The title names the file, so the home directory leaves it here as well.
+	path := filepath.Join(s.TicketsDir(), Filename(id, HideHomeIn(fields[FieldTitle])))
 	if _, err := os.Stat(path); err == nil {
 		return nil, fmt.Errorf("ticket: %s already exists", filepath.Base(path))
 	}
 	d := NewDoc(fields, lists, body)
+	if err := hideHome(nil, d); err != nil {
+		return nil, err
+	}
 	if err := WriteAtomic(path, d.Bytes()); err != nil {
 		return nil, err
 	}
@@ -1717,6 +1751,9 @@ func (s *Store) Mutate(idOrPrefix string, fn func(*Ticket) error) (*Ticket, erro
 		return nil, err
 	}
 	if err := fn(t); err != nil {
+		return nil, err
+	}
+	if err := hideHome(raw, t.doc); err != nil {
 		return nil, err
 	}
 	if err := Touch(t.doc, time.Now()); err != nil {

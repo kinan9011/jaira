@@ -57,14 +57,20 @@ mixes committed content with scratch state.
   - Use case: answer a review finding in a few keys, with the answer kept on
     the ticket.
 - **Overview pane.** The cockpit's Overview button shows In work, Queue and Put
-  back. Its Log tab lists what was created or put back in the last seven days,
-  and filters by person, each person in their own colour.
+  back, and above them the open pull requests: which wait for a person, where CI
+  runs, where it is red or a thread is open. Its Log tab lists what was created or put back in the last seven days,
+  and filters by person, each person in their own colour, by lane and by kind (created or put back).
   - Use case: see what runs, what is next and what was parked, in one place.
 - **Epics and `jaira web`.** `jaira epic create`, `add`, `ls` and `show` group
   tickets into features and count done X of Y, follow-ups included. `jaira web`
   opens a page on 127.0.0.1: drag tickets onto epics, click one to read its
   goal, context, definition of done and notes. Epics need a repository with a
-  remote.
+  remote. Its page `/waiting` is made for a phone: the tickets of every board
+  that wait for you, with the cockpit's light and the review's notes.
+  `--allow-host <name>` lets a private proxy on the same machine, such as
+  `tailscale serve`, pass it on, to read only — until you register the phone
+  with `jaira web phone add`: then Face ID opens Execute there, and the cockpit
+  carries it out ([docs/PHONE.md](docs/PHONE.md)).
   - Use case: sort a backlog into features with the mouse, then see how far
     each feature is.
 - **Lanes are agent steps.** A lane can carry a prompt, a model tier and the
@@ -235,7 +241,10 @@ and works outside a board too, for your personal skills only. A file that is an
 older version of one jaira shipped is replaced without `--force`. A file you
 edited is named and left alone, and the command exits 3; `jaira roles install
 --project --force` (or `--global --force`) or `jaira lanes use <id> --force`
-replaces it. `--dry-run` prints the
+replaces it. A lane you edited is named only when jaira ships a newer version
+than the one you edited: `jaira lanes diff <id>` (`--board <name>` for a named
+board) shows what is new and prints the `git apply` command that takes it over
+and keeps your edits. `--dry-run` prints the
 same lines as "would ..." with the same exit code and does not even stamp the
 version.
 
@@ -534,8 +543,11 @@ merge, and the message names who was quicker and where the ticket now is.
 **Writing works offline.** A write is queued, not pushed: sending happens
 after the command, and only in a process that actually wrote something, so
 `jaira list` never waits for a remote. If there is no route, the ticket is
-correct locally, the card says `unsent`, and it goes out with your next
-command. This is also why the board and the git merge driver can write tickets
+correct locally, the card says `unsent`, the command says so once, and it goes
+out with the next jaira command in any worktree of the repository — a command
+that only reads sends it from a detached `jaira fetch`. If somebody else wrote
+the ticket first, the command names them: run `jaira fetch`, which takes their
+version into your file, then repeat your command. This is also why the board and the git merge driver can write tickets
 at all — neither may block on a network.
 
 **The ticket file stays in the code commit as well**, and the two answer
@@ -879,6 +891,33 @@ walk-through in German: **[docs/how-to-work-with-jaira.html](docs/how-to-work-wi
   `.jaira/summary.md` (or `~/.jaira/summary.md`) says in your own words what
   your reader's system needs: its markup, a comment per day, hours split by
   customer.
+- A teamlead can run single workers on another machine that Herdr reaches
+  (`hc machine ls`), so heavy tests stay off your computer and work goes on
+  while it is off. Nothing leaves your computer until you allow it in
+  `~/.jaira/settings.json`: the machine, how many workers may run there at
+  once, and for each project — the folder name of its main checkout here — the
+  clone there:
+
+  ```json
+  "server": {
+    "machine": "build",
+    "max-workers": 2,
+    "projects": { "shop": "~/projects/shop" }
+  }
+  ```
+
+  The machine needs git, flock, hc, Claude Code, jaira with
+  `jaira roles install --global`, and a clone it can push from; a start names
+  everything that is missing and installs nothing. The worker's questions
+  reach the teamlead over the ticket, and `reap.sh` clears away there too,
+  which needs `gh` or `glab` logged in there. Answering 'Trust this folder?'
+  and choosing the permission mode there stay with you. The tab, and the tabs
+  the worker opens itself, carry the label `herdr.space` of the tab the
+  teamlead runs in, by which the Herdr App shows them; started outside the
+  app, they are found with `hc attach <machine>/<terminal>` only. The
+  clone there is recognised by its remotes, over https or ssh alike. The
+  cockpit's Give back hands such a ticket to its worker there, or starts a new
+  one there; while the machine does not answer, the ticket stays where it is.
 - Every question either of them puts to you comes as a choice of two to four
   options, the recommended one first, rather than a paragraph to answer.
 - `jaira roles list` shows the roles the binary you run carries.
@@ -898,8 +937,31 @@ roles. Claude Code loads it by itself from the next session on — from
 `--project` once you have trusted the workspace. Without that install nothing
 changes for anybody.
 
-- Agent reports and task notifications that name a ticket reach the chat as
-  one line, marked as shortened; `/cockpit report <id>` shows them whole.
+- A worker's interim report ("testing done, waiting: bug hunt") is held back:
+  it starts no turn of the model. The frame counts it under `Held back:`, a
+  press on the ticket shows it. Questions, `needs you:`, failures, status lines
+  and anything the mod is not sure about still reach the chat.
+- `"message-filter": "haiku"` in `~/.jaira/settings.json` lets the newest Haiku
+  read the messages the rules are not sure about, one small request each (under
+  3000 tokens, billed to your Claude account). Only its plain "file it" holds a
+  message back; unsure, an error, no network, no answer within ten seconds or a
+  message over 2000 bytes lets it through. `Held back:` counts what a rule and
+  what Haiku held, and `/cockpit report <id>` names the model. Off by default;
+  any other value, or taking the line out, switches it off at once.
+- Of what reaches the chat, short reports arrive whole; a long one is marked
+  as shortened and keeps its first line, its questions and options, and where
+  the work stands. `/cockpit report <id>` shows held and shortened ones whole.
+- A worker whose tab is not working and whose ticket had no news for 20 minutes
+  is reported to the chat once, in the ticket's parent session where that runs.
+- The ticket goes before the wording: where it has a question set, or sits in a
+  lane a person owns, a message about it is never held back and starts with
+  `question:` or `needs you:`. A question nobody told the chat of within about
+  two minutes is told by the cockpit, once.
+- **Accept** and **Give back** start a turn only where that leaves the chat
+  something to do: another ticket can start now, a step after done is open, or
+  something went wrong (no worker started, no pull request opened). The rest is
+  kept at the ticket and comes with the next message as one short line,
+  `Meanwhile, nothing for you to do: accepted K7P2QX, signoff -> done`.
 - Everything the mod shows sits in one frame above the prompt, titled
   `jaira-cockpit`; its head line counts the workers and reviews at work (their
   Herdr tabs, or this session's subagents) and the tickets waiting for you,
@@ -907,18 +969,35 @@ changes for anybody.
   the session cost). The mod keeps no status line of its own.
 - The frame lists the tickets waiting in a lane a person owns that are yours
   (their assignee is a name `jaira whoami` gives you) or nobody's, with
-  **Accept** (moves it to done in the ticket's own worktree; offered only
-  where the next lane ends the board, and refused while an item of the
-  definition of done is open) and **Give back** (asks in a pane of its own
+  **Accept** (moves it to its next lane in the ticket's own worktree, and is
+  refused while an item of the definition of done is open; where an agent
+  works that lane, the ticket's worker is told to go on, or a new one starts,
+  by the rule Give back follows) and **Give back** (asks in a pane of its own
   what is missing, notes it, moves it to in-progress and hands it to the
   worker that carried it while that is still cheaper, else to a new one).
+  On a ticket you gave back before, the Acceptance pane says for each point
+  whether the new review calls it fixed, staying (and why) or unclear, marks
+  the notes that are new, and folds limits you accepted before into one line.
   Three show at first; **+N more** opens the rest with their buttons, **show
-  fewer** closes them. Your teammates' tickets sit in one line (`2 waiting for
-  Berk, Carla`) that opens to show them, with **Discuss** only, and count no
-  more as waiting for you. When a button fails, the error opens whole in a
-  pane of its own.
+  fewer** closes them. When a button fails, the error opens whole in a pane of
+  its own.
 - The **Overview** button opens a board view with In work, Queue and Put back
-  columns; its Log tab filters by person, each person in their own colour.
+  sections. In a repository with several boards it holds the tickets of all of
+  them, each off the default board with its board behind the lane, and names a
+  board it could not read. Above them stand the open pull requests (`jaira pr --all`), read
+  when the pane opens and every five minutes while it stays open: waiting for a
+  person, CI red or open threads, CI running. The number is a link to the pull
+  request. A worker's report that only says a pull request is open and waits for
+  its review and merge is held back. Its Log tab filters by person, each person in their own colour,
+  by lane and by kind (created or put back).
+  Your teammates' tickets sit in one line on top of its Queue tab (`2 waiting
+  for Berk, Carla`) that opens to show them, with **Discuss** only.
+- **Reports**, in the Overview's head, opens the workers' reports, held back or
+  shortened ones too: a list of the tickets that have some, one ticket's, or
+  all of them, newest first; those nobody had read are marked `new`.
+  **+n older** goes on to the older ones, **Newest** back.
+  **Translate** shows them in the `language` set in `~/.jaira/settings.json`
+  (none set: no button). It asks Haiku only when pressed, once per report.
 - A verdict with a reservation gets **Explain**, an open question **Discuss**:
   each opens a Herdr tab of its own. The Explain chat writes its explanation
   onto the ticket and the frame offers it as **Read explanation**. The Discuss
@@ -938,10 +1017,26 @@ changes for anybody.
 - The frame's last line shows the context size and how long the prompt cache
   stays warm, `/compact advised` and a cold cache in the warning colour; a
   prompt of yours onto a cold cache with a large context is held with a
-  choice: send, compact first, start over, cancel.
+  choice: send, compact first, start over, cancel. The dollars it names are the
+  list price of the model that runs, for a cache that lives as long as Claude
+  Code says; for a model the cockpit does not know they are counted at $5 per
+  million input tokens, and it says so. The plugin option `usdPerMTok` puts your
+  own input price before both.
+- About 10 minutes before the prompt cache runs out the teamlead's session gets
+  one short look at the board, which keeps the cache warm: only while a ticket
+  that names it as `parent session` is worked on or waits with a question,
+  only where Claude Code says the cache lives an hour (as on a subscription)
+  and is still warm, and at most three times in a row with nothing else in
+  between. The plugin option `cacheWakes` changes the three; 0 turns it off.
 - After each of your turns a cheap model files it under a conversation
   thread; `/cockpit threads` shows which became a ticket, which wait for your
   answer and which were left lying.
+- `q` opens **Waiting for you**: the open questions of the project, whichever
+  session asked them. One written as a `needs you: <TICKET> | <question>`
+  block with numbered options, or asked with `AskUserQuestion`, stands there
+  word for word, copied without a model. Your answer is noted on the ticket as
+  `answer:`, and every question with its answer is kept on this machine under
+  `~/.jaira/questions/`.
 - `/cockpit ticket <id>` opens a pane with a ticket's reports and what its
   agents used (`~/.jaira/metrics.csv`, one row per session, in the columns of
   `scripts/lane-eval/metrics.sh`).
@@ -1018,7 +1113,8 @@ grows by one with every send-back (parking in blocked does not count);
 ```
 jaira                      open the home screen: your boards, and what each needs
 jaira board                open the board here directly
-jaira web                  the page in the browser: sort tickets into epics, read a ticket and its notes
+jaira web                  the page in the browser: sort tickets into epics, read a ticket and its notes; /waiting: what waits for you
+jaira web phone add        let a phone decide on /waiting (Face ID); ls and rm list and remove phones
 jaira pr [<branch>]        where the branch's pull request stands (threads, CI, reviews); --watch follows it line by line
 jaira init                 prepare a repository
 jaira update               re-apply setup after upgrading
