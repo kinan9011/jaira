@@ -147,8 +147,6 @@ export const busyOf = (repo: string, id: string, name: string) => !!under[`${at(
 export const refusalOf = (repo: string, id: string, name: string) => refusals[`${at(repo, id)}/${name}`] ?? '';
 export const noticeOf = (repo: string, id: string) => [moved[at(repo, id)], notices[at(repo, id)]].filter(Boolean).join(' ');
 
-export const discard = (d: Draft) => drafts.discard(d.repo, d.id, d.key);
-
 export const unqueuedOf = (repo: string, id: string) => queuedOf(queued, repo, id);
 export const dismissUnqueued = (repo: string, id: string, milestone: string) => noteQueue(queued, repo, id, milestone);
 

@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,21 +26,19 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:09:05Z
+updated-at: 2026-12-24T00:11:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
 outcome-what: "Settings has segmented controls and switches, compact cards and lane rows with up, down and on/off; release notes are all on one page; fixed the roadmap arrow keys, long epic short names and ticket rows at phone width. After critique: setting rows share one snippet, dead style rules removed, a failed lane Edit answers at its row. Round 2 (07276fe7): old CSS variable names replaced and their block deleted, with a unit test for undefined var() names; the panel's agent line follows the card's rule (agentLane in edit-ticket/model/panel.ts); an added text that leaves the store in any way forgets its picked lane. Round 3 (critique): the draft store alone forgets a picked lane (spent() removed, gone() takes repo, id, name)."
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, three phone-width faults came from earlier reviews, the redesign's alias block was still there, and the review of 6NACPE found the panel naming agents on rejected tickets and missing them in lanes with no file."
 outcome-resolves: "DoD 1-6, 8, 10-19, 21, 22 met with tests. Round 2 checks on 07276fe7: npm test 405/405, the two touched e2e tests in Chromium (both failed on the old build), go test ./core/web/... ./core/release/... ok, before/after screenshots of every page show no CSS difference. Checked: error paths (refused send then emptied), unusual input (lane with no file, filed, rejected, only-on-ref, Windows path), concurrency (text retyped or emptied while a send is out keeps or drops as before), permissions (nothing new trusted). Open: 7 (no full e2e, Firefox or full go test under the teamlead's load limits), 9 and 20 (person). Round 3: both critique findings done; npm test 405/405, seven answer, Give back and toast e2e tests in Chromium ok; no Go code touched, no release note as nothing visible changes. Checked concurrency (answer box readonly and Give back box disabled while a send is out), error paths (a refused send keeps text and lane), unusual input (emptied text); permissions not touched."
-review-summary: |-
-  core/web/ui/src/features/edit-ticket/model/actions.svelte.ts: spent() does a second time what 07276fe7 moved into the store (drafts.drop tells gone, which calls forgetLane). The answer box is readonly and the Give back box disabled while the send is out, so the text that lands is the text that was sent and drop always runs. Delete spent() and its comment, call drafts.submit directly in sendAnswer and giveBack, and make forgetLane private to store.svelte.ts.
-  core/web/ui/src/features/edit-ticket/model/drafts.ts and store.svelte.ts: "is it an added text" is asked twice, in drop and again in the callback. Let gone take (repo, id, name), like failed beside it, and pass forgetLane itself as the callback; update the one test in drafts.test.ts.
+review-summary: none
 round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Removed: the page padding and the section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter (on implies granted, so never blocked); one stranded and three badly wrapped comments. Left: the lane icon rule stands in entities/lane/model/icon.ts and in widgets/board/ui/Board.svelte until ZQGNKV is merged, whose branch makes Board.svelte use laneIcon; the .muted and .error rules each page has, as everywhere in this UI; EpicsPage keeps its own padding, its phone value differs. Items 6, 21 and 22 wait for the second round."
+review-gaps: "Second pass (07276fe7, adf484e8). Removed: discard() in edit-ticket/model/store.svelte.ts, which only forwarded to drafts.discard once the draft store forgets the picked lane itself (Unsaved.svelte calls drafts.discard, as NewText and SavedText do); in app/tokens.test.ts a style:--name pattern and a backslash replacement that changed nothing. Left: agentLane in edit-ticket/model/panel.ts, as nothing else builds the unknown lane on the page (the board gets it from the server); the .muted and .error rules each page has, as everywhere in this UI. First pass (b517a90e). Removed: the page padding and section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter; stranded comments. Left: EpicsPage keeps its own padding, its phone value differs."
 ---
 
 # Web board redesign: settings and release notes in the new look
@@ -155,3 +153,5 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not fit, it splits off behind-ref, which the board still draws as a card); tokens.test.ts; the aliases replaced one for one; the page layout rules in app/styles.css. No tests were run in this pass. DoD 7 stays open by the load limits (note 2026-12-24 00:05).
 - **2026-12-24 00:07 · Kinan** — critique round 3, for the second finding: forgetLane and lanes are consts declared below drafts in store.svelte.ts, so handing forgetLane over directly throws when the module loads. Move both above drafts, or keep an arrow: (repo, id, name) => forgetLane(repo, id, name).
 - **2026-12-24 00:08 · Kinan** — in-progress round 3: both critique findings done (spent() gone; gone() takes repo,id,name and is forgetLane itself, lanes block moved above drafts). npm test 405/405, 7 answer/Give back/toast e2e by name in Chromium ok. No Go code touched, no go test. No release note: nothing a user can see changes. DoD 7 stays unticked until the full round.
+- **2026-12-24 00:09 · Kinan** — critique round 4, read at adf484e8 (only the two findings of round 3 and the commit that answered them; d784d89a is the same commit before an amend that changed the ticket file alone): both addressed, nothing new. spent() is gone, sendAnswer and giveBack call drafts.submit directly, forgetLane is private to store.svelte.ts and stands above drafts, gone takes (repo, id, name). Both boxes are locked while a send is out (Decide.svelte readonly, Ask.svelte disabled), so drop always runs for a sent text. No tests were run in this pass.
+- **2026-12-24 00:11 · Kinan** — optimize round 2: no behaviour changed. npm test 405/405, go test ./core/web ok, two e2e by name in Chromium ok (the lane picked for an answer; Reject and Delete with Discard). tokens.test.ts still fails on a planted old name. Not run, by the teamlead's load limits: full e2e, Firefox, full go test. Definition-of-done item 7 stays unticked. Testing was not started.
