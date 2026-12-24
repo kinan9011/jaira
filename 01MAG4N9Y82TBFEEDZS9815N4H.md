@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:09:38Z
+updated-at: 2026-12-24T00:11:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -38,7 +38,7 @@ round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Removed: the page padding and the section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter (on implies granted, so never blocked); one stranded and three badly wrapped comments. Left: the lane icon rule stands in entities/lane/model/icon.ts and in widgets/board/ui/Board.svelte until ZQGNKV is merged, whose branch makes Board.svelte use laneIcon; the .muted and .error rules each page has, as everywhere in this UI; EpicsPage keeps its own padding, its phone value differs. Items 6, 21 and 22 wait for the second round."
+review-gaps: "Second pass (07276fe7, adf484e8). Removed: discard() in edit-ticket/model/store.svelte.ts, which only forwarded to drafts.discard once the draft store forgets the picked lane itself (Unsaved.svelte calls drafts.discard, as NewText and SavedText do); in app/tokens.test.ts a style:--name pattern and a backslash replacement that changed nothing. Left: agentLane in edit-ticket/model/panel.ts, as nothing else builds the unknown lane on the page (the board gets it from the server); the .muted and .error rules each page has, as everywhere in this UI. First pass (b517a90e). Removed: the page padding and section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter; stranded comments. Left: EpicsPage keeps its own padding, its phone value differs."
 ---
 
 # Web board redesign: settings and release notes in the new look
