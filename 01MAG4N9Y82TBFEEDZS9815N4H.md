@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:45:06Z
+updated-at: 2026-12-24T01:45:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -235,3 +235,4 @@ Let stand: select() back in $effect (right place, the panel's blur needs it) and
 - **2026-12-24 01:32 · Kinan** — full round done at 2dca48ec: go test -race -count=1 ./... in docker golang:1.27 --network=host under the go lock exit 0 (no FAIL, no data race; 02:06:55-02:11:23, load 1.89->2.87); npm test 405/405; fresh UI build equals committed dist (diff -r exit 0); no old CSS name of the block removed in 07276fe7 in core/web/ui/src or dist (uses, definitions, quoted strings); binary built from this head; npm run e2e whole, under the e2e lock: Chromium 256/256, 0 fail, 0 skip (02:11:23-02:21:25, load at start 2.87, at end 3.13); Firefox 255 pass, 0 fail, 1 skip 'text in a focused ticket box is saved to its own repo when the address moves to another' (02:21:25-02:32:10, load 3.13->2.63). No red test, so no rerun. Function on a throwaway board: settings write ok; two parallel settings writes both landed; logbook_days -3 gives 400; removing a lane that holds a ticket gives 409; write with read-only .jaira gives 500 and changes no file but the server's web.log. origin/feat/web-board (2c7845e6) is in HEAD. DoD 9 and 20 left for a person.
 - **2026-12-24 01:32 · Kinan** — testing: hunt at 2dca48ec: 0 change, 3 pre-existing. Filed as 16ZN4T (focused ticket box not saved on address change) and GADJBX (unknown repository in the address not corrected). Kept here for the person: opening release notes of another repository by address marks the left repository's notes read too (bughunt note on App.svelte:41).
 - **2026-12-24 01:45 · Kinan** — review: done at 2dca48ec
+- **2026-12-24 01:45 · Kinan** — review: fix-now: (1) Release notes open scrolled down after a scrolled page: the scroller .view is shared by all views, set it to the top when the page opens, e2e. (2) First click on Notify me does nothing when notifications were on and the permission was reset to Ask: toggle() in notify.svelte.ts turns off only when permission is granted, else asks; add the case to the Notify me e2e. (3) At 390px an epic ticket row with a very long lane id leaves its frame by 6px: let .lane in TicketCard.svelte and LaneBadge shrink with an ellipsis. No blocker; verdict is accept.
