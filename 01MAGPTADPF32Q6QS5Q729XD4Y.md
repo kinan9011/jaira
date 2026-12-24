@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:22:48Z
+updated-at: 2026-12-24T00:22:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -48,6 +48,7 @@ review-verdict-gaps: |-
   note: elsewhere: internal/cli/web_logbook.go:38 (Filed) goes through a map, so in that same layout the row on the Logbook page can change between reloads; there before this change
   note: elsewhere: core/ticket/store.go:844 (LoggedPerDay) still counts files, so the daily count on the start page of the terminal board counts a ticket filed twice as two; there before this change
   note: elsewhere: Ctrl K search breaks on a ticket with a hand copy under another name (internal/cli/web_search.go:70); there before this change, filed as GJQGEG
+review-check: "Use one terminal for all steps. Nothing touches your own boards.\n1. Paste this. It makes an empty home and repository:\n   J=/home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/review/jaira; export HOME=$(mktemp -d -p ~/ai-tmp); export JAIRA_HOME=$HOME/.jaira; mkdir $HOME/repo; cd $HOME/repo; git init -q; git config user.name Test; git config user.email t@example.invalid; git commit -q --allow-empty -m init; $J init\n2. Paste this. It files one ticket. You see \"Logged\" and \"Filed twice\"; the gate lines before it are expected:\n   ID=$($J create \"Filed twice\" --goal g --context c --dod d --assignee Test --json | $J json get id); $J move $ID --to done --force; $J logbook $ID\n3. Paste this. It puts the same ticket into a second logbook folder. You see two folders with the same file name:\n   cp -r .jaira/logbook/test-* .jaira/logbook/zz-$(date +%Y%m%d); ls .jaira/logbook/*\n4. Run: $J web --port 0 --no-open\n   Open the address it prints. The board shows its lanes, and under Done exactly one card \"Filed twice\". Before the fix the page stayed empty on Loading.\n5. Click the card. The panel opens and says the ticket is filed away in the logbook.\n6. Press Ctrl+C in the terminal, run: $J\n   Press Enter. Under Done there is exactly one card \"Filed twice\". Press q to leave.\n7. Close that terminal: its HOME points at the throwaway folder."
 ---
 
 # Web board stays on Loading when one ticket lies in two logbook folders
