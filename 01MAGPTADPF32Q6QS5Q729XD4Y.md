@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:22:46Z
+updated-at: 2026-12-24T00:22:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -40,6 +40,14 @@ back-count: 3
 question: ""
 test-verdict: "pass: at 2a36ac43 go test -race ./... rc=0, npm test 401/401, npm run build leaves dist unchanged, Firefox e2e 241/241; Chromium e2e run 1 rc=1 240/241 (red: 'a refusal on the page outlives another write and goes when the change is sent again', load 13.44 to 13.45), whole repeat rc=0 241/241 (load 13.34 to 12.12); DoD 1-4 verified; browser probe: two folders, hand copy, broken and unreadable second copy each load with one card and no page error; the change writes nothing, so no two-writer case"
 hunt-verdict: "pass: bughunt done at 2a36ac43, 0 change, 1 pre-existing filed as GJQGEG (Ctrl K search with a hand copy)"
+review-verdict: "accept: all four criteria hold on 2a36ac43 and no defect was found in this ticket's change; one of two Chromium runs was red in a test outside this diff, cause still unknown"
+review-round: 4
+review-verdict-gaps: |-
+  note: elsewhere: of two whole Chromium runs on this head one was red (240 of 241) and one green (241 of 241); Firefox was green (241 of 241). Red was 'a refusal on the page outlives another write and goes when the change is sent again' (core/web/ui/e2e/move.e2e.ts:3096), timeout waiting for #set-days. The cause is not known and another agent looks for it. That test is not in this diff, and it ran before the new test of this ticket, so the new test did not cause it
+  note: limit: with two hand-made copies under different names and none named for the id, for example 'copy of <id>-t.md' and 'my-<id>-t.md', the card can show another copy than the panel. The page loads with one card and nothing is lost; the panel looks files up by name
+  note: elsewhere: internal/cli/web_logbook.go:38 (Filed) goes through a map, so in that same layout the row on the Logbook page can change between reloads; there before this change
+  note: elsewhere: core/ticket/store.go:844 (LoggedPerDay) still counts files, so the daily count on the start page of the terminal board counts a ticket filed twice as two; there before this change
+  note: elsewhere: Ctrl K search breaks on a ticket with a hand copy under another name (internal/cli/web_search.go:70); there before this change, filed as GJQGEG
 ---
 
 # Web board stays on Loading when one ticket lies in two logbook folders
