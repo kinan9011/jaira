@@ -22,7 +22,8 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T15:03:01Z
-updated-at: 2026-12-22T15:03:01Z
+updated-at: 2026-12-24T00:46:51Z
+updated-by: Kinan
 ---
 
 # jaira pull after 'older than its ref' silently throws away a hand edit
