@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:05:23Z
+updated-at: 2026-12-24T00:05:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -145,3 +145,4 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 - **2026-12-23 15:35 · Kinan** — optimize: no behaviour changed. Screenshots of settings and release notes before and after are byte-identical (light, dark, 1440 and 390px); the logbook was only looked at, at 390px light, as its ticket ids are random. npm test 386/386, e2e Chromium 219/219, go test ./core/web/... ok. After merging ZQGNKV check that Board.svelte has no KIND map of its own any more. Testing was not started: it waits for ZQGNKV (note 14:42).
 - **2026-12-23 15:35 · Kinan** — dispatcher: first round done at b517a90e (critique 2 rounds, optimize 1). The ticket stands in testing, but testing has NOT started: it waits until ZQGNKV is in feat/web-board. Then, in this order: move back to in-progress, merge feat/web-board, items 6, 21, 22 and plan step 17, critique, optimize, testing with the hunt (e2e Chromium and Firefox, npm test, go test), fresh review, signoff.
 - **2026-12-23 23:57 · Kinan** — teamlead 2026-12-24, through the dispatcher: do not wait for the merge of ZQGNKV; its head 812bc071 (signoff, review accept) is merged into this branch directly. Second round now: items 6, 21, 22, plan step 17, and Board.svelte must have no KIND map of its own. Then critique, optimize, targeted tests, and stop in testing: no whole browser run and no full round until the teamlead says so, because 29XD4Y and K5M5X2 land first and are taken in before it. Two full rounds run on this machine: Go with --cpus=2, single browser tests only, none under the e2e lock.
+- **2026-12-24 00:05 · Kinan** — in-progress round 2: aliases replaced 1:1; before/after shots of board, panel, epics, roadmap, logbook, settings, notes (light/dark, 1440/390) differ only in the 'Last sync' clock and render jitter on the disabled Notify switch. Board.svelte already uses laneIcon, no KIND map of its own. Not run, by the teamlead's load limits: full npm run e2e (only 'panel names an agent' and 'lane picked for an answer', Chromium), Firefox, full go test (only core/web, core/release). So DoD 7 is unticked; tick it after the full round.
