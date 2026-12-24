@@ -76,14 +76,18 @@ func (m *Model) refMarks() {
 			m.unsent[e.ID] = true
 		}
 	}
-	m.refused = refusedLine(m.refSync.LostRaces())
+	m.refused = refusedLine(m.refSync.LostRaces(), m.refSync.HeldTickets())
 }
 
 // refusedLine says which writes the remote refused because somebody else had
 // written first, and what to do. The board shows it for as long as they are on
 // file and never takes them off: a board nobody looks at has told nobody. A
 // 'jaira fetch' tells the rest and ends it.
-func refusedLine(lost []refsync.LostRace) string {
+//
+// A held ticket stands here as well, for as long as it waits for its answer: a
+// fetch in the background may have met the conflict, and the board's own send
+// names it only where it reaches the remote.
+func refusedLine(lost []refsync.LostRace, held []refsync.Report) string {
 	var who, kept []string
 	for _, l := range lost {
 		if !l.Unsent() {
@@ -112,6 +116,13 @@ func refusedLine(lost []refsync.LostRace) string {
 	}
 	if len(kept) > 0 {
 		parts = append(parts, "not deleted, 'jaira show' prints their version: "+strings.Join(kept, ", "))
+	}
+	if len(held) > 0 {
+		var names []string
+		for _, r := range held {
+			names = append(names, ticket.Handle(r.ID)+" ("+strings.Join(r.Fields, ", ")+")")
+		}
+		parts = append(parts, "held, 'jaira resolve <id>' settles what both sides changed: "+strings.Join(names, ", "))
 	}
 	return strings.Join(parts, " · ")
 }

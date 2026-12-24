@@ -265,6 +265,10 @@ func (s *Server) FetchNow() {
 	err := recovered(s.Fetch)
 	if err != nil {
 		s.logf("fetch failed: %v", err)
+	} else {
+		// The fetch sends too, and nobody reads what it met: what it left in the
+		// queue is sent once more here, and the push error says what is true now.
+		_ = s.pushNow()
 	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
@@ -279,11 +283,11 @@ func (s *Server) pushNow() error {
 	s.pushing.Lock()
 	defer s.pushing.Unlock()
 	err := recovered(s.Push)
-	if err != nil {
-		s.logf("push failed: %v", err)
-	}
 	s.mu.Lock()
 	defer s.mu.Unlock()
+	if err != nil && err.Error() != s.sync.PushError { // not every minute anew
+		s.logf("push failed: %v", err)
+	}
 	s.sync.LastPush = time.Now()
 	s.sync.PushError = errText(err)
 	return err

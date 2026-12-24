@@ -1086,3 +1086,65 @@ func TestReleaseNotesUnreadOnceThenSeen(t *testing.T) {
 		t.Fatalf("dev build got latest %q", info.Latest)
 	}
 }
+
+// What the phone signs is a ticket's words as they stand, so those stay; all
+// else that names a directory of this machine is shortened, and only for it.
+func TestHubHidesLocalPathsFromTheProxy(t *testing.T) {
+	const phone = "board.example.ts.net"
+	t.Setenv("HOME", filepath.Join(t.TempDir(), "ada"))
+	t.Setenv("USERPROFILE", os.Getenv("HOME"))
+	f := newFixture(t, "beta", "beta-two")
+	root := f.root("beta")
+	f.hub.Start, f.hub.AllowHost = root, phone
+	f.hub.Reconcile()
+	_, hd := f.hub.repo(httptest.NewRecorder(), RepoKey(root))
+	hd.LocalDirs = func() []string { return []string{"/srv/git/beta", ""} }
+	src := hd.Server.Source.(*fakeSource)
+	in := filepath.Join(root, ".jaira") + " and " + root + "-two and /srv/git/beta."
+	src.waiting = &Waiting{Me: "ada", Problems: []string{in}, Tickets: []WaitingTicket{{Ticket: map[string]any{"review_gaps": in}}}}
+	hd.Server.Refused = func() []string { return []string{in} }
+	ask := func(host, path string, v any) {
+		r := httptest.NewRequest("GET", path, nil)
+		r.Host = host
+		w := httptest.NewRecorder()
+		f.hub.Handler().ServeHTTP(w, r)
+		if err := json.Unmarshal(w.Body.Bytes(), v); err != nil {
+			t.Fatalf("%s: %v\n%s", path, err, w.Body)
+		}
+	}
+	short := filepath.Join("beta", ".jaira") + " and " + root + "-two and beta."
+	var st Sync
+	if ask(phone, "/api/sync", &st); len(st.Refused) != 1 || st.Refused[0] != short {
+		t.Errorf("sync: %q, want %q", st.Refused, short)
+	}
+	var wait struct {
+		Problems []string
+		Tickets  []struct{ Ticket map[string]any }
+	}
+	ask(phone, "/api/waiting", &wait)
+	if len(wait.Problems) != 1 || wait.Problems[0] != short || len(wait.Tickets) != 1 || wait.Tickets[0].Ticket["review_gaps"] != in {
+		t.Errorf("waiting: %+v", wait)
+	}
+	if ask("127.0.0.1:4747", "/api/sync", &st); st.Refused[0] != in {
+		t.Errorf("the reader on this machine: %q", st.Refused)
+	}
+}
+
+// The fetch sends in another process, so what the last push said is out of date
+// after it.
+func TestAFetchBringsThePushErrorUpToDate(t *testing.T) {
+	waits := errors.New("the remote was not reached; 1 change(s) wait to be sent")
+	fetchErr, pushErr := errors.New("offline"), waits
+	s := &Server{Source: &fakeSource{}, Fetch: func() error { return fetchErr }, Push: func() error { return pushErr }}
+	_ = s.pushNow()
+	pushErr = nil
+	s.FetchNow()
+	if got := s.SyncState().PushError; got != waits.Error() {
+		t.Errorf("nothing was reached: push error %q", got)
+	}
+	fetchErr = nil
+	s.FetchNow()
+	if got := s.SyncState().PushError; got != "" {
+		t.Errorf("all is sent, and the page says %q", got)
+	}
+}

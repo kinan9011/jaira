@@ -454,7 +454,7 @@ func TestAKilledFlushMergesAgainToTheSameFile(t *testing.T) {
 	if err := ada.syncer.Box.Drop(id); err != nil {
 		t.Fatal(err)
 	}
-	if err := ada.syncer.Box.QueueBased(id, []byte(old.Content), []byte(old.Base), old.Lease, old.By); err != nil {
+	if err := ada.syncer.Box.QueueBased(id, []byte(old.Content), []byte(old.Base), old.Lease, old.Seen, old.By); err != nil {
 		t.Fatal(err)
 	}
 	if r := one(t, ada); r.Outcome != outbox.Held {

@@ -112,6 +112,11 @@ type Entry struct {
 	// Lease it survives being superseded.
 	Base string `json:"base,omitempty"`
 
+	// Seen is the commit the ref was at when the first unsent ticket write was
+	// made: what a delete queued over a write without a known base
+	// (gitref.NoBase) leases, so it takes no teammate's later write along.
+	Seen string `json:"seen,omitempty"`
+
 	// Over is the digests of the ticket contents this write superseded. A
 	// push can land without the entry being settled, and the ref then holds
 	// one of them: the state to merge from. Goes wherever Base goes.
@@ -189,24 +194,25 @@ func (b *Box) legacyPath(id string) string { return filepath.Join(b.Dir, id+".js
 // ticket. Superseding is correct rather than lossy: the entry carries the whole
 // ticket, so the newer bytes already contain everything the older ones said.
 func (b *Box) Queue(id string, op Op, content []byte, lease, by string) error {
-	return b.queueKind(KindTicket, id, "", op, content, lease, by, nil, nil)
+	return b.queueKind(KindTicket, id, "", op, content, lease, by, nil, nil, "")
 }
 
-// QueueBased is Queue for a ticket write whose file held base before it.
-func (b *Box) QueueBased(id string, content, base []byte, lease, by string) error {
-	return b.queueKind(KindTicket, id, "", OpWrite, content, lease, by, nil, base)
+// QueueBased is Queue for a ticket write whose file held base before it, while
+// the ref was at the commit seen.
+func (b *Box) QueueBased(id string, content, base []byte, lease, seen, by string) error {
+	return b.queueKind(KindTicket, id, "", OpWrite, content, lease, by, nil, base, seen)
 }
 
 // QueueMilestone files a pending write of a milestone file, under the same
 // rules: whole content, the lease the remote last confirmed, superseding any
 // earlier unsent write of the same milestone.
 func (b *Box) QueueMilestone(key, file string, op Op, content []byte, lease, by string) error {
-	return b.queueKind(KindMilestone, key, file, op, content, lease, by, nil, nil)
+	return b.queueKind(KindMilestone, key, file, op, content, lease, by, nil, nil, "")
 }
 
 // QueueEpic files a pending write of an epic, under the same rules.
 func (b *Box) QueueEpic(name string, content []byte, lease, by string) error {
-	return b.queueKind(KindEpic, name, "", OpWrite, content, lease, by, nil, nil)
+	return b.queueKind(KindEpic, name, "", OpWrite, content, lease, by, nil, nil, "")
 }
 
 // PendingEpic returns the unsent write of one epic. It is what an epic is
@@ -219,11 +225,11 @@ func (b *Box) PendingEpic(name string) (Entry, bool) { return b.pendingKind(Kind
 // "none"), which are sent as a commit of their own. Later edits replace the
 // content and leave the migration as it is.
 func (b *Box) QueueMigration(key, file string, migrated []byte, from, by string) error {
-	return b.queueKind(KindMilestone, key, file, OpWrite, migrated, "", by, &Migration{File: file, Content: string(migrated), From: from}, nil)
+	return b.queueKind(KindMilestone, key, file, OpWrite, migrated, "", by, &Migration{File: file, Content: string(migrated), From: from}, nil, "")
 }
 
 // queueKind is what all of those are.
-func (b *Box) queueKind(kind Kind, key, file string, op Op, content []byte, lease, by string, mig *Migration, base []byte) error {
+func (b *Box) queueKind(kind Kind, key, file string, op Op, content []byte, lease, by string, mig *Migration, base []byte, seen string) error {
 	if strings.TrimSpace(key) == "" {
 		return errors.New("outbox: no id")
 	}
@@ -238,7 +244,7 @@ func (b *Box) queueKind(kind Kind, key, file string, op Op, content []byte, leas
 	e := Entry{
 		ID: key, Op: op, Ref: ref, Kind: kind,
 		Lease: lease, Content: string(content), File: file,
-		QueuedAt: now, UpdatedAt: now, By: by, Migration: mig, Base: string(base),
+		QueuedAt: now, UpdatedAt: now, By: by, Migration: mig, Base: string(base), Seen: seen,
 	}
 	unlock, err := b.lock()
 	if err != nil {
@@ -247,16 +253,17 @@ func (b *Box) queueKind(kind Kind, key, file string, op Op, content []byte, leas
 	defer unlock()
 	if old, ok := b.pendingKind(kind, key); ok {
 		// Which lease wins: the queued one, the newer entry carries on from it.
-		// Two cases keep their own. A delete over an unknown base has no merge
-		// to settle it with. A ticket write over a delete has a file that came
-		// back from elsewhere, so its own check knows what it was built on; not
-		// where that found no ref (the write would bring a removed one back),
+		// One case keeps its own. A ticket write over a delete has a file that
+		// came back from elsewhere, so its own check knows what it was built on;
+		// not where that found no ref (the write would bring a removed one back),
 		// nor after a merge (the merged file keeps the teammate's updated-by and
 		// can pass for their write).
-		ownLease := op == OpDelete && old.Lease == gitref.NoBase ||
-			kind == KindTicket && op == OpWrite && old.Op == OpDelete && lease != "" && !old.Merged
+		ownLease := kind == KindTicket && op == OpWrite && old.Op == OpDelete && lease != "" && !old.Merged
 		if !ownLease {
-			e.Lease, e.Base = old.Lease, old.Base
+			e.Lease, e.Base, e.Seen = old.Lease, old.Base, old.Seen
+			if op == OpDelete && old.Lease == gitref.NoBase && old.Seen != "" {
+				e.Lease = old.Seen
+			}
 			if kind == KindTicket && op == OpWrite && old.Op == OpWrite {
 				e.Over = old.Over
 				if d := digest([]byte(old.Content)); d != digest(content) && !slices.Contains(e.Over, d) {

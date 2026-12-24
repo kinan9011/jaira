@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"sort"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/BeMuCa/jaira/core/epic"
@@ -40,6 +41,8 @@ type webSource struct {
 	// pushing is held by a push, which runs outside mu, and by actAsNow while
 	// it renames who acts: the syncer reads Actor while it flushes.
 	pushing sync.Mutex
+	// failed is what the last push said of the tickets it could not send.
+	failed atomic.Pointer[[]string]
 	// cfgPath is the git config every working tree of the clone shares, where
 	// 'git remote add' and 'git config jaira.remote' write; cfgSig is its size
 	// and mtime as last looked at. reopen is sticky: once the remote changed
@@ -127,7 +130,20 @@ func (w *webSource) actAsNow() {
 func (w *webSource) push() error {
 	w.pushing.Lock()
 	defer w.pushing.Unlock()
-	return webPush(w.y)
+	failed, err := webPush(w.y)
+	w.failed.Store(&failed)
+	return err
+}
+
+// unsentLines are the ticket writes that need a person, a line each: refused,
+// held, or failed at the last push. The page shows them among the warnings of
+// the board.
+func (w *webSource) unsentLines() []string {
+	lines := webRefused(w.y)
+	if f := w.failed.Load(); f != nil {
+		lines = append(lines, *f...)
+	}
+	return lines
 }
 
 // signoff is the lane whose tickets the epic's progress counts apart: finished,

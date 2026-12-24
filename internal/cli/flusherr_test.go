@@ -88,7 +88,7 @@ func TestEveryCLICallerReportsBeforeTheFlushError(t *testing.T) {
 	})
 	t.Run("webPush", func(t *testing.T) {
 		y, want := failingFlush(t)
-		if err := webPush(y); err == nil || !strings.Contains(err.Error(), ".lock") {
+		if _, err := webPush(y); err == nil || !strings.Contains(err.Error(), ".lock") {
 			t.Errorf("push_error: %v", err)
 		}
 		if got := strings.Join(webRefused(y), "\n"); !strings.Contains(got, want) {

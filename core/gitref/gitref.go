@@ -154,6 +154,12 @@ func (r *Repo) Usable() error {
 	return nil
 }
 
+// URL is where the board's remote points.
+func (r *Repo) URL() (string, error) {
+	out, _, err := r.run("", "remote", "get-url", r.remote())
+	return strings.TrimSpace(out), err
+}
+
 // NoRemoteHint explains a missing remote the way somebody can act on it.
 //
 // It is exported for the same reason RemoteName is: a command that has to tell

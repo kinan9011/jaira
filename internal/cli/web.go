@@ -386,7 +386,10 @@ func addrInUse(err error) bool {
 // and an entry git refused is a report, not an error. A command prints those
 // reports as warnings (flushRefs); the page has nowhere to print, so every way
 // of not arriving becomes the error it shows as "push failed".
-func webPush(y *refsync.Syncer) error {
+//
+// failed are the lines about tickets that found the remote and were not taken,
+// for a reason that is no conflict.
+func webPush(y *refsync.Syncer) (failed []string, err error) {
 	reports, err := y.Flush()
 	// Every one of them: the first alone could hide the held ticket whose
 	// fields the page has to show.
@@ -406,6 +409,9 @@ func webPush(y *refsync.Syncer) error {
 			lines = append(lines, name+": someone else wrote it first; the change was merged into theirs and goes out with the next send")
 		case r.Err != nil:
 			lines = append(lines, fmt.Sprintf("%s is %s: %v", name, r.Outcome, r.Err))
+			if r.Kind == outbox.KindTicket && r.Outcome == outbox.Failed {
+				failed = append(failed, fmt.Sprintf("%s could not be sent: %v", name, r.Err))
+			}
 		default:
 			lines = append(lines, fmt.Sprintf("%s is %s", name, r.Outcome))
 		}
@@ -414,16 +420,17 @@ func webPush(y *refsync.Syncer) error {
 		lines = append(lines, err.Error())
 	}
 	if len(lines) > 0 {
-		return errors.New(strings.Join(lines, "; "))
+		return failed, errors.New(strings.Join(lines, "; "))
 	}
 	if queued, err := y.Box.List(); err == nil && len(queued) > 0 {
-		return fmt.Errorf("the remote was not reached; %d change(s) wait to be sent", len(queued))
+		return failed, fmt.Errorf("the remote was not reached; %d change(s) wait to be sent", len(queued))
 	}
-	return nil
+	return failed, nil
 }
 
-// webRefused is what the page shows of the refused writes on file. It only shows
-// them: a page nobody looks at has told nobody, so they stay on file until a
+// webRefused is what the page shows of the refused writes on file, and of the
+// tickets that are held: those are read off the queue, which knows them until
+// they are settled, whoever met the conflict. It only shows them: a page nobody looks at has told nobody, so they stay on file until a
 // command has printed them or a fetch has taken the other version in.
 func webRefused(y *refsync.Syncer) []string {
 	var out []string
@@ -432,6 +439,9 @@ func webRefused(y *refsync.Syncer) []string {
 			_, text := lostLine(l.Report)
 			out = append(out, strings.TrimPrefix(text, "jaira: "))
 		}
+	}
+	for _, r := range y.HeldTickets() {
+		out = append(out, r.TicketLine())
 	}
 	return out
 }

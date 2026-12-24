@@ -116,6 +116,9 @@ type Handle struct {
 	// Root is the board root the repository resolved to when it is not the
 	// root asked for - Open walks up from a subdirectory. "" means as asked.
 	Root string
+	// LocalDirs are the directories of this machine its answers may name, which
+	// a reader who comes through AllowHost is not told; nil for none.
+	LocalDirs func() []string
 	// StateDir is the working tree's state directory, where the release notes
 	// the page and the terminal board have read are recorded. "" records none.
 	StateDir string
@@ -624,7 +627,7 @@ func (h *Hub) Handler() http.Handler {
 	phoneRoutes(mux, h.onStart)
 	mux.HandleFunc("GET /api/sync", h.onStart((*Server).handleSync)) // /waiting shows it
 	mux.Handle("/", getOnly(pageHandler()))
-	return logRequests(h.Log, guard(h.AllowHost, h.startOnly(mux)))
+	return logRequests(h.Log, guard(h.AllowHost, h.hidePaths(h.startOnly(mux))))
 }
 
 // startKey is the key of the Start repository, "" for none.

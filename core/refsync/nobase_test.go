@@ -8,6 +8,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/BeMuCa/jaira/core/gitref"
 	"github.com/BeMuCa/jaira/core/outbox"
 	"github.com/BeMuCa/jaira/core/ticket"
 )
@@ -366,5 +367,49 @@ func pairRow(t *testing.T, root, id, queued, next, by, team, when string) {
 		check(strings.Contains(ref, "MINE") && strings.Contains(ref, "ADA"), "the own write did not arrive:\n%s", ref)
 	default:
 		check(strings.Contains(ref, "MINE"), "the filed ticket did not arrive:\n%s", ref)
+	}
+}
+
+// A delete over an unsent write whose base is unknown leases the ref as that
+// write saw it: what a teammate wrote since stays, fetched or not.
+func TestADeleteOverAnUnknownBaseTakesNoLaterWriteAlong(t *testing.T) {
+	for _, team := range []string{"nobody", "wrote", "wrote and was fetched", "wrote between two edits"} {
+		t.Run(team, func(t *testing.T) {
+			ada, grace, id, remote := bothHold(t)
+			put(t, ticketPath(t, ada, id), fm(t, fileOf(t, ada, id), ticket.FieldUpdatedBy, "somebody"))
+			setField(t, ada, id, "goal", "MINE")
+			if e, _ := ada.syncer.Pending(id); e.Lease != gitref.NoBase {
+				t.Fatalf("lease %q; the base should be unknown", e.Lease)
+			}
+			if team != "nobody" {
+				setField(t, grace, id, "context", "TEAM")
+				sent(t, grace)
+			}
+			if team == "wrote and was fetched" || team == "wrote between two edits" {
+				fetch(t, ada)
+			}
+			if team == "wrote between two edits" {
+				setField(t, ada, id, "goal", "MINE AGAIN")
+			}
+			if _, err := ada.store.Delete(id, nil); err != nil {
+				t.Fatal(err)
+			}
+			got := flush(t, ada)
+			if team == "nobody" {
+				if len(got) != 1 || got[0].Outcome != outbox.Sent || onRemote(t, remote, id) {
+					t.Fatalf("the delete was not carried out: %+v", got)
+				}
+				return
+			}
+			if len(got) != 1 || got[0].Outcome != outbox.Rejected {
+				t.Errorf("want the delete refused, got %+v", got)
+			}
+			if !strings.Contains(remoteOf(t, remote, id), "TEAM") {
+				t.Error("the teammate's write is gone from the remote")
+			}
+			if len(ada.syncer.LostRaces()) != 1 {
+				t.Error("the refused delete is not on file for the next command")
+			}
+		})
 	}
 }

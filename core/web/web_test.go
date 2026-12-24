@@ -14,6 +14,7 @@ import (
 )
 
 type fakeSource struct {
+	waiting    *Waiting
 	epics      []Epic
 	unassigned []Ticket
 	assigned   []string
@@ -68,8 +69,13 @@ func (f *fakeSource) SetEpic(name string, edit EpicEdit) error {
 	f.assigned = append(f.assigned, "="+name+"/"+*edit.Title)
 	return nil
 }
-func (f *fakeSource) Lanes() ([]Lane, error)    { return nil, f.err }
-func (f *fakeSource) Waiting() (Waiting, error) { return Waiting{Me: "ada"}, f.err }
+func (f *fakeSource) Lanes() ([]Lane, error) { return nil, f.err }
+func (f *fakeSource) Waiting() (Waiting, error) {
+	if f.waiting != nil {
+		return *f.waiting, f.err
+	}
+	return Waiting{Me: "ada"}, f.err
+}
 
 func do(t *testing.T, h http.Handler, method, target, body string, hdr ...string) *httptest.ResponseRecorder {
 	t.Helper()

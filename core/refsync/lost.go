@@ -97,6 +97,55 @@ func (y *Syncer) LostRaces() []LostRace {
 	return out
 }
 
+// HeldTickets are the queued ticket writes that wait for 'jaira resolve', as
+// Flush reports them, without asking the remote.
+func (y *Syncer) HeldTickets() []Report {
+	if y == nil || y.Usable() != nil {
+		return nil
+	}
+	entries, err := y.Box.List()
+	if err != nil {
+		return nil // the next flush says why
+	}
+	var out []Report
+	for _, e := range entries {
+		if fields := e.Held(); len(fields) > 0 {
+			out = append(out, Report{Filed: y.filedAs(e.ID),
+				Result: outbox.Result{ID: e.ID, Kind: outbox.KindTicket, Op: e.Op, Outcome: outbox.Held, Fields: fields}})
+		}
+	}
+	return out
+}
+
+// filedAs is the file name of a ticket that is filed away and not on the board,
+// "" for any other.
+func (y *Syncer) filedAs(id string) string {
+	if y.Store == nil {
+		return ""
+	}
+	if _, here := y.localPath(id); here {
+		return ""
+	}
+	if p, ok := y.Store.FiledAwayIDs()[id]; ok {
+		return filepath.Base(p)
+	}
+	return ""
+}
+
+// Settled reports that a hold on file is over: the ticket is no longer held in
+// the working tree that met it, so telling people to resolve it would be wrong.
+func (y *Syncer) Settled(l LostRace) bool {
+	if l.Kind != outbox.KindTicket || l.Outcome != outbox.Held {
+		return false
+	}
+	tree := y
+	if l.Root != "" {
+		tree = y.inTree(l.Root)
+	}
+	e, queued := tree.Box.Pending(l.ID)
+	return !queued || len(e.Held()) == 0
+}
+
 // Told removes refused writes from file. It is called after they were shown.
 func (y *Syncer) Told(ls []LostRace) {
 	for _, l := range ls {

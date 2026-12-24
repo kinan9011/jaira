@@ -7,6 +7,7 @@ import (
 	"testing"
 
 	"github.com/BeMuCa/jaira/core/gitref"
+	"github.com/BeMuCa/jaira/core/outbox"
 	"github.com/BeMuCa/jaira/core/refsync"
 	"github.com/BeMuCa/jaira/core/ticket"
 )
@@ -76,5 +77,15 @@ func TestTheBoardShowsAWriteThatWasNotSent(t *testing.T) {
 	}
 	if m.refused != "" {
 		t.Errorf("dealt with and still shown: %q", m.refused)
+	}
+}
+
+// A fetch in the background may have met the conflict; the board says so even
+// where its own send reaches nothing, and until it is settled.
+func TestTheBoardNamesAHeldTicketWithoutARemote(t *testing.T) {
+	held := []refsync.Report{{Result: outbox.Result{ID: "01AAAAAAAAAAAAAAAAAAAAAAAB", Kind: outbox.KindTicket, Outcome: outbox.Held, Fields: []string{"goal"}}}}
+	got := refusedLine(nil, held)
+	if !strings.Contains(got, "AAAAAB (goal)") || !strings.Contains(got, "jaira resolve") || strings.Contains(got, "jaira fetch") {
+		t.Errorf("the board says %q", got)
 	}
 }

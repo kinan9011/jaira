@@ -1,2 +1,3 @@
 - Start `jaira web --allow-host <name>` in the repository the phone should see: `/waiting` and everything else reachable through the proxy cover that one repository, without its settings and lane editor; on the computer itself the page still shows every repository.
 - ! Give `jaira web --allow-host <name>` a port no other `jaira web` listens on (`--port 7420`, say): it no longer joins a server that already runs, which would not have the flag, but exits non-zero; it does not go with `--install-service` either.
+- Look for a file's place on the computer itself: what a reader sees through `--allow-host` names no directory of this machine any more, only the last part of the path.

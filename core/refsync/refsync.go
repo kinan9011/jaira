@@ -222,8 +222,9 @@ func (y *Syncer) Record(id string, content []byte) error {
 		return err
 	}
 	var base []byte
+	seen := lease
 	if a, ok := y.approvedState(id); ok {
-		base = a.file
+		base, seen = a.file, a.ref
 		if cur, _, err := y.Repo.Read(id); err != nil || !bytes.Equal(toLF(cur), toLF(a.file)) {
 			lease = a.sha
 		}
@@ -232,7 +233,7 @@ func (y *Syncer) Record(id string, content []byte) error {
 	old, _ := y.Box.Pending(id)
 	err = y.Box.Remember(id, content, base, []byte(old.Content))
 	if err == nil {
-		err = y.Box.QueueBased(id, content, base, lease, y.Actor)
+		err = y.Box.QueueBased(id, content, base, lease, seen, y.Actor)
 	}
 	if err != nil {
 		y.keepUnqueued(old, content)
@@ -1084,11 +1085,7 @@ func (y *Syncer) Flush() ([]Report, error) {
 			_ = y.fileLost(rep)
 		}
 		if rep.Outcome == outbox.Held {
-			if _, here := y.localPath(r.ID); !here && y.Store != nil {
-				if p, ok := y.Store.FiledAwayIDs()[r.ID]; ok {
-					rep.Filed = filepath.Base(p)
-				}
-			}
+			rep.Filed = y.filedAs(r.ID)
 		}
 		if r.Outcome == outbox.Rejected && !rep.OnFile && rep.TicketLine() != "" {
 			// A merged ticket write is still queued or needs no sending, so

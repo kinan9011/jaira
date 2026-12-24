@@ -23,6 +23,7 @@ import (
 	"github.com/BeMuCa/jaira/core/milestone"
 	"github.com/BeMuCa/jaira/core/outbox"
 	"github.com/BeMuCa/jaira/core/pr"
+	"github.com/BeMuCa/jaira/core/project"
 	"github.com/BeMuCa/jaira/core/session"
 	"github.com/BeMuCa/jaira/core/settings"
 	"github.com/BeMuCa/jaira/core/tag"
@@ -43,7 +44,25 @@ func openWebRepo(root string) (*web.Handle, error) {
 		srv.Push = src.push
 		srv.Refused = func() []string { return webRefused(src.y) }
 	}
-	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Logbook: src, Config: src, Search: src.Search, Root: src.root, StateDir: src.s.StateDir()}, nil
+	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Logbook: src, Config: src, Search: src.Search, Root: src.root, LocalDirs: src.localDirs, StateDir: src.s.StateDir()}, nil
+}
+
+// localDirs are the directories a line of the page can name: the board and the
+// repository around it, the other working trees a write can belong to, removed
+// ones included, jaira's own directory and a remote that is a directory here.
+func (w *webSource) localDirs() []string {
+	dirs := append([]string{w.root, w.s.RealRoot(), w.s.WorkTree(), w.s.StateDir()}, project.Trees(w.root)...)
+	// <home>/state/<tree>: what is told apart from it lies beside the tree's.
+	dirs = append(dirs, filepath.Dir(filepath.Dir(w.s.StateDir())))
+	if w.y.Usable() == nil {
+		for _, l := range w.y.LostRaces() {
+			dirs = append(dirs, l.Root)
+		}
+		if url, err := w.y.Repo.URL(); err == nil {
+			dirs = append(dirs, url)
+		}
+	}
+	return dirs
 }
 
 // WatchDirs are the directories a change in which the page shows live: the
@@ -116,7 +135,7 @@ func (w *webSource) Board(name, q string) (*web.Board, error) {
 		return nil, err
 	}
 	warnings = append(warnings, problems...)
-	warnings = append(warnings, webRefused(w.y)...)
+	warnings = append(warnings, w.unsentLines()...)
 
 	now := w.clock()
 	mine := onBoard(all, board)
@@ -292,7 +311,7 @@ func (w *webSource) Scan() (web.Scanned, error) {
 		fmt.Fprintf(h, "window|%s\n", ticket.LogbookWindowStart(now, days).Format("2006-01-02"))
 	}
 	// Shown among the warnings, and gone once a command has told them.
-	for _, line := range webRefused(w.y) {
+	for _, line := range w.unsentLines() {
 		fmt.Fprintf(h, "refused|%s\n", line)
 	}
 	if w.y.Usable() == nil {

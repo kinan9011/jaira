@@ -14,3 +14,5 @@
 - Run 'jaira resolve <id> --take-ours' or '--take-theirs' when 'merge-conflicts' was hand-edited into something that is not a list: it settles the parked fields instead of reporting a release that did not happen.
 - Expect a write to be merged or held, never put over the ref, when 'updated-at' is missing or unreadable in the ticket file or on its ref and the file is not the ref's own bytes.
 - Read "sent" when two sends run at once: a write the other one delivered is no longer reported as waiting or as a failed push.
+- Look at the warnings of the web board and at the line under the terminal board for a held ticket: both name it until 'jaira resolve' settles it, also when a fetch in the background met the conflict; the web board names a ticket that could not be sent there too.
+- Run 'jaira pull <id>' before a delete that is refused because a teammate wrote the ticket after your unsent edit: the delete no longer takes their write along.

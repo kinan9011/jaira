@@ -385,6 +385,9 @@ func tellLostRaces(all bool) {
 	}
 	var errs []error
 	for _, l := range lost {
+		if refs.Settled(l) {
+			continue // resolved since: it goes from file unsaid
+		}
 		payload, text := lostLine(l.Report)
 		errs = append(errs, warnRef(payload, "%s", text))
 	}
