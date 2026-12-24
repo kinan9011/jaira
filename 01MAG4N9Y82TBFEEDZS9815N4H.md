@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:07:40Z
+updated-at: 2026-12-24T02:07:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -94,7 +94,7 @@ review-check: |-
 - [x] A long epic short name can be read in full on the epic's sheet (EpicList.svelte), also without a mouse
   proof: e2e 'a long epic short name can be read in full at 390px/1440px'; EpicList.svelte .name
 - [x] At 390px an epic's ticket row that counts through another ticket and says its file is behind the ref stays inside its frame (TicketCard.svelte; checked in a browser)
-  proof: e2e 'at phone width no combination of marks and lane id takes an epic ticket row out of its frame'; TicketCard.svelte .lane and media block, LaneBadge.svelte
+  proof: e2e 'no combination of marks and lane id takes an epic ticket row out of its frame or cuts an ordinary lane name'; TicketCard.svelte .lane and media block, LaneBadge.svelte
 - [x] a choice of up to four values is a segmented control, a longer one (also when the file holds a hand-written value) a dropdown; the value the file holds is always shown, and a refused pick goes back to it with the server's words under its row; unit test and e2e
   proof: settings.test.ts 'a known choice reads as words...'; e2e 'up to four values are a segmented control...' and 'a refused ... goes back to the saved value'
 - [x] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
