@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:19:25Z
+updated-at: 2026-12-24T06:19:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -37,8 +37,8 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Round on 00dba67b. Removed: TestSendBackOutOfHumanClosesTheQuestion in internal/tui/sendback_test.go (TestTerminalMoveKeepsAQuestionNotShown checks the same send-back); 'shown' beside 'answers' in the page's Answer move (core/move.Move takes answers first, so it was never read; spec says so now); a one-use variable in internal/tui/signoff.go. Put back in place: the comment of beginDrag in move.svelte.ts, and the e2e test 'a move empties only the question the screen showed', which ran after 'no page error in any of it' and so was not covered by it. Left: bulk move resolves the ids twice (byTicket for from and for shown), a few file reads on a person's click; page (panel.ts answerNote) and core/move closeQuestion both write 'Question was:', because POST notes makes no move and an older page may send it; one more one-line strings.Fields/Join beside private helpers elsewhere; the non-blank question check in columns.ts, card.ts and places.ts decides three different things. Earlier round (d07d7906): tests only, a special case and two needless conditions."
-test-verdict: "fail: DoD 6/8 unmet - TUI and web moves empty a question set after the screen was shown; all suites green at d07d7906 (go -race, npm 406/406, e2e Chromium 257/257, Firefox 256 + 1 older skip)"
-hunt-verdict: "fail: bughunt done at d07d7906, 2 change findings (1 blocker: a move empties an unread question; 1 edge: lane contract reading question), 0 pre-existing"
+test-verdict: "pass: at dae06f86 go vet and go test -race ./... rc 0, npm test 407/407, dist equals fresh build, e2e Chromium 258/258, Firefox 257 pass 1 older skip 0 fail; DoD 1-10 checked, all proof names exist; Give back, forced retry and panel Move button driven in both browsers with a question set meanwhile; refused moves change nothing, 10/10 racing moves leave one note"
+hunt-verdict: "pass: bughunt done at dae06f86, 0 blocker; 1 change edge (note for the person), 2 pre-existing (VHPKBJ exists, 4VDFJP filed)"
 ---
 
 # An answered question no longer counts as open once the ticket moves on
