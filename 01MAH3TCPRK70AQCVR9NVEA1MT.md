@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:47:34Z
+updated-at: 2026-12-24T04:48:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -99,3 +99,4 @@ Input classes: paths, Windows and platform do not apply, nothing touches files b
 Rebuild core/web/ui/dist after 1 and 2.
 Let stand: closing the question once in core/move.Move, read before Stage and judged inside the last Mutate (pre-process note 04:04); an explicitly set question replaces the old text without a note, also when that move is then refused (same note, decision 3); 'jaira set board=' keeps the question (note 04:13); the page still writes its own 'Question was:' line and Move skips the second one (definition-of-done item 7).
 - **2026-12-24 04:47 · Kinan** — in-progress round 2: fixed critique finding 1 (signoff with an open question now reads Asks you). A question set in signoff survives a move out (signoff is not a question lane), so the e2e goes back through human to clear it. Trap: the Go binary is ./cmd/jaira; a failed build leaves the old binary in the scratch folder and e2e goes red on the old dist.
+- **2026-12-24 04:48 · Kinan** — dispatcher: round 2 (fedcec70) answered only point 1 of the critique note of 04:42. Checked in the tree: point 2 (panel.ts startLane still has the third parameter status; Decide.svelte and panel.test.ts pass it) and point 3 (question_test.go TestMoveKeepsAQuestionSetMeanwhile checks no 'Question was: old?' note) are open. Sent back by the dispatcher for these two before critique runs; critique itself has judged once so far, so this return is not a new finding of that lane.
