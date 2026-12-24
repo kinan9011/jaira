@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:04:34Z
+updated-at: 2026-12-24T02:04:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -87,7 +87,7 @@ review-check: |-
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
-- [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
+- [ ] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: App.svelte settingsRepo keeps SettingsPage mounted over a repo switch; 106 e2e by name in Chromium, 105 + 1 skip in Firefox
 - [x] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
   proof: e2e 'at phone width the arrow keys scroll the selected roadmap box fully into view'; RoadmapGraph.svelte focusTarget
