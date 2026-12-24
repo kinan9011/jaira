@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:58:04Z
+updated-at: 2026-12-24T03:04:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-2306628
 claimed-at: 2026-12-24T02:38:37Z
@@ -263,3 +263,9 @@ firefox 390: 0/0/0/104 -> 0/0/0/0; 760: 60/572/0/0 -> 0/0/0/0; 820: 0/368/4/0 ->
 'fits' = title and name at their 3rem minimum, the rest at full width. Cut = the pill drawn narrower than its own max-content width; scrollWidth and padding arithmetic both mislead by a fraction. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/815n4h/row/measure.mjs.
 Change (TicketCard.svelte only; LaneBadge untouched, it is drawn nowhere else): the row wraps at any width; the lane pill does not shrink and is at most 12rem; title and name start at 3rem and share the free space; the remove button stays right on a second line. Price: with many marks a row now takes two lines on a desktop (item 40 allows it), and title and name can be short before it wraps.
 Checked: the row e2e now runs at all six widths with short and long assignee and fails on 690399dc; 18 browser tests that touch the Epics page by name pass in Chromium and Firefox; npm test 405/405; go test ./core/release; screenshots 390/1280/1440 light and dark. Not run: the whole npm run e2e and go test ./... (testing lane).
+- **2026-12-24 03:04 · Kinan** — critique round 10, read at 68d5ebc2 (only the answer to the hunt finding and the dispatcher's row target): nothing left to say.
+TicketCard.svelte .lane, .title, .who and the wrap: closed. The change is in the row alone, and the phone rules got shorter because the wrap now holds at every width.
+Measured again with the implementer's script, 720 rows per width, Chromium at 320 to 1920px (15 widths) and Firefox at 320 to 1100px at least: 0 rows out of their frame, 0 ordinary lane names cut, 0 long lane ids without an ellipsis, 0 rows on two lines that would fit on one.
+Let stand: at 1280px 346 of the 720 test rows take two lines, and sometimes only the remove button stands on the second one; item 19 prefers that over a cut row. min-width: 0 in LaneBadge.svelte stays, see the optimize round 9 note.
+Checked: a fresh UI build equals the committed dist; 8 epic e2e by name pass in Chromium and in Firefox; screenshots at 390 and 1280px light. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
+The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of its own.
