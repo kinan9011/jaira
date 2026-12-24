@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:54:05Z
+updated-at: 2026-12-24T06:54:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -38,7 +38,7 @@ back-by: lane
 back-count: 1
 review-gaps: none
 test-verdict: "pass: at 2254db47 go vet and go test -race -count=1 ./... RC=0, npm test 407/407, fresh vite build = committed dist, e2e Chromium 258/258, Firefox 257 pass + 1 deliberate skip (text in a focused ticket box, move.e2e.ts), binary built from this head, no red test; change since the last hunt is one release note line (6NACPE.md), so no new function pass was owed"
-hunt-verdict: "pass: bughunt done at dae06f86, 0 blocker; 1 change edge (note for the person), 2 pre-existing (VHPKBJ exists, 4VDFJP filed)"
+hunt-verdict: "pass: bughunt done at 2254db47, 1 change (text only, release note 6NACPE.md:3, not a blocker, note for the person), 0 pre-existing"
 review-verdict: "accept: every definition-of-done item holds at dae06f86 and no blocker was found; one line of an older release note goes back once to be corrected"
 review-round: 4
 review-verdict-gaps: |-
