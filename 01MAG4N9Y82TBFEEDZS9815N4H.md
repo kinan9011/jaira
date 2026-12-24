@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:07:03Z
+updated-at: 2026-12-24T00:07:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -36,8 +36,8 @@ outcome-resolves: "DoD 1-6, 8, 10-19, 21, 22 met with tests. Round 2 checks on 0
 review-summary: |-
   core/web/ui/src/features/edit-ticket/model/actions.svelte.ts: spent() does a second time what 07276fe7 moved into the store (drafts.drop tells gone, which calls forgetLane). The answer box is readonly and the Give back box disabled while the send is out, so the text that lands is the text that was sent and drop always runs. Delete spent() and its comment, call drafts.submit directly in sendAnswer and giveBack, and make forgetLane private to store.svelte.ts.
   core/web/ui/src/features/edit-ticket/model/drafts.ts and store.svelte.ts: "is it an added text" is asked twice, in drop and again in the callback. Let gone take (repo, id, name), like failed beside it, and pass forgetLane itself as the callback; update the one test in drafts.test.ts.
-round: 3
-back-from: testing
+round: 4
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the page padding and the section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter (on implies granted, so never blocked); one stranded and three badly wrapped comments. Left: the lane icon rule stands in entities/lane/model/icon.ts and in widgets/board/ui/Board.svelte until ZQGNKV is merged, whose branch makes Board.svelte use laneIcon; the .muted and .error rules each page has, as everywhere in this UI; EpicsPage keeps its own padding, its phone value differs. Items 6, 21 and 22 wait for the second round."
