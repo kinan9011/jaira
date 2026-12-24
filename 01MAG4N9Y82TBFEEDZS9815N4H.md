@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:01:22Z
+updated-at: 2026-12-24T02:01:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -236,3 +236,4 @@ Let stand: select() back in $effect (right place, the panel's blur needs it) and
 - **2026-12-24 01:32 · Kinan** — testing: hunt at 2dca48ec: 0 change, 3 pre-existing. Filed as 16ZN4T (focused ticket box not saved on address change) and GADJBX (unknown repository in the address not corrected). Kept here for the person: opening release notes of another repository by address marks the left repository's notes read too (bughunt note on App.svelte:41).
 - **2026-12-24 01:45 · Kinan** — review: done at 2dca48ec
 - **2026-12-24 01:45 · Kinan** — review: fix-now: (1) Release notes open scrolled down after a scrolled page: the scroller .view is shared by all views, set it to the top when the page opens, e2e. (2) First click on Notify me does nothing when notifications were on and the permission was reset to Ask: toggle() in notify.svelte.ts turns off only when permission is granted, else asks; add the case to the Notify me e2e. (3) At 390px an epic ticket row with a very long lane id leaves its frame by 6px: let .lane in TicketCard.svelte and LaneBadge shrink with an ellipsis. No blocker; verdict is accept.
+- **2026-12-24 02:01 · Kinan** — in-progress round 8, the three review fix-now lines. Scroller: NotesPage sets .view to top on mount only, so no other page's scroll changes; a reset on every view change in App was not taken (brief). Notify: toggle() turns off only when notifyState().on. Lane id: LaneBadge ellipsis + .lane shrinks. New e2e failed before the fix, pass after. Ran by name (125 title patterns: notes, scroll, Notify/bell, epic rows, settings, repo/view switch): Chromium 169/169, Firefox 168 + 1 skip; npm test 405/405; dist rebuilt. No Go code, no new release note (none of the three is on master). DoD 7 unticked. Not merged: nothing new on origin/feat/web-board at 2dca48ec.
