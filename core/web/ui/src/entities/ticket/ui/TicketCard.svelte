@@ -96,7 +96,7 @@
   .mark, .who { white-space: nowrap; font-size: 12px; color: var(--text2); }
   .mark { flex: none; }
   .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .lane { flex: none; display: inline-flex; }
+  .lane { min-width: 0; display: inline-flex; }
   .via { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
   .warn { color: var(--t-orange); }
   .bad { color: var(--err-t); }

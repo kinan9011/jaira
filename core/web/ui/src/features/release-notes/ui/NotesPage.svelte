@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { markSeen, release } from '../model/release.svelte';
 
   let { repo }: { repo: string } = $props();
@@ -9,6 +10,9 @@
   // The version the arrows are on, and where its jump left the scroller.
   let at = 0;
   let left = -1;
+
+  // All views share one scroller: the page before must not decide where this one starts.
+  onMount(() => root.closest('.view')!.scrollTo(0, 0));
 
   // Opening the view is reading it: the same record the terminal board writes.
   // An effect, not onMount: on a reload the page mounts before the fetch answers.

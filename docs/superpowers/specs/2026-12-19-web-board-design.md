@@ -309,7 +309,8 @@ what was read).
   Close or Reopen, description, external keys, text, a progress meter (done
   green, signoff orange) and one line per ticket (x takes it out; a follow-up
   has none). A long short name wraps, so it can be read whole; at phone width a
-  ticket's line takes a second one when its marks do not fit. The filters sit in one `Filters` menu, what is set shows beside it
+  ticket's line takes a second one when its marks do not fit, and a lane name
+  too long for the line ends in an ellipsis. The filters sit in one `Filters` menu, what is set shows beside it
   with an x each, and the address keeps them (`?q=`, `lane=`, `not-lane=` and
   so on). An empty epic says "No tickets yet. Your teamlead proposes them."
 - **Create epic**: a dialog over any page (header button or `n`) with Name and
@@ -335,6 +336,7 @@ what was read).
   by it): theme, cards (Detailed or Compact), and switches for the ring (`c`),
   wide empty lanes (`z`) and Notify me, which is the header's bell: off,
   disabled and with the reason where the browser blocks or lacks notifications.
+  A click turns it off only while it shows on; otherwise it asks the browser.
   *Board and agents*: agents per ticket, chat model, notes language and logbook
   days (days have a Save button). A choice of up to four values is a segmented
   control, a longer one (also a hand-written value) a dropdown; a row saves when
@@ -353,7 +355,7 @@ what was read).
   A line to act on is marked, backticks are code. The left arrow key brings the
   older version's heading to the top, the right arrow the newer, counted from
   the version being read: the last one whose heading has reached the top.
-  Opening the page marks the notes as read.
+  The page opens at its top, and opening it marks the notes as read.
 - Dark and light follow `prefers-color-scheme`; settings override (D3).
 
 ## Card spec

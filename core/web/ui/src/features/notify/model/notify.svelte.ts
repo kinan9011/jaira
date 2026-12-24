@@ -29,7 +29,8 @@ export function notifyState(wanted: boolean, permission: Permission) {
 }
 
 export async function toggle() {
-  if (notify.wanted) {
+  // Off only what shows on: wanted before the permission was reset asks again.
+  if (notifyState(notify.wanted, notify.permission).on) {
     notify.wanted = false;
     writeSetting(KEY, 'off');
     return;

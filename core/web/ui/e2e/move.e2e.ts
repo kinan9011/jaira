@@ -4990,20 +4990,21 @@ for (const width of [390, 1440]) {
   });
 }
 
-test('at phone width no combination of marks takes an epic ticket row out of its frame', async (t) => {
+test('at phone width no combination of marks and lane id takes an epic ticket row out of its frame', async (t) => {
   const tickets: object[] = [];
-  for (const direct of [true, false])
+  const lanes = ['in-progress', 'x'.repeat(51), 'waiting-for-the-security-team-to-answer-the-question'];
+  for (const lane of lanes) for (const direct of [true, false])
     for (const via of direct ? [''] : ['', '01ABCDEFGHJKMNPQRSTVWXYZ12'])
       for (const [place, done, rejected] of [['board', false, ''], ['ref', false, ''], ['logbook', false, ''], ['logbook', true, ''], ['archive', false, ''], ['archive', false, 'duplicate']] as const)
         for (const behind_ref of [false, true]) {
           const n = String(tickets.length).padStart(2, '0');
-          tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}ABCD`.slice(0, 6), title: `A ticket with a title long enough to be cut ${n}`, lane: 'in-progress', done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee: 'Somebody With A Long Name' });
+          tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}ABCD`.slice(0, 6), title: `A ticket with a title long enough to be cut ${n}`, lane, done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee: 'Somebody With A Long Name' });
         }
   await epicsAnswer(t, { tickets, total: tickets.length }, 390);
   await page.locator('article li.mini').nth(tickets.length - 1).waitFor();
   const out = await page.locator('article li.mini').evaluateAll((rows) => rows.flatMap((li) => {
     const r = li.getBoundingClientRect();
-    const bad = [...li.children].filter((c) => !c.classList.contains('sr') && c.getClientRects().length > 0 && (c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().left < r.left - 0.5));
+    const bad = [...li.querySelectorAll('*')].filter((c) => !c.closest('.sr') && c.getClientRects().length > 0 && (c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().left < r.left - 0.5));
     return bad.length || r.right > innerWidth ? [`${li.textContent!.replace(/\s+/g, ' ')}: ${bad.map((c) => c.className)}`] : [];
   }));
   assert.deepEqual(out, []);
@@ -5058,29 +5059,45 @@ test('the ring and empty-lane switches are c and z, and compact cards leave the 
   await goal.waitFor();
 });
 
-test('the Notify me switch is the bell: off with its reason where the browser will not, off after a dismissed question', async () => {
-  for (const [permission, answer, checked, disabled, says] of [
-    ['unsupported', '', 'false', true, 'This browser has no notifications'],
-    ['denied', '', 'false', true, 'blocked for this site'],
-    ['default', 'default', 'false', false, 'Click to turn on'],
-    ['default', 'granted', 'true', false, 'Notifications on'],
+test('the Notify me switch is the bell: every state, clicked at either of them', async () => {
+  // permission, the browser's answer, wanted before; on before, disabled, on after one click, the hint then
+  for (const [permission, answer, wanted, before, disabled, after, says] of [
+    ['unsupported', '', false, false, true, false, 'This browser has no notifications'],
+    ['unsupported', '', true, false, true, false, 'This browser has no notifications'],
+    ['denied', '', false, false, true, false, 'blocked for this site'],
+    ['denied', '', true, false, true, false, 'blocked for this site'],
+    ['default', 'default', false, false, false, false, 'Click to turn on'],
+    ['default', 'default', true, false, false, false, 'Click to turn on'],
+    ['default', 'denied', true, false, false, false, 'blocked for this site'],
+    ['default', 'granted', false, false, false, true, 'Notifications on'],
+    // Wanted before the browser's permission was reset: one click asks again.
+    ['default', 'granted', true, false, false, true, 'Notifications on'],
+    ['granted', '', false, false, false, true, 'Notifications on'],
+    ['granted', '', true, true, false, false, 'Click to turn on'],
   ] as const) {
-    const context = await browser.newContext();
-    await context.addInitScript(([permission, answer]) => {
-      const fake = permission === 'unsupported' ? undefined : { permission, requestPermission: async () => answer };
-      Object.defineProperty(window, 'Notification', { value: fake, configurable: true });
-    }, [permission, answer] as const);
-    const own = await context.newPage();
-    own.setDefaultTimeout(8000);
-    await own.goto(url);
-    await settings(own);
-    const sw = own.getByRole('switch', { name: 'Notify me' });
-    if (!disabled) await sw.click();
-    await own.waitForTimeout(200);
-    assert.deepEqual([await sw.getAttribute('aria-checked'), await sw.isDisabled()], [checked, disabled], `${permission}/${answer}`);
-    await own.locator('#set-notify-hint').filter({ hasText: says }).waitFor();
-    assert.equal(await own.getByRole('button', { name: 'Notifications', exact: true }).getAttribute('aria-pressed'), checked);
-    await context.close();
+    for (const by of ['switch', 'bell']) {
+      const what = `${permission}/${answer}/wanted=${wanted} by the ${by}`;
+      const context = await browser.newContext();
+      await context.addInitScript(([permission, answer, wanted]) => {
+        if (wanted) localStorage.setItem('jaira-notify', 'on');
+        const fake = permission === 'unsupported' ? undefined : { permission, requestPermission: async () => answer };
+        Object.defineProperty(window, 'Notification', { value: fake, configurable: true });
+      }, [permission, answer, wanted] as const);
+      const own = await context.newPage();
+      own.setDefaultTimeout(8000);
+      await own.goto(url);
+      await settings(own);
+      const sw = own.getByRole('switch', { name: 'Notify me' });
+      const bell = own.getByRole('button', { name: 'Notifications', exact: true });
+      const both = async () => [await sw.getAttribute('aria-checked'), await bell.getAttribute('aria-pressed')];
+      assert.deepEqual(await both(), [String(before), String(before)], `before, ${what}`);
+      assert.deepEqual([await sw.isDisabled(), await bell.isDisabled()], [disabled, disabled], what);
+      if (!disabled) await (by === 'switch' ? sw : bell).click();
+      await own.waitForTimeout(200);
+      assert.deepEqual(await both(), [String(after), String(after)], `after, ${what}`);
+      await own.locator('#set-notify-hint').filter({ hasText: says }).waitFor();
+      await context.close();
+    }
   }
 });
 
@@ -5213,6 +5230,23 @@ test('the release notes arrow keys go on from the release being read, also insid
   await read('0.8.0', 0);
   for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) await page.keyboard.press(key);
   await atTop('0.8.0');
+});
+
+test('the release notes open at the top after a page that was scrolled', async (t) => {
+  const notes = ['Unreleased', '0.9.0', '0.8.0'].map((version) => ({ version, changes: Array.from({ length: 40 }, (_, i) => ({ text: `${version} change ${i}`, important: false })) }));
+  await page.route(/\/release$/, (r) => r.fulfill({ json: { current: '0.9.0', since: '0.9.0', unread: 0, notes } }));
+  t.after(() => page.setViewportSize({ width: 4200, height: 1000 }));
+  await page.setViewportSize({ width: 1000, height: 300 });
+  await page.reload(); // the answer is asked for again
+  const view = page.locator('main.view');
+  // By the sidebar and by the address, after a page scrolled to its end.
+  for (const open of [() => sidebar().getByRole('button', { name: 'Release notes' }).click(), () => openStart('notes')]) {
+    await settings();
+    assert.ok(await view.evaluate((v) => (v.scrollTop = v.scrollHeight) > 100), 'settings never scrolled');
+    await open();
+    await page.getByRole('heading', { name: '0.8.0', exact: true }).waitFor();
+    assert.equal(await view.evaluate((v) => v.scrollTop), 0);
+  }
 });
 
 test('the release notes say loading, a failed load and no notes', async (t) => {
