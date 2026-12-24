@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:26:50Z
+updated-at: 2026-12-24T06:26:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -54,6 +54,18 @@ review-verdict-gaps: |-
   note: limit: core/move/move.go:215 - a --question given with a move that is then refused replaces the old question without a note, as an explicit jaira set does
   note: limit: core/mod/builtin/jaira-cockpit/hooks/board.ts:1261 - a code comment still says jaira keeps the question on the ticket past the move; the cockpit clears it itself first, so nothing behaves wrongly
   note: elsewhere: internal/tui/model.go:1984 and :2145 - the terminal picker moves the card under the cursor, and a forced move does not check the lane; both there before this change, tickets VHPKBJ and 4VDFJP
+review-check: |-
+  1. Build the program (about a minute): cd /home/rukawa/orca/workspaces/jaira/vea1mt && docker run --rm --init --network=host -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/vea1mt-jaira ./cmd/jaira
+  2. In a new terminal make a throwaway board: export HOME=$(mktemp -d ~/ai-tmp/vea1mt.XXXX); J=/home/rukawa/ai-tmp/vea1mt-jaira; mkdir $HOME/repo; cd $HOME/repo; git init -q; git config user.name Me; git config user.email me@example.invalid; $J init
+  3. $J create "Pick a colour" --goal g --context c --dod d --assignee Me   It prints a six-character id. Type: ID=<that id>
+  4. $J move $ID --to todo; $J move $ID --to human --question "Blue or red?"
+  5. $J web --port 0 --no-open & and open the printed address in the browser. The card says Asks you, has a ring, and the count at Needs me is 1.
+  6. In the terminal: $J move $ID --to in-progress. In the browser the badge and the ring go away and the count is gone.
+  7. Open the card, tab Notes: there is one note, Question was: Blue or red?
+  8. $J set $ID question="Which font?"  The card says Asks you again, now in a work lane.
+  9. $J move $ID --to blocked --reason waiting. It still says Asks you. Open it: the answer box is there and the lane field shows Blocked (stays).
+  10. Type an answer and press Save answer. The badge is no longer Asks you, the ticket is still in Blocked, and Notes holds the answer with Question was: Which font?
+  11. Stop the server: kill %1
 ---
 
 # An answered question no longer counts as open once the ticket moves on
