@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"fmt"
 	"strings"
 	"testing"
 
@@ -37,7 +36,7 @@ func TestMoveCommandClosesTheQuestion(t *testing.T) {
 	if out, err := runCLI(t, b.dir, "move", id, "--to", "in-progress"); err != nil {
 		t.Fatalf("move: %v\n%s", err, out)
 	}
-	if got := jsonCLI(t, b.dir, "show", id); fmt.Sprint(got["question"]) != "" && got["question"] != nil {
+	if got := jsonCLI(t, b.dir, "show", id); got["question"] != "" {
 		t.Errorf("show --json reads question %v", got["question"])
 	}
 	b.closed(id)

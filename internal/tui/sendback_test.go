@@ -117,10 +117,8 @@ func TestSendBackOutOfHumanClosesTheQuestion(t *testing.T) {
 	}
 	m.detail, _ = m.store.Load(tk.ID)
 	pickLane(t, m, "in-progress")
-	if m.mode == modeSendBack {
-		typeInto(m, "blue")
-		m.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
-	}
+	typeInto(m, "blue")
+	m.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
 	got, err := m.store.Load(tk.ID)
 	if err != nil {
 		t.Fatal(err)

@@ -65,6 +65,7 @@ func TestMoveEmptiesTheQuestionOnLeavingAQuestionLane(t *testing.T) {
 		req              Request
 		want             string // the field afterwards
 		note             string // the one kept line, "" for none
+		others           int    // lines like it the move's own note brings
 	}{
 		{name: "to in-progress", from: "human", to: "in-progress", question: "blue or red?", note: "blue or red?"},
 		{name: "to signoff", from: "human", to: "signoff", question: "blue or red?", note: "blue or red?"},
@@ -82,7 +83,7 @@ func TestMoveEmptiesTheQuestionOnLeavingAQuestionLane(t *testing.T) {
 		{name: "the note holds it already", from: "human", to: "in-progress", question: "blue  or\nred?",
 			req: Request{Note: "blue\n\nQuestion was: blue or red?", Answers: "blue  or\nred?"}, note: "blue or red?"},
 		{name: "a note that only starts like it", from: "human", to: "in-progress", question: "why",
-			req: Request{Note: "Question was: why not"}},
+			req: Request{Note: "Question was: why not"}, note: "why", others: 1},
 		{name: "after the move's own note", from: "human", to: "in-progress", question: "why?",
 			req: Request{Note: "send back"}, note: "why?"},
 		{name: "several lines that read like structure", from: "human", to: "in-progress",
@@ -118,17 +119,11 @@ func TestMoveEmptiesTheQuestionOnLeavingAQuestionLane(t *testing.T) {
 					t.Errorf("question = %q, want %q", got.Question, c.want)
 				}
 				all := strings.Join(notes(got), "\n")
-				n := 0
+				n := c.others
 				if c.note != "" {
-					n = 1
+					n++
 					if !strings.Contains(all+"\n", "Question was: "+c.note+"\n") {
 						t.Errorf("notes %q lack the line for %q", all, c.note)
-					}
-				}
-				if c.name == "a note that only starts like it" {
-					n = 2
-					if !strings.Contains(all+"\n", "Question was: why\n") {
-						t.Errorf("notes %q lack the question", all)
 					}
 				}
 				if kept(got) != n {

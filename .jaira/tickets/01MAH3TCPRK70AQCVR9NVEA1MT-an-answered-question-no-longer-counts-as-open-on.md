@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: in-progress
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,21 +24,19 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:48:21Z
+updated-at: 2026-12-24T04:57:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-4116272
 claimed-at: 2026-12-24T04:48:21Z
-outcome-what: "A ticket in signoff with an open question now says Asks you instead of Sign off; a blank question stays Sign off. Test rows, e2e, spec badge line and dist updated."
-outcome-why: "A lane change now empties answered questions, so a question still on a signoff ticket is open (DoD 4 and 9)."
-outcome-resolves: "DoD 4 holds in every lane before the last one, signoff included. Checked: unit tests 406/406, Go core/web and core/release, affected e2e 22/22 in Chromium and Firefox. Pure display condition: no concurrency, error path or permission surface; blank question covered."
-review-summary: |-
-  1. core/web/ui/src/entities/ticket/model/card.ts stateBadge: a ticket in signoff with an open question still says "Sign off", so definition-of-done item 4 (every lane before the last one says Asks you) and item 9 do not hold there, and the release note and the spec's badge list say otherwise. XE0N4S had "&& !t.question" in this condition and dropped it (cad093cd) only because no move cleared the field; that reason is gone. Put it back as "lane.requires_human_exit && !lane.requires_question && !t.question?.trim()", turn the card.test.ts row that pins 'Sign off' with question '?' into 'Asks you' (a blank question stays 'Sign off'), and in e2e move.e2e.ts drop the unused signoff branch of asksIn and call asksIn('signoff') instead. The panel's sign-off box stays as it is.
-  2. core/web/ui/src/features/edit-ticket/model/panel.ts startLane: the third parameter status is not needed. answerLanes(lanes, status) already leaves in only the parking lane the ticket is in, and giveBackLanes leaves in none. Use [picked, lanes.find((l) => l.kind === 'parking')?.id, 'in-progress'], and drop the argument in Decide.svelte and panel.test.ts.
-  3. core/move/question_test.go TestMoveKeepsAQuestionSetMeanwhile: its comment says the text that was read is kept beside the newer question, but the test checks only the field, and definition-of-done item 8 names it as proof. Also check that exactly one note line 'Question was: old?' is there.
+outcome-what: "Leaving a lane that requires a question now empties the question field, once in core/move.Move, for CLI, web board and terminal board; the text stays as one 'Question was:' note. An open question in any lane but the terminal one says Asks you (card, ring, flow map, count, h), signoff and parked tickets included; a parked ticket offers its parking lane preselected. Spec, docs, skills, release notes and dist updated."
+outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer."
+outcome-resolves: "Every DoD item holds: a move out of a question lane empties the field and keeps the text; a question set in a work lane stays; a newer or --question one stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points 1-3 closed. Categories: concurrency (question read before Stage, judged in the last Mutate; two-movers and set-meanwhile tests), error paths (refused move), unusual input (blank, multi-line, heading-like text), permissions (no new right). This round: npm test 406/406, go -race core/move and core/web ok, affected e2e 52/52 in both browsers; whole suites left to testing."
+review-summary: none
 round: 3
 back-from: critique
 back-by: lane
 back-count: 2
+review-gaps: "Removed, tests only: the special case keyed on a test name in core/move/question_test.go (now a table column), an 'if' around the reason prompt in internal/tui/sendback_test.go that would have hidden a missing prompt, and a roundabout nil check plus its fmt import in internal/cli/question_close_test.go. Left: 'Question was:' is written by the page (panel.ts answerNote) and by core/move closeQuestion, because POST notes does not go through a move and an older page may send it; folding text to one line exists in core/epic, core/merge and internal/tui as private helpers, one more strings.Fields/Join is shorter than sharing them; the check for a non-blank question stands in columns.ts, card.ts and places.ts, one expression each, deciding different things. No dead code and no repeated work found in the production code, so dist is unchanged."
 ---
 
 # An answered question no longer counts as open once the ticket moves on
@@ -100,3 +98,5 @@ Rebuild core/web/ui/dist after 1 and 2.
 Let stand: closing the question once in core/move.Move, read before Stage and judged inside the last Mutate (pre-process note 04:04); an explicitly set question replaces the old text without a note, also when that move is then refused (same note, decision 3); 'jaira set board=' keeps the question (note 04:13); the page still writes its own 'Question was:' line and Move skips the second one (definition-of-done item 7).
 - **2026-12-24 04:47 · Kinan** — in-progress round 2: fixed critique finding 1 (signoff with an open question now reads Asks you). A question set in signoff survives a move out (signoff is not a question lane), so the e2e goes back through human to clear it. Trap: the Go binary is ./cmd/jaira; a failed build leaves the old binary in the scratch folder and e2e goes red on the old dist.
 - **2026-12-24 04:48 · Kinan** — dispatcher: round 2 (fedcec70) answered only point 1 of the critique note of 04:42. Checked in the tree: point 2 (panel.ts startLane still has the third parameter status; Decide.svelte and panel.test.ts pass it) and point 3 (question_test.go TestMoveKeepsAQuestionSetMeanwhile checks no 'Question was: old?' note) are open. Sent back by the dispatcher for these two before critique runs; critique itself has judged once so far, so this return is not a new finding of that lane.
+- **2026-12-24 04:52 · Kinan** — in-progress round 3, critique note of 04:42 checked against the tree at a0632e5f. Point 1 (fedcec70): core/web/ui/src/entities/ticket/model/card.ts:32 has '&& !t.question?.trim()'; e2e core/web/ui/e2e/move.e2e.ts:4955 calls asksIn('signoff'). Point 2: core/web/ui/src/features/edit-ticket/model/panel.ts:41-42 startLane(lanes, picked), no status; caller ui/Decide.svelte:18; model/panel.test.ts:45-47; ui/Ask.svelte:38 already passed two. Point 3: core/move/question_test.go:174-175 in TestMoveKeepsAQuestionSetMeanwhile wants exactly one 'Question was: old?' note. Rerun this round: npm test 406/406, dist rebuilt, go vet and go test -race ./core/move/ ./core/web/... ok, e2e by name pattern question/parked/answer/give back/asks 52/52 in Chromium and in Firefox. Whole suites not rerun: testing lane.
+- **2026-12-24 04:53 · Kinan** — critique, round 2 (judged fedcec70 and a0632e5f only, against the note of 04:42): points 1, 2 and 3 are answered as asked, the repair adds no defect. Give back can still offer no parking lane, because giveBackLanes calls answerLanes without a status. A fresh vite build of the tree equals core/web/ui/dist; panel.test.ts and card.test.ts pass. The whole suites were not run here, that is the testing lane's. Nothing left to say.
