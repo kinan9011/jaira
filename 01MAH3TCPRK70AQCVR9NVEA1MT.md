@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:47:30Z
+updated-at: 2026-12-24T04:47:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -98,3 +98,4 @@ Input classes: paths, Windows and platform do not apply, nothing touches files b
 3. core/move/question_test.go TestMoveKeepsAQuestionSetMeanwhile: its comment says the text that was read is kept beside the newer question, but the test checks only the field, and definition-of-done item 8 names it as proof. Also check that exactly one note line 'Question was: old?' is there.
 Rebuild core/web/ui/dist after 1 and 2.
 Let stand: closing the question once in core/move.Move, read before Stage and judged inside the last Mutate (pre-process note 04:04); an explicitly set question replaces the old text without a note, also when that move is then refused (same note, decision 3); 'jaira set board=' keeps the question (note 04:13); the page still writes its own 'Question was:' line and Move skips the second one (definition-of-done item 7).
+- **2026-12-24 04:47 · Kinan** — in-progress round 2: fixed critique finding 1 (signoff with an open question now reads Asks you). A question set in signoff survives a move out (signoff is not a question lane), so the e2e goes back through human to clear it. Trap: the Go binary is ./cmd/jaira; a failed build leaves the old binary in the scratch folder and e2e goes red on the old dist.
