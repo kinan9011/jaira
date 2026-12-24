@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:11Z
+updated-at: 2026-12-24T04:40:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -42,7 +42,8 @@ claimed-at: 2026-12-24T04:01:09Z
   proof: question_test.go cases 'work to work/parked/done'; TestMoveCommandClosesTheQuestion (question set in a work lane stays over a move)
 - [x] An open question makes a ticket wait for a person in every lane before the last one again: the card says Asks you, with ring and flow map mark, in a work lane too; once the ticket has left a question lane it no longer does (e2e test; Kinan's decision of 2026-12-23, widens XE0N4S item 13 again)
   proof: e2e move.e2e.ts 'an open question asks in a work lane too; once the ticket has left the asking lane it no longer does'; columns.test.ts 'one state by one rule'
-- [ ] npm test, e2e in Chromium and Firefox and go test -race ./... pass; core/web/ui/dist is rebuilt; core/release/notes/VEA1MT.md tells the user what changed; the web board spec and every doc, role or lane prompt that says how the question field behaves match the new behaviour
+- [x] npm test, e2e in Chromium and Firefox and go test -race ./... pass; core/web/ui/dist is rebuilt; core/release/notes/VEA1MT.md tells the user what changed; the web board spec and every doc, role or lane prompt that says how the question field behaves match the new behaviour
+  proof: npm test 406/406; e2e chromium 257/257, firefox 256 pass 1 skipped 0 fail; go vet + go test -race ./... exit 0; dist rebuilt; core/release/notes/VEA1MT.md; spec, docs/COMMANDS.md, jaira and teamlead skills, run-lane.sh comment updated
 - [ ] Every way out of a question lane does it, because it happens once in core/move.Move: 'jaira move' with and without --force, the web board (drag, m, Move it, bulk, Answer, Give back, forced), the terminal board (move, forced move, send-back), parking in blocked too (going back into the question lane then asks for a question again). A move from one question lane to another keeps the question. A question that came after the answered one stays: one given with the move itself (--question), or one set by another session after the page or command read the ticket
 - [ ] The text is kept in one note, 'Question was: <question on one line>', at the end of the move's own note when it has one; not written a second time when the note already holds it (the web answer). Tested with: no question, a blank one, several lines, a line that reads like a heading or a checklist item, two processes moving the same ticket at once (one note)
 - [ ] acceptance rule: losing the text of a question, or emptying one nobody has read, is worse than showing an answered one once too often
