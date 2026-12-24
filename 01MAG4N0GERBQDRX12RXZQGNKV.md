@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-24T00:24:17Z
+updated-at: 2026-12-24T00:24:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-3525027
 claimed-at: 2026-12-23T23:46:51Z
@@ -314,3 +314,4 @@ Edge, one line, take it along: core/web/hub.go, look(): a scan still running on 
 - **2026-12-23 23:56 · Kinan** — review: done at 812bc071. Full review of 7d0f28a4..812bc071 (the change touches locks in core/web/hub.go). Run by the reviewer on scratch builds: cause (5), toast test in Firefox, fails in round 2 without the pointer flag and passes with it; causes (2) and (3) with the main repository's rescan slowed by 9 s, old hub.go fails and the new one passes ((2) Firefox, (3) Chromium); cause (6) with the logbook read slowed by 2 s, 3 cards drawn, the old test fails and the new one passes (Chromium); causes (1) and (4) by reading only. go test -race -count=5 ./core/web -run TestHub passes. The steps of review-check were walked with a test pointer except dark mode, 390 px, the screen reader and the real mouse of step 7; the start command of the earlier review-check was wrong ('jaira web' takes no argument) and is corrected. Not rerun: full e2e, full Go suite, npm test; their logs on this head were read, all rc=0. origin/feat/web-board has not moved since 7d0f28a4.
 - **2026-12-23 23:57 · Kinan** — report: head 812bc071bc1bde43ce573d10781a87c2d0c6aefd, pushed; feat/web-board has not moved since 7d0f28a4. On this head: npm test 401/401, build equals dist, go vet and go test -race ./... exit 0, e2e Chromium 240/240 and Firefox 240/240 in one whole run each without a repeat, hunt without a blocker, fresh review accept. Six flaky tests fixed at their causes. Follow-ups: KFH3JD, RWG9W5, QH48XN. Open for a person: definition of done 7 and 15, and the real-mouse step for cause (5) in review-check. Slips of the agents: two of them wrote and removed /tmp/x, outside the allowed folder; one whole e2e run was started without the lock and stopped.
 - **2026-12-24 00:24 · Kinan** — cause of the seventh flaky test ('a refusal on the page outlives another write', red once on 29XD4Y's branch at 2a36ac43): proven, not from this ticket. A Docker container that starts or stops changes the host's network, Chromium fails the waiting GET settings (ERR_NETWORK_CHANGED), and the settings page never reads it again. 7d0f28a4 fails the same way. The page fix goes into 815N4H.
+- **2026-12-24 00:24 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session, on the condition that tests and review pass and that the cause of every flaky test is found; all hold at 812bc071. The move to done was carried out for them with --force.
