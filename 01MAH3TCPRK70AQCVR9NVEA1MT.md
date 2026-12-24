@@ -24,10 +24,10 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T05:41:33Z
+updated-at: 2026-12-24T05:41:55Z
 updated-by: Kinan
-claimed-by: DZQ75T-4116272
-claimed-at: 2026-12-24T04:48:21Z
+claimed-by: DZQ75T-630185
+claimed-at: 2026-12-24T05:41:55Z
 outcome-what: "Leaving a lane that requires a question now empties the question field, once in core/move.Move, and keeps its text as one 'Question was:' note. The web board and the terminal board tell Move which question their screen showed ('none' included): only that one is emptied; jaira move and an older page keep the read at move time. An open question in any lane but the terminal one says Asks you (card, ring, flow map, count, h), signoff and parked tickets included; a parked ticket offers its parking lane preselected. Spec, docs, skills, release note and dist updated."
 outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer. Emptying it must not take along a question nobody has read."
 outcome-resolves: "All DoD items ticked: a move out of a question lane empties the field and keeps the text; a question set in a work lane, given with --question, or not shown on the screen stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points and the hunter's blocker closed; the custom-lane contract edge is a documented limit, no code. Categories: concurrency (question set between screen and write at every caller, two movers), error paths (refused move), unusual input (none shown, blank, multi-line), permissions (no new right). This round: npm test 407/407, go vet, go test -race core/move core/web internal/cli internal/tui core/release ok, affected e2e Chromium 113/113, Firefox 112 pass 1 skip; whole suites left to testing."
