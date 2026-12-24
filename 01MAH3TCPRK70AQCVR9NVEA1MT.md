@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:30:47Z
+updated-at: 2026-12-24T06:30:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -148,3 +148,4 @@ Tests: hunter's scratch tests became TestTerminalMoveKeepsAQuestionNotShown, Tes
 - **2026-12-24 06:27 · Kinan** — in-progress after review: only core/release/notes/6NACPE.md line 3 changed ('a done or blocked ticket' to 'a finished ticket'). go test ./core/release/... ok. The review's limit and elsewhere notes are left for the person.
 - **2026-12-24 06:29 · Kinan** — critique and optimize in one pass, after review (judged 2254db47 only, 1 line since dae06f86): nothing left to say. core/release/notes/6NACPE.md:3 now says what the panel does: core/web/ui/src/features/edit-ticket/model/places.ts over() hides the answer box in the terminal lane only, so a parked ticket has it. No other unreleased note says otherwise. go test ./core/release/... ok; no edit made. The review's limit and elsewhere notes stay for the person.
 - **2026-12-24 06:30 · Kinan** — bughunt: change: core/release/notes/6NACPE.md:3 - class: release note says something the panel does not do, for a parked ticket; example: since 2254db47 the line covers a ticket in blocked, but still says the ticket moves to the picked lane with in-progress preselected; there the parked lane is preselected (core/web/ui/src/features/edit-ticket/model/panel.ts:41) and Save answer moves nothing (actions.svelte.ts, sendAnswer with to === from); VEA1MT.md:2 says it right, so the two notes of one release disagree. Text only, not a blocker. ran: node --experimental-strip-types --test src/features/edit-ticket/model/panel.test.ts (the parked test expects blocked preselected, passes)
+- **2026-12-24 06:30 · Kinan** — hunt report: 1 finding, 1 change (edge, no blocker), as a note here | core/release/notes/6NACPE.md read whole, being new to the list; no other listed file changed since dae06f86; the panel, answer and move code read only to check that note | browser e2e not run, the testing lane runs it
