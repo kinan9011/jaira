@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:19:19Z
+updated-at: 2026-12-24T00:19:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -154,3 +154,4 @@ Firefox at a7ca3637 was stopped on order after 52 passed tests, no whole run, no
 - **2026-12-23 23:26 · Kinan** — hunt report: 1 finding, 0 change, 1 pre-existing, noted on 29XD4Y; the merge itself brought no defect | nothing read whole; the ticket diff against 812bc071 read as a diff with its functions, and the ZQGNKV changes only where they meet a ticket filed twice (search dialog, Restore toast, File away, hub scan, e2e order). core/ticket and the note are unchanged since a7ca3637, dist equals 812bc071 and the ticket changes no UI source. Ran: targeted Go tests in core/ticket and core/web (pass), 16 e2e tests around the merged one in Chromium (16 pass), a Chromium probe: one filed card each for two folders, a hand copy and a ticket also on the board; Restore of a ticket in two folders is refused and says so in a toast | not checked: Firefox, Windows, the whole e2e suite (out of scope here), ZQGNKV on its own (has its own hunt)
 - **2026-12-23 23:26 · Kinan** — bughunt: done at 2a36ac437ba079effa73189885755e772afc899d - 1 finding (0 change, 1 pre-existing) in 4 changed files, follow-up hunt since a7ca3637; concurrency, error paths, input, permissions checked; files: core/release/notes/29XD4Y.md core/ticket/logbook_test.go core/ticket/store.go core/web/hub.go core/web/hub_test.go core/web/ui/e2e/move.e2e.ts
 - **2026-12-23 23:30 · Kinan** — testing round 5: bughunt's pre-existing finding (Ctrl K search, hand copy, internal/cli/web_search.go:70) filed as GJQGEG, follows this ticket; outside this ticket's pages
+- **2026-12-24 00:19 · Kinan** — testing round 5: done at 2a36ac437ba079effa73189885755e772afc899d - go test -race ./... rc=0; npm test 401/401 rc=0; npm run build rc=0, dist unchanged; e2e Chromium run 1 rc=1 240/241, whole repeat rc=0 241/241; e2e Firefox rc=0 241/241; bughunt 0 change, 1 pre-existing (GJQGEG). The one red: Chromium, move.e2e.ts:3096 'a refusal on the page outlives another write and goes when the change is sent again', load 13.44 start / 13.45 end, 'locator.waitFor: Timeout 8000ms exceeded' waiting for locator('#set-days') in repoTwo (move.e2e.ts:2243); green in the repeat and in Firefox, cause not looked into. Logs: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r5
