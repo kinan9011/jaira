@@ -5018,6 +5018,8 @@ async function settings(on: Page = page) {
 test('up to four values are a segmented control, a hand-written one makes five a dropdown, and both show and keep what the file holds', async () => {
   const { two } = await repoTwo();
   const model = page.locator('#set-model');
+  await page.evaluate(() => localStorage.removeItem('jaira-theme')); // an earlier test may have chosen one
+  await page.reload();
   await settings();
   assert.deepEqual([await model.getAttribute('role'), (await offered(model)).length], ['group', 4]);
   assert.equal(await page.locator('#set-theme [aria-pressed="true"]').innerText(), 'System');

@@ -73,9 +73,9 @@
 
   const repoInfo = $derived(live.repos.find((r) => r.key === live.repo));
   const listState = $derived(repoListState(live));
-  // The store follows the address only after the page is drawn, so for that one
-  // draw it still holds the repo just left. No repo or an unknown one is not waited for.
-  const arrived = $derived(live.repo === route.repo || !live.repos.some((r) => r.key === route.repo));
+  // The store follows the address only after the page is drawn, so the settings
+  // page takes the repo the address names; an absent or unknown one is the store's.
+  const settingsRepo = $derived(live.repos.some((r) => r.key === route.repo) ? route.repo : live.repo);
   const needs = $derived(needsMe(repoInfo?.error ? null : live.data));
   const lanes = $derived(live.data?.lanes ?? []);
   const same = (x: { id: string; handle: string }) => isOpen(x, route.ticket, panel);
@@ -381,8 +381,8 @@
       {:else if route.view === 'notes'}
         <NotesPage repo={live.repo} />
       {:else if route.view === 'settings'}
-        {#if live.repo && arrived}
-          <SettingsPage repo={live.repo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} rev={live.data} />
+        {#if live.repo}
+          <SettingsPage repo={settingsRepo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} rev={live.data} />
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}
