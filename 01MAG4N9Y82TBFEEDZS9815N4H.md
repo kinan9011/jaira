@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:59:36Z
+updated-at: 2026-12-24T03:59:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
@@ -288,3 +288,4 @@ The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of it
 - **2026-12-24 03:53 · Kinan** — full round done at 1fbe3855: since 7eb8a7e1 only the spec file and this ticket changed. Measured on 1fbe3855: go test -race -count=1 ./... (docker golang:1.27, --network=host, go lock) exit 0, 42 packages ok, no FAIL or data race; npm test 405/405; fresh UI build equals committed dist (diff -r exit 0); binary built from HEAD has sha256 8863712ae15676f23349c66c1b09575ab074bc6c777bc4c17de17e1ca46e47fc, equal to ../full-r11/jaira. Measured on 7eb8a7e1 with that identical binary, not rerun: e2e Chromium 257/257, Firefox 256 pass + 1 skip, epic row table, scratch board failure paths and two writers. Hunt since 7eb8a7e1: 1 edge (spec omits two exceptions), no blocker, left for review and the person. origin/feat/web-board has nothing beyond this head. Items 9 and 20 stay for a person. Logs: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/815n4h/full-r12
 - **2026-12-24 03:59 · Kinan** — review: checked at 1fbe3855, by a fresh agent: npm test 405/405; go test ./core/web ./core/lane ./core/release ./core/settings and internal/cli -run 'Web|Lane' ok; fresh UI build equals the committed dist; own build has sha256 8863712a as the tested one; 16 e2e by name in Chromium pass (notes, Notify me, lanes, epic rows, settings, roadmap, panel). By hand on two throwaway boards: Settings, Release notes and Epics at 1440, 390 and 320px, no sideways scroll and no page error; parallel settings writes all landed; a cross-origin write is refused with 403. Not rerun: whole e2e, Firefox suite, go test ./... (testing lane, same binary).
 - **2026-12-24 03:59 · Kinan** — review: done at 1fbe3855
+- **2026-12-24 03:59 · Kinan** — report: settings, lane rows, compact cards and release notes in the new look, old CSS names gone, settings page reads only the new repository and retries, epic ticket rows wrap instead of cutting | signoff, context unknown | open: items 9 and 20 (seen by a person), follow-ups 16ZN4T and GADJBX in the backlog; not filed: opening another repository's release notes by address also marks the first repository's notes as read (older than this ticket)
