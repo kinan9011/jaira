@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:26:36Z
+updated-at: 2026-12-24T02:26:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -101,7 +101,7 @@ review-check: |-
   proof: e2e 'the release notes arrow keys go on from the release being read, also inside one taller than the window' and 'the release notes are all on one page...' (Chromium, Firefox); 'the release notes say loading, a failed load and no notes'; NotesPage.svelte onkey
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
   proof: same e2e, every mark combination times three lane ids; TicketCard.svelte
-- [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
+- [ ] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
   proof: switch-off question in LaneEditor.svelte; TicketCard.svelte wraps at phone width; e2e for both
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
 - [x] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
