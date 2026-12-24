@@ -24,10 +24,10 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:48:03Z
+updated-at: 2026-12-24T04:48:21Z
 updated-by: Kinan
-claimed-by: DZQ75T-3162272
-claimed-at: 2026-12-24T04:01:09Z
+claimed-by: DZQ75T-4116272
+claimed-at: 2026-12-24T04:48:21Z
 outcome-what: "A ticket in signoff with an open question now says Asks you instead of Sign off; a blank question stays Sign off. Test rows, e2e, spec badge line and dist updated."
 outcome-why: "A lane change now empties answered questions, so a question still on a signoff ticket is open (DoD 4 and 9)."
 outcome-resolves: "DoD 4 holds in every lane before the last one, signoff included. Checked: unit tests 406/406, Go core/web and core/release, affected e2e 22/22 in Chromium and Firefox. Pure display condition: no concurrency, error path or permission surface; blank question covered."
