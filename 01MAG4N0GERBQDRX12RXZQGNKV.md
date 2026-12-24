@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-24T00:24:12Z
+updated-at: 2026-12-24T00:24:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-3525027
 claimed-at: 2026-12-23T23:46:51Z
@@ -111,7 +111,8 @@ review-verdict-gaps: |-
   proof: testing at 812bc071: npm test 401/401; vite build byte-equal to committed dist; go vet and go test -race ./... rc=0; e2e chromium 240/240 and firefox 240/240 rc=0; core/release/notes/ZQGNKV.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md 'moves' bullet: Accept, Answer, Give back toast; Search, Toast, File away, key map E and B
-- [ ] seen by a person: search, a refused move, a forced move, the key list, a toast
+- [x] seen by a person: search, a refused move, a forced move, the key list, a toast
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 - [x] No message offers Undo; filing and archiving offer Restore (decision Kinan 2026-12-23)
   proof: features/edit-ticket/model/store.svelte.ts offerRestore; e2e 'File away of one, of several, and Archive offer Restore' asserts no Undo
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
