@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:03:47Z
+updated-at: 2026-12-24T01:03:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -200,3 +200,4 @@ Seen: four existing e2e tests fail on a build of 14185b9e and pass on one of ab2
 Tried in a scratch copy, nothing changed in the worktree: with the replacement above 19 e2e by name pass in Chromium and 18 in Firefox (the focused-box test skips there), among them these four, 'read nothing of the repo left', 'saved to its own repo when the address moves', the failed-read test, the lane editor's late-answer tests and 'link with a filter and no repository'.
 Run these by name before the next move, not only the new tests. DoD 10 unticked.
 Let stand: select() back in $effect (right place, the panel's blur needs it) and the new test with its Firefox skip (note 00:44, older than the ticket).
+- **2026-12-24 01:03 · Kinan** — in-progress round 7: critique round 6 blocker fixed as written (App.svelte settingsRepo, arrived guard gone). The four tests it names pass. Ran every e2e that touches settings, lane editor, repo switch, ticket panel boxes or release notes by name: Chromium 106/106, Firefox 105 + 1 skip (focused box, note 00:44). One more red on the way: the segmented-control test read theme Light when the Ctrl K test ran before it without the unselected tests between; the test now clears jaira-theme first. npm test 405/405. No Go code touched, no release note (fault never shipped). origin/feat/web-board moved (K5M5X2 merge, 2c7845e6): not merged here, that is testing's. DoD 7 unticked.
