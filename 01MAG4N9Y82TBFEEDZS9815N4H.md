@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:04:43Z
+updated-at: 2026-12-24T02:07:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -245,3 +245,4 @@ Do: keep the new .lane and LaneBadge rules, and set flex-shrink: 1000 on .title 
 Test: in the epic ticket row e2e, also at 1440px, no row out of its frame and no ordinary lane name cut (scrollWidth > clientWidth on the badge). DoD 10 unticked.
 Let stand: NotesPage sets the shared scroller to the top itself, not App for every page (note 02:01, a choice made there); toggle() asks notifyState().on, the one rule bell and switch already use; the LaneBadge ellipsis (used by this row only); the longer Notify me e2e table.
 Checked: a fresh UI build equals the committed dist; 13 e2e by name (release notes, Notify me, epics, segmented control) pass in Chromium and Firefox. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
+- **2026-12-24 02:07 · Kinan** — critique round 8 repair: flex-shrink 1000 on .title and .who as asked. Not enough alone: the e2e row with every mark plus 'via follows/parent' (wider than 'via XXXXXX') still cut pre-process at 1440px by about 8px, with .who at 0 and .title at its floor. So the title floor went from 3rem to 2rem. No release note: repairs an unreleased step of this ticket, the existing ticket-row line still holds.
