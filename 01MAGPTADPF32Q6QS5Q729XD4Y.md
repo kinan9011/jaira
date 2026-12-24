@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:19:21Z
+updated-at: 2026-12-24T00:19:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -155,3 +155,6 @@ Firefox at a7ca3637 was stopped on order after 52 passed tests, no whole run, no
 - **2026-12-23 23:26 · Kinan** — bughunt: done at 2a36ac437ba079effa73189885755e772afc899d - 1 finding (0 change, 1 pre-existing) in 4 changed files, follow-up hunt since a7ca3637; concurrency, error paths, input, permissions checked; files: core/release/notes/29XD4Y.md core/ticket/logbook_test.go core/ticket/store.go core/web/hub.go core/web/hub_test.go core/web/ui/e2e/move.e2e.ts
 - **2026-12-23 23:30 · Kinan** — testing round 5: bughunt's pre-existing finding (Ctrl K search, hand copy, internal/cli/web_search.go:70) filed as GJQGEG, follows this ticket; outside this ticket's pages
 - **2026-12-24 00:19 · Kinan** — testing round 5: done at 2a36ac437ba079effa73189885755e772afc899d - go test -race ./... rc=0; npm test 401/401 rc=0; npm run build rc=0, dist unchanged; e2e Chromium run 1 rc=1 240/241, whole repeat rc=0 241/241; e2e Firefox rc=0 241/241; bughunt 0 change, 1 pre-existing (GJQGEG). The one red: Chromium, move.e2e.ts:3096 'a refusal on the page outlives another write and goes when the change is sent again', load 13.44 start / 13.45 end, 'locator.waitFor: Timeout 8000ms exceeded' waiting for locator('#set-days') in repoTwo (move.e2e.ts:2243); green in the repeat and in Firefox, cause not looked into. Logs: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/test-r5
+- **2026-12-24 00:19 · Kinan** — for the review and signoff, from the teamlead: two whole Chromium runs stand for 2a36ac43, one red and one green. Run 1: 240 of 241, red is 'a refusal on the page outlives another write and goes when the change is sent again' (timeout waiting for #set-days in repoTwo, move.e2e.ts:2243), load 13.4. Whole repeat: 241 of 241, load 13.3 to 12.1. Firefox: 241 of 241. The cause of the red one is not known; a separate agent looks for it, and ZQGNKV waits for it too.
+Review scope: this ticket's own change, git diff 812bc071 2a36ac43 outside .jaira. ZQGNKV's part has its own review at 812bc071; the earlier question about the error screen went there with hub.go.
+In signoff the ticket waits for the teamlead. If the fix changes this head, the teamlead says what to repeat.
