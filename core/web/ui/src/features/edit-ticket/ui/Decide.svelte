@@ -15,7 +15,7 @@
   const signoff = $derived(signsOff(ticket));
   const question = $derived(asks(ticket));
   const lanes = $derived(answerLanes(p.lanes, ticket.status));
-  const to = $derived(startLane(lanes, pickedLane(repo, ticket.id, 'answer', ticket.question), ticket.status));
+  const to = $derived(startLane(lanes, pickedLane(repo, ticket.id, 'answer', ticket.question)));
   const draft = $derived(draftOf(repo, ticket.id, ANSWER));
   const text = $derived(draft?.text ?? '');
   const sending = $derived(draft?.status === 'saving');

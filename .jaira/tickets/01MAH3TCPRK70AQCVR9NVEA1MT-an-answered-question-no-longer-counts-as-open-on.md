@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,10 +24,10 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:47:34Z
+updated-at: 2026-12-24T04:48:21Z
 updated-by: Kinan
-claimed-by: DZQ75T-3162272
-claimed-at: 2026-12-24T04:01:09Z
+claimed-by: DZQ75T-4116272
+claimed-at: 2026-12-24T04:48:21Z
 outcome-what: "A ticket in signoff with an open question now says Asks you instead of Sign off; a blank question stays Sign off. Test rows, e2e, spec badge line and dist updated."
 outcome-why: "A lane change now empties answered questions, so a question still on a signoff ticket is open (DoD 4 and 9)."
 outcome-resolves: "DoD 4 holds in every lane before the last one, signoff included. Checked: unit tests 406/406, Go core/web and core/release, affected e2e 22/22 in Chromium and Firefox. Pure display condition: no concurrency, error path or permission surface; blank question covered."
@@ -35,10 +35,10 @@ review-summary: |-
   1. core/web/ui/src/entities/ticket/model/card.ts stateBadge: a ticket in signoff with an open question still says "Sign off", so definition-of-done item 4 (every lane before the last one says Asks you) and item 9 do not hold there, and the release note and the spec's badge list say otherwise. XE0N4S had "&& !t.question" in this condition and dropped it (cad093cd) only because no move cleared the field; that reason is gone. Put it back as "lane.requires_human_exit && !lane.requires_question && !t.question?.trim()", turn the card.test.ts row that pins 'Sign off' with question '?' into 'Asks you' (a blank question stays 'Sign off'), and in e2e move.e2e.ts drop the unused signoff branch of asksIn and call asksIn('signoff') instead. The panel's sign-off box stays as it is.
   2. core/web/ui/src/features/edit-ticket/model/panel.ts startLane: the third parameter status is not needed. answerLanes(lanes, status) already leaves in only the parking lane the ticket is in, and giveBackLanes leaves in none. Use [picked, lanes.find((l) => l.kind === 'parking')?.id, 'in-progress'], and drop the argument in Decide.svelte and panel.test.ts.
   3. core/move/question_test.go TestMoveKeepsAQuestionSetMeanwhile: its comment says the text that was read is kept beside the newer question, but the test checks only the field, and definition-of-done item 8 names it as proof. Also check that exactly one note line 'Question was: old?' is there.
-round: 2
+round: 3
 back-from: critique
 back-by: lane
-back-count: 1
+back-count: 2
 ---
 
 # An answered question no longer counts as open once the ticket moves on
@@ -99,3 +99,4 @@ Input classes: paths, Windows and platform do not apply, nothing touches files b
 Rebuild core/web/ui/dist after 1 and 2.
 Let stand: closing the question once in core/move.Move, read before Stage and judged inside the last Mutate (pre-process note 04:04); an explicitly set question replaces the old text without a note, also when that move is then refused (same note, decision 3); 'jaira set board=' keeps the question (note 04:13); the page still writes its own 'Question was:' line and Move skips the second one (definition-of-done item 7).
 - **2026-12-24 04:47 · Kinan** — in-progress round 2: fixed critique finding 1 (signoff with an open question now reads Asks you). A question set in signoff survives a move out (signoff is not a question lane), so the e2e goes back through human to clear it. Trap: the Go binary is ./cmd/jaira; a failed build leaves the old binary in the scratch folder and e2e goes red on the old dist.
+- **2026-12-24 04:48 · Kinan** — dispatcher: round 2 (fedcec70) answered only point 1 of the critique note of 04:42. Checked in the tree: point 2 (panel.ts startLane still has the third parameter status; Decide.svelte and panel.test.ts pass it) and point 3 (question_test.go TestMoveKeepsAQuestionSetMeanwhile checks no 'Question was: old?' note) are open. Sent back by the dispatcher for these two before critique runs; critique itself has judged once so far, so this return is not a new finding of that lane.

@@ -38,8 +38,8 @@ export const giveBackLanes = (lanes: BoardLane[], status: string) =>
 
 // Kinan 2026-12-23: in-progress is only preselected; boards name lanes differently.
 // A picked lane counts only while it is still offered.
-export const startLane = (lanes: BoardLane[], picked?: string, status?: string) =>
-  [picked, lanes.find((l) => l.id === status && l.kind === 'parking')?.id, 'in-progress']
+export const startLane = (lanes: BoardLane[], picked?: string) =>
+  [picked, lanes.find((l) => l.kind === 'parking')?.id, 'in-progress']
     .find((id) => lanes.some((l) => l.id === id)) ?? '';
 
 // The question on one line: the server refuses a note whose later line reads

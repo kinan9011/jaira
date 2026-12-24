@@ -42,9 +42,9 @@ test('an answer goes to no terminal, parking, or asking lane', () => {
 
 test('a parked ticket offers its parking lane, preselected: answering alone does not unpark', () => {
   assert.deepEqual(ids(answerLanes(board, 'blocked')), ['todo', 'in-progress', 'testing', 'signoff', 'blocked']);
-  assert.equal(startLane(answerLanes(board, 'blocked'), undefined, 'blocked'), 'blocked');
-  assert.equal(startLane(answerLanes(board, 'blocked'), 'todo', 'blocked'), 'todo');
-  assert.equal(startLane(answerLanes(board, 'todo'), undefined, 'todo'), 'in-progress', 'not parked');
+  assert.equal(startLane(answerLanes(board, 'blocked')), 'blocked');
+  assert.equal(startLane(answerLanes(board, 'blocked'), 'todo'), 'todo');
+  assert.equal(startLane(answerLanes(board, 'todo')), 'in-progress', 'not parked');
 });
 
 test('in-progress is preselected where the board has it, else nothing', () => {

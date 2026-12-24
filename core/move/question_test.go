@@ -171,6 +171,9 @@ func TestMoveKeepsAQuestionSetMeanwhile(t *testing.T) {
 	if got.Question != "new?" {
 		t.Fatalf("question = %q, want the newer one", got.Question)
 	}
+	if all := strings.Join(notes(got), "\n"); kept(got) != 1 || !strings.Contains(all+"\n", "Question was: old?\n") {
+		t.Fatalf("notes = %q, want one 'Question was: old?' line", all)
+	}
 }
 
 // A refused move changes neither the question nor the notes.
