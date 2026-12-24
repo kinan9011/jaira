@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:24:36Z
+updated-at: 2026-12-24T00:24:38Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -176,3 +176,4 @@ In signoff the ticket waits for the teamlead. If the fix changes this head, the 
 - **2026-12-24 00:23 · Kinan** — review: done at 2a36ac43
 - **2026-12-24 00:23 · Kinan** — report: LoggedSince (core/ticket/store.go) gives one entry per ticket, so the Board page loads when a ticket was filed twice; head 2a36ac437ba079effa73189885755e772afc899d, which contains ZQGNKV at 812bc071 | signoff, context 246k of 1000k, cache warm 60 min after the last answer | open, for the teamlead: the cause of the one red Chromium run (#set-days), and ZQGNKV has to land first; a changed head needs the teamlead's word on what to repeat
 - **2026-12-24 00:24 · Kinan** — cause of the red Chromium test ('a refusal on the page outlives another write'): proven, not from this ticket and older than 7d0f28a4. A Docker container that starts or stops changes the host's network, Chromium fails the waiting GET settings (ERR_NETWORK_CHANGED), and the settings page never reads it again. The page fix goes into 815N4H.
+- **2026-12-24 00:24 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session, on the condition that tests and review pass; at 2a36ac43 the review accepts, Firefox is green, Chromium was red once with a proven cause outside this change and green in the whole repeat. The move to done was carried out for them with --force.
