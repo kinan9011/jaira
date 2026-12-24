@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:03:51Z
+updated-at: 2026-12-24T01:03:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -89,7 +89,7 @@ hunt-verdict: "fail: bughunt done at 2928668a, 1 change blocker: text typed in a
 - [x] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
   proof: drafts.test.ts 'every way an added text leaves the store is told'; e2e 'the lane picked for an answer or a Give back stays with the text'
 - [x] after a switch of repository the settings page reads only the new repository, held by an e2e test that fails without the fix; a failed first read of the settings page or the lane editor is read again by itself when the connection is back or on the next board change, and typed text is never overwritten by it
-  proof: e2e 'the settings of another repo opened from a board read nothing of the repo left' and 'a failed read of the settings page or the lane editor is read again on the next board change'; App.svelte 'arrived', SettingsPage.svelte and LaneEditor.svelte re-read effect
+  proof: e2e 'the settings of another repo opened from a board read nothing of the repo left' and 'a failed read of the settings page or the lane editor is read again on the next board change'; App.svelte settingsRepo, SettingsPage.svelte and LaneEditor.svelte re-read effect
 
 ## Options
 
