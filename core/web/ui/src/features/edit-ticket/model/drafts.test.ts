@@ -607,7 +607,7 @@ test('a refused save, a conflict and a refused submit are reported, each with it
 test('every way an added text leaves the store is told, so its picked lane goes with it', async () => {
   const f = fake();
   const gone: string[] = [];
-  const d = createDrafts(f.server, () => {}, () => {}, () => {}, (x) => gone.push(x.key));
+  const d = createDrafts(f.server, () => {}, () => {}, () => {}, (repo, id, name) => gone.push(`${repo} ${id} ${name}`));
   const slot = { kind: 'new', name: 'answer' } as const;
   const type = (v: string) => d.type('r', 'T1', slot, v, '');
   const ways: Record<string, () => unknown> = {
@@ -625,7 +625,7 @@ test('every way an added text leaves the store is told, so its picked lane goes 
     type('ab');
     assert.deepEqual(gone, [], `${name}: told while text remains`);
     await leave();
-    assert.deepEqual(gone, ['new/answer'], name);
+    assert.deepEqual(gone, ['r T1 answer'], name);
     assert.equal(d.get('r', 'T1', 'new/answer'), undefined, name);
   }
 });

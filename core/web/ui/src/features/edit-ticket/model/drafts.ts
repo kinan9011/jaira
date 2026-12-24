@@ -105,7 +105,7 @@ export function createDrafts(
   saved: (repo: string, t: FullTicket, written: boolean) => void,
   failed: (repo: string, id: string, key: string, why: string) => void = () => {},
   // gone is told an added text that left the store, however it did.
-  gone: (d: Draft) => void = () => {},
+  gone: (repo: string, id: string, name: string) => void = () => {},
 ) {
   const all = new Map<string, Draft>();
   const pending = new Map<Draft, number>();
@@ -119,7 +119,7 @@ export function createDrafts(
   function drop(d: Draft) {
     if (!live(d)) return;
     all.delete(at(d.repo, d.id, d.key));
-    if (d.slot.kind === 'new') gone(d);
+    if (d.slot.kind === 'new') gone(d.repo, d.id, d.slot.name);
   }
 
   // One write at a time per ticket, so each reads what the one before wrote.
