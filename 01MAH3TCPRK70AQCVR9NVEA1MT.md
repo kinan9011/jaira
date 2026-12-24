@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T05:42:50Z
+updated-at: 2026-12-24T05:50:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -36,7 +36,7 @@ round: 4
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Removed, tests only: the special case keyed on a test name in core/move/question_test.go (now a table column), an 'if' around the reason prompt in internal/tui/sendback_test.go that would have hidden a missing prompt, and a roundabout nil check plus its fmt import in internal/cli/question_close_test.go. Left: 'Question was:' is written by the page (panel.ts answerNote) and by core/move closeQuestion, because POST notes does not go through a move and an older page may send it; folding text to one line exists in core/epic, core/merge and internal/tui as private helpers, one more strings.Fields/Join is shorter than sharing them; the check for a non-blank question stands in columns.ts, card.ts and places.ts, one expression each, deciding different things. No dead code and no repeated work found in the production code, so dist is unchanged."
+review-gaps: "Round on 00dba67b. Removed: TestSendBackOutOfHumanClosesTheQuestion in internal/tui/sendback_test.go (TestTerminalMoveKeepsAQuestionNotShown checks the same send-back); 'shown' beside 'answers' in the page's Answer move (core/move.Move takes answers first, so it was never read; spec says so now); a one-use variable in internal/tui/signoff.go. Put back in place: the comment of beginDrag in move.svelte.ts, and the e2e test 'a move empties only the question the screen showed', which ran after 'no page error in any of it' and so was not covered by it. Left: bulk move resolves the ids twice (byTicket for from and for shown), a few file reads on a person's click; page (panel.ts answerNote) and core/move closeQuestion both write 'Question was:', because POST notes makes no move and an older page may send it; one more one-line strings.Fields/Join beside private helpers elsewhere; the non-blank question check in columns.ts, card.ts and places.ts decides three different things. Earlier round (d07d7906): tests only, a special case and two needless conditions."
 test-verdict: "fail: DoD 6/8 unmet - TUI and web moves empty a question set after the screen was shown; all suites green at d07d7906 (go -race, npm 406/406, e2e Chromium 257/257, Firefox 256 + 1 older skip)"
 hunt-verdict: "fail: bughunt done at d07d7906, 2 change findings (1 blocker: a move empties an unread question; 1 edge: lane contract reading question), 0 pre-existing"
 ---
