@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:22:50Z
+updated-at: 2026-12-24T00:22:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -172,3 +172,4 @@ Firefox at a7ca3637 was stopped on order after 52 passed tests, no whole run, no
 - **2026-12-24 00:19 · Kinan** — for the review and signoff, from the teamlead: two whole Chromium runs stand for 2a36ac43, one red and one green. Run 1: 240 of 241, red is 'a refusal on the page outlives another write and goes when the change is sent again' (timeout waiting for #set-days in repoTwo, move.e2e.ts:2243), load 13.4. Whole repeat: 241 of 241, load 13.3 to 12.1. Firefox: 241 of 241. The cause of the red one is not known; a separate agent looks for it, and ZQGNKV waits for it too.
 Review scope: this ticket's own change, git diff 812bc071 2a36ac43 outside .jaira. ZQGNKV's part has its own review at 812bc071; the earlier question about the error screen went there with hub.go.
 In signoff the ticket waits for the teamlead. If the fix changes this head, the teamlead says what to repeat.
+- **2026-12-24 00:22 · Kinan** — review at 2a36ac43, tried by hand: go test of core/ticket (targeted) passes; taking either half of the replace rule out turns the table test red; 1500 random layouts with one copy named for the id give one entry each, the file LoadAnywhere opens, cache on. Browser, Chromium and Firefox: two people file the ticket on two branches and merge (git reports a rename conflict and leaves both files), a hand copy added while the page is open, a reload: one card each time, no page error; the binary from before the fix fails the same flow with each_key_duplicate. Terminal board: one card. Full suites not repeated: the binary built here is byte for byte the one they ran on. Worked without a claim, an earlier agent's was still on the ticket. Scripts: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/29xd4y/review
