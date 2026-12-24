@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:59:33Z
+updated-at: 2026-12-24T03:59:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
