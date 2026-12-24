@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:11:29Z
+updated-at: 2026-12-24T00:12:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -155,3 +155,5 @@ Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not f
 - **2026-12-24 00:08 · Kinan** — in-progress round 3: both critique findings done (spent() gone; gone() takes repo,id,name and is forgetLane itself, lanes block moved above drafts). npm test 405/405, 7 answer/Give back/toast e2e by name in Chromium ok. No Go code touched, no go test. No release note: nothing a user can see changes. DoD 7 stays unticked until the full round.
 - **2026-12-24 00:09 · Kinan** — critique round 4, read at adf484e8 (only the two findings of round 3 and the commit that answered them; d784d89a is the same commit before an amend that changed the ticket file alone): both addressed, nothing new. spent() is gone, sendAnswer and giveBack call drafts.submit directly, forgetLane is private to store.svelte.ts and stands above drafts, gone takes (repo, id, name). Both boxes are locked while a send is out (Decide.svelte readonly, Ask.svelte disabled), so drop always runs for a sent text. No tests were run in this pass.
 - **2026-12-24 00:11 · Kinan** — optimize round 2: no behaviour changed. npm test 405/405, go test ./core/web ok, two e2e by name in Chromium ok (the lane picked for an answer; Reject and Delete with Discard). tokens.test.ts still fails on a planted old name. Not run, by the teamlead's load limits: full e2e, Firefox, full go test. Definition-of-done item 7 stays unticked. Testing was not started.
+- **2026-12-24 00:12 · Kinan** — dispatcher: second round done at 1f95abf5 (ZQGNKV 812bc071 merged, items 6, 21, 22, critique silent, optimize done). The ticket stands in testing, but testing has NOT started. On the teamlead's word: take in feat/web-board with 29XD4Y and K5M5X2, then testing with the hunt (e2e Chromium and Firefox, npm test, go test ./...), fresh review, signoff.
+- **2026-12-24 00:12 · Kinan** — teamlead 2026-12-24 (second message), through the dispatcher: do not wait for the merges. feat/k5m5x2 at cffaba9b (contains 29XD4Y 2a36ac43 and ZQGNKV 812bc071) is merged into this branch. On that head now: the whole hunt, npm test, build equals dist, go test -race ./... with --cpus=2. A blocker from the hunt is fixed, other findings stay notes. No whole browser run and no review yet; the ticket stays in testing until the teamlead says so. A fix for a flaky browser test ('a refusal on the page outlives another write', timeout on '#set-days') may still come into this head.
