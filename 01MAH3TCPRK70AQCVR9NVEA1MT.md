@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:57:56Z
+updated-at: 2026-12-24T06:57:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -51,14 +51,15 @@ review-gaps: |-
   note: elsewhere: internal/tui/model.go:1984 and :2145 - the terminal picker moves the card under the cursor, and a forced move does not check the lane; both there before this change, tickets VHPKBJ and 4VDFJP
 test-verdict: "pass: at 2254db47 go vet and go test -race -count=1 ./... RC=0, npm test 407/407, fresh vite build = committed dist, e2e Chromium 258/258, Firefox 257 pass + 1 deliberate skip (text in a focused ticket box, move.e2e.ts), binary built from this head, no red test; change since the last hunt is one release note line (6NACPE.md), so no new function pass was owed"
 hunt-verdict: "pass: bughunt done at 2254db47, 1 change (text only, release note 6NACPE.md:3, not a blocker, note for the person), 0 pre-existing"
-review-verdict: "accept: every definition-of-done item holds at dae06f86 and no blocker was found; one line of an older release note goes back once to be corrected"
-review-round: 4
+review-verdict: "accept: no blocker; the one line changed since the full review at dae06f86 answers its finding, and the question flow works by hand at 2254db47"
+review-round: 5
 review-verdict-gaps: |-
-  note: edge: fix-now: core/release/notes/6NACPE.md:3 - a user text of the same unreleased version now says something false: the answer box is "not offered on a done or blocked ticket", while a parked ticket offers it since this change (VEA1MT.md line 2 says so). Fix: write "not offered on a finished ticket", as XE0N4S.md was corrected
-  note: limit: internal/tui/model.go:1913, core/web/ui/src/features/move-ticket/model/select.ts:45 - "the question shown" is the one the screen had read, not one it drew in full: a move from a card empties a question whose text only the detail view or a tooltip shows. The definition of done draws the line at "read", and the text stays as a note
+  note: edge: core/release/notes/6NACPE.md:3 - the corrected line still tells only the usual case: it says the ticket moves to the picked lane with in-progress preselected, but a parked ticket has its own lane preselected and stays there, and a sign-off ticket with a question has no answer box. VEA1MT.md line 2 says the parked case right. Fix: add 'a parked ticket stays parked unless you pick another lane; a sign-off ticket shows the question only'
+  note: limit: internal/tui/model.go:1913, core/web/ui/src/features/move-ticket/model/select.ts:45 - 'the question shown' is the one the screen had read, not one it drew in full: a move from a card empties a question whose text only the detail view or a tooltip shows. The definition of done draws the line at 'read', and the text stays as a note
   note: limit: core/web/ui/src/features/edit-ticket/model/places.ts:34 - a signoff ticket with an open question says Asks you, but its panel shows the question above Accept and Give back without an answer box; after Give back the question is still open and is answered in the next lane
   note: limit: core/move/move.go:215 - a --question given with a move that is then refused replaces the old question without a note, as an explicit jaira set does
-  note: limit: core/mod/builtin/jaira-cockpit/hooks/board.ts:1261 - a code comment still says jaira keeps the question on the ticket past the move; the cockpit clears it itself first, so nothing behaves wrongly
+  note: limit: core/release/notes/VEA1MT.md:1 - on a custom lane that lists question as input or output the field is empty after the move; the release note tells the user to read the note instead, no code handles it
+  note: limit: core/mod/builtin/jaira-cockpit/hooks/board.ts:1262 - a code comment still says jaira keeps the question on the ticket past the move; the earlier review found that the cockpit clears it itself first, so nothing behaves wrongly
   note: elsewhere: internal/tui/model.go:1984 and :2145 - the terminal picker moves the card under the cursor, and a forced move does not check the lane; both there before this change, tickets VHPKBJ and 4VDFJP
 review-check: |-
   1. Build the program (about a minute): cd /home/rukawa/orca/workspaces/jaira/vea1mt && docker run --rm --init --network=host -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o /home/rukawa/ai-tmp/vea1mt-jaira ./cmd/jaira
