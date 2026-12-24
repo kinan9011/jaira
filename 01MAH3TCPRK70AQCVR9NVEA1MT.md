@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:21:25Z
+updated-at: 2026-12-24T04:40:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -34,7 +34,8 @@ claimed-at: 2026-12-24T04:01:09Z
 
 ## Definition of Done
 
-- [ ] A ticket that leaves a lane requiring a question has an empty question field afterwards, from the CLI and from the web board (Go tests)
+- [x] A ticket that leaves a lane requiring a question has an empty question field afterwards, from the CLI and from the web board (Go tests)
+  proof: core/move/question_test.go TestMoveEmptiesTheQuestionOnLeavingAQuestionLane; internal/cli/question_close_test.go TestMoveCommandClosesTheQuestion, TestWebMovesCloseTheQuestion
 - [ ] The question text is still readable on the ticket after that move
 - [ ] A question set in a work lane stays until somebody clears it (Go test)
 - [ ] An open question makes a ticket wait for a person in every lane before the last one again: the card says Asks you, with ring and flow map mark, in a work lane too; once the ticket has left a question lane it no longer does (e2e test; Kinan's decision of 2026-12-23, widens XE0N4S item 13 again)
