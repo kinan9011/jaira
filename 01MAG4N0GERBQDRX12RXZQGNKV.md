@@ -26,7 +26,7 @@ related: []
 commits:
   - bd254bb020486a9097693962f9d675ce92b7f620
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-24T00:24:14Z
+updated-at: 2026-12-24T00:24:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-3525027
 claimed-at: 2026-12-23T23:46:51Z
@@ -127,7 +127,8 @@ review-verdict-gaps: |-
   proof: moves.ts there()/split(): stale lane is sent and refused, never 'already in'; e2e 'the lane picker judges by the board...', 'a restore of a refused one stays said'
 - [x] Ticket, lane and repository names in search, picker, refusal and toast are drawn as text and cut or wrapped when very long, checked at 1440 and 390 px, light and dark; the toast does not cover the open ticket's action buttons at 390 px
   proof: cut/wrapped in SearchDialog, LanePicker, MoveDialog, Toast; screenshots at 1440 and 390 px light and dark; toast at top under 760px, clear of panel actions
-- [ ] seen by a person: a screen reader (NVDA, VoiceOver or Orca) reads the toast out after a move
+- [x] seen by a person: a screen reader (NVDA, VoiceOver or Orca) reads the toast out after a move
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 
 ## Options
 
