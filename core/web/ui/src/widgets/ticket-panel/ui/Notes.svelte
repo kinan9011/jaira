@@ -29,6 +29,6 @@
 
 <style>
   ol { padding: 0; margin: 0; list-style: none; }
-  .muted { color: var(--muted); }
+  .muted { color: var(--text2); }
   button { align-self: flex-start; }
 </style>

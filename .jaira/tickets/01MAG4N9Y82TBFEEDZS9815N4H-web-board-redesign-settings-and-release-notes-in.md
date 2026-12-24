@@ -25,10 +25,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-23T23:57:54Z
+updated-at: 2026-12-24T00:05:26Z
 updated-by: Kinan
-claimed-by: DZQ75T-1627977
-claimed-at: 2026-12-23T14:48:56Z
+claimed-by: DZQ75T-3875516
+claimed-at: 2026-12-23T23:58:49Z
 outcome-what: "Settings has segmented controls and switches, compact cards and lane rows with up, down and on/off; release notes are all on one page; fixed the roadmap arrow keys, long epic short names and ticket rows at phone width. After critique: setting rows share one snippet, dead style rules removed, a failed lane Edit answers at its row."
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, and three phone-width faults came from earlier reviews."
 outcome-resolves: "DoD 1-5, 7, 8, 10-19 met with tests; npm test 386/386, e2e Chromium 219/219. Checked: concurrency (refused switch-off after another session moved a ticket in, newest pick wins), error paths (refusals at the row, notes load failure), unusual input (hand-written values, 200-letter names, 28 mark combinations), permissions (notifications blocked, unsupported, dismissed). Open: 6 (aliases, second round), 9 and 20 (person), 21 and 22 (after ZQGNKV). Only Chromium was run."
@@ -54,8 +54,9 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
   proof: e2e lane editor and default board tests; SettingsPage.svelte Default board, LaneEditor.svelte Edit/New/Publish/Refresh/Adopt
 - [x] All release notes are on one page, unread ones marked
   proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
-- [ ] The old CSS variable aliases are gone from app/styles.css and unused
-- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+- [x] The old CSS variable aliases are gone from app/styles.css and unused
+  proof: app/tokens.test.ts; 'Old names' block gone from app/styles.css
+- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: head 8347cea7: npm test 375/375, e2e 194/194 Chromium, go test ./... exit 0, dist equals a fresh build, core/release/notes/815N4H.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
@@ -81,8 +82,10 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
 - [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
   proof: switch-off question in LaneEditor.svelte; TicketCard.svelte wraps at phone width; e2e for both
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
-- [ ] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
-- [ ] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
+- [x] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
+  proof: features/edit-ticket/model/panel.test.ts 'the lane an agent line is judged by'; e2e 'the panel names an agent at work by the card'
+- [x] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
+  proof: drafts.test.ts 'every way an added text leaves the store is told'; e2e 'the lane picked for an answer or a Give back stays with the text'
 
 ## Options
 
@@ -109,7 +112,7 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
 - [x] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
 - [x] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
 - [x] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
-- [ ] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
+- [x] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Default board, lane edit, new, publish, refresh and adopt stay, although the design leaves them out. Features the design leaves out stay, in the new look: nothing that works today is lost.
@@ -142,3 +145,4 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 - **2026-12-23 15:35 · Kinan** — optimize: no behaviour changed. Screenshots of settings and release notes before and after are byte-identical (light, dark, 1440 and 390px); the logbook was only looked at, at 390px light, as its ticket ids are random. npm test 386/386, e2e Chromium 219/219, go test ./core/web/... ok. After merging ZQGNKV check that Board.svelte has no KIND map of its own any more. Testing was not started: it waits for ZQGNKV (note 14:42).
 - **2026-12-23 15:35 · Kinan** — dispatcher: first round done at b517a90e (critique 2 rounds, optimize 1). The ticket stands in testing, but testing has NOT started: it waits until ZQGNKV is in feat/web-board. Then, in this order: move back to in-progress, merge feat/web-board, items 6, 21, 22 and plan step 17, critique, optimize, testing with the hunt (e2e Chromium and Firefox, npm test, go test), fresh review, signoff.
 - **2026-12-23 23:57 · Kinan** — teamlead 2026-12-24, through the dispatcher: do not wait for the merge of ZQGNKV; its head 812bc071 (signoff, review accept) is merged into this branch directly. Second round now: items 6, 21, 22, plan step 17, and Board.svelte must have no KIND map of its own. Then critique, optimize, targeted tests, and stop in testing: no whole browser run and no full round until the teamlead says so, because 29XD4Y and K5M5X2 land first and are taken in before it. Two full rounds run on this machine: Go with --cpus=2, single browser tests only, none under the e2e lock.
+- **2026-12-24 00:05 · Kinan** — in-progress round 2: aliases replaced 1:1; before/after shots of board, panel, epics, roadmap, logbook, settings, notes (light/dark, 1440/390) differ only in the 'Last sync' clock and render jitter on the disabled Notify switch. Board.svelte already uses laneIcon, no KIND map of its own. Not run, by the teamlead's load limits: full npm run e2e (only 'panel names an agent' and 'lane picked for an answer', Chromium), Firefox, full go test (only core/web, core/release). So DoD 7 is unticked; tick it after the full round.

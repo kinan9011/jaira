@@ -34,7 +34,7 @@ export function laneColour(id: string, lanes: Pick<Lane, 'id' | 'kind' | 'agenti
     }
     if (l.kind === 'work') work++;
   }
-  return 'var(--muted)';
+  return 'var(--text2)';
 }
 
 // Lane ids in the board's order, unknown ones after them by name.

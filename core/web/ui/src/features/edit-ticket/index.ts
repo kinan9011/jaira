@@ -10,6 +10,6 @@ export { send } from './api/write';
 export { keyOf, itemsOf, shownInRow, type Draft, type FieldName, type Section } from './model/drafts';
 export { asks, readOnly, signsOff, takes } from './model/places';
 export { accept, closing } from './model/actions.svelte';
-export { TABS, firstTab, tabOf, type Tab } from './model/panel';
+export { TABS, agentLane, firstTab, tabOf, type Tab } from './model/panel';
 export { act, showing, busyOf, offerRestore, draftOf, draftsOf, noticeOf, post, refusalOf, unqueuedOf, dismissUnqueued } from './model/store.svelte';
 export { default as Unqueued } from './ui/Unqueued.svelte';

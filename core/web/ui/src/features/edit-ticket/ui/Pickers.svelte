@@ -103,9 +103,9 @@
 </dd>
 
 <style>
-  dt { color: var(--muted); }
+  dt { color: var(--text2); }
   dd { margin: 0; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; overflow-wrap: anywhere; }
   button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0 0.45rem; font-size: 0.8rem; }
   button:hover { background: var(--hover); }
-  .err { color: var(--error); font-size: 0.85rem; flex-basis: 100%; }
+  .err { color: var(--err-t); font-size: 0.85rem; flex-basis: 100%; }
 </style>

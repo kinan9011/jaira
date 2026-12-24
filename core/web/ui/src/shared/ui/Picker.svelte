@@ -104,11 +104,11 @@
   .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
   .picked-value { display: inline-flex; gap: 0.3rem; align-items: center; padding: 0 0.5rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.85rem; overflow-wrap: anywhere; }
   .dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: inline-block; flex: none; }
-  .muted { color: var(--muted); font-size: 0.85rem; }
+  .muted { color: var(--text2); font-size: 0.85rem; }
   button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0 0.45rem; font-size: 0.8rem; }
   button:hover { background: var(--hover); }
-  .list { margin-top: 0.35rem; border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.35rem; }
-  .list > input { width: 100%; font: inherit; color: inherit; background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 0.15rem 0.35rem; }
+  .list { margin-top: 0.35rem; border: 1px solid var(--line); border-radius: var(--r-in); padding: 0.35rem; }
+  .list > input { width: 100%; font: inherit; color: inherit; background: var(--body); border: 1px solid var(--line); border-radius: 4px; padding: 0.15rem 0.35rem; }
   ul { list-style: none; margin: 0.25rem 0 0; padding: 0; max-height: 12rem; overflow: auto; }
   label { display: flex; gap: 0.4rem; align-items: center; padding: 0.1rem 0; cursor: pointer; }
 </style>

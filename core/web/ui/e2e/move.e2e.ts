@@ -712,6 +712,14 @@ test('the lane picked for an answer or a Give back stays with the text', async (
   await panel().getByRole('region', { name: 'Unsaved text' }).getByRole('button', { name: 'Discard' }).click();
   await giveBack();
   assert.equal(await choice().inputValue(), 'in-progress');
+  // So does one emptied by hand.
+  await choice().selectOption('todo');
+  const open = asked('Give back').getByRole('textbox', { name: 'What is still open' });
+  await open.fill('dropped');
+  await open.fill('');
+  await closeAsked('Give back');
+  await giveBack();
+  assert.equal(await choice().inputValue(), 'in-progress');
   await closeAsked('Give back');
 });
 
@@ -3952,17 +3960,21 @@ test('the agents menu counts the live sessions, dims a quiet one and opens a tic
   await until(() => typedUrl().includes(`ticket=${id}`), 'the ticket did not open');
 });
 
-test('the panel names an agent at work by the card\'s rule: in a work lane, never a quiet session', async () => {
+test('the panel names an agent at work by the card\'s rule: in a work lane, never a quiet session, not on a rejected ticket', async () => {
   await home();
   const [live, quiet, waiting] = [ticket('panel agent live', 'in-progress'), ticket('panel agent quiet', 'in-progress'), asking('panel agent waits')];
+  const [rejected, unfiled] = [ticket('panel agent rejected', 'in-progress'), ticket('panel agent unfiled lane', 'in-progress')];
+  jaira('reject', rejected, '--why', 'no', '--force');
+  writeFileSync(file(unfiled), readFileSync(file(unfiled), 'utf8').replace(/^status: .*$/m, 'status: no-such-lane'));
   await boardSays((b) => {
     const at = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
     b.stale_after_ms = 20 * 60_000;
-    b.sessions = [[live, 1], [quiet, 25], [waiting, 1]].map(([id, min]) => ({ id: `s-${id}`, focus: 'at it', ticket_id: id, updated_at: at(min as number) }));
+    b.sessions = [[live, 1], [quiet, 25], [waiting, 1], [rejected, 1], [unfiled, 1]].map(([id, min]) => ({ id: `s-${id}`, focus: 'at it', ticket_id: id, updated_at: at(min as number) }));
   });
   await page.reload();
-  for (const [id, lines] of [[live, 1], [quiet, 0], [waiting, 0]] as const) {
-    await openPanel(id);
+  for (const [id, lines] of [[live, 1], [quiet, 0], [waiting, 0], [rejected, 0], [unfiled, 1]] as const) {
+    // Neither of the two new ones has a card in the lane openPanel looks in.
+    await (id === rejected || id === unfiled ? address(id) : openPanel(id));
     await panel().getByRole('article', { name: show(id).title }).waitFor();
     assert.equal(await panel().getByText('An agent: at it').count(), lines, show(id).title);
   }

@@ -57,12 +57,12 @@
   h3 { margin: 0 0 0.35rem; }
   h4 { margin: 0.5rem 0 0.15rem; font-size: 0.8rem; font-weight: 600; }
   p { margin: 0; }
-  .muted { color: var(--muted); }
+  .muted { color: var(--text2); }
   .refs { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .ref { font-family: var(--mono); font-size: 0.85rem; padding: 0 0.35rem; border: 1px solid var(--line2); border-radius: 4px; background: none; min-height: 24px; }
   button.ref { color: var(--info-t); }
   button.ref:hover { background: var(--hover); }
-  .ref.plain { color: var(--muted); }
+  .ref.plain { color: var(--text2); }
   .links { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.25rem; }
   .links li { display: flex; flex-wrap: wrap; gap: 0.1rem 0.5rem; align-items: center; }
   .ltitle { overflow-wrap: anywhere; }

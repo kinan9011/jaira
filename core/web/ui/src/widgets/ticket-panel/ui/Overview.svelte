@@ -102,7 +102,7 @@
   .meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; }
   .id { font-family: var(--mono); font-size: 0.85rem; user-select: all; }
   .md { overflow-wrap: anywhere; margin-bottom: 0.4rem; }
-  .md :global(pre) { overflow-x: auto; padding: 0.5rem; background: var(--well); border-radius: 4px; }
+  .md :global(pre) { overflow-x: auto; padding: 0.5rem; background: var(--body); border-radius: 4px; }
   .md :global(code) { font-family: var(--mono); font-size: 0.9em; }
   .md :global(h1), .md :global(h2), .md :global(h3), .md :global(h4) { font-size: 0.95rem; margin: 0.75rem 0 0.25rem; }
   h3 { margin: 0 0 0.35rem; }

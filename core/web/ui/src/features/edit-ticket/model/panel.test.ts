@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { answerLanes, answerNote, firstTab, giveBackLanes, nextState, startLane, tabOf } from './panel.ts';
+import { agentLane, answerLanes, answerNote, firstTab, giveBackLanes, nextState, startLane, tabOf } from './panel.ts';
 import { itemSlot } from './drafts.ts';
+import type { FullTicket } from '../../../entities/ticket/model/full.ts';
 
 const lane = (id: string, over: object = {}) => ({ id, name: id, kind: 'work', ...over });
 const board = [
@@ -52,4 +53,15 @@ test('the note keeps the question on one line', () => {
   assert.equal(answerNote('yes', '  \n '), 'yes');
   assert.equal(answerNote(' yes\r\nplease \n', 'A or B?'), 'yes\nplease\n\nQuestion was: A or B?');
   assert.equal(answerNote('A', 'which?\r\n## Plan\n- [ ] x'), 'A\n\nQuestion was: which? ## Plan - [ ] x');
+});
+
+test('the lane an agent line is judged by: only on the board and not rejected, a lane with no file as a work lane', () => {
+  const t = (over: object) => ({ status: 'testing', filed_away: '', 'on-ref-only': false, rejected: null, panel: { lanes: board, unknown_lane: false }, ...over }) as unknown as FullTicket;
+  assert.equal(agentLane(t({}))?.id, 'testing');
+  assert.equal(agentLane(t({ status: 'gone', panel: { lanes: board, unknown_lane: true } }))?.kind, 'work');
+  assert.equal(agentLane(t({ status: '' })), undefined);
+  for (const off of [
+    { filed_away: '.jaira/logbook/a-2026-12-01/x.md' }, { filed_away: '.jaira\\logbook\\archive\\x.md' }, { 'on-ref-only': true },
+    { rejected: { kind: 'wontfix', why: '', by: '', at: '' } },
+  ]) assert.equal(agentLane(t(off)), undefined, JSON.stringify(off));
 });

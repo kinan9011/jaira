@@ -39,16 +39,6 @@
 [data-theme='light'] { color-scheme: light; }
 [data-theme='dark'] { color-scheme: dark; --lane-l: 0.8; --lane-c: 0.12; }
 
-/* Old names, for the pages not redone yet. 815N4H removes this block. */
-:root {
-  --bg: var(--body); --panel: var(--surface); --card: var(--surface); --well: var(--body);
-  --muted: var(--text2); --track: var(--neutral);
-  --waiting: var(--t-orange); --gap-edge: var(--t-orange); --flag-signoff: var(--t-orange);
-  --error: var(--err-t); --gap-blocker: var(--err-t); --flag-answer: var(--err-t);
-  --gap-limit: var(--text2); --gap-elsewhere: var(--info-t);
-  --shadow: var(--sh-low); --radius-sm: var(--r-in); --ease: var(--fast) var(--curve);
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body {

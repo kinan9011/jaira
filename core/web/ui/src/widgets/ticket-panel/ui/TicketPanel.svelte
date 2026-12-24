@@ -3,7 +3,7 @@
   import { firstBlocker, workOf, type FullTicket } from '@/entities/ticket';
   import { ticketState, type BoardData, type BoardSession, type BoardTicket } from '@/entities/board';
   import {
-    Ask, Decide, FollowUp, SavedText, TABS, Unqueued, Unsaved, accept, draftsOf, firstTab, itemsOf, noticeOf,
+    Ask, Decide, FollowUp, SavedText, TABS, Unqueued, Unsaved, accept, agentLane, draftsOf, firstTab, itemsOf, noticeOf,
     readOnly, refusalOf, showing, shownInRow, signsOff, asks, tabOf, takes, type Draft, type Tab,
   } from '@/features/edit-ticket';
   import { panelKey } from '@/shared/lib/keys';
@@ -102,7 +102,8 @@
     return () => clearInterval(t);
   });
   // The card's line, by the card's rule: who is at work, and only where ticketState says work.
-  const agent = $derived(ticket && lane && ticketState(ticket as unknown as BoardTicket, lane, true) === 'work'
+  const judged = $derived(ticket ? agentLane(ticket) : undefined);
+  const agent = $derived(ticket && judged && ticketState(ticket as unknown as BoardTicket, judged, true) === 'work'
     ? workOf(sessions, staleAfterMs, now).get(ticket.id) : undefined);
 
   function tabs(e: KeyboardEvent) {
@@ -217,9 +218,9 @@
   h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
   h2 :global(textarea) { max-height: 24vh !important; }
   p { margin: 0; }
-  .muted { color: var(--muted); }
-  .flag { color: var(--waiting); font-size: 0.9rem; overflow-wrap: anywhere; }
-  .flag.err { color: var(--error); }
+  .muted { color: var(--text2); }
+  .flag { color: var(--t-orange); font-size: 0.9rem; overflow-wrap: anywhere; }
+  .flag.err { color: var(--err-t); }
   .stop { overflow-wrap: anywhere; max-height: 20vh; overflow: auto; }
   .working { color: var(--text2); overflow-wrap: anywhere; }
   .working .dot { color: var(--ok); }
@@ -228,7 +229,7 @@
   .tabs button[aria-selected='true'] { color: var(--text); }
   .tabs button[aria-selected='true']::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--accent); }
   .n { font-size: 12px; color: var(--text2); font-variant-numeric: tabular-nums; }
-  .mark { color: var(--waiting); }
+  .mark { color: var(--t-orange); }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .tabpanel { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
   .tabpanel[hidden] { display: none; }

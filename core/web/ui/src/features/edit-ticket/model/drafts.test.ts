@@ -603,3 +603,29 @@ test('a refused save, a conflict and a refused submit are reported, each with it
   await d.submit('r', 'T1', 'new/reject', async () => { throw http(409, 'moved'); });
   assert.deepEqual(lost, ['T1 field/goal: disk full', 'T1 field/goal: it was changed meanwhile', 'T1 new/reject: moved']);
 });
+
+test('every way an added text leaves the store is told, so its picked lane goes with it', async () => {
+  const f = fake();
+  const gone: string[] = [];
+  const d = createDrafts(f.server, () => {}, () => {}, () => {}, (x) => gone.push(x.key));
+  const slot = { kind: 'new', name: 'answer' } as const;
+  const type = (v: string) => d.type('r', 'T1', slot, v, '');
+  const ways: Record<string, () => unknown> = {
+    'emptied by hand': () => type(''),
+    'emptied after a refused send': async () => {
+      await d.submit('r', 'T1', 'new/answer', () => Promise.reject(http(500, 'no')));
+      type('');
+    },
+    discarded: () => d.discard('r', 'T1', 'new/answer'),
+    sent: () => d.submit('r', 'T1', 'new/answer', async () => ({}) as FullTicket),
+  };
+  for (const [name, leave] of Object.entries(ways)) {
+    gone.length = 0;
+    type('a');
+    type('ab');
+    assert.deepEqual(gone, [], `${name}: told while text remains`);
+    await leave();
+    assert.deepEqual(gone, ['new/answer'], name);
+    assert.equal(d.get('r', 'T1', 'new/answer'), undefined, name);
+  }
+});

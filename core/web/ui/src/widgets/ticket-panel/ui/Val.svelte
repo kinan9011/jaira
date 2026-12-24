@@ -14,6 +14,6 @@
 {:else}<span class="muted">owed by {p.owed[field] ?? ''}</span>{/if}
 
 <style>
-  .muted { color: var(--muted); }
+  .muted { color: var(--text2); }
   .text { white-space: pre-wrap; overflow-wrap: anywhere; }
 </style>

@@ -266,7 +266,9 @@ what was read).
     field, a lane choice and one button. Long text scrolls
     inside the box, so the buttons are in view without scrolling at 1440x900
     and 390x844. Below it: a blocked ticket's reason and the agent at work on
-    it, by the card's rule (a work lane, a session that has not gone quiet). Both decisions are offered only where the ticket takes a move.
+    it, by the card's rule (a work lane, a session that has not gone quiet; a
+    lane the board has no file for counts as a work lane, and a ticket that is
+    filed, only on its ref or rejected names no agent). Both decisions are offered only where the ticket takes a move.
   - **Tabs** Overview, Review, Notes (with their number) and Links (with their
     number), chosen with the arrow keys, Home and End. The panel opens on
     Review for a ticket in sign-off, else on Overview, once per opened ticket;
@@ -300,8 +302,8 @@ what was read).
   - **Give back** is the same move with the note alone; earlier lanes that
     neither park nor wait for a question are offered, `in-progress` preselected.
   - A lane picked for Answer or Give back stays with the typed text, also over a
-    closed dialog or another ticket, until the text is sent or discarded, or
-    another question replaces the one it was picked for.
+    closed dialog or another ticket, until the text is sent, discarded or
+    emptied by hand, or another question replaces the one it was picked for.
 - **Epics view**: two equal columns, one below 1180px: tickets in no epic on
   the left, one sheet per epic on the right with title, short name, Edit and
   Close or Reopen, description, external keys, text, a progress meter (done

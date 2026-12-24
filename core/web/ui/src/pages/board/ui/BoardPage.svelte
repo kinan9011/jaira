@@ -127,9 +127,9 @@
 
 <style>
   .page { display: flex; flex-direction: column; height: 100%; min-height: 0; }
-  .mark { margin: 0 1.25rem 0.5rem; padding: 0.35rem 0.7rem; border-radius: var(--radius-sm); font-size: 0.85rem; border: 1px solid var(--line); }
-  .notice { color: var(--waiting); }
-  .nolanes { padding: 1.25rem; color: var(--muted); }
+  .mark { margin: 0 1.25rem 0.5rem; padding: 0.35rem 0.7rem; border-radius: var(--r-in); font-size: 0.85rem; border: 1px solid var(--line); }
+  .notice { color: var(--t-orange); }
+  .nolanes { padding: 1.25rem; color: var(--text2); }
   .bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 0 20px 8px; }
   .count { font-weight: 600; font-variant-numeric: tabular-nums; }
   .hint { color: var(--text2); font-size: 12px; }

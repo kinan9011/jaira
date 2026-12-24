@@ -147,7 +147,7 @@
 </div>
 
 <style>
-  .board { flex: 1; min-height: 0; overflow: auto; padding: 0 20px 20px; scroll-padding: 48px 20px 8px; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+  .board { flex: 1; min-height: 0; overflow: auto; padding: 0 20px 20px; scroll-padding: 48px 20px 8px; scrollbar-width: thin; scrollbar-color: var(--neutral) transparent; }
   .lead { flex: 0 1 360px; min-width: 200px; align-self: flex-start; }
   .lanes { display: flex; gap: 12px; align-items: stretch; min-height: 100%; width: max-content; min-width: 100%; }
   .lane { flex: 0 0 288px; min-width: 0; display: flex; flex-direction: column; padding: 0 6px 12px; border-radius: var(--r-box); }
@@ -158,7 +158,7 @@
   h2 { margin: 0; font-size: 14px; font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .n { color: var(--text2); font-variant-numeric: tabular-nums; font-size: 12px; }
   .file { margin-left: auto; }
-  .ro { margin-left: auto; color: var(--waiting); font-size: 12px; }
+  .ro { margin-left: auto; color: var(--t-orange); font-size: 12px; }
   .drophint { display: grid; place-items: center; height: 56px; flex: none; margin: 0 0 8px; border: 1.5px dashed var(--line2); border-radius: var(--r-box); color: var(--text2); font-size: 12px; }
   /* 1px, or the sticky header covers the top of the first card's edge. */
   .cards { list-style: none; margin: 0; padding: 1px 0 0; flex: 1; display: flex; flex-direction: column; gap: 8px; }

@@ -102,7 +102,7 @@
   .more { flex: none; }
   .av { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 99px; flex: none; font-size: 10px; font-weight: 700; background: var(--b-gray); color: var(--t-gray); }
   .av.other { background: var(--b-purple); color: var(--t-purple); }
-  .av.hit { outline: 2px solid var(--waiting); outline-offset: 1px; }
+  .av.hit { outline: 2px solid var(--t-orange); outline-offset: 1px; }
   .title { all: unset; pointer-events: none; display: block; font-weight: 500; line-height: 20px; }
   .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
   .cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

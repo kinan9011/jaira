@@ -232,12 +232,12 @@
   .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
   @media (max-width: 1179px) { .cols { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 759px) { .page { padding: 4px 12px 24px; } }
-  .error { color: var(--error); }
+  .error { color: var(--err-t); }
   .lost {
     margin: 0 0 0.9rem;
     padding: 0.6rem 0.9rem;
-    color: var(--error);
-    border: 1px solid var(--error);
+    color: var(--err-t);
+    border: 1px solid var(--err-t);
     border-radius: 12px;
   }
 </style>

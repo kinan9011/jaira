@@ -69,7 +69,8 @@ function tellLost(repo: string, id: string, name: string, why: string) {
   say(`${handleOf(id)} ${LOST[name] ?? 'change not saved'}: ${why}`, [], true);
 }
 
-export const drafts = createDrafts(server, () => rev++, (repo, t, written) => (written ? landed : putPanel)(repo, t), tellLost);
+export const drafts = createDrafts(server, () => rev++, (repo, t, written) => (written ? landed : putPanel)(repo, t), tellLost,
+  (d) => d.slot.kind === 'new' && forgetLane(d.repo, d.id, d.slot.name));
 
 export function draftOf(repo: string, id: string, key: string): Draft | undefined {
   void rev;
@@ -136,7 +137,8 @@ export const noticeOf = (repo: string, id: string) => [moved[at(repo, id)], noti
 
 // The lane picked for an answer or a Give back stays with the typed text: a
 // closed dialog or another ticket loses neither. It was picked for one question:
-// another one in its place starts afresh, and so does a discarded text.
+// another one in its place starts afresh, and so does a text that is gone:
+// discarded, emptied by hand or sent.
 const lanes = $state<Record<string, { lane: string; question: string }>>({});
 export const pickedLane = (repo: string, id: string, name: string, question: string) => {
   const p = lanes[`${at(repo, id)}/${name}`];
@@ -146,10 +148,7 @@ export const pickLane = (repo: string, id: string, name: string, question: strin
   (lanes[`${at(repo, id)}/${name}`] = { lane, question });
 export const forgetLane = (repo: string, id: string, name: string) => delete lanes[`${at(repo, id)}/${name}`];
 
-export function discard(d: Draft) {
-  drafts.discard(d.repo, d.id, d.key);
-  if (d.slot.kind === 'new') forgetLane(d.repo, d.id, d.slot.name);
-}
+export const discard = (d: Draft) => drafts.discard(d.repo, d.id, d.key);
 
 export const unqueuedOf = (repo: string, id: string) => queuedOf(queued, repo, id);
 export const dismissUnqueued = (repo: string, id: string, milestone: string) => noteQueue(queued, repo, id, milestone);

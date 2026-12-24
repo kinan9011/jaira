@@ -61,10 +61,10 @@
   .row { display: flex; gap: 0.4rem; align-items: flex-start; }
   textarea, input {
     flex: 1; min-width: 0; margin: 0; padding: 0.25rem 0.4rem; font: inherit; color: inherit;
-    background: var(--well); border: 1px solid var(--line); border-radius: var(--radius-sm); resize: vertical;
+    background: var(--body); border: 1px solid var(--line); border-radius: var(--r-in); resize: vertical;
   }
   button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0.2rem 0.6rem; }
   button:hover:enabled { background: var(--hover); }
-  button:disabled { color: var(--muted); cursor: default; }
-  .err { color: var(--error); font-size: 0.85rem; margin: 0.25rem 0 0; overflow-wrap: anywhere; }
+  button:disabled { color: var(--text2); cursor: default; }
+  .err { color: var(--err-t); font-size: 0.85rem; margin: 0.25rem 0 0; overflow-wrap: anywhere; }
 </style>

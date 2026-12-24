@@ -463,5 +463,5 @@
   .skel i:first-child { height: 16px; width: 96px; margin: 0 4px 8px; border-radius: var(--r-in); }
   @keyframes wait { to { opacity: 0.45; } }
   @media (max-width: 759px) { .skeleton { padding: 4px 12px 16px; } .skel { flex-basis: 82vw; } }
-  .muted { color: var(--muted); }
+  .muted { color: var(--text2); }
 </style>

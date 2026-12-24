@@ -12,5 +12,5 @@
 </button>
 
 <style>
-  .bell.on { color: var(--waiting); }
+  .bell.on { color: var(--t-orange); }
 </style>
