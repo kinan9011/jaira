@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:49:38Z
+updated-at: 2026-12-24T03:53:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
@@ -78,8 +78,8 @@ review-check: |-
   proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [x] The old CSS variable aliases are gone from app/styles.css and unused
   proof: app/tokens.test.ts; 'Old names' block gone from app/styles.css
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: head 2dca48ec: go test -race ./... exit 0; npm test 405/405; npm run e2e Chromium 256/256, Firefox 255 + 1 skip, 0 fail; fresh build equals core/web/ui/dist; core/release/notes/815N4H.md
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: 1fbe3855: go test -race -count=1 ./... exit 0 (42 ok), npm test 405/405, fresh build = core/web/ui/dist, core/release/notes/815N4H.md; npm run e2e on 7eb8a7e1 with identical binary (sha256 8863712a): Chromium 257/257, Firefox 256 + 1 skip, 0 fail
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md:311-313 (row wraps at any width, pill at most 12rem, as TicketCard.svelte) and :339-340 (Notify me, as notify.svelte.ts toggle)
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
