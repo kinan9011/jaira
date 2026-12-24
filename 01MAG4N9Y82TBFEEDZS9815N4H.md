@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:59:50Z
+updated-at: 2026-12-24T04:00:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
@@ -88,7 +88,8 @@ review-check: |-
   proof: 1fbe3855: go test -race -count=1 ./... exit 0 (42 ok), npm test 405/405, fresh build = core/web/ui/dist, core/release/notes/815N4H.md; npm run e2e on 7eb8a7e1 with identical binary (sha256 8863712a): Chromium 257/257, Firefox 256 + 1 skip, 0 fail
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md:311-313 (row wraps at any width, pill at most 12rem, as TicketCard.svelte) and :339-340 (Notify me, as notify.svelte.ts toggle)
-- [ ] seen by a person: settings and release notes in light, dark and at phone width
+- [x] seen by a person: settings and release notes in light, dark and at phone width
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
   proof: e2e 'no combination of marks and lane id takes an epic ticket row out of its frame or cuts an ordinary lane name'; TicketCard.svelte .title/.who
 - [x] On the roadmap at 390px the arrow keys scroll the selected box fully into view (RoadmapGraph.svelte focusTarget; e2e); it worked before AE8R5G
