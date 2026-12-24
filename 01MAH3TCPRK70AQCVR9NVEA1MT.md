@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T05:41:21Z
+updated-at: 2026-12-24T05:41:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-4116272
 claimed-at: 2026-12-24T04:48:21Z
@@ -59,8 +59,8 @@ hunt-verdict: "fail: bughunt done at d07d7906, 2 change findings (1 blocker: a m
   proof: internal/tui/sendback_test.go TestTerminalMoveKeepsAQuestionNotShown; internal/cli/question_close_test.go TestWebMoveEmptiesOnlyTheQuestionShown; core/web/ui/e2e/move.e2e.ts 'a move empties only the question the screen showed'
 - [x] The text is kept in one note, 'Question was: <question on one line>', at the end of the move's own note when it has one; not written a second time when the note already holds it (the web answer). Tested with: no question, a blank one, several lines, a line that reads like a heading or a checklist item, two processes moving the same ticket at once (one note)
   proof: question_test.go cases none/blank/several lines/structure/note holds it, TestMoveKeepsOneNoteForTwoAtOnce
-- [ ] acceptance rule: losing the text of a question, or emptying one nobody has read, is worse than showing an answered one once too often
-  proof: question_test.go 'a newer question than the one answered', TestMoveKeepsAQuestionSetMeanwhile, TestRefusedMoveKeepsTheQuestion
+- [x] acceptance rule: losing the text of a question, or emptying one nobody has read, is worse than showing an answered one once too often
+  proof: core/move/question_test.go TestMoveEmptiesOnlyTheQuestionShown; every caller with a screen hands Move.Shown (note of round 4)
 - [x] Tickets that already carry an old answered question: nothing rewrites them. In done and in the logbook they no longer count anywhere (count beside Board, h, card, flow map); in an open lane they say Asks you until answered or emptied, and the release note names the command, jaira set <id> question=
   proof: columns.test.ts 'a question left in the terminal lane' and 'filed tickets are history'; count.test.ts; core/release/notes/VEA1MT.md '- ! ' line names jaira set <id> question=
 - [x] An open question on a parked ticket says Asks you too, and the panel then offers the answer box, with the parked lane preselected so that answering alone does not unpark it (unit tests)
