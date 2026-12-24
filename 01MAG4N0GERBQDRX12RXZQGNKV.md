@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N0GERBQDRX12RXZQGNKV
 title: "Web board redesign: search with commands, clearer move dialogs, short confirmations"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,9 +24,34 @@ tags:
 blocked-by: []
 related: []
 commits:
+  - d69e5daf8c47a5d681925a07708e9029d7fcb225
+  - d062eea3396147349a47b3ddfa0111517becacf5
+  - 0cc2ba7efe1f7416ce93583b371c759e057c3496
+  - 18bc96bdd1861a21c9e27ba559ae7b7adfa0b258
+  - 76e602ea37ffceeec2412477aece403ccc230bc5
+  - 5fca77d321d600ed9631b13aecfe42176ecb1bcd
+  - 24d248e0bf4dd839054a389f6c0f7b198874eab2
+  - 53a905c3a82f42a449cce29b592dcb201c1b0e0a
+  - 2c2c47c6dae80d041918d5efa6b099ac9e4ec1e1
+  - a356c32aa4ae94866021df853ef825d2d6c39ef2
+  - 985103b4416ace323ecfc9382ede870ed93874df
+  - bcd87e0e4dc6ea93445fc0fafc742226698ba1a9
+  - 0ba3330f12128fa40823184f822ef26dafe804b6
   - bd254bb020486a9097693962f9d675ce92b7f620
+  - de88e49736916a51e35b59ce3ed17a442e1c8d69
+  - 5a21e121c14fde108a882c60d119453b49e112b0
+  - e0956fbf609095bf226e887ff3cc6533df4bd43d
+  - d17cb1ebbe256c4cc016b6ab6b0cbc16c2d1f474
+  - 543f88db1e5db91a0574239304b1345ebf379a43
+  - 8cb1de049f280add4fb56a52351eea263e053f14
+  - 18e3dccd055aaf156fc03c12158b3ea1dbe8f0cb
+  - a9a2bf23d0e4c5609036ef09535d353b594b2b66
+  - 2bdaa3a626805031c6faf551a0c14a498def1d60
+  - 4155bf344cfa52d4e25a10ca81e816e841966b2d
+  - 61670fc2c90fcee35960e9201f32a711065b0fb7
+  - 812bc071bc1bde43ce573d10781a87c2d0c6aefd
 created-at: 2026-12-23T00:26:07Z
-updated-at: 2026-12-24T00:24:19Z
+updated-at: 2026-12-24T00:24:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3525027
 claimed-at: 2026-12-23T23:46:51Z
