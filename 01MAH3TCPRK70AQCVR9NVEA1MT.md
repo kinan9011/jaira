@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T05:22:40Z
+updated-at: 2026-12-24T05:22:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-4116272
 claimed-at: 2026-12-24T04:48:21Z
@@ -32,10 +32,10 @@ outcome-what: "Leaving a lane that requires a question now empties the question 
 outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer."
 outcome-resolves: "Every DoD item holds: a move out of a question lane empties the field and keeps the text; a question set in a work lane stays; a newer or --question one stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points 1-3 closed. Categories: concurrency (question read before Stage, judged in the last Mutate; two-movers and set-meanwhile tests), error paths (refused move), unusual input (blank, multi-line, heading-like text), permissions (no new right). This round: npm test 406/406, go -race core/move and core/web ok, affected e2e 52/52 in both browsers; whole suites left to testing."
 review-summary: none
-round: 3
-back-from: critique
+round: 4
+back-from: testing
 back-by: lane
-back-count: 2
+back-count: 1
 review-gaps: "Removed, tests only: the special case keyed on a test name in core/move/question_test.go (now a table column), an 'if' around the reason prompt in internal/tui/sendback_test.go that would have hidden a missing prompt, and a roundabout nil check plus its fmt import in internal/cli/question_close_test.go. Left: 'Question was:' is written by the page (panel.ts answerNote) and by core/move closeQuestion, because POST notes does not go through a move and an older page may send it; folding text to one line exists in core/epic, core/merge and internal/tui as private helpers, one more strings.Fields/Join is shorter than sharing them; the check for a non-blank question stands in columns.ts, card.ts and places.ts, one expression each, deciding different things. No dead code and no repeated work found in the production code, so dist is unchanged."
 test-verdict: "fail: DoD 6/8 unmet - TUI and web moves empty a question set after the screen was shown; all suites green at d07d7906 (go -race, npm 406/406, e2e Chromium 257/257, Firefox 256 + 1 older skip)"
 hunt-verdict: "fail: bughunt done at d07d7906, 2 change findings (1 blocker: a move empties an unread question; 1 edge: lane contract reading question), 0 pre-existing"
