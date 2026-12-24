@@ -4990,9 +4990,9 @@ for (const width of [390, 1440]) {
   });
 }
 
-test('at phone width no combination of marks and lane id takes an epic ticket row out of its frame', async (t) => {
+test('no combination of marks and lane id takes an epic ticket row out of its frame or cuts an ordinary lane name, at phone and desktop width', async (t) => {
   const tickets: object[] = [];
-  const lanes = ['in-progress', 'x'.repeat(51), 'waiting-for-the-security-team-to-answer-the-question'];
+  const lanes = ['in-progress', 'pre-process', 'signoff', 'x'.repeat(51), 'waiting-for-the-security-team-to-answer-the-question'];
   for (const lane of lanes) for (const direct of [true, false])
     for (const via of direct ? [''] : ['', '01ABCDEFGHJKMNPQRSTVWXYZ12'])
       for (const [place, done, rejected] of [['board', false, ''], ['ref', false, ''], ['logbook', false, ''], ['logbook', true, ''], ['archive', false, ''], ['archive', false, 'duplicate']] as const)
@@ -5002,12 +5002,17 @@ test('at phone width no combination of marks and lane id takes an epic ticket ro
         }
   await epicsAnswer(t, { tickets, total: tickets.length }, 390);
   await page.locator('article li.mini').nth(tickets.length - 1).waitFor();
-  const out = await page.locator('article li.mini').evaluateAll((rows) => rows.flatMap((li) => {
-    const r = li.getBoundingClientRect();
-    const bad = [...li.querySelectorAll('*')].filter((c) => !c.closest('.sr') && c.getClientRects().length > 0 && (c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().left < r.left - 0.5));
-    return bad.length || r.right > innerWidth ? [`${li.textContent!.replace(/\s+/g, ' ')}: ${bad.map((c) => c.className)}`] : [];
-  }));
-  assert.deepEqual(out, []);
+  for (const width of [390, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const out = await page.locator('article li.mini').evaluateAll((rows) => rows.flatMap((li) => {
+      const r = li.getBoundingClientRect();
+      const bad = [...li.querySelectorAll('*')].filter((c) => !c.closest('.sr') && c.getClientRects().length > 0 && (c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().left < r.left - 0.5));
+      const name = li.querySelector('.lane > span')!;
+      const cut = ['in-progress', 'pre-process', 'signoff'].includes(name.textContent!) && name.scrollWidth > name.clientWidth;
+      return bad.length || cut || r.right > innerWidth ? [`${li.textContent!.replace(/\s+/g, ' ')}: ${cut ? 'lane name cut ' : ''}${bad.map((c) => c.className)}`] : [];
+    }));
+    assert.deepEqual(out, [], `${width}px`);
+  }
 });
 
 // The Settings page of the repository the server was started in.

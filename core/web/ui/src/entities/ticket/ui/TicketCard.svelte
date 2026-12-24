@@ -92,10 +92,11 @@
   .mini[draggable='true'] { cursor: grab; }
   .mini:has(.title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
-  .title { all: unset; pointer-events: none; flex: 1 1 8rem; min-width: 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .title { all: unset; pointer-events: none; flex: 1 1000 8rem; min-width: 2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mark, .who { white-space: nowrap; font-size: 12px; color: var(--text2); }
   .mark { flex: none; }
-  .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  /* Title and name give way long before the lane name does. */
+  .who { flex-shrink: 1000; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .lane { min-width: 0; display: inline-flex; }
   .via { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
   .warn { color: var(--t-orange); }
