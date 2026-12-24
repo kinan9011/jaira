@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:05:13Z
+updated-at: 2026-12-24T01:05:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -201,3 +201,4 @@ Tried in a scratch copy, nothing changed in the worktree: with the replacement a
 Run these by name before the next move, not only the new tests. DoD 10 unticked.
 Let stand: select() back in $effect (right place, the panel's blur needs it) and the new test with its Firefox skip (note 00:44, older than the ticket).
 - **2026-12-24 01:03 · Kinan** — in-progress round 7: critique round 6 blocker fixed as written (App.svelte settingsRepo, arrived guard gone). The four tests it names pass. Ran every e2e that touches settings, lane editor, repo switch, ticket panel boxes or release notes by name: Chromium 106/106, Firefox 105 + 1 skip (focused box, note 00:44). One more red on the way: the segmented-control test read theme Light when the Ctrl K test ran before it without the unselected tests between; the test now clears jaira-theme first. npm test 405/405. No Go code touched, no release note (fault never shipped). origin/feat/web-board moved (K5M5X2 merge, 2c7845e6): not merged here, that is testing's. DoD 7 unticked.
+- **2026-12-24 01:05 · Kinan** — critique round 7, read at 2dca48ec (only 3f0f7142, the answer to round 6; the merge brings one ticket file and no code): nothing left to say. App.svelte settingsRepo is the shape round 6 named, the arrived guard is gone, select() stays in $effect. Checked and let stand: for one draw the page has the new repo with the old live.board; LaneEditor uses board only for its hint line and in no request. The segmented-control test clearing jaira-theme first is right, it no longer depends on the tests before it. By name on a binary built from this head: the four tests of round 6, the tests for reading only the new repo, the focused box, the failed read, the link without a repository and the segmented control: Chromium 9/9, Firefox 8 and 1 skip (focused box, note 00:44). Not run: the whole e2e, npm test, go test (testing lane, DoD 7).
