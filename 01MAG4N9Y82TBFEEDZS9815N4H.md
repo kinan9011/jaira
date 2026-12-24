@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:09:28Z
+updated-at: 2026-12-24T02:09:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -246,3 +246,8 @@ Test: in the epic ticket row e2e, also at 1440px, no row out of its frame and no
 Let stand: NotesPage sets the shared scroller to the top itself, not App for every page (note 02:01, a choice made there); toggle() asks notifyState().on, the one rule bell and switch already use; the LaneBadge ellipsis (used by this row only); the longer Notify me e2e table.
 Checked: a fresh UI build equals the committed dist; 13 e2e by name (release notes, Notify me, epics, segmented control) pass in Chromium and Firefox. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
 - **2026-12-24 02:07 · Kinan** — critique round 8 repair: flex-shrink 1000 on .title and .who as asked. Not enough alone: the e2e row with every mark plus 'via follows/parent' (wider than 'via XXXXXX') still cut pre-process at 1440px by about 8px, with .who at 0 and .title at its floor. So the title floor went from 3rem to 2rem. No release note: repairs an unreleased step of this ticket, the existing ticket-row line still holds.
+- **2026-12-24 02:09 · Kinan** — critique round 9, read at 690399dc (only the answer to the round 8 finding): nothing left to say.
+TicketCard.svelte .title and .who: closed. Measured in Chromium with the round 8 rows (36 with ordinary lanes, 24 with long lane ids, short and long assignee) at 390, 760, 820, 1024, 1280 and 1440px: no row leaves its frame. No ordinary lane name is cut at 390, 820, 1024 and 1440px.
+Let stand: at 760px (9 of 36 rows) and 1280px (3 of 36) an ordinary lane name is still cut. At those widths 9 and 3 rows left their frame before a08988ae, so cut is the better of the two; the tooltip and the screen reader text have the whole name. The title floor of 2rem instead of 3rem is needed: with 3rem, 3 rows with a long assignee leave their frame at 760px.
+Checked: a fresh UI build equals the committed dist; 7 epic e2e by name pass in Chromium and Firefox. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
+The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of its own.
