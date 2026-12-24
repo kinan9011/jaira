@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:58:19Z
+updated-at: 2026-12-24T06:58:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -166,3 +166,4 @@ Tests: hunter's scratch tests became TestTerminalMoveKeepsAQuestionNotShown, Tes
 - **2026-12-24 06:54 · Kinan** — testing: note: edge: core/release/notes/6NACPE.md:3 also leaves out that a sign-off ticket with a question shows it without an answer field (places.ts:34). Fix together with the hunter's 06:30 note on the same line, if at all.
 - **2026-12-24 06:58 · Kinan** — review: done at 2254db47
 - **2026-12-24 06:58 · Kinan** — report: a move out of a lane that requires a question empties the question and keeps it as one note, fixed once in core/move.Move for CLI, web and terminal board; only the question the screen had read is emptied; the web card says Asks you for an open question in every lane but the last; pushed at 2254db47, all suites green there | signoff, context 294k of 1000k as the cockpit reports it, cache warm 60 min after the last answer | open for a person: accept or give back, with one release-note edge (6NACPE.md line 3) and five limits in review-gaps; older faults filed: THKZKY, 4VDFJP (VHPKBJ existed)
+- **2026-12-24 06:58 · Kinan** — accepted by Kinan on 2026-12-23 in the teamlead session, on the condition that tests and review pass; both hold at 2254db47. The move to done was carried out for them with --force.
