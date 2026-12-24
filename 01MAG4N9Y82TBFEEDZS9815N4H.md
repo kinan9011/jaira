@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:04:41Z
+updated-at: 2026-12-24T02:04:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -34,8 +34,8 @@ outcome-what: "Settings has segmented controls and switches, compact cards and l
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, three phone-width faults came from earlier reviews, the redesign's alias block was still there, and the review of 6NACPE found the panel naming agents on rejected tickets and missing them in lanes with no file. Round 4: the bug hunt found the arrows losing their place inside a release taller than the window, and a network change left 'Failed to fetch' on Settings for good. Round 8: the notes opened in the middle after a scrolled page and were marked read unseen, the first Notify me click did nothing after a permission reset, and a 51-character lane id ran out of its row at 390px."
 outcome-resolves: "DoD 1-6, 8, 10-19, 21, 22 met with tests. Round 2 checks on 07276fe7: npm test 405/405, the two touched e2e tests in Chromium (both failed on the old build), go test ./core/web/... ./core/release/... ok, before/after screenshots of every page show no CSS difference. Checked: error paths (refused send then emptied), unusual input (lane with no file, filed, rejected, only-on-ref, Windows path), concurrency (text retyped or emptied while a send is out keeps or drops as before), permissions (nothing new trusted). Open: 7 (no full e2e, Firefox or full go test under the teamlead's load limits), 9 and 20 (person). Round 3: both critique findings done; npm test 405/405, seven answer, Give back and toast e2e tests in Chromium ok; no Go code touched, no release note as nothing visible changes. Checked concurrency (answer box readonly and Give back box disabled while a send is out), error paths (a refused send keeps text and lane), unusual input (emptied text); permissions not touched. Round 4: DoD 17 and 23 met with e2e tests seen failing first; 405/405 npm test, 28 e2e by name in Chromium and Firefox; no Go code touched; DoD 7 still open. Checked: concurrency (retry goes through createShown, late answers and writes keep their order), error paths (read failing again, later re-read failing), unusual input (release taller than the window, short last releases, first heading), permissions not touched. Round 5: the round 4 blocker is fixed with an e2e test seen failing first; 405/405 npm test, 15 e2e by name in Chromium, in Firefox 14 and the new one skipped (no blur on a removed box, also so at ab268df7). Round 7: critique round 6 blocker fixed; npm test 405/405; 106 e2e by name in Chromium, 105 and 1 known skip in Firefox. Checked: concurrency (late answers and writes of a left repo, existing e2e), error paths (refusal after switching away and back), unusual input (address with no or unknown repository), permissions not touched. Round 8: three e2e tests seen failing first; by name Chromium 169/169, Firefox 168 and 1 known skip; npm test 405/405; dist rebuilt; no Go code. Checked: error paths (dismissed and refused browser question), unusual input (long lane ids with and without break points, wanted setting stored before a permission reset), permissions (every state at switch and bell); concurrency not touched. Open: 7 (testing lane), 9 and 20 (person)."
 review-summary: "core/web/ui/src/entities/ticket/ui/TicketCard.svelte:99 .lane now shrinks together with the title, so ordinary lane names (in-progress, archive) are cut at 1440px where they were whole before a08988ae and the title still had room; keep .lane as it is and add flex-shrink: 1000 to .title and .who, so the lane name gives way last (DoD 10)"
-round: 8
-back-from: review
+round: 9
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
