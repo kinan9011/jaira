@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:37:24Z
+updated-at: 2026-12-24T02:37:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -39,8 +39,8 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: none
-hunt-verdict: "pass: bughunt done at 2dca48ec, 0 change, 3 pre-existing (1 note for the person, 2 filed as 16ZN4T and GADJBX)"
-test-verdict: "pass: at 2dca48ec go test -race ./... exit 0, npm test 405/405, e2e Chromium 256/256 and Firefox 255 + 1 skip, build equals dist, no old CSS name; settings exercised on a scratch board (parallel writes both land, refusals exit 4xx/500 with no file written). DoD 9 and 20 left for a person"
+hunt-verdict: "fail: bughunt done at 690399dc, 1 change (lane name cut to 'in-progre...' by a sub-pixel flex shrink, TicketCard.svelte .lane; blocker against DoD 19), 0 pre-existing"
+test-verdict: "fail: at 690399dc all gates green (go -race, npm 405/405, Chromium 257/257, Firefox 256 + 1 skip, dist equal), but DoD 19 is unmet: an ordinary lane name in an epic ticket row is ellipsized at 1280-1440px"
 review-verdict: "accept: the diff meets every definition-of-done item an agent can tick and all suites pass; three small edges go back once as fix-now"
 review-round: 7
 review-verdict-gaps: |-
