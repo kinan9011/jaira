@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:05:20Z
+updated-at: 2026-12-24T00:05:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -112,7 +112,7 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
 - [x] e2e: helpers that read and pick a row's value whether it is a segment or a select, and use them for #set-dispatch, #set-model, #set-lang (about lines 1700-2110); Move left/right becomes up/down, Remove becomes the switch (2116-2340). No assertion is dropped. New tests for each definition-of-done item above
 - [x] Spec: Settings and Release notes entries in the UI list (there are none today), compact cards in Card spec, D3 wording, z and c also in Settings, the kind and agentic fields in the lane-editor row, epic name and ticket row at phone width. Note core/release/notes/815N4H.md, one line per change, including that Remove is now the switch
 - [x] Targeted checks: npm test, the touched e2e tests, go test ./core/web/... ./internal/cli/...; rebuild dist, then the binary. Screenshots of settings, release notes, epics and roadmap, light and dark, 1440 and 390px, against board.css. Commit and push
-- [~] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
+- [x] Second round, only after 6NACPE and ZQGNKV are in feat/web-board: merge it, replace every old name by the one it stands for (block 'Old names' in app/styles.css; also entities/lane/model/colour.svelte.ts and App.svelte), delete the block. Unit test: every var(--name) without a fallback used under src is defined there, so an old name left by any branch fails. Rebuild dist, compare screenshots of every page
 
 ## Progress
 - **2026-12-23 00:36 · Kinan** — Decisions by Kinan, 2026-12-23. Default board, lane edit, new, publish, refresh and adopt stay, although the design leaves them out. Features the design leaves out stay, in the new look: nothing that works today is lost.
