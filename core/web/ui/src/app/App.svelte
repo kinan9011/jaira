@@ -251,6 +251,7 @@
     drawer={layout.drawer}
     mode={theme.mode}
     {needs}
+    waiting={live.started}
     version={release.info?.current}
     oninstall={install.prompt ? installApp : null}
     onrepo={(key) => to({ repo: key, board: '', ticket: '' })}

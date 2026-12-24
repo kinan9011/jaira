@@ -65,7 +65,7 @@ func TestAWriteWithAnUnknownBaseNeverRecreatesOrOverwritesTheRef(t *testing.T) {
 				}
 				reports := flush(t, ada)
 				if ref == "gone" {
-					if len(reports) != 1 || !reports[0].Gone {
+					if len(reports) != 1 || !reports[0].OffBoard {
 						t.Errorf("want 'not sent, taken off the board', got %+v", reports)
 					}
 					if out := run(t, remote, "git", "for-each-ref", "refs/jaira/tickets/"+id); strings.TrimSpace(out) != "" {

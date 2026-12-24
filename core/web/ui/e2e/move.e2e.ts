@@ -5466,4 +5466,17 @@ test('a move empties only the question the screen showed: one asked since stays'
   assert.match(readFileSync(file(id), 'utf8'), /Question was: old\?/);
 });
 
+test('Waiting for me opens from the sidebar with the ticket that waits, and leads back to the board', async () => {
+  const { one } = await repoTwo(); // listed first, and not the one the page is about
+  await page.goto(url);
+  const id = ticket('waits on a phone', 'signoff');
+  await page.getByRole('complementary').getByRole('link', { name: 'Waiting for me' }).click();
+  await page.waitForURL('**/waiting');
+  await page.getByText(show(id).handle).first().waitFor();
+  await page.getByRole('button', { name: /^Questions/ }).click();
+  await page.getByText(show(id).handle).first().waitFor({ state: 'detached' });
+  await page.locator(`a[href="/?repo=${one}"]`).click();
+  await inLane(id, 'signoff');
+});
+
 test('no page error in any of it', () => assert.deepEqual(errors, []));

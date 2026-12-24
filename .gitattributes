@@ -51,6 +51,7 @@ core/web/ui/**/*.woff2 binary
 # that lost a line anyway, and a duplicate the union left fails the shipped
 # tests until the file is regenerated.
 core/shipped/shipped.sha256 text eol=lf merge=union
+core/shipped/lanes/*.gz binary
 core/role/testdata/** text eol=lf
 core/lane/testdata/** text eol=lf
 

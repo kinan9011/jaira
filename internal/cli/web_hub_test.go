@@ -167,7 +167,10 @@ func TestWebBoardShapeAndNamedBoards(t *testing.T) {
 	}
 	for lane, ts := range b.Tickets {
 		for i := 1; i < len(ts); i++ {
-			if ts[i-1]["updated_at"].(string) < ts[i]["updated_at"].(string) {
+			// As times: as text 47.001Z sorts before 47Z.
+			newer, _ := time.Parse(time.RFC3339, ts[i-1]["updated_at"].(string))
+			older, _ := time.Parse(time.RFC3339, ts[i]["updated_at"].(string))
+			if newer.Before(older) {
 				t.Errorf("lane %s is not newest first", lane)
 			}
 		}

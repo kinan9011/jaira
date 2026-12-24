@@ -8,10 +8,12 @@ import (
 	"log"
 	"maps"
 	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
 	"sort"
+	"strings"
 	"sync"
 	"time"
 
@@ -149,6 +151,11 @@ type Hub struct {
 	Start string
 	// Open builds the sources of the repository at root.
 	Open func(root string) (*Handle, error)
+	// AllowHost is Server.AllowHost for the whole address. What comes through
+	// it reads the Start repository and no other, without its settings: the
+	// list names every repository of this machine, and whoever reaches the
+	// proxy is not known here.
+	AllowHost string
 	// Version is what /api/hello reports.
 	Version string
 	// Latest is the newest published release the update check knows, when it
@@ -300,6 +307,7 @@ func (e *repoEntry) attach(h *Hub, opened *Handle) {
 	if opened.Server.Log == nil {
 		opened.Server.Log = h.Log
 	}
+	opened.Server.AllowHost = h.AllowHost
 	e.api = opened.Server.apiMux()
 	e.err = ""
 	if h.FetchEvery > 0 && opened.Server.Fetch != nil {
@@ -613,8 +621,47 @@ func (h *Hub) Handler() http.Handler {
 	h.logbookRoutes(mux)
 	h.configRoutes(mux)
 	mux.HandleFunc("/api/repos/{repo}/{rest...}", h.handleRepoAPI)
+	phoneRoutes(mux, h.onStart)
+	mux.HandleFunc("GET /api/sync", h.onStart((*Server).handleSync)) // /waiting shows it
 	mux.Handle("/", getOnly(pageHandler()))
-	return logRequests(h.Log, guard(mux))
+	return logRequests(h.Log, guard(h.AllowHost, h.startOnly(mux)))
+}
+
+// startKey is the key of the Start repository, "" for none.
+func (h *Hub) startKey() string {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return h.start
+}
+
+// onStart serves f for the repository 'jaira web' was started in.
+func (h *Hub) onStart(f serverHandler) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if _, hd := h.repo(w, h.startKey()); hd != nil {
+			f(hd.Server, w, r)
+		}
+	}
+}
+
+// startOnly keeps what comes through AllowHost to the Start repository. The
+// routes that answer for all of them, the list, the search and the events, look
+// at fromOutside themselves.
+func (h *Hub) startOnly(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// Segment by segment, as ServeMux reads the path: an escaped slash is no
+		// separator.
+		seg := strings.Split(r.URL.EscapedPath(), "/")
+		for i := range seg {
+			seg[i], _ = url.PathUnescape(seg[i])
+		}
+		if len(seg) > 4 && seg[1] == "api" && seg[2] == "repos" && fromOutside(h.AllowHost, r) {
+			if seg[3] != h.startKey() || seg[4] == "settings" || seg[4] == "lane-editor" {
+				writeError(w, http.StatusForbidden, errors.New("this address shows only the board 'jaira web' was started in"))
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
 }
 
 // helloApp is what /api/hello names itself, so a second 'jaira web' can tell
@@ -639,7 +686,7 @@ func IsHello(body []byte) bool {
 	return json.Unmarshal(body, &v) == nil && v.App == helloApp
 }
 
-func (h *Hub) handleRepos(w http.ResponseWriter, _ *http.Request) {
+func (h *Hub) handleRepos(w http.ResponseWriter, r *http.Request) {
 	h.lookAgain()
 	h.mu.RLock()
 	defer h.mu.RUnlock()
@@ -654,8 +701,15 @@ func (h *Hub) handleRepos(w http.ResponseWriter, _ *http.Request) {
 		e.mu.Lock()
 		info := e.info()
 		info.Start, info.Hidden = key == h.start, hiddenStart && key == h.start
-		out = append(out, info)
 		e.mu.Unlock()
+		if fromOutside(h.AllowHost, r) {
+			if !info.Start {
+				continue
+			}
+			// The only one there is, and where it lies is nobody's business.
+			info.Hidden, info.Root = false, ""
+		}
+		out = append(out, info)
 	}
 	writeJSON(w, http.StatusOK, out)
 }

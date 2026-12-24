@@ -17,7 +17,7 @@ test('each place says so and offers only what the API takes there', () => {
   const yes: Record<string, Action[]> = {
     board: ['fields', 'items', 'add-item', 'note', 'tags', 'claim', 'reject', 'delete', 'move'],
     ref: ['reject', 'follow-up', 'milestones'],
-    behind: ['delete', 'epics'],
+    behind: ['epics'],
     logbook: ['restore'],
     archive: ['restore'],
     'unknown-lane': ['note', 'claim', 'reject', 'archive', 'delete'],

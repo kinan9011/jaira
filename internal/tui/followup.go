@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"cmp"
 	"fmt"
 	"strings"
 	"time"
@@ -9,6 +10,7 @@ import (
 
 	"github.com/BeMuCa/jaira/core/edit"
 	"github.com/BeMuCa/jaira/core/identity"
+	"github.com/BeMuCa/jaira/core/lane"
 	"github.com/BeMuCa/jaira/core/ticket"
 )
 
@@ -55,6 +57,13 @@ func (m *Model) startFollowUp() {
 		return
 	}
 	fields, body := m.followUpFields(src, "Follows on from "+ticket.Handle(src.ID)+".")
+	m.openDraft(src, fields, body)
+}
+
+// openDraft opens the field editor on a ticket not written yet, beside src
+// where it follows from one. A new ticket the board refuses with only a title
+// starts here too, with src nil: the editor is where the missing fields go.
+func (m *Model) openDraft(src *ticket.Ticket, fields map[string]string, body string) {
 	m.follow = &follow{
 		src: src,
 		// The predecessor keeps the position it was being read at.
@@ -83,6 +92,9 @@ func (m *Model) saveFollowUp() {
 	// The ticket is written, so the draft is closed before anything else can
 	// fail: a draft left open would be saved as a second ticket.
 	f.draft = nil
+	if f.src == nil {
+		m.follow = nil
+	}
 	m.openWritten(t, err, false)
 }
 
@@ -123,10 +135,14 @@ func (m *Model) closeFollowUp() {
 	}
 	m.follow = nil
 	m.detail = f.src
-	// A save moved the cursor to the follow-up; the keys act on the card under it.
-	m.selectByID(f.src.ID)
 	m.detailScroll = f.srcScroll
 	m.editBuf = ""
+	if f.src == nil {
+		m.mode = modeBoard
+		return
+	}
+	// A save moved the cursor to the follow-up; the keys act on the card under it.
+	m.selectByID(f.src.ID)
 	m.mode = modeDetail
 }
 
@@ -202,7 +218,10 @@ func (m *Model) createOnly(f map[string]string, body string) (*ticket.Ticket, er
 	c, err := edit.Create(m.store, identity.People(m.store.Root), edit.Spec{
 		Title: f[ticket.FieldTitle], Goal: f[ticket.FieldGoal], Context: f[ticket.FieldContext],
 		Assignee: f[ticket.FieldAssignee], Creator: identity.Current(m.store.Root),
-		Tier: f[ticket.FieldModelTier], Follows: f[ticket.FieldFollows], Board: m.boardName, Body: body,
+		Tier: f[ticket.FieldModelTier], Follows: f[ticket.FieldFollows], Body: body,
+		// Named even where it is today's: the ticket belongs on the board on
+		// screen, whatever board the template names.
+		Board:    cmp.Or(m.boardName, lane.DefaultBoardName),
 		Question: f[ticket.FieldQuestion], Mode: f[ticket.FieldMode], BlockedReason: f[ticket.FieldBlockedReason],
 	}, time.Now())
 	if c == nil {
@@ -217,7 +236,7 @@ func (m *Model) renderSplit() string {
 	if f == nil {
 		return m.renderBoard()
 	}
-	if m.width < splitMinWidth || m.height < splitMinHeight {
+	if f.src == nil || m.width < splitMinWidth || m.height < splitMinHeight {
 		// One readable column beats two unreadable ones, and a pane too short to
 		// hold the editor is not a pane.
 		if f.draft != nil {

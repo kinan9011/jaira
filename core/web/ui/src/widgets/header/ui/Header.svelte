@@ -140,7 +140,7 @@
     display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 99px;
     background: var(--b-orange); color: var(--t-orange); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums;
   }
-  .list { margin: 0; padding: 4px 8px; list-style: none; overflow-wrap: anywhere; }
+  .list { margin: 0; padding: 4px 8px; list-style: none; overflow-wrap: anywhere; white-space: pre-line; }
   .list li + li { margin-top: 6px; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 

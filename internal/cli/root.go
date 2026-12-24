@@ -102,9 +102,6 @@ type globals struct {
 	// dryRun is whether the running command was given --dry-run, whatever
 	// that command calls the variable behind it.
 	dryRun bool
-	// milestonesOnly limits the flush after the command: see
-	// 'fetch --send-milestones-only'.
-	milestonesOnly bool
 }
 
 var g globals
@@ -153,6 +150,8 @@ func classify(err error) (code int, reason string) {
 		// The same kind of refusal: nothing is wrong with the ticket, the
 		// copy here is behind, and 'jaira pull' brings it up.
 		return ExitValidation, "stale_file"
+	case errors.Is(err, ticket.ErrHomeInCheck):
+		return ExitValidation, "home_in_review_check"
 	case errors.Is(err, ticket.ErrNoStore):
 		return ExitError, "no_store"
 	case errors.Is(err, ticket.ErrUnsafeYAML):

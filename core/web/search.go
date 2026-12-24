@@ -59,7 +59,11 @@ func (h *Hub) handleSearch(w http.ResponseWriter, r *http.Request) {
 	}
 	h.mu.RLock()
 	entries := make([]*repoEntry, 0, len(h.order))
-	for _, k := range h.order {
+	keys := h.order
+	if fromOutside(h.AllowHost, r) {
+		keys = []string{h.start}
+	}
+	for _, k := range keys {
 		if e := h.repos[k]; e != nil {
 			entries = append(entries, e)
 		}

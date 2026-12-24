@@ -24,9 +24,12 @@ import (
 	"mime"
 	"net"
 	"net/http"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/BeMuCa/jaira/core/phone"
 )
 
 //go:embed all:ui/dist
@@ -190,6 +193,8 @@ type Source interface {
 	// in no epic that ever was — finished, logged and archived ones too.
 	Unassigned(all bool) ([]Ticket, error)
 	Lanes() ([]Lane, error)
+	// Waiting is what waits for the person this command runs as.
+	Waiting() (Waiting, error)
 	CreateEpic(name, title, description string) error
 	SetEpic(name string, edit EpicEdit) error
 	// Assign puts a ticket into epic; with from set it takes it out of that
@@ -209,6 +214,8 @@ type Sync struct {
 	FetchError string    `json:"fetch_error,omitzero"`
 	LastPush   time.Time `json:"last_push,omitzero"`
 	PushError  string    `json:"push_error,omitzero"`
+	// Refused are the writes somebody else beat, a line each with what to do.
+	Refused []string `json:"refused,omitempty"`
 }
 
 // Server serves the API and the embedded page.
@@ -218,6 +225,15 @@ type Server struct {
 	// queued. Either may be nil on a board with no remote.
 	Fetch func() error
 	Push  func() error
+	// Refused lists the writes the remote refused that nobody has dealt with;
+	// nil on a board with no remote. Asked for with every sync record.
+	Refused func() []string
+	// AllowHost is one more host name GET requests may name, for a private
+	// proxy on this machine that passes the page on. It never writes. Empty:
+	// loopback only.
+	AllowHost string
+	// Phones are the phones that may decide under AllowHost; nil for none.
+	Phones *phone.Store
 	// Log records every error answer, failed fetch or push, and panic, with
 	// its time and cause. nil records nothing.
 	Log *log.Logger
@@ -232,8 +248,12 @@ type Server struct {
 // SyncState returns a copy of the sync record.
 func (s *Server) SyncState() Sync {
 	s.mu.Lock()
-	defer s.mu.Unlock()
-	return s.sync
+	st := s.sync
+	s.mu.Unlock()
+	if s.Refused != nil {
+		st.Refused = s.Refused()
+	}
+	return st
 }
 
 // FetchNow runs one fetch and records its outcome. It is what the background
@@ -301,11 +321,17 @@ func errText(err error) string {
 // machines out, but not a web page in the same browser: through DNS
 // rebinding a foreign site can reach a port on loopback under its own host
 // name. Checking Host refuses that, and checking Origin on writes refuses a
-// cross-site form post.
+// cross-site form post. AllowHost widens the first check by exactly one name,
+// and for reading only: whoever reaches the proxy in front of it is not known
+// here, so nothing that comes through it may write — but for what a phone
+// proves by a signature or a one-time code (signedPaths).
 func (s *Server) Handler() http.Handler {
 	mux := s.apiMux()
+	phoneRoutes(mux, func(f serverHandler) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) { f(s, w, r) }
+	})
 	mux.Handle("GET /", pageHandler())
-	return s.logged(guard(mux))
+	return s.logged(guard(s.AllowHost, mux))
 }
 
 // apiMux is the epic API of this repository, without the page and
@@ -325,21 +351,65 @@ func (s *Server) apiMux() *http.ServeMux {
 	return mux
 }
 
+// phoneRoutes are the page for a phone and what it decides. They sit on fixed
+// paths, never under a repository's: the guard knows the signed ones by path.
+// on picks the Server a request is for.
+func phoneRoutes(mux *http.ServeMux, on func(serverHandler) http.HandlerFunc) {
+	signed := func(f serverHandler) http.HandlerFunc {
+		return on(func(s *Server, w http.ResponseWriter, r *http.Request) {
+			if s.Phones == nil {
+				writeError(w, http.StatusForbidden, errPhoneOnly)
+				return
+			}
+			f(s, w, r)
+		})
+	}
+	mux.HandleFunc("GET /api/waiting", on((*Server).handleWaiting))
+	mux.HandleFunc("GET /api/phone", on((*Server).handlePhone))
+	mux.HandleFunc("POST /api/phone/code", signed((*Server).handlePhoneCode))
+	mux.HandleFunc("POST /api/phone", signed((*Server).handleRegisterPhone))
+	mux.HandleFunc("POST /api/decisions", signed((*Server).handleDecide))
+}
+
+type serverHandler func(*Server, http.ResponseWriter, *http.Request)
+
 func pageHandler() http.Handler {
 	dist, err := fs.Sub(distFS, "ui/dist")
 	if err != nil {
 		panic(err)
 	}
-	return http.FileServerFS(dist)
-}
-
-func guard(next http.Handler) http.Handler {
+	files := http.FileServerFS(dist)
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if !loopbackHost(r.Host) {
-			http.Error(w, "jaira web answers only on 127.0.0.1", http.StatusForbidden)
+		// One build serves both pages; it picks by the path.
+		if r.URL.Path == "/waiting" {
+			http.ServeFileFS(w, r, dist, "index.html")
 			return
 		}
-		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+		files.ServeHTTP(w, r)
+	})
+}
+
+// guard is the check in front of every route; allowHost is Server.AllowHost.
+func guard(allowHost string, next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		reads := r.Method == http.MethodGet || r.Method == http.MethodHead
+		if !loopbackHost(r.Host) {
+			if !allowedHost(allowHost, r.Host) {
+				http.Error(w, "jaira web answers only on 127.0.0.1", http.StatusForbidden)
+				return
+			}
+			if !reads && !signedPaths[r.URL.Path] {
+				writeError(w, http.StatusForbidden, errReadOnlyHost)
+				return
+			}
+		}
+		if !reads && signedPaths[r.URL.Path] {
+			if !phone.OriginOf(r.Header.Get("Origin"), allowHost) {
+				writeError(w, http.StatusForbidden, errPhoneOnly)
+				return
+			}
+			r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+		} else if !reads {
 			if o := r.Header.Get("Origin"); o != "" && !loopbackHost(strings.TrimPrefix(strings.TrimPrefix(o, "http://"), "https://")) {
 				http.Error(w, "cross-origin write refused", http.StatusForbidden)
 				return
@@ -351,10 +421,55 @@ func guard(next http.Handler) http.Handler {
 				http.Error(w, "writes accept only application/json", http.StatusUnsupportedMediaType)
 				return
 			}
+			// A proxy may put its upstream's name, 127.0.0.1, into Host. What
+			// it adds beside it still says the request came through one.
+			if allowHost != "" && proxied(r) {
+				writeError(w, http.StatusForbidden, errReadOnlyHost)
+				return
+			}
 		}
 		next.ServeHTTP(w, r)
 	})
 }
+
+var errReadOnlyHost = errors.New("this address only reads; change the board where 'jaira web' runs")
+
+func proxied(r *http.Request) bool {
+	for _, h := range []string{"Forwarded", "X-Forwarded-For", "X-Forwarded-Host", "X-Real-Ip"} {
+		if r.Header.Get(h) != "" {
+			return true
+		}
+	}
+	return false
+}
+
+// fromOutside says a request came through the proxy AllowHost is for.
+func fromOutside(allowHost string, r *http.Request) bool {
+	return allowHost != "" && (!loopbackHost(r.Host) || proxied(r))
+}
+
+func allowedHost(allowHost, hostport string) bool {
+	host, _, err := net.SplitHostPort(hostport)
+	if err != nil {
+		host = hostport
+	}
+	return allowHost != "" && strings.EqualFold(strings.TrimSuffix(host, "."), allowHost)
+}
+
+// ParseAllowHost checks the name for Server.AllowHost: a bare host name or IP
+// address, without scheme, port, path or wildcard.
+func ParseAllowHost(raw string) (string, error) {
+	name := strings.TrimSuffix(raw, ".")
+	if ip := net.ParseIP(name); ip != nil && ip.To4() != nil {
+		return name, nil
+	}
+	if !hostNameRe.MatchString(name) {
+		return "", fmt.Errorf("%q is no host name: want one name like board.example.ts.net, without http://, port, path or *", raw)
+	}
+	return name, nil
+}
+
+var hostNameRe = regexp.MustCompile(`^(?i)[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)*$`)
 
 func loopbackHost(hostport string) bool {
 	host, _, err := net.SplitHostPort(hostport)

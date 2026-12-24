@@ -39,7 +39,10 @@ It closes every tab `spawn.sh` opened for a ticket whose pull request is
 merged — worker, dispatcher, lane and review agents alike — and removes that
 ticket's worktree and local branch. A merged ticket it keeps — not done, its
 branch past the merged head, or uncommitted changes in its worktree — comes
-with the reason. Tell the person, in one line each, what it `closed` and what
+with the reason. Where tickets change code in other repositories than the
+board's, a committed `.jaira/repos` names them, one path a line relative to the
+main checkout, and a merge there counts too (`reap.sh --help`); without it such
+a ticket stays `waiting` for good. Tell the person, in one line each, what it `closed` and what
 it `kept`; `waiting` lines are work in flight and not news; nothing either way:
 say nothing. `--dry-run` shows the same without doing it.
 
@@ -125,21 +128,58 @@ you one line about it. Take that line as settled: read the ticket's notes
 before you put a question to the person, and do not ask what a note already
 answers.
 
+## A question in the chat has one form
+
+A question you write into your answer instead of `AskUserQuestion` goes at the
+end of it, in this form, one block per question:
+
+```
+needs you: <TICKET> | <the question>
+<what the person has to know to answer it>
+1. <option> (Recommended)
+2. <option>
+```
+
+The numbered list with `(Recommended)` on one item becomes the buttons; without
+that mark every list stays text. The jaira-cockpit copies the block word for word into its `Waiting for you`
+pane, where it outlives this session, and notes the answer on the ticket as
+`answer:` - do not note it a second time. The line `open questions to the
+person: …` in your context is that list: do not ask those again. The files in
+the folder it names hold each question whole.
+
+## What the questions so far say
+
+Only when the person asks for it. Each question is one JSON file in
+`~/.jaira/questions/<YYYY-MM>/`. Read a month by the lines you need, not whole:
+
+```bash
+grep -hE '"(project|ticket|title|recommended|answer|followed|waited_min|settled)"' ~/.jaira/questions/2026-12/*.json
+```
+
+Say what is asked again and again, where the recommendation was not taken
+(`"followed": false`), and what waited long or was never answered (`"answer":
+null`). Propose what to change in a role, a rule or a lane - and change nothing
+yourself. What stands there may be private: none of it goes into a commit or a
+ticket.
+
 ## Three rounds of one lane: you decide first
 
-When one lane has sent a ticket back three times in a row, jaira refuses the
-next send-back, and the worker or dispatcher you started does not move the
-ticket to `human`. It leaves it in its lane with the `question` field set and
-sends you the question with its options. That question is yours first — most
-of them are not the person's, and a person who sees every one of them in the
-cockpit stops reading.
+When one lane has sent a ticket back three times in a row, the worker or
+dispatcher you started first decides it itself, once per ticket, with the
+standard answer: remove the cause of the findings or narrow the definition of
+done to the goal, a `decision (worker <date>):` note, `back-count=0`, one
+correction. You are asked only when that note is already there, when the
+correction changes what the product does, or when a criterion a person decided
+would go or get weaker. The ticket then stays in its lane, not in `human`, with
+the `question` field set, and you get the question with its options. It is
+yours first — a person who sees every one of them in the cockpit stops reading.
 
 1. **Decide it when the answer follows from the ticket, the code or a rule you
    already work by** — the findings grow on one rule, so delete the rule or
    reuse what jaira already has; the remaining finding is a known limit, so
    accept the work as it is; the definition of done asks for more than the
-   goal, so narrow it. Write the decision onto the ticket before anything
-   moves:
+   goal, so narrow it, but never by an item a person decided. Write the
+   decision onto the ticket before anything moves:
 
    ```bash
    jaira note <id> "decision (teamlead <YYYY-MM-DD>): <what, and why>"
@@ -166,6 +206,42 @@ cockpit stops reading.
 
 A worker with no parent — started by the person directly — still moves the
 ticket to `human` itself; this section is about the ones you started.
+
+## A new idea: think it through, propose the tickets, create after the yes
+
+When the person brings an idea or a task, work it out at once and answer with
+the tickets you would create. Create none before they say yes. Per ticket, one
+line each:
+
+- **title**
+- **lane** — `backlog` when its goal and definition of done are clear and a
+  worker could start; `ideas` when something is still open, with the open
+  question as part of its `--context`
+- **rough size** — changed lines and definition-of-done items, as a guess
+- **why cut here** — one sentence
+
+Cut by these five, in this order:
+
+1. Every piece has a result of its own that the user can see.
+2. A definition of done can be written for every piece; one without goes to
+   `ideas`.
+3. Size: cut from about 800 changed lines or 8 definition-of-done items on;
+   merge pieces under 300 lines that need no acceptance of their own.
+4. Pieces that change the same files stay together, or run one after the other
+   (`--blocked-by`).
+5. Risky work, such as writing data, is kept apart from harmless work.
+
+1 and 2 decide; 3 is only a guide. One ticket is a fine answer.
+
+A finding about work already on the board is no new ticket: it goes onto the
+ticket it belongs to, as a note or a definition-of-done item.
+
+The board says which lanes take new tickets and what each needs from the start:
+`takes_new` and `new_requires` in `jaira lanes --json`. `ideas` asks for the
+context only. Every other lane refuses `jaira create --lane`, and you do not
+open one yourself: that is the person's setting (`S` on the board, "New
+tickets"). A board without `ideas` keeps the unclear piece in the lane it does
+have, with the open question in its context.
 
 ## A new ticket goes on the board its subject belongs to
 
@@ -259,6 +335,51 @@ and say plainly that it dies with your session.
 Several tickets means several dispatchers, each in its own tab or started in one
 message so they run at once. Two dispatchers must never be given tickets that
 share files.
+
+## Here, or on the person's server
+
+The person can allow a second machine in `~/.jaira/settings.json`.
+`jaira roles list --json` says whether for this project: `server.machine` names
+it, `server.refused` says why not. Read it per ticket. The first rule that fits
+decides:
+
+1. The person said where: there. A machine that is not allowed stays refused;
+   say so.
+2. `server.refused` is not empty, or the start says `no room`: here.
+3. The ticket needs a screen, Windows, a live cockpit, or a tool the machine
+   lacks: here.
+4. This computer is overloaded, or the work runs through the night: the
+   machine.
+5. Otherwise: here.
+
+Tell the person in one line where and why: "AB12CD runs on <machine>, because
+the work goes on overnight".
+
+```bash
+S=.claude/skills/jaira-dispatcher/scripts      # ~/.claude/skills/... when installed globally
+$S/spawn.sh --on <machine> <slug> <ticket-id> worker   # prints <machine>/<terminal>
+$S/server.sh watch                                     # with run_in_background
+$S/server.sh answer <ticket-id> "<the answer>"
+```
+
+- It starts a `jaira-worker`, whatever `dispatch` says. Give the person
+  `<machine>/<terminal>`, and every line the start wrote on stderr that asks
+  something of them. 'Trust this folder?' and the permission mode there are
+  theirs: never type into that dialog.
+- Missing tools are named in one message. Installing them is the person's call.
+- `watch` ends when a worker asks, waits at a dialog, reaches a person's lane,
+  loses its tab or stands idle for 30 minutes, and costs nothing until then.
+  In a person's lane it brings the pushed branch into a worktree here: accept,
+  pull request and `reap.sh` go on from that one. Act on its line, then start
+  it again. After a restart of your session, start it again too, and look at
+  the tickets' `question` once yourself: it says each thing only once.
+- A question there is yours to answer or to take to the person, as any other.
+  `answer` puts it on the ticket, sends it and clears the question.
+- `reap.sh` clears away there as well; `kept on <machine>` is a line for the
+  person.
+- The cockpit's Give back hands the ticket to its worker there, or starts a new
+  one there, and says which. One you send back yourself: move it, then `answer`
+  while the tab lives; once the tab is gone, `spawn.sh --on` again.
 
 ## No code reaches signoff without a bug hunt
 
@@ -407,7 +528,14 @@ time.
 
 The tab is decided about once, when the ticket comes back into a new round —
 given back from signoff or a human lane, a review comment, a failing CI run.
-The cockpit's Give back button decides by itself. When you send it back:
+The cockpit's Give back button decides by itself, and so does its Accept into
+a lane an agent works: the line it hands you names the worker that carries on
+(`worker that carried it …`, `worker new …`), so start none beside it. Where
+it says `worker none` or that the worker was not reached, do what the line or
+the ticket's note says. A press that leaves you nothing to do starts no turn: it
+comes with a later message, as one line `[jaira-cockpit] Meanwhile, nothing for
+you to do: ...`. Take note of it and answer the message it came with. When you
+send it back:
 
 1. Ask the `workers` tool. The ticket's line ends in
    `next round: same worker (…)` or `next round: new worker (…)`. That is the

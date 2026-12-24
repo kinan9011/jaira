@@ -9,7 +9,6 @@ import (
 	"slices"
 	"strings"
 	"testing"
-	"time"
 )
 
 // reapRig is a repository with one ticket's worktree, opened the way a
@@ -101,7 +100,7 @@ case "$*" in
     if [ -e "` + r.merged + `.notfork" ]; then
       echo '{"isFork":false,"nameWithOwner":"renamed/jaira"}'
     else
-      echo '{"isFork":true,"nameWithOwner":"someone/jaira","parent":{"name":"jaira","owner":{"login":"upstream"}}}'
+      echo '{"isFork":true,"nameWithOwner":"someone/jaira","url":"https://ghe.example.com/someone/jaira","parent":{"name":"jaira","owner":{"login":"upstream"}}}'
     fi ;;
   "repo view git@github.com:formerly/jaira.git --json nameWithOwner")
     echo '{"nameWithOwner":"upstream/jaira"}' ;;
@@ -438,6 +437,156 @@ func TestReapKeepsWhatIsNotFinished(t *testing.T) {
 				t.Errorf("the worktree went: %v", err)
 			}
 		})
+	}
+}
+
+// A recorded folder that lost its .git is no worktree with a detached HEAD: it
+// is named as what it is, and stays, since what is left in it may exist nowhere
+// else. Inside another repository git would answer for that one instead, with
+// its branch and its board.
+func TestReapKeepsAFolderThatIsNoWorktreeAnyMore(t *testing.T) {
+	t.Parallel()
+	noGit := func(t *testing.T, r *reapRig) {
+		if err := os.Remove(filepath.Join(r.wt, ".git")); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// git's own switch for a worktree that belongs to somebody else. The empty
+	// entry drops what the system's gitconfig allows: GitHub's Ubuntu image
+	// has safe.directory = * there, and git would refuse nothing.
+	otherOwner := func(t *testing.T, r *reapRig) {
+		cfg := filepath.Join(filepath.Dir(r.closed), "gitconfig")
+		r.write(t, cfg, "[safe]\n\tdirectory =\n\tdirectory = "+r.repo+"\n\tdirectory = "+filepath.Join(r.repo, ".git")+"\n")
+		r.env = append(r.env, "GIT_CONFIG_GLOBAL="+cfg, "GIT_TEST_ASSUME_DIFFERENT_OWNER=1")
+	}
+	// Stands for the first line this machine's git prints for the folder: its
+	// wording differs between versions.
+	const gitSays = "<git's own words>"
+	for name, c := range map[string]struct {
+		setup func(t *testing.T, r *reapRig)
+		why   string
+	}{
+		"no .git": {noGit, r0 + " has no .git of its own"},
+		"no .git, inside another repository": {func(t *testing.T, r *reapRig) {
+			noGit(t, r)
+			r.git(t, filepath.Dir(r.wt), "init", "-q", "-b", "elsewhere")
+		}, r0 + " has no .git of its own"},
+		"a .git that points nowhere": {func(t *testing.T, r *reapRig) {
+			r.write(t, filepath.Join(r.wt, ".git"), "gitdir: "+filepath.Join(r.repo, "gone")+"\n")
+		}, "git cannot read " + r0 + ": " + gitSays},
+		"an empty .git, inside another repository": {func(t *testing.T, r *reapRig) {
+			noGit(t, r)
+			if err := os.Mkdir(filepath.Join(r.wt, ".git"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			r.git(t, filepath.Dir(r.wt), "init", "-q", "-b", "elsewhere")
+		}, r0 + " has no .git of its own that belongs to this repository"},
+		"no .git, inside a checkout of this repository": {func(t *testing.T, r *reapRig) {
+			in := filepath.Join(r.repo, ".claude", "worktrees", "x")
+			if err := os.MkdirAll(filepath.Dir(in), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			r.git(t, r.repo, "worktree", "move", r.wt, in)
+			for _, rec := range r.records(t) {
+				b, err := os.ReadFile(rec)
+				if err != nil {
+					t.Fatal(err)
+				}
+				r.write(t, rec, strings.ReplaceAll(string(b), r.wt, in))
+			}
+			r.wt = in
+			noGit(t, r)
+		}, r0 + " has no .git of its own"},
+		"refused over its owner": {otherOwner, "git cannot read " + r0 + ": fatal: detected dubious ownership"},
+		// The reason is git's for a subdirectory too, which has no .git either.
+		"a subdirectory of one refused over its owner": {func(t *testing.T, r *reapRig) {
+			sub := filepath.Join(r.wt, "sub")
+			if err := os.Mkdir(sub, 0o755); err != nil {
+				t.Fatal(err)
+			}
+			for _, rec := range r.records(t) {
+				b, err := os.ReadFile(rec)
+				if err != nil {
+					t.Fatal(err)
+				}
+				r.write(t, rec, strings.ReplaceAll(string(b), r.wt, sub))
+			}
+			otherOwner(t, r)
+		}, "git cannot read " + r0 + "/sub: fatal: detected dubious ownership"},
+		"a repository of its own": {func(t *testing.T, r *reapRig) {
+			noGit(t, r)
+			r.git(t, r.wt, "init", "-q", "-b", "elsewhere")
+		}, r0 + " has no .git of its own that belongs to this repository"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+			r := newReapRig(t)
+			r.mergedAt(t, r.git(t, r.repo, "rev-parse", "feat/ab12cd"))
+			r.write(t, r.shown, `{"status":"done"}`)
+			r.write(t, filepath.Join(r.wt, ".env"), "KEY=1\n")
+			c.setup(t, r)
+			left := filepath.Join(r.wt, ".env")
+			why := strings.ReplaceAll(c.why, r0, r.wt)
+			if strings.Contains(why, gitSays) {
+				cmd := exec.Command("git", "-C", r.wt, "rev-parse", "--show-toplevel")
+				cmd.Env = append(slices.Clone(r.env), "LC_ALL=C")
+				said, err := cmd.CombinedOutput()
+				if err == nil {
+					t.Fatalf("git reads the folder: %s", said)
+				}
+				first, _, _ := strings.Cut(string(said), "\n")
+				why = strings.ReplaceAll(why, gitSays, first)
+			}
+
+			out := r.run(t, r.repo, "reap.sh")
+			// The whole output: no line of git's own beside the reason.
+			if want := "kept AB12CD: " + why; !strings.HasPrefix(out, want) || strings.Count(out, "\n") != 1 {
+				t.Errorf("want the one line %q, got:\n%s", want, out)
+			}
+			if _, err := os.Stat(left); err != nil {
+				t.Errorf("what was left in the folder went: %v", err)
+			}
+			if r.closedTabs() != "" || len(r.records(t)) != 2 {
+				t.Errorf("a tab was closed: %q, records %v", r.closedTabs(), r.records(t))
+			}
+
+			// Once the person has deleted it, the next round finishes the ticket.
+			if err := os.RemoveAll(r.wt); err != nil {
+				t.Fatal(err)
+			}
+			r.git(t, r.repo, "worktree", "prune")
+			out = r.run(t, r.repo, "reap.sh")
+			if !strings.Contains(out, "deleted branch feat/ab12cd") || len(r.records(t)) != 0 {
+				t.Errorf("the ticket was not finished, records %v:\n%s", r.records(t), out)
+			}
+		})
+	}
+}
+
+// spawn.sh --no-worktree records the directory it was given, which may be a
+// subdirectory: that is the worktree around it, not a folder without a .git.
+func TestReapTakesASubdirectoryForItsWorktree(t *testing.T) {
+	t.Parallel()
+	r := newReapRig(t)
+	for _, top := range []string{r.wt, r.repo} {
+		sub := filepath.Join(top, "sub")
+		r.write(t, filepath.Join(sub, "f"), "one\n")
+		r.git(t, top, "add", "sub")
+		r.git(t, top, "commit", "-q", "-m", "sub")
+		r.run(t, sub, "spawn.sh", "--no-worktree", "ab12cd", "AB12CD", "critique", sub)
+	}
+	r.mergedAt(t, r.git(t, r.repo, "rev-parse", "feat/ab12cd"))
+	r.write(t, r.shown, `{"status":"done"}`)
+
+	out := r.run(t, r.repo, "reap.sh")
+	if strings.Contains(out, "kept") || !strings.Contains(out, "removed "+r.wt+"\n") || !strings.Contains(out, "deleted branch feat/ab12cd") {
+		t.Errorf("the ticket was not finished:\n%s", out)
+	}
+	if recs := r.records(t); len(recs) != 0 {
+		t.Errorf("records left: %v", recs)
+	}
+	if _, err := os.Stat(filepath.Join(r.repo, "sub")); err != nil {
+		t.Errorf("the main checkout's directory went: %v", err)
 	}
 }
 
@@ -779,10 +928,12 @@ func TestReapTearsDownWhatTheSetupBuilt(t *testing.T) {
 		{name: "succeeds", script: "exit 0", mode: 0o755, record: true, want: "tore down <wt>", called: true, gone: true},
 		{name: "fails", script: "echo stack busy >&2; exit 3", mode: 0o755, record: true,
 			want: "kept AB12CD: teardown failed: <main>/.jaira/worktree-teardown <wt> bbb 9 <root> (exit 3)", called: true},
-		// A child that would outlive the teardown holds reap.sh's stderr
-		// open: the run returns early only when timeout killed it too.
-		{name: "hangs", script: "sleep 30; exit 0", mode: 0o755, record: true, timeout: "1",
-			want: "kept AB12CD: teardown failed: <main>/.jaira/worktree-teardown <wt> bbb 9 <root> (timed out after 1s)", called: true},
+		// The child holds reap.sh's stderr open, so the run cannot return
+		// before it is gone: one that timeout did not kill has written
+		// <outlived> by then. That file is the check, not a clock - reap.sh
+		// itself takes a minute on a loaded machine.
+		{name: "hangs", script: "(sleep 120 && : > '<outlived>'); exit 0", mode: 0o755, record: true, timeout: "5",
+			want: "kept AB12CD: teardown failed: <main>/.jaira/worktree-teardown <wt> bbb 9 <root> (timed out after 5s)", called: true},
 		// A machine without timeout(1): a teardown cannot be bounded, so a
 		// worktree that needs one stays; one without a record goes as before.
 		{name: "no timeout", script: "exit 0", mode: 0o755, record: true, noTimeout: true,
@@ -811,12 +962,13 @@ func TestReapTearsDownWhatTheSetupBuilt(t *testing.T) {
 				r.write(t, filepath.Join(gd, "jaira-setup"), "worktree="+r.wt+"\nslug=bbb\noffset=9\nroot="+root+"\n")
 			}
 			calls := filepath.Join(filepath.Dir(r.closed), "teardown-calls")
+			outlived := filepath.Join(filepath.Dir(r.closed), "teardown-child-outlived")
 			if c.script != "" {
 				// It records its arguments, whether the worktree still stood
 				// and which tabs were closed by then.
 				body := "#!/usr/bin/env bash\n" +
 					"{ printf '%s|' \"$@\"; [ -d \"$1\" ] && printf 'present|'; tr '\\n' ' ' < " + r.closed + "; echo; } >> " + calls + "\n" +
-					c.script + "\n"
+					strings.ReplaceAll(c.script, "<outlived>", outlived) + "\n"
 				p := filepath.Join(r.repo, ".jaira", "worktree-teardown")
 				r.write(t, p, body)
 				if err := os.Chmod(p, c.mode); err != nil {
@@ -831,9 +983,7 @@ func TestReapTearsDownWhatTheSetupBuilt(t *testing.T) {
 				if c.noTimeout {
 					dir = pathWithout(t, r.env, "timeout", "gtimeout")
 				} else {
-					// macOS runners have neither timeout nor gtimeout: one
-					// last on PATH, so the host's own still goes first.
-					dir += string(os.PathListSeparator) + stubTimeout(t, r)
+					dir = pathWithTimeout(t, r)
 				}
 				if c.fakeTimeout {
 					fake := t.TempDir()
@@ -856,10 +1006,9 @@ func TestReapTearsDownWhatTheSetupBuilt(t *testing.T) {
 				t.Errorf("--dry-run does not name the teardown:\n%s", dry)
 			}
 
-			start := time.Now()
 			got := r.run(t, r.repo, "reap.sh")
-			if c.timeout != "" && time.Since(start) > 20*time.Second {
-				t.Errorf("reap.sh waited %v for a teardown bounded to %ss: its child outlived the timeout", time.Since(start), c.timeout)
+			if _, err := os.Stat(outlived); err == nil {
+				t.Errorf("the child of a teardown bounded to %ss outlived the timeout:\n%s", c.timeout, got)
 			}
 			b, _ := os.ReadFile(calls)
 			want := strings.NewReplacer("<wt>", r.wt, "<main>", r.repo, "<root>", root).Replace(c.want)
@@ -906,6 +1055,14 @@ func pathOf(env []string) string {
 		}
 	}
 	return path
+}
+
+// pathWithTimeout is the rig's PATH with a timeout(1) last on it, so the
+// host's own still goes first: macOS runners have neither timeout nor
+// gtimeout, and reap.sh calls no teardown without one.
+func pathWithTimeout(t *testing.T, r *reapRig) string {
+	t.Helper()
+	return pathOf(r.env) + string(os.PathListSeparator) + stubTimeout(t, r)
 }
 
 // stubTimeout is a directory holding a timeout(1) that takes -k as

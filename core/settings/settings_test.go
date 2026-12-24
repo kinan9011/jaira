@@ -565,6 +565,12 @@ func TestUpdateNeverWipesTheFile(t *testing.T) {
 
 // TestUpdateTwoWritersAtOnce: two settings screens writing at the same
 // moment take turns. Every write lands, and nothing beside them is lost.
+//
+// The two meet anew for every round. Left to loop on their own, the one that
+// just wrote takes the lock again while the other sleeps between two looks at
+// it; where a write takes 200 ms, as on a busy disk, that one ran into the
+// lock's 5 s limit although the lock was freed every time. Now nobody waits
+// for more than one write, and a lock that is not freed still fails.
 func TestUpdateTwoWritersAtOnce(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("JAIRA_HOME", home)
@@ -572,34 +578,31 @@ func TestUpdateTwoWritersAtOnce(t *testing.T) {
 	if err := os.WriteFile(path, []byte(`{"remote":"upstream","hook":"/h","zz-unknown":1}`), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	var wg sync.WaitGroup
-	for i := range 2 {
-		wg.Add(1)
-		go func() {
-			defer wg.Done()
-			for n := range 50 {
-				_, err := settings.Update(func(s *settings.Settings) {
-					if i == 0 {
-						s.Language = settings.Language(fmt.Sprint("L", n))
-					} else {
-						s.Python = fmt.Sprint("py", n)
-					}
-				})
-				if err != nil {
+	for n := range 20 {
+		language, python := fmt.Sprint("L", n), fmt.Sprint("py", n)
+		var wg sync.WaitGroup
+		for _, change := range []func(*settings.Settings){
+			func(s *settings.Settings) { s.Language = settings.Language(language) },
+			func(s *settings.Settings) { s.Python = python },
+		} {
+			wg.Add(1)
+			go func() {
+				defer wg.Done()
+				if _, err := settings.Update(change); err != nil {
 					t.Error(err)
 				}
-			}
-		}()
-	}
-	wg.Wait()
-	b, _ := os.ReadFile(path)
-	var got map[string]any
-	if err := json.Unmarshal(b, &got); err != nil {
-		t.Fatalf("settings.json does not parse after two writers: %v\n%s", err, b)
-	}
-	want := map[string]any{"remote": "upstream", "hook": "/h", "zz-unknown": 1.0, "language": "L49", "python": "py49"}
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("after two writers: %v, want %v", got, want)
+			}()
+		}
+		wg.Wait()
+		b, _ := os.ReadFile(path)
+		var got map[string]any
+		if err := json.Unmarshal(b, &got); err != nil {
+			t.Fatalf("round %d: settings.json does not parse after two writers: %v\n%s", n, err, b)
+		}
+		want := map[string]any{"remote": "upstream", "hook": "/h", "zz-unknown": 1.0, "language": language, "python": python}
+		if !reflect.DeepEqual(got, want) {
+			t.Fatalf("round %d, after two writers: %v, want %v", n, got, want)
+		}
 	}
 }
 
@@ -617,5 +620,59 @@ func TestUpdateDropsAKnownKeyInAnyCase(t *testing.T) {
 	}
 	if s := settings.Load(); s.Language != "" || s.Remote != "upstream" {
 		t.Fatalf("after emptying: %+v, want no language and remote upstream", s)
+	}
+}
+
+// The server entry allows a machine for the projects it names and nothing
+// else; one that is not whole allows nothing and says why. Whatever it holds,
+// the settings beside it are read, and a settings screen leaves it as it was.
+func TestServerForAllowsOnlyWhatTheEntryNames(t *testing.T) {
+	for name, c := range map[string]struct{ entry, main, clone, why string }{
+		"allowed":            {`{"machine":"build","max-workers":2,"projects":{"my.shop":"~/a b/shop"}}`, "/src/my.shop", "~/a b/shop", ""},
+		"no entry":           {`null`, "/src/shop", "", `no "server" entry`},
+		"other project":      {`{"machine":"build","max-workers":2,"projects":{"a":"~/a"}}`, "/src/shop", "", `project "shop" is not under`},
+		"no project":         {`{"machine":"build","max-workers":2,"projects":{"":"~/a",".":"~/a"}}`, "", "", "not in a board"},
+		"no limit":           {`{"machine":"build","projects":{"shop":"~/a"}}`, "/src/shop", "", "allows no workers"},
+		"no machine":         {`{"max-workers":2,"projects":{"shop":"~/a"}}`, "/src/shop", "", "names no machine"},
+		"machine is a flag":  {`{"machine":"--on","max-workers":2,"projects":{"shop":"~/a"}}`, "/src/shop", "", "names no machine"},
+		"machine with space": {`{"machine":"a b","max-workers":2,"projects":{"shop":"~/a"}}`, "/src/shop", "", "names no machine"},
+		"relative clone":     {`{"machine":"build","max-workers":2,"projects":{"shop":"a"}}`, "/src/shop", "", "absolute path"},
+		"wrong type":         {`"build"`, "/src/shop", "", "does not parse"},
+		"limit is a word":    {`{"machine":"build","max-workers":"two","projects":{"shop":"~/a"}}`, "/src/shop", "", "does not parse"},
+	} {
+		t.Run(name, func(t *testing.T) {
+			home := t.TempDir()
+			t.Setenv("JAIRA_HOME", home)
+			path := filepath.Join(home, "settings.json")
+			if err := os.WriteFile(path, []byte(`{"remote":"upstream","server":`+c.entry+`}`), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			s := settings.Load()
+			if s.Remote != "upstream" {
+				t.Fatalf("the entry cost the remote: %q", s.Remote)
+			}
+			machine, clone, max, why := s.ServerFor(c.main)
+			if clone != c.clone || c.why == "" && (machine != "build" || max != 2 || why != "") ||
+				c.why != "" && (machine != "" || max != 0 || !strings.Contains(why, c.why)) {
+				t.Errorf("got %q %q %d %q", machine, clone, max, why)
+			}
+			if _, err := settings.Update(func(s *settings.Settings) { s.Dispatch = settings.DispatchWorker }); err != nil {
+				t.Fatal(err)
+			}
+			b, err := os.ReadFile(path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var now map[string]json.RawMessage
+			var got, want any
+			if err := json.Unmarshal(b, &now); err != nil {
+				t.Fatal(err)
+			}
+			_ = json.Unmarshal(now["server"], &got)
+			_ = json.Unmarshal([]byte(c.entry), &want)
+			if !reflect.DeepEqual(got, want) {
+				t.Errorf("after Update the entry is %s, was %s", now["server"], c.entry)
+			}
+		})
 	}
 }

@@ -17,6 +17,10 @@ import (
 	"github.com/BeMuCa/jaira/core/ticket"
 )
 
+// background is whether this process is the detached fetch another command
+// started: nobody reads its output.
+var background bool
+
 // newFetchCmd is the read half of ticket refs: one round trip, no branch, no
 // checkout, no merge.
 func newFetchCmd() *cobra.Command {
@@ -55,10 +59,12 @@ the ref carries the whole ticket file, so it is readable with no checkout and
 nothing to merge. Refs are outside refs/heads, so the default refspec does not
 carry them and a teammate who does not use jaira sees none of this.
 
-It also sends what waits to be sent, a write made offline for one, and says on
-stderr what was merged or held, or that the remote was not reached. The
-automatic background fetch sends milestones only, and only while no ticket
-or epic waits.
+It sends before it fetches: a write that found no network, made in any worktree
+of this repository, goes out here, and what was merged or held is said on
+stderr. Where a write could not be merged, because a removed worktree or an
+older jaira made it, it takes the version that won into the ticket file in this
+worktree, so that the command repeated afterwards adds to that change instead
+of undoing it.
 
 Two milestones that share a name are warned about on stderr, with the rename
 that ends it (--json: milestones_twins); nothing is refused for it.
@@ -75,15 +81,40 @@ notifications are turned off in ~/.jaira/settings.json ("notify-off": true).`,
 				return fail(ExitError, "no_remote",
 					"this board does not carry tickets on refs: %v", err)
 			}
-			arrivals, err := refs.Incoming()
+			// Sent before read, for every worktree of this clone: a write that
+			// found no network is what makes the remote's answer wrong.
+			sent, others, err := refs.FlushAll()
+			if !background {
+				printReports(sent)
+				warnOtherTrees(others)
+			}
 			if err != nil {
 				return err
 			}
-			// A typed fetch also sends what waits, in the one flush after the
-			// command. The detached one must not: nobody reads what it merged
-			// or held.
-			if !g.milestonesOnly {
-				refs.SendWaiting()
+			var taken []*refsync.Pulled
+			if !background {
+				tellLostRaces(true)
+				// Only here, where somebody asked for it: it replaces what
+				// the refused command wrote into the file.
+				var terr error
+				if taken, terr = refs.TakeRefused(); terr != nil {
+					warnRef(map[string]any{"error": terr.Error()},
+						"jaira: warning: a refused ticket file could not take the version on its ref: %v", terr)
+				}
+			}
+			for _, p := range taken {
+				if p.RefGone {
+					warnRef(map[string]any{"ticket": p.ID, "outcome": "ref-gone"},
+						"jaira: %s", refGoneLine(p.ID))
+					continue
+				}
+				warnRef(map[string]any{"ticket": p.ID, "outcome": "taken", "was": p.Was, "now": p.Now, "kept": p.Kept},
+					"jaira: %s holds the version on its ref now (was: %s; now: %s)\n  repeat every command since your last write that was sent; your version is kept in %s",
+					ticket.Handle(p.ID), p.Was, p.Now, p.Kept)
+			}
+			arrivals, err := refs.Incoming()
+			if err != nil {
+				return err
 			}
 			// Newly assigned first, then everything else: the reason to run
 			// this command is the ticket somebody just handed you.
@@ -138,8 +169,8 @@ notifications are turned off in ~/.jaira/settings.json ("notify-off": true).`,
 		},
 	}
 	cmd.Flags().BoolVar(&quiet, "quiet", false, "do not raise a desktop notification")
-	cmd.Flags().BoolVar(&g.milestonesOnly, "send-milestones-only", false, "for the background fetch: send only when nothing but milestones waits to be sent")
-	_ = cmd.Flags().MarkHidden("send-milestones-only")
+	cmd.Flags().BoolVar(&background, "background", false, "started by jaira itself: keep what a person has to read for the next command")
+	_ = cmd.Flags().MarkHidden("background")
 	return cmd
 }
 

@@ -42,7 +42,7 @@ func failingFlush(t *testing.T) (*refsync.Syncer, string) {
 	if err := os.WriteFile(filepath.Join(remote, "hooks", "pre-receive"), []byte(hook), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	return y, ticket.Handle(id) + " was not taken off the board"
+	return y, "to delete it all the same, take it first: 'jaira pull " + ticket.Handle(id)
 }
 
 func stderrOf(t *testing.T, f func()) string {
@@ -60,24 +60,27 @@ func stderrOf(t *testing.T, f func()) string {
 	return string(b)
 }
 
+// The refusal is on file before the error is met, so whatever the caller does
+// with the error, the command still says it, and the page shows it.
 func TestEveryCLICallerReportsBeforeTheFlushError(t *testing.T) {
 	t.Run("flushRefs", func(t *testing.T) {
 		y, want := failingFlush(t)
 		old := refs
-		refs = y
-		defer func() { refs = old }()
-		if out := stderrOf(t, flushRefs); !strings.Contains(out, want) || !strings.Contains(out, "could not be sent") {
+		refs, openedStore = y, y.Store
+		defer func() { refs, openedStore = old, nil }()
+		if out := stderrOf(t, func() { flushRefs(); tellLostRaces(false) }); !strings.Contains(out, want) || !strings.Contains(out, "could not be sent") {
 			t.Errorf("stderr:\n%s", out)
 		}
 	})
 	t.Run("fileOnRefOnly", func(t *testing.T) {
 		y, want := failingFlush(t)
 		old := refs
-		refs = y
-		defer func() { refs = old }()
+		refs, openedStore = y, y.Store
+		defer func() { refs, openedStore = old, nil }()
 		var err error
 		out := stderrOf(t, func() {
 			_, err = fileOnRefOnly(&ticket.Ticket{ID: "01YYYYYYYYYYYYYYYYYYYYYYYY"})
+			tellLostRaces(false)
 		})
 		if err == nil || !strings.Contains(out, want) {
 			t.Errorf("err %v, stderr:\n%s", err, out)
@@ -85,8 +88,11 @@ func TestEveryCLICallerReportsBeforeTheFlushError(t *testing.T) {
 	})
 	t.Run("webPush", func(t *testing.T) {
 		y, want := failingFlush(t)
-		if err := webPush(y); err == nil || !strings.Contains(err.Error(), want) || !strings.Contains(err.Error(), ".lock") {
+		if err := webPush(y); err == nil || !strings.Contains(err.Error(), ".lock") {
 			t.Errorf("push_error: %v", err)
+		}
+		if got := strings.Join(webRefused(y), "\n"); !strings.Contains(got, want) {
+			t.Errorf("the page does not show the refusal: %q", got)
 		}
 	})
 }
@@ -132,9 +138,9 @@ func TestTheBackgroundFetchSendsAMilestone(t *testing.T) {
 	}
 }
 
-// The detached fetch has nowhere to say anything, and a ticket's merge is
-// reported only once: with a ticket write waiting it sends nothing.
-func TestTheBackgroundFetchLeavesAWaitingTicket(t *testing.T) {
+// The detached fetch has nowhere to say anything: a ticket it could not merge
+// stays queued, holds nothing else up, and the next command tells it.
+func TestTheBackgroundFetchHoldsATicketAndFilesIt(t *testing.T) {
 	ada, grace, id := bothHoldATicket(t)
 	say(t, grace, "set", id, "context=TEAM")
 	if out, err := runCLI(t, ada, "set", id, "context=MINE"); err != nil {
@@ -142,8 +148,11 @@ func TestTheBackgroundFetchLeavesAWaitingTicket(t *testing.T) {
 	}
 	unsentMilestone(t, ada, grace)
 	backgroundFetch(t, ada)
-	if out := gitOut(t, ada, "ls-remote", "origin", "refs/jaira/milestones/*"); out != "" {
-		t.Errorf("it sent:\n%s", out)
+	if out := gitOut(t, ada, "ls-remote", "origin", "refs/jaira/milestones/*"); out == "" {
+		t.Error("the milestone did not reach the remote")
+	}
+	if got := remoteTicket(t, ada, id).Context; got != "TEAM" {
+		t.Errorf("context on the remote: %q, want TEAM", got)
 	}
 	s, err := ticket.At(ada)
 	if err != nil {
@@ -161,5 +170,8 @@ func TestTheBackgroundFetchLeavesAWaitingTicket(t *testing.T) {
 	}
 	if tickets != 1 {
 		t.Errorf("queued ticket writes: %d, want 1", tickets)
+	}
+	if got := nextCommand(t, ada); !strings.Contains(got, ticket.Handle(id)+" is held, not sent: context changed on both sides") {
+		t.Errorf("the next command does not tell it: %q", got)
 	}
 }

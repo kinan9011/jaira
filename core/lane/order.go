@@ -435,17 +435,29 @@ func Remove(root string, set *Set, store *ticket.Store, id string) (string, erro
 	if err != nil {
 		return "", err
 	}
+	if len(files) > 1 {
+		return "", fmt.Errorf("%w: lane %q is defined by %s — keep one of them and remove the lane again",
+			ErrManyLaneFiles, id, strings.Join(files, " and "))
+	}
+	// Its line in new-tickets goes with it. Saved first: the last lane that
+	// takes new tickets is refused there, before anything is removed.
+	err = UpdateNewTickets(root, "", func(now *Set, rule map[string][]string) bool {
+		_, named := now.newTickets[id]
+		delete(rule, id)
+		return named
+	})
+	if errors.Is(err, ErrNoNewTicketLane) {
+		return "", fmt.Errorf("lane %q cannot be removed: %w; open another one in %s first", id, err, NewTicketsPath(root, ""))
+	}
+	if err != nil {
+		return "", err
+	}
 	path := l.Source
-	switch len(files) {
-	case 0: // already gone: only the order file is left to clean
-	case 1:
+	if len(files) == 1 { // none: already gone, only the order file is left to clean
 		path = files[0]
 		if err := os.Remove(path); err != nil && !os.IsNotExist(err) {
 			return "", err
 		}
-	default:
-		return "", fmt.Errorf("%w: lane %q is defined by %s — keep one of them and remove the lane again",
-			ErrManyLaneFiles, id, strings.Join(files, " and "))
 	}
 	ids, err := effectiveOrder(root, set)
 	if err != nil {

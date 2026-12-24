@@ -6,7 +6,7 @@
   import Icon, { type IconName } from '@/shared/ui/Icon.svelte';
 
   let {
-    repos, failed = false, repo, boards, board, view, rail, drawer, mode, needs, version, oninstall = null,
+    repos, failed = false, repo, boards, board, view, rail, drawer, mode, needs, waiting, version, oninstall = null,
     onrepo, onboard, onsearch, onview, onmode, onrail, onclose,
   }: {
     repos: RepoInfo[];
@@ -19,6 +19,7 @@
     drawer: boolean;
     mode: Mode;
     needs: number; // tickets of the shown board that wait for a person
+    waiting: boolean; // the server has a repository of its own, whose /waiting page it serves
     version?: string; // of jaira, once the server said
     oninstall?: (() => void) | null; // set while the browser offers to install the page
     onrepo: (key: string) => void;
@@ -73,6 +74,9 @@
           {#if name}<span class="cnt">{needs}</span>{/if}
         </button>
       {/each}
+      {#if waiting}
+        <a class="nav" href="/waiting" title="Waiting for me"><Icon name="inbox" /><span class="label">Waiting for me</span></a>
+      {/if}
     </div>
 
     <div class="group">
@@ -136,7 +140,7 @@
   .foot { flex: none; display: flex; flex-direction: column; gap: 2px; padding: 8px; border-top: 1px solid var(--line); }
   .nav {
     position: relative; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 32px; flex: none; padding: 0 8px;
-    border: 0; border-radius: var(--r-el); background: none; text-align: start;
+    border: 0; border-radius: var(--r-el); background: none; color: inherit; text-align: start; text-decoration: none;
     transition: background-color var(--fast);
   }
   .nav :global(svg) { flex: none; color: var(--icon2); }

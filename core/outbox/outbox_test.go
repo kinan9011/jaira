@@ -509,3 +509,27 @@ func TestABrieflyLockedLocalRefNeitherFailsTheFlushNorTheNextWrite(t *testing.T)
 		t.Fatalf("the next write lost against the first: %+v", res)
 	}
 }
+
+// The states a ticket file has been in move with a taken-over outbox: without
+// them a write from before the takeover would count as somebody else's.
+func TestAdoptTakesThePastStatesOver(t *testing.T) {
+	from, to := t.TempDir(), t.TempDir()
+	old, box := &outbox.Box{Dir: filepath.Join(from, "outbox")}, &outbox.Box{Dir: filepath.Join(to, "outbox")}
+	if err := old.Remember("A", []byte("two"), []byte("one")); err != nil {
+		t.Fatal(err)
+	}
+	if err := box.Remember("A", []byte("four"), []byte("three")); err != nil {
+		t.Fatal(err)
+	}
+	if !old.Past("A", []byte("one")) {
+		t.Fatal("the old outbox does not know its own state")
+	}
+	if err := outbox.Adopt(from, to, nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, s := range []string{"one", "three"} {
+		if !box.Past("A", []byte(s)) {
+			t.Errorf("state %q is forgotten", s)
+		}
+	}
+}

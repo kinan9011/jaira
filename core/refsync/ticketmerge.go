@@ -48,7 +48,8 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		return sha, err
 	}
 	sha, err := refNow()
-	if err == nil && sha == e.Lease {
+	// A contested write's lease may be the very write that won (outbox.Entry).
+	if err == nil && sha == e.Lease && !e.Contested {
 		// Not moved here: fetch once more before believing it did not move.
 		if err = y.fetch(); err == nil {
 			sha, err = refNow()
@@ -76,11 +77,22 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	e = now
 
 	if sha == "" {
+		// Marked before it leaves the queue: the next write would otherwise
+		// put the ticket back without anybody having been told.
+		if rep.Kept, err = y.Box.Refuse(id, []byte(e.Content)); err != nil {
+			fail(err)
+			return
+		}
+		rep.OffBoard, rep.Winner = true, nil
+		if err := y.fileLost(*rep); err != nil {
+			fail(fmt.Errorf("the ticket was taken off the board, and that could not be put on file: %w", err))
+			return
+		}
+		rep.OnFile = true
 		if err := y.Box.Settle(e); err != nil {
 			fail(err)
 			return
 		}
-		rep.Gone = true
 		return
 	}
 	theirs, sha, err := y.Repo.Read(id)
@@ -190,6 +202,32 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	if same {
 		next = nil // nothing left to send
 	}
+	// The version that lost, in a file of its own: a merge takes one side's
+	// value where a field holds only one. The refused write is named; a file
+	// edited since is kept beside it.
+	var kept []string
+	unkept := func() {
+		for _, k := range kept {
+			_ = os.Remove(k) // nothing was merged, it is all still here
+		}
+		rep.Kept = ""
+	}
+	if !same || len(res.Notes) > 0 {
+		versions := [][]byte{[]byte(e.Content)}
+		if !sameText(ours, versions[0]) {
+			versions = append(versions, ours)
+		}
+		for _, v := range versions {
+			k, err := y.Box.Keep(id, v)
+			if err != nil {
+				unkept()
+				fail(err)
+				return
+			}
+			kept = append(kept, k)
+		}
+		rep.Kept = kept[0]
+	}
 	// The queue's lock is held over both writes: waiting for it between them
 	// would leave the merge in the file beside an entry that does not know it.
 	// File first: killed before the entry is changed, the next flush merges
@@ -225,12 +263,20 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		return errors.Join(err, os.Remove(path))
 	})
 	if err != nil {
+		unkept()
 		fail(err)
 		return
 	}
 	if !ok || !untouched {
+		unkept()
 		later()
 		return
+	}
+	// The merged file is no longer the version that lost to anybody.
+	if y.Box.Refused(id) != "" {
+		if err := y.Box.ClearRefused(id); err != nil {
+			rep.Notes = append(rep.Notes, fmt.Sprintf("the refusal on record could not be lifted: %v", err))
+		}
 	}
 	// Last: it marks the old file as a past state, which it only is once
 	// nothing can put it back. The entry is changed by now, so a failure is
@@ -259,7 +305,8 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 // entry was never settled), else the file before the first unsent write where
 // the ref has carried it (a file that came by 'git pull' is newer than the
 // commit the write leased), else the leased commit, else nothing, which makes
-// every differing text a conflict. sha is the ref's commit.
+// every differing text a conflict. A contested write's lease says nothing: it
+// may be the write that won. sha is the ref's commit.
 func (y *Syncer) mergeBase(e outbox.Entry, sha string) []byte {
 	states, err := y.Repo.States(e.ID, sha)
 	if err == nil {
@@ -272,7 +319,7 @@ func (y *Syncer) mergeBase(e outbox.Entry, sha string) []byte {
 	if b := []byte(e.Base); len(b) > 0 && (y.Repo.Had(e.ID, b) || y.Repo.Had(e.ID, toLF(b))) {
 		return b
 	}
-	if e.Lease != "" {
+	if e.Lease != "" && !e.Contested {
 		if b, err := y.Repo.ReadAt(e.ID, e.Lease); err == nil {
 			return b
 		}
@@ -303,8 +350,8 @@ func (r Report) TicketLine() string {
 		}
 	case r.Merged:
 		line = h + ": someone else wrote it first; your change was merged into theirs and goes out with the next send"
-	case r.Gone:
-		line = h + " was not sent: the ticket was taken off the board; your file is unchanged"
+	case r.OffBoard:
+		line = h + " was not sent: the ticket was taken off the board; your file is unchanged, and after 'jaira fetch' the next write puts the ticket back"
 	case r.Outcome == outbox.Sent && len(r.Notes) > 0:
 		line = h + ": someone else wrote it first and their version already says the rest; nothing more is sent"
 	case r.Outcome == outbox.Rejected && r.Op == outbox.OpDelete:

@@ -257,16 +257,13 @@ func TestATeammatesSlowClockDoesNotMakeAnOldFileCurrent(t *testing.T) {
 	}
 }
 
-func TestAFileThatCameByGitPullMergesClean(t *testing.T) {
+func TestAWriteOnAFileThatCameByGitPullIsSent(t *testing.T) {
 	ada, grace, id, remote := bothHold(t)
 	setField(t, grace, id, "context", "TEAM")
 	sent(t, grace)
 	gitPull(t, ada, id)
 	setField(t, ada, id, "goal", "X")
-	if r := one(t, ada); !r.Merged || len(r.Fields) != 0 {
-		t.Fatalf("want a clean merge, got %+v", r)
-	}
-	sent(t, ada)
+	sent(t, ada) // written on the very state the ref holds: nothing to merge
 	has(t, "the remote", remoteOf(t, remote, id), "context: TEAM", "goal: X")
 }
 
@@ -332,7 +329,7 @@ func TestATicketTakenOffTheBoardIsSaidSo(t *testing.T) {
 		t.Fatal(err)
 	}
 	setField(t, ada, id, "goal", "X")
-	if r := one(t, ada); !r.Gone {
+	if r := one(t, ada); !r.OffBoard {
 		t.Fatalf("want gone, got %+v", r)
 	}
 	if _, ok := ada.syncer.Pending(id); ok {

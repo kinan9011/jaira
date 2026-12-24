@@ -120,6 +120,12 @@ type Entry struct {
 	// Merged marks a ticket write that carries a teammate's text merged in: a
 	// later write has to be built on it. It survives being superseded.
 	Merged bool `json:"merged,omitempty"`
+	// Contested is set on a write that waited in one of a tree's two outboxes
+	// while the other held a refusal of the same ticket, or for a delete anything
+	// about it (Adopt). Its lease may be the very write that won, so it is judged
+	// before it is pushed, and a delete is not pushed at all. It survives being
+	// superseded, and ends with the merge.
+	Contested bool `json:"contested,omitempty"`
 
 	QueuedAt  time.Time `json:"queued-at"`
 	UpdatedAt time.Time `json:"updated-at"`
@@ -259,9 +265,14 @@ func (b *Box) queueKind(kind Kind, key, file string, op Op, content []byte, leas
 				}
 			}
 		}
-		e.QueuedAt, e.Merged = old.QueuedAt, old.Merged
+		e.QueuedAt, e.Merged, e.Contested = old.QueuedAt, old.Merged, old.Contested
 		if e.Migration == nil && e.Lease == "" {
 			e.Migration = old.Migration
+		}
+	}
+	if kind == KindTicket && op == OpWrite {
+		if err := b.editTrackLocked(key, func(t *track) { t.hold(content) }); err != nil {
+			return err
 		}
 	}
 	return b.writeEntry(e)
@@ -460,7 +471,7 @@ func (b *Box) settle(seen Entry, lease *string) error {
 		return nil
 	}
 	// The migration rode on the write just sent; leased, it is not sent again.
-	now.Lease, now.Migration, now.Base, now.Over, now.Merged = *lease, nil, "", nil, false
+	now.Lease, now.Migration, now.Base, now.Over, now.Merged, now.Contested = *lease, nil, "", nil, false, false
 	return b.writeEntry(now)
 }
 
@@ -486,7 +497,7 @@ func (b *Box) Replace(seen Entry, content []byte, lease, by string) error {
 func replacing(seen Entry, content []byte, lease, by string) Entry {
 	e := seen
 	e.Kind, e.Content, e.Lease, e.By, e.Migration, e.Base, e.Over = seen.Kind.or(KindTicket), string(content), lease, by, nil, "", nil
-	e.Merged = true
+	e.Merged, e.Contested = true, false
 	e.UpdatedAt = time.Now().UTC()
 	return e
 }
@@ -601,6 +612,12 @@ func (b *Box) Remember(id string, next []byte, states ...[]byte) error {
 	if len(have) == known {
 		return nil
 	}
+	return b.writePast(id, have)
+}
+
+// writePast replaces the list of a ticket's past states. The caller holds the
+// lock.
+func (b *Box) writePast(id string, have []string) error {
 	if len(have) > pastKept {
 		have = have[len(have)-pastKept:]
 	}
@@ -683,6 +700,11 @@ type Result struct {
 	File string
 }
 
+// ErrSuperseded is a sender's answer for an entry that is no longer the queued
+// one: another process has dealt with it, or a newer write replaced it. There is
+// nothing to tell and nothing to take off the queue.
+var ErrSuperseded = errors.New("outbox: a newer write replaced this one")
+
 // Flush sends what it can and reports each entry.
 //
 // It stops at the first unreachable remote instead of walking the rest of the
@@ -715,6 +737,10 @@ func (b *Box) Flush(s Sender) ([]Result, error) {
 			if err := b.settle(e, &sha); err != nil {
 				return results, err
 			}
+		case errors.Is(sendErr, ErrSuperseded):
+			// Not this one's to settle: what is queued now, if anything is, keeps
+			// its lease and goes out by itself.
+			results = append(results, Result{ID: e.ID, File: e.File, Kind: kind, Op: e.Op, Outcome: Sent})
 		case errors.Is(sendErr, gitref.ErrRaceLost):
 			// A refused write stays queued: its caller merges it into the
 			// winner and replaces it, and a failure on the way must not lose

@@ -2,6 +2,7 @@ package cli
 
 import (
 	"cmp"
+	"errors"
 	"fmt"
 	"io"
 	"os"
@@ -185,6 +186,32 @@ func branchTicket(s *ticket.Store) (id, branch string) {
 	return "", ""
 }
 
+// followsAcrossBoards says that t was filed on another board than the ticket
+// it follows, or nothing. A follow-up does not inherit the board, since its
+// subject decides that, but a wrong one runs through lanes written for other
+// work, and nobody notices until they look at that board.
+func followsAcrossBoards(s *ticket.Store, t *ticket.Ticket, chosen bool) string {
+	if t.Follows == "" || len(lane.Boards(s.Root)) == 0 {
+		return ""
+	}
+	board := lane.BoardOf(t)
+	src, err := s.Load(t.Follows)
+	if err != nil {
+		return ""
+	}
+	src = s.Newest(src)
+	there := lane.BoardOf(src)
+	if there == board {
+		return ""
+	}
+	why := ""
+	if board == "" && !chosen {
+		why = " because no --board was given"
+	}
+	return fmt.Sprintf("jaira: %s is on board %s%s; %s, which it follows, is on %s",
+		ticket.Handle(t.ID), cmp.Or(board, lane.DefaultBoardName), why, ticket.Handle(src.ID), cmp.Or(there, lane.DefaultBoardName))
+}
+
 func newCreateCmd() *cobra.Command {
 	var (
 		title, goalV, contextV, assignee, laneID, tier, body, follows, parent, board string
@@ -195,7 +222,12 @@ func newCreateCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "create <title>",
 		Short: "Create a ticket",
-		Long: `Creates a ticket in the backlog.
+		Long: `Creates a ticket in the backlog, or in another lane that takes new tickets.
+
+The board says which lanes take them and what a ticket needs there: ideas, for
+which the context is enough, and the backlog, unless .jaira/lanes/new-tickets
+says otherwise (S on the board edits it, 'jaira lanes --json' lists it as
+takes_new). Any other lane refuses the ticket, and no flag overrides that.
 
 Only a title is required — capture should be cheap. A ticket cannot leave the
 backlog until it has a goal, a definition of done, the context it came from, and
@@ -214,7 +246,12 @@ after the first two.
 A new ticket belongs to nobody. Capturing and claiming are two acts, and the
 claim is what happens when someone pulls the ticket into work — moving an
 unassigned ticket assigns the mover. --mine is the opt-in for the case where you
-already know it is yours; --assignee wins over it.`,
+already know it is yours; --assignee wins over it.
+
+Where the repository has several boards, the confirmation names the one the
+ticket is on. --follows does not carry the board over: without --board a
+follow-up lands on today's board, and create says on stderr when the ticket it
+follows is on another one.`,
 		Args: minArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
 			s, err := openStore()
@@ -244,11 +281,19 @@ already know it is yours; --assignee wins over it.`,
 			if mine {
 				fallback = me
 			}
+			// --board names one even where it says today's: the template's
+			// board: line stands in only for a flag that was not given.
+			if cmd.Flags().Changed("board") {
+				board = cmp.Or(strings.TrimSpace(board), lane.DefaultBoardName)
+			}
 			made, err := edit.Create(s, peopleList(), edit.Spec{
 				Title: title, Goal: goalV, Context: contextV, Assignee: assignee, Creator: me, Fallback: fallback,
 				Lane: laneID, Board: board, Tier: tier, Body: body, Follows: followsRef, Parent: parent,
 				DoD: dods, BlockedBy: blockedBy, Related: related, Tags: tags,
 			}, now)
+			if made == nil {
+				return createRefused(err)
+			}
 			if err != nil {
 				return err
 			}
@@ -260,6 +305,10 @@ already know it is yours; --assignee wins over it.`,
 			firePlugins("create", s, t, "", lanes)
 			targetLane, _ := lanes.Get(target)
 			skipped, emptyInputs := skippedByCreate(lanes, t, targetLane)
+			// On stderr, so an agent reading --json is told as well.
+			if note := followsAcrossBoards(s, t, cmd.Flags().Changed("board")); note != "" {
+				fmt.Fprintln(cmd.ErrOrStderr(), note)
+			}
 			if g.jsonOut {
 				payload := ticketJSON(t, lanes)
 				payload["on-ref-only"] = onRefOnly
@@ -285,13 +334,17 @@ already know it is yours; --assignee wins over it.`,
 			for _, n := range tagNotes {
 				fmt.Fprintln(cmd.OutOrStdout(), n)
 			}
-			fmt.Fprintf(cmd.OutOrStdout(), "Created %s  %s\n", ticket.Handle(t.ID), t.Title)
+			onBoard := ""
+			if len(lane.Boards(s.Root)) > 0 {
+				onBoard = "  [board " + cmp.Or(lane.BoardOf(t), lane.DefaultBoardName) + "]"
+			}
+			fmt.Fprintf(cmd.OutOrStdout(), "Created %s  %s%s\n", ticket.Handle(t.ID), t.Title, onBoard)
 			if fromBranch != "" {
 				fmt.Fprintf(cmd.OutOrStdout(), "Follows %s, from branch %s; --follows %s leaves it off\n",
 					ticket.Handle(followsID), fromBranch, followsNone)
 			}
-			// Creating straight into a later lane is a legitimate shortcut,
-			// so this says what it cost rather than refusing it: without it a
+			// Creating straight into a later lane is a legitimate shortcut on a
+			// board that opened it, so this says what it cost: without it a
 			// ticket sat in Implementing with a placeholder for a plan and
 			// nobody was told.
 			if len(skipped) > 0 {
@@ -343,7 +396,7 @@ already know it is yours; --assignee wins over it.`,
 	f.StringVar(&contextV, "context", "", "why this ticket exists: what is wrong now, what triggered it, what is already known")
 	f.StringVar(&assignee, "assignee", "", "human who owns the outcome (otherwise set when someone pulls the ticket into work)")
 	f.BoolVar(&mine, "mine", false, "assign the ticket to you now; --assignee wins over it")
-	f.StringVar(&laneID, "lane", "", "lane to create in (default: backlog)")
+	f.StringVar(&laneID, "lane", "", "lane to create in; only lanes the board opened for new tickets (default: backlog)")
 	f.StringVar(&board, "board", "", boardFlagUsage)
 	f.StringVar(&tier, "tier", "", "model tier alias for agentic lanes")
 	f.StringVar(&body, "body", "", "markdown body")
@@ -375,7 +428,9 @@ func skippedByCreate(set *lane.Set, t *ticket.Ticket, target *lane.Lane) (skippe
 		return nil, nil
 	}
 	from, to := set.Index(set.Default().ID), set.Index(target.ID)
-	if to <= from {
+	// A lane that ranks before the default one, ideas say, skips nothing
+	// wherever its column stands.
+	if to <= from || target.Precedence < set.Default().Precedence {
 		return nil, nil
 	}
 	empty = gate.InputMissing(target, t)
@@ -386,6 +441,19 @@ func skippedByCreate(set *lane.Set, t *ticket.Ticket, target *lane.Lane) (skippe
 		}
 	}
 	return skipped, empty
+}
+
+// createRefused words gate.Create's refusal for the command line; any other
+// error passes through.
+func createRefused(err error) error {
+	var no *gate.NotCreated
+	if !errors.As(err, &no) {
+		return err
+	}
+	if len(no.Missing) == 0 {
+		return fail(ExitValidation, "lane_takes_no_new_tickets", "%v. Nothing was written", no)
+	}
+	return fail(ExitValidation, "new_ticket_incomplete", "%v: add --%s. Nothing was written", no, strings.Join(no.Missing, ", --"))
 }
 
 func missingFields(t *ticket.Ticket) []string {
@@ -947,6 +1015,47 @@ gain it after a space instead.`,
 	return cmd
 }
 
+// lanesJSON is what 'lanes --json' prints per lane; the page 'jaira web' serves
+// for a phone reads the same.
+func lanesJSON(lanes *lane.Set) []map[string]any {
+	arr := make([]map[string]any, 0, len(lanes.Lanes))
+	for _, l := range lanes.Lanes {
+		arr = append(arr, map[string]any{
+			"id": l.ID, "name": l.Name, "precedence": l.Precedence,
+			"agentic": l.Agentic, "terminal": l.Terminal,
+			"model_tier": l.ModelTier, "builtin": l.Builtin,
+			"context": l.Context, "context_implied": l.ContextImplied, "context_invalid": l.ContextInvalid,
+			// Whose lane it is: human_exit where a person alone moves work
+			// out (signoff), requires_question where work waits for a
+			// person's answer (human). The cockpit mod's "waiting for you"
+			// band reads both rather than knowing lane names.
+			"human_exit":        l.RequiresHumanExit,
+			"requires_question": l.RequiresQuestion,
+			// The lane a person must have approved the ticket out
+			// of before it enters this one; "" for none.
+			"requires_approval": l.RequiresApproval,
+			// Where a loop lane sends work back to: the cockpit's Give
+			// back walks back from a person's lane and follows it to
+			// the lane that does the work (PGXJG0).
+			"rejects_to":     l.RejectsTo,
+			"input_requires": l.InputRequires, "output_produces": l.OutputProduces,
+			"source": l.Source, "prompt": l.Prompt, "creator": l.Creator,
+		})
+		// Whether a ticket may be created here, and what it needs then.
+		needs, takesNew := lanes.TakesNew(l.ID)
+		arr[len(arr)-1]["takes_new"] = takesNew
+		arr[len(arr)-1]["new_requires"] = append([]string{}, needs...)
+		// Only for a lane that declares its verdict words, as in the
+		// --for-lane payload: the cockpit's verdict light reads which
+		// way a review-verdict sends the ticket off these, not off
+		// words of its own.
+		if l.DeclaresVerdicts() {
+			arr[len(arr)-1]["verdicts"] = map[string][]string{"accept": l.VerdictAccept, "send_back": l.VerdictSendBack}
+		}
+	}
+	return arr
+}
+
 func newLanesCmd() *cobra.Command {
 	var board string
 	cmd := &cobra.Command{
@@ -1000,37 +1109,6 @@ func newLanesCmd() *cobra.Command {
 				}
 			}
 			if g.jsonOut {
-				arr := make([]map[string]any, 0, len(lanes.Lanes))
-				for _, l := range lanes.Lanes {
-					arr = append(arr, map[string]any{
-						"id": l.ID, "name": l.Name, "precedence": l.Precedence,
-						"agentic": l.Agentic, "terminal": l.Terminal,
-						"model_tier": l.ModelTier, "builtin": l.Builtin,
-						"context": l.Context, "context_implied": l.ContextImplied, "context_invalid": l.ContextInvalid,
-						// Whose lane it is: human_exit where a person alone moves work
-						// out (signoff), requires_question where work waits for a
-						// person's answer (human). The cockpit mod's "waiting for you"
-						// band reads both rather than knowing lane names.
-						"human_exit":        l.RequiresHumanExit,
-						"requires_question": l.RequiresQuestion,
-						// The lane a person must have approved the ticket out
-						// of before it enters this one; "" for none.
-						"requires_approval": l.RequiresApproval,
-						// Where a loop lane sends work back to: the cockpit's Give
-						// back walks back from a person's lane and follows it to
-						// the lane that does the work (PGXJG0).
-						"rejects_to":     l.RejectsTo,
-						"input_requires": l.InputRequires, "output_produces": l.OutputProduces,
-						"source": l.Source, "prompt": l.Prompt, "creator": l.Creator,
-					})
-					// Only for a lane that declares its verdict words, as in the
-					// --for-lane payload: the cockpit's verdict light reads which
-					// way a review-verdict sends the ticket off these, not off
-					// words of its own.
-					if l.DeclaresVerdicts() {
-						arr[len(arr)-1]["verdicts"] = map[string][]string{"accept": l.VerdictAccept, "send_back": l.VerdictSendBack}
-					}
-				}
 				avail := make([]map[string]any, 0, len(available))
 				for _, l := range available {
 					avail = append(avail, map[string]any{
@@ -1040,7 +1118,7 @@ func newLanesCmd() *cobra.Command {
 					})
 				}
 				return emit(cmd.OutOrStdout(), map[string]any{
-					"lanes": arr, "available": avail, "warnings": warnings})
+					"lanes": lanesJSON(lanes), "available": avail, "warnings": warnings})
 			}
 			w := cmd.OutOrStdout()
 			// CREATOR is not a column here: the table is already six columns wide,
@@ -1067,6 +1145,13 @@ func newLanesCmd() *cobra.Command {
 			if invalid {
 				fmt.Fprintf(w, "! %s\n", invalidContextNote)
 			}
+			takes := lanes.NewTicketLanes()
+			for i, id := range takes {
+				if needs, _ := lanes.TakesNew(id); len(needs) > 0 {
+					takes[i] += " (needs " + strings.Join(needs, ", ") + ")"
+				}
+			}
+			fmt.Fprintf(w, "\nNew tickets: %s\n", strings.Join(takes, ", "))
 			if len(available) > 0 {
 				fmt.Fprintf(w, "\nShipped with this binary, not on this board — no network needed:\n")
 				for _, l := range available {
@@ -1092,7 +1177,7 @@ The loop for building a lane or a default board by hand, no TUI required:
      every board; 'jaira lanes add <id>' puts it on this one.`,
 	}
 	cmd.AddCommand(
-		newLanesShowCmd(), newLanesPathCmd(), newLanesTemplateCmd(), newLanesSharedCmd(),
+		newLanesShowCmd(), newLanesDiffCmd(), newLanesPathCmd(), newLanesTemplateCmd(), newLanesSharedCmd(),
 		newLanesUseCmd(), newLanesPublishCmd(), newLanesAdoptCmd(), newLanesDefaultCmd(),
 		newLanesAddCmd(), newLanesRemoveCmd(), newLanesMoveCmd(), newLanesMarketCmd(),
 	)
@@ -1373,6 +1458,19 @@ func nextLaneID(t *ticket.Ticket, lanes *lane.Set) string {
 	return ""
 }
 
+// nextLaneIDs is Set.Ahead as a JSON value: next_lane and every lane after it
+// on the ticket's path, never null.
+func nextLaneIDs(t *ticket.Ticket, lanes *lane.Set) []string {
+	ids := []string{}
+	if lanes == nil {
+		return ids
+	}
+	for _, l := range lanes.Ahead(t) {
+		ids = append(ids, l.ID)
+	}
+	return ids
+}
+
 // backJSON is the last send-back as jaira recorded it, as show --json and
 // the --for-lane payload both print it.
 func backJSON(t *ticket.Ticket) map[string]any {
@@ -1451,6 +1549,7 @@ func ticketJSONAs(t *ticket.Ticket, lanes *lane.Set, name func(string) string) m
 		// Empty and 0 until a ticket is first sent back.
 		"back":       backJSON(t),
 		"next_lane":  nextLaneID(t, lanes),
+		"next_lanes": nextLaneIDs(t, lanes),
 		"created_at": nonZero(t.CreatedAt),
 		"updated_at": nonZero(t.UpdatedAt),
 		"updated_by": name(t.UpdatedBy),

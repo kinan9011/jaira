@@ -126,35 +126,32 @@ func TestTypedFetchReportsAMergeAndAHeldTicket(t *testing.T) {
 	}
 }
 
-// Only a typed fetch sends a ticket: nobody reads the detached one.
-func TestBackgroundFetchSendsNoTicket(t *testing.T) {
+// The detached fetch sends too, and says nothing: nobody reads it. What it met is
+// on file for the next command (lostraces_test.go).
+func TestBackgroundFetchSendsSilently(t *testing.T) {
 	clone, _, id := waitingNote(t)
 	stderr := stderrOf(t, func() { backgroundFetch(t, clone) })
 	if stderr != "" {
 		t.Errorf("the background fetch said something:\n%s", stderr)
 	}
-	if strings.Contains(remoteTicket(t, clone, id).Body, "written offline") {
-		t.Error("the background fetch sent the ticket")
+	if !strings.Contains(remoteTicket(t, clone, id).Body, "written offline") {
+		t.Error("the background fetch did not send the ticket")
 	}
-	if q := waiting(t); len(q) != 1 {
-		t.Errorf("queued: %d", len(q))
-	}
-	typedFetch(t, clone)
 	if q := waiting(t); len(q) != 0 {
-		t.Errorf("the next typed fetch did not send it: %d", len(q))
+		t.Errorf("still queued: %d", len(q))
 	}
 }
 
 func TestTypedFetchSaysTheRemoteWasNotReached(t *testing.T) {
-	const want = "the remote was not reached; 1 change(s) wait to be sent"
-	clone, _, _ := waitingNote(t)
+	clone, h, id := waitingNote(t)
+	want := "the remote was not reached; written here and not sent yet: " + h
 	// Port 1 refuses at once: unreachable, not merely no repository.
 	gitRun(t, clone, "remote", "set-url", "origin", "https://127.0.0.1:1/board.git")
 
 	if stderr := typedFetch(t, clone); strings.Count(stderr, want) != 1 {
 		t.Errorf("a typed fetch that did not arrive said:\n%q", stderr)
 	}
-	if stderr := typedFetch(t, clone, "--json"); !strings.Contains(stderr, `"waiting":1`) {
+	if stderr := typedFetch(t, clone, "--json"); !strings.Contains(stderr, `"outcome":"unsent"`) || !strings.Contains(stderr, id) {
 		t.Errorf("--json:\n%q", stderr)
 	}
 	if stderr := stderrOf(t, func() { backgroundFetch(t, clone) }); stderr != "" {

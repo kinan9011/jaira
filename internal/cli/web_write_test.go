@@ -102,9 +102,9 @@ func (b *writeBoard) follows() string {
 func TestWebCreatesAndPatchesATicket(t *testing.T) {
 	b := newWriteBoard(t)
 	src := b.follows()
-	ans := b.want(200, "POST", "", `{`+src+`,"title":"Login form","goal":"sign in","context":"why","dod":["works","tested"],"tags":["My UI","backend"],"assignee":"ada","lane":"todo"}`)
+	ans := b.want(200, "POST", "", `{`+src+`,"title":"Login form","goal":"sign in","context":"why","dod":["works","tested"],"tags":["My UI","backend"],"assignee":"ada","lane":"backlog"}`)
 	id := ans["id"].(string)
-	if ans["title"] != "Login form" || ans["status"] != "todo" || ans["assignee"] != "ada" || ans["ready"] != true {
+	if ans["title"] != "Login form" || ans["status"] != "backlog" || ans["assignee"] != "ada" || ans["ready"] != true {
 		t.Fatalf("created = %v", ans)
 	}
 	if tags := fmt.Sprint(ans["tags"]); tags != "[my-ui backend]" {
@@ -138,6 +138,7 @@ func TestWebCreatesAndPatchesATicket(t *testing.T) {
 	}
 	b.want(400, "POST", "", `{`+src+`,"goal":"no title"}`)
 	b.want(400, "POST", "", `{`+src+`,"title":"x","lane":"no-such-lane"}`)
+	b.want(409, "POST", "", `{`+src+`,"title":"x","lane":"todo"}`) // takes no new tickets
 	b.want(400, "POST", "", `{`+src+`,"title":"x","tags":["front/end"]}`)
 	b.want(404, "PATCH", "/ZZZZZZ", `{"goal":"x"}`)
 	b.want(400, "POST", "", ``)

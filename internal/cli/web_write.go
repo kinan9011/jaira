@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"github.com/BeMuCa/jaira/core/edit"
+	"github.com/BeMuCa/jaira/core/gate"
 	coreidentity "github.com/BeMuCa/jaira/core/identity"
 	"github.com/BeMuCa/jaira/core/milestone"
 	"github.com/BeMuCa/jaira/core/move"
@@ -25,6 +26,7 @@ import (
 // by an ambiguous prefix 409 as well.
 func webErr(err error) error {
 	var r *edit.Refusal
+	var no *gate.NotCreated
 	var fe *milestone.FiledError
 	var amb *milestone.AmbiguousError
 	switch {
@@ -40,6 +42,8 @@ func webErr(err error) error {
 			return fmt.Errorf("%w: %w", err, web.ErrConflict)
 		}
 		return err
+	case errors.As(err, &no):
+		return fmt.Errorf("%w: %w", err, web.ErrConflict)
 	case errors.Is(err, move.ErrElsewhere):
 		return fmt.Errorf("%w: %w", err, web.ErrConflict)
 	case errors.Is(err, ticket.ErrNotFound):

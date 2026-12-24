@@ -1,6 +1,7 @@
 package tui
 
 import (
+	"errors"
 	"fmt"
 	"strings"
 
@@ -226,6 +227,12 @@ func (m *Model) followUp() {
 	fields, body := m.followUpFields(src, "Raised from the review of "+ticket.Handle(src.ID)+".")
 
 	t, err := m.createOnly(fields, body)
+	var no *gate.NotCreated
+	if errors.As(err, &no) {
+		// The board asks for more than a follow-up starts with.
+		m.openDraft(src, fields, body)
+		return
+	}
 	if t == nil {
 		m.notify(err.Error(), true)
 		return

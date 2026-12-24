@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -156,6 +157,10 @@ pipeline would route around the gate that makes the pipeline worth having.`,
 
 			me := identity()
 			var created, updated []string
+			lanes, err := boardLanes(s, "")
+			if err != nil {
+				return err
+			}
 			now := time.Now()
 
 			for _, task := range p.Tasks {
@@ -179,7 +184,7 @@ pipeline would route around the gate that makes the pipeline worth having.`,
 					fields := map[string]string{
 						ticket.FieldID:        tid,
 						ticket.FieldTitle:     title,
-						ticket.FieldStatus:    "backlog",
+						ticket.FieldStatus:    lanes.NewTicketLane(),
 						ticket.FieldReady:     "false",
 						ticket.FieldCreator:   me,
 						ticket.FieldAssignee:  owner,
@@ -189,11 +194,20 @@ pipeline would route around the gate that makes the pipeline worth having.`,
 						"source":              "agent-task",
 						"source-task-id":      task.ID,
 					}
+					// A task has one text: its description, or its subject where
+					// it has none. What the lane asks for, that text answers.
+					text := task.text()
+					needs, _ := lanes.TakesNew(fields[ticket.FieldStatus])
+					for _, f := range []string{ticket.FieldGoal, ticket.FieldContext} {
+						if slices.Contains(needs, f) {
+							fields[f] = text
+						}
+					}
 					lists := map[string][]string{
 						ticket.FieldBlockedBy: nil,
 						ticket.FieldCommits:   nil,
 					}
-					t, err := s.Create(fields, lists, "")
+					t, err := gate.Create(s, lanes, fields, lists, "")
 					if err != nil {
 						// The file can be there all the same. Kept in the map,
 						// the next run finds it instead of writing another.
@@ -242,7 +256,7 @@ pipeline would route around the gate that makes the pipeline worth having.`,
 				len(p.Tasks), len(created), len(updated))
 			if len(created) > 0 {
 				fmt.Fprintf(cmd.OutOrStdout(),
-					"New tickets are in the backlog and need a definition of done before they can start.\n")
+					"New tickets are in %s and need a definition of done before they can start.\n", lanes.NewTicketLane())
 			}
 			return nil
 		},
@@ -250,6 +264,15 @@ pipeline would route around the gate that makes the pipeline worth having.`,
 	cmd.Flags().StringVar(&file, "file", "", "read the payload from a file instead of stdin")
 	cmd.Flags().BoolVar(&dryRun, "dry-run", false, "report what would change without writing")
 	return cmd
+}
+
+// text is what a task says about itself: its description, or its subject where
+// it has none.
+func (t Task) text() string {
+	if d := strings.TrimSpace(t.Description); d != "" {
+		return d
+	}
+	return storedLine(t.Subject)
 }
 
 func digestOf(tasks []Task) string {
@@ -343,27 +366,15 @@ func (m *taskMap) update(s *ticket.Store, id string, task Task) (bool, error) {
 		m.remember(task, id)
 		return false, nil
 	}
-	desc := strings.TrimSpace(task.Description)
-	title := storedLine(task.Subject)
-	titleSame := cur.Title == title
-	// A task description may only SEED an empty goal. Once any goal exists —
-	// whether a person wrote it or an earlier sync did — an external list does not
-	// get to replace it. The earlier version of this rule protected only tickets
-	// that already passed the promotion gate, which left a half-written goal, the
-	// most vulnerable state, wide open.
-	goalSame := desc == "" || cur.Goal != ""
-	if titleSame && goalSame {
+	if len(task.changes(cur)) == 0 {
 		m.remember(task, id)
 		return false, nil
 	}
 	_, err = s.Mutate(id, func(t *ticket.Ticket) error {
-		if !titleSame {
-			if err := t.Doc().SetScalar(ticket.FieldTitle, title); err != nil {
-				return err
-			}
-		}
-		if !goalSame {
-			if err := t.Doc().SetScalar(ticket.FieldGoal, desc); err != nil {
+		// Asked again of the ticket as it is under the lock: what a person
+		// wrote since cur was loaded is theirs and stays.
+		for field, v := range task.changes(t) {
+			if err := t.Doc().SetScalar(field, v); err != nil {
 				return err
 			}
 		}
@@ -374,6 +385,39 @@ func (m *taskMap) update(s *ticket.Store, id string, task Task) (bool, error) {
 	}
 	m.remember(task, id)
 	return true, nil
+}
+
+// changes are the fields of t, the task's ticket, that the task has news for.
+//
+// A task's text may only SEED an empty goal. Once any goal exists — whether a
+// person wrote it or an earlier sync did — an external list does not get to
+// replace it. The earlier version of this rule protected only tickets that
+// already passed the promotion gate, which left a half-written goal, the most
+// vulnerable state, wide open. The one exception is a goal or context that only
+// repeats the title: the subject stood in for a description the task did not
+// have yet.
+func (task Task) changes(t *ticket.Ticket) map[string]string {
+	// Compared as the store writes it: a subject with a home path in it would
+	// otherwise differ from its own ticket on every sync.
+	same := func(have, want string) bool { return have == want || have == ticket.HideHomeIn(want) }
+	subject := storedLine(task.Subject)
+	standsIn := func(v string) bool {
+		return v != "" && (v == strings.TrimSpace(t.Title) || same(v, subject))
+	}
+	out := map[string]string{}
+	if !same(t.Title, subject) {
+		out[ticket.FieldTitle] = subject
+	}
+	if desc := strings.TrimSpace(task.Description); t.Goal == "" && desc != "" {
+		out[ticket.FieldGoal] = desc
+	}
+	if standsIn(t.Goal) && !same(t.Goal, task.text()) {
+		out[ticket.FieldGoal] = task.text()
+	}
+	if standsIn(t.Context) && !same(t.Context, task.text()) {
+		out[ticket.FieldContext] = task.text()
+	}
+	return out
 }
 
 // linkDependencies translates task-level blocking into ticket blocked-by, so the
@@ -400,19 +444,27 @@ func (m *taskMap) linkDependencies(s *ticket.Store, tasks []Task) error {
 		if err != nil {
 			continue
 		}
-		merged := append([]string{}, cur.BlockedBy...)
-		var added bool
-		for _, d := range deps {
-			if !contains(merged, d) {
-				merged = append(merged, d)
-				added = true
+		// merge adds deps to what t is blocked by now, nil when all are there.
+		merge := func(t *ticket.Ticket) []string {
+			merged := append([]string{}, t.BlockedBy...)
+			for _, d := range deps {
+				if !contains(merged, d) {
+					merged = append(merged, d)
+				}
 			}
+			if len(merged) == len(t.BlockedBy) {
+				return nil
+			}
+			return merged
 		}
-		if !added {
+		if merge(cur) == nil {
 			continue
 		}
 		if _, err := s.Mutate(id, func(t *ticket.Ticket) error {
-			return t.Doc().SetList(ticket.FieldBlockedBy, merged)
+			if merged := merge(t); merged != nil {
+				return t.Doc().SetList(ticket.FieldBlockedBy, merged)
+			}
+			return nil
 		}); err != nil {
 			return err
 		}

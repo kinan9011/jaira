@@ -154,6 +154,9 @@ func (h *Hub) handleEvents(w http.ResponseWriter, r *http.Request) {
 			}
 		case <-c.wake:
 			for _, ev := range c.take() {
+				if ev.Repo != "" && ev.Repo != h.startKey() && fromOutside(h.AllowHost, r) {
+					continue
+				}
 				data, _ := json.Marshal(ev)
 				if !write("event: %s\ndata: %s\n\n", ev.Kind, data) {
 					return

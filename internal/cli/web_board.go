@@ -37,10 +37,11 @@ func openWebRepo(root string) (*web.Handle, error) {
 	if err != nil {
 		return nil, err
 	}
-	srv := &web.Server{Source: src}
+	srv := &web.Server{Source: src, Phones: phonesOf(src.s)}
 	if src.y.Usable() == nil {
 		srv.Fetch = func() error { return fetchInChild(src.root) }
 		srv.Push = src.push
+		srv.Refused = func() []string { return webRefused(src.y) }
 	}
 	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Logbook: src, Config: src, Search: src.Search, Root: src.root, StateDir: src.s.StateDir()}, nil
 }
@@ -115,6 +116,7 @@ func (w *webSource) Board(name, q string) (*web.Board, error) {
 		return nil, err
 	}
 	warnings = append(warnings, problems...)
+	warnings = append(warnings, webRefused(w.y)...)
 
 	now := w.clock()
 	mine := onBoard(all, board)
@@ -288,6 +290,10 @@ func (w *webSource) Scan() (web.Scanned, error) {
 	}
 	if days := settings.Load().LogbookWindow(); days > 0 {
 		fmt.Fprintf(h, "window|%s\n", ticket.LogbookWindowStart(now, days).Format("2006-01-02"))
+	}
+	// Shown among the warnings, and gone once a command has told them.
+	for _, line := range webRefused(w.y) {
+		fmt.Fprintf(h, "refused|%s\n", line)
 	}
 	if w.y.Usable() == nil {
 		if queued, err := w.y.Box.List(); err == nil {

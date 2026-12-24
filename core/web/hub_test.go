@@ -213,6 +213,57 @@ func TestHubReposSaysAHiddenStartRepo(t *testing.T) {
 	}
 }
 
+// Through the proxy of --allow-host only the repository 'jaira web' was started
+// in is there, to read.
+func TestHubAllowHostShowsOnlyTheStartRepo(t *testing.T) {
+	const phone = "board.example.ts.net"
+	f := newFixture(t, "alpha", "beta")
+	f.hub.Start, f.hub.AllowHost = f.root("beta"), phone
+	f.hub.Reconcile()
+	alpha, beta := RepoKey(f.root("alpha")), RepoKey(f.root("beta"))
+	ask := func(method, path string) *httptest.ResponseRecorder {
+		r := httptest.NewRequest(method, path, strings.NewReader("{}"))
+		r.Host = phone
+		r.Header.Set("Content-Type", "application/json")
+		w := httptest.NewRecorder()
+		f.hub.Handler().ServeHTTP(w, r)
+		return w
+	}
+	for _, c := range []struct {
+		method, path string
+		want         int
+	}{
+		{"GET", "/waiting", 200},
+		{"GET", "/api/waiting", 200},
+		{"GET", "/api/sync", 200},
+		{"GET", "/api/repos/" + beta + "/board", 200},
+		{"GET", "/api/repos/" + beta + "/epics", 200},
+		{"GET", "/api/repos/" + beta + "/settings", 403},
+		{"GET", "/api/repos/" + beta + "/lane-editor/lanes/todo/file", 403},
+		{"GET", "/api/repos/" + beta + "/%73ettings", 403},
+		{"GET", "/api/repos/" + alpha + "/board", 403},
+		{"GET", "/api/repos/" + alpha + "/tickets/alpha-1", 403},
+		{"GET", "/api/repos/" + alpha + "/epics", 403},
+		{"GET", "/api/repos/" + alpha + "/release", 403},
+		{"GET", "/api/repos/" + alpha + "/logbook", 403},
+		{"GET", "/api/repos/" + alpha + "/roadmap", 403},
+		{"POST", "/api/repos", 403},
+		{"POST", "/api/repos/" + beta + "/tickets", 403},
+		{"DELETE", "/api/repos/" + beta + "/tickets/beta-1", 403},
+	} {
+		if w := ask(c.method, c.path); w.Code != c.want {
+			t.Errorf("%s %s: %d %.200s; want %d", c.method, c.path, w.Code, w.Body, c.want)
+		}
+	}
+	var got []RepoInfo
+	if err := json.Unmarshal(ask("GET", "/api/repos").Body.Bytes(), &got); err != nil || len(got) != 1 || got[0].Name != "beta" || !got[0].Start || got[0].Root != "" {
+		t.Errorf("repos = %+v, %v; want beta alone, without its path", got, err)
+	}
+	if len(f.repos()) != 2 {
+		t.Error("the computer itself no longer sees every repository")
+	}
+}
+
 func TestHubWritesGoToTheRepoOfTheirKey(t *testing.T) {
 	f := newFixture(t, "alpha", "beta")
 	f.hub.Start = f.root("alpha")

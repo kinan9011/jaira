@@ -6,6 +6,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/BeMuCa/jaira/core/gate"
 	"github.com/BeMuCa/jaira/core/lane"
 	"github.com/BeMuCa/jaira/core/people"
 	"github.com/BeMuCa/jaira/core/tag"
@@ -37,10 +38,14 @@ type Created struct {
 	TagNew   []string
 }
 
-// Create makes a ticket in the board's default lane or in Spec.Lane. A link is
+// Create makes a ticket in the lane new ones go to or in Spec.Lane, on
+// Spec.Board; "" leaves the board to the template, or to today's. A link is
 // worth writing only once it resolves, a person is stored under their jaira
 // name, tags are normalised and registered, and a board template, if the board
 // has one, supplies the body and the defaults no flag gave.
+//
+// *gate.NotCreated is the board's rule for new tickets saying no: nothing was
+// written, and the caller words what is missing.
 //
 // An error always means this was not a success. A Created beside it means the
 // ticket's file exists all the same, and a later step failed.
@@ -79,6 +84,13 @@ func Create(s *ticket.Store, who *people.List, sp Spec, now time.Time) (*Created
 	}
 	title, goal, contextV, body, dods := sp.Title, sp.Goal, sp.Context, sp.Body, sp.DoD
 
+	tplBody, tplFields, tplLists, hasTemplate := templateBody(s, title)
+	// A template may name the board. Taken here rather than with its other
+	// fields, because the board decides which lanes there are.
+	if sp.Board == "" && body == "" {
+		sp.Board = tplFields[ticket.FieldBoard]
+	}
+	delete(tplFields, ticket.FieldBoard)
 	lanes, err := BoardLanes(s, sp.Board)
 	if err != nil {
 		return nil, err
@@ -86,7 +98,7 @@ func Create(s *ticket.Store, who *people.List, sp Spec, now time.Time) (*Created
 	board, _ := lane.NormalizeBoard(sp.Board)
 	target := sp.Lane
 	if target == "" {
-		target = lanes.Default().ID
+		target = lanes.NewTicketLane()
 	}
 	if _, ok := lanes.Get(target); !ok {
 		return nil, refuse(Usage, "no_such_lane", "no lane %q is installed; available: %s", target, strings.Join(lanes.IDs(), ", "))
@@ -133,7 +145,6 @@ func Create(s *ticket.Store, who *people.List, sp Spec, now time.Time) (*Created
 		relatedIDs = append(relatedIDs, full)
 	}
 
-	tplBody, tplFields, tplLists, hasTemplate := templateBody(s, title)
 	// A captured ticket belongs to nobody unless the board's template or the
 	// caller says otherwise.
 	assignee := sp.Assignee
@@ -219,7 +230,7 @@ func Create(s *ticket.Store, who *people.List, sp Spec, now time.Time) (*Created
 			body = ticket.NewBody(title, dods, lane.ResolveOptions(lanes, db))
 		}
 	}
-	t, err := s.Create(fields, lists, body)
+	t, err := gate.Create(s, lanes, fields, lists, body)
 	if t == nil {
 		return nil, err
 	}

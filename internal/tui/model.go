@@ -292,6 +292,9 @@ type Model struct {
 	// unsent holds the ids whose write has not reached the remote yet,
 	// refreshed from disk on every reload, never from the network.
 	unsent map[string]bool
+	// refused is the line about writes a teammate's beat, "" when none is on
+	// file (refusedLine).
+	refused string
 
 	// news is what arrived on its own, shown on the board itself rather than
 	// as a screen to dismiss, and forgotten flashFor after the board drew it.
@@ -1704,7 +1707,7 @@ func (m *Model) key(k tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 			m.notify("Reloaded", false)
 		}
 	case "S":
-		m.settingsScreen = newSettingsScreen(m.store.Root)
+		m.settingsScreen = newSettingsScreen(m.store.Root, m.boardName)
 		m.mode = modeSettings
 	}
 	return m, nil
@@ -2242,14 +2245,18 @@ func (m *Model) finishMove(id string) {
 	m.detail = full
 }
 
-// createTicket adds a ticket to the default lane straight from the board,
-// through the create the CLI uses. Unassigned unless the board's template says
-// otherwise: capturing and claiming are two acts.
+// createTicket adds a ticket to the lane new ones go to straight from the
+// board, through the create the CLI uses. Unassigned unless the board's
+// template says otherwise: capturing and claiming are two acts.
 func (m *Model) createTicket(title string) {
-	c, err := edit.Create(m.store, identity.People(m.store.Root), edit.Spec{
-		Title: title, Creator: identity.Current(m.store.Root), Board: m.boardName,
-	}, time.Now())
-	if c == nil {
+	fields := map[string]string{ticket.FieldTitle: title}
+	t, err := m.createOnly(fields, "")
+	var no *gate.NotCreated
+	if errors.As(err, &no) {
+		m.openDraft(nil, fields, "")
+		return
+	}
+	if t == nil {
 		m.notify(err.Error(), true)
 		return
 	}
@@ -2257,7 +2264,7 @@ func (m *Model) createTicket(title string) {
 	// with nothing but a title cannot leave the backlog, and sending the user to
 	// the CLI to fix that was the reason the board could capture work but not
 	// specify it. Hand straight over to the field editor instead.
-	m.openWritten(c.Ticket, err, true)
+	m.openWritten(t, err, true)
 }
 
 // confirmDelete removes the open ticket if what was typed is its handle.
