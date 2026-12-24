@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:47:40Z
+updated-at: 2026-12-24T00:47:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -34,10 +34,10 @@ outcome-what: "Settings has segmented controls and switches, compact cards and l
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, three phone-width faults came from earlier reviews, the redesign's alias block was still there, and the review of 6NACPE found the panel naming agents on rejected tickets and missing them in lanes with no file. Round 4: the bug hunt found the arrows losing their place inside a release taller than the window, and a network change left 'Failed to fetch' on Settings for good."
 outcome-resolves: "DoD 1-6, 8, 10-19, 21, 22 met with tests. Round 2 checks on 07276fe7: npm test 405/405, the two touched e2e tests in Chromium (both failed on the old build), go test ./core/web/... ./core/release/... ok, before/after screenshots of every page show no CSS difference. Checked: error paths (refused send then emptied), unusual input (lane with no file, filed, rejected, only-on-ref, Windows path), concurrency (text retyped or emptied while a send is out keeps or drops as before), permissions (nothing new trusted). Open: 7 (no full e2e, Firefox or full go test under the teamlead's load limits), 9 and 20 (person). Round 3: both critique findings done; npm test 405/405, seven answer, Give back and toast e2e tests in Chromium ok; no Go code touched, no release note as nothing visible changes. Checked concurrency (answer box readonly and Give back box disabled while a send is out), error paths (a refused send keeps text and lane), unusual input (emptied text); permissions not touched. Round 4: DoD 17 and 23 met with e2e tests seen failing first; 405/405 npm test, 28 e2e by name in Chromium and Firefox; no Go code touched; DoD 7 still open. Checked: concurrency (retry goes through createShown, late answers and writes keep their order), error paths (read failing again, later re-read failing), unusual input (release taller than the window, short last releases, first heading), permissions not touched. Round 5: the round 4 blocker is fixed with an e2e test seen failing first; 405/405 npm test, 15 e2e by name in Chromium, in Firefox 14 and the new one skipped (no blur on a removed box, also so at ab268df7)."
 review-summary: "core/web/ui/src/app/App.svelte:76-78, :384 - blocker, brought in by 14185b9e: the \"arrived\" guard takes SettingsPage off the page on every repository switch, and SettingsPage and LaneEditor keep per-repository state for exactly that switch (refusals with \"Open again\", save counters, late answers). Instead keep the page mounted and hand it the repository the address names: replace arrived by const settingsRepo = $derived(live.repos.some((r) => r.key === route.repo) ? route.repo : live.repo), keep {#if live.repo}, pass repo={settingsRepo}; select() stays in $effect"
-round: 6
-back-from: testing
+round: 7
+back-from: critique
 back-by: lane
-back-count: 2
+back-count: 1
 review-gaps: "Third pass (08a221af, 5f9093ee; the merges bring other tickets' reviewed work and were not judged). Removed: none. Left: the same four-line retry effect in SettingsPage.svelte and LaneEditor.svelte, as each sits on its own load error and a shared helper would be longer than the two; it does not read twice on a repository switch, because shared/lib/shown.ts clears the error before the effect looks; rev is the same prop EpicsPage already takes; NotesPage.svelte's old on-screen check is fully gone, nothing orphaned. Second pass (07276fe7, adf484e8). Removed: discard() in edit-ticket/model/store.svelte.ts, which only forwarded to drafts.discard once the draft store forgets the picked lane itself (Unsaved.svelte calls drafts.discard, as NewText and SavedText do); in app/tokens.test.ts a style:--name pattern and a backslash replacement that changed nothing. Left: agentLane in edit-ticket/model/panel.ts, as nothing else builds the unknown lane on the page (the board gets it from the server); the .muted and .error rules each page has, as everywhere in this UI. First pass (b517a90e). Removed: the page padding and section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter; stranded comments. Left: EpicsPage keeps its own padding, its phone value differs."
 hunt-verdict: "fail: bughunt done at 2928668a, 1 change blocker: text typed in a ticket field is not saved when Back or an address change switches repository (App.svelte:42, SavedText.svelte leave); 0 pre-existing"
 ---
