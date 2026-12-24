@@ -67,8 +67,6 @@ export function scope(next: Board) {
   at = next;
 }
 
-// Refreshing is held while a card is dragged, so the board cannot change under
-// the pointer. Ending twice is nothing: drop, dragend and unmount all call it.
 type Tickets = Record<string, BoardTicket[]>;
 
 const look = (tickets: Tickets, ids: string[]) => (move.shown = questionsOf(tickets, ids, panel.ticket ?? undefined));
@@ -78,6 +76,8 @@ export function openPicker(tickets: Tickets, ids: string[]) {
   move.picking = lanesOf(tickets, ids);
 }
 
+// Refreshing is held while a card is dragged, so the board cannot change under
+// the pointer. Ending twice is nothing: drop, dragend and unmount all call it.
 export function beginDrag(from: Record<string, string>, tickets: Tickets) {
   look(tickets, Object.keys(from));
   move.dragging = from;

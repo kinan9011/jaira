@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,10 +24,10 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T05:41:33Z
+updated-at: 2026-12-24T05:50:45Z
 updated-by: Kinan
-claimed-by: DZQ75T-4116272
-claimed-at: 2026-12-24T04:48:21Z
+claimed-by: DZQ75T-630185
+claimed-at: 2026-12-24T05:41:55Z
 outcome-what: "Leaving a lane that requires a question now empties the question field, once in core/move.Move, and keeps its text as one 'Question was:' note. The web board and the terminal board tell Move which question their screen showed ('none' included): only that one is emptied; jaira move and an older page keep the read at move time. An open question in any lane but the terminal one says Asks you (card, ring, flow map, count, h), signoff and parked tickets included; a parked ticket offers its parking lane preselected. Spec, docs, skills, release note and dist updated."
 outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer. Emptying it must not take along a question nobody has read."
 outcome-resolves: "All DoD items ticked: a move out of a question lane empties the field and keeps the text; a question set in a work lane, given with --question, or not shown on the screen stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points and the hunter's blocker closed; the custom-lane contract edge is a documented limit, no code. Categories: concurrency (question set between screen and write at every caller, two movers), error paths (refused move), unusual input (none shown, blank, multi-line), permissions (no new right). This round: npm test 407/407, go vet, go test -race core/move core/web internal/cli internal/tui core/release ok, affected e2e Chromium 113/113, Firefox 112 pass 1 skip; whole suites left to testing."
@@ -36,7 +36,7 @@ round: 4
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Removed, tests only: the special case keyed on a test name in core/move/question_test.go (now a table column), an 'if' around the reason prompt in internal/tui/sendback_test.go that would have hidden a missing prompt, and a roundabout nil check plus its fmt import in internal/cli/question_close_test.go. Left: 'Question was:' is written by the page (panel.ts answerNote) and by core/move closeQuestion, because POST notes does not go through a move and an older page may send it; folding text to one line exists in core/epic, core/merge and internal/tui as private helpers, one more strings.Fields/Join is shorter than sharing them; the check for a non-blank question stands in columns.ts, card.ts and places.ts, one expression each, deciding different things. No dead code and no repeated work found in the production code, so dist is unchanged."
+review-gaps: "Round on 00dba67b. Removed: TestSendBackOutOfHumanClosesTheQuestion in internal/tui/sendback_test.go (TestTerminalMoveKeepsAQuestionNotShown checks the same send-back); 'shown' beside 'answers' in the page's Answer move (core/move.Move takes answers first, so it was never read; spec says so now); a one-use variable in internal/tui/signoff.go. Put back in place: the comment of beginDrag in move.svelte.ts, and the e2e test 'a move empties only the question the screen showed', which ran after 'no page error in any of it' and so was not covered by it. Left: bulk move resolves the ids twice (byTicket for from and for shown), a few file reads on a person's click; page (panel.ts answerNote) and core/move closeQuestion both write 'Question was:', because POST notes makes no move and an older page may send it; one more one-line strings.Fields/Join beside private helpers elsewhere; the non-blank question check in columns.ts, card.ts and places.ts decides three different things. Earlier round (d07d7906): tests only, a special case and two needless conditions."
 test-verdict: "fail: DoD 6/8 unmet - TUI and web moves empty a question set after the screen was shown; all suites green at d07d7906 (go -race, npm 406/406, e2e Chromium 257/257, Firefox 256 + 1 older skip)"
 hunt-verdict: "fail: bughunt done at d07d7906, 2 change findings (1 blocker: a move empties an unread question; 1 edge: lane contract reading question), 0 pre-existing"
 ---
@@ -114,3 +114,4 @@ Let stand: closing the question once in core/move.Move, read before Stage and ju
 Callers, web (client line -> server internal/cli/web_move.go:139/160; bulk per ticket 252-257, decoded core/web/write.go): drag widgets/board/ui/Board.svelte:71 (beginDrag snapshot) + :91; m pages/board/ui/BoardPage.svelte:65; panel Move button widgets/ticket-panel/ui/Foot.svelte:66; lane picker features/move-ticket/ui/MoveHost.svelte:65; bulk = same POST, move-ticket/model/move.svelte.ts:132; Move it and forced retry after the dialog ui/MoveDialog.svelte:115 and :105 (reuse the dialog's snapshot, move.svelte.ts:107); Answer features/edit-ticket/model/actions.svelte.ts:42 (same lane posts notes, no move); Give back actions.svelte.ts:55, snapshot widgets/ticket-panel/ui/TicketPanel.svelte at dialog open; sign-off Accept actions.svelte.ts:32. The open ticket's question is taken from the panel (move.svelte.ts:74), not the card.
 Terminal: picker pins at openMove internal/tui/model.go:1913-1916, applied 1989-1993; send-back prompt 2043 -> 2012; move 2081-2083; forced move 2069 -> 2145-2147; sign-off accept internal/tui/signoff.go:178/191.
 Tests: hunter's scratch tests became TestTerminalMoveKeepsAQuestionNotShown, TestWebMoveEmptiesOnlyTheQuestionShown, TestMoveEmptiesOnlyTheQuestionShown, questionsOf unit test, e2e 'a move empties only the question the screen showed' (red on d07d7906: actual '' expected 'new?'). Not in an e2e: Give back, forced retry, panel Move button (API side in Go tests). Edge (custom lane lists question as input/output): no code, one clause in the release note.
+- **2026-12-24 05:42 · Kinan** — critique, round 3 (judged 00dba67b only, against the testing note of 05:22 and the brief of 05:23): nothing left to say. The blocker is answered at every caller the brief names, web and terminal; only 'jaira move' (internal/cli/flow.go:223) leaves Shown out, as decided. The page and the terminal board pass the field's stored text unchanged (internal/cli/tickets.go:1423), so the exact comparison in core/move.Answered holds. The release note has the clause about custom lanes. Let stand: Shown beside Answers in move.Request (note 05:41: Answers also empties in a work lane); a screen older than an answer already noted elsewhere can add a second note with the old text, when the ticket came back into the question lane with a new question meanwhile - no text is lost and the new question stays. Ran: go test in core/move, internal/cli, internal/tui by name pattern Question/SendBack/Move ok, npm test 407/407, a fresh vite build equals core/web/ui/dist. Not run: whole suites, e2e.

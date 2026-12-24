@@ -39,7 +39,7 @@ export function sendAnswer(repo: string, t: FullTicket, to: string) {
   const sent = drafts.submit(repo, id, ANSWER, async (text) => {
     drafts.requireSaved(repo, id, ANSWER);
     const note = answerNote(text, question);
-    if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question, shown: question });
+    if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question });
     const cur = await server.read(repo, id);
     const last = cur.panel.notes.at(-1)?.text;
     if (cur.question !== question && last && norm(last).trim() === note) return cur;

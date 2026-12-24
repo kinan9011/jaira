@@ -5420,8 +5420,6 @@ test('Ctrl K opened before the board has loaded lists the recent tickets when it
   assert.equal(await chosen().innerText(), before, 'the rows that arrive do not take the choice');
 });
 
-test('no page error in any of it', () => assert.deepEqual(errors, []));
-
 test('a move empties only the question the screen showed: one asked since stays', async () => {
   // The ticket in human asking q; the page has it on screen.
   const asks = async (name: string, q: string) => {
@@ -5467,3 +5465,5 @@ test('a move empties only the question the screen showed: one asked since stays'
   assert.equal(show(id).question, '');
   assert.match(readFileSync(file(id), 'utf8'), /Question was: old\?/);
 });
+
+test('no page error in any of it', () => assert.deepEqual(errors, []));
