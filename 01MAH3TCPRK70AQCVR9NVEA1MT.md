@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:29:12Z
+updated-at: 2026-12-24T06:29:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -36,13 +36,7 @@ round: 5
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: edge: fix-now: core/release/notes/6NACPE.md:3 - a user text of the same unreleased version now says something false: the answer box is "not offered on a done or blocked ticket", while a parked ticket offers it since this change (VEA1MT.md line 2 says so). Fix: write "not offered on a finished ticket", as XE0N4S.md was corrected
-  note: limit: internal/tui/model.go:1913, core/web/ui/src/features/move-ticket/model/select.ts:45 - "the question shown" is the one the screen had read, not one it drew in full: a move from a card empties a question whose text only the detail view or a tooltip shows. The definition of done draws the line at "read", and the text stays as a note
-  note: limit: core/web/ui/src/features/edit-ticket/model/places.ts:34 - a signoff ticket with an open question says Asks you, but its panel shows the question above Accept and Give back without an answer box; after Give back the question is still open and is answered in the next lane
-  note: limit: core/move/move.go:215 - a --question given with a move that is then refused replaces the old question without a note, as an explicit jaira set does
-  note: limit: core/mod/builtin/jaira-cockpit/hooks/board.ts:1261 - a code comment still says jaira keeps the question on the ticket past the move; the cockpit clears it itself first, so nothing behaves wrongly
-  note: elsewhere: internal/tui/model.go:1984 and :2145 - the terminal picker moves the card under the cursor, and a forced move does not check the lane; both there before this change, tickets VHPKBJ and 4VDFJP
+review-gaps: none
 test-verdict: "pass: at dae06f86 go vet and go test -race ./... rc 0, npm test 407/407, dist equals fresh build, e2e Chromium 258/258, Firefox 257 pass 1 older skip 0 fail; DoD 1-10 checked, all proof names exist; Give back, forced retry and panel Move button driven in both browsers with a question set meanwhile; refused moves change nothing, 10/10 racing moves leave one note"
 hunt-verdict: "pass: bughunt done at dae06f86, 0 blocker; 1 change edge (note for the person), 2 pre-existing (VHPKBJ exists, 4VDFJP filed)"
 review-verdict: "accept: every definition-of-done item holds at dae06f86 and no blocker was found; one line of an older release note goes back once to be corrected"
