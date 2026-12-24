@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:28:06Z
+updated-at: 2026-12-24T03:44:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-2306628
 claimed-at: 2026-12-24T02:38:37Z
@@ -80,7 +80,7 @@ review-check: |-
   proof: app/tokens.test.ts; 'Old names' block gone from app/styles.css
 - [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
   proof: head 2dca48ec: go test -race ./... exit 0; npm test 405/405; npm run e2e Chromium 256/256, Firefox 255 + 1 skip, 0 fail; fresh build equals core/web/ui/dist; core/release/notes/815N4H.md
-- [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
+- [ ] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
 - [x] Every feature of the pages this ticket touches that works today still works, in the new look, also where the design leaves it out (decision Kinan 2026-12-23)
