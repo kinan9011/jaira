@@ -1,7 +1,7 @@
 ---
 id: 01MAGPTADPF32Q6QS5Q729XD4Y
 title: Web board stays on Loading when one ticket lies in two logbook folders
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,9 +17,15 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
-commits: []
+commits:
+  - 9661930dda702a452342f74daf484dd27b4629c7
+  - 618f00a38f1fb8dfbccf1870b786e6665f2d27f0
+  - bdd7fa9ca2fd84178426a83fe9e6e7a47eaefb55
+  - a7ca3637abc8ef67aaa2837ecbccebc480bd9ffd
+  - e8b20a3e688206952c5a67070d524677d85e0dc7
+  - 2a36ac437ba079effa73189885755e772afc899d
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:24:38Z
+updated-at: 2026-12-24T00:24:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
