@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:14:52Z
+updated-at: 2026-12-24T01:32:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -58,8 +58,8 @@ hunt-verdict: "fail: bughunt done at 2928668a, 1 change blocker: text typed in a
   proof: e2e 'the release notes are all on one page, unread ones marked...'; NotesPage.svelte
 - [x] The old CSS variable aliases are gone from app/styles.css and unused
   proof: app/tokens.test.ts; 'Old names' block gone from app/styles.css
-- [ ] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
-  proof: head 8347cea7: npm test 375/375, e2e 194/194 Chromium, go test ./... exit 0, dist equals a fresh build, core/release/notes/815N4H.md
+- [x] npm test, npm run e2e and go test ./... pass; core/web/ui/dist is rebuilt; core/release/notes/<this ticket's id>.md tells the user what changed
+  proof: head 2dca48ec: go test -race ./... exit 0; npm test 405/405; npm run e2e Chromium 256/256, Firefox 255 + 1 skip, 0 fail; fresh build equals core/web/ui/dist; core/release/notes/815N4H.md
 - [x] docs/superpowers/specs/2026-12-19-web-board-design.md describes the new behaviour wherever this ticket changes it
   proof: docs/superpowers/specs/2026-12-19-web-board-design.md: Settings and Release notes entries, lane-editor row, Card spec, Epics view, D3
 - [ ] seen by a person: settings and release notes in light, dark and at phone width
