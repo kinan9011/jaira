@@ -197,6 +197,8 @@ type Model struct {
 	copied bool
 
 	moveTarget int // lane index highlighted in the move picker
+	// The ticket and question on screen when the picker opened.
+	moveID, moveShown string
 
 	// index answers what is linked to what, across the board, the logbook
 	// and the archive. Built once per reload rather than per render: every
@@ -365,6 +367,7 @@ type pendingMove struct {
 	refusals gate.Violations
 	confirm  bool
 	note     string // the send-back reason, written with the forced move
+	shown    string // the question the screen showed
 }
 
 // sendBack is a move out of a person's lane waiting for its reason: which
@@ -375,6 +378,7 @@ type sendBack struct {
 	from   string
 	target *lane.Lane
 	back   mode
+	shown  string // the question the screen showed
 }
 
 // New builds a board model.
@@ -1906,6 +1910,11 @@ func (m *Model) openMove() {
 			m.moveTarget = i
 		}
 	}
+	m.moveID, m.moveShown = t.ID, t.Question
+	// The open ticket is what the person reads, not the board's newer copy.
+	if m.mode == modeDetail && m.detail != nil && m.detail.ID == t.ID {
+		m.moveShown = m.detail.Question
+	}
 	m.returnTo = m.mode
 	m.mode = modeMove
 }
@@ -1977,7 +1986,11 @@ func (m *Model) applyMove() {
 		m.mode = m.returnTo
 		return
 	}
-	m.moveTo(t.ID, m.lanes.Lanes[m.moveTarget], "")
+	shown := m.moveShown
+	if t.ID != m.moveID {
+		shown = "" // a reload put another card here: empty nothing
+	}
+	m.moveTo(t.ID, m.lanes.Lanes[m.moveTarget], "", shown)
 }
 
 // confirmSendBack carries out the send-back the prompt was opened for — that
@@ -1996,7 +2009,7 @@ func (m *Model) confirmSendBack(why string) {
 			ticket.Handle(sb.id), sb.from, t.Status, why), true)
 		return
 	}
-	m.moveTo(sb.id, sb.target, why)
+	m.moveTo(sb.id, sb.target, why, sb.shown)
 }
 
 // leaveSendBack closes the reason prompt onto the page it was opened from.
@@ -2011,8 +2024,8 @@ func (m *Model) leaveSendBack() *sendBack {
 
 // moveTo runs the same gate checks and the same core mutation the CLI uses.
 // why is what a person typed for a send-back out of their own lane; empty
-// until the prompt has asked for it.
-func (m *Model) moveTo(id string, target *lane.Lane, why string) {
+// until the prompt has asked for it. shown is the question that was on screen.
+func (m *Model) moveTo(id string, target *lane.Lane, why, shown string) {
 	env := m.gateEnv()
 
 	full, err := m.store.Load(id)
@@ -2027,7 +2040,7 @@ func (m *Model) moveTo(id string, target *lane.Lane, why string) {
 	note := ""
 	if m.lanes.PersonSendBack(full.Status, target.ID) {
 		if why == "" {
-			m.sendingBack = &sendBack{id: full.ID, from: full.Status, target: target, back: m.returnTo}
+			m.sendingBack = &sendBack{id: full.ID, from: full.Status, target: target, back: m.returnTo, shown: shown}
 			m.input = ""
 			m.mode = modeSendBack
 			return
@@ -2053,6 +2066,7 @@ func (m *Model) moveTo(id string, target *lane.Lane, why string) {
 			claiming: claiming,
 			refusals: vs,
 			note:     note,
+			shown:    shown,
 		}
 		var b strings.Builder
 		fmt.Fprintf(&b, "Cannot move to %s:\n\n", target.Name)
@@ -2066,7 +2080,7 @@ func (m *Model) moveTo(id string, target *lane.Lane, why string) {
 	// pre-check above and here, so it lands the same verdict and writes.
 	res, err := move.Move(m.store, env, full.ID, move.Request{
 		To: target.ID, Actor: me, ActorAliases: identity.Aliases(m.store.Root), ByPerson: true,
-		ClaimOnPull: true, Note: note, Folder: m.settleFolder(), Prepare: m.settlePrepare(),
+		ClaimOnPull: true, Note: note, Shown: &shown, Folder: m.settleFolder(), Prepare: m.settlePrepare(),
 	})
 	if err != nil {
 		m.notify(err.Error(), true)
@@ -2130,7 +2144,7 @@ func (m *Model) forceMove() {
 	m.pending = nil
 	res, err := move.Move(m.store, m.gateEnv(), p.ticketID, move.Request{
 		To: p.target.ID, Actor: p.actor, ActorAliases: identity.Aliases(m.store.Root),
-		Force: true, ByPerson: true, ClaimOnPull: true, Note: p.note, Folder: m.settleFolder(), Prepare: m.settlePrepare(),
+		Force: true, ByPerson: true, ClaimOnPull: true, Note: p.note, Shown: &p.shown, Folder: m.settleFolder(), Prepare: m.settlePrepare(),
 	})
 	if err != nil {
 		m.notify(err.Error(), true)

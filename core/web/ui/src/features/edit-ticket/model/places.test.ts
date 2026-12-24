@@ -46,8 +46,9 @@ test('Accept, Give back and the answer field stand only where a move is taken', 
   }
 });
 
-test('a question left on a finished or parked ticket is not open', () => {
+test('a question left on a finished ticket is not open, on a parked one it is', () => {
   const asked = { ...on, question: 'q', panel: { ...on.panel, accept_to: '', waiting: '' } };
   assert.equal(asks(asked), true);
-  for (const status of ['done', 'blocked']) assert.equal(asks({ ...asked, status }), false, status);
+  assert.equal(asks({ ...asked, status: 'done' }), false, 'done');
+  assert.equal(asks({ ...asked, status: 'blocked' }), true, 'blocked');
 });

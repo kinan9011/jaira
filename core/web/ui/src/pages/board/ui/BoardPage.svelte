@@ -5,7 +5,7 @@
   } from '@/entities/board';
   import { setLanes } from '@/entities/lane';
   import { Board } from '@/widgets/board';
-  import { canDrag, draggable, endDrag, lanesOf, move, overlay, prune } from '@/features/move-ticket';
+  import { canDrag, draggable, endDrag, move, openPicker, overlay, prune } from '@/features/move-ticket';
   import { FilterChips } from '@/features/filter-board';
   import { boardKey, closesPanel } from '@/shared/lib/keys';
   import Hollow from '@/shared/ui/Hollow.svelte';
@@ -62,7 +62,7 @@
     const ids = move.picked.length
       ? move.picked // pruned above
       : ticket ? prune([ticket], draggable(shown, move.pending)) : prune([cursor.id], visible());
-    if (ids.length) move.picking = lanesOf(shown.tickets, ids);
+    if (ids.length) openPicker(shown.tickets, ids);
   }
 
   function key(e: KeyboardEvent) {

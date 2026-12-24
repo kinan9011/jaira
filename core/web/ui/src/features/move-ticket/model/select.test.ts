@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { canDrag, dragged, draggable, lanesOf, prune, range, toggle } from './select.ts';
+import { canDrag, dragged, draggable, lanesOf, prune, questionsOf, range, toggle } from './select.ts';
 
 test('toggle and dragged', () => {
   assert.deepEqual(toggle([], 'a'), ['a']);
@@ -36,4 +36,10 @@ test('a selected card that a refresh took off the board is dropped', () => {
 test('the lane each card is shown in, for the move to name', () => {
   const tickets = { todo: [{ id: 'a' }], done: [{ id: 'b' }] };
   assert.deepEqual(lanesOf(tickets, ['b', 'a', 'gone']), { b: 'done', a: 'todo' });
+});
+
+test('the question each card showed, "" for none; the open ticket is read in its panel', () => {
+  const tickets = { human: [{ id: 'a', question: 'old?' }, { id: 'b' }, { id: 'c', question: 'newer?' }] };
+  assert.deepEqual(questionsOf(tickets, ['a', 'b', 'gone']), { a: 'old?', b: '', gone: '' });
+  assert.deepEqual(questionsOf(tickets, ['a', 'c'], { id: 'c', question: 'read?' }), { a: 'old?', c: 'read?' });
 });

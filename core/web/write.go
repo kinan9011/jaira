@@ -96,6 +96,9 @@ type MoveInput struct {
 	From string `json:"from"`
 	// Answers is Note's: the question the note answers, see NoteInput.
 	Answers string `json:"answers"`
+	// Shown is the question the page showed, "" for none: the move empties no
+	// other. Left out by a page that does not say.
+	Shown *string `json:"shown"`
 }
 
 // NoteInput is a progress note. From is MoveInput's. Answers is the question the
@@ -275,7 +278,7 @@ type Writer interface {
 	// in the order given; one refusal never stops the others. from is
 	// MoveInput.From per ticket, keyed by any spelling of its id; in.From is not
 	// read. A key that names none of ids is ErrInvalid and nothing moves.
-	MoveMany(ids []string, in MoveInput, from map[string]string) ([]MoveResult, error)
+	MoveMany(ids []string, in MoveInput, from, shown map[string]string) ([]MoveResult, error)
 	// Delete removes the file for good; confirm must be the ticket's handle.
 	Delete(id, confirm, from string) error
 }
@@ -522,8 +525,9 @@ func (h *Hub) moveMany(w http.ResponseWriter, r *http.Request) {
 	var in struct {
 		IDs []string `json:"ids"`
 		MoveInput
-		// Shadows MoveInput's: one lane per ticket.
-		From map[string]string `json:"from"`
+		// Shadow MoveInput's: one lane and one question per ticket.
+		From  map[string]string `json:"from"`
+		Shown map[string]string `json:"shown"`
 	}
 	err := need(w, r, &in, `{"ids": ["<ticket>"], "to": "<lane>", "from": {"<ticket>": "<lane>"}, "force": false, ...}`)
 	if err == nil && len(in.IDs) == 0 {
@@ -533,7 +537,7 @@ func (h *Hub) moveMany(w http.ResponseWriter, r *http.Request) {
 		writeError(w, statusOf(err), err)
 		return
 	}
-	results, err := hd.Writer.MoveMany(in.IDs, in.MoveInput, in.From)
+	results, err := hd.Writer.MoveMany(in.IDs, in.MoveInput, in.From, in.Shown)
 	if err != nil {
 		writeError(w, statusOf(err), err)
 		return

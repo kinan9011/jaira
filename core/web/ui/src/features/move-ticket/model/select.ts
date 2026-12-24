@@ -39,3 +39,10 @@ export function lanesOf(tickets: Record<string, { id: string }[]>, ids: string[]
     return lane === undefined ? [] : [[id, lane]];
   }));
 }
+
+// The question each card showed, '' for none: a move empties no other. The
+// open ticket is read in its panel, which may be older than the card.
+export function questionsOf(tickets: Record<string, { id: string; question?: string }[]>, ids: string[], open?: { id: string; question: string }): Record<string, string> {
+  const cards = Object.values(tickets).flat();
+  return Object.fromEntries(ids.map((id) => [id, (open?.id === id ? open.question : cards.find((t) => t.id === id)?.question) ?? '']));
+}

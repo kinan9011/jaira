@@ -32,6 +32,8 @@ export interface MoveInput {
   to: string;
   // The lane each ticket was shown in when the person acted.
   from: Record<string, string>;
+  // The question each card showed then, '' for none.
+  shown: Record<string, string>;
   force?: boolean;
   [field: string]: unknown;
 }
