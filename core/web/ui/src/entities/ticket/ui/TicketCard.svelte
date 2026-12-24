@@ -9,9 +9,8 @@
   import { LaneBadge } from '@/entities/lane';
 
   // One ticket on the Epics page, one line where it fits: the title is cut,
-  // the marks stay.
-  // What the line has no room for is in the row's tooltip and in text for a
-  // screen reader.
+  // the marks stay. What the line has no room for is in the row's tooltip and
+  // in text for a screen reader.
   let { ticket, draggable = false, ondragstart, onopen, onremove, removeLabel = 'Remove' }: {
     ticket: Ticket;
     draggable?: boolean;
@@ -93,12 +92,12 @@
   .mini[draggable='true'] { cursor: grab; }
   .mini:has(.title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
-  .title { all: unset; pointer-events: none; flex: 1 1 3rem; min-width: 2rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .title { all: unset; pointer-events: none; flex: 1 1 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mark, .who { white-space: nowrap; font-size: 12px; color: var(--text2); }
   .mark { flex: none; }
   /* Title and name give way, then the row takes a second line. The lane pill
      never shrinks: any share of a shortage, however small, cuts letters. */
-  .who { flex: 1 1 3rem; max-width: max-content; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .who { flex: 1 1 3rem; max-width: max-content; overflow: hidden; text-overflow: ellipsis; }
   .lane { flex: none; max-width: min(12rem, 100%); display: inline-flex; }
   /* Alone on a second line, the button still stands at the right. */
   .btn.ico { margin-left: auto; }

@@ -4998,9 +4998,9 @@ test('no combination of marks and lane id takes an epic ticket row out of its fr
       for (const [place, done, rejected] of [['board', false, ''], ['ref', false, ''], ['logbook', false, ''], ['logbook', true, ''], ['archive', false, ''], ['archive', false, 'duplicate']] as const)
         for (const behind_ref of [false, true])
           for (const [title, assignee] of [['Short', 'e2e'], ['Short', 'Somebody With A Long Name'], ['A ticket with a title long enough to be cut', 'Somebody With A Long Name']]) {
-          const n = String(tickets.length).padStart(3, '0');
-          tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}AB`, title, lane, done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee });
-        }
+            const n = String(tickets.length).padStart(3, '0');
+            tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}AB`, title, lane, done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee });
+          }
   await epicsAnswer(t, { tickets, total: tickets.length }, 390);
   await page.locator('article li.mini').nth(tickets.length - 1).waitFor();
   for (const width of [390, 760, 820, 1024, 1280, 1440]) {

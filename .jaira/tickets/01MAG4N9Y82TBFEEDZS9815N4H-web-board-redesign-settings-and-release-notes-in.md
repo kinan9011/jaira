@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: critique
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:58:04Z
+updated-at: 2026-12-24T03:13:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-2306628
 claimed-at: 2026-12-24T02:38:37Z
@@ -38,7 +38,7 @@ round: 10
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: none
+review-gaps: "Round 10 (68d5ebc2): removed two rules without effect in TicketCard.svelte (min-width 2rem on the title: a wrapping row never shrinks it below its 3rem basis; min-width 0 on the assignee: overflow hidden already does that); joined a comment broken in mid-paragraph; indented the loop body in the row e2e. Left: 100% in the lane pill's max-width (holds it in the row when the browser's text size is large); both margin auto rules on the remove button (the phone rule's margin shorthand would reset the first); min-width 0 in LaneBadge.svelte (the pill needs it to end in an ellipsis). No duplicate, no dead code and no repeated work found in the delta."
 hunt-verdict: "fail: bughunt done at 690399dc, 1 change (lane name cut to 'in-progre...' by a sub-pixel flex shrink, TicketCard.svelte .lane; blocker against DoD 19), 0 pre-existing"
 test-verdict: "fail: at 690399dc all gates green (go -race, npm 405/405, Chromium 257/257, Firefox 256 + 1 skip, dist equal), but DoD 19 is unmet: an ordinary lane name in an epic ticket row is ellipsized at 1280-1440px"
 review-verdict: "accept: the diff meets every definition-of-done item an agent can tick and all suites pass; three small edges go back once as fix-now"
@@ -263,3 +263,10 @@ firefox 390: 0/0/0/104 -> 0/0/0/0; 760: 60/572/0/0 -> 0/0/0/0; 820: 0/368/4/0 ->
 'fits' = title and name at their 3rem minimum, the rest at full width. Cut = the pill drawn narrower than its own max-content width; scrollWidth and padding arithmetic both mislead by a fraction. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/815n4h/row/measure.mjs.
 Change (TicketCard.svelte only; LaneBadge untouched, it is drawn nowhere else): the row wraps at any width; the lane pill does not shrink and is at most 12rem; title and name start at 3rem and share the free space; the remove button stays right on a second line. Price: with many marks a row now takes two lines on a desktop (item 40 allows it), and title and name can be short before it wraps.
 Checked: the row e2e now runs at all six widths with short and long assignee and fails on 690399dc; 18 browser tests that touch the Epics page by name pass in Chromium and Firefox; npm test 405/405; go test ./core/release; screenshots 390/1280/1440 light and dark. Not run: the whole npm run e2e and go test ./... (testing lane).
+- **2026-12-24 03:04 · Kinan** — critique round 10, read at 68d5ebc2 (only the answer to the hunt finding and the dispatcher's row target): nothing left to say.
+TicketCard.svelte .lane, .title, .who and the wrap: closed. The change is in the row alone, and the phone rules got shorter because the wrap now holds at every width.
+Measured again with the implementer's script, 720 rows per width, Chromium at 320 to 1920px (15 widths) and Firefox at 320 to 1100px at least: 0 rows out of their frame, 0 ordinary lane names cut, 0 long lane ids without an ellipsis, 0 rows on two lines that would fit on one.
+Let stand: at 1280px 346 of the 720 test rows take two lines, and sometimes only the remove button stands on the second one; item 19 prefers that over a cut row. min-width: 0 in LaneBadge.svelte stays, see the optimize round 9 note.
+Checked: a fresh UI build equals the committed dist; 8 epic e2e by name pass in Chromium and in Firefox; screenshots at 390 and 1280px light. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
+The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of its own.
+- **2026-12-24 03:13 · Kinan** — optimize round 10: read 68d5ebc2 (delta since 690399dc). The row table passes again after the cleanup, 720 rows at 320, 390, 760, 820, 1024, 1280 and 1440px in Chromium and Firefox: 0 out of frame, 0 ordinary lane names cut, 0 long ids without an ellipsis, 0 needless second lines. The place and size of every element in every row is the same as at 68d5ebc2. For whoever reruns measure.mjs: Firefox at 760px gives a row width of 408 to 427px because the sidebar is still sliding after the jump from 390px; with a pause of 1.5s it is 448px, as in Chromium. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/815n4h/opt10/settle.mjs. Checked: npm test 405/405, 18 epics page e2e by name in Chromium and Firefox, go test ./core/web, dist rebuilt. Not run: whole e2e and go test ./... (testing lane).
