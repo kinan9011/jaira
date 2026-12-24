@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:44:59Z
+updated-at: 2026-12-24T01:45:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -45,6 +45,13 @@ review-gaps: |-
   note: limit: switching off a lane that has no copy in the catalogue deletes it for good, it does not come back in the Off list; the one question says the file is deleted, as definition-of-done item 19 decides
 hunt-verdict: "pass: bughunt done at 2dca48ec, 0 change, 3 pre-existing (1 note for the person, 2 filed as 16ZN4T and GADJBX)"
 test-verdict: "pass: at 2dca48ec go test -race ./... exit 0, npm test 405/405, e2e Chromium 256/256 and Firefox 255 + 1 skip, build equals dist, no old CSS name; settings exercised on a scratch board (parallel writes both land, refusals exit 4xx/500 with no file written). DoD 9 and 20 left for a person"
+review-verdict: "accept: the diff meets every definition-of-done item an agent can tick and all suites pass; three small edges go back once as fix-now"
+review-round: 7
+review-verdict-gaps: |-
+  note: edge: fix-now: Release notes open in the middle after a scrolled page: all views share the scroller .view (App.svelte), so Settings scrolled to 900px opens the notes at 900px, the newest heading 840px above the window, and marks them read; set the scroller to the top when the page opens, with an e2e
+  note: edge: fix-now: the first click on Notify me does nothing when notifications were on and the browser permission was reset to Ask: toggle() in notify.svelte.ts sees wanted=true, turns it off and asks nothing, while the switch already showed off; turn off only when wanted and permission is granted, and add that case to the Notify me e2e
+  note: edge: fix-now: at 390px an epic ticket row with a very long lane id (51 characters tried) runs 6px out of its frame: .lane in TicketCard.svelte is flex: none and LaneBadge never cuts; let it shrink with an ellipsis
+  note: limit: switching off a lane that has no copy in the catalogue deletes it for good, it does not come back in the Off list; the one question says the file is deleted, as definition-of-done item 19 decides
 ---
 
 # Web board redesign: settings and release notes in the new look
