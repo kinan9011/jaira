@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:01:40Z
+updated-at: 2026-12-24T02:01:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -104,7 +104,7 @@ review-check: |-
 - [x] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
   proof: e2e 'the release notes arrow keys go on from the release being read, also inside one taller than the window' and 'the release notes are all on one page...' (Chromium, Firefox); 'the release notes say loading, a failed load and no notes'; NotesPage.svelte onkey
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
-  proof: same e2e, 28 combinations; TicketCard.svelte
+  proof: same e2e, every mark combination times three lane ids; TicketCard.svelte
 - [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
   proof: switch-off question in LaneEditor.svelte; TicketCard.svelte wraps at phone width; e2e for both
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
