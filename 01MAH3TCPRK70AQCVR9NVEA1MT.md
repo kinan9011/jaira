@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,10 +24,13 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:26Z
+updated-at: 2026-12-24T04:40:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
+outcome-what: "core/move.Move empties the question when a ticket leaves a lane that requires one and keeps its text as one 'Question was:' note. Web board: an open question in any lane but the last says Asks you (ring, flow map mark, count, h); a parked ticket offers the answer box with its parked lane preselected. Spec, COMMANDS.md, jaira and teamlead skills, run-lane.sh comment, shipped hashes, release notes and dist updated."
+outcome-why: "No move cleared the question field, so answered questions counted as open up to done, and the board had to hide open questions outside a person's lane."
+outcome-resolves: "All ten items ticked with proofs. Checked: two movers at once write one note; a refused move changes nothing; blank, multi-line and heading-like question text; a question set meanwhile stays. 'jaira set board=' onto a board lacking the lane leaves the question open on purpose. npm test 406/406, e2e chromium 257/257, firefox 256 pass 1 skip, go vet and go test -race ./... exit 0. One earlier red (herdr-hc ls_hangs) is an older race, filed as THKZKY."
 ---
 
 # An answered question no longer counts as open once the ticket moves on
