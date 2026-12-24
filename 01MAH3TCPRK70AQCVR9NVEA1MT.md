@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:53:14Z
+updated-at: 2026-12-24T04:53:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-4116272
 claimed-at: 2026-12-24T04:48:21Z
