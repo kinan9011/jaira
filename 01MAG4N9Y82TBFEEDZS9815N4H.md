@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:46:56Z
+updated-at: 2026-12-24T03:47:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
@@ -38,7 +38,7 @@ round: 11
 back-from: testing
 back-by: lane
 back-count: 2
-review-gaps: "Round 10 (68d5ebc2): removed two rules without effect in TicketCard.svelte (min-width 2rem on the title: a wrapping row never shrinks it below its 3rem basis; min-width 0 on the assignee: overflow hidden already does that); joined a comment broken in mid-paragraph; indented the loop body in the row e2e. Left: 100% in the lane pill's max-width (holds it in the row when the browser's text size is large); both margin auto rules on the remove button (the phone rule's margin shorthand would reset the first); min-width 0 in LaneBadge.svelte (the pill needs it to end in an ellipsis). No duplicate, no dead code and no repeated work found in the delta."
+review-gaps: "Round 11 (1fbe3855, two spec sentences, no code): none; nothing removed. Both sentences read against TicketCard.svelte and notify.svelte.ts and stated nowhere else in the spec; left one overlong line in the Epics entry, the text is right. Round 10 (68d5ebc2): removed two rules without effect in TicketCard.svelte (min-width 2rem on the title: a wrapping row never shrinks it below its 3rem basis; min-width 0 on the assignee: overflow hidden already does that); joined a comment broken in mid-paragraph; indented the loop body in the row e2e. Left: 100% in the lane pill's max-width (holds it in the row when the browser's text size is large); both margin auto rules on the remove button (the phone rule's margin shorthand would reset the first); min-width 0 in LaneBadge.svelte (the pill needs it to end in an ellipsis). No duplicate, no dead code and no repeated work found in the delta."
 hunt-verdict: "fail: bughunt done at 7eb8a7e1, 1 change (blocker, spec sentence on the epic ticket row, lines 311-313; no code defect), 0 pre-existing"
 test-verdict: "fail at 7eb8a7e1: gates green (go -race RC 0, npm 405/405, e2e Chromium 257/257, Firefox 256 + 1 skip, dist equals fresh build, row table 0 faults), behaviour exercised on a scratch board; but DoD 8 unmet: spec docs/superpowers/specs/2026-12-19-web-board-design.md:311-313 says ticket rows wrap only at phone width. Items 9 and 20 left for the person"
 review-verdict: "accept: the diff meets every definition-of-done item an agent can tick and all suites pass; three small edges go back once as fix-now"
