@@ -28,9 +28,9 @@ type Waits = Placed & { question: string; panel: { waiting: string; accept_to: s
 // The box under the title offers Accept and Give back, or an answer field, only
 // where the ticket can be moved.
 export const signsOff = (t: Waits) => t.panel.waiting === 'sign-off' && !!t.panel.accept_to && takes(t, 'move');
-// Only this page empties an answered question: one left on a finished or parked
-// ticket is not open, and answering it would pull the ticket back.
-const over = (t: Waits) => t.panel.lanes.some((l) => l.id === t.status && (l.kind === 'terminal' || l.kind === 'parking'));
+// A question left on a finished ticket is not open, and answering it would pull
+// the ticket back.
+const over = (t: Waits) => t.panel.lanes.some((l) => l.id === t.status && l.kind === 'terminal');
 export const asks = (t: Waits) => t.panel.waiting !== 'sign-off' && !!t.question.trim() && takes(t, 'move') && !over(t);
 
 // Why the ticket cannot be edited here; '' where it can.

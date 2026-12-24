@@ -51,10 +51,12 @@ type Request struct {
 	Reason   string
 	// Note is appended to the ticket's progress notes in the same write as
 	// the move, so a person's send-back and the reason for it land together
-	// or not at all. Empty writes none.
+	// or not at all. Empty writes none. A move out of a lane that requires a
+	// question appends the question's text to it, or writes that alone.
 	Note string
 	// Answers is the question Note answers: the same write empties it, unless it
-	// reads differently by then. Empty empties none.
+	// reads differently by then. Empty empties none, except on a move out of a
+	// lane that requires a question, which empties the one Move read.
 	Answers string
 	// Stage is applied and PERSISTED before the gate runs — the CLI stages
 	// outcome, question and commits this way, and a refused move keeps them:
@@ -100,6 +102,36 @@ func Answered(t *ticket.Ticket, question string) error {
 	return nil
 }
 
+// closeQuestion empties the question field where the move answers it and
+// returns the note the move has to write. Leaving a lane that requires a
+// question closes the one that was open there; a question the move brings
+// along, or a target that asks too, keeps the field. The text of a question
+// that no longer stands in the field goes into the note, once, on one line.
+func closeQuestion(t *ticket.Ticket, lanes *lane.Set, req Request, asked string) (string, error) {
+	note := strings.TrimSpace(req.Note)
+	if l, ok := lanes.Get(t.Status); !ok || !l.RequiresQuestion {
+		return note, Answered(t, req.Answers)
+	}
+	// Empty here means somebody else closed it, and recorded what they chose to.
+	was := t.Question
+	if dst, ok := lanes.Get(req.To); req.Question == "" && !(ok && dst.RequiresQuestion) {
+		if err := Answered(t, asked); err != nil {
+			return "", err
+		}
+	}
+	one := strings.Join(strings.Fields(asked), " ")
+	if one == "" || was == "" || t.Question == asked {
+		return note, nil
+	}
+	line := "Question was: " + one
+	for _, l := range strings.Split(note, "\n") {
+		if strings.Join(strings.Fields(l), " ") == line {
+			return note, nil
+		}
+	}
+	return strings.TrimSpace(note + "\n\n" + line), nil
+}
+
 // Result reports what happened. Refused non-empty means nothing was written
 // (and Force was off); everything else describes the write that landed.
 type Result struct {
@@ -141,6 +173,11 @@ func Move(s *ticket.Store, env gate.Env, id string, req Request) (*Result, error
 	// each write below, which is the answer that counts.
 	if err := CheckFrom(t, req.From); err != nil {
 		return nil, err
+	}
+	// The question this move may close, read before Stage can replace it.
+	asked := req.Answers
+	if asked == "" {
+		asked = t.Question
 	}
 	// The staged fields of a From move: applied to what was read, for the gate
 	// to judge, and written only by a write that has checked the lane.
@@ -247,6 +284,11 @@ func Move(s *ticket.Store, env gate.Env, id string, req Request) (*Result, error
 		if err := recordApproval(t, env, req); err != nil {
 			return err
 		}
+		// Before the status is written: it judges the lane being left.
+		note, err := closeQuestion(t, env.Lanes, req, asked)
+		if err != nil {
+			return err
+		}
 		if env.Lanes.SendsBack(t.Status, req.To) {
 			if err := t.Doc().SetRaw(ticket.FieldRound, strconv.Itoa(ticket.CurrentRound(t)+1)); err != nil {
 				return err
@@ -258,10 +300,7 @@ func Move(s *ticket.Store, env gate.Env, id string, req Request) (*Result, error
 		if err := t.Doc().SetScalar(ticket.FieldStatus, req.To); err != nil {
 			return err
 		}
-		if err := Answered(t, req.Answers); err != nil {
-			return err
-		}
-		if note := strings.TrimSpace(req.Note); note != "" {
+		if note != "" {
 			if err := ticket.AppendNote(t.Doc(), note, time.Now(), req.Actor); err != nil {
 				return err
 			}

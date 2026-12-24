@@ -161,6 +161,8 @@ cockpit stops reading.
    ticket into `human` yourself, `jaira move <id> --to human --question
    "<the worker's question>"`, and ask with `AskUserQuestion`, the worker's
    options unchanged. Only this move puts the ticket into a person's lane.
+   The later move out of `human` empties the `question` field and keeps its
+   text as a note, so there is nothing to clear by hand.
 
 A worker with no parent — started by the person directly — still moves the
 ticket to `human` itself; this section is about the ones you started.

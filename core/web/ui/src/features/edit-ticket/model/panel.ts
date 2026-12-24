@@ -28,8 +28,9 @@ export function agentLane(t: FullTicket): BoardLane | undefined {
 }
 
 // lanes are the ticket's own board's, in board order.
-export const answerLanes = (lanes: BoardLane[]) =>
-  lanes.filter((l) => l.kind !== 'terminal' && l.kind !== 'parking' && !l.requires_question);
+// The parking lane the ticket is in stays offered: an answer alone does not unpark.
+export const answerLanes = (lanes: BoardLane[], status = '') =>
+  lanes.filter((l) => l.kind !== 'terminal' && (l.kind !== 'parking' || l.id === status) && !l.requires_question);
 
 // Back to an earlier lane. One that waits for a question is out: Give back asks none.
 export const giveBackLanes = (lanes: BoardLane[], status: string) =>
@@ -37,8 +38,9 @@ export const giveBackLanes = (lanes: BoardLane[], status: string) =>
 
 // Kinan 2026-12-23: in-progress is only preselected; boards name lanes differently.
 // A picked lane counts only while it is still offered.
-export const startLane = (lanes: BoardLane[], picked?: string) =>
-  [picked, 'in-progress'].find((id) => lanes.some((l) => l.id === id)) ?? '';
+export const startLane = (lanes: BoardLane[], picked?: string, status?: string) =>
+  [picked, lanes.find((l) => l.id === status && l.kind === 'parking')?.id, 'in-progress']
+    .find((id) => lanes.some((l) => l.id === id)) ?? '';
 
 // The question on one line: the server refuses a note whose later line reads
 // like a heading or a checklist item.

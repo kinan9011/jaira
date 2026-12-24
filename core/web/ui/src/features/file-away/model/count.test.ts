@@ -13,7 +13,8 @@ const data = {
 
 test('File away counts the whole last lane, but not tickets on their ref only', () => {
   assert.deepEqual(counted(data, false), { lane: 'done', name: 'Done', ids: ['a', 'c', 'd'], hidden: 1 });
-  assert.equal(counted(data, true).hidden, 2);
+  // a, c and d are all finished: a question left on one waits for nobody.
+  assert.equal(counted(data, true).hidden, 3);
 });
 
 test('a board with no terminal lane has nothing to file', () => {

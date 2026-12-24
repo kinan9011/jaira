@@ -100,6 +100,36 @@ func TestSendBackFromSignoffWritesTheReason(t *testing.T) {
 	}
 }
 
+// A send-back out of the lane that asks closes the question: the field is
+// empty and the note keeps the text.
+func TestSendBackOutOfHumanClosesTheQuestion(t *testing.T) {
+	m, tk := signoffModel(t)
+	if _, err := m.store.Mutate(tk.ID, func(x *ticket.Ticket) error {
+		if err := x.Doc().SetScalar(ticket.FieldStatus, "human"); err != nil {
+			return err
+		}
+		return x.Doc().SetScalar(ticket.FieldQuestion, "blue or red?")
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := m.reload(); err != nil {
+		t.Fatal(err)
+	}
+	m.detail, _ = m.store.Load(tk.ID)
+	pickLane(t, m, "in-progress")
+	if m.mode == modeSendBack {
+		typeInto(m, "blue")
+		m.Update(tea.KeyPressMsg{Code: tea.KeyEnter})
+	}
+	got, err := m.store.Load(tk.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Status != "in-progress" || got.Question != "" || strings.Count(got.Body, "Question was: blue or red?") != 1 {
+		t.Errorf("status %q, question %q, body:\n%s\nmessage: %q", got.Status, got.Question, got.Body, m.message)
+	}
+}
+
 // esc on the reason prompt moves nothing.
 func TestSendBackCanBeCancelled(t *testing.T) {
 	m, tk := signoffModel(t)

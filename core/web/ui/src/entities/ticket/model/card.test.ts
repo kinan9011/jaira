@@ -19,7 +19,7 @@ test('one badge, the first that applies', () => {
   const all = { ...base, ready: false, blocked_by: ['01XXXXXXQQQQQQ'], card: { ...card, blocked: true, unworked: true } };
   assert.equal(badge(all, person, 'wait'), 'Asks you');
   assert.equal(badge(all, signoff, 'wait'), 'Sign off');
-  // A question left over from an earlier lane does not rename the badge.
+  // A sign-off with an open question is still a sign-off; the badge goes by the state it is given.
   assert.equal(badge({ ...all, question: '?' }, signoff, 'wait'), 'Sign off');
   assert.equal(badge({ ...base, question: '?' }, lane(), ''), '');
   assert.equal(badge(all, done, 'done'), '');

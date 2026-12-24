@@ -93,6 +93,9 @@ test('needs-me counts what the h key would show', () => {
     ["a person's lane", { lanes, tickets: { signoff: [tk('A'), tk('B')] } }, 2],
     ['a question in a work lane, once in a person lane', { lanes, tickets: { todo: [asks, tk('A')], signoff: [asks] } }, 2],
     ['the text filter does not change it', { lanes, tickets: { signoff: [hidden] } }, 1],
+    ['a question left in the terminal lane', { lanes, tickets: { done: [asks] } }, 0],
+    ['a blank question', { lanes, tickets: { todo: [{ ...tk('B'), question: ' ' }] } }, 0],
+    ['a parked question', { lanes: [lane('blocked', 'parking')], tickets: { blocked: [asks] } }, 1],
   ];
   for (const [name, data, n] of cases) assert.equal(needsMe(data), n, name);
   const filed = { lanes, tickets: {}, logbook: [asks] };
@@ -118,10 +121,11 @@ test('one state by one rule: a person, then finished, then an agent, then stoppe
     ['nothing', base, work, false, ''],
     ['person lane', base, person, false, 'wait'],
     ['signoff with a session', { ...base, card: busy }, signoff, true, 'wait'],
-    // No move clears the question field, so the lane alone says a person is waited for.
-    ['question left on a worked card', { ...base, question: '?', card: busy }, work, true, 'work'],
-    ['question left on an idle card', { ...base, question: '?' }, work, false, ''],
-    ['question left on a parked card', { ...base, question: '?' }, parked, false, 'stop'],
+    // The move out of a question lane empties the field, so a text in it is open.
+    ['question on a worked card', { ...base, question: '?', card: busy }, work, true, 'wait'],
+    ['question on an idle card', { ...base, question: '?' }, work, false, 'wait'],
+    ['question on a parked card', { ...base, question: '?' }, parked, false, 'wait'],
+    ['a blank question', { ...base, question: '  \n ' }, work, false, ''],
     ['question left on a finished ticket', { ...base, question: '?' }, done, true, 'done'],
     ['question left on a filed ticket', { ...base, question: '?', filed: '2026-01-02' }, done, false, 'done'],
     ['person lane with a question', { ...base, question: '?' }, person, false, 'wait'],

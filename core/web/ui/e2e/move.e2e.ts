@@ -819,14 +819,25 @@ test('a checklist box steps todo, doing, done; two fast presses end on done; sup
   await until(() => show(id).dod_items[0].state === 'superseded', 'not superseded');
 });
 
-test('a question left on a done or blocked ticket is not asked again', async () => {
+test('a question left on a finished ticket is not asked; one on a parked ticket is, and answering does not unpark it', async () => {
   for (const lane of ['done', 'blocked']) {
     const id = asking(`answered elsewhere, ${lane}`);
-    jaira('note', id, 'Blue.');
     jaira('move', id, '--to', 'todo');
+    assert.equal(show(id).question, '', 'the move out of human kept the question');
+    jaira('set', id, `question=still ${lane}?`);
     jaira('move', id, '--to', lane, '--reason', 'r', '--force');
     await openPanel(id);
-    assert.equal(await questionBox().count(), 0, lane);
+    if (lane === 'done') {
+      assert.equal(await questionBox().count(), 0, lane);
+      continue;
+    }
+    await card(id).getByText('Asks you', { exact: true }).waitFor();
+    assert.equal(await laneChoice().inputValue(), 'blocked');
+    await answerField().fill('yes, still');
+    await answerButton().click();
+    await until(() => !show(id).question, 'the question stayed');
+    assert.equal(show(id).status, 'blocked');
+    assert.equal(written(id, 'Question was: still blocked?'), 1);
   }
 });
 
@@ -4763,14 +4774,6 @@ test('File away stays on the thin last lane when Needs me hides all its cards', 
   await home();
   const id = ticket('finished and hidden', 'signoff');
   jaira('move', id, '--to', 'done', '--force');
-  // Earlier tests leave finished tickets that still carry a question, and Needs
-  // me keeps those: none of them may stand in the last lane here.
-  await page.route('**/api/repos/*/board?*', async (r) => {
-    const res = await r.fetch();
-    const json = await res.json();
-    for (const t of [...json.tickets.done, ...(json.logbook ?? [])]) delete t.question;
-    await r.fulfill({ response: res, json });
-  });
   await page.reload();
   await inLane(id, 'done');
   await page.keyboard.press('h');
@@ -4780,7 +4783,6 @@ test('File away stays on the thin last lane when Needs me hides all its cards', 
   await page.keyboard.press('Escape');
   await filing().waitFor({ state: 'detached' });
   await page.keyboard.press('h');
-  await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
 test('a card says pull, read-only and unsent, and leaves the panel its other facts', async () => {
@@ -4924,14 +4926,38 @@ test('a roadmap wider and taller than the window scrolls sideways within the win
   assert.ok(frame.bottom <= 800, `the horizontal scrollbar is below the window: ${frame.bottom}`);
 });
 
-test('a question left on a card neither rings nor asks; only the lane does', async () => {
+test('an open question asks in a work lane too; once the ticket has left the asking lane it no longer does', async () => {
   await home();
-  const [left, asks] = [ticket('ring answered'), ticket('ring asks', 'signoff')];
-  jaira('set', left, 'question=which one?');
-  await inLane(left, 'todo');
-  await card(asks).locator('.ring').waitFor();
-  assert.equal(await card(left).locator('.ring').count(), 0);
-  assert.equal(await card(left).getByText('Asks you').count(), 0);
+  const id = ticket('open question ring');
+  await inLane(id, 'todo');
+  const needs = async () => Number((await page.getByRole('button', { name: 'Needs me' }).locator('.cnt').allInnerTexts())[0] ?? 0);
+  const before = await needs();
+  // The map draws what the filter leaves, so its marks are this ticket's alone.
+  await filterBox().fill('"open question ring"');
+  await filterBox().blur();
+  const asksIn = async (l: string) => {
+    await inLane(id, l);
+    await card(id).getByText(l === 'signoff' ? 'Sign off' : 'Asks you', { exact: true }).waitFor();
+    await card(id).locator('.ring').waitFor();
+    await stage(l).locator('.pip.wait').waitFor();
+    await until(async () => (await needs()) === before + 1, `Needs me never counted it in ${l}`);
+    await page.keyboard.press('h');
+    await inLane(id, l);
+    await page.keyboard.press('h');
+  };
+  jaira('set', id, 'question=which one?');
+  await asksIn('todo');
+  jaira('move', id, '--to', 'human');
+  await asksIn('human');
+  jaira('move', id, '--to', 'todo');
+  await inLane(id, 'todo');
+  await until(async () => (await needs()) === before, 'Needs me still counts the answered question');
+  assert.equal(await card(id).getByText('Asks you').count(), 0);
+  assert.equal(await card(id).locator('.ring').count(), 0);
+  assert.equal(await stage('todo').locator('.pip.wait').count(), 0);
+  await page.keyboard.press('h');
+  await card(id).waitFor({ state: 'detached' });
+  await page.keyboard.press('h');
 });
 
 test('every tick of a card has the same box, the doing one too', async () => {

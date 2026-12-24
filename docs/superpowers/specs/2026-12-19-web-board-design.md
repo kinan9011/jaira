@@ -106,7 +106,7 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 
 | Method, path | CLI equivalent |
 |---|---|
-| `POST tickets/{id}/move` `{to, from?, force?, question?, reason?, note?, what?, why?, resolves?, answers?}` | `jaira move` as a person makes it; **built** (94ZZ46). Same gates and `move.Move` as the terminal board: a person's move (claims an unassigned ticket, a send-back is the person's), and a forward move out of a human-exit lane into the terminal lane is the board's accept. `question`, `reason` and the outcome are staged before the gate and kept by a refused move, as the CLI does. A refusal is 409 `{error, refused[{code, field, message}], force_allowed, needs[]}`, with `not_queued`, `queued` and `unqueued` beside it when text the move had saved was recorded; `needs` names the fields (`question`, `reason`, `note`, `what`, `why`, `resolves`) that would satisfy it. A send-back out of a person's lane without `note` is refused with `needs: [note]` and `force_allowed: false`; an unknown lane is 400 and cannot be forced; a move to the lane the ticket is in writes nothing. The move hook and plugins fire as for the CLI. `from` is the lane the client showed the ticket in: it is checked inside the write, under the ticket's lock, and a ticket that is elsewhere is 409 `{error}` naming its lane, with nothing written, no question, reason or note either. `force` does not override it, since it overrides gates and not another session's move; without `from` nothing is checked. `answers` as on `notes`, emptied in the move's own write. The answer of a landed move carries `overrode[]` (what force switched off), `dod_unticked` (the size of a definition of done with no item ticked) and `trim_error` (the lane's trim or logbook filing failed after the write), each only when set. Any local request that reaches the page is a person: a bare JSON POST to loopback accepts signoff into done (decided, pinned by `TestWebAcceptIsAnyLocalRequests`) |
+| `POST tickets/{id}/move` `{to, from?, force?, question?, reason?, note?, what?, why?, resolves?, answers?}` | `jaira move` as a person makes it; **built** (94ZZ46). Same gates and `move.Move` as the terminal board: a person's move (claims an unassigned ticket, a send-back is the person's), and a forward move out of a human-exit lane into the terminal lane is the board's accept. `question`, `reason` and the outcome are staged before the gate and kept by a refused move, as the CLI does. A refusal is 409 `{error, refused[{code, field, message}], force_allowed, needs[]}`, with `not_queued`, `queued` and `unqueued` beside it when text the move had saved was recorded; `needs` names the fields (`question`, `reason`, `note`, `what`, `why`, `resolves`) that would satisfy it. A send-back out of a person's lane without `note` is refused with `needs: [note]` and `force_allowed: false`; an unknown lane is 400 and cannot be forced; a move to the lane the ticket is in writes nothing. The move hook and plugins fire as for the CLI. `from` is the lane the client showed the ticket in: it is checked inside the write, under the ticket's lock, and a ticket that is elsewhere is 409 `{error}` naming its lane, with nothing written, no question, reason or note either. `force` does not override it, since it overrides gates and not another session's move; without `from` nothing is checked. `answers` as on `notes`, emptied in the move's own write. A move out of a lane that requires a question empties `question` whoever makes it, unless the target requires one too or the move brings a new one, and keeps the text as `Question was: <question on one line>` at the end of the move's note. The answer of a landed move carries `overrode[]` (what force switched off), `dod_unticked` (the size of a definition of done with no item ticked) and `trim_error` (the lane's trim or logbook filing failed after the write), each only when set. Any local request that reaches the page is a person: a bare JSON POST to loopback accepts signoff into done (decided, pinned by `TestWebAcceptIsAnyLocalRequests`) |
 | `POST tickets/move` `{ids[], to, from?{id: lane}, ...as above}` | bulk move (D10); **built** (94ZZ46). 200 `{results[{id, moved, unchanged?, refusal?, overrode?, dod_unticked?, trim_error?, error?, status?, elsewhere?, ticket?}]}` in request order, duplicates moved once (two spellings of one ticket are one result), each ticket on its own gates and its own board's lanes; `from` is per ticket, keyed by any spelling of its id (handle, full id, prefix, either letter case), and a ticket that left its lane is refused alone (`error`, `status: 409`, `elsewhere: true`, no `refusal`, so nothing offers a retry; no other 409 sets `elsewhere`, and the page keeps the typed text for those); a ticket whose `from` entries, under different spellings, name different lanes is refused alone too (`status: 400`); empty `ids` or a `from` key that names no ticket of `ids` is 400 for the whole request; one push after the batch. The answer and each of its results carry `not_queued`, `queued` and `unqueued` as above, the answer `push_error` too |
 | `POST tickets` `{title, goal, context, dod[], assignee, tags[], board?, lane?, follows?}` | `jaira create`; **built** (V5CF3Y), answers the ticket; `follows` since 7VBM68, one naming nothing is 409. Since PKKCQJ a blank `follows` is 400: a person creates epics, only a follow-up is theirs to add |
 | `PATCH tickets/{id}` `{title?, goal?, context?, assignee?, tier?, question?, mode?, waiting_on?, body?, version?}` | `jaira set`; **built** (V5CF3Y). `waiting_on` is the `blocked-reason` field. `version` is the opaque token every ticket answer (`GET tickets/{id}`, each write) carries as `version`, derived from the file's bytes, so it changes with every write, within one second too; given and no longer current: 409, checked under the write's lock (`updated_at` has a resolution of one second and is not a guard). `status`, `id`, `approved` and any other key: 400 |
@@ -176,7 +176,8 @@ what was read).
   when it has more than one; at the foot "Install app" when the browser offers
   it, Release notes with the running version, Settings, Theme. Board carries the
   number of tickets of the shown board that wait for a person (the rule of `h`:
-  a person's lane or an open question), whatever the filter says; nothing at 0,
+  a person's lane or an open question, in any lane but the terminal one),
+  whatever the filter says; nothing at 0,
   while loading and for a broken repo. It collapses to a rail of icons and
   initials that keeps boards, dots and every button name. Below 760px it is a
   drawer; picking a repo, board, view or search closes it.
@@ -261,9 +262,10 @@ what was read).
   (copy id, lane badge, previous and next ticket of the lane, wide, close),
   the title, the decision box, the tabs, and a fixed foot.
   - **Decision box.** A sign-off shows the review verdict, **Accept** and
-    **Give back**. A ticket with an open question, in any lane but a terminal or
-    parking one (a question left there is over), shows the question, an answer
-    field, a lane choice and one button. Long text scrolls
+    **Give back**. A ticket with an open question, in any lane but a terminal one
+    (a question left there is over), shows the question, an answer field, a lane
+    choice and one button. On a parked ticket the parking lane it is in is
+    offered and preselected, so an answer alone does not unpark it. Long text scrolls
     inside the box, so the buttons are in view without scrolling at 1440x900
     and 390x844. Below it: a blocked ticket's reason and the agent at work on
     it, by the card's rule (a work lane, a session that has not gone quiet; a
@@ -296,7 +298,7 @@ what was read).
     dialog writes it cannot be cancelled.
   - **Answer** is one write: `POST tickets/{id}/move {to, from, note,
     answers}`, the note ending `Question was: <question on one line>`. `in-progress` is
-    preselected where the board has it, else no lane and the button is off.
+    preselected where the board has it (on a parked ticket its parking lane), else no lane and the button is off.
     Where the ticket stays in its lane the same goes to `POST notes`. The write
     empties `question`, unless it reads differently by then.
   - **Give back** is the same move with the note alone; earlier lanes that
@@ -375,7 +377,8 @@ when empty, and on compact cards (Settings, per browser).
 
 **Row of facts**, wrapping:
 
-- one badge, the first that applies: `Asks you` (a person's lane), `Sign off`
+- one badge, the first that applies: `Asks you` (a person's lane or an open
+  question), `Sign off`
   (a person's lane that requires a human exit and no question),
   `Waiting` (parking lane), `After <handle>` / `After PR #n` / `Blocked` with
   several blockers (`card.blocked`), `Needs spec` (`ready == false`), `Unworked`
@@ -389,9 +392,9 @@ when empty, and on compact cards (Settings, per browser).
 **What the agent does**, at the foot of a card an agent works: the session's
 focus and model, or `Being worked on` for a claim without a session.
 
-**One state** for card and flow map, the first that applies: waits for a person
-(person's lane only: no move clears the question field), finished, an agent at
-work, stopped (parking or blocked). An agent is at work only in a work lane, with
+**One state** for card and flow map, the first that applies: finished, waits for
+a person (a person's lane or an open question), an agent at work, stopped
+(parking or blocked). An agent is at work only in a work lane, with
 a claim (`card.band` agent or review) or a session that names the ticket and has
 checkpointed within `stale_after_ms`. A quiet session is never shown.
 
@@ -472,7 +475,7 @@ action; the web keeps the same letters. Not active while a text field has focus.
 | `u` | "Filters" at People |
 | `t` | "Filters" at Tags |
 | `x` | in "Filters": clear the group in focus |
-| `h` | needs me: only tickets in a person's lane or with an open question |
+| `h` | needs me: only tickets in a person's lane or with an open question, finished ones never |
 | `Ctrl`/`Cmd`-`K` | search all repositories |
 | `z` | thin / wide empty lanes |
 | `c` | ring on / off |
