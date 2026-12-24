@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,13 +24,13 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:52:28Z
+updated-at: 2026-12-24T04:52:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-4116272
 claimed-at: 2026-12-24T04:48:21Z
-outcome-what: "A ticket in signoff with an open question now says Asks you instead of Sign off; a blank question stays Sign off. Test rows, e2e, spec badge line and dist updated."
-outcome-why: "A lane change now empties answered questions, so a question still on a signoff ticket is open (DoD 4 and 9)."
-outcome-resolves: "DoD 4 holds in every lane before the last one, signoff included. Checked: unit tests 406/406, Go core/web and core/release, affected e2e 22/22 in Chromium and Firefox. Pure display condition: no concurrency, error path or permission surface; blank question covered."
+outcome-what: "Leaving a lane that requires a question now empties the question field, once in core/move.Move, for CLI, web board and terminal board; the text stays as one 'Question was:' note. An open question in any lane but the terminal one says Asks you (card, ring, flow map, count, h), signoff and parked tickets included; a parked ticket offers its parking lane preselected. Spec, docs, skills, release notes and dist updated."
+outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer."
+outcome-resolves: "Every DoD item holds: a move out of a question lane empties the field and keeps the text; a question set in a work lane stays; a newer or --question one stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points 1-3 closed. Categories: concurrency (question read before Stage, judged in the last Mutate; two-movers and set-meanwhile tests), error paths (refused move), unusual input (blank, multi-line, heading-like text), permissions (no new right). This round: npm test 406/406, go -race core/move and core/web ok, affected e2e 52/52 in both browsers; whole suites left to testing."
 review-summary: |-
   1. core/web/ui/src/entities/ticket/model/card.ts stateBadge: a ticket in signoff with an open question still says "Sign off", so definition-of-done item 4 (every lane before the last one says Asks you) and item 9 do not hold there, and the release note and the spec's badge list say otherwise. XE0N4S had "&& !t.question" in this condition and dropped it (cad093cd) only because no move cleared the field; that reason is gone. Put it back as "lane.requires_human_exit && !lane.requires_question && !t.question?.trim()", turn the card.test.ts row that pins 'Sign off' with question '?' into 'Asks you' (a blank question stays 'Sign off'), and in e2e move.e2e.ts drop the unused signoff branch of asksIn and call asksIn('signoff') instead. The panel's sign-off box stays as it is.
   2. core/web/ui/src/features/edit-ticket/model/panel.ts startLane: the third parameter status is not needed. answerLanes(lanes, status) already leaves in only the parking lane the ticket is in, and giveBackLanes leaves in none. Use [picked, lanes.find((l) => l.kind === 'parking')?.id, 'in-progress'], and drop the argument in Decide.svelte and panel.test.ts.
