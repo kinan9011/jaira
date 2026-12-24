@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:13:22Z
+updated-at: 2026-12-24T04:21:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -71,3 +71,4 @@ claimed-at: 2026-12-24T04:01:09Z
 Decisions. (1) Parking counts as leaving: the definition of done says so, the text is in the note, and the gate asks again on the way back into human. (2) 'jaira set board=' can put a ticket into the first lane of another board (core/edit/set.go, landed). That is no move and nobody answered, so the question stays and shows there. (3) An explicit 'jaira set question=' writes no note, as today; jaira-cockpit and the dispatcher roles use it after they noted the decision. (4) 'Every lane before the last one' is read as every lane but the terminal one, so blocked counts although it stands after done. (5) Old answered questions cannot be told from open ones a worker left in a work lane, so nothing is cleaned up automatically; the release note says how to empty them.
 Input classes: paths, Windows and platform do not apply, nothing touches files beyond Store.Mutate. Permissions: no new right, the same people may move as before. Two clones: each writes its own note and a merge keeps both; one clone emptying and the other setting a new question is a merge conflict on question, as for other prose. Nothing here needs an item seen by a person. The terminal board's card is ZWK0PF.
 - **2026-12-24 04:13 · Kinan** — in-progress: 'jaira set board=' also writes a new status when the new board lacks the ticket's lane (core/edit/set.go:188). Left alone on purpose: a board change answers nothing, so an open question stays (DoD 8). Screenshots (light/dark, 1440/390) of todo, blocked, done and moved-from-human tickets checked: match the existing components. .claude/skills/jaira/SKILL.md got the same three lines as core/role/jaira/SKILL.md.
+- **2026-12-24 04:21 · Kinan** — in-progress, one red test in the first 'go test -race ./...' (load ~5): TestHerdrHcTabListSaysWhichTerminalDidNotAnswer/ls_hangs, 'a hung hc ls: exit 137, stderr ""' (role_test.go:1085). Cause: race in herdr-hc.sh bounded() (parent's TERM to the watchdog beats its echo), older than this ticket, reproduced deterministically; filed THKZKY. core/role rerun with -race passed. The other red test there, TestEveryInstalledFileIsAShippedVersion, was mine: ran scripts/shipped-history.sh --write.
