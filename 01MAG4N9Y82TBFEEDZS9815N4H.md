@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:26:55Z
+updated-at: 2026-12-24T00:32:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -88,7 +88,8 @@ hunt-verdict: "fail: release-notes arrow keys jump to a wrong (newer) version wh
   proof: features/edit-ticket/model/panel.test.ts 'the lane an agent line is judged by'; e2e 'the panel names an agent at work by the card'
 - [x] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
   proof: drafts.test.ts 'every way an added text leaves the store is told'; e2e 'the lane picked for an answer or a Give back stays with the text'
-- [ ] after a switch of repository the settings page reads only the new repository, held by an e2e test that fails without the fix; a failed first read of the settings page or the lane editor is read again by itself when the connection is back or on the next board change, and typed text is never overwritten by it
+- [x] after a switch of repository the settings page reads only the new repository, held by an e2e test that fails without the fix; a failed first read of the settings page or the lane editor is read again by itself when the connection is back or on the next board change, and typed text is never overwritten by it
+  proof: e2e 'the settings of another repo opened from a board read nothing of the repo left' and 'a failed read of the settings page or the lane editor is read again on the next board change' (both seen failing without the fix; Chromium, Firefox); App.svelte $effect.pre, SettingsPage.svelte and LaneEditor.svelte re-read effect
 
 ## Options
 
