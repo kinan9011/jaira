@@ -22,7 +22,7 @@ related: []
 follows: 01MADK9Y2KTFV58PSZNVJ4GSJ9
 commits: []
 created-at: 2026-12-22T15:03:01Z
-updated-at: 2026-12-24T00:46:51Z
+updated-at: 2026-12-24T00:46:53Z
 updated-by: Kinan
 ---
 
@@ -42,4 +42,4 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-24 00:46 · Kinan** — Second way into the same fault, found while working K5M5X2 (2026-12-23): the text was saved by jaira itself but could not be queued (outbox not writable). The outbox works again, any flush sends the older waiting write, a teammate changes the ticket: the next write is refused as older than its ref and names 'jaira pull', and pull replaces the saved text with the teammate's file, no copy kept. Same place, Syncer.refresh in core/refsync/refsync.go. Reproduced at 7d0f28a4 and at 0bc1e13f.
