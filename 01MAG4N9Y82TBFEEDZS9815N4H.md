@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:34:17Z
+updated-at: 2026-12-24T00:34:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -178,3 +178,10 @@ A line in the release note, dist rebuilt. Then critique, optimize, targeted test
 Start Go containers with --network=host from now on, so they do not change the network during browser runs.
 - **2026-12-24 00:26 · Kinan** — in-progress round 4: hunt blocker fixed, only that one. NotesPage.svelte: the version being read is the last one whose heading reached the top of main.view (the scroller under the 56px header, not the window); after a key the count holds while scrollTop stays where the jump left it, as the last short releases never reach the top. Both arrows step from the version being read, so Right from inside 0.6.2 goes to 0.6.3, not back to 0.6.2's own heading. npm test 405/405, the three 'release notes' e2e tests in Chromium and Firefox ok; new one seen failing on the old build. No Go code touched. No new release note: line 9 of 815N4H.md already says what the arrows do, and no release ever had the fault. origin/feat/web-board adds only merge commits, no code, so not merged. Other hunt findings stay notes (teamlead). DoD 7 unticked.
 - **2026-12-24 00:32 · Kinan** — in-progress round 4, second part (item 23, teamlead 00:25): set-days.patch taken as it is. Read critically: $effect.pre also runs select() before onMount(start) on first load, which is safe because live.ts select() only stores what is wanted while reposLoaded is false; other pages (keyed epics and logbook, roadmap, panel) now draw once with the new repo instead of once with the old. Retry: SettingsPage and LaneEditor get rev={live.data} and load again only while loadError is set, so no extra reads otherwise; a reconnect reassigns live.data. Known limit: if only the settings read fails and the board never changes and the stream never drops, the message stays until one of them does. Trap met: an e2e test that flips dispatch must flip it back, or the later 'settings answer of a repo left behind' test picks the value already set and waits for Saved. Checked: 28 e2e by name (settings, lanes, release notes) Chromium and Firefox, npm test 405/405; no Go code touched. Go containers now start with --network=host.
+- **2026-12-24 00:34 · Kinan** — critique round 5, read at 2928668a (1f95abf5, 08a221af and 5f9093ee; the merges ab268df7 and 2928668a only for their conflicts: none outside this ticket file, no other ticket's code judged). Nothing to change.
+Checked and let stand:
+1. SettingsPage.svelte and LaneEditor.svelte re-read only after a failed read, where roadmap and logbook re-read on every board change. Same input (live.data), and the first effect cannot simply take it over as theirs does: it also empties what was typed. The two four-line effects stay as they are.
+2. App.svelte $effect.pre: select() reads only the route and the store's own plain state, so it cannot start itself again, and the address correction still runs after it.
+3. NotesPage.svelte: the count held in 'left' is needed, because the last short releases never reach the top.
+4. Known limit of note 00:32 (only the settings read fails, no reconnect and no board change: the message stays) is what the definition of done asks for, 'when the connection is back or on the next board change'. Closed.
+The other hunt findings stay notes (teamlead). No tests were run in this pass.
