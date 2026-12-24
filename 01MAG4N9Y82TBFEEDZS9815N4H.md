@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:38:17Z
+updated-at: 2026-12-24T00:38:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -186,3 +186,4 @@ Checked and let stand:
 4. Known limit of note 00:32 (only the settings read fails, no reconnect and no board change: the message stays) is what the definition of done asks for, 'when the connection is back or on the next board change'. Closed.
 The other hunt findings stay notes (teamlead). No tests were run in this pass.
 - **2026-12-24 00:38 · Kinan** — bughunt: change: blocker: core/web/ui/src/app/App.svelte:42 - class: a handler that fires while the old view is taken down reads the repo prop, and since select() moved from $effect to $effect.pre live.repo is already the new repository by then; the carrier is every saved box of the ticket panel, core/web/ui/src/features/edit-ticket/ui/SavedText.svelte:52-56 (leave, on blur), which looks its draft up under the new repo, finds none and sends nothing; no other blur or teardown handler under core/web/ui/src that writes was found to use the repo this way. example: repo one, ticket open, type in Goal, then the browser Back button or a changed address to repo two with the box still focused: the goal is not written and nothing says so, the text stays only as an unsaved draft of this page. At ab268df7 the same steps save it. Introduced by 5f9093ee. ran: a throwaway Playwright test against binaries built from ab268df7 and 2928668a, Back to #/two/board and address to #/two/settings, then jaira show --json: goal is "typed goal back" / "typed goal address" on the old build, still "g" on the new one, both ways (chromium)
+- **2026-12-24 00:38 · Kinan** — hunt report: 1 finding, 1 change (blocker), 0 pre-existing, on 815N4H | read whole: none, follow-up hunt; read as a diff since ab268df7 with the code around it: App.svelte, NotesPage.svelte, SettingsPage.svelte, LaneEditor.svelte, move.e2e.ts, the release note, the design spec; the committed bundle index-DejCe6pa.js is byte for byte what vite builds from HEAD | not checked: the finding in Firefox (chromium only); the new tests of this round were read, not run
