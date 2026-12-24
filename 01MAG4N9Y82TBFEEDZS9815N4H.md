@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:44:31Z
+updated-at: 2026-12-24T03:44:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-2306628
 claimed-at: 2026-12-24T02:38:37Z
@@ -40,7 +40,7 @@ back-by: lane
 back-count: 1
 review-gaps: "Round 10 (68d5ebc2): removed two rules without effect in TicketCard.svelte (min-width 2rem on the title: a wrapping row never shrinks it below its 3rem basis; min-width 0 on the assignee: overflow hidden already does that); joined a comment broken in mid-paragraph; indented the loop body in the row e2e. Left: 100% in the lane pill's max-width (holds it in the row when the browser's text size is large); both margin auto rules on the remove button (the phone rule's margin shorthand would reset the first); min-width 0 in LaneBadge.svelte (the pill needs it to end in an ellipsis). No duplicate, no dead code and no repeated work found in the delta."
 hunt-verdict: "fail: bughunt done at 690399dc, 1 change (lane name cut to 'in-progre...' by a sub-pixel flex shrink, TicketCard.svelte .lane; blocker against DoD 19), 0 pre-existing"
-test-verdict: "fail: at 690399dc all gates green (go -race, npm 405/405, Chromium 257/257, Firefox 256 + 1 skip, dist equal), but DoD 19 is unmet: an ordinary lane name in an epic ticket row is ellipsized at 1280-1440px"
+test-verdict: "fail at 7eb8a7e1: gates green (go -race RC 0, npm 405/405, e2e Chromium 257/257, Firefox 256 + 1 skip, dist equals fresh build, row table 0 faults), behaviour exercised on a scratch board; but DoD 8 unmet: spec docs/superpowers/specs/2026-12-19-web-board-design.md:311-313 says ticket rows wrap only at phone width. Items 9 and 20 left for the person"
 review-verdict: "accept: the diff meets every definition-of-done item an agent can tick and all suites pass; three small edges go back once as fix-now"
 review-round: 7
 review-verdict-gaps: |-
