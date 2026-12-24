@@ -68,7 +68,7 @@
   function start(e: DragEvent, id: string) {
     const from = lanesOf(data.tickets, dragged(id, move.picked));
     startMoveDrag(e, Object.keys(from));
-    beginDrag(from);
+    beginDrag(from, data.tickets);
   }
 
   // Only our own drag, onto a lane the board has, with a card from elsewhere.

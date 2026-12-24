@@ -29,7 +29,7 @@ const told = async (t: FullTicket, to: string, sent: Promise<boolean>) => {
 };
 
 export const accept = (repo: string, t: FullTicket) =>
-  told(t, t.panel.accept_to, closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status }));
+  told(t, t.panel.accept_to, closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status, shown: t.question }));
 
 // The answer is one write: the move carries the note and empties the question it
 // answers. A lane the ticket stays in moves nothing, so there the note is posted
@@ -39,7 +39,7 @@ export function sendAnswer(repo: string, t: FullTicket, to: string) {
   const sent = drafts.submit(repo, id, ANSWER, async (text) => {
     drafts.requireSaved(repo, id, ANSWER);
     const note = answerNote(text, question);
-    if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question });
+    if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question, shown: question });
     const cur = await server.read(repo, id);
     const last = cur.panel.notes.at(-1)?.text;
     if (cur.question !== question && last && norm(last).trim() === note) return cur;
@@ -48,11 +48,11 @@ export function sendAnswer(repo: string, t: FullTicket, to: string) {
   return to === from ? sent : told(t, to, sent);
 }
 
-export function giveBack(repo: string, t: FullTicket, to: string, from: string) {
+export function giveBack(repo: string, t: FullTicket, to: string, from: string, shown: string) {
   const { id } = t;
   return told(t, to, drafts.submit(repo, id, GIVE_BACK, (note) => {
     drafts.requireSaved(repo, id, GIVE_BACK);
-    return send(repo, id, 'POST', '/move', { to, from, note });
+    return send(repo, id, 'POST', '/move', { to, from, note, shown });
   }));
 }
 

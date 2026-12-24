@@ -171,6 +171,30 @@ func TestMoveKeepsAQuestionSetMeanwhile(t *testing.T) {
 	}
 }
 
+// Shown is what the caller's screen showed, "" for none: a question that
+// differs was never read and stays, without a note about it.
+func TestMoveEmptiesOnlyTheQuestionShown(t *testing.T) {
+	s, env := fixture(t)
+	for _, c := range []struct {
+		field, shown, want string
+		notes              int
+	}{
+		{"new?", "", "new?", 0},
+		{"new?", "new?", "", 1},
+		{"new?", "old?", "new?", 1}, // the one read is noted, the newer one stays
+		{"", "old?", "", 0},
+	} {
+		tk := asking(t, s, "human", c.field)
+		got := moved(t, s, env, tk.ID, Request{To: "in-progress", Shown: &c.shown})
+		if got.Question != c.want || kept(got) != c.notes {
+			t.Errorf("field %q shown %q: question %q, notes %q", c.field, c.shown, got.Question, notes(got))
+		}
+		if strings.Contains(strings.Join(notes(got), "\n"), "Question was: new?") != (c.shown == "new?") {
+			t.Errorf("field %q shown %q: notes %q", c.field, c.shown, notes(got))
+		}
+	}
+}
+
 // A refused move changes neither the question nor the notes.
 func TestRefusedMoveKeepsTheQuestion(t *testing.T) {
 	s, env := fixture(t)

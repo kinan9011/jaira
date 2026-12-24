@@ -4,7 +4,7 @@
   import type { FullTicket } from '@/entities/ticket';
   import type { BoardData } from '@/entities/board';
   import { busyOf, closing, draftOf, keyOf, offerRestore, post, raiseFollowUp, readOnly, refusalOf, takes } from '@/features/edit-ticket';
-  import { draggable, lanesOf, move, overlay } from '@/features/move-ticket';
+  import { draggable, move, openPicker, overlay } from '@/features/move-ticket';
   import Icon from '@/shared/ui/Icon.svelte';
 
   let { repo, ticket, data, open = $bindable(false), onask, mkey }: {
@@ -63,7 +63,7 @@
 
 {#each errors as e}<p class="err" role="alert">{e}</p>{/each}
 <div class="foot" role="group" aria-label="Actions">
-  <button class="btn" disabled={!movable} title={why || (mkey ? 'Move (m)' : 'Move')} onclick={() => shown && (move.picking = lanesOf(shown.tickets, [id]))}>
+  <button class="btn" disabled={!movable} title={why || (mkey ? 'Move (m)' : 'Move')} onclick={() => shown && openPicker(shown.tickets, [id])}>
     Move{#if mkey}<span class="kbd" aria-hidden="true">m</span>{/if}
   </button>
   {#if why}<span class="why">{why}</span>{/if}

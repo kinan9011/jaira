@@ -5421,3 +5421,49 @@ test('Ctrl K opened before the board has loaded lists the recent tickets when it
 });
 
 test('no page error in any of it', () => assert.deepEqual(errors, []));
+
+test('a move empties only the question the screen showed: one asked since stays', async () => {
+  // The ticket in human asking q; the page has it on screen.
+  const asks = async (name: string, q: string) => {
+    const id = ticket(name);
+    jaira('move', id, '--to', 'human', '--question', 'old?');
+    if (!q) jaira('set', id, 'question=');
+    await home();
+    await inLane(id, 'human');
+    if (q) await card(id).getByText('Asks you', { exact: true }).waitFor();
+    return id;
+  };
+  const stays = async (id: string, to: string) => {
+    await onDisk(id, to);
+    assert.equal(show(id).question, 'new?');
+    assert.doesNotMatch(readFileSync(file(id), 'utf8'), /Question was: new\?/);
+  };
+  for (const q of ['old?', '']) {
+    // Drag, then Move it after the dialog asked for the note.
+    let id = await asks(`asked since, drag ${q}`, q);
+    await drag(id, 'todo');
+    await dialog().getByLabel('What is still open').fill('why');
+    jaira('set', id, 'question=new?');
+    await button('Move it').click();
+    await stays(id, 'todo');
+
+    // m, then the lane picker.
+    id = await asks(`asked since, picker ${q}`, q);
+    await pick(id);
+    await page.keyboard.press('m');
+    await picker().waitFor();
+    jaira('set', id, 'question=new?');
+    await picker().getByRole('button', { name: 'Implementing' }).click();
+    await dialog().getByLabel('What is still open').fill('why');
+    await button('Move it').click();
+    await stays(id, 'in-progress');
+  }
+  // The question on screen is emptied and kept.
+  const id = await asks('asked and read', 'old?');
+  await drag(id, 'todo');
+  await dialog().getByLabel('What is still open').fill('why');
+  await button('Move it').click();
+  await onDisk(id, 'todo');
+  assert.equal(show(id).question, '');
+  assert.match(readFileSync(file(id), 'utf8'), /Question was: old\?/);
+});

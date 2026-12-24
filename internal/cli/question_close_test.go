@@ -1,6 +1,7 @@
 package cli
 
 import (
+	"strconv"
 	"strings"
 	"testing"
 
@@ -76,4 +77,31 @@ func TestWebMovesCloseTheQuestion(t *testing.T) {
 	givenBack := b.asks("human")
 	b.want(200, "POST", "/"+givenBack+"/move", `{"to":"todo","from":"human","note":"not yet"}`)
 	b.closed(givenBack)
+}
+
+// A page says which question it showed, "" for none. One it did not show stays
+// in the field, unnoted; a page that says nothing keeps the read at the move.
+func TestWebMoveEmptiesOnlyTheQuestionShown(t *testing.T) {
+	b := newWriteBoard(t)
+	moves := []struct{ name, path, body string }{
+		{"drag, m, Move it", "/move", `{"ids":["@"],"to":"in-progress","from":{"@":"human"},"note":"why","shown":{"@":SHOWN}}`},
+		{"forced", "/move", `{"ids":["@"],"to":"done","from":{"@":"human"},"note":"why","force":true,"shown":{"@":SHOWN}}`},
+		{"Give back", "/@/move", `{"to":"todo","from":"human","note":"why","shown":SHOWN}`},
+		{"Answer", "/@/move", `{"to":"in-progress","from":"human","note":"why","answers":SHOWN,"shown":SHOWN}`},
+	}
+	for _, m := range moves {
+		for _, shown := range []string{"old?", ""} {
+			id := b.asks("human") // another session asked since the page was drawn
+			fill := strings.NewReplacer("@", id, "SHOWN", strconv.Quote(shown)).Replace
+			b.want(200, "POST", fill(m.path), fill(m.body))
+			tk := b.load(id)
+			if tk.Status == "human" || tk.Question != "blue or red?" || strings.Contains(tk.Body, "Question was: blue or red?") {
+				t.Errorf("%s, shown %q: status %q, question %q\n%s", m.name, shown, tk.Status, tk.Question, tk.Body)
+			}
+		}
+		id := b.asks("human")
+		fill := strings.NewReplacer("@", id, "SHOWN", strconv.Quote("blue or red?")).Replace
+		b.want(200, "POST", fill(m.path), fill(m.body))
+		b.closed(id)
+	}
 }

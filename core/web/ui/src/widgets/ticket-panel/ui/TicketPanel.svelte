@@ -34,8 +34,8 @@
   } = $props();
 
   let tab = $state<Tab>('overview');
-  // The open dialog, with the lane shown when it opened.
-  let asked = $state<{ kind: 'give-back' | 'reject' | 'delete'; from: string } | null>(null);
+  // The open dialog, with the lane and question shown when it opened.
+  let asked = $state<{ kind: 'give-back' | 'reject' | 'delete'; from: string; question: string } | null>(null);
   let menu = $state(false);
   let list: HTMLElement | undefined = $state();
 
@@ -115,7 +115,7 @@
     list?.querySelector<HTMLElement>(`#tab-${tab}`)?.focus();
   }
 
-  const ask = (kind: 'give-back' | 'reject' | 'delete') => ticket && (asked = { kind, from: ticket.status });
+  const ask = (kind: 'give-back' | 'reject' | 'delete') => ticket && (asked = { kind, from: ticket.status, question: ticket.question });
 
   // Where the person is after an await: `id` is the address, an id or a handle,
   // '' once the panel is closed. `ticket` may be gone by then.
@@ -191,7 +191,7 @@
     <Foot {repo} {ticket} {data} {mkey} bind:open={menu} onask={ask} />
     {#key asked}
       {#if asked}
-        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} onclose={() => (asked = null)} ongone={(at, of) => stillOn(at, of) && onclose()} />
+        <Ask {repo} {ticket} kind={asked.kind} from={asked.from} shown={asked.question} onclose={() => (asked = null)} ongone={(at, of) => stillOn(at, of) && onclose()} />
       {/if}
     {/key}
   </article>

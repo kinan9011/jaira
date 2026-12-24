@@ -175,6 +175,7 @@ func (m *Model) accept() {
 		return
 	}
 	env := m.gateEnv()
+	shown := m.detail.Question
 	if vs := gate.CheckAdvance(env, m.detail, gate.Request{
 		To: next.ID, Actor: identity.Current(m.store.Root),
 		ActorAliases: identity.Aliases(m.store.Root), Interactive: true,
@@ -187,7 +188,7 @@ func (m *Model) accept() {
 	// as the other three move write-sites do.
 	res, err := move.Move(m.store, env, id, move.Request{
 		To: next.ID, Actor: identity.Current(m.store.Root),
-		ActorAliases: identity.Aliases(m.store.Root), Interactive: true,
+		ActorAliases: identity.Aliases(m.store.Root), Interactive: true, Shown: &shown,
 		Folder: m.settleFolder(), Prepare: m.settlePrepare(),
 	})
 	if err != nil {

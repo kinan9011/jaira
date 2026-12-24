@@ -9,12 +9,13 @@
   import { busyOf, draftOf, drafts, pickedLane, pickLane, refusalOf, showing } from '../model/store.svelte';
   import { autogrow } from './autogrow';
 
-  let { repo, ticket, kind, from, onclose, ongone }: {
+  let { repo, ticket, kind, from, shown, onclose, ongone }: {
     repo: string;
     ticket: FullTicket;
     kind: 'give-back' | 'reject' | 'delete';
-    // The lane shown when the dialog opened: what the write names.
+    // The lane and question shown when the dialog opened: what the write names.
     from: string;
+    shown: string;
     onclose: () => void;
     // The deleted ticket is named: the panel may show another one by now.
     ongone: (repo: string, id: string) => void;
@@ -58,7 +59,7 @@
       if (!ok) return;
       dlg?.close();
       if (gone) ongone(at, of);
-    } else if (await (kind === 'reject' ? reject(repo, id, from) : giveBack(repo, ticket, to, from))) dlg?.close();
+    } else if (await (kind === 'reject' ? reject(repo, id, from) : giveBack(repo, ticket, to, from, shown))) dlg?.close();
   }
   function onkeydown(e: KeyboardEvent) {
     if (e.key !== 'Enter' || e.isComposing) return;

@@ -56,8 +56,13 @@ type Request struct {
 	Note string
 	// Answers is the question Note answers: the same write empties it, unless it
 	// reads differently by then. Empty empties none, except on a move out of a
-	// lane that requires a question, which empties the one Move read.
+	// lane that requires a question, which empties the one Shown or else the one
+	// Move read.
 	Answers string
+	// Shown is the question the screen the person decided on showed, "" for
+	// none. A move out of a lane that requires a question empties no other one.
+	// nil: the caller shows no screen, or an older one that does not say.
+	Shown *string
 	// Stage is applied and PERSISTED before the gate runs — the CLI stages
 	// outcome, question and commits this way, and a refused move keeps them:
 	// requiring two commands to satisfy one move would be a poor contract for
@@ -175,9 +180,12 @@ func Move(s *ticket.Store, env gate.Env, id string, req Request) (*Result, error
 		return nil, err
 	}
 	// The question this move may close, read before Stage can replace it.
-	asked := req.Answers
-	if asked == "" {
-		asked = t.Question
+	asked := t.Question
+	if req.Shown != nil {
+		asked = *req.Shown
+	}
+	if req.Answers != "" {
+		asked = req.Answers
 	}
 	// The staged fields of a From move: applied to what was read, for the gate
 	// to judge, and written only by a write that has checked the lane.
