@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:26:55Z
+updated-at: 2026-12-24T06:26:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -150,3 +150,4 @@ Tests: hunter's scratch tests became TestTerminalMoveKeepsAQuestionNotShown, Tes
 - **2026-12-24 06:19 · Kinan** — testing: round 2 at dae06f86 (origin/feat/web-board 31bd7e57 already in). Green: go vet, go test -race -count=1 ./..., npm test 407/407, fresh vite build = committed dist, e2e Chromium 258/258, Firefox 257 + 1 skip (move.e2e.ts 'text in a focused ticket box is saved to its own repo...', deliberate, not this ticket), no red test. Real browser, both engines, binary from this head, question set by another process between screen and write: panel Move button and forced retry after the dialog keep the new question (shown 'old?' and shown none), empty and note it once when unchanged; Give back keeps it. Give back cannot empty a question: signoff asks none on the shipped board, and a custom signoff that does shows the answer box instead of Give back. CLI: refused move and unknown lane rc=3, read-only store rc=1, question and status kept; 10/10 racing move pairs one note.
 - **2026-12-24 06:19 · Kinan** — testing: hunter's three notes of 05:53 sorted. change (Shown taken from the loaded ticket, not from what was drawn): edge, no blocker, the text survives as 'Question was:'; left for the person. pre-existing m picker: already ticket VHPKBJ (its single-lane-view case, a reload moving the cursor to another card, has the same cause and is not written there). pre-existing forced move without From: filed 4VDFJP.
 - **2026-12-24 06:26 · Kinan** — review: done at dae06f86
+- **2026-12-24 06:26 · Kinan** — review: fix-now: core/release/notes/6NACPE.md:3 says the answer box is 'not offered on a done or blocked ticket'. Since this change a parked ticket offers it. Class: user texts of the same unreleased version that describe the old behaviour. Write 'not offered on a finished ticket'. I searched every unreleased note in core/release/notes for question, badge and Needs me: this is the only one left. One text line, no code, no dist rebuild.
