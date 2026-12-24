@@ -26,14 +26,16 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:05:40Z
+updated-at: 2026-12-24T00:07:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
 outcome-what: "Settings has segmented controls and switches, compact cards and lane rows with up, down and on/off; release notes are all on one page; fixed the roadmap arrow keys, long epic short names and ticket rows at phone width. After critique: setting rows share one snippet, dead style rules removed, a failed lane Edit answers at its row. Round 2 (07276fe7): old CSS variable names replaced and their block deleted, with a unit test for undefined var() names; the panel's agent line follows the card's rule (agentLane in edit-ticket/model/panel.ts); an added text that leaves the store in any way forgets its picked lane."
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, three phone-width faults came from earlier reviews, the redesign's alias block was still there, and the review of 6NACPE found the panel naming agents on rejected tickets and missing them in lanes with no file."
 outcome-resolves: "DoD 1-6, 8, 10-19, 21, 22 met with tests. Round 2 checks on 07276fe7: npm test 405/405, the two touched e2e tests in Chromium (both failed on the old build), go test ./core/web/... ./core/release/... ok, before/after screenshots of every page show no CSS difference. Checked: error paths (refused send then emptied), unusual input (lane with no file, filed, rejected, only-on-ref, Windows path), concurrency (text retyped or emptied while a send is out keeps or drops as before), permissions (nothing new trusted). Open: 7 (no full e2e, Firefox or full go test under the teamlead's load limits), 9 and 20 (person)."
-review-summary: none
+review-summary: |-
+  core/web/ui/src/features/edit-ticket/model/actions.svelte.ts: spent() does a second time what 07276fe7 moved into the store (drafts.drop tells gone, which calls forgetLane). The answer box is readonly and the Give back box disabled while the send is out, so the text that lands is the text that was sent and drop always runs. Delete spent() and its comment, call drafts.submit directly in sendAnswer and giveBack, and make forgetLane private to store.svelte.ts.
+  core/web/ui/src/features/edit-ticket/model/drafts.ts and store.svelte.ts: "is it an added text" is asked twice, in drop and again in the callback. Let gone take (repo, id, name), like failed beside it, and pass forgetLane itself as the callback; update the one test in drafts.test.ts.
 round: 3
 back-from: testing
 back-by: lane
