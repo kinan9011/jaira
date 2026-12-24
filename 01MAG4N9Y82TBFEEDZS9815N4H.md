@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:17:28Z
+updated-at: 2026-12-24T00:17:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -161,3 +161,4 @@ Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not f
 - **2026-12-24 00:17 · Kinan** — bughunt: change: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:252 - class: a cancel button that stays pressable while the write it seems to cancel is already out, also Cancel of adopt-overwrite at line 321. Example: Switch off, confirm, then Keep while the DELETE is on its way: the question closes, the switch stays on, and a second later the lane file is deleted anyway. The page before the ticket did the same, marked change because the ticket rewrote both rows. Edge: needs a slow answer. ran: playwright with the DELETE held for 1 s (Keep enabled; file gone 1.8 s later)
 - **2026-12-24 00:17 · Kinan** — bughunt: change: core/web/ui/src/shared/ui/Choice.svelte:14 - class: the control swaps between dropdown and buttons when the number of options crosses four, and the focused element is destroyed. Example: .jaira/chat-model holds a hand-written model, so Chat model is a dropdown of five; one ArrowUp saves the neighbour value, the hand-written one leaves the list, the dropdown becomes four buttons and the focus falls to the page, so a keyboard user cannot step on and has already saved a value for everybody on the board. Edge. ran: playwright (SELECT -> DIV, activeElement BODY after one ArrowUp)
 - **2026-12-24 00:17 · Kinan** — bughunt: pre-existing: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:113 - class: opening a lane file replaces an open one without asking, also New lane at line 134; typed text is lost. Example: Edit lane A, type, press Edit on lane B: the text of A is gone and nothing says so. blame: 8f934035 (095710, before the ticket), the buttons called it the same way before. ran: playwright (typed text nowhere on the page)
+- **2026-12-24 00:17 · Kinan** — bughunt: pre-existing: core/web/ui/src/features/release-notes/ui/NotesPage.svelte:24 - class: the page takes arrow keys while a modal dialog is open, as it does not use keyTaken from shared/lib/keys. Example: key map open with ?, ArrowLeft scrolls the notes behind it. blame: 7b5b6f5b (JJMYP0), the old pager turned pages the same way. ran: playwright (scroll 0 -> 11957 behind the dialog)
