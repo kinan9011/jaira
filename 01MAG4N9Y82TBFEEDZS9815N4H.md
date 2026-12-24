@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T03:04:48Z
+updated-at: 2026-12-24T03:13:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-2306628
 claimed-at: 2026-12-24T02:38:37Z
@@ -269,3 +269,4 @@ Measured again with the implementer's script, 720 rows per width, Chromium at 32
 Let stand: at 1280px 346 of the 720 test rows take two lines, and sometimes only the remove button stands on the second one; item 19 prefers that over a cut row. min-width: 0 in LaneBadge.svelte stays, see the optimize round 9 note.
 Checked: a fresh UI build equals the committed dist; 8 epic e2e by name pass in Chromium and in Firefox; screenshots at 390 and 1280px light. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
 The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of its own.
+- **2026-12-24 03:13 · Kinan** — optimize round 10: read 68d5ebc2 (delta since 690399dc). The row table passes again after the cleanup, 720 rows at 320, 390, 760, 820, 1024, 1280 and 1440px in Chromium and Firefox: 0 out of frame, 0 ordinary lane names cut, 0 long ids without an ellipsis, 0 needless second lines. The place and size of every element in every row is the same as at 68d5ebc2. For whoever reruns measure.mjs: Firefox at 760px gives a row width of 408 to 427px because the sidebar is still sliding after the jump from 390px; with a pause of 1.5s it is 448px, as in Chromium. Script: /home/rukawa/ai-tmp/claude-1000/s/461741281763/scratchpad/815n4h/opt10/settle.mjs. Checked: npm test 405/405, 18 epics page e2e by name in Chromium and Firefox, go test ./core/web, dist rebuilt. Not run: whole e2e and go test ./... (testing lane).
