@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,9 +24,31 @@ tags:
 blocked-by: []
 related: []
 commits:
+  - e2956c6af9e3dfc51cb9d2d6b15ccabf397fe7dd
+  - ffb4c974cff6c061a2c82b279554b7ac1724c3e2
+  - 2f1107a3ece179827d5b13ac3c8536823cef24ea
+  - 8347cea7726a840445585d88593d3d69a0e9be60
+  - 8df7b870b4890a043a55cb1901f33009b734f883
+  - 3d2b9ef4a47d2335620d57e32265a80130fa2436
+  - b517a90e1de724a613c3d878177c14a3e2f15953
+  - 7a2646559c8226473268976541f719be496940d3
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
+  - adf484e8ed969975f0a4dd1bbc4c04a41826080d
+  - 1f95abf5763d13648a3f3af681abab5f5ad57001
+  - ab268df71a56e66d03096249527bbb2a749bad97
+  - 08a221affced65d4315234a55f38bd7b9f0c40ed
+  - 5f9093eed39f0f0d7d47b58f8e232c03b679c45c
+  - 2928668a7c9e973b2cbe3869511610cccc644b11
+  - 14185b9e5a11a6ac08253bb7fe6568ae98bf23a5
+  - 3f0f71424f794324f2d09c6ccc7cc78956f39324
+  - 2dca48ece7b69c3e1ac0db6d5edb8a192a7066cc
+  - a08988ae331c78b269243afd319a2912a930c31e
+  - 690399dc98b7bb342435ff9181c81b0467e1f713
+  - 68d5ebc281786fecf7ef98bcbc1b103915cf367f
+  - 7eb8a7e127d035c426ea8bfc96bed28e2ea5efaf
+  - 1fbe3855135e86fa7d472e2a196d20936d5411a0
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T04:00:22Z
+updated-at: 2026-12-24T04:00:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
