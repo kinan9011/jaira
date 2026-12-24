@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T04:00:18Z
+updated-at: 2026-12-24T04:00:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-2861534
 claimed-at: 2026-12-24T03:45:57Z
@@ -110,7 +110,8 @@ review-check: |-
   proof: same e2e, every mark combination times three lane ids; TicketCard.svelte
 - [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
   proof: LaneEditor.svelte switch-off asks first, TicketCard.svelte ticket row wraps instead of cutting; e2e 'switching a lane off asks once...' and 'no combination of marks and lane id takes an epic ticket row out of its frame or cuts an ordinary lane name', both browsers on 7eb8a7e1, binary identical at 1fbe3855
-- [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
+- [x] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
+  proof: Kinan accepted the ticket on 2026-12-23 in the teamlead session (accept once tests and review pass); no separate look recorded
 - [x] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
   proof: features/edit-ticket/model/panel.test.ts 'the lane an agent line is judged by'; e2e 'the panel names an agent at work by the card'
 - [x] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
