@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:24Z
+updated-at: 2026-12-24T04:40:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -72,7 +72,7 @@ claimed-at: 2026-12-24T04:01:09Z
 - [x] e2e in core/web/ui/e2e/move.e2e.ts: turn 'a question left on a card neither rings nor asks' into: a question in a work lane says Asks you, has the ring and the wait mark on the flow map, counts beside Board and under h; the same ticket after human and a move on has none of them. Extend 'a question left on a done or blocked ticket' with a question set while parked. Remove the question-stripping route in 'File away stays on the thin last lane', done tickets no longer count
 - [x] Texts: docs/superpowers/specs/2026-12-19-web-board-design.md (the move row, sidebar count, decision box, Answer, badge list, One state, h key); docs/COMMANDS.md move row; core/role/jaira/SKILL.md human lane; jaira-teamlead SKILL.md step 2 of 'Three rounds' (the move out of human empties the field); comment above q0 in jaira-dispatcher/scripts/run-lane.sh, its code stays, since a question from a work lane or an older jaira can still be there. 30-human.md, announce.go and jaira-cockpit say nothing that becomes wrong: no change
 - [x] core/release/notes/VEA1MT.md, one line each: the move out of a question lane empties the question and keeps it as a note; a question in any open lane says Asks you; '- ! ' line: empty an old answered question with jaira set <id> question=. Correct the line in core/release/notes/XE0N4S.md that says such a question shows only under h, it is still unreleased
-- [~] npm test, npm run build, then the binary from this worktree; look at a question in todo, blocked and done, and one moved on from human, in light and dark at 1440 and 390px; full e2e in Chromium and Firefox, gofmt on changed files, go vet, go test -race ./...; commit and push
+- [x] npm test, npm run build, then the binary from this worktree; look at a question in todo, blocked and done, and one moved on from human, in light and dark at 1440 and 390px; full e2e in Chromium and Firefox, gofmt on changed files, go vet, go test -race ./...; commit and push
 
 ## Progress
 - **2026-12-23 15:47 · Kinan** — decision (Kinan 2026-12-23, teamlead chat): start after ZQGNKV and 815N4H are merged, into feat/web-board. After the fix a card may show Asks you for an open question in every lane again, as Kinan first decided for XE0N4S (its definition-of-done item 13).
