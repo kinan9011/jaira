@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:44:57Z
+updated-at: 2026-12-24T01:44:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -38,7 +38,11 @@ round: 7
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Fourth pass (14185b9e, 3f0f7142; the merge 2dca48ec brings no code). Removed: none. The two commits leave one line of App.svelte (settingsRepo) plus test lines; the first commit's arrived guard is fully gone. Left: settingsRepo beside reconcile() in shared/lib/live.ts, which looks a repository up the same way but is private to the store and falls back to the first repository, not to the one shown; the page.reload() in the segmented control test, as the theme is read only when the page loads. Third pass (08a221af, 5f9093ee; the merges bring other tickets' reviewed work and were not judged). Removed: none. Left: the same four-line retry effect in SettingsPage.svelte and LaneEditor.svelte, as each sits on its own load error and a shared helper would be longer than the two; it does not read twice on a repository switch, because shared/lib/shown.ts clears the error before the effect looks; rev is the same prop EpicsPage already takes; NotesPage.svelte's old on-screen check is fully gone, nothing orphaned. Second pass (07276fe7, adf484e8). Removed: discard() in edit-ticket/model/store.svelte.ts, which only forwarded to drafts.discard once the draft store forgets the picked lane itself (Unsaved.svelte calls drafts.discard, as NewText and SavedText do); in app/tokens.test.ts a style:--name pattern and a backslash replacement that changed nothing. Left: agentLane in edit-ticket/model/panel.ts, as nothing else builds the unknown lane on the page (the board gets it from the server); the .muted and .error rules each page has, as everywhere in this UI. First pass (b517a90e). Removed: the page padding and section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter; stranded comments. Left: EpicsPage keeps its own padding, its phone value differs."
+review-gaps: |-
+  note: edge: fix-now: Release notes open in the middle after a scrolled page: all views share the scroller .view (App.svelte), so Settings scrolled to 900px opens the notes at 900px, the newest heading 840px above the window, and marks them read; set the scroller to the top when the page opens, with an e2e
+  note: edge: fix-now: the first click on Notify me does nothing when notifications were on and the browser permission was reset to Ask: toggle() in notify.svelte.ts sees wanted=true, turns it off and asks nothing, while the switch already showed off; turn off only when wanted and permission is granted, and add that case to the Notify me e2e
+  note: edge: fix-now: at 390px an epic ticket row with a very long lane id (51 characters tried) runs 6px out of its frame: .lane in TicketCard.svelte is flex: none and LaneBadge never cuts; let it shrink with an ellipsis
+  note: limit: switching off a lane that has no copy in the catalogue deletes it for good, it does not come back in the Off list; the one question says the file is deleted, as definition-of-done item 19 decides
 hunt-verdict: "pass: bughunt done at 2dca48ec, 0 change, 3 pre-existing (1 note for the person, 2 filed as 16ZN4T and GADJBX)"
 test-verdict: "pass: at 2dca48ec go test -race ./... exit 0, npm test 405/405, e2e Chromium 256/256 and Firefox 255 + 1 skip, build equals dist, no old CSS name; settings exercised on a scratch board (parallel writes both land, refusals exit 4xx/500 with no file written). DoD 9 and 20 left for a person"
 ---
