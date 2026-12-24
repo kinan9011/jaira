@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:07Z
+updated-at: 2026-12-24T04:40:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -38,7 +38,8 @@ claimed-at: 2026-12-24T04:01:09Z
   proof: core/move/question_test.go TestMoveEmptiesTheQuestionOnLeavingAQuestionLane; internal/cli/question_close_test.go TestMoveCommandClosesTheQuestion, TestWebMovesCloseTheQuestion
 - [x] The question text is still readable on the ticket after that move
   proof: core/move/move.go closeQuestion: 'Question was:' line in the move's note; question_test.go checks it per case
-- [ ] A question set in a work lane stays until somebody clears it (Go test)
+- [x] A question set in a work lane stays until somebody clears it (Go test)
+  proof: question_test.go cases 'work to work/parked/done'; TestMoveCommandClosesTheQuestion (question set in a work lane stays over a move)
 - [ ] An open question makes a ticket wait for a person in every lane before the last one again: the card says Asks you, with ring and flow map mark, in a work lane too; once the ticket has left a question lane it no longer does (e2e test; Kinan's decision of 2026-12-23, widens XE0N4S item 13 again)
 - [ ] npm test, e2e in Chromium and Firefox and go test -race ./... pass; core/web/ui/dist is rebuilt; core/release/notes/VEA1MT.md tells the user what changed; the web board spec and every doc, role or lane prompt that says how the question field behaves match the new behaviour
 - [ ] Every way out of a question lane does it, because it happens once in core/move.Move: 'jaira move' with and without --force, the web board (drag, m, Move it, bulk, Answer, Give back, forced), the terminal board (move, forced move, send-back), parking in blocked too (going back into the question lane then asks for a question again). A move from one question lane to another keeps the question. A question that came after the answered one stays: one given with the move itself (--question), or one set by another session after the page or command read the ticket
