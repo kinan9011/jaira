@@ -379,7 +379,8 @@ when empty, and on compact cards (Settings, per browser).
 
 - one badge, the first that applies: `Asks you` (a person's lane or an open
   question), `Sign off`
-  (a person's lane that requires a human exit and no question),
+  instead where the lane requires a human exit and no question and the ticket
+  has no open question,
   `Waiting` (parking lane), `After <handle>` / `After PR #n` / `Blocked` with
   several blockers (`card.blocked`), `Needs spec` (`ready == false`), `Unworked`
   (`card.unworked`). A finished card and one an agent works carry none

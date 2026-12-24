@@ -4937,7 +4937,7 @@ test('an open question asks in a work lane too; once the ticket has left the ask
   await filterBox().blur();
   const asksIn = async (l: string) => {
     await inLane(id, l);
-    await card(id).getByText(l === 'signoff' ? 'Sign off' : 'Asks you', { exact: true }).waitFor();
+    await card(id).getByText('Asks you', { exact: true }).waitFor();
     await card(id).locator('.ring').waitFor();
     await stage(l).locator('.pip.wait').waitFor();
     await until(async () => (await needs()) === before + 1, `Needs me never counted it in ${l}`);
@@ -4949,6 +4949,12 @@ test('an open question asks in a work lane too; once the ticket has left the ask
   await asksIn('todo');
   jaira('move', id, '--to', 'human');
   await asksIn('human');
+  // Signoff asks too while a question is open there.
+  jaira('move', id, '--to', 'signoff', '--what', 'w', '--why', 'y', '--resolves', 'r');
+  jaira('set', id, 'question=and this one?');
+  await asksIn('signoff');
+  // Leaving a question lane answers it, so go back through one.
+  jaira('move', id, '--to', 'human');
   jaira('move', id, '--to', 'todo');
   await inLane(id, 'todo');
   await until(async () => (await needs()) === before, 'Needs me still counts the answered question');
