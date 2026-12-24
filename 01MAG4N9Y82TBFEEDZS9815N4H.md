@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:01:42Z
+updated-at: 2026-12-24T02:01:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -100,7 +100,7 @@ review-check: |-
 - [x] switching a lane off asks once before its file is deleted from the board, switching on is one click; a refusal (tickets in it, also when another session just moved one in) leaves the switch on and is shown at that row; e2e
   proof: e2e 'switching a lane off asks once, switching on is one click, and a lane with tickets stays on...'
 - [x] the Notify me switch is the header's bell: blocked or unsupported it is off, disabled and says why, and a dismissed browser question leaves it off; e2e
-  proof: e2e 'the Notify me switch is the header's bell...'; notify.svelte.ts notifyState
+  proof: e2e 'the Notify me switch is the bell: every state, clicked at either of them'; notify.svelte.ts toggle, notifyState
 - [x] the release notes keep the important mark, code in backticks, the loading, empty and error texts, and the arrow keys (left goes to the older version, right to the newer); e2e
   proof: e2e 'the release notes arrow keys go on from the release being read, also inside one taller than the window' and 'the release notes are all on one page...' (Chromium, Firefox); 'the release notes say loading, a failed load and no notes'; NotesPage.svelte onkey
 - [x] at 390px no combination of marks on an epic's ticket row (via, unfinished, rejected, only on ref, file behind ref, take-out button) leaves its frame; e2e over the combinations
