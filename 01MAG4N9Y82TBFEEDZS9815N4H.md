@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:34:21Z
+updated-at: 2026-12-24T00:35:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-569710
 claimed-at: 2026-12-24T00:34:14Z
@@ -38,7 +38,7 @@ round: 5
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Second pass (07276fe7, adf484e8). Removed: discard() in edit-ticket/model/store.svelte.ts, which only forwarded to drafts.discard once the draft store forgets the picked lane itself (Unsaved.svelte calls drafts.discard, as NewText and SavedText do); in app/tokens.test.ts a style:--name pattern and a backslash replacement that changed nothing. Left: agentLane in edit-ticket/model/panel.ts, as nothing else builds the unknown lane on the page (the board gets it from the server); the .muted and .error rules each page has, as everywhere in this UI. First pass (b517a90e). Removed: the page padding and section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter; stranded comments. Left: EpicsPage keeps its own padding, its phone value differs."
+review-gaps: "Third pass (08a221af, 5f9093ee; the merges bring other tickets' reviewed work and were not judged). Removed: none. Left: the same four-line retry effect in SettingsPage.svelte and LaneEditor.svelte, as each sits on its own load error and a shared helper would be longer than the two; it does not read twice on a repository switch, because shared/lib/shown.ts clears the error before the effect looks; rev is the same prop EpicsPage already takes; NotesPage.svelte's old on-screen check is fully gone, nothing orphaned. Second pass (07276fe7, adf484e8). Removed: discard() in edit-ticket/model/store.svelte.ts, which only forwarded to drafts.discard once the draft store forgets the picked lane itself (Unsaved.svelte calls drafts.discard, as NewText and SavedText do); in app/tokens.test.ts a style:--name pattern and a backslash replacement that changed nothing. Left: agentLane in edit-ticket/model/panel.ts, as nothing else builds the unknown lane on the page (the board gets it from the server); the .muted and .error rules each page has, as everywhere in this UI. First pass (b517a90e). Removed: the page padding and section layout that Settings, Release notes and Logbook each repeated (now once in app/styles.css); a condition in notifyState that could never matter; stranded comments. Left: EpicsPage keeps its own padding, its phone value differs."
 hunt-verdict: "fail: release-notes arrow keys jump to a wrong (newer) version when no heading is on screen, NotesPage.svelte:34 (bughunt done at ab268df7: 3 change, 1 blocker; 4 pre-existing left as notes)"
 ---
 
