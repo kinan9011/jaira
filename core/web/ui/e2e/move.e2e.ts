@@ -5119,6 +5119,45 @@ test('the release notes are all on one page, unread ones marked, and the arrow k
   await top('0.8.0');
 });
 
+test('the release notes arrow keys go on from the release being read, also inside one taller than the window', async (t) => {
+  const changes = (v: string, length: number) => Array.from({ length }, (_, i) => ({ text: `${v} change ${i}`, important: false }));
+  const tall = ['Unreleased', '0.9.0', '0.8.0'];
+  const notes = ['Unreleased', '0.9.0', '0.8.0', '0.7.0', '0.6.0'].map((v) => ({ version: v, changes: changes(v, tall.includes(v) ? 40 : 1) }));
+  await notesAnswer({ json: { current: '0.9.0', since: '0.9.0', unread: 0, notes } }, t);
+  const heading = (name: string) => page.getByRole('heading', { name, exact: true });
+  await heading('0.6.0').waitFor();
+  // How far below the top of the scroller, under the header, a heading stands.
+  const below = (name: string) => heading(name).evaluate((h) => h.getBoundingClientRect().top - h.closest('.view')!.getBoundingClientRect().top);
+  const atTop = (name: string) => until(async () => Math.abs((await below(name)) - 6) <= 4, `${name} never reached the top`);
+  // Puts the reader this many pixels past a heading, by hand.
+  const read = (name: string, past: number) =>
+    heading(name).evaluate((h, past) => {
+      h.scrollIntoView({ block: 'start' });
+      h.closest('.view')!.scrollTop += past;
+    }, past);
+  for (const [from, past, key, want] of [
+    ['0.8.0', 600, 'ArrowLeft', '0.7.0'],
+    ['0.8.0', 600, 'ArrowRight', '0.9.0'],
+    ['0.9.0', 600, 'ArrowLeft', '0.8.0'],
+    ['0.9.0', 600, 'ArrowRight', 'Next release'],
+    ['Next release', 600, 'ArrowLeft', '0.9.0'],
+    ['Next release', 600, 'ArrowRight', 'Next release'],
+    // The heading just left, behind the header: still the release being read.
+    ['0.9.0', 40, 'ArrowLeft', '0.8.0'],
+    ['0.9.0', 40, 'ArrowRight', 'Next release'],
+  ] as const) {
+    await read(from, past);
+    await page.keyboard.press(key);
+    // The last releases are too short to reach the top: there, being on screen is it.
+    if (want === '0.7.0') await until(async () => (await below(want)) >= 0 && (await below(want)) < 440, `${want} never came into view`);
+    else await atTop(want);
+  }
+  // At the end of the page the scroll stands still, the keys still count on.
+  await read('0.8.0', 0);
+  for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) await page.keyboard.press(key);
+  await atTop('0.8.0');
+});
+
 test('the release notes say loading, a failed load and no notes', async (t) => {
   for (const [answer, text] of [
     ['never', 'Loading…'],

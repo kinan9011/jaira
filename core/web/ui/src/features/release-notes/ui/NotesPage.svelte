@@ -6,8 +6,9 @@
   // The newest is first; the first release.unread of them are new.
   const info = $derived(release.info);
   let root: HTMLElement;
-  // The version the arrows are on.
+  // The version the arrows are on, and where its jump left the scroller.
   let at = 0;
+  let left = -1;
 
   // Opening the view is reading it: the same record the terminal board writes.
   // An effect, not onMount: on a reload the page mounts before the fetch answers.
@@ -25,15 +26,17 @@
     if ((e.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]')) return;
     const step = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
     const heads = [...root.querySelectorAll('h2')];
-    if (!step || !heads.length) return;
-    const seen = (h: Element) => {
-      const { top, bottom } = h.getBoundingClientRect();
-      return top >= 0 && bottom <= innerHeight;
-    };
-    // Scrolled away by hand: go on from the first heading on screen.
-    if (!heads[at] || !seen(heads[at])) at = Math.max(heads.findIndex(seen), 0);
+    const view = root.closest('.view');
+    if (!step || !heads.length || !view) return;
+    // Scrolled by hand: the release being read is the last one whose heading has
+    // reached the top. After a jump the count holds: a short last one never gets there.
+    if (view.scrollTop !== left) {
+      const line = view.getBoundingClientRect().top + 16;
+      at = Math.max(heads.findLastIndex((h) => h.getBoundingClientRect().top <= line), 0);
+    }
     at = Math.min(Math.max(at + step, 0), heads.length - 1);
     heads[at].scrollIntoView({ block: 'start' });
+    left = view.scrollTop;
   }
 
   // Backticks mark code, as the notes are written; nothing else is markup.

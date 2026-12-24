@@ -349,8 +349,9 @@ what was read).
 - **Release notes**: every version on one page, newest first, the unread ones
   marked New; what is not released yet reads "Next release, On this branch".
   A line to act on is marked, backticks are code. The left arrow key brings the
-  older version's heading to the top, the right arrow the newer. Opening the
-  page marks the notes as read.
+  older version's heading to the top, the right arrow the newer, counted from
+  the version being read: the last one whose heading has reached the top.
+  Opening the page marks the notes as read.
 - Dark and light follow `prefers-color-scheme`; settings override (D3).
 
 ## Card spec
