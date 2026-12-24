@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:15Z
+updated-at: 2026-12-24T04:40:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -46,7 +46,8 @@ claimed-at: 2026-12-24T04:01:09Z
   proof: npm test 406/406; e2e chromium 257/257, firefox 256 pass 1 skipped 0 fail; go vet + go test -race ./... exit 0; dist rebuilt; core/release/notes/VEA1MT.md; spec, docs/COMMANDS.md, jaira and teamlead skills, run-lane.sh comment updated
 - [x] Every way out of a question lane does it, because it happens once in core/move.Move: 'jaira move' with and without --force, the web board (drag, m, Move it, bulk, Answer, Give back, forced), the terminal board (move, forced move, send-back), parking in blocked too (going back into the question lane then asks for a question again). A move from one question lane to another keeps the question. A question that came after the answered one stays: one given with the move itself (--question), or one set by another session after the page or command read the ticket
   proof: core/move/move.go closeQuestion runs inside Move for every caller; internal/tui/sendback_test.go TestSendBackOutOfHumanClosesTheQuestion; question_close_test.go (move, web move, bulk, answer, give back); question_test.go (forced, parked, question lane to question lane, --question, newer question)
-- [ ] The text is kept in one note, 'Question was: <question on one line>', at the end of the move's own note when it has one; not written a second time when the note already holds it (the web answer). Tested with: no question, a blank one, several lines, a line that reads like a heading or a checklist item, two processes moving the same ticket at once (one note)
+- [x] The text is kept in one note, 'Question was: <question on one line>', at the end of the move's own note when it has one; not written a second time when the note already holds it (the web answer). Tested with: no question, a blank one, several lines, a line that reads like a heading or a checklist item, two processes moving the same ticket at once (one note)
+  proof: question_test.go cases none/blank/several lines/structure/note holds it, TestMoveKeepsOneNoteForTwoAtOnce
 - [ ] acceptance rule: losing the text of a question, or emptying one nobody has read, is worse than showing an answered one once too often
 - [ ] Tickets that already carry an old answered question: nothing rewrites them. In done and in the logbook they no longer count anywhere (count beside Board, h, card, flow map); in an open lane they say Asks you until answered or emptied, and the release note names the command, jaira set <id> question=
 - [ ] An open question on a parked ticket says Asks you too, and the panel then offers the answer box, with the parked lane preselected so that answering alone does not unpark it (unit tests)
