@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:01:13Z
+updated-at: 2026-12-24T04:01:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -51,3 +51,4 @@ claimed-at: 2026-12-24T04:01:09Z
 
 ## Progress
 - **2026-12-23 15:47 · Kinan** — decision (Kinan 2026-12-23, teamlead chat): start after ZQGNKV and 815N4H are merged, into feat/web-board. After the fix a card may show Asks you for an open question in every lane again, as Kinan first decided for XE0N4S (its definition-of-done item 13).
+- **2026-12-24 04:01 · Kinan** — brief (dispatcher 2026-12-24), for pre-process. Settle these in the plan: (1) every way a ticket leaves a question lane: jaira move, web board (drag, m, Move it, Answer, Give back, forced move), terminal board, parking in blocked and back, a send-back; find all callers, fix once in the shared code. (2) A question a worker sets in a work lane and stops with stays until somebody clears it. (3) The text stays readable as a note, written once, also with two writers at the same time. (4) Tickets that already carry an old answered question: do they still count? Say what happens to them; the smallest honest answer is enough. (5) jaira-cockpit, roles, lane prompts and docs that read the question field. History: XE0N4S item 13, its notes of 2026-12-23 09:28 and 11:18, and columns.ts ticketState / waitsForPerson.
