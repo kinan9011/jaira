@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:06:17Z
+updated-at: 2026-12-24T04:09:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -56,7 +56,7 @@ claimed-at: 2026-12-24T04:01:09Z
 
 - [x] Go tests first, red, in core/move/question_test.go (reuse fixture, fullBoard, mk from move_test.go): table over from human to in-progress, signoff, blocked, done, back to todo, each plain and forced: field empty, exactly one 'Question was:' note; work lane to work lane, to blocked and to done keeps the question and writes no note; --question given with the move stays and the old text is noted; question lane to question lane keeps it; Answers older than the field keeps the newer one; note that already holds the text gets no second; multi-line and '## Definition of Done' text stays on one line and adds no checklist item; blank question; refused move changes nothing; two stores at once as in TestMoveCountsOneReturnForTwoAtOnce
 - [x] core/move/move.go: remember the question before staging (req.Answers, else the loaded t.Question). Inside the final Mutate, before the status is written, when t.Status is a lane with RequiresQuestion: empty the field through Answered() unless req.Question is set or the target requires a question too; add 'Question was: ...' (strings.Fields joined by a space) to the move's note unless the field still reads as that question, was already empty, or the note holds the text. Any other lane: Answered(t, req.Answers) as today. No change in the callers. Update the comments on Request.Question, Answers and Note
-- [~] Tests at the callers: internal/cli (jaira move out of human, then jaira show --json: question empty, text in a note; jaira set question= in in-progress stays over a move), web_from_test.go or web_move_test.go (move, bulk move, answer with one note only, give back), internal/tui (a send-back out of human)
+- [x] Tests at the callers: internal/cli (jaira move out of human, then jaira show --json: question empty, text in a note; jaira set question= in in-progress stays over a move), web_from_test.go or web_move_test.go (move, bulk move, answer with one note only, give back), internal/tui (a send-back out of human)
 - [ ] core/web/ui/src/entities/board/model/columns.ts, columns.test.ts first: ticketState says done for a filed ticket or the terminal lane, then wait for a person's lane or a non-blank question, then work, then stop. waitsForPerson becomes ticketState(t, lane, false) === 'wait', so count, h, badge, ring and flow map share one rule. Rewrite the comments and test rows that say no move clears the field; correct the comment in card.test.ts
 - [ ] Panel: places.ts asks() drops only the terminal lane, places.test.ts with it; answerLanes in panel.ts also offers the parking lane the ticket is in, and Decide.svelte preselects it there; panel.test.ts
 - [ ] e2e in core/web/ui/e2e/move.e2e.ts: turn 'a question left on a card neither rings nor asks' into: a question in a work lane says Asks you, has the ring and the wait mark on the flow map, counts beside Board and under h; the same ticket after human and a move on has none of them. Extend 'a question left on a done or blocked ticket' with a question set while parked. Remove the question-stripping route in 'File away stays on the thin last lane', done tickets no longer count
