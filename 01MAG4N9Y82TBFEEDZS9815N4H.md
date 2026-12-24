@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:17:35Z
+updated-at: 2026-12-24T00:17:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -164,3 +164,4 @@ Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not f
 - **2026-12-24 00:17 · Kinan** — bughunt: pre-existing: core/web/ui/src/features/release-notes/ui/NotesPage.svelte:24 - class: the page takes arrow keys while a modal dialog is open, as it does not use keyTaken from shared/lib/keys. Example: key map open with ?, ArrowLeft scrolls the notes behind it. blame: 7b5b6f5b (JJMYP0), the old pager turned pages the same way. ran: playwright (scroll 0 -> 11957 behind the dialog)
 - **2026-12-24 00:17 · Kinan** — bughunt: pre-existing: core/web/ui/src/features/notify/model/notify.svelte.ts:32 - class: toggle() goes by wanted, the control shows wanted and granted together. Example: notifications were on, the browser permission was reset to ask: the bell and the Settings switch show off, the first click only clears wanted and changes nothing visible, the second asks. blame: 7b5b6f5b (JJMYP0). ran: playwright with a fake Notification (false, false, true)
 - **2026-12-24 00:17 · Kinan** — bughunt: pre-existing: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte:157 - class: after a save the open form keeps the old builtin and path. Example: edit a built-in lane and save: the catalogue copy exists, the form still says "This lane lives inside the binary". blame: a63e2d27 and 8f934035 (before the ticket). ran: playwright (note still shown after the save)
+- **2026-12-24 00:17 · Kinan** — hunt report: 7 findings, 3 of them change (1 blocker), all as notes on 815N4H | read whole: internal/cli/web_config.go, core/web/config.go and every existing .svelte, .ts and .css source of the file list; the tests, e2e/move.e2e.ts and docs/superpowers/specs only searched or read in part, EditEpicForm nearly whole | not checked: Go tests, npm test and the e2e suite (another agent runs them); the committed dist was run, not compared with a fresh build; Chromium only, no Firefox; the hunter saw the top of the ticket (goal, context) by a jaira show before reading the skill, so its eyes were not fully fresh
