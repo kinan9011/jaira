@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,9 +22,16 @@ blocked-by: []
 related:
   - 01M263PXWYJ9F6TG6EQSZWK0PF
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
-commits: []
+commits:
+  - af12e723baca9d8934dd674d6224d429cbde12a4
+  - fedcec70d8a0a7f1f2f8cc1702b51a401f94e546
+  - a0632e5f3c879510693d539c7f16df67627e19e0
+  - d07d7906b79db50c29a87e5501d800ed2ad7203b
+  - 00dba67b4667336b4813846540b76072d0f6e740
+  - dae06f86ecbcf76d4157edbdddb1912c062998e5
+  - 2254db47d14fac307d0aad18358717ec9b305392
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:58:46Z
+updated-at: 2026-12-24T06:58:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
