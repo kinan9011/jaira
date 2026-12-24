@@ -19,14 +19,14 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-24T00:19:51Z
+updated-at: 2026-12-24T00:22:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
 outcome-what: "LoggedSince (core/ticket/store.go) returns one entry per ticket id: the later file wins, except that a file named otherwise never replaces one named for the id. Table test in core/ticket/logbook_test.go, one e2e test, release note."
 outcome-why: "A ticket in two logbook folders, or with a hand copy, gave the web board two cards with the same key and the Board page stayed on Loading; after the first fix, two copies not named for the id still showed the older one."
 outcome-resolves: "One card per ticket, the file the panel and Logbook page read, also when no copy is named for the id; a copy inside the window is shown when that one is too old, undated or broken. Checked: concurrency (read only), error paths (broken file skipped, earlier copy stays), unusual input (only hand copies, hand-named, both orders), permissions (nothing new trusted). Round 2: go vet and tests of core/ticket, internal/cli, internal/tui pass; no e2e run."
-review-summary: none
+review-summary: "A ticket whose file lies in the logbook more than once is now read as one entry. Before, LoggedSince (core/ticket/store.go) gave the board one entry per file; the web board keys its cards by ticket id, met the same key twice and drew nothing. Now the function remembers the ids it has seen: a later file replaces the earlier one, except that a file not named for the id never replaces one that is. That is the file the ticket panel opens. A copy that is too old, in a folder without a date or not readable is passed over before that choice, so it never hides a good one. Web board and terminal board both read through this function, so both show one card. With it come a table test of 11 layouts, one browser test and a release note. Scope of this review: git diff 812bc071 2a36ac43 outside .jaira, 111 lines added and 2 removed; the merged ZQGNKV work has its own review."
 review-gaps: "Round 3 (a7ca3637 only, teamlead's scope): nothing removed, no code changed, the text stays equal to 18e3dccd and 8cb1de04. No duplicate: look() is now the one place that scans, for rescan, watcher and list. No dead code: every result of look() is read by a caller. The new e2e waits are for the other card; openPanel waits only for its own. Left for ZQGNKV as a note: lookAgain can publish once after its loop, and a hanging scan of a broken repository holds up GET /api/repos. Round 2 (bdd7fa9c): nothing to remove. The one changed condition in LoggedSince (core/ticket/store.go) has no dead branch and reads no extra file; the two new table cases each cover a different layout, and the index 'want' is needed again because the hand-named case expects the second copy. Round 1, still valid: LoggedSince became one if/else, the e2e test takes the filed path from 'jaira show'. Left: Filed in internal/cli/web_logbook.go also drops repeats, but over the whole history plus rejected tickets and without a window, so the two do not share code; FiledAwayIDs is not called from LoggedSince because it reads every folder of the history."
 round: 4
 back-from: testing
