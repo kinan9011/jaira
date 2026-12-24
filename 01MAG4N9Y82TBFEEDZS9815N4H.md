@@ -1,7 +1,7 @@
 ---
 id: 01MAG4N9Y82TBFEEDZS9815N4H
 title: "Web board redesign: settings and release notes in the new look"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:45:08Z
+updated-at: 2026-12-24T01:45:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -34,8 +34,8 @@ outcome-what: "Settings has segmented controls and switches, compact cards and l
 outcome-why: "Settings were dropdowns, ring and empty-lane width existed only as keys, release notes showed one version at a time, three phone-width faults came from earlier reviews, the redesign's alias block was still there, and the review of 6NACPE found the panel naming agents on rejected tickets and missing them in lanes with no file. Round 4: the bug hunt found the arrows losing their place inside a release taller than the window, and a network change left 'Failed to fetch' on Settings for good."
 outcome-resolves: "DoD 1-6, 8, 10-19, 21, 22 met with tests. Round 2 checks on 07276fe7: npm test 405/405, the two touched e2e tests in Chromium (both failed on the old build), go test ./core/web/... ./core/release/... ok, before/after screenshots of every page show no CSS difference. Checked: error paths (refused send then emptied), unusual input (lane with no file, filed, rejected, only-on-ref, Windows path), concurrency (text retyped or emptied while a send is out keeps or drops as before), permissions (nothing new trusted). Open: 7 (no full e2e, Firefox or full go test under the teamlead's load limits), 9 and 20 (person). Round 3: both critique findings done; npm test 405/405, seven answer, Give back and toast e2e tests in Chromium ok; no Go code touched, no release note as nothing visible changes. Checked concurrency (answer box readonly and Give back box disabled while a send is out), error paths (a refused send keeps text and lane), unusual input (emptied text); permissions not touched. Round 4: DoD 17 and 23 met with e2e tests seen failing first; 405/405 npm test, 28 e2e by name in Chromium and Firefox; no Go code touched; DoD 7 still open. Checked: concurrency (retry goes through createShown, late answers and writes keep their order), error paths (read failing again, later re-read failing), unusual input (release taller than the window, short last releases, first heading), permissions not touched. Round 5: the round 4 blocker is fixed with an e2e test seen failing first; 405/405 npm test, 15 e2e by name in Chromium, in Firefox 14 and the new one skipped (no blur on a removed box, also so at ab268df7). Round 7: critique round 6 blocker fixed; npm test 405/405; 106 e2e by name in Chromium, 105 and 1 known skip in Firefox. Checked: concurrency (late answers and writes of a left repo, existing e2e), error paths (refusal after switching away and back), unusual input (address with no or unknown repository), permissions not touched."
 review-summary: "Full review at 2dca48ec. Settings is now sheets of rows: up to four values are segmented controls, longer lists stay dropdowns, and ring, wide empty lanes and Notify me are switches that share their state with the keys c and z and the header's bell. Compact cards drop the goal line and the browser remembers it. The lane editor shows each lane with up, down and an on/off switch; switching off asks once, a refusal is shown at that row and leaves the switch on, and the server now sends each lane's kind and agentic so the rows have the board's icon and colour. Release notes show every version on one page with unread ones marked New, and the arrow keys step from version to version. Settings and the lane editor read only the repository in the address and read a failed read again on the next board change. The old CSS names are gone, with a test that every used name is defined. Smaller fixes: the roadmap scrolls the selected box into view, long epic short names wrap, epic ticket rows wrap on a phone, the panel's agent line follows the card's rule, and a text emptied by hand forgets its picked lane. Checked here: go test ./... passes, 405 unit tests and 256 Chromium e2e tests pass, dist equals a fresh build, screenshots at 1440 and 390px in light and dark."
-round: 7
-back-from: critique
+round: 8
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
