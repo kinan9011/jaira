@@ -2316,6 +2316,20 @@ test('the settings of another repo opened from a board read nothing of the repo 
   assert.deepEqual(asked.filter((p) => /\/(settings|lane-editor)$/.test(p)).sort(), [`/api/repos/${one}/lane-editor`, `/api/repos/${one}/settings`]);
 });
 
+// The save is the box's blur, and Firefox fires none when a focused box is removed.
+test('text in a focused ticket box is saved to its own repo when the address moves to another', { skip: process.env.JAIRA_E2E_BROWSER === 'firefox' }, async () => {
+  const { one, two } = await repoTwo();
+  const id = ticket('typed then left');
+  for (const view of ['board', 'settings']) {
+    await page.evaluate((k) => (location.hash = `#/${k}/board`), one);
+    await inLane(id, 'todo');
+    await card(id).locator('.handle').click();
+    await panel().getByLabel('Goal', { exact: true }).fill(`typed before ${view}`);
+    await page.evaluate(([k, v]) => (location.hash = `#/${k}/${v}`), [two, view]);
+    await until(() => show(id).goal === `typed before ${view}`, `the goal typed before ${view} of repo two was not written`);
+  }
+});
+
 test('a failed read of the settings page or the lane editor is read again on the next board change', async (t) => {
   let down = true;
   await page.route(/\/(settings|lane-editor)$/, (r) => (down && r.request().method() === 'GET' ? r.fulfill({ status: 500, json: { error: 'net gone' } }) : r.continue()));

@@ -38,8 +38,7 @@
 
   // The address is the source of truth: whatever it says is what the store is
   // asked for. The store answers with what actually exists...
-  // Before the page is drawn: drawn first, a new view would read the repo just left.
-  $effect.pre(() => {
+  $effect(() => {
     select(route.repo, route.board, route.q);
   });
   // ...and when that differs (repo removed, board unknown) the address is
@@ -74,6 +73,9 @@
 
   const repoInfo = $derived(live.repos.find((r) => r.key === live.repo));
   const listState = $derived(repoListState(live));
+  // The store follows the address only after the page is drawn, so for that one
+  // draw it still holds the repo just left. No repo or an unknown one is not waited for.
+  const arrived = $derived(live.repo === route.repo || !live.repos.some((r) => r.key === route.repo));
   const needs = $derived(needsMe(repoInfo?.error ? null : live.data));
   const lanes = $derived(live.data?.lanes ?? []);
   const same = (x: { id: string; handle: string }) => isOpen(x, route.ticket, panel);
@@ -379,7 +381,7 @@
       {:else if route.view === 'notes'}
         <NotesPage repo={live.repo} />
       {:else if route.view === 'settings'}
-        {#if live.repo}
+        {#if live.repo && arrived}
           <SettingsPage repo={live.repo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} rev={live.data} />
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
