@@ -24,8 +24,10 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:00:39Z
+updated-at: 2026-12-24T04:01:09Z
 updated-by: Kinan
+claimed-by: DZQ75T-3162272
+claimed-at: 2026-12-24T04:01:09Z
 ---
 
 # An answered question no longer counts as open once the ticket moves on
