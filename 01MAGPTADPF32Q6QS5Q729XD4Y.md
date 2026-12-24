@@ -19,7 +19,7 @@ related: []
 follows: 01MAG4N7SSGPXX973DVXJSB4P0
 commits: []
 created-at: 2026-12-23T05:43:35Z
-updated-at: 2026-12-23T23:30:23Z
+updated-at: 2026-12-24T00:19:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-2765379
 claimed-at: 2026-12-23T23:22:39Z
@@ -33,6 +33,7 @@ back-from: testing
 back-by: lane
 back-count: 3
 question: ""
+test-verdict: "pass: at 2a36ac43 go test -race ./... rc=0, npm test 401/401, npm run build leaves dist unchanged, Firefox e2e 241/241; Chromium e2e run 1 rc=1 240/241 (red: 'a refusal on the page outlives another write and goes when the change is sent again', load 13.44 to 13.45), whole repeat rc=0 241/241 (load 13.34 to 12.12); DoD 1-4 verified; browser probe: two folders, hand copy, broken and unreadable second copy each load with one card and no page error; the change writes nothing, so no two-writer case"
 ---
 
 # Web board stays on Loading when one ticket lies in two logbook folders
