@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:21Z
+updated-at: 2026-12-24T04:40:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -52,7 +52,8 @@ claimed-at: 2026-12-24T04:01:09Z
   proof: question_test.go 'a newer question than the one answered', TestMoveKeepsAQuestionSetMeanwhile, TestRefusedMoveKeepsTheQuestion
 - [x] Tickets that already carry an old answered question: nothing rewrites them. In done and in the logbook they no longer count anywhere (count beside Board, h, card, flow map); in an open lane they say Asks you until answered or emptied, and the release note names the command, jaira set <id> question=
   proof: columns.test.ts 'a question left in the terminal lane' and 'filed tickets are history'; count.test.ts; core/release/notes/VEA1MT.md '- ! ' line names jaira set <id> question=
-- [ ] An open question on a parked ticket says Asks you too, and the panel then offers the answer box, with the parked lane preselected so that answering alone does not unpark it (unit tests)
+- [x] An open question on a parked ticket says Asks you too, and the panel then offers the answer box, with the parked lane preselected so that answering alone does not unpark it (unit tests)
+  proof: places.test.ts 'a question left on a finished ticket is not open, on a parked one it is'; panel.test.ts 'a parked ticket offers its parking lane'; e2e 'a question left on a finished ticket is not asked; one on a parked ticket is'
 
 ## Options
 
