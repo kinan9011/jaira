@@ -197,14 +197,57 @@ func (y *Syncer) Record(id string, content []byte) error {
 	}
 	// The states this write moves on from, before they are superseded.
 	old, _ := y.Box.Pending(id)
-	if err := y.Box.Remember(id, content, base, []byte(old.Content)); err != nil {
+	err = y.Box.Remember(id, content, base, []byte(old.Content))
+	if err == nil {
+		err = y.Box.QueueBased(id, content, base, lease, y.Actor)
+	}
+	if err != nil {
+		y.keepUnqueued(old, content)
 		return err
 	}
-	if err := y.Box.QueueBased(id, content, base, lease, y.Actor); err != nil {
-		return err
+	if y.Store != nil {
+		_ = os.Remove(y.unqueuedPath(id)) // left over, it matches no entry
 	}
 	y.dirty = true
 	return nil
+}
+
+// unqueued is a write of ours that is in the ticket file and could not be
+// queued: content is what was written, over the content of the entry that
+// waited then.
+type unqueued struct{ Over, Content string }
+
+func (y *Syncer) unqueuedPath(id string) string {
+	return filepath.Join(y.Store.StateDir(), "unqueued", id+".json")
+}
+
+// keepUnqueued records such a write outside the outbox, which may be what
+// could not be written. Best effort: without the record the next write is
+// refused as before, and nothing is lost.
+func (y *Syncer) keepUnqueued(over outbox.Entry, content []byte) {
+	if y.Store == nil || over.Op != outbox.OpWrite {
+		return
+	}
+	data, err := json.Marshal(unqueued{over.Content, string(content)})
+	path := y.unqueuedPath(over.ID)
+	if err == nil && os.MkdirAll(filepath.Dir(path), 0o755) == nil {
+		_ = ticket.WriteAtomic(path, data)
+	}
+}
+
+// wroteUnqueued reports whether the file carries the stamp and author of an
+// unqueued write of ours made over e as it still waits.
+func (y *Syncer) wroteUnqueued(file *ticket.Ticket, e outbox.Entry) bool {
+	if y.Store == nil {
+		return false
+	}
+	data, err := os.ReadFile(y.unqueuedPath(e.ID))
+	var u unqueued
+	if err != nil || json.Unmarshal(data, &u) != nil || u.Over != e.Content {
+		return false
+	}
+	w, err := parseTicket([]byte(u.Content))
+	return err == nil && file.UpdatedAt.Equal(w.UpdatedAt) && file.UpdatedBy == w.UpdatedBy
 }
 
 func toLF(b []byte) []byte { return bytes.ReplaceAll(b, []byte("\r\n"), []byte("\n")) }
@@ -1515,7 +1558,9 @@ func (y *Syncer) isStale(file, ref *ticket.Ticket, refContent []byte, sha string
 // never held a teammate's text over it. The queued bytes themselves are the
 // sure case. Anything else passes only as a hand edit on top of them: not a
 // state jaira moved on from, not older, and, where the write carries a
-// teammate's text or is held, stamped exactly as it is.
+// teammate's text or is held, stamped exactly as it is. A write of ours that
+// could not be queued moved the stamp on too; it is no foreign write, and is
+// told apart by the record Record kept of it over this very entry.
 func (y *Syncer) detached(file *ticket.Ticket, e outbox.Entry) (bool, *ticket.Ticket) {
 	q, err := parseTicket([]byte(e.Content))
 	if err != nil {
@@ -1538,7 +1583,7 @@ func (y *Syncer) detached(file *ticket.Ticket, e outbox.Entry) (bool, *ticket.Ti
 	if file.UpdatedAt.Before(q.UpdatedAt) {
 		return true, q
 	}
-	return (e.Merged || len(e.Held()) > 0) && !file.UpdatedAt.Equal(q.UpdatedAt), q
+	return (e.Merged || len(e.Held()) > 0) && !file.UpdatedAt.Equal(q.UpdatedAt) && !y.wroteUnqueued(file, e), q
 }
 
 // hadBefore reports whether file is a state the ref carried before it came to

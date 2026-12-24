@@ -1,12 +1,17 @@
 package refsync_test
 
 import (
+	"errors"
+	"fmt"
 	"os"
 	"path/filepath"
+	"reflect"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/BeMuCa/jaira/core/outbox"
 	"github.com/BeMuCa/jaira/core/refsync"
@@ -498,4 +503,398 @@ func TestPullAndReleaseLeaveAQueuedWriteAlone(t *testing.T) {
 		t.Fatalf("pull: %+v %v", got, err)
 	}
 	has(t, "ada's file", fileOf(t, ada, id), "goal: X")
+}
+
+// unwritableOutbox makes the outbox folder sub of s unwritable until the
+// returned repair runs; what waits there stays readable.
+func unwritableOutbox(t *testing.T, s side, sub string) (repair func()) {
+	t.Helper()
+	return unwritable(t, filepath.Join(s.syncer.Box.Dir, sub))
+}
+
+// unwritable makes the folder q unwritable until the returned repair runs.
+func unwritable(t *testing.T, q string) (repair func()) {
+	t.Helper()
+	if runtime.GOOS == "windows" || os.Getuid() == 0 {
+		t.Skip("chmod does not make a folder unwritable here")
+	}
+	chmod := func(mode os.FileMode) {
+		if err := os.Chmod(q, mode); err != nil {
+			t.Fatal(err)
+		}
+	}
+	chmod(0o555)
+	t.Cleanup(func() { _ = os.Chmod(q, 0o755) })
+	return func() { chmod(0o755) }
+}
+
+// entryIn is bothHold with ada's waiting write merged into grace's or held
+// against it.
+func entryIn(t *testing.T, state string) (ada, grace side, id string) {
+	t.Helper()
+	ada, grace, id, _ = bothHold(t)
+	setField(t, grace, id, map[string]string{"merged": "context", "held": "goal"}[state], "TEAM")
+	sent(t, grace)
+	setField(t, ada, id, "goal", "MINE")
+	if r := one(t, ada); state == "merged" && (!r.Merged || r.Outcome == outbox.Held) || state == "held" && r.Outcome != outbox.Held {
+		t.Fatalf("%s: got %+v", state, r)
+	}
+	return ada, grace, id
+}
+
+// unqueued writes and wants the write saved but not queued: the queue's error,
+// not a refusal.
+func unqueued(t *testing.T, s side, id, val string) {
+	t.Helper()
+	_, err := s.store.Mutate(id, func(tk *ticket.Ticket) error { return tk.Doc().SetScalar("question", val) })
+	var stale *refsync.StaleError
+	if err == nil || errors.As(err, &stale) {
+		t.Fatalf("write %q = %v; want the queue's error", val, err)
+	}
+	has(t, "the file", fileOf(t, s, id), "question: "+val)
+}
+
+// Our own unqueued write moves the file's stamp past a merged or held entry.
+// That is no stranger's file: not to the next write, not to a new process and
+// not to 'jaira pull'.
+func TestAnUnqueuedWriteIsNotTakenForAStrangers(t *testing.T) {
+	for _, state := range []string{"merged", "held"} {
+		for _, sub := range []string{"", "tickets"} {
+			t.Run(state+"/outbox/"+sub, func(t *testing.T) {
+				ada, _, id := entryIn(t, state)
+				unwritableOutbox(t, ada, sub)
+				unqueued(t, ada, id, "one")
+				unqueued(t, ada, id, "two")
+				restarted := sideAt(t, ada.dir, "ada")
+				unqueued(t, restarted, id, "three")
+				if _, err := restarted.syncer.Pull(id, false); err != nil && !errors.Is(err, refsync.ErrUnsent) {
+					t.Fatalf("pull: %v", err)
+				}
+				has(t, "the file after pull", fileOf(t, ada, id), "question: three")
+				unqueued(t, ada, id, "four")
+			})
+		}
+	}
+}
+
+// What is somebody else's stays refused, whether or not an unqueued write of
+// ours is remembered.
+func TestAForeignFileStaysRefusedBesideAnUnqueuedWrite(t *testing.T) {
+	for _, state := range []string{"merged", "held"} {
+		for _, remembered := range []bool{true, false} {
+			for name, foreign := range map[string]func(t *testing.T, ada, grace side, id, ours string){
+				"a teammate's newer file": func(t *testing.T, ada, grace side, id, ours string) {
+					time.Sleep(1100 * time.Millisecond) // the stamp has second resolution
+					setField(t, grace, id, "question", "graces")
+					put(t, ticketPath(t, ada, id), fileOf(t, grace, id))
+				},
+				"ours over a changed entry": func(t *testing.T, ada, grace side, id, ours string) {
+					e, ok := ada.syncer.Box.Pending(id)
+					if !ok {
+						t.Fatal("nothing waits")
+					}
+					if err := ada.syncer.Box.Replace(e, []byte(e.Content+"- more\n"), e.Lease, e.By); err != nil {
+						t.Fatal(err)
+					}
+					put(t, ticketPath(t, ada, id), ours)
+				},
+			} {
+				t.Run(fmt.Sprintf("%s/remembered=%v/%s", state, remembered, name), func(t *testing.T) {
+					ada, grace, id := entryIn(t, state)
+					if remembered {
+						repair := unwritableOutbox(t, ada, "")
+						unqueued(t, ada, id, "mine")
+						repair()
+					} else {
+						ada.store.Recorder = nil
+						setField(t, ada, id, "question", "mine")
+						ada.store.Recorder = ada.syncer
+					}
+					foreign(t, ada, grace, id, fileOf(t, ada, id))
+					_, err := ada.store.Mutate(id, func(tk *ticket.Ticket) error { return tk.Doc().SetScalar("context", "over it") })
+					var stale *refsync.StaleError
+					if !errors.As(err, &stale) {
+						t.Fatalf("write over a foreign file = %v; want StaleError", err)
+					}
+				})
+			}
+		}
+	}
+}
+
+// A push that rewrites the file and cannot replace the queue entry is taken
+// back: file and entry stay as they were, the next write passes.
+func TestAMergeThatCannotReplaceTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
+	ada, grace, id := entryIn(t, "merged")
+	setField(t, grace, id, "context", "AGAIN")
+	sent(t, grace)
+	before := fileOf(t, ada, id)
+	repair := unwritableOutbox(t, ada, "tickets")
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if got := fileOf(t, ada, id); got != before {
+		t.Errorf("the file was rewritten:\n%s", got)
+	}
+	unqueued(t, ada, id, "after")
+	repair()
+	setField(t, ada, id, "goal", "later")
+	flush(t, ada)
+	flush(t, ada)
+	has(t, "ada's file", fileOf(t, ada, id), "context: AGAIN", "goal: later")
+}
+
+// The undo writes the old bytes over the merged ones and never takes the file
+// away first: a ticket that is a symlink stays one, and its target gets them.
+func TestAMergeThatIsTakenBackKeepsTheFileInPlace(t *testing.T) {
+	ada, grace, id := entryIn(t, "merged")
+	setField(t, grace, id, "context", "AGAIN")
+	sent(t, grace)
+	path := ticketPath(t, ada, id)
+	before := fileOf(t, ada, id)
+	target := filepath.Join(t.TempDir(), "real.md")
+	put(t, target, before)
+	if err := os.Remove(path); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink(target, path); err != nil {
+		t.Skipf("no symlinks here: %v", err)
+	}
+	unwritableOutbox(t, ada, "tickets")
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if fi, err := os.Lstat(path); err != nil || fi.Mode()&os.ModeSymlink == 0 {
+		t.Errorf("the link was replaced: %v %v", fi, err)
+	}
+	if b, err := os.ReadFile(target); err != nil || string(b) != before {
+		t.Errorf("the target keeps the merge that was taken back: %v\n%s", err, b)
+	}
+}
+
+// sameOnBothSides leaves ada a waiting write whose merge is exactly grace's
+// text. Ada writes first, so grace's stamp is never the older one.
+func sameOnBothSides(t *testing.T) (ada side, id string) {
+	t.Helper()
+	ada, grace, id, _ := bothHold(t)
+	setField(t, ada, id, "goal", "SAME")
+	setField(t, grace, id, "goal", "SAME")
+	setField(t, grace, id, "question", "more")
+	sent(t, grace)
+	return ada, id
+}
+
+// The merge is exactly the teammate's text, so the entry is only settled. A
+// Settle that fails leaves file and entry alone: the next write goes through.
+func TestAMergeThatCannotSettleTheEntryDoesNotRefuseTheNextWrite(t *testing.T) {
+	ada, id := sameOnBothSides(t)
+	before := fileOf(t, ada, id)
+	repair := unwritableOutbox(t, ada, "tickets")
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if got := fileOf(t, ada, id); got != before {
+		t.Errorf("the file was rewritten:\n%s", got)
+	}
+	unqueued(t, ada, id, "after")
+	repair()
+	setField(t, ada, id, "context", "later")
+}
+
+// A file that cannot be written leaves the entry queued, so the next flush
+// finishes the merge.
+func TestAMergeThatCannotWriteTheFileIsTriedAgain(t *testing.T) {
+	ada, id := sameOnBothSides(t)
+	before := fileOf(t, ada, id)
+	repair := unwritable(t, ada.store.TicketsDir())
+	if r := one(t, ada); r.Outcome != outbox.Failed {
+		t.Fatalf("want failed, got %+v", r)
+	}
+	if got := fileOf(t, ada, id); got != before {
+		t.Errorf("the file was rewritten:\n%s", got)
+	}
+	repair()
+	sent(t, ada)
+	has(t, "ada's file", fileOf(t, ada, id), "question: more")
+	setField(t, ada, id, "context", "later")
+}
+
+// Our own push that lands and cannot be settled leaves a sent entry behind. A
+// change saved after it is not undone by merging against that entry.
+func TestASentButUnsettledWriteUndoesNothing(t *testing.T) {
+	set := func(t *testing.T, s side, id, goal, status string, tags []string) error {
+		t.Helper()
+		_, err := s.store.Mutate(id, func(tk *ticket.Ticket) error {
+			return errors.Join(tk.Doc().SetScalar("goal", goal),
+				tk.Doc().SetScalar("status", status), tk.Doc().SetList("tags", tags))
+		})
+		return err
+	}
+	for _, plain := range []bool{false, true} {
+		for _, after := range []bool{false, true} {
+			for _, team := range []bool{false, true} {
+				t.Run(fmt.Sprintf("plain=%v/after=%v/team=%v", plain, after, team), func(t *testing.T) {
+					ada, grace, id, remote := bothHold(t)
+					pull := func() {
+						if err := grace.syncer.Repo.Fetch(); err != nil {
+							t.Fatal(err)
+						}
+						gitPull(t, grace, id)
+					}
+					if err := set(t, ada, id, "ORIG", "todo", nil); err != nil {
+						t.Fatal(err)
+					}
+					sent(t, ada)
+					if err := set(t, ada, id, "MINE", "in-progress", []string{"zzt"}); err != nil {
+						t.Fatal(err)
+					}
+					if !plain {
+						pull()
+						setField(t, grace, id, "context", "TEAM")
+						sent(t, grace)
+						if r := one(t, ada); !r.Merged {
+							t.Fatalf("want merged, got %+v", r)
+						}
+					}
+					repair := unwritableOutbox(t, ada, "tickets")
+					back := func() error { return set(t, ada, id, "ORIG", "todo", nil) }
+					if !after {
+						if err := back(); err == nil {
+							t.Fatal("want the queue's error")
+						}
+					}
+					// The push lands, the entry cannot be settled.
+					_, _ = ada.syncer.Flush()
+					has(t, "the remote", remoteOf(t, remote, id), "goal: MINE")
+					if team {
+						pull()
+						setField(t, grace, id, "question", "graces")
+						sent(t, grace)
+					}
+					repair()
+					if after {
+						if err := back(); err != nil {
+							t.Fatal(err)
+						}
+					}
+					setField(t, ada, id, "title", "one more")
+					flush(t, ada)
+					flush(t, ada)
+					for what, doc := range map[string]string{"the file": fileOf(t, ada, id), "the remote": remoteOf(t, remote, id)} {
+						has(t, what, doc, "goal: ORIG", "status: todo", "one more")
+						if team {
+							has(t, what, doc, "question: graces")
+						} else if strings.Contains(doc, "zzt") {
+							// With a teammate on top core/merge keeps a removed
+							// tag, healthy outbox or not.
+							t.Errorf("%s has the removed tag again:\n%s", what, doc)
+						}
+						if !plain {
+							has(t, what, doc, "context: TEAM")
+						}
+					}
+				})
+			}
+		}
+	}
+}
+
+// While the merge waits for the queue's lock neither file nor entry has
+// changed. A text somebody saves meanwhile stays, and the next flush merges it;
+// a lock that never comes free leaves both as they were, so a teammate's later
+// change is not written over.
+func TestAMergeWaitsForTheQueueBeforeItWritesTheFile(t *testing.T) {
+	for _, name := range []string{"replace", "settle"} {
+		for _, timeout := range []bool{false, true} {
+			t.Run(fmt.Sprintf("%s/timeout=%v", name, timeout), func(t *testing.T) {
+				ada, grace, id, remote := bothHold(t)
+				setField(t, ada, id, "question", "MINE")
+				if name == "settle" { // grace's text says it already
+					setField(t, grace, id, "question", "MINE")
+				}
+				setField(t, grace, id, "context", "TEAM")
+				setField(t, grace, id, "status", "in-progress")
+				sent(t, grace)
+				lock := filepath.Join(ada.syncer.Box.Dir, ".lock")
+				put(t, lock, "1\n")
+				before := fileOf(t, ada, id)
+				waiting, _ := ada.syncer.Box.Pending(id)
+				reports := make(chan []refsync.Report, 1)
+				go func() {
+					r, _ := ada.syncer.Flush()
+					reports <- r
+				}()
+				// The merge holds the ticket's lock from just before it reads the
+				// file; half a second later it waits for the queue's.
+				held := filepath.Join(ada.store.StateDir(), "locks", id+".lock")
+				for range 2000 {
+					if _, err := os.Stat(held); err == nil {
+						break
+					}
+					time.Sleep(2 * time.Millisecond)
+				}
+				time.Sleep(500 * time.Millisecond)
+				if got := fileOf(t, ada, id); got != before {
+					t.Errorf("the file was written before the queue's lock was held:\n%s", got)
+				}
+				put(t, ticketPath(t, ada, id), before+"- HAND EDIT\n")
+				if !timeout {
+					if err := os.Remove(lock); err != nil {
+						t.Fatal(err)
+					}
+				}
+				if r := <-reports; len(r) != 1 || (r[0].Outcome == outbox.Failed) != timeout {
+					t.Fatalf("got %+v", r)
+				}
+				has(t, "the file", fileOf(t, ada, id), "- HAND EDIT")
+				if timeout {
+					if now, ok := ada.syncer.Box.Pending(id); !ok || !reflect.DeepEqual(now, waiting) {
+						t.Errorf("the entry changed: %+v", now)
+					}
+					if err := os.Remove(lock); err != nil {
+						t.Fatal(err)
+					}
+				}
+				setField(t, grace, id, "status", "todo")
+				sent(t, grace)
+				setField(t, ada, id, "goal", "later")
+				flush(t, ada)
+				flush(t, ada)
+				has(t, "the file", fileOf(t, ada, id), "- HAND EDIT", "status: todo", "context: TEAM", "goal: later")
+				has(t, "the remote", remoteOf(t, remote, id), "- HAND EDIT", "status: todo", "context: TEAM", "goal: later")
+			})
+		}
+	}
+}
+
+// Once the entry is settled or replaced the merge stands: failing to record the
+// old file as past is said beside the outcome and does not stand in for it.
+func TestAMergeWhoseOldFileCannotBeRecordedSaysWhatHappened(t *testing.T) {
+	for name, field := range map[string]string{"sent": "", "merged": "context", "held": "goal"} {
+		t.Run(name, func(t *testing.T) {
+			ada, grace, id, _ := bothHold(t)
+			setField(t, ada, id, "goal", "SAME")
+			if field == "" {
+				setField(t, grace, id, "goal", "SAME")
+				setField(t, grace, id, "question", "more")
+			} else {
+				setField(t, grace, id, field, "TEAM")
+			}
+			sent(t, grace)
+			if err := os.MkdirAll(filepath.Join(ada.syncer.Box.Dir, "past"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			unwritableOutbox(t, ada, "past")
+			r := one(t, ada)
+			ok := map[string]bool{
+				"sent":   r.Outcome == outbox.Sent && !r.Merged,
+				"merged": r.Outcome != outbox.Failed && r.Outcome != outbox.Held && r.Merged,
+				"held":   r.Outcome == outbox.Held && slices.Contains(r.Fields, "goal"),
+			}[name]
+			if !ok {
+				t.Fatalf("got %+v", r)
+			}
+			has(t, "the report", r.TicketLine(), "could not be recorded")
+		})
+	}
 }

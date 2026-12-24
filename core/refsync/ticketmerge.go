@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -128,10 +129,15 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 		fail(err)
 		return
 	}
-	res, err := merge.Merge(toLF(y.mergeBase(e)), toLF(ours), toLF(theirs), lanes)
-	if err != nil {
-		fail(err)
-		return
+	base := y.mergeBase(e, sha)
+	res := &merge.Result{Merged: toLF(ours)}
+	// A ref that still is the base has nothing to merge: ours stands as it is,
+	// with no list entry we removed coming back.
+	if !bytes.Equal(toLF(base), toLF(theirs)) {
+		if res, err = merge.Merge(toLF(base), toLF(ours), toLF(theirs), lanes); err != nil {
+			fail(err)
+			return
+		}
 	}
 	merged, err := parseTicket(res.Merged)
 	if err != nil {
@@ -180,17 +186,57 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 			return
 		}
 	}
-	if err := y.Box.Remember(id, out, file, []byte(e.Content)); err != nil {
+	next := out
+	if same {
+		next = nil // nothing left to send
+	}
+	// The queue's lock is held over both writes: waiting for it between them
+	// would leave the merge in the file beside an entry that does not know it.
+	// File first: killed before the entry is changed, the next flush merges
+	// again to the same result.
+	untouched := true
+	ok, err = y.Box.Exchange(e, next, sha, func(change func() error) error {
+		if path == "" {
+			return change()
+		}
+		// Saved since it was read above (an editor takes no lock): not written
+		// over, the next flush merges what it holds now.
+		now, err := os.ReadFile(path)
+		if err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return err
+		}
+		if untouched = bytes.Equal(now, file); !untouched {
+			return nil
+		}
+		if bytes.Equal(file, out) {
+			return change()
+		}
+		if err := ticket.WriteAtomic(path, out); err != nil {
+			return err
+		}
+		err = change()
+		if err == nil {
+			return nil
+		}
+		// Never removed first: a file that is there is written over in one step.
+		if file != nil {
+			return errors.Join(err, ticket.WriteAtomic(path, file))
+		}
+		return errors.Join(err, os.Remove(path))
+	})
+	if err != nil {
 		fail(err)
 		return
 	}
-	// File first: killed before the entry is replaced, the next flush merges
-	// again to the same result.
-	if path != "" && !bytes.Equal(file, out) {
-		if err := ticket.WriteAtomic(path, out); err != nil {
-			fail(err)
-			return
-		}
+	if !ok || !untouched {
+		later()
+		return
+	}
+	// Last: it marks the old file as a past state, which it only is once
+	// nothing can put it back. The entry is changed by now, so a failure is
+	// said beside what happened, not instead of it.
+	if err := y.Box.Remember(id, out, file, []byte(e.Content)); err != nil {
+		rep.Notes = append(rep.Notes, fmt.Sprintf("the old file could not be recorded as a past state: %v", err))
 	}
 	for _, n := range res.Notes {
 		if !strings.HasPrefix(n, ticket.FieldUpdatedBy+":") && !strings.Contains(n, ": unioned") {
@@ -199,15 +245,7 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	}
 	if same {
 		// The winner already says everything this write did.
-		if err := y.Box.Settle(e); err != nil {
-			fail(err)
-			return
-		}
 		rep.Outcome, rep.Err, rep.Winner = outbox.Sent, nil, nil
-		return
-	}
-	if err := y.Box.Replace(e, out, sha, e.By); err != nil {
-		fail(err)
 		return
 	}
 	rep.Merged = true
@@ -216,11 +254,21 @@ func (y *Syncer) mergeRefusedTicket(rep *Report) {
 	}
 }
 
-// mergeBase is the state both sides of a refused write started from: the file
-// before the first unsent write where the ref has carried it (a file that came
-// by 'git pull' is newer than the commit the write leased), else the leased
-// commit, else nothing, which makes every differing text a conflict.
-func (y *Syncer) mergeBase(e outbox.Entry) []byte {
+// mergeBase is the state both sides of a refused write started from: the newest
+// state on the ref that is the write or one it superseded (a push landed and the
+// entry was never settled), else the file before the first unsent write where
+// the ref has carried it (a file that came by 'git pull' is newer than the
+// commit the write leased), else the leased commit, else nothing, which makes
+// every differing text a conflict. sha is the ref's commit.
+func (y *Syncer) mergeBase(e outbox.Entry, sha string) []byte {
+	states, err := y.Repo.States(e.ID, sha)
+	if err == nil {
+		for i := len(states) - 1; i >= 0 && states[i].SHA != e.Lease; i-- {
+			if e.Continues(states[i].Content) {
+				return states[i].Content
+			}
+		}
+	}
 	if b := []byte(e.Base); len(b) > 0 && (y.Repo.Had(e.ID, b) || y.Repo.Had(e.ID, toLF(b))) {
 		return b
 	}
