@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:07:00Z
+updated-at: 2026-12-24T00:07:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -149,3 +149,7 @@ Before rebuilding core/web/ui/dist: wait until the running full e2e (jaira-merge
 - **2026-12-23 15:35 · Kinan** — dispatcher: first round done at b517a90e (critique 2 rounds, optimize 1). The ticket stands in testing, but testing has NOT started: it waits until ZQGNKV is in feat/web-board. Then, in this order: move back to in-progress, merge feat/web-board, items 6, 21, 22 and plan step 17, critique, optimize, testing with the hunt (e2e Chromium and Firefox, npm test, go test), fresh review, signoff.
 - **2026-12-23 23:57 · Kinan** — teamlead 2026-12-24, through the dispatcher: do not wait for the merge of ZQGNKV; its head 812bc071 (signoff, review accept) is merged into this branch directly. Second round now: items 6, 21, 22, plan step 17, and Board.svelte must have no KIND map of its own. Then critique, optimize, targeted tests, and stop in testing: no whole browser run and no full round until the teamlead says so, because 29XD4Y and K5M5X2 land first and are taken in before it. Two full rounds run on this machine: Go with --cpus=2, single browser tests only, none under the e2e lock.
 - **2026-12-24 00:05 · Kinan** — in-progress round 2: aliases replaced 1:1; before/after shots of board, panel, epics, roadmap, logbook, settings, notes (light/dark, 1440/390) differ only in the 'Last sync' clock and render jitter on the disabled Notify switch. Board.svelte already uses laneIcon, no KIND map of its own. Not run, by the teamlead's load limits: full npm run e2e (only 'panel names an agent' and 'lane picked for an answer', Chromium), Firefox, full go test (only core/web, core/release). So DoD 7 is unticked; tick it after the full round.
+- **2026-12-24 00:07 · Kinan** — critique round 3, read at 07276fe7 (b517a90e and 07276fe7; the merge 7a264655 only for its conflicts). To change:
+- core/web/ui/src/features/edit-ticket/model/actions.svelte.ts: spent() does a second time what 07276fe7 moved into the store (drafts.drop tells gone, which calls forgetLane). The answer box is readonly and the Give back box disabled while the send is out, so the text that lands is the text that was sent and drop always runs. Delete spent() and its comment, call drafts.submit directly in sendAnswer and giveBack, and make forgetLane private to store.svelte.ts.
+- core/web/ui/src/features/edit-ticket/model/drafts.ts and store.svelte.ts: "is it an added text" is asked twice, in drop and again in the callback. Let gone take (repo, id, name), like failed beside it, and pass forgetLane itself as the callback; update the one test in drafts.test.ts.
+Let stand: agentLane in edit-ticket/model/panel.ts (places.ts whereOf does not fit, it splits off behind-ref, which the board still draws as a card); tokens.test.ts; the aliases replaced one for one; the page layout rules in app/styles.css. No tests were run in this pass. DoD 7 stays open by the load limits (note 2026-12-24 00:05).
