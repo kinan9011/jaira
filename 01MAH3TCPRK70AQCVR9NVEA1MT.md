@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:26:59Z
+updated-at: 2026-12-24T06:27:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
@@ -151,3 +151,4 @@ Tests: hunter's scratch tests became TestTerminalMoveKeepsAQuestionNotShown, Tes
 - **2026-12-24 06:19 · Kinan** — testing: hunter's three notes of 05:53 sorted. change (Shown taken from the loaded ticket, not from what was drawn): edge, no blocker, the text survives as 'Question was:'; left for the person. pre-existing m picker: already ticket VHPKBJ (its single-lane-view case, a reload moving the cursor to another card, has the same cause and is not written there). pre-existing forced move without From: filed 4VDFJP.
 - **2026-12-24 06:26 · Kinan** — review: done at dae06f86
 - **2026-12-24 06:26 · Kinan** — review: fix-now: core/release/notes/6NACPE.md:3 says the answer box is 'not offered on a done or blocked ticket'. Since this change a parked ticket offers it. Class: user texts of the same unreleased version that describe the old behaviour. Write 'not offered on a finished ticket'. I searched every unreleased note in core/release/notes for question, badge and Needs me: this is the only one left. One text line, no code, no dist rebuild.
+- **2026-12-24 06:27 · Kinan** — in-progress after review: only core/release/notes/6NACPE.md line 3 changed ('a done or blocked ticket' to 'a finished ticket'). go test ./core/release/... ok. The review's limit and elsewhere notes are left for the person.
