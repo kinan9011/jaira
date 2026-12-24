@@ -24,13 +24,17 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:40:35Z
+updated-at: 2026-12-24T04:42:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
 outcome-what: "core/move.Move empties the question when a ticket leaves a lane that requires one and keeps its text as one 'Question was:' note. Web board: an open question in any lane but the last says Asks you (ring, flow map mark, count, h); a parked ticket offers the answer box with its parked lane preselected. Spec, COMMANDS.md, jaira and teamlead skills, run-lane.sh comment, shipped hashes, release notes and dist updated."
 outcome-why: "No move cleared the question field, so answered questions counted as open up to done, and the board had to hide open questions outside a person's lane."
 outcome-resolves: "All ten items ticked with proofs. Checked: two movers at once write one note; a refused move changes nothing; blank, multi-line and heading-like question text; a question set meanwhile stays. 'jaira set board=' onto a board lacking the lane leaves the question open on purpose. npm test 406/406, e2e chromium 257/257, firefox 256 pass 1 skip, go vet and go test -race ./... exit 0. One earlier red (herdr-hc ls_hangs) is an older race, filed as THKZKY."
+review-summary: |-
+  1. core/web/ui/src/entities/ticket/model/card.ts stateBadge: a ticket in signoff with an open question still says "Sign off", so definition-of-done item 4 (every lane before the last one says Asks you) and item 9 do not hold there, and the release note and the spec's badge list say otherwise. XE0N4S had "&& !t.question" in this condition and dropped it (cad093cd) only because no move cleared the field; that reason is gone. Put it back as "lane.requires_human_exit && !lane.requires_question && !t.question?.trim()", turn the card.test.ts row that pins 'Sign off' with question '?' into 'Asks you' (a blank question stays 'Sign off'), and in e2e move.e2e.ts drop the unused signoff branch of asksIn and call asksIn('signoff') instead. The panel's sign-off box stays as it is.
+  2. core/web/ui/src/features/edit-ticket/model/panel.ts startLane: the third parameter status is not needed. answerLanes(lanes, status) already leaves in only the parking lane the ticket is in, and giveBackLanes leaves in none. Use [picked, lanes.find((l) => l.kind === 'parking')?.id, 'in-progress'], and drop the argument in Decide.svelte and panel.test.ts.
+  3. core/move/question_test.go TestMoveKeepsAQuestionSetMeanwhile: its comment says the text that was read is kept beside the newer question, but the test checks only the field, and definition-of-done item 8 names it as proof. Also check that exactly one note line 'Question was: old?' is there.
 ---
 
 # An answered question no longer counts as open once the ticket moves on
