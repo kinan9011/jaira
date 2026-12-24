@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T02:10:20Z
+updated-at: 2026-12-24T02:10:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1841406
 claimed-at: 2026-12-24T02:02:04Z
@@ -247,3 +247,7 @@ TicketCard.svelte .title and .who: closed. Measured in Chromium with the round 8
 Let stand: at 760px (9 of 36 rows) and 1280px (3 of 36) an ordinary lane name is still cut. At those widths 9 and 3 rows left their frame before a08988ae, so cut is the better of the two; the tooltip and the screen reader text have the whole name. The title floor of 2rem instead of 3rem is needed: with 3rem, 3 rows with a long assignee leave their frame at 760px.
 Checked: a fresh UI build equals the committed dist; 7 epic e2e by name pass in Chromium and Firefox. Not run: whole e2e, npm test, go test (testing lane, DoD 7).
 The fix since review (2dca48ec) is over 50 lines, so optimize stays a pass of its own.
+- **2026-12-24 02:10 · Kinan** — optimize round 9, read at 690399dc (only a08988ae and 690399dc): nothing to change, no code touched, nothing committed.
+Let stand: min-width: 0 beside overflow: hidden in LaneBadge.svelte is not needed by CSS, but it is how a dozen other cut texts here are written. NotesPage.svelte is the only page that sets the shared scroller to the top, so no second copy exists. toggle() asks notifyState().on, the rule bell and switch use.
+Older than this change, left alone in notify.svelte.ts: the "unsupported or denied" return in toggle() is covered by the "not granted" return two lines on, and watch() spells out the wanted-and-granted rule itself.
+Checked: npm test 405/405; a fresh UI build equals core/web/ui/dist. No browser or Go test run here (critique ran the epic ones by name on this head); the whole round is the testing lane's. Testing was not started. The test and hunt verdicts on the ticket are still the old ones from 2dca48ec.
