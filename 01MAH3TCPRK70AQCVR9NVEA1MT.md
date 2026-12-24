@@ -1,7 +1,7 @@
 ---
 id: 01MAH3TCPRK70AQCVR9NVEA1MT
 title: An answered question no longer counts as open once the ticket moves on
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -24,7 +24,7 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T04:48:00Z
+updated-at: 2026-12-24T04:48:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-3162272
 claimed-at: 2026-12-24T04:01:09Z
@@ -35,10 +35,10 @@ review-summary: |-
   1. core/web/ui/src/entities/ticket/model/card.ts stateBadge: a ticket in signoff with an open question still says "Sign off", so definition-of-done item 4 (every lane before the last one says Asks you) and item 9 do not hold there, and the release note and the spec's badge list say otherwise. XE0N4S had "&& !t.question" in this condition and dropped it (cad093cd) only because no move cleared the field; that reason is gone. Put it back as "lane.requires_human_exit && !lane.requires_question && !t.question?.trim()", turn the card.test.ts row that pins 'Sign off' with question '?' into 'Asks you' (a blank question stays 'Sign off'), and in e2e move.e2e.ts drop the unused signoff branch of asksIn and call asksIn('signoff') instead. The panel's sign-off box stays as it is.
   2. core/web/ui/src/features/edit-ticket/model/panel.ts startLane: the third parameter status is not needed. answerLanes(lanes, status) already leaves in only the parking lane the ticket is in, and giveBackLanes leaves in none. Use [picked, lanes.find((l) => l.kind === 'parking')?.id, 'in-progress'], and drop the argument in Decide.svelte and panel.test.ts.
   3. core/move/question_test.go TestMoveKeepsAQuestionSetMeanwhile: its comment says the text that was read is kept beside the newer question, but the test checks only the field, and definition-of-done item 8 names it as proof. Also check that exactly one note line 'Question was: old?' is there.
-round: 2
+round: 3
 back-from: critique
 back-by: lane
-back-count: 1
+back-count: 2
 ---
 
 # An answered question no longer counts as open once the ticket moves on
