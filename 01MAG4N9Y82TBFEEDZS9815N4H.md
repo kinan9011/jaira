@@ -26,7 +26,7 @@ related: []
 commits:
   - 07276fe7e8b753a8e0f4dc6b4a81b2677c20ea17
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T01:45:01Z
+updated-at: 2026-12-24T01:45:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-987529
 claimed-at: 2026-12-24T01:05:10Z
@@ -52,6 +52,18 @@ review-verdict-gaps: |-
   note: edge: fix-now: the first click on Notify me does nothing when notifications were on and the browser permission was reset to Ask: toggle() in notify.svelte.ts sees wanted=true, turns it off and asks nothing, while the switch already showed off; turn off only when wanted and permission is granted, and add that case to the Notify me e2e
   note: edge: fix-now: at 390px an epic ticket row with a very long lane id (51 characters tried) runs 6px out of its frame: .lane in TicketCard.svelte is flex: none and LaneBadge never cuts; let it shrink with an ellipsis
   note: limit: switching off a lane that has no copy in the catalogue deletes it for good, it does not come back in the Off list; the one question says the file is deleted, as definition-of-done item 19 decides
+review-check: |-
+  1. Build: cd /home/rukawa/orca/workspaces/jaira/815n4h && docker run --rm --init -u 1000:1000 -v /home/rukawa:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go/home -e GOCACHE=/home/rukawa/.cache/jaira-go/build -e GOMODCACHE=/home/rukawa/.cache/jaira-go/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /home/rukawa/ai-tmp/jaira-815n4h ./cmd/jaira  -> it ends without an error.
+  2. Make a throwaway board: export HOME=$(mktemp -d /home/rukawa/ai-tmp/try-XXXX); mkdir $HOME/repo; cd $HOME/repo; git init -q; git config user.name me; git config user.email me@example.invalid; git commit -q --allow-empty -m init; /home/rukawa/ai-tmp/jaira-815n4h init; /home/rukawa/ai-tmp/jaira-815n4h create "Try me" --goal "a goal line" --context c --dod d --assignee me  -> it prints a ticket.
+  3. Start it: /home/rukawa/ai-tmp/jaira-815n4h web --port 4815 --no-open  -> open http://127.0.0.1:4815/ in your normal browser.
+  4. Click Settings. Click Light, then Dark  -> the page changes at once and all text stays readable.
+  5. Click Compact, then Board  -> the card has no goal line. Reload  -> still none.
+  6. Settings, Lanes: click the switch of HITL  -> it asks once. Click Switch off  -> the lane moves to the Off list. Click its switch there  -> it is back in one click.
+  7. Click the switch of Backlog, then Switch off  -> refused at that row, because it holds your ticket, and the switch stays on.
+  8. (seen by a person) Settings, Notify me: click the switch  -> the browser asks once. Choose Block  -> the switch is off and greyed, and its line says notifications are blocked.
+  9. Scroll Settings to the bottom, then click Release notes  -> the page starts at the newest version. Press the left arrow key  -> the next older version is at the top; the right arrow goes back.
+  10. (seen by a person) Make the window 390px wide (F12, phone view) and look at Settings and Release notes in Light and in Dark  -> nothing is cut and nothing scrolls sideways.
+  11. Stop the server with Ctrl C and close that terminal.
 ---
 
 # Web board redesign: settings and release notes in the new look
