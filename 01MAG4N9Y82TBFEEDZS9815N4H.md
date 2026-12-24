@@ -25,7 +25,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-23T00:26:16Z
-updated-at: 2026-12-24T00:05:12Z
+updated-at: 2026-12-24T00:05:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-3875516
 claimed-at: 2026-12-23T23:58:49Z
@@ -82,7 +82,8 @@ review-gaps: "Removed: the page padding and the section layout that Settings, Re
 - [x] acceptance rule: a second click is better than losing an edited lane file, and a ticket row on two lines is better than one that is cut
   proof: switch-off question in LaneEditor.svelte; TicketCard.svelte wraps at phone width; e2e for both
 - [ ] seen by a person: the Notify me switch in Settings in a real browser asks for permission once, and stays off with its reason after Block
-- [ ] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
+- [x] In the ticket panel the agent line shows only for a ticket on the board that is not rejected, and a ticket in a lane its board has no file for names its agent as the card does (TicketPanel.svelte; from the review of 6NACPE)
+  proof: features/edit-ticket/model/panel.test.ts 'the lane an agent line is judged by'; e2e 'the panel names an agent at work by the card'
 - [ ] A text emptied by hand forgets its picked lane, like Discard does (edit-ticket store; test)
 
 ## Options
