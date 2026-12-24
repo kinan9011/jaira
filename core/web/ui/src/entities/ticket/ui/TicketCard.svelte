@@ -8,9 +8,9 @@
   import { handleOf } from '../model/handle';
   import { LaneBadge } from '@/entities/lane';
 
-  // One ticket on the Epics page, one line: the title is cut, the marks stay.
-  // What the line has no room for is in the row's tooltip and in text for a
-  // screen reader.
+  // One ticket on the Epics page, one line where it fits: the title is cut,
+  // the marks stay. What the line has no room for is in the row's tooltip and
+  // in text for a screen reader.
   let { ticket, draggable = false, ondragstart, onopen, onremove, removeLabel = 'Remove' }: {
     ticket: Ticket;
     draggable?: boolean;
@@ -85,18 +85,22 @@
 
 <style>
   .mini {
-    position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 40px; padding: 6px 10px; list-style: none;
+    position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-width: 0; min-height: 40px; padding: 6px 10px; list-style: none;
     border-radius: var(--r-el); background: var(--surface); box-shadow: 0 0 0 1px var(--line); cursor: pointer; user-select: none;
   }
   .mini:hover { box-shadow: 0 0 0 1px var(--line), var(--sh-low); }
   .mini[draggable='true'] { cursor: grab; }
   .mini:has(.title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .handle { flex: none; font-family: var(--mono); font-size: 12px; color: var(--text2); }
-  .title { all: unset; pointer-events: none; flex: 1 1 8rem; min-width: 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .title { all: unset; pointer-events: none; flex: 1 1 3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .mark, .who { white-space: nowrap; font-size: 12px; color: var(--text2); }
   .mark { flex: none; }
-  .who { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
-  .lane { flex: none; display: inline-flex; }
+  /* Title and name give way, then the row takes a second line. The lane pill
+     never shrinks: any share of a shortage, however small, cuts letters. */
+  .who { flex: 1 1 3rem; max-width: max-content; overflow: hidden; text-overflow: ellipsis; }
+  .lane { flex: none; max-width: min(12rem, 100%); display: inline-flex; }
+  /* Alone on a second line, the button still stands at the right. */
+  .btn.ico { margin-left: auto; }
   .via { padding: 0; border: 0; background: none; text-decoration: underline; cursor: pointer; }
   .warn { color: var(--t-orange); }
   .bad { color: var(--err-t); }
@@ -109,8 +113,7 @@
     .mini { gap: 6px; padding: 6px 8px; }
     /* A row off the board keeps its title: the marks say where it went. */
     .who, .where, .lane.off { display: none; }
-    .title { flex-basis: 5rem; }
-    .btn.ico { min-width: 44px; height: 44px; margin: -6px -8px -6px -4px; }
+    .btn.ico { min-width: 44px; height: 44px; margin: -6px -8px -6px auto; }
   }
   @media (forced-colors: active) { .mini { outline: 1px solid transparent; } }
 </style>

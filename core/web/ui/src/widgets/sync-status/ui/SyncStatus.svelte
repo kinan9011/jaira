@@ -12,6 +12,6 @@
 </div>
 
 <style>
-  .sync { display: flex; gap: 0.75rem; align-items: center; font-size: 0.85rem; color: var(--muted); }
-  .err { color: var(--error); }
+  .sync { display: flex; gap: 0.75rem; align-items: center; font-size: 0.85rem; color: var(--text2); }
+  .err { color: var(--err-t); }
 </style>

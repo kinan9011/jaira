@@ -16,7 +16,9 @@ export function parseDays(text: string): { days: number } | { error: string } {
 export const withCurrent = (choices: string[], current: string) =>
   current === '' || choices.includes(current) ? choices : [...choices, current];
 
-export const choiceLabel = (v: string) => (v === '' ? 'none' : v);
+// The words for the values the server offers; any other value is shown as it is.
+const CHOICE_LABELS = new Map([['', 'None'], ['none', 'None'], ['lanes', 'One per lane'], ['worker', 'One worker'], ['sonnet', 'Sonnet'], ['haiku', 'Haiku'], ['opus', 'Opus']]);
+export const choiceLabel = (v: string) => CHOICE_LABELS.get(v) ?? v;
 
 // The default board selection as the PATCH sends it: the ids and names that are
 // on, and the version that was read.

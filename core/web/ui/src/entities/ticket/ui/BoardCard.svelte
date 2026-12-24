@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { slots, type BoardData, type BoardLane, type BoardTicket, type TicketState } from '@/entities/board';
+  import { boardView, slots, type BoardData, type BoardLane, type BoardTicket, type TicketState } from '@/entities/board';
   import { goalLine, milestoneChips, placeBadges, roundOf, stateBadge, tagChips, ticks } from '../model/card';
   import { wordsFor, type Mark } from '@/shared/lib/marks';
   import Marked from '@/shared/ui/Marked.svelte';
   import { initial } from '@/shared/lib/initial';
 
-  // One card of the board: handle, milestone and assignee; the title; the goal;
-  // why it does not move, how far it is and its tags; what an agent is doing.
+  // One card of the board: handle, milestone and assignee; the title; the goal
+  // (not on compact cards); why it does not move, how far it is and its tags;
+  // what an agent is doing.
   // Everything of the ticket is drawn as text, never as markup.
   let { ticket, lane, state, agent, unsent, tags, milestones, band = false, selected = false, filed = false, marks = [], onopen }: {
     ticket: BoardTicket;
@@ -59,7 +60,7 @@
     {/if}
   </div>
   <button class="title"><span class="clamp"><Marked text={ticket.title} words={wordsFor(marks, 'title')} /></span></button>
-  {#if goal}<p class="goal cut"><Marked text={goal} words={wordsFor(marks, 'goal')} /></p>{/if}
+  {#if goal && !boardView.compact}<p class="goal cut"><Marked text={goal} words={wordsFor(marks, 'goal')} /></p>{/if}
   <div class="row facts">
     {#if badge}<span class="badge {badge.tone}" title={badge.title}>{badge.text}</span>{/if}
     {#each beside as b (b.text)}<span class="badge {b.tone}" title={b.title}>{b.text}</span>{/each}
@@ -101,7 +102,7 @@
   .more { flex: none; }
   .av { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 99px; flex: none; font-size: 10px; font-weight: 700; background: var(--b-gray); color: var(--t-gray); }
   .av.other { background: var(--b-purple); color: var(--t-purple); }
-  .av.hit { outline: 2px solid var(--waiting); outline-offset: 1px; }
+  .av.hit { outline: 2px solid var(--t-orange); outline-offset: 1px; }
   .title { all: unset; pointer-events: none; display: block; font-weight: 500; line-height: 20px; }
   .clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
   .cut { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

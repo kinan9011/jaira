@@ -83,6 +83,10 @@ type LaneRow struct {
 	Source      string `json:"source"`
 	Tier        string `json:"tier"`
 	Drifted     bool   `json:"drifted"`
+	// Kind and Agentic are the Lane fields of the same names: the editor's rows
+	// are coloured and given their icon as the board's lanes are.
+	Kind    string `json:"kind"`
+	Agentic bool   `json:"agentic"`
 }
 
 // SharedRow is a lane a teammate published under .jaira/shared. Prompt is shown

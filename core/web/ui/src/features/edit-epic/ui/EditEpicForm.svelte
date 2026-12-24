@@ -87,15 +87,15 @@
 
 <style>
   form { display: grid; gap: 0.4rem; margin-top: 0.5rem; }
-  label { display: grid; gap: 0.15rem; font-size: 0.85rem; color: var(--muted); }
+  label { display: grid; gap: 0.15rem; font-size: 0.85rem; color: var(--text2); }
   textarea { font-family: var(--mono); font-size: 0.85rem; resize: vertical; }
   .actions { display: flex; gap: 0.5rem; }
-  .error { margin: 0; color: var(--error); }
-  .keys { display: grid; gap: 0.3rem; border: none; padding: 0; margin: 0; font-size: 0.85rem; color: var(--muted); }
+  .error { margin: 0; color: var(--err-t); }
+  .keys { display: grid; gap: 0.3rem; border: none; padding: 0; margin: 0; font-size: 0.85rem; color: var(--text2); }
   .keys legend { padding: 0; margin-bottom: 0.15rem; }
   .key { display: flex; gap: 0.3rem; }
   .key input + input { flex: 1; min-width: 0; }
-  .bad input + input { border-color: var(--error); }
-  .bad-hint { margin: 0; color: var(--error); font-size: 0.8rem; }
+  .bad input + input { border-color: var(--err-t); }
+  .bad-hint { margin: 0; color: var(--err-t); font-size: 0.8rem; }
   .key .btn { padding: 0.1rem 0.6rem; }
 </style>

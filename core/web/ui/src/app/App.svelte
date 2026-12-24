@@ -73,6 +73,9 @@
 
   const repoInfo = $derived(live.repos.find((r) => r.key === live.repo));
   const listState = $derived(repoListState(live));
+  // The store follows the address only after the page is drawn, so the settings
+  // page takes the repo the address names; an absent or unknown one is the store's.
+  const settingsRepo = $derived(live.repos.some((r) => r.key === route.repo) ? route.repo : live.repo);
   const needs = $derived(needsMe(repoInfo?.error ? null : live.data));
   const lanes = $derived(live.data?.lanes ?? []);
   const same = (x: { id: string; handle: string }) => isOpen(x, route.ticket, panel);
@@ -379,7 +382,7 @@
         <NotesPage repo={live.repo} />
       {:else if route.view === 'settings'}
         {#if live.repo}
-          <SettingsPage repo={live.repo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} />
+          <SettingsPage repo={settingsRepo} board={live.board} mode={theme.mode} onmode={setMode} onwrite={refresh} rev={live.data} />
         {:else}
           <div class="state"><p class="muted">Loading…</p></div>
         {/if}
@@ -463,5 +466,5 @@
   .skel i:first-child { height: 16px; width: 96px; margin: 0 4px 8px; border-radius: var(--r-in); }
   @keyframes wait { to { opacity: 0.45; } }
   @media (max-width: 759px) { .skeleton { padding: 4px 12px 16px; } .skel { flex-basis: 82vw; } }
-  .muted { color: var(--muted); }
+  .muted { color: var(--text2); }
 </style>

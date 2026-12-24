@@ -4,21 +4,26 @@
     chatModelNote, choiceLabel, fetchSettings, boardTicks, parseDays, patchSettings, selection, settle, unsent, withCurrent, withTicks,
     type Settings, type SettingsPatch, type Ticks,
   } from '@/features/edit-settings';
+  import { boardView, setCompact, toggleBand, toggleWiden } from '@/entities/board';
+  import { notify, notifyState, toggle as toggleNotify } from '@/features/notify';
   import { LaneEditor } from '@/widgets/lane-editor';
+  import Choice from '@/shared/ui/Choice.svelte';
   import type { Mode } from '@/shared/lib/theme';
   import { createShown } from '@/shared/lib/shown';
 
   // The terminal's settings screen (S), in the browser: logbook days, agents per
   // ticket, chat model, notes language and the default board, written through
-  // core/settings as the terminal writes them, plus the theme (this browser's
-  // own) and the lane editor. A row saves when it changes and shows the server's
-  // refusal under itself. Notifications are the bell in the header.
-  let { repo, board = '', mode, onmode, onwrite }: {
+  // core/settings as the terminal writes them, plus the lane editor and what is
+  // this browser's own: theme, cards, ring (c), empty lanes (z) and the bell's
+  // notifications. A row saves when it changes and shows the server's refusal
+  // under itself.
+  let { repo, board = '', mode, onmode, onwrite, rev }: {
     repo: string;
     board?: string;
     mode: Mode;
     onmode: (m: Mode) => void;
     onwrite: () => void; // a write that changes what the board shows: the page re-reads it
+    rev: unknown; // changes whenever the live board reloads
   } = $props();
 
   // s holds only what the server said; what is typed or ticked and not saved
@@ -53,6 +58,13 @@
       saved = '';
       void shown.load(r);
     });
+  });
+
+  // A read that failed is tried again on the next board change, which a
+  // reconnect brings too. What is typed lives apart from s and stays.
+  $effect(() => {
+    void rev;
+    untrack(() => loadError && void shown.load(repo));
   });
 
   // Of the saves of a row that were answered, the newest speaks for it: an older
@@ -105,13 +117,17 @@
     void write('days', { logbook_days: r.days });
   }
 
-  async function pick(row: 'dispatch' | 'chat_model' | 'language', e: Event) {
-    const v = (e.currentTarget as HTMLSelectElement).value;
+  const bell = $derived(notifyState(notify.wanted, notify.permission));
+  const options = (values: string[]) => values.map((value) => ({ value, text: choiceLabel(value) }));
+  const THEMES = [{ value: 'system', text: 'System' }, { value: 'light', text: 'Light' }, { value: 'dark', text: 'Dark' }];
+  const DENSITIES = [{ value: 'detailed', text: 'Detailed' }, { value: 'compact', text: 'Compact' }];
+
+  async function pick(row: 'dispatch' | 'chat_model' | 'language', v: string) {
     picks[row] = v;
     await write(row, { [row]: v } as SettingsPatch);
     if (picks[row] === v) delete picks[row];
   }
-  function toggle(key: string, on: boolean) {
+  function tickBox(key: string, on: boolean) {
     ticks[key] = on;
     putBack();
   }
@@ -124,120 +140,119 @@
   }
 </script>
 
+{#snippet choiceRow(id: string, name: string, options: { value: string; text: string }[], value: string, onpick: (v: string) => void, hint: string, error = '')}
+  <div class="set">
+    <strong id="{id}-label">{name}</strong>
+    <Choice {id} labelledby="{id}-label" {options} {value} {onpick} />
+    <span class="sub">{hint}</span>
+    {#if error}<p class="error wide" role="alert">{error}</p>{/if}
+  </div>
+{/snippet}
+
+{#snippet toggleRow(id: string, name: string, on: boolean, flip: () => void, hint: string, disabled = false)}
+  <div class="set">
+    <strong id="{id}-label">{name}</strong>
+    <button type="button" class="sw" {id} role="switch" aria-checked={on} aria-labelledby="{id}-label" aria-describedby="{id}-hint" {disabled} onclick={flip}></button>
+    <span class="sub" id="{id}-hint">{hint}</span>
+  </div>
+{/snippet}
+
 <div class="page">
-  <h2>Settings</h2>
-  {#if loadError}<p class="error" role="alert">{loadError}</p>{/if}
-  <p class="saved" role="status">{saved}</p>
+  <div class="narrow">
+    {#if loadError}<p class="error" role="alert">{loadError}</p>{/if}
 
-  <section>
-    <h3>This browser</h3>
-    <div class="row">
-      <label for="set-theme">Theme</label>
-      <select id="set-theme" value={mode} onchange={(e) => onmode(e.currentTarget.value as Mode)}>
-        <option value="system">system</option>
-        <option value="light">light</option>
-        <option value="dark">dark</option>
-      </select>
-      <p class="hint">Follows the system, or stays light or dark. Remembered by this browser only.</p>
-    </div>
-  </section>
-
-  {#if !s && !loadError}
-    <p class="muted">Loading…</p>
-  {:else if s}
     <section>
-      <h3>Board and agents</h3>
-      <form class="row" onsubmit={saveDays}>
-        <label for="set-days">Logbook on the board</label>
-        <div class="control">
-          <input id="set-days" inputmode="numeric" value={shownDays} oninput={(e) => typeDays(e.currentTarget.value)} aria-invalid={!!errors.days} aria-describedby={errors.days ? 'err-days' : undefined} autocomplete="off" />
-          <button type="submit" disabled={shownDays.trim() === String(s.logbook_days)}>Save</button>
+      <h2>This browser</h2>
+      <div class="sheet">
+        {@render choiceRow('set-theme', 'Theme', THEMES, mode, (v) => onmode(v as Mode), 'Follows the system, or stays light or dark. Remembered by this browser only, like the other rows here.')}
+        {@render choiceRow('set-cards', 'Cards', DENSITIES, boardView.compact ? 'compact' : 'detailed', (v) => setCompact(v === 'compact'), 'Detailed adds the goal line under each title.')}
+        {@render toggleRow('set-ring', 'Ring around worked cards', boardView.band, toggleBand, 'A moving ring marks each card an agent is on or that waits for you. On the board: c.')}
+        {@render toggleRow('set-widen', 'Keep empty lanes wide', boardView.widen, toggleWiden, 'Off, an empty lane shrinks to a strip that still takes a drop. On the board: z.')}
+        {@render toggleRow('set-notify', 'Notify me', bell.on, () => void toggleNotify(), bell.title, bell.disabled)}
+      </div>
+    </section>
+
+    {#if !s && !loadError}
+      <p class="muted">Loading…</p>
+    {:else if s}
+      <section>
+        <div class="head">
+          <h2>Board and agents</h2>
+          <p class="saved" role="status">{saved}</p>
         </div>
-        <p class="hint">Days of the logbook the last lane shows below its tickets, and 'jaira logbook' lists. 0 hides them.</p>
-        {#if errors.days}<p id="err-days" class="error" role="alert">{errors.days}</p>{/if}
-      </form>
+        <div class="sheet">
+          {@render choiceRow('set-dispatch', 'Agents per ticket', options(s.dispatch_choices), picks.dispatch ?? s.dispatch, (v) => pick('dispatch', v),
+            'One per lane: a new agent for each (jaira-dispatcher). One worker: one agent carries the ticket, only a fresh-context lane such as review gets a new one (jaira-worker).', errors.dispatch)}
+          {@render choiceRow('set-model', 'Chat model', options(withCurrent(s.chat_model_choices, s.chat_model)), picks.chat_model ?? s.chat_model, (v) => pick('chat_model', v),
+            `The model the cockpit's explain and discuss chats start on, for everybody on this board (.jaira/chat-model). ${chatModelNote(s)}`, errors.chat_model)}
+          {@render choiceRow('set-lang', 'Notes language', options(withCurrent(s.language_choices, s.language)), picks.language ?? s.language, (v) => pick('language', v),
+            "The language the cockpit shows a review's notes in, rewritten short by a cheap model, for you only. None shows them as the ticket has them.", errors.language)}
 
-      <div class="row">
-        <label for="set-dispatch">Agents per ticket</label>
-        <select id="set-dispatch" value={picks.dispatch ?? s.dispatch} onchange={(e) => pick('dispatch', e)}>
-          {#each s.dispatch_choices as c}<option value={c}>{c}</option>{/each}
-        </select>
-        <p class="hint">lanes: one new agent per lane (jaira-dispatcher). worker: one agent carries the ticket, only a fresh-context lane such as review gets a new one (jaira-worker).</p>
-        {#if errors.dispatch}<p class="error" role="alert">{errors.dispatch}</p>{/if}
-      </div>
+          <form class="set" onsubmit={saveDays}>
+            <label for="set-days"><strong>Logbook on the board</strong></label>
+            <div class="days">
+              <input class="field" id="set-days" inputmode="numeric" value={shownDays} oninput={(e) => typeDays(e.currentTarget.value)} aria-invalid={!!errors.days} aria-describedby={errors.days ? 'err-days' : undefined} autocomplete="off" />
+              <span>days</span>
+              <button class="btn sm" type="submit" disabled={shownDays.trim() === String(s.logbook_days)}>Save</button>
+            </div>
+            <span class="sub">Days of the logbook the last lane shows below its tickets, and 'jaira logbook' lists. 0 hides them.</span>
+            {#if errors.days}<p id="err-days" class="error wide" role="alert">{errors.days}</p>{/if}
+          </form>
+        </div>
+      </section>
 
-      <div class="row">
-        <label for="set-model">Chat model</label>
-        <select id="set-model" value={picks.chat_model ?? s.chat_model} onchange={(e) => pick('chat_model', e)}>
-          {#each withCurrent(s.chat_model_choices, s.chat_model) as c}<option value={c}>{choiceLabel(c)}</option>{/each}
-        </select>
-        <p class="hint">The model the cockpit's explain and discuss chats start on, for everybody on this board (.jaira/chat-model). {chatModelNote(s)}</p>
-        {#if errors.chat_model}<p class="error" role="alert">{errors.chat_model}</p>{/if}
-      </div>
-
-      <div class="row">
-        <label for="set-lang">Notes language</label>
-        <select id="set-lang" value={picks.language ?? s.language} onchange={(e) => pick('language', e)}>
-          {#each withCurrent(s.language_choices, s.language) as c}<option value={c}>{choiceLabel(c)}</option>{/each}
-        </select>
-        <p class="hint">The language the cockpit shows a review's notes in, rewritten short by a cheap model, for you only. none shows them as the ticket has them.</p>
-        {#if errors.language}<p class="error" role="alert">{errors.language}</p>{/if}
-      </div>
-    </section>
+      <section>
+        <h2>Default board</h2>
+        <div class="sheet">
+          <p class="sub">Which lanes and options a new project starts with. With no lane ticked a new board gets the built-ins.</p>
+          <div class="boxes">
+            <fieldset>
+              <legend>Lanes</legend>
+              {#each db!.lanes as l (l.id)}
+                <label class="box"><input type="checkbox" checked={l.on} onchange={(e) => tickBox(`lanes:${l.id}`, e.currentTarget.checked)} /> <span>{l.name || l.id} <code>{l.id}</code></span></label>
+              {/each}
+            </fieldset>
+            <fieldset>
+              <legend>Options ticked on a new ticket</legend>
+              {#each db!.options as o (o.name)}
+                <label class="box"><input type="checkbox" checked={o.on} onchange={(e) => tickBox(`options:${o.name}`, e.currentTarget.checked)} /> <span>{o.name}</span></label>
+              {:else}
+                <p class="muted">No lane asks for an option.</p>
+              {/each}
+            </fieldset>
+          </div>
+          {#each s.default_board.warnings as w}<p class="warn">{w}</p>{/each}
+          <button type="button" class="btn" disabled={!!saving.board} onclick={() => db && write('board', { default_board: selection(db) })}>Save default board</button>
+          {#if errors.board}<p class="error" role="alert">{errors.board}</p>{/if}
+        </div>
+      </section>
+    {/if}
 
     <section>
-      <h3>Default board</h3>
-      <p class="hint">Which lanes and options a new project starts with. With no lane ticked a new board gets the built-ins.</p>
-      <div class="boxes">
-        <fieldset>
-          <legend>Lanes</legend>
-          {#each db!.lanes as l (l.id)}
-            <label class="box"><input type="checkbox" checked={l.on} onchange={(e) => toggle(`lanes:${l.id}`, e.currentTarget.checked)} /> {l.name || l.id} <code>{l.id}</code></label>
-          {/each}
-        </fieldset>
-        <fieldset>
-          <legend>Options ticked on a new ticket</legend>
-          {#each db!.options as o (o.name)}
-            <label class="box"><input type="checkbox" checked={o.on} onchange={(e) => toggle(`options:${o.name}`, e.currentTarget.checked)} /> {o.name}</label>
-          {:else}
-            <p class="muted">No lane asks for an option.</p>
-          {/each}
-        </fieldset>
-      </div>
-      {#each s.default_board.warnings as w}<p class="warn">{w}</p>{/each}
-      <p><button disabled={!!saving.board} onclick={() => db && write('board', { default_board: selection(db) })}>Save default board</button></p>
-      {#if errors.board}<p class="error" role="alert">{errors.board}</p>{/if}
+      <h2>Lanes</h2>
+      <p class="muted">The order here is the order on the board. A lane that holds tickets cannot be switched off.</p>
+      <LaneEditor {repo} {board} {onwrite} {rev} />
     </section>
-  {/if}
-
-  <section>
-    <h3>Lanes</h3>
-    <LaneEditor {repo} {board} {onwrite} />
-  </section>
+  </div>
 </div>
 
 <style>
-  .page { max-width: 52rem; padding: 1rem 1.25rem 2rem; }
-  h2 { font-size: 1.15rem; margin: 0 0 0.25rem; }
-  section { margin-top: 1.4rem; }
-  h3 { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
-  .row { display: grid; gap: 0.25rem; padding: 0.7rem 0; border-top: 1px solid var(--line); }
-  .row > label { font-weight: 600; }
-  .control { display: flex; gap: 0.4rem; }
-  .hint { margin: 0; font-size: 0.82rem; color: var(--muted); }
-  .saved { margin: 0; min-height: 1.2em; font-size: 0.85rem; color: var(--accent); }
-  .muted { color: var(--muted); margin: 0; }
-  .error { margin: 0; color: var(--error); overflow-wrap: anywhere; }
-  .warn { margin: 0.2rem 0; color: var(--waiting); font-size: 0.85rem; }
-  select, input:not([type='checkbox']) { font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.35rem 0.5rem; justify-self: start; }
-  input[aria-invalid='true'] { border-color: var(--error); }
-  input:not([type='checkbox']) { width: 7rem; }
-  .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
-  fieldset { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.4rem 0.7rem 0.6rem; margin: 0; }
-  legend { font-size: 0.8rem; color: var(--muted); padding: 0 0.3rem; }
-  .box { display: flex; align-items: center; gap: 0.45rem; padding: 0.15rem 0; }
-  code { font-family: var(--mono); font-size: 0.85em; color: var(--muted); }
-  button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 0.3rem 0.8rem; cursor: pointer; }
-  button:hover:not(:disabled) { background: var(--hover); }
-  button:disabled { opacity: 0.5; cursor: default; }
+  h2 { margin: 0; }
+  p { margin: 0; }
+  .head { display: flex; align-items: baseline; gap: 12px; }
+  .saved { min-height: 1.2em; font-size: 12px; color: var(--ok-t); }
+  .muted { color: var(--text2); }
+  .error { color: var(--err-t); overflow-wrap: anywhere; }
+  .wide { grid-column: 1 / -1; }
+  .warn { color: var(--t-orange); font-size: 12px; overflow-wrap: anywhere; }
+  .days { display: flex; align-items: center; gap: 8px; }
+  .days input { width: 72px; font-variant-numeric: tabular-nums; }
+  .days input[aria-invalid='true'] { border-color: var(--err); }
+  .sheet > .boxes, .sheet > .sub { margin-bottom: 12px; }
+  .boxes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: 12px; }
+  fieldset { border: 1px solid var(--line); border-radius: var(--r-el); padding: 4px 12px 10px; margin: 0; min-width: 0; }
+  legend { font-size: 12px; color: var(--text2); padding: 0 4px; }
+  .box { display: flex; align-items: center; gap: 8px; padding: 3px 0; overflow-wrap: anywhere; }
+  .box span { min-width: 0; }
+  code { font-family: var(--mono); font-size: 12px; color: var(--text2); }
 </style>

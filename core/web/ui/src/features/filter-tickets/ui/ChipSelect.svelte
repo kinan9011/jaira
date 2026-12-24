@@ -38,12 +38,12 @@
 </div>
 
 <style>
-  .chips { display: grid; gap: 0.15rem; font-size: 0.85rem; color: var(--muted); }
+  .chips { display: grid; gap: 0.15rem; font-size: 0.85rem; color: var(--text2); }
   .row { display: flex; flex-wrap: wrap; gap: 0.3rem; align-items: center; }
-  .pill { display: inline-flex; align-items: center; border: 1px solid var(--line); border-left-width: 4px; border-radius: 999px; background: var(--well); color: var(--text); }
+  .pill { display: inline-flex; align-items: center; border: 1px solid var(--line); border-left-width: 4px; border-radius: 999px; background: var(--body); color: var(--text); }
   .pill button { all: unset; cursor: pointer; padding: 0.2rem 0.35rem; }
   .pill button:focus-visible { outline: 2px solid var(--line); }
-  .remove { color: var(--muted); }
+  .remove { color: var(--text2); }
   .not { border-style: dashed; }
-  .not .toggle { color: var(--muted); }
+  .not .toggle { color: var(--text2); }
 </style>

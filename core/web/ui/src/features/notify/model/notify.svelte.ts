@@ -13,8 +13,24 @@ export const notify = $state<{ wanted: boolean; permission: Permission }>({
   permission: permission(),
 });
 
+// What the bell and the Settings switch say about where notifications stand.
+export function notifyState(wanted: boolean, permission: Permission) {
+  const on = wanted && permission === 'granted';
+  const blocked = permission === 'denied' || permission === 'unsupported';
+  const title =
+    permission === 'unsupported'
+      ? 'This browser has no notifications'
+      : blocked
+        ? 'Notifications are blocked for this site in the browser settings'
+        : on
+          ? 'Notifications on: a ticket that needs you raises one. Click to turn off'
+          : 'Notify me when a ticket needs me. Click to turn on';
+  return { on, disabled: blocked, title };
+}
+
 export async function toggle() {
-  if (notify.wanted) {
+  // Off only what shows on: wanted before the permission was reset asks again.
+  if (notifyState(notify.wanted, notify.permission).on) {
     notify.wanted = false;
     writeSetting(KEY, 'off');
     return;

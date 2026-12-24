@@ -6,7 +6,7 @@ import { say } from '@/shared/lib/toast.svelte';
 import { send, server } from '../api/write';
 import { keyOf, norm } from './drafts';
 import { answerNote } from './panel';
-import { act, drafts, forgetLane, unqueuedOf } from './store.svelte';
+import { act, drafts, unqueuedOf } from './store.svelte';
 
 export const ANSWER = keyOf({ kind: 'new', name: 'answer' });
 const GIVE_BACK = keyOf({ kind: 'new', name: 'give-back' });
@@ -31,19 +31,12 @@ const told = async (t: FullTicket, to: string, sent: Promise<boolean>) => {
 export const accept = (repo: string, t: FullTicket) =>
   told(t, t.panel.accept_to, closing(repo, t.id, 'accept', '/move', { to: t.panel.accept_to, from: t.status }));
 
-// Once the text landed, its lane choice is spent.
-const spent = async (repo: string, id: string, name: string, sent: Promise<boolean>) => {
-  const ok = await sent;
-  if (ok) forgetLane(repo, id, name);
-  return ok;
-};
-
 // The answer is one write: the move carries the note and empties the question it
 // answers. A lane the ticket stays in moves nothing, so there the note is posted
 // by itself, and not twice when an answer was lost on its way back.
 export function sendAnswer(repo: string, t: FullTicket, to: string) {
   const { id, status: from, question } = t;
-  const sent = spent(repo, id, 'answer', drafts.submit(repo, id, ANSWER, async (text) => {
+  const sent = drafts.submit(repo, id, ANSWER, async (text) => {
     drafts.requireSaved(repo, id, ANSWER);
     const note = answerNote(text, question);
     if (to !== from) return send(repo, id, 'POST', '/move', { to, from, note, answers: question });
@@ -51,16 +44,16 @@ export function sendAnswer(repo: string, t: FullTicket, to: string) {
     const last = cur.panel.notes.at(-1)?.text;
     if (cur.question !== question && last && norm(last).trim() === note) return cur;
     return send(repo, id, 'POST', '/notes', { text: note, from, answers: question });
-  }));
+  });
   return to === from ? sent : told(t, to, sent);
 }
 
 export function giveBack(repo: string, t: FullTicket, to: string, from: string) {
   const { id } = t;
-  return told(t, to, spent(repo, id, 'give-back', drafts.submit(repo, id, GIVE_BACK, (note) => {
+  return told(t, to, drafts.submit(repo, id, GIVE_BACK, (note) => {
     drafts.requireSaved(repo, id, GIVE_BACK);
     return send(repo, id, 'POST', '/move', { to, from, note });
-  })));
+  }));
 }
 
 export const reject = (repo: string, id: string, from: string) =>

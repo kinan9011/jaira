@@ -2,6 +2,7 @@
 // steps, and where Give back and Answer may send a ticket.
 import type { BoardLane } from '@/entities/board';
 import { norm, type Slot } from './drafts.ts';
+import { placeOf, type FullTicket } from '../../../entities/ticket/model/full.ts';
 
 export const TABS = ['overview', 'review', 'notes', 'links'] as const;
 export type Tab = (typeof TABS)[number];
@@ -17,6 +18,14 @@ export function tabOf(s: Slot): Tab | '' {
 }
 
 export const nextState = (state: string) => (state === 'doing' ? 'done' : state === 'done' || state === 'superseded' ? 'todo' : 'doing');
+
+// The lane an agent's line is judged by, as the card's: none for a ticket off
+// the board or rejected. A lane the board has no file for is a work lane there.
+export function agentLane(t: FullTicket): BoardLane | undefined {
+  if (placeOf(t) !== 'board' || t.rejected?.kind) return undefined;
+  return t.panel.lanes.find((l) => l.id === t.status)
+    ?? (t.panel.unknown_lane ? { id: t.status, name: t.status, kind: 'work' } : undefined);
+}
 
 // lanes are the ticket's own board's, in board order.
 export const answerLanes = (lanes: BoardLane[]) =>

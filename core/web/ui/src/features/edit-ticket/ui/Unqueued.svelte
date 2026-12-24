@@ -12,6 +12,6 @@
 {/each}
 
 <style>
-  .warning { margin: 0.75rem 0 0; color: var(--error); font-size: 0.9rem; overflow-wrap: anywhere; }
+  .warning { margin: 0.75rem 0 0; color: var(--err-t); font-size: 0.9rem; overflow-wrap: anywhere; }
   button { margin-bottom: 0.4rem; background: none; border: 1px solid var(--line); border-radius: 4px; padding: 0.2rem 0.6rem; }
 </style>

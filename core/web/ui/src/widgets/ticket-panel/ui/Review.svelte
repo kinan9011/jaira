@@ -103,18 +103,18 @@
   h3 { margin: 0 0 0.35rem; }
   h3 small { font-weight: normal; color: var(--text2); margin-left: 0.35rem; }
   p { margin: 0; overflow-wrap: anywhere; }
-  .muted { color: var(--muted); }
+  .muted { color: var(--text2); }
   .meta { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.35rem 1rem; margin: 0; }
-  .meta dt { color: var(--muted); }
+  .meta dt { color: var(--text2); }
   .meta dd { margin: 0; min-width: 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.5rem; }
   .gap { margin: 0 0 0.3rem; flex-basis: 100%; }
   .gap .tag { display: inline-block; margin-right: 0.5rem; padding: 0 0.35rem; font-size: 0.75rem; border: 1px solid currentColor; border-radius: 4px; }
-  .gap.blocker .tag { color: var(--gap-blocker); }
-  .gap.edge .tag { color: var(--gap-edge); }
-  .gap.limit .tag { color: var(--gap-limit); }
-  .gap.elsewhere .tag { color: var(--gap-elsewhere); }
+  .gap.blocker .tag { color: var(--err-t); }
+  .gap.edge .tag { color: var(--t-orange); }
+  .gap.limit .tag { color: var(--text2); }
+  .gap.elsewhere .tag { color: var(--info-t); }
   .text { white-space: pre-wrap; }
   .stat, .shas { font: 12px/18px var(--mono); margin: 0; overflow-x: auto; white-space: pre; }
-  .stat { padding: 12px; border-radius: var(--r-el); background: var(--well); }
+  .stat { padding: 12px; border-radius: var(--r-el); background: var(--body); }
   .shas { white-space: normal; overflow-wrap: anywhere; }
 </style>

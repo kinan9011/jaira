@@ -22,7 +22,7 @@ The person decided these on 2026-12-19. They are not open.
 |---|----------|
 | D1 | The new board replaces `jaira web`. The TUI stays. |
 | D2 | Svelte 5 + Vite + TypeScript stay (`core/web/ui`). `dist` is committed and CI checks it does not differ from a fresh build. |
-| D3 | Dark and light theme. The default follows the OS; a toggle in settings overrides it. |
+| D3 | Dark and light theme. The default follows the OS; System, Light or Dark in settings overrides it. |
 | D4 | Spec, tickets and the page are English. |
 | D5 | One server for all repos `core/project.Load` returns, on the fixed default port 4747 (4242 is Kanzo's). `--port` overrides, `--port 0` picks a free one. A second `jaira web` on a live jaira server POSTs its own root to `/api/repos` (the project list skips a temp-dir board and maps a worktree to its main checkout, so the rescan alone never learns it) and opens the browser; a hub from before the endpoint answers 404/405, and the second one says to restart it. Added roots live in memory until the hub stops or their directory is gone. A remote added or removed while the hub runs is noticed by the 2 s rescan through one stat of the clone's git config, and the repo's handle (store, syncer, fetch loop, watcher) is reopened. |
 | D6 | An empty lane draws as a thin strip (like TUI `z`) and still accepts drops. The board scrolls horizontally. |
@@ -124,7 +124,7 @@ same core function (`core/edit`). Every write answers with the ticket as `jaira 
 | epics: `GET epics`, `POST epics`, `PATCH epics/{name}`, `POST epics/{name}/tickets`, `DELETE epics/{name}/tickets/{id}`, `POST epics/{name}/close`, `.../reopen`, `GET unassigned` | built, the old portal (D9) |
 | `GET lanes` | built (legacy shape: id, name, kind) |
 | `GET/PATCH settings` | the TUI settings screen (`S`): `logbook_days` (0..9999), `dispatch` (lanes\|worker), `chat_model` (the board's `.jaira/chat-model`), `language`, `default_board` `{lanes, options, version}` (a missing or stale `version` is 409 and nothing is written); unknown keys and out-of-range values 400, written through `settings.Update`; the theme is client-side; **built** (095710) |
-| `GET lane-editor`, `POST lane-editor/lanes` `{id}`, `DELETE lane-editor/lanes/{id}`, `POST .../lanes/{id}/move` `{delta}`, `.../publish`, `.../refresh`, `POST lane-editor/adopt` `{folder, id, overwrite}` | the TUI lane screen: the default board's lanes, by id, never by path (404 for an unknown id or folder); the same refusals as `jaira lanes` (a lane holding tickets, a move past either end: 409); **built** (095710) |
+| `GET lane-editor`, `POST lane-editor/lanes` `{id}`, `DELETE lane-editor/lanes/{id}`, `POST .../lanes/{id}/move` `{delta}`, `.../publish`, `.../refresh`, `POST lane-editor/adopt` `{folder, id, overwrite}` | the TUI lane screen: the default board's lanes, by id, never by path (404 for an unknown id or folder); the same refusals as `jaira lanes` (a lane holding tickets, a move past either end: 409); **built** (095710). Each lane row has `id`, `name`, `description`, `source`, `tier`, `drifted`, `kind` and `agentic` (815N4H) |
 | `GET/PUT lane-editor/lanes/{id}/file`, `POST lane-editor/new` | a lane file as text with its version (sha256); a save that does not parse, is over 1 MiB, keeps no id, or names the placeholder id is 400/409 and writes nothing; a stale version 409; a project lane is written through to its catalogue twin as the TUI does; **built** (095710) |
 | `GET release-notes` | what `jaira update` shows: the embedded notes since this board's last build |
 
@@ -266,7 +266,9 @@ what was read).
     field, a lane choice and one button. Long text scrolls
     inside the box, so the buttons are in view without scrolling at 1440x900
     and 390x844. Below it: a blocked ticket's reason and the agent at work on
-    it, by the card's rule (a work lane, a session that has not gone quiet). Both decisions are offered only where the ticket takes a move.
+    it, by the card's rule (a work lane, a session that has not gone quiet; a
+    lane the board has no file for counts as a work lane, and a ticket that is
+    filed, only on its ref or rejected names no agent). Both decisions are offered only where the ticket takes a move.
   - **Tabs** Overview, Review, Notes (with their number) and Links (with their
     number), chosen with the arrow keys, Home and End. The panel opens on
     Review for a ticket in sign-off, else on Overview, once per opened ticket;
@@ -300,13 +302,15 @@ what was read).
   - **Give back** is the same move with the note alone; earlier lanes that
     neither park nor wait for a question are offered, `in-progress` preselected.
   - A lane picked for Answer or Give back stays with the typed text, also over a
-    closed dialog or another ticket, until the text is sent or discarded, or
-    another question replaces the one it was picked for.
+    closed dialog or another ticket, until the text is sent, discarded or
+    emptied by hand, or another question replaces the one it was picked for.
 - **Epics view**: two equal columns, one below 1180px: tickets in no epic on
   the left, one sheet per epic on the right with title, short name, Edit and
   Close or Reopen, description, external keys, text, a progress meter (done
   green, signoff orange) and one line per ticket (x takes it out; a follow-up
-  has none). The filters sit in one `Filters` menu, what is set shows beside it
+  has none). A long short name wraps, so it can be read whole. At any width a
+  ticket's line takes a second one when its marks and lane do not fit; the lane
+  pill is at most 12rem wide, and a longer lane name ends in an ellipsis. The filters sit in one `Filters` menu, what is set shows beside it
   with an x each, and the address keeps them (`?q=`, `lane=`, `not-lane=` and
   so on). An empty epic says "No tickets yet. Your teamlead proposes them."
 - **Create epic**: a dialog over any page (header button or `n`) with Name and
@@ -328,6 +332,31 @@ what was read).
   tickets). Unplaced milestones are boxes under the picture. At phone width the
   picture scrolls sideways in its frame and the sheet sits under it; opening a
   milestone scrolls the sheet into view.
+- **Settings**: three sheets of rows and the lanes. *This browser* (remembered
+  by it): theme, cards (Detailed or Compact), and switches for the ring (`c`),
+  wide empty lanes (`z`) and Notify me, which is the header's bell: off,
+  disabled and with the reason where the browser blocks or lacks notifications.
+  A click turns it off only while it shows on; otherwise it turns it on, and
+  asks the browser first where the browser has not been answered yet.
+  *Board and agents*: agents per ticket, chat model, notes language and logbook
+  days (days have a Save button). A choice of up to four values is a segmented
+  control, a longer one (also a hand-written value) a dropdown; a row saves when
+  it changes, and a refused pick goes back to the saved value with the server's
+  words under the row. *Default board*: the lanes and options a new board gets.
+  *Lanes*: the default board's lanes in order, each with Edit, Publish, Refresh
+  when drifted, up, down and an on/off switch; lanes that are off (built in or
+  in the catalogue) follow under their own heading. Switching off removes the
+  lane's file and asks once; switching on is one click; a lane that holds
+  tickets is refused at its row. Under them: New lane, the lane file, the lanes
+  teammates shared and the loader's warnings.
+- A read of Settings or of its lane editor that failed is tried again on the
+  next board change, which a reconnect brings too; typed text stays.
+- **Release notes**: every version on one page, newest first, the unread ones
+  marked New; what is not released yet reads "Next release, On this branch".
+  A line to act on is marked, backticks are code. The left arrow key brings the
+  older version's heading to the top, the right arrow the newer, counted from
+  the version being read: the last one whose heading has reached the top.
+  The page opens at its top, and opening it marks the notes as read.
 - Dark and light follow `prefers-color-scheme`; settings override (D3).
 
 ## Card spec
@@ -342,7 +371,7 @@ and `+n` for the others; the assignee as an avatar with their first letter, in
 another colour when it is not me, the whole name as tooltip and accessible name.
 
 **Title**, two lines at most; bold when selected. **Goal**, one line, left out
-when empty.
+when empty, and on compact cards (Settings, per browser).
 
 **Row of facts**, wrapping:
 
@@ -367,7 +396,7 @@ a claim (`card.band` agent or review) or a session that names the ticket and has
 checkpointed within `stale_after_ms`. A quiet session is never shown.
 
 **Ring.** A ring runs round a card an agent works or that waits for a person, in
-the lane's colour. `c` switches it off; under `prefers-reduced-motion` it stands
+the lane's colour. `c` and Settings switch it off; under `prefers-reduced-motion` it stands
 still.
 
 **Selection**: the open card has a heavy ring, the current card (keyboard

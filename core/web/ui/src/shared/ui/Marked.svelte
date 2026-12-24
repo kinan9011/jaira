@@ -8,5 +8,5 @@
 {#each parts(text, words) as p, i}{#if i % 2}<mark>{p}</mark>{:else}{p}{/if}{/each}
 
 <style>
-  mark { background: color-mix(in srgb, var(--waiting) 35%, transparent); color: inherit; border-radius: 2px; }
+  mark { background: color-mix(in srgb, var(--t-orange) 35%, transparent); color: inherit; border-radius: 2px; }
 </style>

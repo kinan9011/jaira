@@ -76,7 +76,7 @@
 </div>
 
 <style>
-  .flow { flex: none; margin: 0 20px 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--track) transparent; }
+  .flow { flex: none; margin: 0 20px 8px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--neutral) transparent; }
   .stages { position: relative; display: flex; padding-bottom: 6px; }
   .stage { flex: 1 1 0; min-width: 0; padding: 6px 6px 8px; border: 0; border-radius: var(--r-in); background: none; text-align: left; }
   .stage:hover { background: var(--hover); }

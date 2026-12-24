@@ -39,16 +39,6 @@
 [data-theme='light'] { color-scheme: light; }
 [data-theme='dark'] { color-scheme: dark; --lane-l: 0.8; --lane-c: 0.12; }
 
-/* Old names, for the pages not redone yet. 815N4H removes this block. */
-:root {
-  --bg: var(--body); --panel: var(--surface); --card: var(--surface); --well: var(--body);
-  --muted: var(--text2); --track: var(--neutral);
-  --waiting: var(--t-orange); --gap-edge: var(--t-orange); --flag-signoff: var(--t-orange);
-  --error: var(--err-t); --gap-blocker: var(--err-t); --flag-answer: var(--err-t);
-  --gap-limit: var(--text2); --gap-elsewhere: var(--info-t);
-  --shadow: var(--sh-low); --radius-sm: var(--r-in); --ease: var(--fast) var(--curve);
-}
-
 *, *::before, *::after { box-sizing: border-box; }
 html, body { height: 100%; }
 body {
@@ -124,6 +114,19 @@ dialog.modal[open] { animation: dialog-in 400ms var(--curve); }
 .sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 99px; background: #fff; transition: transform var(--med) var(--curve); }
 .sw[aria-checked='true'] { background: var(--info); }
 .sw[aria-checked='true']::after { transform: translateX(16px); }
+.sw:disabled { opacity: 0.5; cursor: default; }
+/* A page of sheets and setting rows (Settings, Release notes, Logbook). Under
+   .page, as the ticket panel has a .narrow of its own. */
+.page:has(> .narrow) { padding: 4px 20px 40px; }
+.page > .narrow { max-width: 720px; display: flex; flex-direction: column; gap: 28px; }
+.page > .narrow > section { display: flex; flex-direction: column; gap: 8px; }
+.page > .narrow .sheet { background: var(--surface); border-radius: var(--r-box); box-shadow: 0 0 0 1px var(--line); padding: 16px; }
+.page > .narrow .set { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.page > .narrow .set:first-child { padding-top: 0; }
+.page > .narrow .set:last-child { border: 0; padding-bottom: 0; }
+.page > .narrow .sub { margin: 0; font-size: 12px; color: var(--text2); overflow-wrap: anywhere; }
+.page > .narrow .set > .sub { grid-column: 1; }
+.page > .narrow .set > :nth-child(2):not(.sub) { grid-row: 1 / 3; grid-column: 2; }
 /* The dashed box a list shows while it is empty. */
 .drophint { margin: 0; min-height: 56px; display: grid; place-items: center; padding: 8px; border-radius: var(--r-box); border: 1.5px dashed var(--line2); color: var(--text2); font-size: 12px; text-align: center; }
 
@@ -131,6 +134,9 @@ dialog.modal[open] { animation: dialog-in 400ms var(--curve); }
   .btn:not(.sm) { min-height: 44px; }
   .btn.ico:not(.sm) { min-width: 44px; }
   .chip button::after { inset: -10px; }
+  .page:has(> .narrow) { padding: 4px 12px 32px; }
+  .page > .narrow .set { grid-template-columns: minmax(0, 1fr); }
+  .page > .narrow .set > :nth-child(2):not(.sub) { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 8px; }
 }
 /* Motion off; what carries a state by moving keeps a still form of its own (BoardCard). */
 @media (prefers-reduced-motion: reduce) {

@@ -14,5 +14,8 @@
     border-radius: 999px;
     background: color-mix(in srgb, currentColor 12%, transparent);
     white-space: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 </style>

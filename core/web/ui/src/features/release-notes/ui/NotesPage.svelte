@@ -1,11 +1,18 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { markSeen, release } from '../model/release.svelte';
 
   let { repo }: { repo: string } = $props();
 
-  let at = $state(0); // index into notes, 0 is the newest
+  // The newest is first; the first release.unread of them are new.
   const info = $derived(release.info);
-  const entry = $derived(info?.notes[at]);
+  let root: HTMLElement;
+  // The version the arrows are on, and where its jump left the scroller.
+  let at = 0;
+  let left = -1;
+
+  // All views share one scroller: the page before must not decide where this one starts.
+  onMount(() => root.closest('.view')!.scrollTo(0, 0));
 
   // Opening the view is reading it: the same record the terminal board writes.
   // An effect, not onMount: on a reload the page mounts before the fetch answers.
@@ -17,17 +24,23 @@
     }
   });
 
-  const older = () => {
-    if (info && at < info.notes.length - 1) at++;
-  };
-  const newer = () => {
-    if (at > 0) at--;
-  };
+  // Left goes to the older version, right to the newer, its heading at the top.
   function onkey(e: KeyboardEvent) {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     if ((e.target as Element | null)?.closest?.('input, textarea, select, [contenteditable]')) return;
-    if (e.key === 'ArrowLeft') older();
-    else if (e.key === 'ArrowRight') newer();
+    const step = e.key === 'ArrowLeft' ? 1 : e.key === 'ArrowRight' ? -1 : 0;
+    const heads = [...root.querySelectorAll('h2')];
+    const view = root.closest('.view');
+    if (!step || !heads.length || !view) return;
+    // Scrolled by hand: the release being read is the last one whose heading has
+    // reached the top. After a jump the count holds: a short last one never gets there.
+    if (view.scrollTop !== left) {
+      const line = view.getBoundingClientRect().top + 16;
+      at = Math.max(heads.findLastIndex((h) => h.getBoundingClientRect().top <= line), 0);
+    }
+    at = Math.min(Math.max(at + step, 0), heads.length - 1);
+    heads[at].scrollIntoView({ block: 'start' });
+    left = view.scrollTop;
   }
 
   // Backticks mark code, as the notes are written; nothing else is markup.
@@ -36,59 +49,51 @@
 
 <svelte:window onkeydown={onkey} />
 
-<div class="notes">
-  {#if release.error && !info}
-    <p>The release notes could not be loaded.</p>
-    <p class="muted">{release.error}</p>
-  {:else if !info}
-    <p class="muted">Loading…</p>
-  {:else if !entry}
-    <p class="muted">This build carries no release notes.</p>
-  {:else}
-    <h2>
-      What is new
-      {#if release.unread > 0}<span class="muted">since {info.since} · {release.unread} unread</span>{/if}
-    </h2>
-    <div class="pager">
-      <button onclick={older} disabled={at >= info.notes.length - 1} aria-label="Older version">←</button>
-      <h3>
-        {entry.version}
-        {#if at < release.unread}<span class="new">new</span>{/if}
-      </h3>
-      <span class="muted pos">{at + 1}/{info.notes.length}</span>
-      <button onclick={newer} disabled={at === 0} aria-label="Newer version">→</button>
-    </div>
-    <ul>
-      {#each entry.changes as c}
-        <li class:important={c.important}>
-          {#if c.important}<span class="bang" title="Needs you to act">!</span>{/if}
-          <span>{#each parts(c.text) as p}{#if p.code}<code>{p.t}</code>{:else}{p.t}{/if}{/each}</span>
-        </li>
+<div class="page notes" bind:this={root}>
+  <div class="narrow">
+    {#if release.error && !info}
+      <p>The release notes could not be loaded.</p>
+      <p class="muted">{release.error}</p>
+    {:else if !info}
+      <p class="muted">Loading…</p>
+    {:else if !info.notes.length}
+      <p class="muted">This build carries no release notes.</p>
+    {:else}
+      {#if release.unread > 0}<p class="muted">What is new since {info.since} · {release.unread} unread</p>{/if}
+      {#each info.notes as entry, i (entry.version)}
+        <section>
+          <div class="head">
+            <h2>{entry.version === 'Unreleased' ? 'Next release' : entry.version}</h2>
+            {#if entry.version === 'Unreleased'}<span class="badge blue">On this branch</span>{/if}
+            {#if i < release.unread}<span class="badge blue">New</span>{/if}
+          </div>
+          <div class="sheet">
+            <ul>
+              {#each entry.changes as c}
+                <li class:important={c.important}>
+                  {#if c.important}<span class="bang" title="Needs you to act">!</span>{/if}
+                  <span>{#each parts(c.text) as p}{#if p.code}<code>{p.t}</code>{:else}{p.t}{/if}{/each}</span>
+                </li>
+              {/each}
+            </ul>
+          </div>
+        </section>
       {/each}
-    </ul>
-  {/if}
+    {/if}
+  </div>
 </div>
 
 <style>
-  .notes { padding: 0.25rem 1.25rem 1.25rem; max-width: 52rem; }
-  h2 { margin: 0.5rem 0 0.75rem; font-size: 1.05rem; font-weight: 650; }
-  h2 .muted { font-weight: 400; font-size: 0.85rem; margin-left: 0.4rem; }
-  .pager { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
-  .pager button {
-    border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel);
-    padding: 0.2rem 0.6rem; transition: background var(--ease);
-  }
-  .pager button:hover:not(:disabled) { background: var(--hover); }
-  .pager button:disabled { opacity: 0.35; cursor: default; }
-  h3 { margin: 0; font-size: 1rem; font-weight: 650; }
-  .pos { font-variant-numeric: tabular-nums; font-size: 0.85rem; }
-  .new { margin-left: 0.4rem; padding: 0.05rem 0.4rem; border-radius: 99px; font-size: 0.72rem; font-weight: 600; background: var(--accent); color: var(--bg); }
+  p { margin: 0; }
+  .head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  h2 { margin: 0; scroll-margin-top: 8px; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { display: flex; gap: 0.6rem; padding: 0.45rem 0; border-bottom: 1px solid var(--line); line-height: 1.45; overflow-wrap: anywhere; }
-  li::before { content: '-'; color: var(--muted); }
-  li.important { color: var(--waiting); font-weight: 600; }
-  li.important::before { content: none; }
+  li { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  li:first-child { padding-top: 0; }
+  li:last-child { border: 0; padding-bottom: 0; }
+  li > span:last-child { min-width: 0; }
+  li.important { color: var(--t-orange); font-weight: 600; }
   .bang { flex: none; width: 1ch; text-align: center; }
-  code { font-family: var(--mono); font-size: 0.92em; background: var(--well); padding: 0 0.25rem; border-radius: 4px; }
-  .muted { color: var(--muted); }
+  code { font-family: var(--mono); font-size: 12px; background: var(--neutral); padding: 0 4px; border-radius: 4px; }
+  .muted { color: var(--text2); }
 </style>

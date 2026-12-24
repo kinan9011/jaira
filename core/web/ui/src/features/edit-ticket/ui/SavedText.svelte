@@ -121,18 +121,18 @@
   .slot { flex: 1; min-width: 0; display: grid; gap: 0.2rem; }
   textarea, input, select {
     width: 100%; margin: 0; padding: 0.15rem 0.35rem; font: inherit; color: inherit;
-    background: none; border: 1px solid transparent; border-radius: var(--radius-sm);
+    background: none; border: 1px solid transparent; border-radius: var(--r-in);
   }
   textarea { resize: none; overflow: auto; overflow-wrap: anywhere; }
-  select { width: auto; justify-self: start; border-color: var(--line); background: var(--panel); }
+  select { width: auto; justify-self: start; border-color: var(--line); background: var(--surface); }
   textarea:not([readonly]):hover, input:not([readonly]):hover { border-color: var(--line); }
-  textarea:focus, input:focus { border-color: var(--accent); background: var(--well); }
+  textarea:focus, input:focus { border-color: var(--accent); background: var(--body); }
   .big { font-size: 1.25rem; font-weight: 650; }
   .row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0; font-size: 0.85rem; }
-  .err { color: var(--error); overflow-wrap: anywhere; }
-  .muted { color: var(--muted); font-size: 0.85rem; }
-  .box { border: 1px solid var(--waiting); border-radius: var(--radius-sm); padding: 0.5rem 0.6rem; display: grid; gap: 0.3rem; font-size: 0.85rem; }
-  .theirs { margin: 0; max-height: 12rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--well); padding: 0.35rem; }
+  .err { color: var(--err-t); overflow-wrap: anywhere; }
+  .muted { color: var(--text2); font-size: 0.85rem; }
+  .box { border: 1px solid var(--t-orange); border-radius: var(--r-in); padding: 0.5rem 0.6rem; display: grid; gap: 0.3rem; font-size: 0.85rem; }
+  .theirs { margin: 0; max-height: 12rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--body); padding: 0.35rem; }
   button { border: 1px solid var(--line); border-radius: 4px; background: none; padding: 0.1rem 0.5rem; }
   button:hover { background: var(--hover); }
 </style>
