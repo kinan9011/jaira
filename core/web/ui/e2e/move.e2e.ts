@@ -4990,25 +4990,31 @@ for (const width of [390, 1440]) {
   });
 }
 
-test('no combination of marks and lane id takes an epic ticket row out of its frame or cuts an ordinary lane name, at phone and desktop width', async (t) => {
+test('no combination of marks and lane id takes an epic ticket row out of its frame or cuts an ordinary lane name, from phone to desktop width', async (t) => {
   const tickets: object[] = [];
   const lanes = ['in-progress', 'pre-process', 'signoff', 'x'.repeat(51), 'waiting-for-the-security-team-to-answer-the-question'];
   for (const lane of lanes) for (const direct of [true, false])
     for (const via of direct ? [''] : ['', '01ABCDEFGHJKMNPQRSTVWXYZ12'])
       for (const [place, done, rejected] of [['board', false, ''], ['ref', false, ''], ['logbook', false, ''], ['logbook', true, ''], ['archive', false, ''], ['archive', false, 'duplicate']] as const)
-        for (const behind_ref of [false, true]) {
-          const n = String(tickets.length).padStart(2, '0');
-          tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}ABCD`.slice(0, 6), title: `A ticket with a title long enough to be cut ${n}`, lane, done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee: 'Somebody With A Long Name' });
+        for (const behind_ref of [false, true])
+          for (const [title, assignee] of [['Short', 'e2e'], ['Short', 'Somebody With A Long Name'], ['A ticket with a title long enough to be cut', 'Somebody With A Long Name']]) {
+          const n = String(tickets.length).padStart(3, '0');
+          tickets.push({ id: `01ZZZZZZZZZZZZZZZZZZZ${n}AB`, handle: `T${n}AB`, title, lane, done, direct, via: via || undefined, place, rejected: rejected || undefined, behind_ref, assignee });
         }
   await epicsAnswer(t, { tickets, total: tickets.length }, 390);
   await page.locator('article li.mini').nth(tickets.length - 1).waitFor();
-  for (const width of [390, 1440]) {
+  for (const width of [390, 760, 820, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     const out = await page.locator('article li.mini').evaluateAll((rows) => rows.flatMap((li) => {
       const r = li.getBoundingClientRect();
       const bad = [...li.querySelectorAll('*')].filter((c) => !c.closest('.sr') && c.getClientRects().length > 0 && (c.getBoundingClientRect().right > r.right + 0.5 || c.getBoundingClientRect().left < r.left - 0.5));
       const name = li.querySelector('.lane > span')!;
-      const cut = ['in-progress', 'pre-process', 'signoff'].includes(name.textContent!) && name.scrollWidth > name.clientWidth;
+      // The pill against its own full width: scrollWidth is a whole number, and
+      // a fraction of a pixel short already costs letters.
+      const drawn = name.getBoundingClientRect().width;
+      name.style.flex = 'none';
+      const cut = ['in-progress', 'pre-process', 'signoff'].includes(name.textContent!) && drawn > 0 && name.getBoundingClientRect().width > drawn + 0.001;
+      name.style.flex = '';
       return bad.length || cut || r.right > innerWidth ? [`${li.textContent!.replace(/\s+/g, ' ')}: ${cut ? 'lane name cut ' : ''}${bad.map((c) => c.className)}`] : [];
     }));
     assert.deepEqual(out, [], `${width}px`);
