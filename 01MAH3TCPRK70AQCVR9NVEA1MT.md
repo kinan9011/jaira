@@ -24,14 +24,19 @@ related:
 follows: 01MAG4MVBDFWPVRN58WYXE0N4S
 commits: []
 created-at: 2026-12-23T09:30:49Z
-updated-at: 2026-12-24T06:54:12Z
+updated-at: 2026-12-24T06:57:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-630185
 claimed-at: 2026-12-24T05:41:55Z
 outcome-what: "Leaving a lane that requires a question now empties the question field, once in core/move.Move, and keeps its text as one 'Question was:' note. The web board and the terminal board tell Move which question their screen showed ('none' included): only that one is emptied; jaira move and an older page keep the read at move time. An open question in any lane but the terminal one says Asks you (card, ring, flow map, count, h), signoff and parked tickets included; a parked ticket offers its parking lane preselected. Spec, docs, skills, release note and dist updated."
 outcome-why: "An answered question stayed set in every later lane up to done, so the web board counted and listed tickets nobody had to answer. Emptying it must not take along a question nobody has read."
 outcome-resolves: "All DoD items ticked: a move out of a question lane empties the field and keeps the text; a question set in a work lane, given with --question, or not shown on the screen stays; refused moves change nothing; old answered questions are not rewritten and the release note names 'jaira set <id> question='. Critique points and the hunter's blocker closed; the custom-lane contract edge is a documented limit, no code. Categories: concurrency (question set between screen and write at every caller, two movers), error paths (refused move), unusual input (none shown, blank, multi-line), permissions (no new right). This round: npm test 407/407, go vet, go test -race core/move core/web internal/cli internal/tui core/release ok, affected e2e Chromium 113/113, Firefox 112 pass 1 skip; whole suites left to testing. Review fix-now closed: the 6NACPE release note no longer says a blocked ticket offers no answer box; go test ./core/release ok."
-review-summary: "none"
+review-summary: |-
+  When a ticket leaves a lane that requires a question (human on the shipped board), the move now empties the question field and keeps the text as one note, 'Question was: ...'. This happens in one place, core/move.Move, so jaira move, the web board and the terminal board all do it, forced moves and parking included.
+  A question nobody has seen is not lost: the web board and the terminal board tell the move which question their screen had read, and only that one is emptied. A question given with the move (--question), set in a work lane, or asked by another session in the meantime stays.
+  Because a set question field now means an open question, the web board says 'Asks you' for it in every lane but the last, with ring, flow map mark, the count beside Board and the needs-me filter (h). A parked ticket gets the answer box with its parked lane preselected, so answering does not unpark it.
+  Tickets with an old answered question are not rewritten; the release note names 'jaira set <id> question=' to empty them.
+  How it was reviewed: an earlier review read the whole change at dae06f86. This one is a delta review from dae06f86 to 2254db47: one line of the release note 6NACPE.md, corrected as that review asked. It did not hunt the rest of the code again. It did run the Go tests of core/move and core/release, the question, send-back and web-move tests of internal/cli and internal/tui, and the steps under 'check' in Chromium against a build of 2254db47; all passed. The full test suites are the testing lane's result, not repeated here.
 round: 5
 back-from: review
 back-by: lane
