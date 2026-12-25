@@ -1,7 +1,7 @@
 ---
 id: 01MAEE4B7FCGW4NSDSMKFXDNZS
 title: "Web Settings: saving the default board undoes a change made elsewhere since the page was read"
-status: review
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,19 +18,43 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
-commits: []
+commits:
+  - 2279aecd6d4a885f383fccbe8249873d5592e449
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:33:18Z
-updated-at: 2026-12-22T13:53:22Z
+updated-at: 2026-12-22T14:25:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:00:56Z
 outcome-what: A default-board save now names the version it read (hash of what is on plus warnings) and is refused 409 when the board changed; check and write are under a lock file; the Save button is disabled while its own save is out.
 outcome-why: "The whole selection was saved unchecked, so it silently undid a lane or option changed elsewhere since the page was read."
 outcome-resolves: "A stale or missing version writes nothing and shows a message; ticks stay, other boxes show the disk, a second press saves both. Checked: concurrency (lock file, two repos/servers; terminal and editor take no lock), error paths (409 writes nothing, lost answer re-reads), unusual input (no version, broken or missing file), permissions (nothing new trusted from the client)."
-review-summary: none
-review-gaps: "none to cut (read at 076ea98a). Considered and left: the lanes and options lists in defaultBoardNow, because Selected also returns what is off and hashing its maps would refuse a save after a new lane that is off; LockFile, sha and ErrConflict are the existing helpers; MkdirAll before the lock is the pattern of settings.Update."
+review-summary: "The settings answer now carries a version of the default board: a hash of the lanes and options that are on, plus the warnings. Save default board sends that version back. If the board was changed meanwhile, in another tab, in the terminal or in the file, the save is answered 409 and nothing of the request is written. The check and the write happen under one lock file, so two web servers or two repositories cannot slip past each other. On the page the person's own ticks stay, the other boxes are read again, and a second press saves both changes. The button is off while its own save is out, so a save never refuses itself. Checked by a run: editing a lane file in the lane editor on the same page does not cause a false refusal."
+review-gaps: |-
+  note: limit: the terminal and a text editor do not take the lock, so a change they make in the milliseconds between check and write is not seen (planning note).
+  note: limit: a save that names a lane whose file has left the catalogue answers 400 and not 409; it writes nothing, and the page reads the boxes again.
+  note: elsewhere: internal/tui/defaultboard.go save() - the terminal's default board screen still overwrites a change made elsewhere; filed as 3MK5JX
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (TestWebDefaultBoard*, e2e default-board tests). Real servers: stale or missing version 409 and nothing written, logbook_days in the same request included; two servers saving at once, 30 rounds, always one 200 and one 409."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 1 pre-existing already filed as 3MK5JX"
+review-verdict: "accept: all four definition-of-done items hold in the code; the version, lock and refusal tests pass at ebb050a7; no blocker"
+review-round: 1
+review-verdict-gaps: |-
+  note: limit: the terminal and a text editor do not take the lock, so a change they make in the milliseconds between check and write is not seen (planning note).
+  note: limit: a save that names a lane whose file has left the catalogue answers 400 and not 409; it writes nothing, and the page reads the boxes again.
+  note: elsewhere: internal/tui/defaultboard.go save() - the terminal's default board screen still overwrites a change made elsewhere; filed as 3MK5JX
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose Settings in the sidebar (or press S). Scroll to Default board. Open the same page in a second browser tab.
+  5. In tab 2 untick the first lane and press Save default board -> "Saved".
+  6. In tab 1, without reloading, untick the second lane and press Save default board -> a red line says the default board changed since this page read it. The first lane is now unticked too, your tick on the second lane is still there.
+  7. Press Save default board again in tab 1 -> "Saved". Reload tab 2 -> both lanes are unticked.
 ---
 
 # Web Settings: saving the default board undoes a change made elsewhere since the page was read
@@ -80,3 +104,6 @@ The other settings rows send one value each and undo nothing, so they get no ver
 - **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 1 finding (0 change, 1 pre-existing), first hunt; concurrency, error paths, input, permissions checked; files: core/web/config.go internal/cli/web_config.go core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/features/edit-settings/model/types.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: core/web/config.go internal/cli/web_config.go core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/features/edit-settings/model/types.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/web/config.go internal/cli/web_config.go core/web/ui/src/features/edit-settings/model/settings.ts core/web/ui/src/features/edit-settings/model/types.ts core/web/ui/src/pages/settings/ui/SettingsPage.svelte
+- **2026-12-22 13:59 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: a default-board save names the version it read and is refused 409 when the board changed; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing for a person; the terminal screen has the same fault, 3MK5JX
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word

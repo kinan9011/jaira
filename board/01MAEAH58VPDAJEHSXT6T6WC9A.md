@@ -1,7 +1,7 @@
 ---
 id: 01MAEAH58VPDAJEHSXT6T6WC9A
 title: "Web: a ticket write that was saved answers 500 when its ref cannot be queued"
-status: review
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,25 +18,54 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
-commits: []
+commits:
+  - 75f07c250d788b1e77b6a6841dfb4abcd96640af
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - ebb050a715347ce017f9eede43eef45d1c90116b
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T07:30:23Z
-updated-at: 2026-12-22T13:53:42Z
+updated-at: 2026-12-22T14:26:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:01Z
 outcome-what: "The web's ticket writes queue through internal/cli/web_late.go: a queueing failure no longer fails a saved write. Answers name queued IDs, unqueued IDs with their text, and not_queued; the page shows each warning on its ticket, in the new-ticket form and the move dialog, and clears it only for a queued ID, ordered by send."
 outcome-why: "A saved write was answered 500, so pressing again wrote it twice and multi-step writes stopped half way."
 outcome-resolves: "Every ticket write, create included, answers 200 when saved and unqueued; two-clone tests prove the advice; npm test 475/475, e2e 115/115 Chromium and Firefox, go vet and go test -race ./... green. Checked: overlapping writes, refused writes keep their status, no-change writes, a late create failure."
-review-summary: none
+review-summary: "A ticket write from the web board that is saved but cannot be queued for the remote now answers 200 with the ticket, where it answered 500. A recorder used only by the web remembers what each request queued and what it could not, and lets a write of several steps finish: archive, logbook, reject, delete and a lane that files its oldest ticket all complete. The answer carries queued, unqueued and not_queued. The page shows the text beside the saved result in the ticket panel, the new-ticket form and the move dialog until it is dismissed or that ticket is queued. A create that fails in a later step answers 200 with the text too, so nobody makes the ticket twice. The text says what to do, and tests with two clones follow it."
 round: 3
 back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  Round 1 folded msRecorder and recordLog into lateRecorder, dropped the untrue fallback of msDone, folded three send hooks and four copies of the send step into noted in shared/lib/push.ts, and brought spec lines 104 and 109 up to date. Round 2 at 65265fbc: all three made as asked, no export, import or index entry left over. Left: draft.svelte.ts of create-ticket uses the type Draft without importing it, older than this branch; Recorded.add beside note; Unqueued.svelte beside the loop in RoadmapPage.svelte; the not_queued text of a bulk move can name a ticket a later move of the batch queued.
-  Round 3 at fd20f159: none to cut. Recorded.into replaces the three ifs that a refused move would have repeated; writeFailure takes the record as a parameter, which only the ticket writes fill.
-test-verdict: "pass: 14c52ae4, own clone: go vet ok, core/web ok, internal/cli ok on the second -race run (first run red in one timing subtest, see note), npm test 477/477, build leaves dist unchanged, e2e 120/120 Chromium and Firefox. By hand with a second clone: after an unqueued note, title and tag the new message followed word for word delivers all three; a refused single move with typed text and a broken queue answers 409 with not_queued, keeps text and lane, claims nothing when nothing was typed."
+  note: edge: leaving the form of an empty new ticket takes the ticket back; when that delete cannot be queued the page says "Empty ticket removed", but the ticket is still on its ref and comes back as a card, and the warning shows only once that card is opened. Confirmed by a run of the delete (200 with unqueued, a read still finds the ticket); the page side by reading. Needs the queue to break between create and leaving. Fix: show the warning in that notice (core/web/ui/src/features/create-ticket/model/draft.ts leave(), core/web/ui/src/app/App.svelte)
+  note: edge: in a bulk move not_queued can still name a ticket that a later move of the same request queued, while unqueued no longer does; core/web/write.go Recorded.add. Fix: build the text from unqueued
+  note: limit: reloading the page forgets the warnings, as for milestones
+  note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
+  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; filed as R0FRJ0
+test-verdict: "pass: ebb050a7 changed test code only (internal/cli/web_late_test.go) and the reject test is stable: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised 200 of 200 under -race, internal/cli whole package ok. Since 14c52ae4 the only product change is YGCASV's roadmap page; at ebb050a7 npm test 477/477 and e2e 123/123 Chromium and Firefox. By hand at 14c52ae4 with a second clone the new message delivers note, title and tag, and a refused single move reports not_queued."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (1 found at 65265fbc, fixed in fd20f159), 1 pre-existing filed as 8YD0P2"
+review-verdict: "accept: all five definition-of-done items hold; every ticket write answers its record, restore records nothing; confirmed with a queue that really cannot be written; the gaps are rare and lose no data"
+review-round: 3
+review-verdict-gaps: |-
+  note: edge: leaving the form of an empty new ticket takes the ticket back; when that delete cannot be queued the page says "Empty ticket removed", but the ticket is still on its ref and comes back as a card, and the warning shows only once that card is opened. Confirmed by a run of the delete (200 with unqueued, a read still finds the ticket); the page side by reading. Needs the queue to break between create and leaving. Fix: show the warning in that notice (core/web/ui/src/features/create-ticket/model/draft.ts leave(), core/web/ui/src/app/App.svelte)
+  note: edge: in a bulk move not_queued can still name a ticket that a later move of the same request queued, while unqueued no longer does; core/web/write.go Recorded.add. Fix: build the text from unqueued
+  note: limit: reloading the page forgets the warnings, as for milestones
+  note: elsewhere: internal/cli/web_write.go SetTags, AddItems, SetItem, PatchTicket - a later step that fails after the write still answers 500; filed as 8YD0P2
+  note: elsewhere: the push message "is held, not sent" of core/refsync still names a bare 'jaira resolve <id>', which only lists the two sides; filed as R0FRJ0
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. In repository one press n, type a title, Enter, fill in the goal and save. Keep the ticket open.
+  5. In a second terminal: chmod -R a-w ~/jaira-try/home/state/one-*/outbox   (nothing can be queued for the remote)
+  6. Write a note in the ticket panel and save it -> the text box is empty, the note stands once in the ticket, and a red text says it is saved here but could not be queued, what to do, with Dismiss.
+  7. Close the panel and drag the ticket to the lane todo. If a dialog refuses the move, press Force and confirm -> the dialog says "moved" with the same kind of text, and the card is in todo. Close it.
+  8. Press n and create one more ticket -> its form opens with the warning, and the board holds that ticket once.
+  9. chmod -R u+w ~/jaira-try/home/state/one-*/outbox   then write one more note in the first ticket -> the red text goes. A line that says "held, not sent" may come: run in ~/jaira-try/one: ../jaira resolve <ticket> --take-ours
 ---
 
 # Web: a ticket write that was saved answers 500 when its ref cannot be queued
@@ -126,3 +155,6 @@ Considered and left: Recorded.add in core/web/write.go beside note in web_late.g
 - **2026-12-22 13:51 · Kinan** — critique of the test-only change ebb050a7: it hides no real failure. The extra write is made only for the exact answer 'your change was merged into theirs and goes out with the next send'; core/refsync/ticketmerge.go keeps that write in the queue, so one more send is what the answer promises. Each subtest still checks what arrived at the other clone, and any other push_error now fails, a refused delete and a merge with notes included. By reading, not run here.
 - **2026-12-22 13:52 · Kinan** — hunt report: 0 new findings | read as a diff since 14c52ae4: internal/cli/web_late_test.go (test only) | ran: TestWebUnqueuedTicketWriteReachesTheOtherCloneAsAdvised -count=8 (ok); no full suite
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt of the test-only diff since 14c52ae4; files: core/web/write.go core/web/roadmap.go internal/cli/web_late.go internal/cli/web_move.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/app/App.svelte core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/create-ticket/index.ts core/web/ui/src/features/create-ticket/model/draft.svelte.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Actions.svelte core/web/ui/src/features/edit-ticket/ui/Unqueued.svelte core/web/ui/src/features/move-ticket/api/move.ts core/web/ui/src/features/move-ticket/model/move.svelte.ts core/web/ui/src/features/move-ticket/model/moves.ts core/web/ui/src/features/move-ticket/ui/MoveDialog.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/ui/src/shared/lib/push.ts core/web/ui/src/widgets/ticket-panel/ui/TicketPanel.svelte internal/cli/web_late_test.go
+- **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: a ticket write that is saved but not queued answers 200 with queued, unqueued and not_queued; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing for a person; follow-ups EDH4T7, 8YD0P2, 6ZEWGE, R0FRJ0
+- **2026-12-22 14:26 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word

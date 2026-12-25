@@ -1,7 +1,7 @@
 ---
 id: 01MAEDKRY1EJQHXWAMNEQ2GSG3
 title: Update check never refreshes after a cache timestamp from the future
-status: review
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -16,19 +16,31 @@ tags:
 blocked-by: []
 related: []
 follows: 01MACS596QTPXG0PV45817AV52
-commits: []
+commits:
+  - ab54c23f9cb81704179117dba6acc320753746cf
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:24:15Z
-updated-at: 2026-12-22T13:53:39Z
+updated-at: 2026-12-22T14:26:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:08:12Z
 outcome-what: Stale compares the absolute age with MaxAge.
 outcome-why: "A checked_at written while the clock was ahead counted as fresh until that date, so no release check ran."
 outcome-resolves: A stamp more than an hour ahead is stale and replaced; go vet and go test -race ./... pass (42 packages).
-review-summary: none
-review-gaps: "none (read at ab54c23f): one call to Duration.Abs. The threshold rows and the PollCache test prove different things and both stay."
+review-summary: "The release check counts its last run as outdated when that time is more than one hour in the past or, new, more than one hour in the future. A stamp written while the computer clock was ahead no longer stops the check until that date comes. Up to one hour ahead still counts as fresh. The test of the dev build line now uses an old stamp and proves that a dev build does not ask for a release."
+review-gaps: "none"
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1 verified (TestStaleAtThresholds, TestPollCacheReplacesAFutureTimestamp). Release build: stamp 48 h ahead or 2 h old replaced, 30 min ahead kept; two runs at once leave one valid file and no temp file; unwritable home exits 0 and writes nothing."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
+review-verdict: "accept: definition of done 1 holds; Duration.Abs also covers extreme dates; the only caller is PollCache"
+review-round: 1
+review-verdict-gaps: none
+review-check: |-
+  There is no short way to do this by hand: a build from a branch is a dev build, and a dev build never asks for a release. The tests cover it. In a checkout of this branch run:
+  docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go test ./core/selfupdate -run 'TestStaleAtThresholds|TestPollCacheReplacesAFutureTimestamp' -v
+  You should see PASS for "61 minutes ahead is stale", "59 minutes ahead is not stale" and TestPollCacheReplacesAFutureTimestamp.
 ---
 
 # Update check never refreshes after a cache timestamp from the future
@@ -63,3 +75,6 @@ hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
 - **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: core/selfupdate/cache.go
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: core/selfupdate/cache.go
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/selfupdate/cache.go
+- **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: a cache stamp more than MaxAge ahead counts as stale; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing
+- **2026-12-22 14:26 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word

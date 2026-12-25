@@ -1,7 +1,7 @@
 ---
 id: 01MADKQMZSCQBMGDSRDJR9D7JR
 title: A write that restores an earlier state in the same second is refused although it landed
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -17,22 +17,41 @@ tags: []
 blocked-by: []
 related: []
 follows: 01MA7AC9XJVA2EWBB890YWGZM3
-commits: []
+commits:
+  - 855f3fd5c7e450beb9396cd2add1a5444df28c9b
+  - 905f405e61da9011ae5ad385925d8216fb4ffc7e
+  - 0d825d58f1aede39c360240b1c3d29f6a618972c
+  - 390a0b1b41097d0667252715b4e660451ef3188a
+  - 265ff93605dc5cf5dee7a0fca406c57645bbc93d
+  - adf71c7e9098de64f88d1c42b3b7228cf1d97b85
 created-at: 2026-12-22T00:51:59Z
-updated-at: 2026-12-22T12:57:32Z
+updated-at: 2026-12-22T16:34:33Z
 updated-by: Kinan
-claimed-by: DZQ75T-3148863
-claimed-at: 2026-12-22T11:54:06Z
+claimed-by: DZQ75T-858943
+claimed-at: 2026-12-22T14:58:59Z
 outcome-what: "refTicket returns the commit it read; isStale and hadBefore search only that commit's history (gitref.HadAt), so CheckFresh, pull, detached and Ahead judge a file against the ref state they read."
 outcome-why: "Another process sending the queued write between the read and the history search made the file look old: exit 3 although it landed, and pull put the earlier state back."
 outcome-resolves: "DoD 1: CLI test, three writes in one second. DoD 2: two race tests with a held git call, red before, green after. Checked concurrency (send between read and search), error paths (unreadable ref leases nothing, as before), CRLF lookup kept."
-review-summary: none
+review-summary: "jaira judges whether a ticket file is old by looking at the ticket's shared history. It used to read the current state first and search the history a moment later, so when another jaira process sent the change in between, the file looked old: exit 3 although it had landed, and pull wrote the earlier state back. Now one commit is read and only that commit's history is searched, for every place that asks. Pull also takes the ticket lock before it reads and replaces the file. The original report (three writes in one second) was already gone on the base; a test keeps it that way."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Tests only. flushrace_test.go: git wrapper setup split out (wrapGit) so J4GSJ9's failGit uses it too, setGoal widened to setting(key,val) for three equal closures; restoredstate_test.go uses the existing remoteTicket and onlyRefID, history taken out of its comment. Left: the race tests for write, pull and hand edit look alike but each goes red for another fix (mutants run); hadBefore keeps the ref bytes beside the commit, they save git calls for a CRLF file; the Set-up of a second syncer stands twice, one with and one without a recorder."
-test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: gates green at 9c041827; DoD 1-2 tests exist and ran; three sets in one second restoring a value exit 0 0 0, ref and file hold it, pull keeps it (3 of 3); parallel writers both land; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
+review-gaps: |-
+  note: limit: the original three-writes case was already fixed before this branch by WTHAEG; what this ticket fixes is a write or a pull that meets another jaira process while it is sending
+  note: elsewhere: 0Q8VWN (filed by this review) - jaira pull still throws away an edit made by hand in a file that really is older than the shared state. Same on the base
+test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; DoD tests ran in the full suite; hand passes from earlier heads"
+hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
+review-verdict: "accept: both definition-of-done items are met; file, commit and history now come from one look, and pull replaces the file only under the lock"
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: the original three-writes case was already fixed before this branch by WTHAEG; what this ticket fixes is a write or a pull that meets another jaira process while it is sending
+  note: elsewhere: 0Q8VWN (filed by this review) - jaira pull still throws away an edit made by hand in a file that really is older than the shared state. Same on the base
+review-check: |-
+  1. Take a throwaway ticket on a board with a remote.
+  2. Run in one line: jaira set <id> goal=g; jaira set <id> tags=ui; jaira set <id> tags= ; echo $?
+  3. The last line is 0 and jaira show <id> lists no tags.
+  The meeting with a second process cannot be timed by hand; go test ./core/refsync -run 'TestAWriteMeetingAnotherFlushIsNotStale|TestAPullMeetingAFlushKeepsTheSentWrite' covers it.
 ---
 
 # A write that restores an earlier state in the same second is refused although it landed
@@ -78,3 +97,9 @@ Other callers looked at, left alone: mergeBase and 'later' in ticketmerge.go ask
 - **2026-12-22 11:57 · Kinan** — bughunt: done at 9c041827 - 0 findings (0 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
 - **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - no finding, follow-up hunt: no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 14:49 · Kinan** — bughunt: done at 49807f82 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 5e76db70 (49807f82 is R0FRJ0's texts only); 5e76db70's findings were pre-existing; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 15:04 · Kinan** — review: done at 49807f82
+- **2026-12-22 15:13 · Kinan** — bughunt: done at fa0d8548 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 49807f82 (fa0d8548 is texts only); concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/gitref/gitref.go core/release/notes/R9D7JR.md
+- **2026-12-22 15:31 · Kinan** — report: all code pushed at fa0d8548, contains umbrella bd43c45c; gates on it: vet, go test -race ./..., npm test 477/477, e2e 123/123 on Chromium and on Firefox, dist unchanged; hunt closed at fa0d8548 | signoff, context 342k of 1000k, cache warm 60 min after the last answer | open: Kinan's signoff, limits per ticket are in review-gaps
+- **2026-12-22 16:34 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all signoff tickets once the three branches are merged"); moved to done with --force on that word

@@ -1,7 +1,7 @@
 ---
 id: 01MAEAJ11SE2RQ4AN06D0Z7V07
 title: "Web lane editor shows and saves the previous repo's lanes after a repo switch"
-status: review
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,19 +19,45 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAD5QC7QA7YAADA2KMCF12T1
-commits: []
+commits:
+  - 076ea98aae9339a267c2ea90ed405dafbb10f357
+  - 0536ad042839920c1a59ce0832c2dd915c7be292
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T07:30:52Z
-updated-at: 2026-12-22T13:53:29Z
+updated-at: 2026-12-22T14:25:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-513609
 claimed-at: 2026-12-22T11:01:00Z
 outcome-what: The lane editor reads and writes through createShown; a repo switch closes the open file and its questions and frees the buttons; openEdit and Reload ignore answers that are no longer theirs.
 outcome-why: "Late answers of the repo left behind were shown in the next one, and an open file could be saved into it."
 outcome-resolves: "Late answers and refusals change nothing in the other repo, nothing typed carries over, coming back shows the saved order. Checked: concurrency (late answers, switch while out), error paths (refusals after switch), unusual input (Close or another file during Reload), permissions (no change)."
-review-summary: none
-review-gaps: "none to cut (read at 076ea98a). Considered and left: visit beside createShown, because only visit tells one-two-one apart; the resets of editError and stale on a repo switch in LaneEditor.svelte repeat what openEdit and openNew do, two harmless lines not worth a round."
+review-summary: "The lane editor now reads and writes its lanes through the same rule as the Settings page: an answer for a repository that is no longer shown is not drawn. A repository switch closes the open lane file, the Remove and Adopt questions and the message, and frees the buttons, so a slow request of one repository does not lock the other. A counter marks each visit, so an answer from before a switch away and back does not close what was opened since. After such an action the lane list is read again, so coming back shows what it saved."
+review-gaps: |-
+  note: edge: a move or a file save that is refused after a switch to another repository and back is told nowhere; the list shows what is on disk. Definition of done 1 asks for silence on another repository, so this needs a decision: say it on the page as YGCASV does (core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte act() and save())
+  note: limit: a switch throws away unsaved lane text without asking; the ticket wants the file closed, and the release note says to save first
+  note: elsewhere: LaneEditor.svelte save(), reloadFile() and Close - Close during a save opens the file again or hides its refusal, and Reload is offered for every 409; filed as 7SM3HX
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (e2e late-answer and repo-switch tests). Browser probe, both browsers, repo one-two-one with an answer out: screen matches disk, repo two's buttons free, a late save does not touch a newly opened file, a second move lands. Page change only, no new write. One edge in a note."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 2 pre-existing filed as 7SM3HX"
+review-verdict: "accept: all four definition-of-done items hold in the code; nothing typed or asked for one repository can reach the other; no blocker"
+review-round: 1
+review-verdict-gaps: |-
+  note: edge: a move or a file save that is refused after a switch to another repository and back is told nowhere; the list shows what is on disk. Definition of done 1 asks for silence on another repository, so this needs a decision: say it on the page as YGCASV does (core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte act() and save())
+  note: limit: a switch throws away unsaved lane text without asking; the ticket wants the file closed, and the release note says to save first
+  note: elsewhere: LaneEditor.svelte save(), reloadFile() and Close - Close during a save opens the file again or hides its refusal, and Reload is offered for every 409; filed as 7SM3HX
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose repository one, open Settings, scroll to Lanes.
+  5. Press Edit on the lane review and type a word into the text. Press Remove on another lane -> the question "Remove ...?" shows.
+  6. Choose repository two in the sidebar -> no lane file is open and no question shows.
+  7. Open the browser's developer tools, Network, and set throttling to Slow 3G (or 3G). In repository one press the right arrow of the lane todo and at once choose repository two -> its arrow buttons work and its order does not change.
+  8. Go back to repository one -> todo stands one place further right. Turn throttling off.
 ---
 
 # Web lane editor shows and saves the previous repo's lanes after a repo switch
@@ -82,3 +108,6 @@ Left as it is, not part of this ticket: Close pressed while a save is out opens 
 - **2026-12-22 13:07 · Kinan** — testing: note: edge: in the lane editor, a move or file save that is refused after switching to another repo and back is dropped without a message (the screen shows the disk, the switch had closed the file). Seen in the browser probe at 65265fbc; DoD 1 allows it. Fix if wanted: tell a late refusal on the page, as YGCASV does for the roadmap.
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: core/web/ui/src/widgets/lane-editor/ui/LaneEditor.svelte
+- **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: the lane editor shows and writes only the repository in the address; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | decision for later: a save refused after switching away and back is told nowhere; older faults in 7SM3HX
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word

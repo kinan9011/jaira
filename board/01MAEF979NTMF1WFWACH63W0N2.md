@@ -1,7 +1,7 @@
 ---
 id: 01MAEF979NTMF1WFWACH63W0N2
 title: "Web roadmap: a 'could not be queued' warning disappears at the next write"
-status: review
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,23 +20,48 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADCS4JCQQG3SES03NTQ4YRM
-commits: []
+commits:
+  - 338c4c6f32264d90ec08350208621018015a40d6
+  - b57fc55e6f2d9d8df83d231b00d1be6d7914ff9c
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - fd20f159e9ed53bc9db4a16435c07f3dd514da66
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:53:26Z
-updated-at: 2026-12-22T13:53:32Z
+updated-at: 2026-12-22T14:26:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:56Z
 outcome-what: "Both warning findings and the ordering finding fixed: answers of milestone writes name queued and unqueued IDs (msRecorder), and the edit-ticket store orders tickets', panel's and roadmap's answers by send number per repo and ID."
 outcome-why: "A write that changed nothing cleared the warning, a successor's failure was filed under the removed milestone, and panel and roadmap writes overtook each other."
 outcome-resolves: "Unchanged Save keeps the warning; a successor's failure stands under the successor; an older panel answer clears nothing newer. npm test 476/476, e2e 116/116 Chromium and Firefox, go test -race internal/cli core/web."
-review-summary: none
+review-summary: "A roadmap warning that a change could not be queued for the remote is now kept per repository and milestone in the store the ticket panel already uses, instead of in the one line every write replaces. The server names in each answer the milestones it queued (queued) and those it could not (unqueued, with the text). Only a milestone named as queued ends its warning, so a save that changes nothing ends none. Of two overlapping writes the one sent last decides, across roadmap and ticket panel. A failed push keeps its own line, and the not-queued text is no longer repeated in it."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none to cut on its own (read at ab54c23f). Its recorder (web_late.go msRecorder, msDone) and the numbering in write() of RoadmapPage.svelte are folded together with those of T6WC9A; the finding stands there, so test this ticket again on the head that holds it. Left: the loop over unqueuedOf in RoadmapPage.svelte beside Unqueued.svelte, which looks different."
+review-gaps: |-
+  note: limit: a queued write on the roadmap does not end a warning shown in a ticket panel for the same milestone, though the other way round it does; there Dismiss ends it. docs/superpowers/specs/2026-12-19-web-board-design.md line 104 says shorter than that that a queued ID ends the warning
+  note: limit: reloading the page forgets the warnings, as in the ticket panel
 test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-5 verified (e2e roadmap warning tests, notices.test.ts). Browser probe with a really broken milestone queue: warning survives another milestone's write and a repo and board switch, goes when that milestone is queued; real queued/unqueued use the milestone id as the fakes do."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open, 0 pre-existing"
+review-verdict: "accept: all five definition-of-done items hold; a run with a queue that really cannot be written gave the answers the page relies on; no blocker"
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: a queued write on the roadmap does not end a warning shown in a ticket panel for the same milestone, though the other way round it does; there Dismiss ends it. docs/superpowers/specs/2026-12-19-web-board-design.md line 104 says shorter than that that a queued ID ends the warning
+  note: limit: reloading the page forgets the warnings, as in the ticket panel
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose repository one, open Roadmap in the sidebar and make two milestones, alpha and beta.
+  5. In a second terminal: chmod -R a-w ~/jaira-try/home/state/one-*/outbox   (nothing can be queued for the remote)
+  6. Select alpha and press c -> a line says alpha was written here but could not be queued, with Dismiss. Select beta and press c -> a second line for beta.
+  7. chmod -R u+w ~/jaira-try/home/state/one-*/outbox   then select beta and press c -> only beta's line goes, alpha's stays.
+  8. Go to the board and back, then to repository two and back -> alpha's line is still there in one and never shows in two.
+  9. Select alpha and press c -> its line goes.
 ---
 
 # Web roadmap: a 'could not be queued' warning disappears at the next write
@@ -95,3 +120,6 @@ Not covered: a page reload empties the store, as in the ticket panel. A queued r
 - **2026-12-22 13:01 · Kinan** — bughunt: done at 65265fbc - 0 findings, first hunt; concurrency, error paths, input, permissions checked; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
 - **2026-12-22 13:21 · Kinan** — bughunt: done at 14c52ae4 - 0 findings, follow-up hunt: no change of this ticket's own since 65265fbc, nothing read; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt: no change of this ticket's own since 14c52ae4, nothing read; files: internal/cli/web_late.go internal/cli/web_roadmap.go internal/cli/web_source.go internal/cli/web_write.go core/web/ui/src/entities/milestone/model/types.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/model/notices.ts core/web/ui/src/features/edit-ticket/model/store.svelte.ts core/web/ui/src/features/edit-ticket/ui/Pickers.svelte core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte
+- **2026-12-22 14:00 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: a not-queued warning on the roadmap stays until dismissed or that milestone is queued; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | nothing for a person; follow-up KK1RZX
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word

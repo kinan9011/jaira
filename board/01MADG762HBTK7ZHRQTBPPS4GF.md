@@ -1,7 +1,7 @@
 ---
 id: 01MADG762HBTK7ZHRQTBPPS4GF
 title: "jaira fetch does not send queued writes, although a refusal says it does"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -20,18 +20,38 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADEW6A7KMXTPCCFFFWTHAEG
-commits: []
+commits:
+  - 0c5e89cd8b7db26745992062bc58d427d60523b6
+  - b8daf92e9e737d71205c923855dc03ea37bb8be4
+  - 927015b75e54960e35013afaa26b1f9df60b2900
+  - 265ff93605dc5cf5dee7a0fca406c57645bbc93d
+  - adf71c7e9098de64f88d1c42b3b7228cf1d97b85
 created-at: 2026-12-21T23:50:33Z
-updated-at: 2026-12-22T12:57:28Z
+updated-at: 2026-12-22T16:34:41Z
 updated-by: Kinan
-claimed-by: DZQ75T-3148863
-claimed-at: 2026-12-22T11:54:08Z
+claimed-by: DZQ75T-858943
+claimed-at: 2026-12-22T14:59:04Z
 outcome-what: "A typed 'jaira fetch' now sends what waits (Syncer.SendWaiting, one flush after the command), reports merged and held tickets, and says on stderr when the remote was not reached; texts that tell a person to send name 'jaira fetch'."
 outcome-why: "fetch never flushed because flushRefs only runs when the process queued something, although the reject refusal told people to run it."
 outcome-resolves: "DoD 1-6: tests in internal/cli/fetchsend_test.go, red before (queued note not sent, reject refused again, no lines), green after; background fetch unchanged; exit code unchanged. Checked: concurrency (same single flush as any writing command), error paths (flush error returns before the unreached line; offline covered), input (milestone entries count in N, as webPush), permissions (none new). gofmt, go vet, go test -race ./... green."
-review-summary: none
-review-gaps: "refs.go: the comments above flushRefs and afterCommand name the typed fetch (critique's note). fetchsend_test.go: helper refSHA dropped, the background test asks the existing remoteTicket for the note. Left: dirty and sendAsked stay two flags, a writing command is silent offline; the milestonesOnly check in fetch.go stays beside the one in flushRefs, without it a background fetch with waiting milestones would report offline."
-test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: at 927015b7: core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); change since 9c041827 is help and docs text only; DoD 1-6 and built-binary paths verified at 9c041827; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
+review-summary: "A 'jaira fetch' typed by a person now also sends what is waiting, in the one send that follows every command, so a merged or held ticket is reported once and in the usual words. If the remote cannot be reached while something waits, it says so on stderr with the number of waiting changes; the exit code stays 0. The automatic background fetch still sends no ticket and says nothing. The texts that tell a person to send something now name 'jaira fetch'. Run by me with the built program: offline note, typed fetch, background fetch, back online."
+review-gaps: |-
+  note: limit: the background fetch never sends a ticket. A change made offline goes out with your next writing command, a typed jaira fetch, or an open board
+  note: limit: while any ticket or epic waits, or a ticket is held, the background fetch also keeps back milestones it would otherwise send. The help says so; a typed fetch sends them
+  note: limit: offline, jaira fetch exits 0 and prints "no tickets on refs yet" on a clone without refs, beside the new line that the remote was not reached. A script has to read stderr
+test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; built binary: offline note queued, typed fetch reports not reached, background sends nothing, typed fetch sends, merged and held reported, reject refusal names 'jaira fetch'; missing remote exit 1"
+hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
+review-verdict: "accept: all six definition-of-done items are met; sending, silence of the background fetch and the offline line seen in my own run"
+review-round: 1
+review-verdict-gaps: |-
+  note: limit: the background fetch never sends a ticket. A change made offline goes out with your next writing command, a typed jaira fetch, or an open board
+  note: limit: while any ticket or epic waits, or a ticket is held, the background fetch also keeps back milestones it would otherwise send. The help says so; a typed fetch sends them
+  note: limit: offline, jaira fetch exits 0 and prints "no tickets on refs yet" on a clone without refs, beside the new line that the remote was not reached. A script has to read stderr
+review-check: |-
+  1. Turn the network off. Run: jaira note <id> "offline test" on a throwaway ticket.
+  2. Run: jaira fetch. You see "the remote was not reached; 1 change(s) wait to be sent" (more if more was waiting).
+  3. Turn the network on. Run: jaira fetch. No such line now.
+  4. In a second clone run jaira fetch and jaira show <id>: the note is there.
 ---
 
 # jaira fetch does not send queued writes, although a refusal says it does
@@ -86,3 +106,9 @@ For optimize, comments only: internal/cli/refs.go says above flushRefs 'It sends
 - **2026-12-22 12:16 · Kinan** — hunt report: no new finding; the edge from 9c041827 is now documented as behaviour (help and docs/COMMANDS.md match onlyMilestonesWait), the code is unchanged | diff 9c041827..927015b7 for internal/cli/fetch.go and docs/COMMANDS.md | not re-run: the milestone scenario, since no code on its path changed
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - 0 findings (0 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
 - **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827 (text only); files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
+- **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - no finding, follow-up hunt: nothing of this ticket's code changed that was read for it; files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
+- **2026-12-22 14:49 · Kinan** — bughunt: done at 49807f82 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 5e76db70 (49807f82 is R0FRJ0's texts only); 5e76db70's findings were pre-existing; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
+- **2026-12-22 15:04 · Kinan** — review: done at 49807f82
+- **2026-12-22 15:14 · Kinan** — bughunt: done at fa0d8548 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 49807f82 (fa0d8548 is texts only); concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go internal/cli/fetch.go internal/cli/refs.go core/release/notes/PPS4GF.md docs/COMMANDS.md core/outbox/outbox.go
+- **2026-12-22 15:31 · Kinan** — report: all code pushed at fa0d8548, contains umbrella bd43c45c; gates on it: vet, go test -race ./..., npm test 477/477, e2e 123/123 on Chromium and on Firefox, dist unchanged; hunt closed at fa0d8548 | signoff, context 342k of 1000k, cache warm 60 min after the last answer | open: Kinan's signoff, limits per ticket are in review-gaps
+- **2026-12-22 16:34 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all signoff tickets once the three branches are merged"); moved to done with --force on that word

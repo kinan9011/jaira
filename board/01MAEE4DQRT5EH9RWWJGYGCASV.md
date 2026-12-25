@@ -1,7 +1,7 @@
 ---
 id: 01MAEE4DQRT5EH9RWWJGYGCASV
 title: "Web roadmap: a write refused after its dialog was closed is reported nowhere"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,25 +18,48 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADC2JRHJ4TFZV2W4T7JB5TH
-commits: []
+commits:
+  - 05d52336069e2f9da1843591454cb1e2d094087f
+  - 7abe68afa2e13f97fc67be14f222bc08aa0c767b
+  - 65265fbc9cd5a733804490df3fd0a66e91729dd8
+  - 14c52ae4f6d7c71c6e0670afa3fe379af757a80a
+  - 8d110e524cd6f71372b79c874c2db40b76d49bbe
+  - 01e4b02111e801a370a66ed2edcadbec61937817
 created-at: 2026-12-22T08:33:20Z
-updated-at: 2026-12-22T13:53:08Z
+updated-at: 2026-12-22T14:25:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1165988
 claimed-at: 2026-12-22T10:07:50Z
 outcome-what: "Refusals are keyed by action and milestone ID instead of the shown label."
 outcome-why: "After a rename the same change sent again had another key, so its old refusal stayed."
 outcome-resolves: "Browser test with a rename in between passes in Chromium and Firefox; full run 116/116 other tests in both, npm test 476/476."
-review-summary: "none"
+review-summary: "When the server refuses a create, edit, connect or remove on the roadmap after its dialog was closed, the page now shows a red line above the graph that names the change and the reason. A refusal while the dialog is open still shows in the dialog only. Each line belongs to one exact change: the action, the milestone ID and everything the request sends. Another write does not end it, not even another change of the same milestone. It ends when it is dismissed, when the same change is sent again, or when another repository is shown. When the same change is sent twice, only the newer answer counts."
 round: 4
 back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
-  none to cut (read at ab54c23f). Considered and left: dialogWrite replaces three copies of the same turn check; refused beside notice and the not-queued lines, because each ends differently.
-  Round at ebb050a7: none worth a round. Considered and left: the send counter asked, still needed when the same change is sent twice and the older refusal comes late, and its repository in the key, since two checkouts can hold the same IDs; the test of Remove sent again after a rename, which still proves the key by ID; of the two rename tests either would prove the rule, the goal-only one is the case the bughunt found; heldWrites beside holdBack in move.e2e.ts, which releases all requests at once instead of one by one.
-test-verdict: "pass: 65265fbc, clean clone: go vet ok, go test -race 42 packages ok, npm test 477/477, npm run build leaves dist unchanged, e2e 118/118 Chromium and Firefox. DoD 1-4 verified (e2e refused-dialog tests). Browser probe with a real server refusal after Escape: line on the page, stays through another write, not shown on repo two. Page change only, no new write."
+  note: edge: the lines live in the page, so going from the roadmap to the board or Settings loses them, and a refusal that arrives while the person is there is told nowhere, although the same repository is still shown. The planning note accepts the late case; definition of done 3 names only dismiss, sending again and another repository as ends. Fix: keep them in a store per repository, as the not-queued warnings of 63W0N2 are (core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte refused, dialogWrite()). By reading, not run
+  note: limit: after a refused change and a corrected one that lands, the first line stays until it is dismissed; that is the rule of the note of 13:42
+test-verdict: "pass: ebb050a7, own clone: go vet ok, go test -race core/web and internal/cli ok, npm test 477/477, build leaves dist unchanged, e2e 123/123 Chromium and Firefox. By hand in both browsers with real server refusals: a refused rename stays through an edit with another name and an edit of only the goal; the same change sent again ends its own line only; a refused connect stays through a connect at another place and ends when sent again; Dismiss removes a line; two refused changes of one milestone stand as two lines; a repo switch clears them and a refusal arriving after the switch is not shown."
 hunt-verdict: "pass: bughunt done at ebb050a7, 0 change open (2 found, fixed in 14c52ae4 and 8d110e52)"
+review-verdict: "accept: on the roadmap page all four definition-of-done items hold, and the key is built from the same object that is sent; unsure only about leaving the page for another view, which the planning note accepts and which is written down as a gap"
+review-round: 4
+review-verdict-gaps: |-
+  note: edge: the lines live in the page, so going from the roadmap to the board or Settings loses them, and a refusal that arrives while the person is there is told nowhere, although the same repository is still shown. The planning note accepts the late case; definition of done 3 names only dismiss, sending again and another repository as ends. Fix: keep them in a store per repository, as the not-queued warnings of 63W0N2 are (core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte refused, dialogWrite()). By reading, not run
+  note: limit: after a refused change and a corrected one that lands, the first line stays until it is dismissed; that is the rule of the note of 13:42
+review-check: |-
+  Setup, once for all eight tickets, in a terminal inside a checkout of this branch:
+  1. mkdir -p ~/jaira-try && docker run --rm -u $(id -u):$(id -g) -v "$PWD":"$PWD" -v ~/jaira-try:/out -v ~/.cache/jaira-go:/c -e HOME=/tmp -e GOCACHE=/c/build -e GOMODCACHE=/c/mod -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /out/jaira ./cmd/jaira
+  2. cd ~/jaira-try && export JAIRA_HOME=~/jaira-try/home && for r in one two; do git init -q --bare $r.git; git clone -q $r.git $r; (cd $r && ../jaira init </dev/null); done
+  3. ./jaira web --port 4800   -> the browser opens a board with the repositories one and two. Nothing here touches your real boards.
+  Then:
+  4. Choose repository one, open Roadmap in the sidebar and create a milestone alpha at a [+].
+  5. Open the browser's developer tools, Network, and set throttling to Slow 3G (or 3G).
+  6. At a [+] choose a new milestone, type the name alpha again, press Create and at once Escape -> the dialog is closed, and after a moment a red line above the graph says "Create alpha ... failed: milestone "alpha" already exists".
+  7. Select alpha and press c (another change) -> the red line stays.
+  8. Press Dismiss -> the line goes.
+  9. Do step 6 again but do not press Escape -> the message stands in the dialog only, no red line on the page. Turn throttling off.
 ---
 
 # Web roadmap: a write refused after its dialog was closed is reported nowhere
@@ -104,3 +127,6 @@ Checked and fine: a refusal of the newest send is always shown, on the page or i
 - **2026-12-22 13:51 · Kinan** — critique at 8d110e52, read only 14c52ae4..ebb050a7 without dist, judged by the rule of 13:42 and definition of done 3: no findings. The key now holds the action, the milestone ID and what is sent: name, goal and after for create and edit, the predecessors for connect, the ID alone for remove. The same object is used for the key and for the request, so the two cannot differ. Only the same change clears a line on sending, and the counter drops an older refusal only when the same change was sent again. The connect finding of the last round is fixed and has a browser test, as has a rename followed by a goal-only save. Follows from the rule and stands: after a refused rename and a corrected one that lands, the first line stays until it is dismissed. Let stand: a [+] with several predecessors names only the first in the line, the key holds all. No suite was run in this lane.
 - **2026-12-22 13:52 · Kinan** — hunt report: 0 new findings; the second-round finding is fixed as a class (edit, connect, create, remove: a different request gets a different key, only an identical one ends a line). By design a line stays when the same edit is resent after another session changed name, goal or a predecessor's name, since the request then differs | read as a diff since 14c52ae4: RoadmapPage.svelte, with MilestoneForm, ConnectPicker, ConfirmRemove | not checked: no browser run, e2e not run
 - **2026-12-22 13:52 · Kinan** — bughunt: done at ebb050a7 - 0 findings, follow-up hunt of the diff since 14c52ae4; concurrency, error paths, input, permissions checked; files: core/web/ui/src/pages/roadmap/ui/RoadmapPage.svelte core/web/roadmap.go
+- **2026-12-22 14:17 · Kinan** — review: done at ebb050a7
+- **2026-12-22 14:18 · Kinan** — report: a refused roadmap change whose dialog was closed stands on the page until dismissed or sent again; head ebb050a7 on umbrella a61456ca | signoff, context 271k of 1000k, cache warm 60 min after the last answer | decision for later: the line is lost when the person leaves the roadmap page
+- **2026-12-22 14:25 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all tickets that are in signoff"); moved to done with --force on that word

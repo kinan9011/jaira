@@ -1,7 +1,7 @@
 ---
 id: 01MADW5QG4RKDSWF8RVQMKQ650
 title: "Archive, File away and Reject move a ticket off the board without the ticket lock"
-status: testing
+status: done
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -19,22 +19,51 @@ tags:
 blocked-by: []
 related: []
 follows: 01MADG3KC9HPF2BEVQ0H82PDE7
-commits: []
+commits:
+  - 1534b81d191ea9d2da2dbc2cd732fa5e35d0997f
+  - 52e91f047ffcb9c628d8e341221ea186cbed5aa8
+  - 2f7672f044304b89148bc79e1d05f8c5acd372af
+  - aded576a65471f688b318bcd12999c42336b3969
+  - 9c0418271c088b3145207735af6bef7bfcb25a23
+  - 265ff93605dc5cf5dee7a0fca406c57645bbc93d
+  - adf71c7e9098de64f88d1c42b3b7228cf1d97b85
 created-at: 2026-12-22T03:19:29Z
-updated-at: 2026-12-22T12:57:35Z
+updated-at: 2026-12-22T16:34:48Z
 updated-by: Kinan
-claimed-by: DZQ75T-3148863
-claimed-at: 2026-12-22T11:54:10Z
+claimed-by: DZQ75T-858943
+claimed-at: 2026-12-22T14:59:08Z
 outcome-what: "Archive, logbook, reject and delete check and move the ticket under its lock (Store.hold); logbook and sweeps re-check the lane inside it; the stale-file refresh of pull reads under it"
 outcome-why: "They moved or removed a file without the lock every write holds, so a parallel write left a ticket on the board and in the archive, or filed unfinished work"
 outcome-resolves: "A parallel write is now kept or refused as not_found: one place only; sweeps and logbook leave a ticket that left the lane; pull does not write a filed ticket back. Race tests fail before and pass after"
-review-summary: none
+review-summary: "Archive, logbook, reject and delete now take the ticket's lock first, read the file under it, check it and move it before they let go. A write that waited finds the ticket gone, is refused as not found and does not create the file again. If a pull only renamed the file meanwhile, it is found by its exact id, never by a partial name. Logbook and the sweeps (logbook --all, filing lanes, lane caps) check the lane again under the lock and leave a ticket that moved on. A pull of an old file takes the same lock and does not write a filed ticket back. Run by me: 12 parallel rounds each of a note beside archive, logbook, reject and delete: one place every time, none left on the board."
 round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Tests only. behind_test.go: the two pull tests share pullWhileHeld; offboard_race_test.go: one-shot hook as an atomic flag, filed as a bool, the extra write operation without copying a row. Left: the three small recorders in ticket and edit tests, each does another thing in another package; the after-done check in both edit.Logbook and Store.Logbook, sweeps reach only the second; the lookup by id after the wait in hold. Mutants for early unlock, prefix lookup, no second lookup and pull without lock go red."
-test-verdict: "pass: at df045519: e2e Chromium 78/78 and Firefox 78/78, npm 470/470, core/outbox, core/refsync, internal/cli -race green (full vet and race suite reported green by the dispatcher); DoD and function passes from earlier head: gates green at 9c041827, no lock timeout in the suite; DoD 1-5 tests exist and ran; 60 parallel rounds each of note&archive, move&logbook (both orders), note&reject, note&delete: ticket never in two places on disk, losers exit 5 or 3, 0 lock timeouts; web archive beside CLI note: one place; edge noted: pre-existing delete race message; e2e green at 927015b7 (Chromium 78/78, Firefox 78/78)"
+review-gaps: |-
+  note: limit: a write that loses against archive, logbook, reject or delete is refused with exit 5 (not found). The person has to restore the ticket and run it again; after a delete the ticket is gone
+  note: limit: logbook --all may still write the commit list onto a ticket that just left the lane; the ticket itself stays on the board
+  note: elsewhere: 83CTAD - release, restore and putting a ticket on its ref still move the file without the lock
+  note: elsewhere: A5N81Q - commits written onto a ticket in the moment before it is filed can be missing in the archive
+  note: elsewhere: XB6RBA - a ticket file renamed by hand sends its changes to a wrong place
+  note: elsewhere: E041AR - note and delete of one ticket at the same time: delete can say the ticket stays, and a later fetch removes it after all
+test-verdict: "pass: at 49807f82: gofmt, vet, go test -race ./... (two groups), npm test 477/477, build leaves dist unchanged, e2e Chromium 123/123 and Firefox 123/123, commit check red on 6e724f62 only; 40 parallel rounds each of archive, logbook, reject, delete: one place only, 0 lock timeouts; a note behind a delete whose ref removal is unsent exits 3 'pull it first', ref then removed"
+hunt-verdict: "pass: bughunt done at 49807f82, 0 change blockers open; older findings filed (A5N81Q, BP933M, E041AR, K5M5X2, QW6F9B, XB6RBA, YWVG42), accepted edges named in the notes for signoff"
+review-verdict: "accept: all five definition-of-done items are met; check and move sit under one lock, and no path I read takes a ticket lock twice"
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: a write that loses against archive, logbook, reject or delete is refused with exit 5 (not found). The person has to restore the ticket and run it again; after a delete the ticket is gone
+  note: limit: logbook --all may still write the commit list onto a ticket that just left the lane; the ticket itself stays on the board
+  note: elsewhere: 83CTAD - release, restore and putting a ticket on its ref still move the file without the lock
+  note: elsewhere: A5N81Q - commits written onto a ticket in the moment before it is filed can be missing in the archive
+  note: elsewhere: XB6RBA - a ticket file renamed by hand sends its changes to a wrong place
+  note: elsewhere: E041AR - note and delete of one ticket at the same time: delete can say the ticket stays, and a later fetch removes it after all
+review-check: |-
+  1. Take a throwaway ticket.
+  2. Run in one line: jaira note <id> x & jaira archive <id>; wait
+  3. Run: find .jaira -name "*<id>*.md". Exactly one file, under .jaira/archive.
+  4. If the note printed "not found", that is right: it came second.
+  5. Run: jaira logbook <id of a ticket not in done>. It is refused and the ticket stays on the board.
 ---
 
 # Archive, File away and Reject move a ticket off the board without the ticket lock
@@ -111,3 +140,9 @@ The ref named after the file name's fragment is real on 6517b0ef and filed as it
 - **2026-12-22 12:06 · Kinan** — testing: note: pre-existing: 'note' and 'delete' of one ticket in parallel in one clone: delete exits 0 and often says 'was not taken off the board ... it stays with their change'. On this head the delete can stay queued and the next typed 'fetch' or write removes the ticket after all, so the line is then wrong (base 6517b0ef prints the same line while the ref is already gone, and there a surviving ref is never deleted: 18 of 60 runs, silent).
 - **2026-12-22 12:16 · Kinan** — bughunt: done at 927015b7 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
 - **2026-12-22 12:41 · Kinan** — bughunt: done at df045519 - nothing to read, no code of this ticket changed since 9c041827; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 14:24 · Kinan** — bughunt: done at 5e76db70 - no finding, follow-up hunt: its off-board paths met by the web writes are covered by the note on J4GSJ9; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 14:49 · Kinan** — bughunt: done at 49807f82 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 5e76db70 (49807f82 is R0FRJ0's texts only); 5e76db70's findings were pre-existing; concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 15:04 · Kinan** — review: done at 49807f82
+- **2026-12-22 15:14 · Kinan** — bughunt: done at fa0d8548 - 0 findings (0 change), follow-up hunt: no code of this ticket changed since 49807f82 (fa0d8548 is texts only); concurrency, error paths, input, permissions checked; files: core/refsync/refsync.go core/edit/file.go core/ticket/trim.go core/ticket/store.go core/release/notes/MKQ650.md
+- **2026-12-22 15:31 · Kinan** — report: all code pushed at fa0d8548, contains umbrella bd43c45c; gates on it: vet, go test -race ./..., npm test 477/477, e2e 123/123 on Chromium and on Firefox, dist unchanged; hunt closed at fa0d8548 | signoff, context 342k of 1000k, cache warm 60 min after the last answer | open: Kinan's signoff, limits per ticket are in review-gaps
+- **2026-12-22 16:34 · Kinan** — accepted by Kinan in the teamlead session on 2026-12-22 ("accept all signoff tickets once the three branches are merged"); moved to done with --force on that word
