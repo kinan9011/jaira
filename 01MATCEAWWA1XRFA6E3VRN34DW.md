@@ -20,10 +20,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-26T23:58:15.001Z
+updated-at: 2026-12-26T23:58:29Z
 updated-by: Kinan
-claimed-by: DZQ75T-3200166
-claimed-at: 2026-12-26T23:54:59Z
+claimed-by: DZQ75T-3221425
+claimed-at: 2026-12-26T23:58:29Z
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
