@@ -81,6 +81,7 @@ func (f *fakeSource) SetAssignee(id, assignee, was string) (Sending, error) {
 func (f *fakeSource) Open() (OpenTickets, error) { return f.open, f.err }
 func (f *fakeSource) Lanes() ([]Lane, error)     { return nil, f.err }
 func (f *fakeSource) Waiting() (Waiting, error)  { return Waiting{Me: "ada"}, f.err }
+func (f *fakeSource) Summary() (Summary, error)  { return Summary{}, f.err }
 func (f *fakeSource) Ticket(id string) (TicketDetail, error) {
 	if id != "A" {
 		return TicketDetail{}, fmt.Errorf("ticket %s: %w", id, ErrNotFound)
@@ -486,6 +487,8 @@ func TestThePhonesPathsAnswerToAProofOnly(t *testing.T) {
 		{"a change without signature", name, "/api/changes", name, origin, 409},
 		{"a change from another origin", name, "/api/changes", name, []string{"Origin", "https://evil.example"}, 403},
 		{"a change from the page on loopback", name, "/api/changes", "127.0.0.1:7420", []string{"Origin", "http://127.0.0.1:7420"}, 403},
+		{"the Summary without signature", name, "/api/summary", name, origin, 409},
+		{"the Summary from the page on loopback", name, "/api/summary", "127.0.0.1:7420", []string{"Origin", "http://127.0.0.1:7420"}, 403},
 		{"an ask from another origin", name, "/api/asks", name, []string{"Origin", "https://evil.example"}, 403},
 		{"a look from the page on loopback", name, "/api/asks/answers", "127.0.0.1:7420", []string{"Origin", "http://127.0.0.1:7420"}, 403},
 		{"no code", name, "/api/phone/code", name, origin, 409},

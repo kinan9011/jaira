@@ -1,7 +1,7 @@
 ---
 id: 01MASKQTK340K2E1SXJ0ZRAAR3
 title: "jaira web: ein Ticket vom Handy oder ueber Tailscale anlegen, mit Face ID unterschrieben"
-status: critique
+status: signoff
 ready: true
 creator: Sascha
 goal: "Alex legt unterwegs am iPhone ein Ticket an, ohne Terminal und ohne den Teamlead."
@@ -19,7 +19,7 @@ related:
   - 01MAMQKDEG6BDEZHVEKFCHNDPH
 commits: []
 created-at: 2026-12-26T16:42:58Z
-updated-at: 2026-12-26T17:57:01Z
+updated-at: 2026-12-26T19:48:02Z
 assignee: Sascha
 updated-by: Sascha
 claimed-by: NVV6MG-1124295
@@ -28,27 +28,24 @@ executed-by: opus-5-6 medium
 outcome-what: "Neuer Weg POST /api/changes: ein registriertes Handy legt ein Ticket an oder aendert den Assignee, mit dem Sitzungsschluessel aus Face ID ueber den ganzen Inhalt unterschrieben (core/phone/change.go, core/web/phone.go). Die Formulare unter Board zeigen dort Unlock with Face ID; der Entwurf bleibt je Projekt im Browser, fuer alle Tabs derselbe."
 outcome-why: "Ueber --allow-host las die Seite nur; unterwegs konnte Alex kein Ticket schreiben. Jede Aenderung zaehlt einmal: ihre Nummer bleibt einen Tag auf der Platte, so macht ein verlorener oder vom Browser wiederholter Versand kein zweites Ticket."
 outcome-resolves: "Alex legt am iPhone unter Board, New ticket ein Ticket an, ohne Terminal, Teamlead oder Cockpit. Beide fix-now der Review behoben: ein gesendetes Formular ist immer leer, ein Lesefehler verschwindet nach dem naechsten guten Lesen."
-review-summary: "A registered phone can now write a new ticket and change an open ticket's assignee on the Board page of jaira web. After Face ID the browser signs the whole form, a random number and the time for one project, and sends it to the new POST /api/changes. jaira web checks the signature, the age (2 minutes) and the number, then writes through the same code as the form on the computer; no cockpit takes part. The number is filed before the write: a second send is refused, and if the content is the same the page gets the ticket the first one made. The form is kept in the browser per project with every letter, tabs share it, and it is emptied only once the ticket is there. The passkey code moved from the Waiting page to a shared place; Waiting works as before."
+review-summary: "Delta review from f25a5293e to 4d07cdab4. The whole change: a registered phone can now create a ticket and change the assignee of an open one in jaira web. Its Face ID session signs the kind, the full content, the number and the time of each change (POST /api/changes); jaira web checks that signature, files the number first so the same press is never carried out twice, and writes the ticket itself, with no cockpit. The form is kept in the browser per project, shared by all tabs. New since the last review: the page no longer drops a vanished tag or person from the draft while it is being sent, so a sent form is always emptied; and an error from reading the names disappears with the next good read."
 round: 5
 back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:62 - class: the page changes the draft while it is being sent, so the form is not emptied after a success; load() on coming back drops a tag or person no longer offered, the title stays, and on the computer itself a second press makes a second ticket; fix: call offeredOnly only while not busy, and once more after a failed send
-  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte:33 - class: a load error is never cleared; load() now runs at every return to the page, and one failed fetch when a phone wakes leaves its red text beside a working choice until something is picked; fix: keep the load error in its own variable and empty it after a good load, as unread in NewTicketForm does
   note: limit: the number of a sent form is kept for 24 hours; a draft whose answer was lost and which is pressed again later than that makes a second ticket (docs/PHONE.md says "within a day")
   note: limit: two tabs typing in the same second: the last letter typed wins
-hunt-verdict: "pass: bughunt done at f25a5293e, 1 change (edge, kein Blocker, Notiz fuer Review und Person), 0 pre-existing"
-test-verdict: "pass: core/phone, core/web (-race), internal/cli Web|Command|Doc, wintrap, role und 157 Seitentests gruen; DoD 1-4 und 6 im Baum geprueft; Browserlauf mit virtuellem Face ID 21/21, darin verlorene Antwort, wiederholter Versand, zwei Tabs; ganze Suite: noch nicht gelaufen; DoD 5 (iPhone) fuer die Person"
-review-verdict: "accept: DoD 1-4 and 6 hold in code and tests, no blocker; two small edges go back once as fix-now; DoD 5 is the person's"
-review-round: 4
+hunt-verdict: "pass: stop-after-fix, no hunt in round 5"
+test-verdict: "pass: core/phone, core/web, wintrap, role und 157 Seitentests gruen (internal/cli Web|Command|Doc in Runde 1, Go-Code seitdem gleich); Browserlauf mit virtuellem Face ID 24/24, darin beide fix-now; ganze Suite: noch nicht gelaufen; DoD 5 (iPhone) fuer die Person"
+review-verdict: "accept: both fix-now points are closed in the code, no new defect in the delta; DoD 1-4 and 6 hold, DoD 5 (iPhone) is the person's; the whole test suite has not run yet"
+review-round: 5
 review-verdict-gaps: |-
-  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:62 - class: the page changes the draft while it is being sent, so the form is not emptied after a success; load() on coming back drops a tag or person no longer offered, the title stays, and on the computer itself a second press makes a second ticket; fix: call offeredOnly only while not busy, and once more after a failed send
-  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte:33 - class: a load error is never cleared; load() now runs at every return to the page, and one failed fetch when a phone wakes leaves its red text beside a working choice until something is picked; fix: keep the load error in its own variable and empty it after a good load, as unread in NewTicketForm does
   note: limit: the number of a sent form is kept for 24 hours; a draft whose answer was lost and which is pressed again later than that makes a second ticket (docs/PHONE.md says "within a day")
   note: limit: two tabs typing in the same second: the last letter typed wins
 review-check: "1. cd ~/projects/.worktrees/jaira-zraar3 && N=\"$(tailscale status --json | jaira json get Self.DNSName)\" && go run ./cmd/jaira web --no-open --port 7421 --allow-host \"${N%.}\"  2. on the registered iPhone open https://<that name>:8443/ (tailscale serve already passes 8443 on to 7421), then Board, tab New ticket: the form shows, with the button \"Unlock with Face ID to create\"  3. type a title and reload the page: the title is still there  4. unlock with Face ID, fill in the rest and press Create ticket: the page says \"<ID> is created and sent.\" and the form is empty (this is a real ticket on the board; this step is DoD 5)  5. press Open <ID> and choose another assignee: \"Saved.\" appears  6. on the computer run jaira show <ID>: goal, context, definition of done and the new assignee are what you typed"
 stop-after-fix: "true"
+given-back: 0 before round 5
 ---
 
 # jaira web: ein Ticket vom Handy oder ueber Tailscale anlegen, mit Face ID unterschrieben
@@ -66,6 +63,8 @@ stop-after-fix: "true"
 - [ ] seen by a person: am iPhone ein Ticket angelegt
 - [x] docs/PHONE.md und core/release/notes/<ID>.md
   proof: docs/PHONE.md '## Write a ticket', core/release/notes/ZRAAR3.md
+- [x] Schreiben von aussen geht nur mit gueltiger Passkey-Anmeldung (Face ID) eines registrierten Handys; ohne sie wird nichts geschrieben; Test (decision Alex 2026-12-26: 'только если логинился с паскей')
+  proof: core/web/change_test.go TestOnlyARegisteredPhoneAfterFaceIDWrites (unregistered phone, forged session, no Face ID, other site: 409, nothing written); core/web/web_test.go TestAllowHostReadsAndNeverWrites (unsigned writes 403)
 
 ## Options
 
@@ -116,3 +115,15 @@ core/web/phone.go:18 errPhoneOnly sagt 'decides about tickets', der Pfad schreib
 - **2026-12-26 17:54 · Sascha** — worked: review on opus-5-6 medium (by jaira move)
 - **2026-12-26 17:55 · Sascha** — stop-after-fix gesetzt: zwei fix-now-Punkte der Review, wenige Zeilen, kein Lock, kein Parser
 - **2026-12-26 17:57 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:57 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:57 · Sascha** — worked: optimize on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:57 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:57 · Sascha** — waiting: fresh review of the fix (run-lane.sh) since 17:57
+- **2026-12-26 18:00 · Sascha** — review: delta f25a5293e..4d07cdab4, both fix-now points fixed: 1) NewTicketForm.svelte fit() runs only while not busy and again after the send; 2) AssigneeSelect.svelte keeps the load error in unread and empties it after a good load. Green: core/phone, core/web, core/release, wintrap, role test, 157 UI tests; a rebuild gives core/web/ui/dist byte for byte. AGENTS.md and CLAUDE.md in the worktree are the older installed jaira's rewrite: do not commit them.
+- **2026-12-26 18:00 · Sascha** — review: done at 4d07cdab4
+- **2026-12-26 18:00 · Sascha** — worked: review on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:01 · Sascha** — report: registriertes Handy legt Tickets an und aendert den Assignee, unterschrieben, ohne Cockpit (POST /api/changes); Entwurf bleibt im Browser | signoff, context 315k of 1000k, cache warm 60 min | offen: DoD 5 am iPhone (https://claude.ai/artifact/F6aKs8bHgJeeNAJtsSMTcS); whole suite: not run yet; master ist weiter, Merge ohne Konflikt; Branch auf origin gepusht; AGENTS.md/CLAUDE.md im Worktree hat jaira 0.7.1 umgeschrieben, nicht committet
+- **2026-12-26 18:03 · Sascha** — bughunt: change: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:58 (fit) with :84 (the emptying after a success) - edge, not a blocker - class: the busy guard only holds in the tab that sends; anything another tab of the project does to the shared draft by itself during the send still makes the sent form read as not sent; example: tab A sends a ticket with the tag foo, tab B holds the same draft and is looked at when /api/form no longer offers foo: B is not busy, its fit() drops the tag and stores the draft, A takes that over, and after 'is created' the title still stands in both tabs. Pressed again on the computer itself that is a second ticket; from a phone the used number should refuse it (by reading). Needs two tabs and a tag or person vanishing within one send (up to 60 s), so very rare; ran: node on the real draft.ts with two keepers on one store (tag offered: emptied; tag gone: not emptied); the Svelte wiring by reading only
+- **2026-12-26 18:03 · Sascha** — hunt report: 1 finding, 1 change (edge, no blocker), as a note on ZRAAR3 | read as a diff since f25a5293e: write-ticket/ui/NewTicketForm.svelte and AssigneeSelect.svelte, with draft.ts, writer.svelte.ts, write.ts, http.ts around them; no module read whole; the new built bundle neither read nor rebuilt | not checked: a real iPhone/Safari; the finding in a browser; no test suite run; AGENTS.md and CLAUDE.md are changed but uncommitted in the worktree and drop newer lines of the jaira block; the hunter saw the whole ticket (jaira show) before the skill said not to
+- **2026-12-26 18:03 · Sascha** — bughunt: done at 4d07cdab4 - 1 finding (1 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: AGENTS.md CLAUDE.md README.md core/phone/change.go core/phone/change_test.go core/phone/phonetest/phonetest.go core/phone/verify.go core/release/notes/ZRAAR3.md core/web/change_test.go core/web/phone.go core/web/ui/dist/assets/index-BDU8-Ihz.js core/web/ui/dist/assets/index-BPPcMBm6.js core/web/ui/dist/assets/index-DiyujzHh.js core/web/ui/dist/assets/index-DrqXsMgk.js core/web/ui/dist/assets/index-DvSyXdQL.js core/web/ui/dist/assets/index-i-SIY02l.js core/web/ui/dist/index.html core/web/ui/src/entities/phone/api/phone.ts core/web/ui/src/entities/phone/index.ts core/web/ui/src/entities/phone/model/passkey.test.ts core/web/ui/src/entities/phone/model/passkey.ts core/web/ui/src/entities/phone/model/phone.svelte.ts core/web/ui/src/entities/phone/model/types.ts core/web/ui/src/features/write-ticket/api/write.ts core/web/ui/src/features/write-ticket/model/draft.test.ts core/web/ui/src/features/write-ticket/model/draft.ts core/web/ui/src/features/write-ticket/model/types.ts core/web/ui/src/features/write-ticket/model/writer.svelte.ts core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte core/web/ui/src/features/write-ticket/ui/UnlockButton.svelte core/web/ui/src/pages/waiting/api/phone.ts core/web/ui/src/pages/waiting/model/ask.test.ts core/web/ui/src/pages/waiting/model/decide.test.ts core/web/ui/src/pages/waiting/model/decide.ts core/web/ui/src/pages/waiting/model/message.test.ts core/web/ui/src/pages/waiting/ui/DecideForm.svelte core/web/ui/src/pages/waiting/ui/PhoneBar.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/api/index.ts core/web/web.go core/web/web_test.go core/web/write.go docs/COMMANDS.md docs/PHONE.md internal/cli/web.go
+- **2026-12-26 19:40 · Sascha** — Abnahme: Alex 2026-12-26 im Chat: 'да, только если логинился с паскей'. Am iPhone schaut Alex nach dem Installieren des naechsten Release. Vor dem Mergen: upstream/master einmischen, RJFNYS (#354) aendert dieselben Dateien.

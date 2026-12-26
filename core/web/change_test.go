@@ -14,12 +14,12 @@ import (
 
 const phoneHost = "board.example.ts.net"
 
-// signing is a server with a registered phone, and what a change it signed
+// signing is a server with the registered phone d, and what a change it signed
 // comes to there.
-func signing(t *testing.T, src Source) (send func(phone.Signed) *httptest.ResponseRecorder, sign func(id, kind, body string) phone.Signed) {
+func signing(t *testing.T, src Source) (send func(phone.Signed) *httptest.ResponseRecorder, sign func(id, kind, body string) phone.Signed, d *phonetest.Device) {
 	t.Helper()
 	st := &phone.Store{Registry: &phone.Registry{Home: t.TempDir()}, Project: "p"}
-	d := phonetest.New(t, phoneHost)
+	d = phonetest.New(t, phoneHost)
 	d.Project = st.Project
 	code, err := st.NewCode("iPhone")
 	if err != nil {
@@ -44,14 +44,14 @@ func signing(t *testing.T, src Source) (send func(phone.Signed) *httptest.Respon
 	sign = func(id, kind, body string) phone.Signed {
 		return d.Change(d.Open(time.Now().Add(time.Hour)), phone.Change{ID: strings.Repeat(id, 32), Kind: kind, Body: json.RawMessage(body), At: time.Now().Unix()})
 	}
-	return send, sign
+	return send, sign, d
 }
 
 const wholeTicket = `{"title":" T ","goal":"g","context":"c","dod":["d",""],"tags":["web"],"assignee":"ada"}`
 
 func TestAPhoneCreatesATicketAndGivesOneToSomebody(t *testing.T) {
 	src := &fakeSource{}
-	send, sign := signing(t, src)
+	send, sign, _ := signing(t, src)
 	w := send(sign("a", "create", wholeTicket))
 	var made Created
 	if err := json.Unmarshal(w.Body.Bytes(), &made); err != nil || w.Code != 200 || made.Handle != "N" {
@@ -73,7 +73,7 @@ func TestAPhoneCreatesATicketAndGivesOneToSomebody(t *testing.T) {
 
 func TestAChangeThatDoesNotHoldWritesNothing(t *testing.T) {
 	src := &fakeSource{}
-	send, sign := signing(t, src)
+	send, sign, _ := signing(t, src)
 	// Every part of the ticket is under the signature.
 	for _, part := range []string{" T ", `\"g\"`, `\"c\"`, `\"d\"`, "web", "ada", "create"} {
 		in := sign("a", "create", wholeTicket)
@@ -107,5 +107,42 @@ func TestAChangeThatDoesNotHoldWritesNothing(t *testing.T) {
 	// Nothing of that used up the number.
 	if w := send(sign("a", "create", wholeTicket)); w.Code != 200 {
 		t.Fatalf("%d %s", w.Code, w.Body)
+	}
+}
+
+// From outside only a registered phone writes, and only once it knew who held
+// it: a page that made its session itself has nothing to show.
+func TestOnlyARegisteredPhoneAfterFaceIDWrites(t *testing.T) {
+	src := &fakeSource{}
+	send, sign, d := signing(t, src)
+	stranger := phonetest.New(t, phoneHost)
+	stranger.Project = d.Project
+	posing := phonetest.New(t, phoneHost)
+	posing.Project, posing.ID = d.Project, d.ID
+	touched := *d
+	touched.Flags = phonetest.Present
+	elsewhere := *d
+	elsewhere.Origin, elsewhere.Site = "https://evil.example", "evil.example"
+	for _, c := range []struct {
+		name, want string
+		by         *phonetest.Device
+	}{
+		{"a phone nobody registered", "not registered", stranger},
+		{"a page that names a registered phone", "not signed by the phone", posing},
+		{"a touch without Face ID", "did not check who holds it", &touched},
+		{"a passkey used on another site", "not on " + phoneHost, &elsewhere},
+	} {
+		for kind, body := range map[string]string{"create": wholeTicket, "assign": `{"ticket":"A","assignee":"grace","was":"ada"}`} {
+			in := c.by.Change(c.by.Open(time.Now().Add(time.Hour)), phone.Change{ID: strings.Repeat("a", 32), Kind: kind, Body: json.RawMessage(body), At: time.Now().Unix()})
+			if w := send(in); w.Code != 409 || !strings.Contains(w.Body.String(), c.want) {
+				t.Errorf("%s, %s: %d %s; want 409 with %s", c.name, kind, w.Code, w.Body, c.want)
+			}
+		}
+	}
+	if len(src.assigned) != 0 {
+		t.Fatalf("written: %v", src.assigned)
+	}
+	if w := send(sign("a", "create", wholeTicket)); w.Code != 200 || len(src.assigned) != 1 {
+		t.Fatalf("the phone itself: %d %s", w.Code, w.Body)
 	}
 }

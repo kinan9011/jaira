@@ -203,6 +203,8 @@ type Source interface {
 	Lanes() ([]Lane, error)
 	// Waiting is what waits for the person this command runs as.
 	Waiting() (Waiting, error)
+	// Summary is where the project stands for somebody who was away.
+	Summary() (Summary, error)
 	Form() (Form, error)
 	// CreateTicket is 'jaira create'. It and SetAssignee send by themselves,
 	// because the person is told what became of this very write. An error means
@@ -374,6 +376,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /api/asks", s.handleAsk)
 	mux.HandleFunc("POST /api/asks/answers", s.handleAnswers)
 	mux.HandleFunc("POST /api/changes", s.handleChange)
+	mux.HandleFunc("POST /api/summary", s.handleSummary)
 	return s.logged(s.guard(mux))
 }
 

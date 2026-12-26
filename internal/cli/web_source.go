@@ -371,18 +371,21 @@ func (w *webSource) Lanes() ([]web.Lane, error) {
 	}
 	var out []web.Lane
 	for _, l := range set.Lanes {
-		kind := web.LaneWork
-		switch {
-		case l.Terminal:
-			kind = web.LaneTerminal
-		case l.RequiresBlockedReason:
-			kind = web.LaneParking
-		case personsLane(l):
-			kind = web.LaneHuman
-		}
-		out = append(out, web.Lane{ID: l.ID, Name: l.Name, Kind: kind})
+		out = append(out, web.Lane{ID: l.ID, Name: l.Name, Kind: laneKind(l)})
 	}
 	return out, nil
+}
+
+func laneKind(l *lane.Lane) string {
+	switch {
+	case l.Terminal:
+		return web.LaneTerminal
+	case l.RequiresBlockedReason:
+		return web.LaneParking
+	case personsLane(l):
+		return web.LaneHuman
+	}
+	return web.LaneWork
 }
 
 // CreateEpic starts an empty epic, the name normalised the way 'jaira epic
