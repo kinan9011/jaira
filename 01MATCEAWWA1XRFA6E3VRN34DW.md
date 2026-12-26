@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-26T23:57:59Z
+updated-at: 2026-12-26T23:58:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-3200166
 claimed-at: 2026-12-26T23:54:59Z
@@ -65,3 +65,10 @@ claimed-at: 2026-12-26T23:54:59Z
 
 ## Progress
 - **2026-12-26 23:55 · Kinan** — env: no local Go. Run it as: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW golang:1.27 go test ./... ; node/npm are local, page lives in core/web/ui. Ticket branch feat/rn34dw, worktree ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW; it merges into feat/web-board, no PR per ticket.
+- **2026-12-26 23:58 · Kinan** — pre-process: Part 1 of the plan file checked against a1d383bc3. Corrections:
+1. handleChange cannot use Writer: /p/{key}/api is served by web.Server, which has a Source and no Writer. SetAssignee goes on Source; the PATCH route needs no new Writer method.
+2. PATCH needs no 'was'. The page already sends the version it read, Rewrite fetches first, and drafts.ts re-reads on 409 and shows a conflict. Only the signed phone body carries 'was'.
+3. edit.Patch cannot write a ref-only ticket (Store.Mutate answers ErrOnRefOnly) and its helpers setReady, stale and foldLine are private to core/edit, so the shared write belongs there, not in internal/cli.
+4. webErr does not know ErrRaceLost, ErrUnsent or ErrOffline: a lost race would answer 500. rejectOnRef in core/edit/file.go already maps them; share that.
+5. usePhone reads /api/phone through projectRequest, which throws 'no project is chosen' on the board page: only /waiting calls useProject. The repo key and the project key are the same function (web.ProjectKey), so /p/{repo} works. Refused has lost its 'made' field and needs it back.
+6. CW2X0F line 2 is not true again as it stands: it ends 'and not from a phone, where the page still only reads'. ZRAAR3 line 4 (the form keeps what was typed) goes too.
