@@ -43,7 +43,9 @@ test('new lines are marked, three to seven are shown, and the rest is counted', 
   assert.deepEqual(seen(15), [5, 5, '']);
   assert.deepEqual(seen(13), [7, 7, '']);
   assert.deepEqual(seen(5), [7, 7, 'and 8 more']);
-  assert.deepEqual(seen(5, 20, { is_cut: true }), [7, 7, 'and 8+ more']);
+  // Older ones were left out: more may be new only where all that came is.
+  assert.deepEqual(seen(0, 20, { is_cut: true }), [7, 7, 'and 13+ more']);
+  assert.deepEqual(seen(5, 20, { is_cut: true }), [7, 7, 'and 8 more']);
   assert.deepEqual(seen(0, 2), [2, 2, '']);
   assert.deepEqual(seen(0, 0), [0, 0, '']);
   // The journal was started over: all of it is new.

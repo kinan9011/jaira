@@ -161,6 +161,28 @@ func TestTheSummaryIsAnsweredOnlyToASignedLook(t *testing.T) {
 	}
 }
 
+// A lane file nobody can read hides no ticket in work, and is named.
+func TestADamagedLaneIsNamedInTheSummary(t *testing.T) {
+	b := newPhoneBoard(t)
+	held := createTicket(t, b.dir, "Held", "--mine")
+	b.cli("pull", held)
+	b.cli("move", held, "--to", "in-progress", "--force")
+	b.cli("claim", held)
+	files, err := filepath.Glob(filepath.Join(b.dir, ticket.DirName, "lanes", "*.md"))
+	if err != nil || len(files) == 0 {
+		t.Fatalf("lanes: %v %v", files, err)
+	}
+	for _, f := range files {
+		if err := os.WriteFile(f, []byte("---\n: [\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	got := b.summary()
+	if len(got.Working) != 1 || !strings.Contains(strings.Join(got.Problems, "\n"), "not every lane could be read") {
+		t.Errorf("working %+v, problems %q", got.Working, got.Problems)
+	}
+}
+
 func TestEventsAreWhatAPersonAsksAbout(t *testing.T) {
 	at := time.Date(2026, 12, 26, 12, 0, 0, 0, time.UTC)
 	n := 0
@@ -197,7 +219,9 @@ func TestEventsAreWhatAPersonAsksAbout(t *testing.T) {
 	for range summaryEvents + 1 {
 		many = append(many, line(journal.Done, "X", ""))
 	}
-	if got, isCut := eventsOf(many, kinds); len(got) != summaryEvents || !isCut || got[0].Line != len(many) {
-		t.Errorf("%d events, cut %v", len(got), isCut)
+	late.At = at.Add(-time.Hour)
+	many = append(many, late)
+	if got, isCut := eventsOf(many, kinds); len(got) != summaryEvents || !isCut || got[len(got)-1].Line != len(many) {
+		t.Errorf("%d events, cut %v, and the line written last must stay", len(got), isCut)
 	}
 }

@@ -415,7 +415,7 @@
   {#if isOverview}
     {#if until !== undefined}
       <OverviewView {stands} now={now + ahead * 1000} askOf={(kind, before) => asks[viewKey(kind, before)]} onread={readView} onopen={openView} onsummary={(isShown) => (isSummaryShown = isShown)}>
-        {#snippet summaryTab()}<SummaryView {summary} tickets={cards} now={now + ahead * 1000} {before} error={summaryError} />{/snippet}
+        {#snippet summaryTab()}<SummaryView {summary} tickets={readAt ? cards : undefined} unread={problems} now={now + ahead * 1000} {before} error={summaryError} />{/snippet}
       </OverviewView>
     {:else if phone}<p class="text-muted-foreground px-4 py-12 text-center">Unlock with Face ID to see what runs on the computer.</p>
     {:else if readAt}<p class="text-muted-foreground px-4 py-12 text-center">The Overview is shown only on a registered phone, under the name jaira web was given with --allow-host.</p>{/if}

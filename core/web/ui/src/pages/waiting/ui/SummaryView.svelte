@@ -8,15 +8,16 @@
   import type { Seen } from '../model/visit';
   import type { Card as Ticket } from '../model/waiting';
 
-  // tickets wait for the person, the longest first. now is on the computer's
+  // tickets wait for the person, the longest first; undefined until the list was
+  // read. unread: what is missing from it. now is on the computer's
   // clock. before: how far the person had read when they last left. error: why
   // the summary could not be read; the last one stays.
-  let { summary, tickets, now, before, error }: { summary?: Summary; tickets: readonly Ticket[]; now: number; before?: Seen; error: string } = $props();
+  let { summary, tickets, unread, now, before, error }: { summary?: Summary; tickets?: readonly Ticket[]; unread: readonly string[]; now: number; before?: Seen; error: string } = $props();
 
   const NEW = 'border-l-good border-l-4';
   const META = 'text-muted-foreground flex flex-wrap items-baseline gap-x-3 text-sm';
   // Those that came since the last visit first: they are why one looks.
-  const mine = $derived(few([...tickets.filter((t) => isSince(t.since, before)), ...tickets.filter((t) => !isSince(t.since, before))]));
+  const mine = $derived(few([...(tickets ?? [])].sort((a, b) => Number(isSince(b.since, before)) - Number(isSince(a.since, before)))));
 </script>
 
 {#snippet handle(id: string)}<b class="text-foreground font-mono">{id}</b>{/snippet}
@@ -34,6 +35,8 @@
   {@const past = happened(s, before)}
   {@const asked = few(s.questions)}
   {@const needed = s.written?.needed ?? []}
+  {@const waiting = tickets?.length ?? 0}
+  {@const problems = [...new Set([...s.problems, ...unread])]}
   <p class="text-muted-foreground" role="status">As of {dateTime(s.at)}</p>
 
   <section aria-labelledby="summary-now">
@@ -71,8 +74,8 @@
         {#if s.written?.if_yes}<p>If yes: {s.written.if_yes}</p><p>If no: {s.written.if_no}</p>{/if}
       </Card.Root>
     {/if}
-    {#if tickets.length > 0}
-      <h3 class="mb-1.5">{tickets.length === 1 ? 'One ticket' : `${tickets.length} tickets`}</h3>
+    {#if waiting > 0}
+      <h3 class="mb-1.5">{waiting === 1 ? 'One ticket' : `${waiting} tickets`}</h3>
       <ul class="mb-3 grid gap-2">
         {#each mine.first as t (t.key)}
           {@const isNew = isSince(t.since, before)}
@@ -91,7 +94,8 @@
       </ul>
       {#if asked.more > 0}<p class="text-muted-foreground mt-2">and {asked.more} more</p>{/if}
     {/if}
-    {#if needed.length + tickets.length + s.questions.length === 0}<p class="text-muted-foreground">Nothing waits for you.</p>
+    {#if !tickets}<p class="text-muted-foreground">The tickets that wait for you are not read yet.</p>{/if}
+    {#if needed.length + waiting + s.questions.length === 0}{#if tickets}<p class="text-muted-foreground">Nothing waits for you.</p>{/if}
     {:else}<p class="mt-2"><a class="text-back touch:min-h-11 inline-flex items-center underline" href="#waiting">Answer under Waiting</a></p>{/if}
   </section>
 
@@ -99,5 +103,5 @@
     <h2 id="summary-next" class="mt-4 mb-2">Next</h2>
     <Card.Root size="sm" class="gap-1 px-(--card-spacing)">{@render sentence(nextOf(s, now), 'No session has written what comes next.')}</Card.Root>
   </section>
-  {#if s.problems.length > 0}<MessageCard message={messageOf({ kind: 'incomplete' }, ['This summary may be incomplete:', ...s.problems].join('\n'))} />{/if}
+  {#if problems.length > 0}<MessageCard message={messageOf({ kind: 'incomplete' }, ['This summary may be incomplete:', ...problems].join('\n'))} />{/if}
 {:else if !error}<p class="text-muted-foreground px-4 py-8 text-center">Loading…</p>{/if}

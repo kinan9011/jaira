@@ -76,7 +76,7 @@ export function happened({ events, lines, is_cut }: Summary, before: Seen | unde
   const left = news.length - MOST;
   return {
     lines: events.filter((e) => shown.has(e)).map((e) => ({ key: `${e.line}`, at: e.at, tickets: e.tickets.join(', '), text: sentenceOf(e), isNew: isNew(e) })),
-    more: left > 0 ? `and ${left}${is_cut ? '+' : ''} more` : '',
+    more: left > 0 ? `and ${left}${is_cut && news.length === events.length ? '+' : ''} more` : '',
   };
 }
 

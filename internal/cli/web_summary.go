@@ -31,7 +31,10 @@ func (w *webSource) Summary() (web.Summary, error) {
 	out := web.Summary{At: time.Now().UTC(), Working: []web.SummaryTicket{}, Events: []web.SummaryEvent{}, Questions: []web.SummaryQuestion{}, Problems: []string{}}
 	missing := func(what string, err error) { out.Problems = append(out.Problems, fmt.Sprintf("%s: %v", what, err)) }
 
-	kinds := w.laneKinds()
+	kinds, unread := w.laneKinds()
+	for _, why := range unread {
+		missing("not every lane could be read, so tickets in it may be missing here", errors.New(why))
+	}
 	if j, err := journal.In(w.s, w.refs.RepoState()); err != nil {
 		missing("the journal could not be read", err)
 	} else {
@@ -60,13 +63,18 @@ func (w *webSource) Summary() (web.Summary, error) {
 }
 
 // laneKinds is the kind of each lane by its id, over all boards. A journal line
-// does not say which board its ticket is on; today's goes first.
-func (w *webSource) laneKinds() map[string]string {
-	kinds := map[string]string{}
+// does not say which board its ticket is on; today's goes first. unread says
+// what is wrong with a lane that is missing from it.
+func (w *webSource) laneKinds() (kinds map[string]string, unread []string) {
+	w.mu.Lock()
+	defer w.mu.Unlock()
+	kinds = map[string]string{}
 	add := func(set *lane.Set, err error) {
 		if err != nil {
+			unread = append(unread, err.Error())
 			return
 		}
+		unread = append(unread, set.Warnings...)
 		for _, l := range set.Lanes {
 			if kinds[l.ID] == "" {
 				kinds[l.ID] = laneKind(l)
@@ -77,10 +85,11 @@ func (w *webSource) laneKinds() map[string]string {
 	for _, name := range lane.Boards(w.s.Root) {
 		add(lane.LoadBoard(w.s.Root, name))
 	}
-	return kinds
+	return kinds, unread
 }
 
-// working is every ticket in an agent's lane that a session holds.
+// working is every ticket in an agent's lane that a session holds. One in a
+// lane nobody can read counts: it is held all the same.
 func (w *webSource) working(kinds map[string]string) ([]web.SummaryTicket, error) {
 	w.mu.Lock()
 	all, err := w.s.List()
@@ -88,7 +97,7 @@ func (w *webSource) working(kinds map[string]string) ([]web.SummaryTicket, error
 	out := []web.SummaryTicket{}
 	for _, t := range oncePerTicket(all) {
 		_, isHeld := ClaimActive(t, "")
-		if kinds[t.Status] == web.LaneWork && (isHeld || session.ClaimProcessAlive(t.ID, t.ClaimedBy)) {
+		if kind := kinds[t.Status]; (kind == web.LaneWork || kind == "") && (isHeld || session.ClaimProcessAlive(t.ID, t.ClaimedBy)) {
 			out = append(out, web.SummaryTicket{Handle: ticket.Handle(t.ID), Title: t.Title, Lane: t.Status})
 		}
 	}
@@ -143,11 +152,13 @@ func eventsOf(all []journal.Entry, kinds map[string]string) (events []web.Summar
 		}
 		events = append(events, v)
 	}
-	slices.SortStableFunc(events, func(a, b web.SummaryEvent) int { return b.At.Compare(a.At) })
+	// By the place in the journal, not by the time: a line written late under an
+	// old time is news too.
 	if len(events) > summaryEvents {
-		return events[:summaryEvents], true
+		events, isCut = events[len(events)-summaryEvents:], true
 	}
-	return events, false
+	slices.SortStableFunc(events, func(a, b web.SummaryEvent) int { return b.At.Compare(a.At) })
+	return events, isCut
 }
 
 // questionsDir is where the cockpit keeps each question it put to the person

@@ -24,8 +24,8 @@ type Summary struct {
 	// Lines is how many lines the journal has: it only ever grows, so a page
 	// that remembers the number knows which came since.
 	Lines int `json:"lines"`
-	// Events are the newest things worth telling, the newest first. IsCut says
-	// that older ones were left out.
+	// Events are the things worth telling that were written last, the newest
+	// first. IsCut says that ones written before them were left out.
 	Events []SummaryEvent `json:"events"`
 	IsCut  bool           `json:"is_cut"`
 	// Questions are the open questions of the chats, the one asked last first.
