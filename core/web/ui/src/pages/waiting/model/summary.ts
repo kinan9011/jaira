@@ -6,7 +6,7 @@ import type { Seen } from './visit.ts';
 
 interface Entry { at: string; kind: string; tickets: string[]; text: string; ref?: string }
 export interface Event extends Entry { line: number; lane_kind?: string }
-export interface Question { ticket?: string; question: string; asked?: string }
+interface Question { ticket?: string; question: string; asked?: string }
 export interface Written { state: string; line: string; needed: string[]; next: string; if_yes: string; if_no: string; written_at: string }
 
 // POST /api/summary.
@@ -28,8 +28,8 @@ export interface Summary {
 const MOST = 7;
 const LEAST = 3;
 
-export interface Line { key: string; at: string; tickets: string; text: string; isNew: boolean }
-export interface Happened { lines: Line[]; more: string }
+interface Line { key: string; at: string; tickets: string; text: string; isNew: boolean }
+interface Happened { lines: Line[]; more: string }
 
 const STATES: Record<string, string> = { working: 'Working', waiting: 'Waiting for you', stuck: 'Stuck' };
 
@@ -84,5 +84,5 @@ export function happened({ events, lines, is_cut }: Summary, before: Seen | unde
 export const isSince = (at: string | undefined, before: Seen | undefined) => before !== undefined && at !== undefined && Date.parse(at) > before.at;
 
 // The first few of a list, and how many it has beyond them.
-export const FEW = 3;
+const FEW = 3;
 export const few = <T>(list: readonly T[]) => ({ first: list.slice(0, FEW), more: Math.max(0, list.length - FEW) });

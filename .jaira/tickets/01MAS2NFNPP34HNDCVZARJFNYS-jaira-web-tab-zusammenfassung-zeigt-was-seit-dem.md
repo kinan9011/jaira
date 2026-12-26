@@ -1,7 +1,7 @@
 ---
 id: 01MAS2NFNPP34HNDCVZARJFNYS
 title: "jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet"
-status: critique
+status: testing
 ready: true
 creator: Sascha
 goal: "Wer nach Stunden zurueckkommt, sieht am Handy oder Rechner in einem Blick den Stand, ohne den Teamlead zu fragen."
@@ -21,7 +21,7 @@ related:
   - 01MAMQK9WKXADCVJH6KJM95NQG
 commits: []
 created-at: 2026-12-26T11:44:35Z
-updated-at: 2026-12-26T18:17:31Z
+updated-at: 2026-12-26T18:18:52Z
 assignee: Sascha
 updated-by: Sascha
 claimed-by: NVV6MG-1436080
@@ -30,6 +30,8 @@ executed-by: opus-5-6 medium
 outcome-what: "The Overview starts with a Summary: now, since you were away, waiting for you, next. jaira web reads it from the journal, the board and the question files and answers it only to an unlocked page."
 outcome-why: After hours away the state had to be pieced together from raw lists that only a running cockpit fills.
 outcome-resolves: "One look at the first tab answers where the project stands, with no session on the computer."
+review-summary: none
+review-gaps: "took four exports back that nothing outside model/summary.ts uses; left sameDir beside the unexported one in core/milestone/write.go:328 (three lines, another package) and the claim check beside claimLive in internal/tui/snake.go (it needs the board's own state)"
 ---
 
 # jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet
@@ -80,3 +82,6 @@ outcome-resolves: "One look at the first tab answers where the project stands, w
 - **2026-12-26 18:17 · Sascha** — The tab 'Pull requests' is called 'PRs' now: six tabs with the long name were wider than 390 px. The mock of M95NQG has the same word.
 - **2026-12-26 18:17 · Sascha** — The screenshot run is no part of the repository: a throwaway Go test served the hub with a phone registered in a temporary home, Playwright pressed the page. Fonts there lack plain digits, so the wide digits in the pictures are not the page's.
 - **2026-12-26 18:17 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:18 · Sascha** — critique: read the whole diff, nothing to change. Let stand: a question list read from files beside the one the cockpit answers under Waiting (the tab has to work without a cockpit); on a repository without GitHub or GitLab the tab ends with a card that merges could not be read, as 'jaira journal' says it too.
+- **2026-12-26 18:18 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:18 · Sascha** — worked: optimize on opus-5-6 medium (by jaira move)
