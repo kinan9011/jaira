@@ -25,6 +25,35 @@ export function draftFrom(kept: string | null, id: string): Draft {
   return newDraft(id);
 }
 
+// The draft in the browser's store, which every tab of the project shares. A tab
+// writes only what changed in it, and takes over what another one wrote: so no
+// tab puts its older copy over the text typed elsewhere.
+export function keeper(key: string, store: () => Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>) {
+  // What this tab last read or wrote there.
+  let known: string | null = null;
+  return {
+    // What another tab, or this page before a reload, left there; undefined
+    // where nothing is new. A browser that stores nothing has nothing new.
+    news(): { kept: string | null } | undefined {
+      try {
+        const kept = store().getItem(key);
+        if (kept === known) return undefined;
+        known = kept;
+        return { kept };
+      } catch { return undefined; }
+    },
+    keep(d: Draft) {
+      const text = keptAs(d) ?? null;
+      if (text === known) return;
+      try {
+        if (text === null) store().removeItem(key);
+        else store().setItem(key, text);
+        known = text;
+      } catch { /* the form then lasts as long as the page is open */ }
+    },
+  };
+}
+
 // The ticket without what the form does not offer (any more): the person would
 // not see it, and send it all the same.
 export function offeredOnly(t: NewTicket, form: TicketForm): NewTicket {

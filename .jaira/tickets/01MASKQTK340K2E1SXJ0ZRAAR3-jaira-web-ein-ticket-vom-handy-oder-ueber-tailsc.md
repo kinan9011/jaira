@@ -19,22 +19,23 @@ related:
   - 01MAMQKDEG6BDEZHVEKFCHNDPH
 commits: []
 created-at: 2026-12-26T16:42:58Z
-updated-at: 2026-12-26T17:32:10Z
+updated-at: 2026-12-26T17:37:07Z
 assignee: Sascha
 updated-by: Sascha
 claimed-by: NVV6MG-3655125
 claimed-at: 2026-12-26T17:11:42Z
 executed-by: opus-5-6 medium
-outcome-what: "Neuer Weg POST /api/changes: ein registriertes Handy legt ein Ticket an oder aendert den Assignee, mit dem Sitzungsschluessel aus Face ID ueber den ganzen Inhalt unterschrieben (core/phone/change.go, core/web/phone.go). Die Formulare unter Board zeigen dort Unlock with Face ID; der Entwurf bleibt je Projekt im Browser."
+outcome-what: "Neuer Weg POST /api/changes: ein registriertes Handy legt ein Ticket an oder aendert den Assignee, mit dem Sitzungsschluessel aus Face ID ueber den ganzen Inhalt unterschrieben (core/phone/change.go, core/web/phone.go). Die Formulare unter Board zeigen dort Unlock with Face ID; der Entwurf bleibt je Projekt im Browser, fuer alle Tabs derselbe."
 outcome-why: "Ueber --allow-host las die Seite nur; unterwegs konnte Alex kein Ticket schreiben. Jede Aenderung zaehlt einmal: ihre Nummer bleibt einen Tag auf der Platte, so macht ein verlorener oder vom Browser wiederholter Versand kein zweites Ticket."
-outcome-resolves: "Alex legt am iPhone unter Board, New ticket ein Ticket an, ohne Terminal, Teamlead oder Cockpit. Beide Critique-Punkte behoben."
-review-summary: |-
-  core/web/ui/src/features/write-ticket/model/writer.svelte.ts: isAsked sagt nichts, was isSigned nicht schon sagt (beide werden im selben Aufruf gesetzt) - weg damit, undefined heisst: noch nicht gefragt
-  core/web/phone.go:18 errPhoneOnly sagt 'decides about tickets', der Pfad schreibt jetzt auch Tickets - Text anpassen
-round: 2
-back-from: critique
+outcome-resolves: "Alex legt am iPhone unter Board, New ticket ein Ticket an, ohne Terminal, Teamlead oder Cockpit. Fund der Hunt behoben: kein Tab loescht mehr den Text eines anderen."
+review-summary: none
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
+review-gaps: "Entfernt: isAsked, die Exporte normalCode und Access. Gelassen: begin in core/phone/change.go raeumt aehnlich auf wie SubmitAsk in ask.go, aber mit anderen Fristen und Antworten; die Sitzungslogik von WaitingPage ist nach entities/phone gezogen statt verdoppelt."
+hunt-verdict: "fail: zwei Tabs teilen einen Entwurf, der zuletzt angesehene loescht den Text des anderen"
+test-verdict: "pass: go test -race core/phone core/web, internal/cli Web|Command|Doc, wintrap, role, 155 Seitentests gruen; DoD 1-4 und 6 im Baum geprueft; Browserlauf 17/17; ganze Suite: noch nicht gelaufen; DoD 5 fuer die Person"
 ---
 
 # jaira web: ein Ticket vom Handy oder ueber Tailscale anlegen, mit Face ID unterschrieben
@@ -71,3 +72,12 @@ back-count: 1
 core/web/phone.go:18 errPhoneOnly sagt 'decides about tickets', der Pfad schreibt jetzt auch Tickets - Text anpassen
 - **2026-12-26 17:29 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
 - **2026-12-26 17:32 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:32 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:32 · Sascha** — worked: optimize on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:32 · Sascha** — waiting: bug hunt (subagent) and internal/cli tests in the heavy queue since 17:32
+- **2026-12-26 17:35 · Sascha** — bughunt: change: blocker: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:46 (the $effect that keeps the draft), triggered from :61 - class: two tabs of one project share one localStorage key and the last one to touch its own copy wins, without looking at what is stored, so typed text is lost; example: tab B has an empty New ticket open, tab A types a ticket, B is looked at again: load() assigns draft.ticket anew, the effect runs, keptAs is undefined and removeItem deletes A's draft; A is reloaded or dropped by the phone: the form is empty. By reading only, same cause: a tab still holding a draft another tab already sent stores it again under the used number; ran: jaira web on loopback, headless Chromium, two tabs, visibilitychange dispatched in B: kept 'typed in A' before, nothing after, A's title '' after reload
+- **2026-12-26 17:35 · Sascha** — hunt report: 1 finding, 1 change (blocker), as a note on ZRAAR3 | read whole: core/phone, core/web/{phone,write,web,log}.go, internal/cli/{web,web_write}.go, ui entities/phone, features/write-ticket, shared/api/http.ts; read as a diff or in part: pages/waiting, pages/review, internal/cli/web_phone.go, docs; not read: the built ui/dist bundle, the other core/web files | not checked: a real iPhone/Safari, Windows file locking; no test suite run; the hunter had seen the whole ticket (jaira show) before the skill said not to, so its eyes were not fully fresh
+- **2026-12-26 17:35 · Sascha** — bughunt: done at 7a20222b0 - 1 finding (1 change, 0 pre-existing) in 6 modules, first hunt; concurrency, error paths, input, permissions checked; files: AGENTS.md CLAUDE.md README.md core/phone/change.go core/phone/change_test.go core/phone/phonetest/phonetest.go core/phone/verify.go core/release/notes/ZRAAR3.md core/web/change_test.go core/web/phone.go core/web/ui/dist/assets/index-BDU8-Ihz.js core/web/ui/dist/assets/index-DiyujzHh.js core/web/ui/dist/assets/index-i-SIY02l.js core/web/ui/dist/index.html core/web/ui/src/entities/phone/api/phone.ts core/web/ui/src/entities/phone/index.ts core/web/ui/src/entities/phone/model/passkey.test.ts core/web/ui/src/entities/phone/model/passkey.ts core/web/ui/src/entities/phone/model/phone.svelte.ts core/web/ui/src/entities/phone/model/types.ts core/web/ui/src/features/write-ticket/api/write.ts core/web/ui/src/features/write-ticket/model/draft.test.ts core/web/ui/src/features/write-ticket/model/draft.ts core/web/ui/src/features/write-ticket/model/types.ts core/web/ui/src/features/write-ticket/model/writer.svelte.ts core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte core/web/ui/src/features/write-ticket/ui/UnlockButton.svelte core/web/ui/src/pages/waiting/api/phone.ts core/web/ui/src/pages/waiting/model/ask.test.ts core/web/ui/src/pages/waiting/model/decide.test.ts core/web/ui/src/pages/waiting/model/decide.ts core/web/ui/src/pages/waiting/model/message.test.ts core/web/ui/src/pages/waiting/ui/DecideForm.svelte core/web/ui/src/pages/waiting/ui/PhoneBar.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/api/index.ts core/web/web.go core/web/web_test.go core/web/write.go docs/COMMANDS.md docs/PHONE.md internal/cli/web.go
+- **2026-12-26 17:36 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:37 · Sascha** — Behoben an der Ursache: keeper in features/write-ticket/model/draft.ts. Ein Tab schreibt nur, was sich in ihm geaendert hat, und uebernimmt, was ein anderer schrieb (storage-Ereignis, Zurueckkehren, Neuladen). Rand, der bleibt: tippt jemand in zwei Tabs in derselben Sekunde, gilt das letzte.
+- **2026-12-26 17:37 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)

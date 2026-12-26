@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import XIcon from '@lucide/svelte/icons/x';
   import { LaneBadge } from '@/entities/lane';
   import { newId } from '@/entities/phone';
@@ -10,7 +10,7 @@
   import * as NativeSelect from '@/shared/ui/native-select';
   import { Textarea } from '@/shared/ui/textarea';
   import { createTicket, fetchForm } from '../api/write';
-  import { draftFrom, keptAs, newDraft, offeredOnly } from '../model/draft';
+  import { draftFrom, keeper, newDraft, offeredOnly } from '../model/draft';
   import { outcome } from '../model/ticket';
   import type { Created, TicketForm } from '../model/types';
   import { useWriter } from '../model/writer.svelte';
@@ -27,7 +27,8 @@
   // Kept in the browser with every letter: a reload, or a phone that drops the
   // page in the background, loses nothing.
   const KEPT = `jaira-new-ticket:${projectKey()}`;
-  let draft = $state(draftFrom(kept(), newId()));
+  const store = keeper(KEPT, () => localStorage);
+  let draft = $state(draftFrom(store.news()?.kept ?? null, newId()));
   const ticket = $derived(draft.ticket);
   const writer = useWriter();
   let missing = $state.raw<string[]>([]);
@@ -40,22 +41,19 @@
 
   const result = $derived(made && outcome(made));
 
-  function kept() {
-    try { return localStorage.getItem(KEPT); } catch { return null; }
+  $effect(() => store.keep(draft));
+  // Takes over what another tab wrote; not while this one sends its own.
+  function takeOver(): boolean {
+    const news = busy ? undefined : store.news();
+    if (news) draft = draftFrom(news.kept, newId());
+    return !!news;
   }
-  $effect(() => {
-    const text = keptAs(draft);
-    // A browser that stores nothing keeps the form only while it is open.
-    try {
-      if (text === undefined) localStorage.removeItem(KEPT);
-      else localStorage.setItem(KEPT, text);
-    } catch { /* as above */ }
-  });
 
   $effect(() => {
-    if (isShown) void load();
+    if (isShown) untrack(() => void load());
   });
   async function load() {
+    takeOver();
     try {
       form = await fetchForm();
       draft.ticket = offeredOnly(draft.ticket, form);
@@ -75,7 +73,9 @@
     made = undefined;
     try {
       made = await createTicket(ticket, await writer.signing(draft.id));
-      draft = newDraft(newId());
+      busy = false;
+      // What another tab typed since is not what was sent, and stays.
+      if (!takeOver()) draft = newDraft(newId());
       oncreated();
     } catch (err) {
       error = failed(err as Error);
@@ -119,6 +119,8 @@
 
 <!-- A phone drops its connection, and its session ends, behind a dark screen. -->
 <svelte:document onvisibilitychange={() => { if (isShown && document.visibilityState === 'visible') void load(); }} />
+
+<svelte:window onstorage={(e) => { if (e.key === KEPT) takeOver(); }} />
 
 {#snippet need(field: string)}{#if missing.includes(field)}<span class="text-destructive">is missing</span>{/if}{/snippet}
 
