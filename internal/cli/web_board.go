@@ -141,7 +141,7 @@ func (w *webSource) Board(name, q string) (*web.Board, error) {
 	warnings = append(warnings, w.unsentLines()...)
 
 	now := w.clock()
-	mine := onBoard(all, board)
+	mine := onBoard(oncePerTicket(all), board)
 	statuses := []string{}
 	for _, t := range mine {
 		statuses = append(statuses, t.Status)
@@ -240,7 +240,10 @@ func (w *webSource) Detail(id string) (map[string]any, error) {
 		}
 		return nil, err
 	}
-	return w.detailOf(w.s.Newest(t), path)
+	if t, path, err = w.shown(t, path); err != nil {
+		return nil, err
+	}
+	return w.detailOf(t, path)
 }
 
 // detailOf is Detail of a ticket already in hand; w.mu is held.

@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -247,6 +248,24 @@ func (w *webSource) Unassigned(everything bool) ([]web.Ticket, error) {
 	return append(out, filed...), nil
 }
 
+// boardName is the board t runs on, "" for today's; a board line no board can
+// have is shown as it stands.
+func boardName(t *ticket.Ticket) string {
+	name, err := lane.NormalizeBoard(t.Board)
+	if err != nil {
+		return t.Board
+	}
+	return name
+}
+
+// boardPlace is where a ticket the board lists lies.
+func boardPlace(t *ticket.Ticket) link.Place {
+	if t.ReadOnly {
+		return link.PlaceRef
+	}
+	return link.PlaceBoard
+}
+
 // cards is every ticket this clone knows as the page lists it, by id: the
 // board and the refs from all, the logbook and the archive read here. A filed
 // ticket is read for its frontmatter only, as the link index reads it.
@@ -256,11 +275,7 @@ func (w *webSource) cards(all []*ticket.Ticket, ix *link.Index) map[string]web.T
 	// teammate's 'jaira people rename' arrives with any fetch in between.
 	who := coreidentity.People(w.s.Root)
 	for _, t := range all {
-		place := link.PlaceBoard
-		if t.ReadOnly {
-			place = link.PlaceRef
-		}
-		c := card(t, place, who)
+		c := card(t, boardPlace(t), who)
 		c.Done = ix.Satisfied(t.ID)
 		out[t.ID] = c
 	}
@@ -293,6 +308,8 @@ func card(t *ticket.Ticket, place link.Place, who *people.List) web.Ticket {
 		Place: string(place), Goal: t.Goal, Tags: t.Tags,
 		Creator: who.Canonical(t.Creator), Assignee: who.Canonical(t.Assignee), UpdatedBy: who.Canonical(t.UpdatedBy),
 		CreatedAt: t.CreatedAt, UpdatedAt: t.UpdatedAt, BehindRef: t.BehindRef,
+		Board:    boardName(t),
+		Question: strings.TrimSpace(t.Question) != "",
 	}
 }
 
@@ -323,6 +340,34 @@ func rejection(path string, who *people.List) *web.Rejection {
 	}
 	r.At, _ = time.Parse(time.RFC3339, str("rejected-at"))
 	return r
+}
+
+// shown is t in the state the lists show: of a ticket in two files the one
+// written last, and the ref where every file is older.
+func (w *webSource) shown(t *ticket.Ticket, path string) (*ticket.Ticket, string, error) {
+	all, err := w.s.List()
+	var pe *ticket.PartialError
+	if err != nil && !errors.As(err, &pe) {
+		return nil, "", err
+	}
+	for _, x := range oncePerTicket(all) {
+		if x.ID != t.ID || x.ReadOnly || x.BehindRef || x.Path == path {
+			continue
+		}
+		raw, err := os.ReadFile(x.Path)
+		if err != nil {
+			return nil, "", err
+		}
+		d, err := ticket.ParseDoc(raw)
+		if err != nil {
+			return nil, "", err
+		}
+		if t, err = ticket.Decode(d, x.Path); err != nil {
+			return nil, "", err
+		}
+		path = x.Path
+	}
+	return w.s.Newest(t), path, nil
 }
 
 // Lanes is the board's lanes in its order, each with the kind the page

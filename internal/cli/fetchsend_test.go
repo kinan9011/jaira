@@ -30,7 +30,7 @@ func waitingNote(t *testing.T) (clone, h, id string) {
 	return clone, h, id
 }
 
-func waiting(t *testing.T) []outbox.Entry {
+func queuedEntries(t *testing.T) []outbox.Entry {
 	t.Helper()
 	queued, err := refs.Box.List()
 	if err != nil {
@@ -51,7 +51,7 @@ func typedFetch(t *testing.T, clone string, args ...string) (stderr string) {
 func TestTypedFetchSendsWhatWaits(t *testing.T) {
 	clone, _, id := waitingNote(t)
 	typedFetch(t, clone)
-	if q := waiting(t); len(q) != 0 {
+	if q := queuedEntries(t); len(q) != 0 {
 		t.Errorf("still queued after a typed fetch: %d", len(q))
 	}
 	if got := remoteTicket(t, clone, id).Body; !strings.Contains(got, "written offline") {
@@ -137,7 +137,7 @@ func TestBackgroundFetchSendsSilently(t *testing.T) {
 	if !strings.Contains(remoteTicket(t, clone, id).Body, "written offline") {
 		t.Error("the background fetch did not send the ticket")
 	}
-	if q := waiting(t); len(q) != 0 {
+	if q := queuedEntries(t); len(q) != 0 {
 		t.Errorf("still queued: %d", len(q))
 	}
 }
@@ -157,7 +157,7 @@ func TestTypedFetchSaysTheRemoteWasNotReached(t *testing.T) {
 	if stderr := stderrOf(t, func() { backgroundFetch(t, clone) }); stderr != "" {
 		t.Errorf("the background fetch said:\n%s", stderr)
 	}
-	if q := waiting(t); len(q) != 1 {
+	if q := queuedEntries(t); len(q) != 1 {
 		t.Errorf("queued: %d", len(q))
 	}
 }

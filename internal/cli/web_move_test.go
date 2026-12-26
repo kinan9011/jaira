@@ -409,3 +409,26 @@ func TestWebBulkMoveReportsWhatCouldNotBeQueued(t *testing.T) {
 		t.Errorf("the oldest ticket is in %s, want logbook", got)
 	}
 }
+
+// A lane saved in the web editor with 'receipt: required' holds its ticket
+// against a web move until the receipt is written, as 'jaira move' does.
+func TestWebMoveIsHeldByAMissingReceipt(t *testing.T) {
+	b := newWriteBoard(t)
+	src, err := newWebSource(b.dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, err := src.LaneFile("backlog")
+	if err != nil {
+		t.Fatal(err)
+	}
+	content := strings.Replace(f.Content, "---\n", "---\nreceipt: required\n", 1)
+	if _, err := src.SaveLaneFile("backlog", web.LaneFileSave{Content: content, Version: f.Version}); err != nil {
+		t.Fatal(err)
+	}
+	id := b.create("Send it once")
+	ans := b.want(409, "POST", "/"+id+"/move", `{"to":"todo"}`)
+	if !strings.Contains(fmt.Sprint(ans), "receipt") {
+		t.Errorf("refusal does not name the receipt: %v", ans)
+	}
+}

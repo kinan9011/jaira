@@ -2392,7 +2392,7 @@ test('a settings answer of a repo left behind is dropped, and the switch empties
   // 'Saved' and a refusal of one repo are gone in the other.
   await toOne();
   await days.waitFor();
-  await choose(page.locator('#set-dispatch'), 'worker');
+  await flipDispatch();
   await saved.getByText('Saved').waitFor();
   await days.fill('x');
   await days.press('Enter');

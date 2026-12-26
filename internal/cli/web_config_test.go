@@ -137,7 +137,7 @@ func TestWebSettingsRoundTripAndKeepOtherKeys(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := b.want(200, "GET", "/settings", nil)
-	if got["logbook_days"] != float64(settings.DefaultLogbookDays) || got["dispatch"] != "lanes" {
+	if got["logbook_days"] != float64(settings.DefaultLogbookDays) || got["dispatch"] != "worker" {
 		t.Fatalf("defaults = %v", got)
 	}
 	ans := b.want(200, "PATCH", "/settings", `{"logbook_days":0,"dispatch":"worker","language":"English","chat_model":"opus"}`)

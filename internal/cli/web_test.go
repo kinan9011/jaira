@@ -207,6 +207,53 @@ func TestWebCreatesMovesRemovesAndOpens(t *testing.T) {
 	}
 }
 
+// A ticket in two files is one card on the board, and it is opened in the
+// state that card shows.
+func TestWebShowsATicketInTwoFilesOnce(t *testing.T) {
+	dir := emptyStore(t)
+	id := createTicket(t, dir, "In two files")
+	g.dir = dir
+	s, err := openStore()
+	if err != nil {
+		t.Fatal(err)
+	}
+	tk, err := s.Load(id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw, err := os.ReadFile(tk.Path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	second := strings.TrimSuffix(tk.Path, ".md") + "-again.md"
+	if err := os.WriteFile(second, raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	for _, newer := range []string{tk.Path, second} {
+		older := map[string]string{tk.Path: second, second: tk.Path}[newer]
+		fileSays(t, older, "todo", "2098-01-01T00:00:00Z")
+		fileSays(t, newer, "in-progress", "2099-01-01T00:00:00Z")
+		w, err := newWebSource(dir)
+		if err != nil {
+			t.Fatal(err)
+		}
+		b, err := w.Board("", "")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(b.Tickets["in-progress"]) != 1 || len(b.Tickets["todo"]) != 0 {
+			t.Errorf("newer %s: in-progress %d, todo %d; want the one card", filepath.Base(newer), len(b.Tickets["in-progress"]), len(b.Tickets["todo"]))
+		}
+		d, err := w.Detail(id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if d["status"] != "in-progress" {
+			t.Errorf("newer %s: opened it says %v", filepath.Base(newer), d["status"])
+		}
+	}
+}
+
 // fileAway moves a board ticket's file to dir under .jaira, as filing it
 // does, with extra frontmatter lines put in before the closing delimiter.
 func fileAway(t *testing.T, s *ticket.Store, id, dir, extra string) {

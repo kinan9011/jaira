@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
@@ -58,7 +59,8 @@ func TestWebListsTheLogbook(t *testing.T) {
 	archived := b.create("Archived")
 	b.want(200, "POST", "/"+archived+"/archive", `{}`)
 
-	// On the board and filed at once: the board wins.
+	// On the board and filed at once, unchanged since: a copy left behind, so
+	// the filed one is what there is.
 	both := b.create("Both")
 	copyFiled(t, s, both, filepath.Join(ticket.LogbookSubdir, "al-20261001"))
 
@@ -81,6 +83,7 @@ func TestWebListsTheLogbook(t *testing.T) {
 		"Wontfix|archive|2026-10-04|grace|wontfix|because wontfix",
 		"Obsolete|archive|2026-10-03|grace|obsolete|because obsolete",
 		"Dup|archive|2026-10-02|grace|duplicate|because duplicate",
+		"Both|logbook|2026-10-01|ada||",
 		"Old|logbook|2026-10-01|ada||",
 		"Undated|logbook||ada||",
 	}
@@ -168,7 +171,22 @@ func TestWebFilesTheCountedTicketsOfTheLastLane(t *testing.T) {
 	// Left the lane between the question and the answer.
 	editTicketFile(t, src, left, "todo", "", "")
 	// The folder holds the name already, so this one cannot be filed.
-	copyFiled(t, src.s, clash, filepath.Join(ticket.LogbookSubdir, coreidentity.LogbookFolder("ada", time.Now())))
+	folder := filepath.Join(ticket.LogbookSubdir, coreidentity.LogbookFolder("ada", time.Now()))
+	copyFiled(t, src.s, clash, folder)
+	// Older than the board's file: an unchanged copy would instead mark the
+	// board's file as left behind and take it off the board.
+	olderCopy, err := filepath.Glob(filepath.Join(b.dir, ticket.DirName, folder, clash+"*"))
+	if err != nil || len(olderCopy) != 1 {
+		t.Fatalf("filed copy: %v %v", olderCopy, err)
+	}
+	raw, err := os.ReadFile(olderCopy[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw = regexp.MustCompile(`(?m)^updated-at: .*$`).ReplaceAll(raw, []byte("updated-at: 2000-01-01T00:00:00Z"))
+	if err := os.WriteFile(olderCopy[0], raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
 
 	b.logbook(400, "POST", `{"board":"","ids":[]}`)
 	b.logbook(400, "POST", ``)

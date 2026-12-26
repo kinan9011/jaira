@@ -366,9 +366,9 @@ func logbookMilestone(s *ticket.Store, key, name string, w io.Writer) error {
 	var open []string
 	for _, id := range ms.Members() {
 		t, err := s.Load(id)
-		if err != nil {
-			// Already off the board — filed or archived — which is as finished
-			// as this can ask for.
+		if err != nil || s.LeftBehind(t) != nil {
+			// Already off the board — filed or archived, a copy left behind
+			// here included — which is as finished as this can ask for.
 			continue
 		}
 		if t.Status != term.ID {

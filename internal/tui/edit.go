@@ -166,7 +166,7 @@ func (m *Model) editBody(w, height int) string {
 	if id == "" {
 		handle = "new"
 	}
-	fmt.Fprintf(&b, "%s  %s\n", styHandle.Render(handle),
+	fmt.Fprintf(&b, "%s  %s\n", m.handleStyle().Render(handle),
 		styLaneTitle.Render(truncate(title, max(1, w-10))))
 	b.WriteString(styBar.Render(strings.Repeat("─", w)) + "\n")
 

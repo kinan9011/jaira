@@ -2,6 +2,7 @@ package edit
 
 import (
 	"errors"
+	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -55,6 +56,12 @@ type LogbookResult struct {
 func Logbook(s *ticket.Store, id, folder string) (*LogbookResult, error) {
 	t, err := s.Load(id)
 	if err != nil {
+		return nil, err
+	}
+	// A copy left behind beside its filed copy is not the ticket: its lane
+	// is not the ticket's, and the move a not_terminal refusal advises is
+	// refused as well.
+	if err := s.LeftBehind(t); err != nil {
 		return nil, err
 	}
 	fileable := func(t *ticket.Ticket) error {
@@ -372,16 +379,62 @@ func rejectOnRef(y *refsync.Syncer, t *ticket.Ticket, kind, why, duplicateOf str
 }
 
 // Members adds ticket ids to a milestone, or takes them out, in one write of
-// its file. Each id is resolved first — a line pointing at no ticket is a dead
-// line that looks like a plan — and touched says which ids changed the file: a
-// re-add of a ticket already there is not a write. rec records the milestone's
-// ref (a *refsync.Syncer, or nil).
-func Members(s *ticket.Store, rec milestone.Recorder, name string, refs []string, add bool) (ms *milestone.Milestone, touched []string, err error) {
-	ids, err := ResolveAll(s, refs)
-	if err != nil {
-		return nil, nil, err
+// its file. touched says which ids changed the file: a re-add of a ticket
+// already there is not a write. rec records the milestone's ref (a
+// *refsync.Syncer, or nil).
+//
+// add refuses a name that is no ticket: the line would point at nothing. rm is
+// the way such a line goes again, so there a name that is no ticket is matched
+// against the milestone's own lines instead, and missing lists the lines taken
+// out whose ticket is gone. A ticket that is there but cannot be read is not
+// gone: rm names the read error.
+func Members(s *ticket.Store, rec milestone.Recorder, name string, refs []string, add bool) (ms *milestone.Milestone, touched, missing []string, err error) {
+	var ids []string
+	type rmName struct{ arg, id string } // id empty: no ticket answers to arg
+	var names []rmName
+	if add {
+		if ids, err = ResolveAll(s, refs); err != nil {
+			return nil, nil, nil, err
+		}
+	} else {
+		for _, a := range refs {
+			t, _, err := s.LoadAnywhere(a)
+			switch {
+			case err == nil:
+				names = append(names, rmName{a, t.ID})
+			case errors.Is(err, ticket.ErrNotFound) || errors.Is(err, ticket.ErrAmbiguous):
+				names = append(names, rmName{a, ""})
+			default:
+				return nil, nil, nil, unreadableTicket(a, err)
+			}
+		}
 	}
 	ms, err = milestone.Edit(s.Root, s, rec, name, func(ms *milestone.Milestone) error {
+		for _, n := range names {
+			// A name whose ticket is no line here may still be the handle of a
+			// line whose own ticket is gone: that line is what rm was asked for.
+			if n.id != "" && ms.Has(n.id) {
+				ids = append(ids, n.id)
+				continue
+			}
+			id, ok := memberNamed(ms, n.arg)
+			if !ok {
+				if n.id != "" {
+					ids = append(ids, n.id) // a ticket, just not in here
+					continue
+				}
+				return refuse(Invalid, "no_such_ticket",
+					"%q names no ticket here and no single line of milestone %q", n.arg, ms.Name)
+			}
+			gone, err := ticketGone(s, id)
+			if err != nil {
+				return unreadableTicket(ticket.Handle(id), err)
+			}
+			ids = append(ids, id)
+			if gone && !slices.Contains(missing, id) {
+				missing = append(missing, id)
+			}
+		}
 		for _, id := range ids {
 			changed := false
 			if add {
@@ -395,7 +448,60 @@ func Members(s *ticket.Store, rec milestone.Recorder, name string, refs []string
 		}
 		return nil
 	})
-	return ms, touched, err
+	return ms, touched, missing, err
+}
+
+// ticketGone says whether the ticket behind a milestone line is gone: no
+// file, no ref, not filed. A ticket file that is there but cannot be read is
+// not gone; its read error comes back instead. The board's index skips a file
+// whose frontmatter does not parse, so such a file is found by its name, which
+// starts with the id.
+func ticketGone(s *ticket.Store, id string) (bool, error) {
+	_, _, err := s.LoadAnywhere(id)
+	if err == nil {
+		return false, nil
+	}
+	if !errors.Is(err, ticket.ErrNotFound) {
+		return false, err
+	}
+	paths, err := s.Paths()
+	if err != nil {
+		return false, err
+	}
+	for _, p := range paths {
+		if !strings.HasPrefix(filepath.Base(p), id) {
+			continue
+		}
+		if _, err := ticket.LoadHeader(p); err != nil {
+			return false, fmt.Errorf("%s: %w", filepath.Base(p), err)
+		}
+		return false, fmt.Errorf("%s declares no ticket id jaira can read", filepath.Base(p))
+	}
+	return true, nil
+}
+
+// unreadableTicket refuses rm for a name whose ticket file is there but
+// cannot be read: taking its line out as "missing" would say something untrue.
+func unreadableTicket(name string, err error) error {
+	return refuse(Invalid, "unreadable_ticket",
+		"%q names a ticket jaira cannot read (%v) — fix the file, then run rm again", name, err)
+}
+
+// memberNamed finds the one line of ms that ref names, by full id or by
+// handle, in any case. It is how rm reaches a line whose ticket is gone: the
+// name finds no ticket, or finds another ticket with the same handle that is
+// no line of ms.
+func memberNamed(ms *milestone.Milestone, ref string) (string, bool) {
+	found := ""
+	for _, id := range ms.Members() {
+		if strings.EqualFold(id, ref) || strings.EqualFold(ticket.Handle(id), ref) {
+			if found != "" && found != id {
+				return "", false
+			}
+			found = id
+		}
+	}
+	return found, found != ""
 }
 
 // MembersAll puts one ticket into the milestones in add and takes it out of

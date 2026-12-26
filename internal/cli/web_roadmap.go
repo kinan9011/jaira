@@ -60,7 +60,7 @@ func (w *webSource) Roadmap() (*web.RoadmapData, error) {
 	ix := link.Build(w.s, set, tickets)
 	labels := milestone.Labels(all)
 
-	grid := milestone.Layout(all)
+	grid := milestone.Layout(all, nil)
 	if grid.Bubbles == nil {
 		grid.Bubbles = []milestone.Bubble{}
 	}

@@ -50,9 +50,6 @@ func TestTheFooterShowsEveryFlushReport(t *testing.T) {
 				if strings.Index(flat, h+" is held") > strings.Index(flat, ticket.Handle(merged)+": someone") {
 					t.Errorf("%d, %s, %s: the held report is not first:\n%s", width, name, with, footer)
 				}
-				if with == "arrival" && !strings.Contains(flat, "is yours") {
-					t.Errorf("%d, %s: the arrival is gone:\n%s", width, name, footer)
-				}
 				for _, l := range strings.Split(footer, "\n") {
 					if ansi.StringWidth(l) > width {
 						t.Errorf("%d: line too wide: %q", width, l)
@@ -73,8 +70,8 @@ func TestAFlushReportWaitsUntilTheBoardShowedIt(t *testing.T) {
 	m := newsBoard(t, 80, 40)
 	m.Update(refFetchedMsg{tickets: []string{"AAAAAA: merged"}})
 	age(m) // the person was on another screen
-	m.Update(refFetchedMsg{arrivals: []refsync.Arrival{{ID: "01BBBBBBBBBBBBBBBBBBBBBBBB", Mine: true, Changed: true}}})
-	if footer := ansi.Strip(m.statusBar(m.height)); !strings.Contains(footer, "AAAAAA: merged") || !strings.Contains(footer, "is yours") {
+	m.Update(refFetchedMsg{tickets: []string{"BBBBBB: merged"}})
+	if footer := ansi.Strip(m.statusBar(m.height)); !strings.Contains(footer, "AAAAAA: merged") || !strings.Contains(footer, "BBBBBB: merged") {
 		t.Errorf("lost:\n%s", footer)
 	}
 	age(m)
