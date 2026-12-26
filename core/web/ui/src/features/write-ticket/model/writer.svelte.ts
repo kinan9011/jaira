@@ -5,7 +5,7 @@ import type { TicketForm } from './types';
 
 // What stands between this page and a write. open: nothing. locked: Face ID.
 // unregistered: this computer knows no phone. never: nobody can sign here.
-export type Access = 'open' | 'locked' | 'unregistered' | 'never';
+type Access = 'open' | 'locked' | 'unregistered' | 'never';
 
 // The right to write from this page: given on the computer itself, a phone's
 // signature elsewhere.
@@ -13,11 +13,10 @@ export function useWriter() {
   const phone = usePhone();
   // undefined until it is known.
   let isSigned = $state<boolean>();
-  let isAsked = $state(false);
 
   const access = $derived.by((): Access | undefined => {
-    if (isSigned === false) return 'open';
-    if (!isAsked) return undefined;
+    if (isSigned === undefined) return undefined;
+    if (!isSigned) return 'open';
     if (!phone.info) return 'never';
     if (phone.info.phones.length === 0) return 'unregistered';
     return phone.until === undefined ? 'locked' : 'open';
@@ -33,7 +32,6 @@ export function useWriter() {
       if (form.read_only) {
         await phone.load();
         await phone.read();
-        isAsked = true;
       }
       isSigned = !!form.read_only;
     },

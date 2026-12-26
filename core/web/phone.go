@@ -15,7 +15,7 @@ import (
 // or a one-time code, never to whoever merely reached the page.
 var signedPaths = map[string]bool{"/api/phone": true, "/api/phone/code": true, "/api/decisions": true, "/api/asks": true, "/api/asks/answers": true, "/api/changes": true}
 
-var errPhoneOnly = errors.New("only a page opened through --allow-host over HTTPS decides about tickets")
+var errPhoneOnly = errors.New("only a page opened through --allow-host over HTTPS signs what it writes")
 
 // Phone is what the page needs to decide on a phone. Host is "" where nobody
 // can: no --allow-host.
