@@ -1,7 +1,7 @@
 ---
 id: 01MAT1G27H2Q542BNRDAW457DX
 title: "Web board: waiting marks in the flow map are far too big"
-status: backlog
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -13,10 +13,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T20:43:23Z
-updated-at: 2026-12-26T21:07:35Z
+updated-at: 2026-12-26T21:07:41.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4122179
 claimed-at: 2026-12-26T20:43:31Z
+outcome-what: Renamed the global .wait class of the /waiting page to .wait-page
+outcome-why: "The flow map's .pip.wait also matched .wait and got its 12px padding"
+outcome-resolves: The mark is 7px again; e2e test asserts it
 ---
 
 # Web board: waiting marks in the flow map are far too big
