@@ -75,7 +75,8 @@
         </button>
       {/each}
       {#if waiting}
-        {@const page = repo ? `/waiting?project=${encodeURIComponent(repo)}` : '/waiting'}
+        {@const project = repos.find((r) => r.key === repo)?.project}
+        {@const page = project ? `/waiting?project=${encodeURIComponent(project)}` : '/waiting'}
         <a class="nav" href={page} title="Waiting for me"><Icon name="inbox" /><span class="label">Waiting for me</span></a>
         <a class="nav" href="{page}#overview" title="Overview"><Icon name="bot" /><span class="label">Overview</span></a>
       {/if}

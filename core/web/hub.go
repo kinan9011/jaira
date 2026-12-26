@@ -128,11 +128,14 @@ type Handle struct {
 // RepoInfo is a repository as /api/repos lists it. A repository that could
 // not be opened is listed with its error, and the others serve on.
 type RepoInfo struct {
-	Key   string `json:"key"`
-	Name  string `json:"name"`
-	Root  string `json:"root"`
-	Open  int    `json:"open"`
-	Error string `json:"error,omitzero"`
+	Key  string `json:"key"`
+	Name string `json:"name"`
+	Root string `json:"root"`
+	// Project is the key /waiting knows it under: a linked worktree's is its
+	// main checkout's.
+	Project string `json:"project"`
+	Open    int    `json:"open"`
+	Error   string `json:"error,omitzero"`
 	// Start marks the repository 'jaira web' was started in.
 	Start bool `json:"start,omitzero"`
 	// Hidden marks the start repository when the project list does not hold
@@ -803,7 +806,7 @@ func (h *Hub) handleAddRepo(w http.ResponseWriter, r *http.Request) {
 
 // info is the repository as the list shows it; e.mu must be held.
 func (e *repoEntry) info() RepoInfo {
-	return RepoInfo{Key: e.key, Name: e.name, Root: e.root, Open: e.open, Error: e.err}
+	return RepoInfo{Key: e.key, Name: e.name, Root: e.root, Project: ProjectKey(project.Board(e.root)), Open: e.open, Error: e.err}
 }
 
 // repo finds the repository of a request and its handle; it answers the

@@ -119,7 +119,8 @@ func (h *Hub) projects() Projects {
 		v := &out.Projects[i]
 		v.Key, v.Name = e.key, e.name
 		if names[e.name] > 1 {
-			v.Name += " (" + e.root + ")"
+			// Not the directory: the proxy shortens it to the name itself.
+			v.Name += " (" + e.key[len(e.key)-6:] + ")"
 		}
 	}
 	late := time.After(answerWithin)

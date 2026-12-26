@@ -22,6 +22,8 @@ export interface RepoInfo {
   key: string;
   name: string;
   root: string;
+  // The key /waiting knows it under: a linked worktree's is its main checkout's.
+  project?: string;
   open: number;
   error?: string;
   // The repo 'jaira web' was started in; the server says so.
@@ -35,8 +37,6 @@ export interface LiveState<B> {
   repos: RepoInfo[];
   reposLoaded: boolean;
   reposError: string;
-  // The server was started in a repo, listed or not: /waiting is about it.
-  started: boolean;
   // The repo and board actually shown. They differ from what was asked for
   // when that repo is gone or that board unknown.
   repo: string;
@@ -75,7 +75,7 @@ const enc = encodeURIComponent;
 const statusOf = (e: unknown) => (e as { status?: number })?.status;
 
 export const initialState = <B>(): LiveState<B> => ({
-  repos: [], reposLoaded: false, reposError: '', started: false, repo: '', board: '', data: null,
+  repos: [], reposLoaded: false, reposError: '', repo: '', board: '', data: null,
   boardError: '', offline: false, retrying: false, paused: false,
 });
 
@@ -162,7 +162,7 @@ export function createLive<B>(deps: Deps, onState: (s: LiveState<B>) => void) {
       set({ reposError: 'unexpected answer from /api/repos', reposLoaded: true });
       return;
     }
-    set({ repos: (list as RepoInfo[]).filter((r) => !r.hidden), started: (list as RepoInfo[]).some((r) => r.start), reposError: '', reposLoaded: true });
+    set({ repos: (list as RepoInfo[]).filter((r) => !r.hidden), reposError: '', reposLoaded: true });
     reconcile();
     // The board read may have looked at the list this one replaces.
     if (recheck && (s.boardError || s.repos.find((r) => r.key === s.repo)?.error)) void loadBoard();

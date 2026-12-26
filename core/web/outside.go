@@ -20,10 +20,8 @@ import (
 func (h *Hub) hidePaths(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// The events name repositories by key, and a buffer would hold them back.
-		// What a phone signs for is asked for by that person alone, and what it
-		// signs next must be the words as they stand.
 		isAPI := strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/p/")
-		if !fromOutside(h.AllowHost, r) || !isAPI || r.URL.Path == "/api/events" || signed(r.URL.Path) {
+		if !fromOutside(h.AllowHost, r) || !isAPI || r.URL.Path == "/api/events" {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -31,7 +29,10 @@ func (h *Hub) hidePaths(next http.Handler) http.Handler {
 		next.ServeHTTP(buf, r)
 		body, hide := buf.body.Bytes(), h.pathHider()
 		var parts map[string]json.RawMessage
-		if strings.HasSuffix(r.URL.Path, "/api/waiting") && json.Unmarshal(body, &parts) == nil && parts["tickets"] != nil {
+		if strings.HasSuffix(r.URL.Path, "/api/asks/answers") && buf.status == http.StatusOK {
+			// Only a signed phone reads these, and what it signs next must be the
+			// words as they stand. A refusal is hidden like any other.
+		} else if strings.HasSuffix(r.URL.Path, "/api/waiting") && json.Unmarshal(body, &parts) == nil && parts["tickets"] != nil {
 			// The phone signs the words of a ticket as they stand: they stay.
 			for k, v := range parts {
 				if k != "tickets" {

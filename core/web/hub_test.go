@@ -16,6 +16,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/BeMuCa/jaira/core/phone"
 	"github.com/BeMuCa/jaira/core/release"
 )
 
@@ -1124,12 +1125,12 @@ func TestReleaseNotesUnreadOnceThenSeen(t *testing.T) {
 // What the phone signs is a ticket's words as they stand, so those stay; all
 // else that names a directory of this machine is shortened, and only for it.
 func TestHubHidesLocalPathsFromTheProxy(t *testing.T) {
-	const phone = "board.example.ts.net"
+	const host = "board.example.ts.net"
 	t.Setenv("HOME", filepath.Join(t.TempDir(), "ada"))
 	t.Setenv("USERPROFILE", os.Getenv("HOME"))
 	f := newFixture(t, "beta", "beta-two")
 	root := f.root("beta")
-	f.hub.Start, f.hub.AllowHost = root, phone
+	f.hub.Start, f.hub.AllowHost = root, host
 	f.hub.Reconcile()
 	_, hd := f.hub.repo(httptest.NewRecorder(), ProjectKey(root))
 	hd.LocalDirs = func() []string { return []string{"/srv/git/beta", ""} }
@@ -1149,16 +1150,25 @@ func TestHubHidesLocalPathsFromTheProxy(t *testing.T) {
 	short := filepath.Join("beta", ".jaira") + " and beta-two and beta."
 	pre := "/p/" + ProjectKey(root)
 	var st Sync
-	if ask(phone, pre+"/api/sync", &st); len(st.Refused) != 1 || st.Refused[0] != short {
+	if ask(host, pre+"/api/sync", &st); len(st.Refused) != 1 || st.Refused[0] != short {
 		t.Errorf("sync: %q, want %q", st.Refused, short)
 	}
 	var wait struct {
 		Problems []string
 		Tickets  []struct{ Ticket map[string]any }
 	}
-	ask(phone, pre+"/api/waiting", &wait)
+	ask(host, pre+"/api/waiting", &wait)
 	if len(wait.Problems) != 1 || wait.Problems[0] != short || len(wait.Tickets) != 1 || wait.Tickets[0].Ticket["review_gaps"] != in {
 		t.Errorf("waiting: %+v", wait)
+	}
+	// What the phone page asks without a signature, errors included.
+	hd.Server.Phones = &phone.Store{Registry: &phone.Registry{Home: filepath.Join(root, "state")}, Project: ProjectKey(root)}
+	if err := os.MkdirAll(filepath.Join(root, "state", "phone", "phones.json"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	var bad struct{ Error string }
+	if ask(host, pre+"/api/phone", &bad); bad.Error == "" || strings.Contains(bad.Error, filepath.Dir(root)) {
+		t.Errorf("phone: %q", bad.Error)
 	}
 	if ask("127.0.0.1:4747", pre+"/api/sync", &st); st.Refused[0] != in {
 		t.Errorf("the reader on this machine: %q", st.Refused)
