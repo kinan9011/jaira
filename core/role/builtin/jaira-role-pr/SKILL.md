@@ -172,20 +172,26 @@ Everything below runs through one of two command-line tools, and they are not
 interchangeable. Settle which one this repository uses before you type either:
 
 ```bash
-git config jaira.forge          # github or gitlab, if it is set
-git remote get-url origin       # otherwise read the host you push to
+jaira roles forge --json     # {"forge": "github", "repo": "<origin, as the tool takes it>", "host": ""}
 ```
 
-Read the host off `origin`, because `origin` is what you push to below. Not off
-the board's remote: that is the remote the board's ticket refs travel on, and in a
-fork it is the upstream while your branch goes to the fork — a different host,
-and on a bad day a different forge.
+It answers for `origin`, because `origin` is what you push to below, and it is
+the same answer the cockpit and `reap.sh` get. Not for the board's remote: that
+is the remote the board's ticket refs travel on, and in a fork it is the
+upstream while your branch goes to the fork — a different host, and on a bad
+day a different forge.
 
-1. **`jaira.forge` says so** — that is the answer, whatever the remote looks
-   like. It exists for the remotes a host name cannot settle, and it wins.
-2. **Unset, host `github.com`** — GitHub. Your tool is `gh`.
-3. **Unset, host contains `gitlab`** — GitLab. Your tool is `glab`.
-4. **Unset and the host says neither** — a forge on a domain of its own, say
+1. **`forge` is `github`** — your tool is `gh`. **`gitlab`** — `glab`.
+   `git config jaira.forge` wins over the host of `origin`, and an alias from
+   `~/.ssh/config` is looked up, so do not read the remote yourself.
+2. **`repo`** is how you name `origin` to `gh` and `glab`, never the raw remote
+   URL: neither tool knows an ssh alias.
+3. **`host` is usually empty.** Where it is not, the tool has to be told it
+   too: `--hostname <host>` on every `api` call, and after `--repo` or
+   `repo view` `<owner/repo>` below is `<host>/<owner/repo>` for `gh`,
+   `https://<host>/<owner/repo>` for `glab`. A path of `glab api`
+   (`projects/<owner%2Frepo>/...`) keeps the bare project path.
+4. **Exit 3, `no_forge`** — a forge on a domain of its own, say
    `git.example.de`. Do not guess: a guessed tool fails against the
    wrong forge, and a guessed tool that authenticates against the wrong project
    is worse. Say you cannot tell, and name the one command that settles it for
@@ -198,8 +204,8 @@ and on a bad day a different forge.
    Then stop, here, before the push. Do not push and do not ask for open
    requests: everything below needs the tool you were just unable to name.
    Report that the forge is unsettled, hand the person that one line to run —
-   it is rung 1 above, so once it is set the ladder answers on the first step —
-   and say the role runs again from the top afterwards.
+   once it is set the command above answers — and say the role runs again from
+   the top afterwards.
 
    **Not where `pr` says `none`.** Landing needs git, not a forge, and without
    one there is no fork to ask about: the repository it goes to is `origin`
@@ -219,17 +225,17 @@ opened against it sits where nobody is looking and has to be closed by hand.
 Settle the target first:
 
 ```bash
-gh repo view "$(git remote get-url origin)" --json isFork,parent,nameWithOwner   # GitHub
-glab repo view "$(git remote get-url origin)" -F json                            # GitLab
+gh repo view <repo> --json isFork,parent,nameWithOwner   # GitHub; <repo> from jaira roles forge
+glab repo view <repo> -F json                            # GitLab
 ```
 
 Name `origin` in that command; do not let the forge pick the repository for you.
 A bare `gh repo view` resolves the base repository itself and prefers the
 upstream, so in a fork clone it answers about the parent — `isFork:false`, and
 rung 1 below fires on a fork, which is the one case this section exists for.
-Both tools take the remote URL as the argument, SSH form included. Ask `glab`
-for `-F json`: its default output is the project's description and README, which
-names neither the fork status the ladder branches on nor the parent rung 2 needs.
+Ask `glab` for `-F json`: its default output is the project's description and
+README, which names neither the fork status the ladder branches on nor the
+parent rung 2 needs.
 
 1. **Not a fork** — the target is `origin`'s own repository: the
    `nameWithOwner` the same `gh repo view` already returned, or the project path
@@ -347,19 +353,33 @@ stops stops the push: report what stopped it and push nothing.
    it is not yours alone.
 3. **Run the full suite once, and every other gate CI runs.** Read them off
    the repository — its CI workflow, task runner and instructions — never from
-   memory; in Go that is `go test ./... -race -count=1`. A generated file or
+   memory; in Go that is `go test ./... -race -count=1`. Start each heavy one
+   as `jaira queue run --as suite <command>` (`--as build` for a build), in
+   the background: it starts when the machine has room, exit code unchanged,
+   and says how long it waits; leave it in the queue, and push only with its
+   result. A generated file or
    checksum list that has to change with the code is the gate nobody
-   remembers; one local run names it. This is the one place the full suite
-   runs: the lanes test only the packages they touched.
+   remembers; one local run names it. Under `tests: affected`
+   (`jaira roles list --json`) this is the one place the full suite runs: the
+   lanes ran only the tests of what each ticket changes. For a stack of
+   branches run it on the top one, which holds the others. It is due before a
+   person accepts the last ticket; where a ticket's note `whole suite: green at
+   <sha>` names a commit since which nothing outside `.jaira/` changed
+   (`git diff --quiet <sha> HEAD -- :/ ':(exclude,top).jaira'`; on a lower
+   branch of a stack, the top branch in place of `HEAD`, and only where `HEAD`
+   is an ancestor of it), it has run already. Never report the branch as
+   ready without this run, or a CI run of the same commit, green.
    Stops on: a non-zero exit of any of them. Read `$?`, never a grep for
    `FAIL` — a run whose command aborted prints no `FAIL` either. Name the
    first failing test or gate.
 4. **Tick the items that waited for this run.** For every ticket on the
    branch, read its unticked definition-of-done items (`jaira show <ID>
    --json`, `dod_items`). The ones that ask for the full suite or the race
-   run — the testing lane leaves them open on purpose and names them in its
-   `test-verdict` — are true now:
-   `jaira dod <ID> <n> --done --proof "<the command of step 3> exit 0 at $(git rev-parse --short HEAD)"`
+   run — under `tests: affected` the testing lane leaves them open on purpose
+   and names them in its `test-verdict` — are true now:
+   `jaira dod <ID> <n> --done --proof "<the command of step 3> exit 0 at <the commit it ran on>"`
+   Under `tests: affected` also `jaira note <ID> "whole suite: green at <that
+   commit>"` on every ticket of the branch or stack: signoff reads it.
    Without this the ticket reaches done only with `--force`, which hides
    every other open item along with it.
    Stops on: nothing. An unticked item that is not about the suite is not

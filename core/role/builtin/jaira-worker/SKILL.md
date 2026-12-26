@@ -170,10 +170,16 @@ Then, until you stop:
    it is yours — step 2.
 2. **Read the lane's brief** — `jaira show <id> --for-lane <lane> --json`. It
    carries the prompt, the bounded input, the outputs the lane owes, `mode`,
-   and `context`. Do what the prompt says, produce exactly those outputs, then
-   `jaira move <id> --to <next_lane>` (or back, where the lane found the work
-   wanting). Every lane's prompt applies to you as written — the critique lane
-   is not lighter because you wrote the code.
+   and `context`. Its `model` may name another model than yours: then the lane
+   is not yours, see "A lane on another model" below. Otherwise do what the
+   prompt says, produce exactly those outputs, then
+   `jaira move <id> --to <next_lane> --executed-by "<your model> <effort>"` (or
+   back, where the lane found the work wanting). `--executed-by` leaves the note
+   `worked: <lane> on <model> <effort>`, by which the person compares models:
+   your model id without `claude-` as your system prompt names it, and what
+   `echo $CLAUDE_EFFORT` prints, as in `sonnet-5-6 high`. Every lane's
+   prompt applies to you as written — the critique lane is not lighter because
+   you wrote the code.
    Where the ticket's code lives in a second repository, every move carries
    `--commits-from <dir of that repository>`, or its commits stay off the ticket.
 3. **Does the board's testing lane owe no `hunt-verdict`, did the ticket
@@ -246,6 +252,36 @@ echo "render demo video, ~30 min" > "$(git rev-parse --git-dir)/jaira-busy"
 nothing else removes it. A job still running with its working directory in
 the worktree, or a one-off container with it mounted, keeps it as well;
 the lock is for the time between them, and for a job started elsewhere.
+
+### Heavy runs go through the queue
+
+A heavy run goes through `jaira queue run --as <kind> <command>`, in testing
+and before a push. Name the kind by what it is, the same word every time:
+
+- `suite` — a whole test suite, a race run
+- `build` — a full build
+- `browser` — a browser or end-to-end run
+- `video` — rendering a video, a demo, an export
+
+jaira measures every run and starts the next of its kind once that fits into
+the free cores and memory, over all repositories; output and exit code stay the
+command's. The tests of one package or file are small: `jaira queue run
+<command>` without `--as` starts them at once, unless the machine is full.
+`jaira queue` shows what each kind took here, who runs, and why somebody waits.
+
+Start a heavy run in the background: it says at which place it waits and about
+how long. While it waits, leave it in the queue and go on with work that does
+not depend on it and does not change what it tests. Move the ticket on only
+with its result. Never leave tests out, and never go around the queue, because
+it is slow.
+
+### Which tests you run
+
+`tests_rule` in every lane's payload says it, and the board chose it
+(`.jaira/tests`). Under `tests: affected` you never start the whole suite, not
+in testing and not before a push. An item that asks for it stays open; your
+report says `whole suite: not run yet` in its "what is open" part, and you call
+nothing finished.
 
 ### Before you push
 
@@ -328,6 +364,21 @@ guarantee is gone and nobody can see that it is.
 It runs in your directory, not a worktree of its own: what it judges includes
 your uncommitted work, and while it runs you write nothing.
 
+## A lane on another model
+
+The project can name a model for the strong and the cheap lanes
+(`.jaira/models`, else `settings.json`); `--for-lane` carries it as `model`
+and `effort`. Hand a lane on only when `model` is not empty **and** it is not
+the model this session runs on, as your system prompt names it: `sonnet` is any
+`claude-sonnet-...`, and a suffix like `[1m]` does not count. An empty `model`
+asks for nothing: the lane is yours. Effort alone never hands a lane on: a new
+agent reads the whole ticket again, and that costs more than another effort
+gains.
+
+Move the ticket into the lane, start a new agent on it as "Starting another
+agent" says, wait, and read the outcome off the board. Then go on with the loop
+from the lane the ticket is in. While it runs you write nothing.
+
 ## Starting another agent
 
 You start one for a fresh lane, and in conversational mode for the critique
@@ -351,15 +402,23 @@ the project, or `~/.claude/skills/...` when the roles were installed globally.
    at its tab, do not start a second one. Exit 4: it sits at an approval
    dialog — report it, never answer it. Exit 5: it stopped on a question and
    the tab is closed — carry the question up as "How you ask" says, then run
-   the lane again. For the critique beside you, which never moves the ticket,
+   the lane again. Exit 6, or 3 from `spawn.sh` itself (`no room`): nothing was
+   started; run it again in ten minutes, never with `--force` of your own. Exit
+   1: the start failed; read stderr, a tab may be open already. For the critique beside you, which never moves the ticket,
    call `jaira-dispatcher/scripts/spawn.sh --no-worktree <slug> <id> critique`
    instead and
    close its tab yourself when it has reported. Do not assemble Herdr calls
    yourself: calling `claude --permission-mode ...` is refused as "Create
    Unsafe Agents", and `command -v herdr` fails on WSL, where
    `$HERDR_BIN_PATH` names the binary.
-2. **No Herdr** — a subagent: `Agent(subagent_type: "claude", prompt: "Read the
-   jaira-role-lane skill and work lane <lane> of ticket <id>.")`. It dies with
+2. **No Herdr** — a subagent: `Agent(subagent_type: "claude", model: <model>,
+   effort: <effort>, prompt: "Read the jaira-role-lane skill and work lane
+   <lane> of ticket <id>.")`, with `model` and `effort` from the lane's
+   `--for-lane` payload (leave `effort` out when it is empty; for a full id
+   pass its family, `sonnet` for `claude-sonnet-5-6`). Is `model` empty
+   there and you run on `worker_model` of `jaira roles list --json`? Then pass
+   `model: opus`: without one the agent gets your model, and the review
+   would run on the model it is there to check. It dies with
    you; say so.
 
 None of these is a way around a permission you were refused. An agent doing
@@ -382,8 +441,11 @@ yes-or-no is a choice too.
   session as `<session>`, usually a `uds:` address: a teamlead
   opens your own Herdr tab that way. You never ask the person yourself.
   Write the question and its numbered options onto the ticket with
-  `jaira note`, send the same to `<session>` with `SendMessage`, and end your
-  turn. The answer comes back as a message and is on the ticket as a note by
+  `jaira note`, commit what is finished, set the question
+  (`jaira set <id> question="<in one line>"`), send the same to `<session>` with
+  `SendMessage`, and end your turn. When no answer comes within the hour,
+  `reap.sh` closes your tab and a new worker goes on from the ticket. Clear the
+  question (`jaira set <id> question=`) the moment you have the answer. The answer comes back as a message and is on the ticket as a note by
   then. Write the parent's name onto the ticket the first time you read it
   (`jaira note <id> "parent session: <session>"`): a worker restarted after
   `jaira resume` has no starting line to read it from. A parent `SendMessage`

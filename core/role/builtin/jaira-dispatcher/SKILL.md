@@ -185,8 +185,11 @@ has to go looking for.
   with the caller's own session as `<session>`, usually a `uds:` address. Then
   you never ask the person yourself, not even with `AskUserQuestion` at hand.
   Write the question and its numbered options onto the ticket with
-  `jaira note`, send the same to `<session>` with `SendMessage`,
-  and end your turn. The answer comes back as a message, and it is on the
+  `jaira note`, set it (`jaira set <id> question="<in one line>"`), send the
+  same to `<session>` with `SendMessage`, and end your turn. When no answer
+  comes within the hour, `reap.sh` closes your tab and a new dispatcher goes on
+  from the ticket. Clear the question (`jaira set <id> question=`) the moment
+  you have the answer. The answer comes back as a message, and it is on the
   ticket as a note by then; act on it from there. Write the parent's name onto
   the ticket too (`jaira note <id> "parent session: <session>"`) the first time
   you read it: a dispatcher restarted after `jaira resume` has no starting
@@ -384,7 +387,9 @@ Say which one you took. The human needs to know whether the workers outlive you.
    means it timed out and the worker is still running: look at its tab, do not
    start a second one. Exit 5 means the worker stopped on a question and its
    tab is closed: carry the question up as "How you ask" says, then run the
-   lane again.
+   lane again. Exit 6 (`no room`) means nothing was started: run the lane again
+   in ten minutes, never with `--force` of your own. Exit 1 means the start
+   failed: read stderr, a tab may be open already.
 
 2. **Peer sessions** — no Herdr, but `ListAgents` shows live peers. You cannot
    start one; the human does, in its own worktree. Delegate with `SendMessage`
@@ -392,9 +397,14 @@ Say which one you took. The human needs to know whether the workers outlive you.
    only sees peers on this machine's socket, which can be fewer than are
    actually running.
 
-3. **Subagents** — neither of the above. `Agent` per lane. They die with you, and
-   so does their work in flight, so say that upfront and do not start a second
-   ticket on them.
+3. **Subagents** — neither of the above. `Agent` per lane, with `model` and
+   `effort` from that lane's `--for-lane` payload (leave out what is empty, and
+   for a full id pass its family, `sonnet` for `claude-sonnet-5-6`; `Agent` takes
+   no other). When you run on `worker_model` of `jaira roles list --json` and a
+   strong lane names no model, pass `model: opus`: without one the agent gets
+   yours. run-lane.sh and spawn.sh already pick them under Herdr. They die with
+   you, and so does their work in flight, so say that upfront and do not start a
+   second ticket on them.
 
 None of the three is a way around a permission you were refused. A worker doing
 what your own session was denied launders that decision — route it back up.
@@ -489,6 +499,11 @@ Whoever pushes the ticket's branch — a worker of yours or `/jaira-role-pr` —
 runs the project's own CI gates locally first, as `jaira-worker` describes under
 "Before you push". Put that line into the brief of the worker that pushes, and
 do not report a pushed branch as ready without its gate result.
+
+Where `jaira roles list --json` says `tests: affected`, those gates are the
+tests `tests_rule` there names. The whole suite is `/jaira-role-pr`'s or the
+teamlead's, once, before the last ticket is accepted: until it or CI is green on the branch's last commit,
+report the ticket as `whole suite: not run yet`, never as finished.
 
 ## When to stop and hand back
 

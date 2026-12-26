@@ -65,12 +65,13 @@ mixes committed content with scratch state.
   tickets into features and count done X of Y, follow-ups included. `jaira web`
   opens a page on 127.0.0.1: drag tickets onto epics, click one to read its
   goal, context, definition of done and notes. Epics need a repository with a
-  remote. Its page `/waiting` is made for a phone: the tickets of every board
-  that wait for you, with the cockpit's light and the review's notes.
+  remote. It starts in any folder and shows every project jaira knows, one at a
+  time: the switcher in the bar on the left (on a phone at the top) says how much waits for you in each. Its page
+  `/waiting` is made for a phone: the tickets of every board that wait for you, with the cockpit's light and the review's notes.
   `--allow-host <name>` lets a private proxy on the same machine, such as
   `tailscale serve`, pass it on, to read only — until you register the phone
-  with `jaira web phone add`: then Face ID opens Execute there, and the cockpit
-  carries it out ([docs/PHONE.md](docs/PHONE.md)).
+  with `jaira web phone add`: then Face ID opens Execute, Translate,
+  Explain and the open questions of your chats there, and the open cockpit carries them out ([docs/PHONE.md](docs/PHONE.md)).
   - Use case: sort a backlog into features with the mouse, then see how far
     each feature is.
 - **Lanes are agent steps.** A lane can carry a prompt, a model tier and the
@@ -283,22 +284,23 @@ notes are ready to be read by everyone who can clone the repository. `jaira shar
 --undo` makes it private again; nothing about the tickets changes either way, so
 it is not a migration.
 
+The board's lanes go along: `.jaira/lanes/` is committed with the tickets, so
+everybody works the same lanes, in the same order, with your edits. A board
+shared with jaira 0.7.0 or older still keeps them out of git; `jaira update`
+says so, and running `jaira share` once more publishes them.
+
 A teammate then joins with nothing but the README:
 
 ```bash
 git clone <the repository> && cd <it>
 # install jaira as above, then:
-jaira init      # sets the board up on this machine; a shared board stays shared
 jaira fetch     # brings in the tickets that travel on their own refs
 jaira           # opens the board
 ```
 
-`init` is needed even though `.jaira/` came with the clone: git keeps no empty
-directories, so a fresh clone holds only `.jaira/.gitattributes`, and every
-other command answers `run 'jaira init'` until it has run. On a board that is
-already in git it changes nothing in `.gitignore` and says
-`This board is shared`. The field-aware merge driver binds itself on the first
-command after that. Later, when someone has upgraded jaira, `git pull`,
+There is nothing to set up: jaira recognises the clone as a shared board, also
+when no ticket came with it, and binds the field-aware merge driver on the first
+command. Later, when someone has upgraded jaira, `git pull`,
 upgrade your own binary (see [Upgrading](#upgrading)) and run `jaira update`.
 
 The team flow is pull-based. A captured ticket belongs to nobody; whoever pulls
@@ -421,8 +423,8 @@ are the board — all of it, in the order of the `order` file beside them, and
 nothing is added underneath. A new board gets its files written on first use:
 your default board's selection, or the ten shipped lanes. Remove a lane and its
 file goes; the shipped lanes stay on offer in the catalogue, and `jaira lanes
-add` brings one back. The directory is yours and gitignored, so two people on
-one shared board can run two different boards.
+add` brings one back. `jaira share` commits the directory with the tickets, so
+everyone on a shared board runs the same lanes.
 
 Custom lanes are single files in `~/.jaira/lanes/`, the catalogue, so sharing
 one is sending someone the file.
@@ -872,7 +874,8 @@ walk-through in German: **[docs/how-to-work-with-jaira.html](docs/how-to-work-wi
 - `/jaira-worker <id>` is the same job done by one agent: it works every lane
   itself and hands only a lane marked `context: fresh` in its lane file — on a
   board where no lane says, the last agentic lane before the first lane a person
-  owns, `review` on the shipped board — to a new agent in a tab of its own.
+  owns, or before the terminal lane where no person owns one; `review` on the
+  shipped board — to a new agent in a tab of its own.
   Turn it on with `"dispatch": "worker"` in `~/.jaira/settings.json`, or on the
   board's settings screen (`S`, "Agents per ticket"); a teamlead then starts it
   instead of the dispatcher. `jaira roles list` says which is set.
@@ -918,6 +921,14 @@ walk-through in German: **[docs/how-to-work-with-jaira.html](docs/how-to-work-wi
   clone there is recognised by its remotes, over https or ssh alike. The
   cockpit's Give back hands such a ticket to its worker there, or starts a new
   one there; while the machine does not answer, the ticket stays where it is.
+- Several teamleads, one per project, can share a computer without agreeing
+  on anything. `"max-workers": 3` in `~/.jaira/settings.json` lets at most three
+  tickets have an agent open at once, over all repositories; the next start is
+  refused and names who holds the places. Without it there is no limit. And
+  `jaira queue run --as <kind> <command>` runs a heavy command - a test suite, a
+  build, a video - once the computer has the cores and the memory that kind took
+  before; small runs, without `--as`, go past it. `jaira queue` shows who runs,
+  who waits and why.
 - Every question either of them puts to you comes as a choice of two to four
   options, the recommended one first, rather than a paragraph to answer.
 - `jaira roles list` shows the roles the binary you run carries.
@@ -950,7 +961,11 @@ changes for anybody.
   any other value, or taking the line out, switches it off at once.
 - Of what reaches the chat, short reports arrive whole; a long one is marked
   as shortened and keeps its first line, its questions and options, and where
-  the work stands. `/cockpit report <id>` shows held and shortened ones whole.
+  the work stands. `/cockpit report <id>` shows held and shortened ones
+  whole, on the Overview's Reports tab.
+- A report is filed under the ticket in its status line, else under the ticket
+  its sender works on, where that is a ticket of this board, else under the
+  ticket it names most.
 - A worker whose tab is not working and whose ticket had no news for 20 minutes
   is reported to the chat once, in the ticket's parent session where that runs.
 - The ticket goes before the wording: where it has a question set, or sits in a
@@ -992,9 +1007,10 @@ changes for anybody.
   by lane and by kind (created or put back).
   Your teammates' tickets sit in one line on top of its Queue tab (`2 waiting
   for Berk, Carla`) that opens to show them, with **Discuss** only.
-- **Reports**, in the Overview's head, opens the workers' reports, held back or
-  shortened ones too: a list of the tickets that have some, one ticket's, or
-  all of them, newest first; those nobody had read are marked `new`.
+- The Overview's **Reports** tab, with the number of new ones on it, holds the
+  workers' reports, held back or shortened ones too: a list of the tickets that
+  have some, one ticket's, or all of them, newest first; those nobody had read
+  are marked `new`.
   **+n older** goes on to the older ones, **Newest** back.
   **Translate** shows them in the `language` set in `~/.jaira/settings.json`
   (none set: no button). It asks Haiku only when pressed, once per report.
@@ -1037,7 +1053,7 @@ changes for anybody.
   word for word, copied without a model. Your answer is noted on the ticket as
   `answer:`, and every question with its answer is kept on this machine under
   `~/.jaira/questions/`.
-- `/cockpit ticket <id>` opens a pane with a ticket's reports and what its
+- `/cockpit ticket <id>` opens the same tab on a ticket: its reports and what its
   agents used (`~/.jaira/metrics.csv`, one row per session, in the columns of
   `scripts/lane-eval/metrics.sh`).
 - In a session that carries a ticket — the worker, lane or dispatcher a
@@ -1113,8 +1129,9 @@ grows by one with every send-back (parking in blocked does not count);
 ```
 jaira                      open the home screen: your boards, and what each needs
 jaira board                open the board here directly
-jaira web                  the page in the browser: sort tickets into epics, read a ticket and its notes; /waiting: what waits for you
-jaira web phone add        let a phone decide on /waiting (Face ID); ls and rm list and remove phones
+jaira web                  the page in the browser, for every project jaira knows: sort tickets into epics, read a ticket and its notes; /waiting: what waits for you
+jaira web phone add        let a phone decide on /waiting (Face ID) in every project; ls and rm list and remove phones
+jaira queue                which heavy commands run on this machine, what they take and who waits; queue run --as <kind> <command> joins the line
 jaira pr [<branch>]        where the branch's pull request stands (threads, CI, reviews); --watch follows it line by line
 jaira init                 prepare a repository
 jaira update               re-apply setup after upgrading

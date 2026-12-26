@@ -276,6 +276,16 @@ jaira --json roles list      # "dispatch": "lanes" | "worker", "dispatch_role"
 Read it once per ticket you start, not once per session: the person can switch
 it on the settings screen while you run.
 
+**Models.** `jaira --json roles list` names the model and effort per kind of
+agent, `orchestrator_model` (you), `worker_model`, `strong_model` and
+`cheap_model`, each with its `_effort` and where it came from
+(`_model_source`): the project's `.jaira/models`, this machine's
+`settings.json`, or nothing, and an empty one means the account default. The
+spawn script starts each tab on its model by itself; a subagent is given it.
+When `orchestrator_model` is not empty and not the model this session runs on,
+tell the person once: `restart with claude --model <m> [--effort <e>]`. Never
+switch it yourself.
+
 **If Herdr is here (`HERDR_ENV=1`, or `HC_TERMINAL_ID` set by Herdr App), the
 dispatcher gets its own tab**, the same
 way its workers do. Start it with
@@ -308,17 +318,34 @@ Without Herdr, start it as a subagent instead — "the worker skill" in place of
 
 ```
 Agent(subagent_type: "claude",
+      model: <worker_model>,
+      effort: <worker_effort>,
       prompt: "Read the dispatcher skill and drive ticket <id> until it
                reaches a human lane or blocks. Report in the status line,
                a needs-you line above it when something waits for a person,
                plus the numbered options of any question you could not ask.")
 ```
 
-and say plainly that it dies with your session.
+`model` and `effort` are the worker's from `roles list`; leave out what is
+empty, and for a full id pass its family, `sonnet` for `claude-sonnet-5-6`. Say
+plainly that it dies with your session.
 
 Several tickets means several dispatchers, each in its own tab or started in one
 message so they run at once. Two dispatchers must never be given tickets that
 share files.
+
+## When this machine is full
+
+All teamleads on this machine share it, so neither its load nor a number of
+workers is agreed on by message. `"max-workers"` in `~/.jaira/settings.json`
+limits the tickets with an open agent over all repositories. `spawn.sh` exits 3
+with `no room` and names who holds the places: nothing was started. Tell the
+person in one line which ticket waits, and start it again when one of yours is
+finished, or after 20 minutes. Never close a worker you did not start;
+`--force` only on the person's word. Heavy runs - suites, builds, videos - wait
+by themselves in `jaira queue run --as <kind>` until the machine has room;
+`jaira queue` shows what each kind takes here, who runs and why somebody waits.
+Render a video yourself only through it: `jaira queue run --as video <command>`.
 
 ## Here, or on the person's server
 
@@ -552,6 +579,11 @@ closes whatever is left once it finds the ticket done and its pull request
 merged.
 You do not close it by hand.
 
+A worker that waits for an answer longer than that window is closed too, and its
+place on the machine is free. Its question stays on the ticket: write the answer
+there (`jaira note`), clear the question (`jaira set <id> question=`), and start
+a new one with `spawn.sh`.
+
 Its worktree outlives it, and by longer than the pull request: `reap.sh` removes
 it only when both hold — the ticket in `done` and the pull request merged.
 Review comments come back to the branch and want somewhere to land, and a
@@ -641,6 +673,14 @@ commit is pushed, with nothing merged. Either is a worker's job, not yours. Seve
 parallel — each merge moves the base the next one has to take in. Before it,
 delete untracked `.jaira/milestones/*.md` copies that equal the base's: git
 refuses to merge over them.
+
+**The whole suite, once.** Where `jaira roles list --json` says
+`tests: affected`, no lane has run it. When the last ticket of the branch, or of
+the stack's top branch, reaches signoff, have `/jaira-role-pr` push it — that
+runs the suite — or run it yourself and `jaira note` it on every ticket of the
+branch or stack: `whole suite: green at <sha>`, and tick the items that waited
+for it, as `/jaira-role-pr` does in its step 4. Only then put that last ticket
+to the person; until that or CI is green, tell nobody the work is finished.
 
 **Stacking follow-up work on an accepted branch.** A ticket that builds on one
 already accepted but not yet merged does not wait for its CI and its merge.
