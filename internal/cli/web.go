@@ -304,7 +304,12 @@ func openWebProject(root, allowHost string, logger *log.Logger) (*web.Handle, er
 		srv.Log = log.New(logger.Writer(), filepath.Base(root)+": ", logger.Flags()|log.Lmsgprefix)
 	}
 	if src.refs.Usable() == nil {
-		srv.Fetch = func() error { return fetchInChild(root) }
+		srv.Fetch = func() error {
+			// The fetch below is told to start nothing in the background, so the
+			// journal's merges and releases are asked for here.
+			spawnJournalSync(src.refs.RepoState(), root, settings.Load().FetchInterval())
+			return fetchInChild(root)
+		}
 		srv.Push = src.push
 		srv.Refused = src.refused
 	}
