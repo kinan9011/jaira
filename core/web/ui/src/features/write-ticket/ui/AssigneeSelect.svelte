@@ -25,12 +25,15 @@
   let busy = $state(false);
   let said = $state('');
   let error = $state('');
+  // Why the names could not be read; over with the next good read.
+  let unread = $state('');
 
   async function load() {
     try {
       form = await fetchForm();
       await writer.look(form);
-    } catch (e) { error = (e as Error).message; }
+      unread = '';
+    } catch (e) { unread = (e as Error).message; }
   }
   onMount(load);
 
@@ -66,5 +69,5 @@
     {#if writer.access === 'locked'}<div><UnlockButton {writer} label="Unlock with Face ID to change it" /></div>{/if}
   {/if}
   <p class="text-muted-foreground text-sm empty:hidden" role="status">{busy ? 'Saving…' : said}</p>
-  {#if error}<p class="text-destructive text-sm" role="alert">{error}</p>{/if}
+  {#if error || unread}<p class="text-destructive text-sm" role="alert">{error || unread}</p>{/if}
 </div>

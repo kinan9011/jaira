@@ -19,23 +19,36 @@ related:
   - 01MAMQKDEG6BDEZHVEKFCHNDPH
 commits: []
 created-at: 2026-12-26T16:42:58Z
-updated-at: 2026-12-26T17:43:51Z
+updated-at: 2026-12-26T17:57:01Z
 assignee: Sascha
 updated-by: Sascha
-claimed-by: NVV6MG-3655125
-claimed-at: 2026-12-26T17:11:42Z
+claimed-by: NVV6MG-1124295
+claimed-at: 2026-12-26T17:49:38Z
 executed-by: opus-5-6 medium
 outcome-what: "Neuer Weg POST /api/changes: ein registriertes Handy legt ein Ticket an oder aendert den Assignee, mit dem Sitzungsschluessel aus Face ID ueber den ganzen Inhalt unterschrieben (core/phone/change.go, core/web/phone.go). Die Formulare unter Board zeigen dort Unlock with Face ID; der Entwurf bleibt je Projekt im Browser, fuer alle Tabs derselbe."
 outcome-why: "Ueber --allow-host las die Seite nur; unterwegs konnte Alex kein Ticket schreiben. Jede Aenderung zaehlt einmal: ihre Nummer bleibt einen Tag auf der Platte, so macht ein verlorener oder vom Browser wiederholter Versand kein zweites Ticket."
-outcome-resolves: "Alex legt am iPhone unter Board, New ticket ein Ticket an, ohne Terminal, Teamlead oder Cockpit. Beide Funde der Hunt behoben, auch waehrend des Sendens."
-review-summary: none
-round: 4
-back-from: testing
+outcome-resolves: "Alex legt am iPhone unter Board, New ticket ein Ticket an, ohne Terminal, Teamlead oder Cockpit. Beide fix-now der Review behoben: ein gesendetes Formular ist immer leer, ein Lesefehler verschwindet nach dem naechsten guten Lesen."
+review-summary: "A registered phone can now write a new ticket and change an open ticket's assignee on the Board page of jaira web. After Face ID the browser signs the whole form, a random number and the time for one project, and sends it to the new POST /api/changes. jaira web checks the signature, the age (2 minutes) and the number, then writes through the same code as the form on the computer; no cockpit takes part. The number is filed before the write: a second send is refused, and if the content is the same the page gets the ticket the first one made. The form is kept in the browser per project with every letter, tabs share it, and it is emptied only once the ticket is there. The passkey code moved from the Waiting page to a shared place; Waiting works as before."
+round: 5
+back-from: review
 back-by: lane
-back-count: 2
-review-gaps: "Runde 2: nichts zu entfernen. Runde 1: isAsked und zwei ungenutzte Exporte entfernt; begin (core/phone/change.go) neben SubmitAsk gelassen, andere Fristen und Antworten."
-hunt-verdict: "fail: waehrend des Sendens uebergeht ein Tab, was der andere schreibt"
-test-verdict: "pass: go test -race core/phone core/web, internal/cli Web|Command|Doc, wintrap, role, 155 Seitentests gruen; DoD 1-4 und 6 im Baum geprueft; Browserlauf 17/17; ganze Suite: noch nicht gelaufen; DoD 5 fuer die Person"
+back-count: 1
+review-gaps: |-
+  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:62 - class: the page changes the draft while it is being sent, so the form is not emptied after a success; load() on coming back drops a tag or person no longer offered, the title stays, and on the computer itself a second press makes a second ticket; fix: call offeredOnly only while not busy, and once more after a failed send
+  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte:33 - class: a load error is never cleared; load() now runs at every return to the page, and one failed fetch when a phone wakes leaves its red text beside a working choice until something is picked; fix: keep the load error in its own variable and empty it after a good load, as unread in NewTicketForm does
+  note: limit: the number of a sent form is kept for 24 hours; a draft whose answer was lost and which is pressed again later than that makes a second ticket (docs/PHONE.md says "within a day")
+  note: limit: two tabs typing in the same second: the last letter typed wins
+hunt-verdict: "pass: bughunt done at f25a5293e, 1 change (edge, kein Blocker, Notiz fuer Review und Person), 0 pre-existing"
+test-verdict: "pass: core/phone, core/web (-race), internal/cli Web|Command|Doc, wintrap, role und 157 Seitentests gruen; DoD 1-4 und 6 im Baum geprueft; Browserlauf mit virtuellem Face ID 21/21, darin verlorene Antwort, wiederholter Versand, zwei Tabs; ganze Suite: noch nicht gelaufen; DoD 5 (iPhone) fuer die Person"
+review-verdict: "accept: DoD 1-4 and 6 hold in code and tests, no blocker; two small edges go back once as fix-now; DoD 5 is the person's"
+review-round: 4
+review-verdict-gaps: |-
+  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:62 - class: the page changes the draft while it is being sent, so the form is not emptied after a success; load() on coming back drops a tag or person no longer offered, the title stays, and on the computer itself a second press makes a second ticket; fix: call offeredOnly only while not busy, and once more after a failed send
+  note: edge: fix-now: core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte:33 - class: a load error is never cleared; load() now runs at every return to the page, and one failed fetch when a phone wakes leaves its red text beside a working choice until something is picked; fix: keep the load error in its own variable and empty it after a good load, as unread in NewTicketForm does
+  note: limit: the number of a sent form is kept for 24 hours; a draft whose answer was lost and which is pressed again later than that makes a second ticket (docs/PHONE.md says "within a day")
+  note: limit: two tabs typing in the same second: the last letter typed wins
+review-check: "1. cd ~/projects/.worktrees/jaira-zraar3 && N=\"$(tailscale status --json | jaira json get Self.DNSName)\" && go run ./cmd/jaira web --no-open --port 7421 --allow-host \"${N%.}\"  2. on the registered iPhone open https://<that name>:8443/ (tailscale serve already passes 8443 on to 7421), then Board, tab New ticket: the form shows, with the button \"Unlock with Face ID to create\"  3. type a title and reload the page: the title is still there  4. unlock with Face ID, fill in the rest and press Create ticket: the page says \"<ID> is created and sent.\" and the form is empty (this is a real ticket on the board; this step is DoD 5)  5. press Open <ID> and choose another assignee: \"Saved.\" appears  6. on the computer run jaira show <ID>: goal, context, definition of done and the new assignee are what you typed"
+stop-after-fix: "true"
 ---
 
 # jaira web: ein Ticket vom Handy oder ueber Tailscale anlegen, mit Face ID unterschrieben
@@ -90,3 +103,16 @@ core/web/phone.go:18 errPhoneOnly sagt 'decides about tickets', der Pfad schreib
 - **2026-12-26 17:42 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
 - **2026-12-26 17:43 · Sascha** — Behoben: ein Tab hoert dem anderen jetzt auch waehrend des Sendens zu; gesendet wird eine Kopie, geleert wird nur, was noch so dasteht wie gesendet. Browserlauf 21/21, darin beide Faelle: Senden scheitert und gelingt, waehrend der andere Tab tippt.
 - **2026-12-26 17:43 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:44 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:44 · Sascha** — worked: optimize on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:44 · Sascha** — waiting: bug hunt round 3 (subagent) since 17:44
+- **2026-12-26 17:48 · Sascha** — bughunt: change: core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte:79 (with load(), :59) - edge, not a blocker - class: the form is emptied after a success only while the draft still reads as sent, and the page itself changes the draft during a send, too: load() on coming back drops a tag or an assignee that is offered no more; example: a ticket with the tag foo is being sent, the page is looked at again and foo is gone from /api/form by then: 'ABC123 is created', but the title still stands in the form and in localStorage. Pressed again on the computer itself that is a second ticket; from a phone the used number should refuse it (by reading). Needs the option to vanish within the up to 60 s of one send, so rare; ran: jaira web built from HEAD on loopback, headless Chromium, POST held, visibilitychange dispatched, /api/form answered without the tag (injected): title 'typed in A' kept; same run with the tag still offered: form empty
+- **2026-12-26 17:48 · Sascha** — hunt report: 1 finding, 1 change (edge, no blocker), as a note on ZRAAR3 | read as a diff since 001bf765f: write-ticket/ui/NewTicketForm.svelte, with draft.ts, writer, write.ts, http.ts, core/phone/change.go and core/web/write.go around it; no module read whole; the new built bundle not read, but a rebuild of the source gives it byte for byte. The fault of round 2 is gone: another tab typing while this one sends keeps its text on unclear, lost connection and success, and an idle second tab is emptied (4 of 4 in the browser) | not checked: a real iPhone/Safari; the signed path in the browser (answers were injected on loopback); no test suite run; the hunter saw the whole ticket (jaira show) before the skill said not to
+- **2026-12-26 17:48 · Sascha** — bughunt: done at f25a5293e - 1 finding (1 change, 0 pre-existing) in 1 module, follow-up hunt; concurrency, error paths, input, permissions checked; files: AGENTS.md CLAUDE.md README.md core/phone/change.go core/phone/change_test.go core/phone/phonetest/phonetest.go core/phone/verify.go core/release/notes/ZRAAR3.md core/web/change_test.go core/web/phone.go core/web/ui/dist/assets/index-BDU8-Ihz.js core/web/ui/dist/assets/index-DiyujzHh.js core/web/ui/dist/assets/index-DrqXsMgk.js core/web/ui/dist/assets/index-DvSyXdQL.js core/web/ui/dist/assets/index-i-SIY02l.js core/web/ui/dist/index.html core/web/ui/src/entities/phone/api/phone.ts core/web/ui/src/entities/phone/index.ts core/web/ui/src/entities/phone/model/passkey.test.ts core/web/ui/src/entities/phone/model/passkey.ts core/web/ui/src/entities/phone/model/phone.svelte.ts core/web/ui/src/entities/phone/model/types.ts core/web/ui/src/features/write-ticket/api/write.ts core/web/ui/src/features/write-ticket/model/draft.test.ts core/web/ui/src/features/write-ticket/model/draft.ts core/web/ui/src/features/write-ticket/model/types.ts core/web/ui/src/features/write-ticket/model/writer.svelte.ts core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte core/web/ui/src/features/write-ticket/ui/UnlockButton.svelte core/web/ui/src/pages/waiting/api/phone.ts core/web/ui/src/pages/waiting/model/ask.test.ts core/web/ui/src/pages/waiting/model/decide.test.ts core/web/ui/src/pages/waiting/model/decide.ts core/web/ui/src/pages/waiting/model/message.test.ts core/web/ui/src/pages/waiting/ui/DecideForm.svelte core/web/ui/src/pages/waiting/ui/PhoneBar.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/api/index.ts core/web/web.go core/web/web_test.go core/web/write.go docs/COMMANDS.md docs/PHONE.md internal/cli/web.go
+- **2026-12-26 17:48 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:49 · Sascha** — waiting: fresh review (run-lane.sh) since 17:49
+- **2026-12-26 17:54 · Sascha** — review: done at f25a5293e
+- **2026-12-26 17:54 · Sascha** — review: fix-now: 1) NewTicketForm.svelte:62 - offeredOnly only while not busy, and once more after a failed send, so a form that was sent is always emptied. 2) AssigneeSelect.svelte:33 - keep the load error in its own variable and empty it after a good load. Then rebuild core/web/ui/dist. No blocker; core/phone, core/web, core/release, internal/cli (Web|Phone), wintrap, role and 157 UI tests green, dist matches the sources.
+- **2026-12-26 17:54 · Sascha** — worked: review on opus-5-6 medium (by jaira move)
+- **2026-12-26 17:55 · Sascha** — stop-after-fix gesetzt: zwei fix-now-Punkte der Review, wenige Zeilen, kein Lock, kein Parser
+- **2026-12-26 17:57 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)

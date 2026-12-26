@@ -52,11 +52,16 @@
   $effect(() => {
     if (isShown) untrack(() => void load());
   });
+  // Not while it is sent: what went through is told by the draft still reading
+  // as it was sent.
+  function fit() {
+    if (form && !busy) draft.ticket = offeredOnly(draft.ticket, form);
+  }
   async function load() {
     takeOver();
     try {
       form = await fetchForm();
-      draft.ticket = offeredOnly(draft.ticket, form);
+      fit();
       await writer.look(form);
       unread = '';
     } catch (e) {
@@ -84,6 +89,7 @@
       missing = err instanceof Refused ? err.missing : [];
     } finally {
       busy = false;
+      fit();
     }
     await tick();
     el?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus();
