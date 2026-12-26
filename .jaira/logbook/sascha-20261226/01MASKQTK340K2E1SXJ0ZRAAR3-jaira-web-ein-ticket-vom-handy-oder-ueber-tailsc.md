@@ -1,7 +1,7 @@
 ---
 id: 01MASKQTK340K2E1SXJ0ZRAAR3
 title: "jaira web: ein Ticket vom Handy oder ueber Tailscale anlegen, mit Face ID unterschrieben"
-status: signoff
+status: done
 ready: true
 creator: Sascha
 goal: "Alex legt unterwegs am iPhone ein Ticket an, ohne Terminal und ohne den Teamlead."
@@ -17,9 +17,15 @@ blocked-by:
   - 01M6H72T3VH4CJ4NJBBACW2X0F
 related:
   - 01MAMQKDEG6BDEZHVEKFCHNDPH
-commits: []
+commits:
+  - 407103d6610a8db1d24c1df08eed53a345636fb9
+  - 7a20222b0f44bf5a15b51b481d2d954c9e797752
+  - 001bf765f756c57d318c0e772b3f7396e60c365e
+  - f25a5293e9f556509f0de6227f457de9e37312ba
+  - 4d07cdab4b0da95a182c896eb8d93020aefac1a7
+  - 1882089a0c20ccd1f256a58c090b0d4d91630214
 created-at: 2026-12-26T16:42:58Z
-updated-at: 2026-12-26T19:48:02Z
+updated-at: 2026-12-26T19:57:50Z
 assignee: Sascha
 updated-by: Sascha
 claimed-by: NVV6MG-1124295
@@ -60,7 +66,8 @@ given-back: 0 before round 5
   proof: core/web/ui/src/features/write-ticket/model/draft.test.ts 'what was typed comes back after a reload, under the same number'; browser run with a virtual authenticator, see note
 - [x] Auch der Assignee eines offenen Tickets laesst sich so aendern; Test
   proof: core/web/change_test.go TestAPhoneCreatesATicketAndGivesOneToSomebody (kind assign)
-- [ ] seen by a person: am iPhone ein Ticket angelegt
+- [-] seen by a person: am iPhone ein Ticket angelegt
+  proof: Alex 2026-12-26: angenommen, am iPhone angesehen wird es nach dem Installieren des naechsten Release
 - [x] docs/PHONE.md und core/release/notes/<ID>.md
   proof: docs/PHONE.md '## Write a ticket', core/release/notes/ZRAAR3.md
 - [x] Schreiben von aussen geht nur mit gueltiger Passkey-Anmeldung (Face ID) eines registrierten Handys; ohne sie wird nichts geschrieben; Test (decision Alex 2026-12-26: 'только если логинился с паскей')
@@ -127,3 +134,7 @@ core/web/phone.go:18 errPhoneOnly sagt 'decides about tickets', der Pfad schreib
 - **2026-12-26 18:03 · Sascha** — hunt report: 1 finding, 1 change (edge, no blocker), as a note on ZRAAR3 | read as a diff since f25a5293e: write-ticket/ui/NewTicketForm.svelte and AssigneeSelect.svelte, with draft.ts, writer.svelte.ts, write.ts, http.ts around them; no module read whole; the new built bundle neither read nor rebuilt | not checked: a real iPhone/Safari; the finding in a browser; no test suite run; AGENTS.md and CLAUDE.md are changed but uncommitted in the worktree and drop newer lines of the jaira block; the hunter saw the whole ticket (jaira show) before the skill said not to
 - **2026-12-26 18:03 · Sascha** — bughunt: done at 4d07cdab4 - 1 finding (1 change, 0 pre-existing) in 2 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: AGENTS.md CLAUDE.md README.md core/phone/change.go core/phone/change_test.go core/phone/phonetest/phonetest.go core/phone/verify.go core/release/notes/ZRAAR3.md core/web/change_test.go core/web/phone.go core/web/ui/dist/assets/index-BDU8-Ihz.js core/web/ui/dist/assets/index-BPPcMBm6.js core/web/ui/dist/assets/index-DiyujzHh.js core/web/ui/dist/assets/index-DrqXsMgk.js core/web/ui/dist/assets/index-DvSyXdQL.js core/web/ui/dist/assets/index-i-SIY02l.js core/web/ui/dist/index.html core/web/ui/src/entities/phone/api/phone.ts core/web/ui/src/entities/phone/index.ts core/web/ui/src/entities/phone/model/passkey.test.ts core/web/ui/src/entities/phone/model/passkey.ts core/web/ui/src/entities/phone/model/phone.svelte.ts core/web/ui/src/entities/phone/model/types.ts core/web/ui/src/features/write-ticket/api/write.ts core/web/ui/src/features/write-ticket/model/draft.test.ts core/web/ui/src/features/write-ticket/model/draft.ts core/web/ui/src/features/write-ticket/model/types.ts core/web/ui/src/features/write-ticket/model/writer.svelte.ts core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte core/web/ui/src/features/write-ticket/ui/UnlockButton.svelte core/web/ui/src/pages/waiting/api/phone.ts core/web/ui/src/pages/waiting/model/ask.test.ts core/web/ui/src/pages/waiting/model/decide.test.ts core/web/ui/src/pages/waiting/model/decide.ts core/web/ui/src/pages/waiting/model/message.test.ts core/web/ui/src/pages/waiting/ui/DecideForm.svelte core/web/ui/src/pages/waiting/ui/PhoneBar.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/api/index.ts core/web/web.go core/web/web_test.go core/web/write.go docs/COMMANDS.md docs/PHONE.md internal/cli/web.go
 - **2026-12-26 19:40 · Sascha** — Abnahme: Alex 2026-12-26 im Chat: 'да, только если логинился с паскей'. Am iPhone schaut Alex nach dem Installieren des naechsten Release. Vor dem Mergen: upstream/master einmischen, RJFNYS (#354) aendert dieselben Dateien.
+- **2026-12-26 19:48 · Sascha** — waiting: bug hunt over the merge resolution only (subagent) since 19:48
+- **2026-12-26 19:56 · Sascha** — hunt report: 0 findings | only the resolution of merge 1882089a0 was hunted, read as a diff: core/web/phone.go, web.go, change_test.go, web_test.go, WaitingPage.svelte with phone.svelte.ts and summary.go around it, docs/PHONE.md, and the auto-merged internal/cli/web.go, README.md, docs/COMMANDS.md; no line of either parent is lost; a rebuild outside the worktree gives core/web/ui/dist byte for byte; green: 167 UI tests, core/web, core/phone, core/journal, core/ticket, core/worker, core/release, internal/cli -run 'Web|Summary|Journal|Command|Doc|Phone' | not checked: a browser or a real iPhone, the whole internal/cli suite, older defects of either parent (out of scope); the merge diff showed the hunter the ticket text too
+- **2026-12-26 19:56 · Sascha** — bughunt: done at 1882089a0 - 0 findings (0 change, 0 pre-existing) in 3 modules, follow-up hunt of the merge resolution only; concurrency, error paths, input, permissions checked; files: README.md core/phone/change.go core/phone/change_test.go core/phone/phonetest/phonetest.go core/phone/verify.go core/release/notes/ZRAAR3.md core/web/change_test.go core/web/phone.go core/web/ui/dist/assets/index-BDU8-Ihz.js core/web/ui/dist/assets/index-BNjYNeK9.js core/web/ui/dist/assets/index-BPPcMBm6.js core/web/ui/dist/assets/index-CqXL6p4d.js core/web/ui/dist/assets/index-DiyujzHh.js core/web/ui/dist/assets/index-DrqXsMgk.js core/web/ui/dist/assets/index-DvSyXdQL.js core/web/ui/dist/assets/index-i-SIY02l.js core/web/ui/dist/index.html core/web/ui/src/entities/phone/api/phone.ts core/web/ui/src/entities/phone/index.ts core/web/ui/src/entities/phone/model/passkey.test.ts core/web/ui/src/entities/phone/model/passkey.ts core/web/ui/src/entities/phone/model/phone.svelte.ts core/web/ui/src/entities/phone/model/types.ts core/web/ui/src/features/write-ticket/api/write.ts core/web/ui/src/features/write-ticket/model/draft.test.ts core/web/ui/src/features/write-ticket/model/draft.ts core/web/ui/src/features/write-ticket/model/types.ts core/web/ui/src/features/write-ticket/model/writer.svelte.ts core/web/ui/src/features/write-ticket/ui/AssigneeSelect.svelte core/web/ui/src/features/write-ticket/ui/NewTicketForm.svelte core/web/ui/src/features/write-ticket/ui/UnlockButton.svelte core/web/ui/src/pages/waiting/api/phone.ts core/web/ui/src/pages/waiting/model/ask.test.ts core/web/ui/src/pages/waiting/model/decide.test.ts core/web/ui/src/pages/waiting/model/decide.ts core/web/ui/src/pages/waiting/model/message.test.ts core/web/ui/src/pages/waiting/ui/DecideForm.svelte core/web/ui/src/pages/waiting/ui/PhoneBar.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/api/index.ts core/web/web.go core/web/web_test.go core/web/write.go docs/COMMANDS.md docs/PHONE.md internal/cli/web.go
+- **2026-12-26 19:57 · Sascha** — report: upstream/master (RJFNYS) gemergt, Summary und Tickets vom Handy beide erhalten, dist neu gebaut; DoD 7 mit neuem Test abgehakt | signoff | gepusht 1882089a0; Browserlauf 27/27; bughunt am Merge: 0; offen: DoD 5 am iPhone nach dem Release; whole suite: not run yet
