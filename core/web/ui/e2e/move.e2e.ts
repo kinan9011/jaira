@@ -4940,6 +4940,7 @@ test('an open question asks in a work lane too; once the ticket has left the ask
     await card(id).getByText('Asks you', { exact: true }).waitFor();
     await card(id).locator('.ring').waitFor();
     await stage(l).locator('.pip.wait').waitFor();
+    assert.equal(await stage(l).locator('.pip.wait').evaluate((e) => (e as HTMLElement).offsetWidth), 7);
     await until(async () => (await needs()) === before + 1, `Needs me never counted it in ${l}`);
     await page.keyboard.press('h');
     await inLane(id, l);

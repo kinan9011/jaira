@@ -58,7 +58,7 @@
 
 <svelte:head><title>{title} – jaira</title></svelte:head>
 
-<div class="wait">
+<div class="wait-page">
   <header>
     <h1>{title}</h1>
     <a href={key ? `/?repo=${encodeURIComponent(key)}` : '/'}>Board</a>
