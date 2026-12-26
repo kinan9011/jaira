@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"cmp"
 	"encoding/json"
+	"maps"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -13,13 +14,16 @@ import (
 )
 
 // hidePaths keeps where things lie on this machine from a reader who comes
-// through AllowHost: each of the Start repository's directories is written as
+// through AllowHost: each directory of the repositories served is written as
 // its last element alone, and the home directory as ~. It works on the finished
 // answer, so a route added later is covered as well.
 func (h *Hub) hidePaths(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		// The events name repositories by key, and a buffer would hold them back.
-		if !fromOutside(h.AllowHost, r) || !strings.HasPrefix(r.URL.Path, "/api/") || r.URL.Path == "/api/events" {
+		// What a phone signs for is asked for by that person alone, and what it
+		// signs next must be the words as they stand.
+		isAPI := strings.HasPrefix(r.URL.Path, "/api/") || strings.HasPrefix(r.URL.Path, "/p/")
+		if !fromOutside(h.AllowHost, r) || !isAPI || r.URL.Path == "/api/events" || signed(r.URL.Path) {
 			next.ServeHTTP(w, r)
 			return
 		}
@@ -27,7 +31,7 @@ func (h *Hub) hidePaths(next http.Handler) http.Handler {
 		next.ServeHTTP(buf, r)
 		body, hide := buf.body.Bytes(), h.pathHider()
 		var parts map[string]json.RawMessage
-		if r.URL.Path == "/api/waiting" && json.Unmarshal(body, &parts) == nil && parts["tickets"] != nil {
+		if strings.HasSuffix(r.URL.Path, "/api/waiting") && json.Unmarshal(body, &parts) == nil && parts["tickets"] != nil {
 			// The phone signs the words of a ticket as they stand: they stay.
 			for k, v := range parts {
 				if k != "tickets" {
@@ -69,9 +73,9 @@ func (h *Hub) pathHider() func([]byte) []byte {
 		add(home, "~")
 	}
 	h.mu.RLock()
-	e := h.repos[h.start]
+	all := slices.Collect(maps.Values(h.repos))
 	h.mu.RUnlock()
-	if e != nil {
+	for _, e := range all {
 		add(e.root, filepath.Base(e.root))
 		e.mu.Lock()
 		hd := e.handle

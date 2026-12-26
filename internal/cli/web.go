@@ -33,6 +33,10 @@ import (
 // teammate's drop should show up while they still look at it.
 const webFetchEvery = time.Minute
 
+// webFetchArgs is the fetch 'jaira web' starts. It waits for its turn for as
+// long as one interval: after that the next one would be due.
+var webFetchArgs = []string{"fetch", "--background", "--wait", webFetchEvery.String()}
+
 func newWebCmd() *cobra.Command {
 	var port int
 	var noOpen, installSvc, uninstallSvc bool
@@ -98,13 +102,15 @@ it at once; every minute the command fetches, so what a teammate sorted arrives
 without a reload. The page shows when it last synchronised. A push that fails
 stays queued and goes out with the next change.
 
-"Waiting for me", linked at the top and at /waiting, is a page of its own made
-for a phone: every ticket on any board that is assigned to you and sits in a
-lane a person moves on, the longest waiting first. Each shows what the cockpit's
-Acceptance pane shows: the light with its first reason, goal, what was done and
-why, the definition of done, the review's notes by class, the recommendation of
-its explanation and the question it waits on. "Waits" counts from the ticket's
-last change. It only reads, until a phone is registered (below).
+"Waiting for me", linked in the sidebar and at /waiting, is a page of its own
+made for a phone, with a switch between the repositories: every ticket on any
+board of the one shown that is assigned to you and sits in a lane a person
+moves on, the longest waiting first. Each shows what the cockpit's Acceptance
+pane shows: the light with its first reason, goal, what was done and why, the
+definition of done, the review's notes by class, the recommendation of its
+explanation and the question it waits on. "Waits" counts from the ticket's last
+change. It only reads, until a phone is registered (below). Its Overview shows
+the cockpit's Overview.
 
 Every answer with an error, every failed fetch or push and every crash is
 written with its time and cause to a log outside the repository; the command
@@ -118,19 +124,20 @@ proxy on the same machine can pass the page on to a phone:
   jaira web --no-open --port 7420 --allow-host board.example.ts.net
   tailscale serve --bg 7420
 
-Everybody who reaches that proxy can read the whole board 'jaira web' was
-started in, but no other repository and not its settings; every change that
-comes through it is refused.
+Everybody who reaches that proxy can read every repository this server serves,
+their settings and lane files included; every change that comes through it is
+refused.
 
-A phone may decide there as well, once 'jaira web phone add' registered it: ok,
-fix or ticket on each note, a text, and Execute, as in the cockpit's Acceptance
-pane. The phone asks for Face ID (or its fingerprint or code) once and stays
-open for 12 hours or until "Lock"; every Execute is signed on the phone, for
-that ticket as it was shown and once only. An open cockpit on this machine
-checks the signature again, carries the decision out and answers on the page;
-without one the decision waits. Known limit: a program running as your user can
-still call 'jaira move --force'; the signature protects the page, not the
-machine. docs/PHONE.md walks through it.
+A phone may decide there as well, once 'jaira web phone add' registered it, for
+every repository: ok, fix or ticket on each note, a text, and Execute, as in the
+cockpit's Acceptance pane. The phone asks for Face ID (or its fingerprint or
+code) once and stays open for 12 hours or until "Lock", in all repositories;
+every Execute is signed on the phone, for that ticket of that repository as it
+was shown and once only. An open cockpit in that repository checks the
+signature again, carries the decision out and answers on the page; without one
+the decision waits. Known limit: a program running as your user can still call
+'jaira move --force'; the signature protects the page, not the machine.
+docs/PHONE.md walks through it.
 
 Stop it with Ctrl-C.
 
@@ -148,17 +155,13 @@ every repository the project list knows. 'jaira self upgrade' restarts it.
 			}
 			if cmd.Flags().Changed("allow-host") {
 				if installSvc || uninstallSvc {
-					return fail(ExitUsage, "usage", "--allow-host shows one board, and the service has none it was started in; run 'jaira web --allow-host' beside it, on another --port")
+					return fail(ExitUsage, "usage", "--allow-host does not go with the service, which carries no such flag; run 'jaira web --allow-host' beside it, on another --port")
 				}
 				name, err := web.ParseAllowHost(allowHost)
 				if err != nil {
 					return fail(ExitUsage, "usage", "--allow-host: %v", err)
 				}
 				allowHost = name
-				// Only the board it is started in goes through that name.
-				if _, err := openStore(); err != nil {
-					return err
-				}
 			}
 			if installSvc {
 				return installService(cmd, port)
@@ -179,7 +182,7 @@ every repository the project list knows. 'jaira self upgrade' restarts it.
 			}
 			q := ""
 			if startRoot != "" {
-				q = "?repo=" + web.RepoKey(project.Canonical(startRoot))
+				q = "?repo=" + web.ProjectKey(project.Canonical(startRoot))
 			}
 
 			l, err := web.Listen(port)
@@ -280,7 +283,7 @@ every repository the project list knows. 'jaira self upgrade' restarts it.
 	cmd.Flags().BoolVar(&uninstallSvc, "uninstall-service", false, "stop the background service and remove it")
 	cmd.Flags().BoolVar(&noOpen, "no-open", false, "print the address but do not open a browser")
 	cmd.Flags().StringVar(&allowHost, "allow-host", "", "one more host name to answer, for reading only: the name a private proxy on this machine passes on")
-	cmd.AddCommand(newWebPhoneCmd(), newWebDecisionsCmd())
+	cmd.AddCommand(newWebPhoneCmd(), newWebDecisionsCmd(), newWebAsksCmd())
 	return cmd
 }
 
@@ -432,11 +435,11 @@ func webPush(y *refsync.Syncer) (failed []string, err error) {
 // tickets that are held: those are read off the queue, which knows them until
 // they are settled, whoever met the conflict. It only shows them: a page nobody looks at has told nobody, so they stay on file until a
 // command has printed them or a fetch has taken the other version in.
-func webRefused(y *refsync.Syncer) []string {
+func webRefused(y *refsync.Syncer, here *ticket.Store) []string {
 	var out []string
 	for _, l := range y.LostRaces() {
 		if l.Unsent() {
-			_, text := lostLine(l.Report)
+			_, text := lostLine(l.Report, here)
 			out = append(out, strings.TrimPrefix(text, "jaira: "))
 		}
 	}
@@ -451,12 +454,17 @@ func webRefused(y *refsync.Syncer) []string {
 // fetch brings and raises the notifications, so the page's fetch and a typed
 // one cannot drift apart, and this long-running process holds no lock across
 // the network round trip.
+//
+// While another worktree's fetch runs the child waits for that one, and then
+// fetches itself, so what the page says about the last fetch is never about
+// somebody else's. The child waits and not this process: the one that waits is
+// the one that takes the lock, and nobody gets in between.
 func fetchInChild(root string) error {
 	exe, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	c := exec.Command(exe, "-C", root, "fetch", "--background")
+	c := exec.Command(exe, append([]string{"-C", root}, webFetchArgs...)...)
 	// The child would otherwise schedule a background fetch of its own.
 	c.Env = append(os.Environ(), refsync.FetchDisableEnv+"=1")
 	var stderr bytes.Buffer

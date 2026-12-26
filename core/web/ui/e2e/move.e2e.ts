@@ -5467,11 +5467,12 @@ test('a move empties only the question the screen showed: one asked since stays'
 });
 
 test('Waiting for me opens from the sidebar with the ticket that waits, and leads back to the board', async () => {
-  const { one } = await repoTwo(); // listed first, and not the one the page is about
+  const { one, toOne } = await repoTwo();
   await page.goto(url);
   const id = ticket('waits on a phone', 'signoff');
+  await toOne(); // the link leads to the repository on screen
   await page.getByRole('complementary').getByRole('link', { name: 'Waiting for me' }).click();
-  await page.waitForURL('**/waiting');
+  await page.waitForURL(/\/waiting\?project=/);
   await page.getByText(show(id).handle).first().waitFor();
   await page.getByRole('button', { name: /^Questions/ }).click();
   await page.getByText(show(id).handle).first().waitFor({ state: 'detached' });

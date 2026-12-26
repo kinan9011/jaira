@@ -218,7 +218,7 @@ type Sync struct {
 	Refused []string `json:"refused,omitempty"`
 }
 
-// Server serves the API and the embedded page.
+// Server serves the API of one project; a Hub puts the page in front of it.
 type Server struct {
 	Source Source
 	// Fetch brings the remote's refs into this clone; Push sends what Assign
@@ -293,9 +293,10 @@ func (s *Server) pushNow() error {
 	return err
 }
 
-// Loop fetches every interval until stop is closed. The first fetch runs at
-// once, so the page opened right after the command shows today's state.
-func (s *Server) Loop(every time.Duration, stop <-chan struct{}) {
+// Loop fetches every interval until stop is closed, but skips one that due says
+// is not needed yet, by when the last fetch was. The first fetch runs at once,
+// so the page opened right after the command shows today's state.
+func (s *Server) Loop(every time.Duration, due func(last time.Time) bool, stop <-chan struct{}) {
 	s.FetchNow()
 	t := time.NewTicker(every)
 	defer t.Stop()
@@ -304,7 +305,12 @@ func (s *Server) Loop(every time.Duration, stop <-chan struct{}) {
 		case <-stop:
 			return
 		case <-t.C:
-			s.FetchNow()
+			s.mu.Lock()
+			last := s.sync.LastFetch
+			s.mu.Unlock()
+			if due(last) {
+				s.FetchNow()
+			}
 		}
 	}
 }
@@ -318,8 +324,8 @@ func errText(err error) string {
 
 // Handler returns the routes of one repository on its own: the JSON API under
 // /api/ and the page for everything else. 'jaira web' serves a Hub instead,
-// which mounts the same API under /api/repos/{repo}/ only; this is what a test
-// or an embedder uses to talk to one Source.
+// which mounts the same API under /api/repos/{repo}/ and /p/{key}/api/; this
+// is what a test or an embedder uses to talk to one Source.
 //
 // Every request must name a loopback host. Binding to 127.0.0.1 keeps other
 // machines out, but not a web page in the same browser: through DNS
@@ -331,15 +337,12 @@ func errText(err error) string {
 // proves by a signature or a one-time code (signedPaths).
 func (s *Server) Handler() http.Handler {
 	mux := s.apiMux()
-	phoneRoutes(mux, func(f serverHandler) http.HandlerFunc {
-		return func(w http.ResponseWriter, r *http.Request) { f(s, w, r) }
-	})
 	mux.Handle("GET /", pageHandler())
 	return s.logged(guard(s.AllowHost, mux))
 }
 
-// apiMux is the epic API of this repository, without the page and
-// without the loopback check: the caller adds both.
+// apiMux is the API of this repository a Server answers on its own, without the
+// page and without the loopback check: the caller adds both.
 func (s *Server) apiMux() *http.ServeMux {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/epics", s.handleEpics)
@@ -352,30 +355,26 @@ func (s *Server) apiMux() *http.ServeMux {
 	mux.HandleFunc("POST /api/epics/{name}/close", s.handleClose)
 	mux.HandleFunc("POST /api/epics/{name}/reopen", s.handleReopen)
 	mux.HandleFunc("GET /api/sync", s.handleSync)
+	mux.HandleFunc("GET /api/waiting", s.handleWaiting)
+	mux.HandleFunc("GET /api/phone", s.handlePhone)
+	mux.HandleFunc("POST /api/phone/code", s.signed(s.handlePhoneCode))
+	mux.HandleFunc("POST /api/phone", s.signed(s.handleRegisterPhone))
+	mux.HandleFunc("POST /api/decisions", s.signed(s.handleDecide))
+	mux.HandleFunc("POST /api/asks", s.signed(s.handleAsk))
+	mux.HandleFunc("POST /api/asks/answers", s.signed(s.handleAnswers))
 	return mux
 }
 
-// phoneRoutes are the page for a phone and what it decides. They sit on fixed
-// paths, never under a repository's: the guard knows the signed ones by path.
-// on picks the Server a request is for.
-func phoneRoutes(mux *http.ServeMux, on func(serverHandler) http.HandlerFunc) {
-	signed := func(f serverHandler) http.HandlerFunc {
-		return on(func(s *Server, w http.ResponseWriter, r *http.Request) {
-			if s.Phones == nil {
-				writeError(w, http.StatusForbidden, errPhoneOnly)
-				return
-			}
-			f(s, w, r)
-		})
+// signed refuses what only a phone does where no phone is registered for.
+func (s *Server) signed(f http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		if s.Phones == nil {
+			writeError(w, http.StatusForbidden, errPhoneOnly)
+			return
+		}
+		f(w, r)
 	}
-	mux.HandleFunc("GET /api/waiting", on((*Server).handleWaiting))
-	mux.HandleFunc("GET /api/phone", on((*Server).handlePhone))
-	mux.HandleFunc("POST /api/phone/code", signed((*Server).handlePhoneCode))
-	mux.HandleFunc("POST /api/phone", signed((*Server).handleRegisterPhone))
-	mux.HandleFunc("POST /api/decisions", signed((*Server).handleDecide))
 }
-
-type serverHandler func(*Server, http.ResponseWriter, *http.Request)
 
 func pageHandler() http.Handler {
 	dist, err := fs.Sub(distFS, "ui/dist")
@@ -402,12 +401,12 @@ func guard(allowHost string, next http.Handler) http.Handler {
 				http.Error(w, "jaira web answers only on 127.0.0.1", http.StatusForbidden)
 				return
 			}
-			if !reads && !signedPaths[r.URL.Path] {
+			if !reads && !signed(r.URL.Path) {
 				writeError(w, http.StatusForbidden, errReadOnlyHost)
 				return
 			}
 		}
-		if !reads && signedPaths[r.URL.Path] {
+		if !reads && signed(r.URL.Path) {
 			if !phone.OriginOf(r.Header.Get("Origin"), allowHost) {
 				writeError(w, http.StatusForbidden, errPhoneOnly)
 				return
@@ -434,6 +433,17 @@ func guard(allowHost string, next http.Handler) http.Handler {
 		}
 		next.ServeHTTP(w, r)
 	})
+}
+
+// signed says path is one of signedPaths, of the start repository or, behind
+// /p/{key}, of a project.
+func signed(path string) bool {
+	if rest, ok := strings.CutPrefix(path, "/p/"); ok {
+		if i := strings.IndexByte(rest, '/'); i > 0 {
+			path = rest[i:]
+		}
+	}
+	return signedPaths[path]
 }
 
 var errReadOnlyHost = errors.New("this address only reads; change the board where 'jaira web' runs")

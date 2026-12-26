@@ -41,6 +41,9 @@ export type Waiting = {
   // end the work - a pull request, the signoff hold - and does a question
   // stop being what the ticket waits for.
   acceptEnds: boolean
+  // The board's lanes where a person only answers a question: a ticket that
+  // comes back from there was not up for acceptance (turnOf).
+  questionLanes: string[]
   // Whether an agent works acceptTo: only there does Accept hand the ticket
   // to a worker. Not where the work ends, a person answers, or no one works.
   acceptWakes: boolean
@@ -128,6 +131,9 @@ export function isPersons(lane: Lane): boolean {
   if (lane.human_exit === undefined && lane.requires_question === undefined) return PERSON_LANES.has(lane.id)
   return lane.human_exit === true || lane.requires_question === true
 }
+
+// A person's lane that takes a ticket only for an answer, never for acceptance.
+const isQuestionLane = (lane: Lane) => isPersons(lane) && lane.human_exit !== true && (lane.requires_question === true || lane.id === 'human')
 
 // Where Give back sends a ticket out of the person's lane `from`: walking
 // back along the board, the first lane an agent works that is neither fresh
@@ -339,6 +345,7 @@ export function snapshotOf(
       acceptIdle: next !== undefined && !next.agentic && next.terminal !== true && !isPersons(next),
       acceptWakes: next !== undefined && next.agentic && next.terminal !== true && !isPersons(next),
       backTo: backLaneOf(lanes, t.status),
+      questionLanes: lanes.filter(isQuestionLane).map(l => l.id),
       assignee,
       // Before a review there are no review notes; after a later round's
       // optimize lane rewrote review-gaps they are in the copy jaira kept.
@@ -945,59 +952,21 @@ export function pendingOf(boards: readonly Board[], named: readonly string[], wh
 // Whether a ticket's file is among these logbook paths: filed there from done.
 export const inLogbook = (paths: string, id: string): boolean => new RegExp(`(^"?|[\\\\/])\\.jaira[\\\\/]logbook[\\\\/].*[0-9A-Z]{20}${id}[-.]`, 'm').test(paths)
 
-// The forge jaira-role-pr would open a pull request on: `git config
-// jaira.forge` where it is set, else the host of origin. undefined where
-// neither settles it.
+// The forge origin is on, how gh or glab is told origin, and the host where the
+// tool needs that too. `jaira roles forge` settles it, for reap.sh and
+// jaira-role-pr as well: jaira.forge, ssh aliases and GitHub Enterprise are its
+// business. undefined where there is no origin or the answer is not one.
 export type Forge = 'github' | 'gitlab'
 
-export function forgeOf(forge: string, originUrl: string): Forge | undefined {
-  const on = forge.trim() || (/github\.com/i.test(originUrl) ? 'github' : /gitlab/i.test(originUrl) ? 'gitlab' : '')
-  return on === 'github' || on === 'gitlab' ? on : undefined
+export function originOf(forgeJson: string): { on: Forge; repo: string; host?: string } | undefined {
+  const v = parse<{ forge?: string; repo?: string; host?: string }>(withoutWarnings(forgeJson))
+  return (v?.forge === 'github' || v?.forge === 'gitlab') && v.repo ? { on: v.forge, repo: v.repo, host: v.host || undefined } : undefined
 }
 
-// A git remote URL taken apart, as core/pr's parseRemote does: the host,
-// without user or port, and the repository's path there without .git — for
-// https://, ssh://, git+ssh://, git:// and the scp form [user@]host:path,
-// whatever the user before the @ is called. A GitHub Enterprise remote often
-// reads alice@ghe.example.com:team/app.git, which gh cannot resolve as it
-// stands (XSGWPX). undefined where it names no host or no owner/repo.
-export function parseRemote(raw: string): { host: string; repo: string } | undefined {
-  const s = raw.trim()
-  let host: string
-  let path: string
-  const scheme = s.indexOf('://')
-  if (scheme > 0) {
-    const rest = s.slice(scheme + 3)
-    const slash = rest.indexOf('/')
-    if (slash < 0) return undefined
-    host = rest.slice(0, slash).replace(/^.*@/, '')
-    if (!host.endsWith(']')) host = host.replace(/:[^:]*$/, '')
-    path = rest.slice(slash + 1)
-  } else {
-    const colon = s.indexOf(':')
-    if (colon <= 0 || /[/\\]/.test(s.slice(0, colon))) return undefined
-    host = s.slice(0, colon).replace(/^.*@/, '')
-    // A drive letter, C:/repos/app, is no host.
-    if (host.length === 1) return undefined
-    path = s.slice(colon + 1)
-  }
-  path = path.replace(/^\/+|\/+$/g, '').replace(/\.git$/, '')
-  return host && path.includes('/') ? { host: host.toLowerCase(), repo: path } : undefined
-}
-
-// How gh is told the repository of origin: on a host other than github.com
-// as host/owner/repo — gh's own [HOST/]OWNER/REPO, which `gh repo view` and
-// --repo both take — with that host, which the answers' owner/repo then
-// carry again. github.com — every *.github.com, ssh.github.com among them —
-// and a URL that cannot be taken apart, go as they are: gh reads those itself.
-export function ghRepoOf(originUrl: string): { repo: string; host?: string } {
-  const r = parseRemote(originUrl)
-  return r === undefined || r.host === 'github.com' || r.host.endsWith('.github.com') ? { repo: originUrl } : { repo: `${r.host}/${r.repo}`, host: r.host }
-}
-
-// owner/repo as gh is to be told it on host.
-export function onHost(repo: string, host: string | undefined): string {
-  return host ? `${host}/${repo}` : repo
+// owner/repo as gh or glab is to be told it on host. Three parts are
+// group/sub/project to glab, so there it is an address.
+export function onHost(on: Forge, repo: string, host: string | undefined): string {
+  return !host ? repo : on === 'github' ? `${host}/${repo}` : `https://${host}/${repo}`
 }
 
 // Where a pull request of this branch would be, as jaira-role-pr settles it:
@@ -1326,6 +1295,30 @@ export function returnedOf(showJson: string, isOldVerdict: boolean): Returned | 
   return { points, tellsNew: true, isStale }
 }
 
+// How often the ticket lay before a person for acceptance, the first time
+// being 1, and why it last went back; '' where it never did. One more with
+// each return a person made: every way to give back writes one of these two
+// notes, and an agent that takes a ticket back itself writes neither. A
+// question answered is no acceptance, in whatever words the answer came:
+// nothing out of one of questionLanes counts. The work's own rounds (Story.round)
+// count every loop of the agents and are another number.
+export type Turn = { round: number; lastBack: string }
+// Also as a person types it: a name and time in brackets, a dash for the colon.
+// core/move (givenBack) reads the same notes.
+const PERSON_BACK = /^(?:Given back|sent back to \S+) from ([^\s:(),]+)\s*(?:\([^)\n]*\))?\s*[:,–—-]?\s*/
+
+export function turnOf(showJson: string, questionLanes: readonly string[]): Turn {
+  const reasons = notesIn(showJson).flatMap(([first = '', ...rest]) => {
+    const from = PERSON_BACK.exec(first)?.[1]
+    if (from === undefined || questionLanes.includes(from)) return []
+    const lines = [first.replace(PERSON_BACK, ''), ...rest]
+    const asked = askedIn(lines)
+    if (ANSWERED.test(lines[0]!) || (asked?.isAnswer === true && asked.points.length === 0)) return []
+    return [asked === undefined || asked.points.length === 0 ? oneLine(lines.join(' ')) : asked.points.map(p => p.replace(/^(?:note|blocker):\s*(?:(?:edge|limit|elsewhere):\s*)?/, '')).join('; ')]
+  })
+  return { round: reasons.length + 1, lastBack: reasons.at(-1) ?? '' }
+}
+
 // The notes with those marked that no earlier decision holds word for word.
 // One the review worded anew reads as new: shown once too often, not hidden.
 export function markNew(items: readonly GapItem[], returned: Returned | undefined): GapItem[] {
@@ -1543,13 +1536,29 @@ export function executionOf(items: readonly GapItem[], typed: string, acceptTo: 
 export type PhoneDecision = { id: string; ticket: string; choices: { text: string; choice: Choice }[]; seen: number[]; typed: string }
 
 // undefined where the answer is not that command's.
-export function phoneDecisionOf(takeJson: string): { hasPhones: boolean; decision?: PhoneDecision } | undefined {
-  const s = parse<{ phones?: number; decision?: (Partial<PhoneDecision> & { choices?: PhoneDecision['choices'] | null; seen?: number[] | null }) | null }>(takeJson)
+// pageOpenFile: where jaira keeps when an unlocked page was last open; none
+// from a jaira that knows no asks.
+export function phoneDecisionOf(takeJson: string): { hasPhones: boolean; pageOpenFile?: string; decision?: PhoneDecision } | undefined {
+  const s = parse<{ phones?: number; page_open_file?: string; decision?: (Partial<PhoneDecision> & { choices?: PhoneDecision['choices'] | null; seen?: number[] | null }) | null }>(takeJson)
   if (typeof s?.phones !== 'number') return undefined
   const d = s.decision
-  if (!d?.id || !d.ticket) return { hasPhones: s.phones > 0 }
-  return { hasPhones: s.phones > 0, decision: { id: d.id, ticket: d.ticket, choices: d.choices ?? [], seen: d.seen ?? [], typed: d.typed ?? '' } }
+  const known = { hasPhones: s.phones > 0, ...(s.page_open_file ? { pageOpenFile: s.page_open_file } : {}) }
+  if (!d?.id || !d.ticket) return known
+  return { ...known, decision: { id: d.id, ticket: d.ticket, choices: d.choices ?? [], seen: d.seen ?? [], typed: d.typed ?? '' } }
 }
+
+// What the page on a phone asks the cockpit for, off `jaira web asks take
+// --json`: ticket is '' and text is '' where the kind has none.
+export type PhoneAsk = { id: string; kind: string; ticket: string; text: string }
+
+// undefined where nothing is asked, or the answer is not that command's.
+export function phoneAskOf(takeJson: string): PhoneAsk | undefined {
+  const a = parse<{ ask?: Partial<PhoneAsk> | null }>(takeJson)?.ask
+  return a?.id && a.kind ? { id: a.id, kind: a.kind, ticket: a.ticket ?? '', text: a.text ?? '' } : undefined
+}
+
+// Whether that same answer says that a decision waits too.
+export const decisionWaits = (takeJson: string) => parse<{ decision_waits?: boolean }>(takeJson)?.decision_waits === true
 
 // The review's notes with the choices made on a phone; undefined where the
 // phone answered other notes than these: then nothing it chose may count.

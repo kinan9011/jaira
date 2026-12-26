@@ -139,7 +139,7 @@ func (w *webSource) push() error {
 // held, or failed at the last push. The page shows them among the warnings of
 // the board.
 func (w *webSource) unsentLines() []string {
-	lines := webRefused(w.y)
+	lines := webRefused(w.y, w.s)
 	if f := w.failed.Load(); f != nil {
 		lines = append(lines, *f...)
 	}

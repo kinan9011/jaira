@@ -41,6 +41,7 @@ func newRefSyncer(s *ticket.Store, name func(string) string) *refsync.Syncer {
 	y.IsMine = func(assignee string) bool {
 		return assignee != "" && coreidentity.IsMe(s.Root, assignee)
 	}
+	y.WhoIsMe = func() func(string) bool { return coreidentity.Matcher(s.Root) }
 	y.Name = name
 	s.Recorder = y
 	s.Source = y
@@ -328,7 +329,7 @@ func printReports(reports []refsync.Report) {
 		key, name := refSubject(r.Kind, r.ID, r.File)
 		if r.TicketLine() != "" {
 			if !r.OnFile {
-				payload, text := lostLine(r)
+				payload, text := lostLine(r, openedStore)
 				warnRef(payload, "%s", text)
 			}
 			continue
@@ -388,7 +389,7 @@ func tellLostRaces(all bool) {
 		if refs.Settled(l) {
 			continue // resolved since: it goes from file unsaid
 		}
-		payload, text := lostLine(l.Report)
+		payload, text := lostLine(l.Report, openedStore)
 		errs = append(errs, warnRef(payload, "%s", text))
 	}
 	if errors.Join(errs...) == nil {
@@ -397,8 +398,8 @@ func tellLostRaces(all bool) {
 }
 
 // lostLine is what is said about a refused write: the payload for --json and the
-// sentence with the next step.
-func lostLine(r refsync.Report) (payload map[string]any, text string) {
+// sentence with the next step. here is the board it is said on.
+func lostLine(r refsync.Report, here *ticket.Store) (payload map[string]any, text string) {
 	key, name := refSubject(r.Kind, r.ID, r.File)
 	if line := r.TicketLine(); line != "" && r.Op != outbox.OpDelete {
 		payload = map[string]any{key: r.ID, "outcome": r.Outcome, "root": r.Root}
@@ -414,7 +415,7 @@ func lostLine(r refsync.Report) (payload map[string]any, text string) {
 		if r.Winner != nil {
 			payload["winner"] = r.Winner
 		}
-		if where := otherTree(r.Root); where != "" {
+		if where := otherTree(r.Root, here); where != "" {
 			line += "\n  this is about the file" + where
 		}
 		if r.Kept != "" {
@@ -438,7 +439,7 @@ func lostLine(r refsync.Report) (payload map[string]any, text string) {
 	if r.Kept != "" {
 		payload["kept"] = r.Kept
 	}
-	return payload, fmt.Sprintf("jaira: %s was not sent: %s\n  %s", name, line, rejectedAdvice(r))
+	return payload, fmt.Sprintf("jaira: %s was not sent: %s\n  %s", name, line, rejectedAdvice(r, here))
 }
 
 // refSubject names what an outbox report is about: the key an agent reading
@@ -496,7 +497,7 @@ func mergedClashes(cs []milestone.Conflict) string {
 //
 // An epic is merged rather than lost (refsync.rebaseEpic), so it reaches this
 // line only when the merge could not be sent either; the merge stays queued.
-func rejectedAdvice(r refsync.Report) string {
+func rejectedAdvice(r refsync.Report, here *ticket.Store) string {
 	kept := ""
 	if r.Kept != "" {
 		kept = "\n  your version is kept in " + r.Kept
@@ -515,12 +516,12 @@ func rejectedAdvice(r refsync.Report) string {
 		h := ticket.Handle(r.ID)
 		return "the ticket is still there, 'jaira show " + h + "' prints their version; to delete it all the same, take it first: 'jaira pull " + h + "', with --steal when it is somebody else's"
 	}
-	return "run 'jaira fetch'" + otherTree(r.Root) + " to take their version into your file, then repeat your command" + kept
+	return "run 'jaira fetch'" + otherTree(r.Root, here) + " to take their version into your file, then repeat your command" + kept
 }
 
-// otherTree is " in <root>" for a working tree that is not this command's.
-func otherTree(root string) string {
-	if root == "" || openedStore != nil && (&ticket.Store{Root: root}).RealRoot() == openedStore.RealRoot() {
+// otherTree is " in <root>" for a working tree that is not here.
+func otherTree(root string, here *ticket.Store) string {
+	if root == "" || here != nil && (&ticket.Store{Root: root}).RealRoot() == here.RealRoot() {
 		return ""
 	}
 	return " in " + root

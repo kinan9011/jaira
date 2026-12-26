@@ -19,8 +19,8 @@ const (
 )
 
 // A long-running parent ('jaira web') must not collect a zombie for each
-// refresh it spawns. SpawnRefresh is a no-op under a *.test name, so the parent
-// is a copy of this binary named jaira; see TestMain for the two roles.
+// refresh it spawns. SpawnRefresh does nothing from a test binary, so the parent
+// is a copy of this binary that calls what comes after that guard; see TestMain.
 func TestSpawnRefreshReapsItsChild(t *testing.T) {
 	if runtime.GOOS == "windows" {
 		t.Skip("Windows has no zombie processes")

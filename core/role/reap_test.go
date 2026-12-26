@@ -21,6 +21,7 @@ type reapRig struct {
 	shown                   string // what 'jaira show AB12CD --json' answers; absent: not found
 	lanes                   string // what 'jaira -C <dir> lanes --json' answers
 	labels                  string // the label of each pane's tab, a file per pane
+	sshcfg                  string // what ssh reads instead of ~/.ssh/config
 	docker                  string // docker.ps and docker.inspect answer the docker stub; docker.down makes it fail
 	env                     []string
 }
@@ -60,7 +61,11 @@ func newReapRig(t *testing.T) *reapRig {
 	r.scripts = filepath.Join(r.scripts, "jaira-dispatcher", "scripts")
 
 	bin := filepath.Join(tmp, "bin")
+	r.sshcfg = filepath.Join(tmp, "ssh_config")
+	r.write(t, r.sshcfg, "")
 	stubs := map[string]string{
+		// The real ssh on a config of the rig's own: ~/.ssh is never read.
+		"ssh": sshStub(r.sshcfg),
 		// A pane per tab create, numbered; its tab is t<pane>, and the tab's
 		// label is kept in labels/<pane>, its agent's state, idle unless
 		// said otherwise, in labels/<pane>.status.
@@ -75,7 +80,8 @@ case "$1 $2" in
                 while [ $# -gt 0 ]; do [ "$1" = --label ] && { mkdir -p "$l"; echo "$2" > "$l/$p"; }; shift; done
                 echo "{\"result\":{\"root_pane\":{\"pane_id\":\"$p\"}}}" ;;
   "pane get")   st=idle; [ -f "$l/$3.status" ] && st="$(cat "$l/$3.status")"
-                echo "{\"result\":{\"pane\":{\"agent\":\"claude\",\"agent_status\":\"$st\",\"tab_id\":\"t$3\"}}}" ;;
+                ms=0; [ -f "$l/$3.since" ] && ms="$(cat "$l/$3.since")"
+                echo "{\"result\":{\"pane\":{\"agent\":\"claude\",\"agent_status\":\"$st\",\"status_ms\":$ms,\"tab_id\":\"t$3\"}}}" ;;
   "tab get")    echo "{\"result\":{\"tab\":{\"tab_id\":\"$3\",\"label\":\"$(cat "$l/${3#t}")\"}}}" ;;
   "tab close")  echo "$3" >> "` + r.closed + `" ;;
 esac
@@ -251,7 +257,7 @@ func TestSpawnPausesAsLongAsBeforeWithoutTheVariable(t *testing.T) {
 }
 
 // spawn.sh leaves a record of every tab it opens — the pane, the ticket, the
-// lane, the worktree — in the repository's git directory, where every
+// lane, the worktree, the Herdr — in the repository's git directory, where every
 // worktree of it finds the same one.
 func TestSpawnRecordsItsTabForReap(t *testing.T) {
 	t.Parallel()
@@ -260,9 +266,10 @@ func TestSpawnRecordsItsTabForReap(t *testing.T) {
 	if len(recs) != 2 {
 		t.Fatalf("want a record per tab, got %v", recs)
 	}
+	herdr := "herdr=" + filepath.Join(filepath.Dir(r.closed), "bin", "herdr") + "\n"
 	for i, want := range []string{
-		"pane=p1\nticket=AB12CD\nlane=worker\nworktree=" + r.wt + "\n",
-		"pane=p2\nticket=ab12cd\nlane=review\nworktree=" + r.wt + "\n",
+		"pane=p1\nticket=AB12CD\nlane=worker\nworktree=" + r.wt + "\n" + herdr,
+		"pane=p2\nticket=ab12cd\nlane=review\nworktree=" + r.wt + "\n" + herdr,
 	} {
 		b, err := os.ReadFile(recs[i])
 		if err != nil {

@@ -167,7 +167,7 @@ func TestHubServesEachRepoUnderItsKey(t *testing.T) {
 	if repos[0].Start || !repos[1].Start {
 		t.Fatalf("start flags = %v %v, want only beta", repos[0].Start, repos[1].Start)
 	}
-	if repos[0].Key == repos[1].Key || repos[0].Key != RepoKey(repos[0].Root) {
+	if repos[0].Key == repos[1].Key || repos[0].Key != ProjectKey(repos[0].Root) {
 		t.Fatalf("keys = %q %q", repos[0].Key, repos[1].Key)
 	}
 	for _, r := range repos {
@@ -213,14 +213,14 @@ func TestHubReposSaysAHiddenStartRepo(t *testing.T) {
 	}
 }
 
-// Through the proxy of --allow-host only the repository 'jaira web' was started
-// in is there, to read.
-func TestHubAllowHostShowsOnlyTheStartRepo(t *testing.T) {
+// Through the proxy of --allow-host every project is there, to read; a write
+// passes only on a path a phone signs for.
+func TestHubAllowHostReadsEveryProjectAndNeverWrites(t *testing.T) {
 	const phone = "board.example.ts.net"
 	f := newFixture(t, "alpha", "beta")
 	f.hub.Start, f.hub.AllowHost = f.root("beta"), phone
 	f.hub.Reconcile()
-	alpha, beta := RepoKey(f.root("alpha")), RepoKey(f.root("beta"))
+	alpha, beta := ProjectKey(f.root("alpha")), ProjectKey(f.root("beta"))
 	ask := func(method, path string) *httptest.ResponseRecorder {
 		r := httptest.NewRequest(method, path, strings.NewReader("{}"))
 		r.Host = phone
@@ -234,33 +234,67 @@ func TestHubAllowHostShowsOnlyTheStartRepo(t *testing.T) {
 		want         int
 	}{
 		{"GET", "/waiting", 200},
-		{"GET", "/api/waiting", 200},
-		{"GET", "/api/sync", 200},
+		{"GET", "/api/projects", 200},
+		{"GET", "/p/" + alpha + "/api/waiting", 200},
+		{"GET", "/p/" + beta + "/api/sync", 200},
+		{"GET", "/p/no-such-000000/api/waiting", 404},
+		{"GET", "/api/waiting", 404},
+		{"GET", "/api/repos/" + alpha + "/board", 200},
+		{"GET", "/api/repos/" + alpha + "/epics", 200},
 		{"GET", "/api/repos/" + beta + "/board", 200},
-		{"GET", "/api/repos/" + beta + "/epics", 200},
-		{"GET", "/api/repos/" + beta + "/settings", 403},
-		{"GET", "/api/repos/" + beta + "/lane-editor/lanes/todo/file", 403},
-		{"GET", "/api/repos/" + beta + "/%73ettings", 403},
-		{"GET", "/api/repos/" + alpha + "/board", 403},
-		{"GET", "/api/repos/" + alpha + "/tickets/alpha-1", 403},
-		{"GET", "/api/repos/" + alpha + "/epics", 403},
-		{"GET", "/api/repos/" + alpha + "/release", 403},
-		{"GET", "/api/repos/" + alpha + "/logbook", 403},
-		{"GET", "/api/repos/" + alpha + "/roadmap", 403},
 		{"POST", "/api/repos", 403},
 		{"POST", "/api/repos/" + beta + "/tickets", 403},
-		{"DELETE", "/api/repos/" + beta + "/tickets/beta-1", 403},
+		{"DELETE", "/api/repos/" + alpha + "/tickets/alpha-1", 403},
+		{"POST", "/p/" + alpha + "/api/epics", 403},
+		{"POST", "/p/" + alpha + "/api/decisions/x", 403},
+		// Signed, so it passes the guard and is refused for want of an origin.
+		{"POST", "/p/" + alpha + "/api/decisions", 403},
 	} {
 		if w := ask(c.method, c.path); w.Code != c.want {
 			t.Errorf("%s %s: %d %.200s; want %d", c.method, c.path, w.Code, w.Body, c.want)
 		}
 	}
 	var got []RepoInfo
-	if err := json.Unmarshal(ask("GET", "/api/repos").Body.Bytes(), &got); err != nil || len(got) != 1 || got[0].Name != "beta" || !got[0].Start || got[0].Root != "" {
-		t.Errorf("repos = %+v, %v; want beta alone, without its path", got, err)
+	if err := json.Unmarshal(ask("GET", "/api/repos").Body.Bytes(), &got); err != nil || len(got) != 2 || got[0].Root != "" || got[1].Root != "" {
+		t.Errorf("repos = %+v, %v; want both, without their paths", got, err)
 	}
-	if len(f.repos()) != 2 {
-		t.Error("the computer itself no longer sees every repository")
+}
+
+// The list of projects says what waits in each, and why one has no count.
+func TestHubListsProjects(t *testing.T) {
+	f := newFixture(t, "alpha", "broken", "gamma")
+	f.failed[f.root("broken")] = errors.New("lanes: broken lane file")
+	f.hub.Start = f.root("gamma")
+	f.hub.Reconcile()
+	_, alpha := f.hub.repo(httptest.NewRecorder(), ProjectKey(f.root("alpha")))
+	alpha.Waiting = func() (int, string, error) { return 2, "one file is broken", nil }
+	_, gamma := f.hub.repo(httptest.NewRecorder(), ProjectKey(f.root("gamma")))
+	hang := make(chan struct{})
+	defer close(hang)
+	gamma.Waiting = func() (int, string, error) { <-hang; return 0, "", nil }
+	over := make(chan time.Time)
+	close(over)
+	f.hub.late = func() <-chan time.Time { return over }
+	// alpha's count has to be in before the wait is over.
+	f.hub.mu.RLock()
+	e := f.hub.repos[ProjectKey(f.root("alpha"))]
+	f.hub.mu.RUnlock()
+	<-e.look().done
+	f.hub.late = func() <-chan time.Time { return time.After(time.Second) }
+
+	got := f.hub.projects()
+	if got.Start != ProjectKey(f.root("gamma")) || len(got.Projects) != 3 {
+		t.Fatalf("projects = %+v", got)
+	}
+	a, b, g := got.Projects[0], got.Projects[1], got.Projects[2]
+	if a.Waiting == nil || *a.Waiting != 2 || a.Problem != "one file is broken" || a.Error != "" {
+		t.Errorf("alpha = %+v", a)
+	}
+	if b.Waiting != nil || b.Error != "lanes: broken lane file" {
+		t.Errorf("broken = %+v", b)
+	}
+	if g.Waiting != nil || g.Problem == "" || g.Error != "" {
+		t.Errorf("gamma = %+v, want it open and only slow", g)
 	}
 }
 
@@ -598,7 +632,7 @@ func TestEventsRescanFindsAChangeTheWatcherMissed(t *testing.T) {
 	f.boards[f.root("alpha")].set("b", 2, nil) // a ref move: no file, no inotify event
 	f.hub.Reconcile()
 	got := expect(t, ev, 2*time.Second, func(s string) bool { return strings.HasPrefix(s, "change ") }, "a change event")
-	if !strings.Contains(got, `"repo":"`+RepoKey(f.root("alpha"))+`"`) {
+	if !strings.Contains(got, `"repo":"`+ProjectKey(f.root("alpha"))+`"`) {
 		t.Errorf("event %s does not name the repo", got)
 	}
 	if f.repos()[0].Open != 2 {
@@ -1097,7 +1131,7 @@ func TestHubHidesLocalPathsFromTheProxy(t *testing.T) {
 	root := f.root("beta")
 	f.hub.Start, f.hub.AllowHost = root, phone
 	f.hub.Reconcile()
-	_, hd := f.hub.repo(httptest.NewRecorder(), RepoKey(root))
+	_, hd := f.hub.repo(httptest.NewRecorder(), ProjectKey(root))
 	hd.LocalDirs = func() []string { return []string{"/srv/git/beta", ""} }
 	src := hd.Server.Source.(*fakeSource)
 	in := filepath.Join(root, ".jaira") + " and " + root + "-two and /srv/git/beta."
@@ -1112,20 +1146,21 @@ func TestHubHidesLocalPathsFromTheProxy(t *testing.T) {
 			t.Fatalf("%s: %v\n%s", path, err, w.Body)
 		}
 	}
-	short := filepath.Join("beta", ".jaira") + " and " + root + "-two and beta."
+	short := filepath.Join("beta", ".jaira") + " and beta-two and beta."
+	pre := "/p/" + ProjectKey(root)
 	var st Sync
-	if ask(phone, "/api/sync", &st); len(st.Refused) != 1 || st.Refused[0] != short {
+	if ask(phone, pre+"/api/sync", &st); len(st.Refused) != 1 || st.Refused[0] != short {
 		t.Errorf("sync: %q, want %q", st.Refused, short)
 	}
 	var wait struct {
 		Problems []string
 		Tickets  []struct{ Ticket map[string]any }
 	}
-	ask(phone, "/api/waiting", &wait)
+	ask(phone, pre+"/api/waiting", &wait)
 	if len(wait.Problems) != 1 || wait.Problems[0] != short || len(wait.Tickets) != 1 || wait.Tickets[0].Ticket["review_gaps"] != in {
 		t.Errorf("waiting: %+v", wait)
 	}
-	if ask("127.0.0.1:4747", "/api/sync", &st); st.Refused[0] != in {
+	if ask("127.0.0.1:4747", pre+"/api/sync", &st); st.Refused[0] != in {
 		t.Errorf("the reader on this machine: %q", st.Refused)
 	}
 }

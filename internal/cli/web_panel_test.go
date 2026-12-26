@@ -74,7 +74,7 @@ func TestWebDetailCarriesThePanel(t *testing.T) {
 	t.Cleanup(hub.Close)
 	hub.Reconcile()
 	hh := hub.Handler()
-	key := web.RepoKey(project.Canonical(dir))
+	key := web.ProjectKey(project.Canonical(dir))
 
 	var d map[string]any
 	webGet(t, hh, "/api/repos/"+key+"/tickets/"+id, &d)

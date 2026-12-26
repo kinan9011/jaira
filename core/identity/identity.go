@@ -7,6 +7,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -229,16 +230,11 @@ func Same(a, b string) bool {
 // aliases.
 func IsMe(dir, who string) bool { return Matcher(dir)(who) }
 
-// Matcher is IsMe with the aliases read once, for a caller that asks about many
-// names.
-func Matcher(dir string) func(string) bool {
+// Matcher is IsMe for many names: it reads who is acting once, here, and the
+// function it returns runs no git.
+func Matcher(dir string) func(who string) bool {
 	aliases := Aliases(dir)
 	return func(who string) bool {
-		for _, a := range aliases {
-			if Same(a, who) {
-				return true
-			}
-		}
-		return false
+		return slices.ContainsFunc(aliases, func(a string) bool { return Same(a, who) })
 	}
 }

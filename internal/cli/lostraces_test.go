@@ -332,7 +332,7 @@ func TestTheWebPageShowsARefusedWrite(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	h := (&web.Server{Source: src, Push: src.push, Refused: func() []string { return webRefused(src.y) }}).Handler()
+	h := (&web.Server{Source: src, Push: src.push, Refused: func() []string { return webRefused(src.y, src.s) }}).Handler()
 	if w := webDo(t, h, "POST", "/api/epics", `{"name":"later"}`); w.Code != 200 || strings.Contains(w.Body.String(), "push_error") {
 		t.Fatalf("create an epic: %d %s", w.Code, w.Body)
 	}

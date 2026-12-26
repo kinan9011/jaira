@@ -1,26 +1,29 @@
 <script lang="ts">
   import { clock } from '@/shared/lib';
+  import MessageCard from './MessageCard.svelte';
   import { checkCode, sendPhone } from '../api/phone';
   import { isCockpitGone, type PhoneInfo } from '../model/decide';
+  import { kindOf, messageOf, type HeadKind, type Message } from '../model/message';
   import { register, registerChallenge } from '../model/passkey';
 
   // until is when the open session ends, undefined while the page is locked.
   // isReady: Face ID can be asked for at once.
-  let { info, until, isReady, onunlock, onlock, onregistered }: {
-    info: PhoneInfo; until?: number; isReady: boolean; onunlock: () => Promise<void>; onlock: () => Promise<void>; onregistered: () => void;
+  let { project, info, until, isReady, onunlock, onlock, onregistered }: {
+    project: string; info: PhoneInfo; until?: number; isReady: boolean; onunlock: () => Promise<void>; onlock: () => Promise<void>; onregistered: () => void;
   } = $props();
 
   let code = $state('');
-  let error = $state('');
+  let error = $state.raw<Message>();
   let busy = $state(false);
 
-  async function press(work: () => Promise<void>) {
+  // failed: what it comes to where jaira web gave the failure no kind.
+  async function press(work: () => Promise<void>, failed: HeadKind = 'again') {
     busy = true;
-    error = '';
+    error = undefined;
     try {
       await work();
     } catch (e) {
-      error = (e as Error).message;
+      error = messageOf({ kind: kindOf(e, failed) }, (e as Error).message, { at: new Date().toISOString() });
     }
     busy = false;
   }
@@ -50,39 +53,38 @@
 {#if info.phones.length > 0}
   <section>
     {#if until === undefined}
-      <button class="btn primary" disabled={busy || !isReady} onclick={() => press(onunlock)}>Unlock with Face ID to decide</button>
+      <button class="btn primary grow" disabled={busy || !isReady} onclick={() => press(onunlock)}>Unlock with Face ID to decide</button>
     {:else}
       <p>Open until {clock(new Date(until * 1000).toISOString())}</p>
-      <button class="btn" disabled={busy} onclick={() => press(onlock)}>Lock</button>
+      <button class="btn" disabled={busy} onclick={() => press(onlock, 'keyKept')}>Lock</button>
     {/if}
   </section>
   {#if until !== undefined && isCockpitGone(info)}
-    <p class="warn">No cockpit is running on the computer: what you decide waits until one is opened.</p>
+    <MessageCard message={messageOf({ kind: 'noCockpit', what: project }, `No cockpit is running in ${project} on the computer: what you decide waits until one is opened.`)} />
   {/if}
+{/if}
+{#if info.phones.length === 0 && !info.enrolling}
+  <MessageCard message={messageOf({ kind: 'notRegistered' }, "This phone cannot decide yet, only read. To register it for every project, run 'jaira web phone add' on the computer.")} />
 {/if}
 {#if info.enrolling && checked}
   <section>
-    <button class="btn primary" disabled={busy} onclick={() => press(enrol)}>Register with Face ID</button>
+    <button class="btn primary grow" disabled={busy} onclick={() => press(enrol)}>Register with Face ID</button>
   </section>
 {:else if info.enrolling}
   <form onsubmit={check}>
-    <label for="code">Register this phone: the code from the computer</label>
+    <label for="code">Register this phone for every project: the code from the computer</label>
     <div>
-      <input id="code" class="field" bind:value={code} required autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" />
-      <button class="btn primary" disabled={busy}>Check code</button>
+      <input id="code" class="field mono" bind:value={code} required autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="ABCD-EFGH" />
+      <button type="submit" class="btn primary" disabled={busy}>Check code</button>
     </div>
   </form>
 {/if}
-{#if error}<p class="error" role="alert">{error}</p>{/if}
+{#if error}<MessageCard message={error} isAlert />{/if}
 
 <style>
   section, form div { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
-  form { margin: 0.75rem 0; }
+  section, form { margin: 0.75rem 0; }
   label { display: block; margin-bottom: 0.3rem; }
-  p { margin: 0.25rem 0; }
-  .warn { color: var(--t-orange); }
-  .error { color: var(--err-t); overflow-wrap: anywhere; }
-  input { flex: 1 1 auto; min-width: 0; min-height: 44px; font-family: var(--mono); }
-  button { min-height: 44px; }
-  section .primary { flex: 1 1 auto; }
+  input { flex: 1 1 auto; min-width: 0; }
+  .grow { flex: 1 1 auto; }
 </style>

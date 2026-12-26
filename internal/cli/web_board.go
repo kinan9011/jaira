@@ -42,9 +42,12 @@ func openWebRepo(root string) (*web.Handle, error) {
 	if src.y.Usable() == nil {
 		srv.Fetch = func() error { return fetchInChild(src.root) }
 		srv.Push = src.push
-		srv.Refused = func() []string { return webRefused(src.y) }
+		srv.Refused = func() []string { return webRefused(src.y, src.s) }
 	}
-	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Logbook: src, Config: src, Search: src.Search, Root: src.root, LocalDirs: src.localDirs, StateDir: src.s.StateDir()}, nil
+	return &web.Handle{Server: srv, Board: src, Writer: src, Roadmap: src, Logbook: src, Config: src, Search: src.Search, Waiting: func() (int, string, error) {
+		w, found, err := src.waiting()
+		return len(found), strings.Join(w.Problems, "\n"), err
+	}, Root: src.root, LocalDirs: src.localDirs, StateDir: src.s.StateDir()}, nil
 }
 
 // localDirs are the directories a line of the page can name: the board and the
@@ -282,7 +285,9 @@ func epicsOf(names map[string][]string, id string) []string {
 func (w *webSource) Scan() (web.Scanned, error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
-	if _, err := os.Stat(w.s.TicketsDir()); err != nil {
+	// A fresh clone of a shared board has no tickets directory: git keeps no
+	// empty one, and it needs no 'jaira init'.
+	if _, err := os.Stat(w.s.TicketsDir()); err != nil && !(errors.Is(err, fs.ErrNotExist) && ticket.HasBoard(w.root)) {
 		if errors.Is(err, fs.ErrNotExist) {
 			err = ticket.ErrNoStore // one wording for the page, on every system
 		}

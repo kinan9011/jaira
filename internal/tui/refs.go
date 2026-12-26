@@ -53,6 +53,7 @@ func newSyncer(s *ticket.Store, me string) *refsync.Syncer {
 	y.IsMine = func(assignee string) bool {
 		return assignee != "" && identity.IsMe(s.Root, assignee)
 	}
+	y.WhoIsMe = func() func(string) bool { return identity.Matcher(s.Root) }
 	y.Name = func(who string) string { return boardPeople.Load().Canonical(who) }
 	s.Source = y
 	return y
@@ -138,6 +139,10 @@ func fetchRefs(y *refsync.Syncer) tea.Cmd {
 		return nil
 	}
 	return func() tea.Msg {
+		// After a background fetch of another process rather than beside it.
+		// This one still runs, late if need be: it is what tells the board.
+		release, _ := y.HoldFetch(time.Minute)
+		defer release()
 		// Send before reading. The board queues every write it makes and had
 		// no other moment to send them: Flush ran only after a CLI command, so
 		// somebody working a whole day in the board left the team looking at

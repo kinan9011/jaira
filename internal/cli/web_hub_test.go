@@ -81,7 +81,7 @@ func TestWebHubServesTwoReposWithoutTouchingTheCLIsGlobals(t *testing.T) {
 	if len(repos) != 2 || repos[0].Error != "" || repos[1].Error != "" || repos[0].Open != 1 || repos[1].Open != 1 {
 		t.Fatalf("repos = %+v", repos)
 	}
-	if repos[0].Key != web.RepoKey(project.Canonical(ada)) {
+	if repos[0].Key != web.ProjectKey(project.Canonical(ada)) {
 		t.Fatalf("key %q is not the key of %s", repos[0].Key, ada)
 	}
 	keys := map[string]struct{ title, id, who string }{
@@ -151,7 +151,7 @@ func TestWebBoardShapeAndNamedBoards(t *testing.T) {
 	t.Cleanup(hub.Close)
 	hub.Reconcile()
 	h := hub.Handler()
-	key := web.RepoKey(project.Canonical(ada))
+	key := web.ProjectKey(project.Canonical(ada))
 
 	var b web.Board
 	webGet(t, h, "/api/repos/"+key+"/board", &b)
@@ -211,7 +211,7 @@ func TestWebBoardAndDetailNameTheEpicsOfATicket(t *testing.T) {
 	t.Cleanup(hub.Close)
 	hub.Reconcile()
 	h := hub.Handler()
-	key := web.RepoKey(project.Canonical(ada))
+	key := web.ProjectKey(project.Canonical(ada))
 
 	var b web.Board
 	webGet(t, h, "/api/repos/"+key+"/board", &b)
@@ -390,7 +390,7 @@ func TestWebEventsCarryACLIWriteWithinASecond(t *testing.T) {
 		t.Fatalf("note: %v\n%s", err, out)
 	}
 	got := wait("data: ", time.Second)
-	if !strings.Contains(got, web.RepoKey(project.Canonical(ada))) || !strings.Contains(got, ".md") {
+	if !strings.Contains(got, web.ProjectKey(project.Canonical(ada))) || !strings.Contains(got, ".md") {
 		t.Errorf("event %s does not name the repo and the ticket file", got)
 	}
 }
@@ -551,7 +551,7 @@ func TestSecondWebAddsItsOwnRootToTheRunningHub(t *testing.T) {
 		if err != nil || len(opened) != 1 || strings.Contains(out, "restart") {
 			t.Fatalf("%s: err %v, opened %v, out %q", c.name, err, opened, out)
 		}
-		key := web.RepoKey(project.Canonical(c.root))
+		key := web.ProjectKey(project.Canonical(c.root))
 		var repos []web.RepoInfo
 		hubGet(t, hub.Handler(), "/api/repos", &repos)
 		found := false
@@ -620,7 +620,7 @@ func TestWebHubPicksUpARemoteAddedAndRemovedWhileRunning(t *testing.T) {
 	t.Cleanup(hub.Close)
 	hub.Reconcile()
 	h := hub.Handler()
-	key := web.RepoKey(project.Canonical(dir))
+	key := web.ProjectKey(project.Canonical(dir))
 	create := func(name string) *httptest.ResponseRecorder {
 		return webDo(t, h, "POST", "/api/repos/"+key+"/epics", `{"name":"`+name+`"}`)
 	}

@@ -5,7 +5,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
-	"strings"
+	"testing"
 	"time"
 )
 
@@ -139,10 +139,16 @@ func SpawnRefresh() error {
 	// jaira; a Go test binary has no such command and simply runs its whole
 	// suite again, detached, reaching the network on the way. On Windows it
 	// then holds its own image open and 'go test' fails to remove it after
-	// every test has passed — which is exactly how this was found.
-	if isTestBinary(exe) {
+	// every test has passed — which is exactly how this was found. The file name
+	// says nothing: 'go test -c -o' gives the binary any name.
+	if testing.Testing() {
 		return nil
 	}
+	return spawnCheck(exe)
+}
+
+// spawnCheck starts exe's update check and reaps it.
+func spawnCheck(exe string) error {
 	devNull, err := os.OpenFile(os.DevNull, os.O_RDWR, 0)
 	if err != nil {
 		return err
@@ -157,14 +163,6 @@ func SpawnRefresh() error {
 	}
 	go cmd.Wait()
 	return nil
-}
-
-// isTestBinary reports whether exe is a Go test binary, which 'go test' names
-// <package>.test (plus .exe on Windows).
-func isTestBinary(exe string) bool {
-	base := filepath.Base(exe)
-	base = strings.TrimSuffix(base, ".exe")
-	return strings.HasSuffix(base, ".test")
 }
 
 // PollCache returns the last known "latest published release" answer,

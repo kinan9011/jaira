@@ -8,12 +8,10 @@ import (
 	"log"
 	"maps"
 	"net/http"
-	"net/url"
 	"os"
 	"path/filepath"
 	"slices"
 	"sort"
-	"strings"
 	"sync"
 	"time"
 
@@ -119,6 +117,9 @@ type Handle struct {
 	// LocalDirs are the directories of this machine its answers may name, which
 	// a reader who comes through AllowHost is not told; nil for none.
 	LocalDirs func() []string
+	// Waiting counts what waits there for the person 'jaira web' runs as.
+	// problem says why the count may be short, err why there is none.
+	Waiting func() (n int, problem string, err error)
 	// StateDir is the working tree's state directory, where the release notes
 	// the page and the terminal board have read are recorded. "" records none.
 	StateDir string
@@ -155,9 +156,8 @@ type Hub struct {
 	// Open builds the sources of the repository at root.
 	Open func(root string) (*Handle, error)
 	// AllowHost is Server.AllowHost for the whole address. What comes through
-	// it reads the Start repository and no other, without its settings: the
-	// list names every repository of this machine, and whoever reaches the
-	// proxy is not known here.
+	// it reads every project the hub serves, their settings and lane editors
+	// included, and writes nothing but what a phone signs.
 	AllowHost string
 	// Version is what /api/hello reports.
 	Version string
@@ -174,6 +174,8 @@ type Hub struct {
 	// SearchTimeout is how long one repository may take to answer a search; 0
 	// is 5 s. A test sets it.
 	SearchTimeout time.Duration
+
+	late func() <-chan time.Time // answerWithin is over; replaced by tests
 
 	mu    sync.RWMutex
 	repos map[string]*repoEntry // by key
@@ -210,6 +212,9 @@ type repoEntry struct {
 	stopFetch chan struct{}
 	stopWatch chan struct{}
 	closeFsn  func()
+
+	lookMu  sync.Mutex
+	looking *look // the count of what waits under way
 
 	scanning sync.Mutex    // one look at a time, so an older answer never lands last
 	again    chan struct{} // closed when lookAgain's look ends; nil with none running
@@ -315,7 +320,7 @@ func (e *repoEntry) attach(h *Hub, opened *Handle) {
 	e.err = ""
 	if h.FetchEvery > 0 && opened.Server.Fetch != nil {
 		e.stopFetch = make(chan struct{})
-		go opened.Server.Loop(h.FetchEvery, e.stopFetch)
+		go opened.Server.Loop(h.FetchEvery, func(time.Time) bool { return true }, e.stopFetch)
 	}
 	if !h.NoWatch {
 		e.watch(h, opened)
@@ -366,7 +371,7 @@ func (h *Hub) Reconcile() {
 	keep := map[string]bool{}
 	var order []string
 	for _, w := range wants {
-		key := RepoKey(w.root)
+		key := ProjectKey(w.root)
 		keep[key] = true
 		if !w.hidden {
 			order = append(order, key)
@@ -399,7 +404,7 @@ func (h *Hub) Reconcile() {
 	h.order = order
 	h.start = ""
 	if startRoot != "" {
-		h.start = RepoKey(startRoot)
+		h.start = ProjectKey(startRoot)
 	}
 	h.mu.Unlock()
 	for _, e := range dropped {
@@ -624,47 +629,10 @@ func (h *Hub) Handler() http.Handler {
 	h.logbookRoutes(mux)
 	h.configRoutes(mux)
 	mux.HandleFunc("/api/repos/{repo}/{rest...}", h.handleRepoAPI)
-	phoneRoutes(mux, h.onStart)
-	mux.HandleFunc("GET /api/sync", h.onStart((*Server).handleSync)) // /waiting shows it
+	mux.HandleFunc("GET /api/projects", h.handleProjects)
+	mux.HandleFunc("/p/{key}/api/{rest...}", h.handleProjectAPI)
 	mux.Handle("/", getOnly(pageHandler()))
-	return logRequests(h.Log, guard(h.AllowHost, h.hidePaths(h.startOnly(mux))))
-}
-
-// startKey is the key of the Start repository, "" for none.
-func (h *Hub) startKey() string {
-	h.mu.RLock()
-	defer h.mu.RUnlock()
-	return h.start
-}
-
-// onStart serves f for the repository 'jaira web' was started in.
-func (h *Hub) onStart(f serverHandler) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		if _, hd := h.repo(w, h.startKey()); hd != nil {
-			f(hd.Server, w, r)
-		}
-	}
-}
-
-// startOnly keeps what comes through AllowHost to the Start repository. The
-// routes that answer for all of them, the list, the search and the events, look
-// at fromOutside themselves.
-func (h *Hub) startOnly(next http.Handler) http.Handler {
-	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		// Segment by segment, as ServeMux reads the path: an escaped slash is no
-		// separator.
-		seg := strings.Split(r.URL.EscapedPath(), "/")
-		for i := range seg {
-			seg[i], _ = url.PathUnescape(seg[i])
-		}
-		if len(seg) > 4 && seg[1] == "api" && seg[2] == "repos" && fromOutside(h.AllowHost, r) {
-			if seg[3] != h.startKey() || seg[4] == "settings" || seg[4] == "lane-editor" {
-				writeError(w, http.StatusForbidden, errors.New("this address shows only the board 'jaira web' was started in"))
-				return
-			}
-		}
-		next.ServeHTTP(w, r)
-	})
+	return logRequests(h.Log, guard(h.AllowHost, h.hidePaths(mux)))
 }
 
 // helloApp is what /api/hello names itself, so a second 'jaira web' can tell
@@ -706,11 +674,7 @@ func (h *Hub) handleRepos(w http.ResponseWriter, r *http.Request) {
 		info.Start, info.Hidden = key == h.start, hiddenStart && key == h.start
 		e.mu.Unlock()
 		if fromOutside(h.AllowHost, r) {
-			if !info.Start {
-				continue
-			}
-			// The only one there is, and where it lies is nobody's business.
-			info.Hidden, info.Root = false, ""
+			info.Root = "" // where it lies is nobody's business
 		}
 		out = append(out, info)
 	}
@@ -786,7 +750,7 @@ func (h *Hub) handleAddRepo(w http.ResponseWriter, r *http.Request) {
 	// A root already listed - by Roots, or added before - needs no entry of
 	// its own.
 	h.mu.RLock()
-	listed := slices.Contains(h.order, RepoKey(root))
+	listed := slices.Contains(h.order, ProjectKey(root))
 	h.mu.RUnlock()
 	fresh := false
 	if !listed {
@@ -799,7 +763,7 @@ func (h *Hub) handleAddRepo(w http.ResponseWriter, r *http.Request) {
 	h.Reconcile()
 
 	h.mu.RLock()
-	e := h.repos[RepoKey(root)]
+	e := h.repos[ProjectKey(root)]
 	h.mu.RUnlock()
 	var info RepoInfo
 	resolved := ""

@@ -119,13 +119,13 @@ func TestASettledHoldIsNotAnnounced(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := webRefused(src.y); len(got) != 1 || !strings.Contains(got[0], "is held") {
+	if got := webRefused(src.y, src.s); len(got) != 1 || !strings.Contains(got[0], "is held") {
 		t.Fatalf("the page shows %q", got)
 	}
 	if out, err := runCLI(t, ada, "resolve", id, "--take-ours", "--json"); err != nil {
 		t.Fatalf("resolve: %v\n%s", err, out)
 	}
-	if got := webRefused(src.y); len(got) != 0 {
+	if got := webRefused(src.y, src.s); len(got) != 0 {
 		t.Errorf("settled, and the page still shows %q", got)
 	}
 	if got := nextCommand(t, ada); strings.Contains(got, ticket.Handle(id)) {
@@ -173,8 +173,9 @@ func TestNoAnswerThroughTheProxyNamesALocalPath(t *testing.T) {
 		t.Fatalf("repos = %+v, %v", repos, err)
 	}
 	at := "/api/repos/" + repos[0].Key
+	phonePage := "/p/" + repos[0].Key + "/api"
 	local := 0
-	for _, path := range []string{"/api/repos", "/api/sync", "/api/waiting", "/api/phone", "/api/search?q=shared",
+	for _, path := range []string{"/api/repos", phonePage + "/sync", phonePage + "/waiting", phonePage + "/phone", "/api/search?q=shared",
 		at + "/board", at + "/sync", at + "/tickets/" + id, at + "/tickets/nope", at + "/epics", at + "/unassigned", at + "/lanes",
 		at + "/roadmap", at + "/logbook", at + "/release"} {
 		got := ask(phone, path)

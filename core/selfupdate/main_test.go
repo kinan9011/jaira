@@ -37,7 +37,7 @@ func TestMain(m *testing.M) {
 	}
 	// The long-running parent: spawn, then live until stdin closes.
 	if os.Getenv(spawnEnv) == "1" {
-		if err := SpawnRefresh(); err != nil {
+		if err := spawnCheck(os.Args[0]); err != nil {
 			os.Exit(1)
 		}
 		if err := os.WriteFile(filepath.Join(os.Getenv("JAIRA_HOME"), returnedMarker), nil, 0o644); err != nil {

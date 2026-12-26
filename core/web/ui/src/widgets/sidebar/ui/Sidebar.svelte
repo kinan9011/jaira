@@ -19,7 +19,7 @@
     drawer: boolean;
     mode: Mode;
     needs: number; // tickets of the shown board that wait for a person
-    waiting: boolean; // the server has a repository of its own, whose /waiting page it serves
+    waiting: boolean; // the repo list is there, so /waiting has a project to show
     version?: string; // of jaira, once the server said
     oninstall?: (() => void) | null; // set while the browser offers to install the page
     onrepo: (key: string) => void;
@@ -75,7 +75,9 @@
         </button>
       {/each}
       {#if waiting}
-        <a class="nav" href="/waiting" title="Waiting for me"><Icon name="inbox" /><span class="label">Waiting for me</span></a>
+        {@const page = repo ? `/waiting?project=${encodeURIComponent(repo)}` : '/waiting'}
+        <a class="nav" href={page} title="Waiting for me"><Icon name="inbox" /><span class="label">Waiting for me</span></a>
+        <a class="nav" href="{page}#overview" title="Overview"><Icon name="bot" /><span class="label">Overview</span></a>
       {/if}
     </div>
 
