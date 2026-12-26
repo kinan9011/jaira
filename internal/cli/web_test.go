@@ -2,6 +2,7 @@ package cli
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -250,6 +251,13 @@ func TestWebShowsATicketInTwoFilesOnce(t *testing.T) {
 		}
 		if d["status"] != "in-progress" {
 			t.Errorf("newer %s: opened it says %v", filepath.Base(newer), d["status"])
+		}
+		// A write goes to the first file by name; it is refused when that is
+		// not the one shown.
+		first := min(tk.Path, second)
+		err = w.AddNote(id, web.NoteInput{Text: "seen"})
+		if refused := errors.Is(err, web.ErrConflict); refused != (newer != first) {
+			t.Errorf("newer %s: note: %v", filepath.Base(newer), err)
 		}
 	}
 }

@@ -214,6 +214,8 @@ func ticketNews(reports []refsync.Report) (held, other []string) {
 				name = "milestone " + milestoneName(r)
 			case outbox.KindEpic:
 				name = "epic " + r.ID
+			case outbox.KindRoad:
+				name = "road " + r.ID
 			}
 			switch {
 			case r.Outcome == outbox.Failed:

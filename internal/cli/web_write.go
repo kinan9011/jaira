@@ -49,6 +49,7 @@ func webErr(err error) error {
 	case errors.Is(err, ticket.ErrNotFound):
 		return fmt.Errorf("%w: %w", err, web.ErrNotFound)
 	case errors.Is(err, ticket.ErrStale), errors.Is(err, ticket.ErrOnRefOnly), errors.Is(err, ticket.ErrAmbiguous),
+		errors.Is(err, ticket.ErrLeftBehind),
 		errors.As(err, &fe), errors.As(err, &amb):
 		return fmt.Errorf("%w: %w", err, web.ErrConflict)
 	}

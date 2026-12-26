@@ -3,6 +3,7 @@ package cli
 import (
 	"errors"
 	"fmt"
+	"path/filepath"
 	"slices"
 	"strings"
 
@@ -40,6 +41,26 @@ func (r *lateRecorder) RecordMilestone(key, file string, content []byte) error {
 // msAdvice ends the warning of a milestone that could not be queued: no push
 // sends it later.
 const msAdvice = ". Fix that and wait for the next fetch: if the change is gone then, make it again."
+
+// CheckFresh also refuses a ticket in two files whose newer file is not the one
+// a write goes to: the page shows the newer one, so the write would land where
+// it is not seen and turn the older file into the ticket.
+func (r *lateRecorder) CheckFresh(t *ticket.Ticket) error {
+	if err := r.Syncer.CheckFresh(t); err != nil {
+		return err
+	}
+	all, err := r.Syncer.Store.List()
+	if _, err := partial(err); err != nil {
+		return err
+	}
+	for _, x := range oncePerTicket(all) {
+		if x.ID == t.ID && !x.ReadOnly && !x.BehindRef && x.Path != t.Path && x.UpdatedAt.After(t.UpdatedAt) {
+			return fmt.Errorf("%s is in two files, %s and the newer %s: remove the older one by hand, then change it again: %w",
+				ticket.Handle(t.ID), filepath.Base(t.Path), filepath.Base(x.Path), web.ErrConflict)
+		}
+	}
+	return nil
+}
 
 func (r *lateRecorder) Record(id string, content []byte) error {
 	return r.keep(id, r.Syncer.Record(id, content),
