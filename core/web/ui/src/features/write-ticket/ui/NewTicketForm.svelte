@@ -2,15 +2,19 @@
   import { tick } from 'svelte';
   import XIcon from '@lucide/svelte/icons/x';
   import { LaneBadge } from '@/entities/lane';
-  import { Refused } from '@/shared/api';
+  import { newId } from '@/entities/phone';
+  import { projectKey, Refused } from '@/shared/api';
   import { Button } from '@/shared/ui/button';
   import * as Card from '@/shared/ui/card';
   import { Input } from '@/shared/ui/input';
   import * as NativeSelect from '@/shared/ui/native-select';
   import { Textarea } from '@/shared/ui/textarea';
   import { createTicket, fetchForm } from '../api/write';
-  import { emptyTicket, outcome } from '../model/ticket';
+  import { draftFrom, keptAs, newDraft, offeredOnly } from '../model/draft';
+  import { outcome } from '../model/ticket';
   import type { Created, TicketForm } from '../model/types';
+  import { useWriter } from '../model/writer.svelte';
+  import UnlockButton from './UnlockButton.svelte';
 
   let { isShown, oncreated, onopen }: {
     // The names to choose from are read again each time the form is shown.
@@ -20,14 +24,33 @@
   } = $props();
 
   let form = $state.raw<TicketForm>();
-  let ticket = $state(emptyTicket());
+  // Kept in the browser with every letter: a reload, or a phone that drops the
+  // page in the background, loses nothing.
+  const KEPT = `jaira-new-ticket:${projectKey()}`;
+  let draft = $state(draftFrom(kept(), newId()));
+  const ticket = $derived(draft.ticket);
+  const writer = useWriter();
   let missing = $state.raw<string[]>([]);
   let error = $state('');
+  // Why the form could not be read, so that nobody knows yet who may write.
+  let unread = $state('');
   let busy = $state(false);
   let made = $state.raw<Created>();
   let el = $state<HTMLFormElement>();
 
   const result = $derived(made && outcome(made));
+
+  function kept() {
+    try { return localStorage.getItem(KEPT); } catch { return null; }
+  }
+  $effect(() => {
+    const text = keptAs(draft);
+    // A browser that stores nothing keeps the form only while it is open.
+    try {
+      if (text === undefined) localStorage.removeItem(KEPT);
+      else localStorage.setItem(KEPT, text);
+    } catch { /* as above */ }
+  });
 
   $effect(() => {
     if (isShown) void load();
@@ -35,8 +58,11 @@
   async function load() {
     try {
       form = await fetchForm();
+      draft.ticket = offeredOnly(draft.ticket, form);
+      await writer.look(form);
+      unread = '';
     } catch (e) {
-      error = (e as Error).message;
+      unread = (e as Error).message;
     }
   }
 
@@ -48,17 +74,30 @@
     missing = [];
     made = undefined;
     try {
-      made = await createTicket(ticket);
-      ticket = emptyTicket();
+      made = await createTicket(ticket, await writer.signing(draft.id));
+      draft = newDraft(newId());
       oncreated();
     } catch (err) {
-      error = (err as Error).message;
+      error = failed(err as Error);
       missing = err instanceof Refused ? err.missing : [];
     } finally {
       busy = false;
     }
     await tick();
     el?.querySelector<HTMLElement>('[aria-invalid=true]')?.focus();
+  }
+
+  function failed(e: Error): string {
+    if (e instanceof Refused) {
+      // The number is used up: the next press is a ticket of its own, and the
+      // person was told to look first.
+      if (e.kind === 'unclear') draft.id = newId();
+      const before = e.before as Created | undefined;
+      return before ? `${before.handle} is there already, from an earlier press and with the text as it was then. What stands here now is not sent: press again to make a second ticket of it.` : e.message;
+    }
+    return form?.read_only
+      ? `jaira web did not answer (${e.message}). The ticket may be there all the same: press again, it is not made twice.`
+      : e.message;
   }
 
   async function addItem() {
@@ -78,10 +117,15 @@
   const bad = (field: string) => (missing.includes(field) ? true : undefined);
 </script>
 
+<!-- A phone drops its connection, and its session ends, behind a dark screen. -->
+<svelte:document onvisibilitychange={() => { if (isShown && document.visibilityState === 'visible') void load(); }} />
+
 {#snippet need(field: string)}{#if missing.includes(field)}<span class="text-destructive">is missing</span>{/if}{/snippet}
 
-{#if form?.read_only}
+{#if writer.access === 'never'}
   <p class="text-muted-foreground">This address only reads. Write a ticket on the computer where <code>jaira web</code> runs.</p>
+{:else if writer.access === 'unregistered'}
+  <p class="text-muted-foreground">No phone is registered yet. Run <code>jaira web phone add</code> on the computer where <code>jaira web</code> runs and type its code under Waiting; then you can write a ticket here.</p>
 {:else}
   <Card.Root><form bind:this={el} class="px-(--card-spacing)" onsubmit={submit} novalidate>
     <!-- Closed while it is sent: the answer empties the form. -->
@@ -119,8 +163,11 @@
       </fieldset>
     {/if}
     {#if error}<p class="text-destructive" role="alert">{error}</p>{/if}
+    {#if unread}<p class="text-destructive" role="alert">jaira web did not say whether you may write here: {unread}</p>{/if}
     <div class="flex flex-wrap items-center gap-3">
-      <Button type="submit" disabled={busy || !form}>{busy ? 'Creating…' : 'Create ticket'}</Button>
+      {#if writer.access === 'locked'}<UnlockButton {writer} label="Unlock with Face ID to create" />
+      {:else if unread && !writer.access}<Button onclick={load}>Try again</Button>
+      {:else}<Button type="submit" disabled={busy || !writer.access}>{busy ? 'Creating…' : 'Create ticket'}</Button>{/if}
       {#if form}<span class="text-muted-foreground flex items-center gap-1.5 text-sm">It lands in <LaneBadge lane={form.lane} /></span>{/if}
     </div>
     </fieldset>
