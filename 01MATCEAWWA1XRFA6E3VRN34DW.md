@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-26T23:55:18.001Z
+updated-at: 2026-12-26T23:57:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3200166
 claimed-at: 2026-12-26T23:54:59Z
@@ -44,6 +44,20 @@ claimed-at: 2026-12-26T23:54:59Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] core/edit: new Assign(store, syncer, people, id, name, was *string, ifVersion): a ticket with a file goes through Store.Mutate, one only on its ref through Syncer.Rewrite, both with one callback (stale version, rejected, Writable, 'was' compared by canonical name, CleanText, foldLine, Canonical, setReady). Share the error switch of rejectOnRef (race, unsent, not found, no remote) instead of copying it
+- [ ] internal/cli/web_write.go: PatchTicket with only assignee set calls edit.Assign with p.Version; every other patch stays on edit.Patch, so a ref-only ticket still refuses goal, title and the rest. For a ref-only write return a nil Written: the answer is then read by id and keeps on-ref-only. New webSource.SetAssignee(id, assignee, was) for the phone, under begin() like Reject
+- [ ] Go tests in internal/cli/web_write_test.go (port TestThePageSetsTheAssignee, TestAnAssigneeThatCannotBeWrittenSaysSo): ref-only by version 200 without a file here, changed meanwhile in another clone 409 and nothing written, alias stored as canonical name, NUL refused, assignee together with goal on a ref-only ticket 409, rejected 409, push denied and offline write nothing
+- [ ] core/web: add SetAssignee to the Source interface (the server behind /p/{key}/api has a Source and no Writer), handleChange in phone.go for kind 'assign' only, strict body, POST /api/changes behind s.signed, path in signedPaths; takeRecorded then pushNow as the other writes do; a phone refusal answers its kind, MadeBefore answers made or before
+- [ ] core/web/change_test.go ported for assign: valid, sent twice (made), same number with other content (before), unregistered phone, posing phone, no Face ID, other site, signed for another project, unknown field, missing ticket or assignee, and 'create' refused without a write; add /api/changes to the origin table in web_test.go and to TestHubAllowHostReadsEveryProjectAndNeverWrites, with PATCH tickets/{id} still 403 there
+- [ ] places.json and places.ts: action 'assignee' for board and ref; places.test.ts; row {assignee, PATCH, {assignee: x}} in internal/cli/web_places_test.go; the read-only text for a ref says that the assignee can be changed all the same
+- [ ] SavedText: optional suggest list rendered as <datalist>; Overview: the assignee field follows takes(ticket, 'assignee'), names from the assignees and creators of data.tickets, deduplicated without case, by a small tested function
+- [ ] Phone transport: usePhone().load(project) and a request under /p/{repo} that does not need useProject (only /waiting sets that); Refused carries 'made' from a 409; signed assign call with a timeout that takes 'made' as success and keeps the change number until the outcome is known
+- [ ] PhoneAssignee.svelte in features/edit-ticket, shown in Overview when location.hostname is not loopback and the ticket takes 'assignee': the name; locked: button 'Unlock with Face ID to change it', called straight in the tap; no phone registered or no HTTPS: the name and one line how to register; unlocked: input with the same datalist and Save. Write through act() and re-read the ticket after it, after a refusal too
+- [ ] e2e in core/web/ui/e2e/move.e2e.ts: a board with a bare remote, change the assignee of a ref-only ticket on the computer and find it on the ref with no file here; the page under --allow-host with /p/*/api/phone stubbed shows the name and the Unlock button and no editable assignee box
+- [ ] Release notes: CW2X0F delete line 1 and take 'and not from a phone, where the page still only reads' out of line 2, keep lines 3 and 4 (checked, both true here); ZRAAR3 keep only the assignee line, worded for the ticket panel, delete the three about New ticket. Leave N5VFPB to the list-view ticket
+- [ ] Docs: docs/PHONE.md (how to change an assignee; 'writing stays refused' gets its exception; What protects it), design spec (POST /p/{key}/api/changes, PATCH row: assignee also on a ref-only ticket), README.md and docs/COMMANDS.md where they list what a phone may write, comments of Server.AllowHost if they no longer hold
+- [ ] npm run build and commit core/web/ui/dist with the source; npm test, npm run e2e, the Go tests of the touched packages (core/edit, core/web, core/phone, core/refsync, internal/cli) and the two commands of .jaira/tests-always
 
 ## Progress
 - **2026-12-26 23:55 · Kinan** — env: no local Go. Run it as: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW golang:1.27 go test ./... ; node/npm are local, page lives in core/web/ui. Ticket branch feat/rn34dw, worktree ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW; it merges into feat/web-board, no PR per ticket.
