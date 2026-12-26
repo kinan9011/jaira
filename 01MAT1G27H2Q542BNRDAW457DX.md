@@ -13,7 +13,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T20:43:23Z
-updated-at: 2026-12-26T21:07:33Z
+updated-at: 2026-12-26T21:07:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-4122179
 claimed-at: 2026-12-26T20:43:31Z
@@ -25,7 +25,8 @@ claimed-at: 2026-12-26T20:43:31Z
 
 - [x] offsetWidth of .pip.wait is 7, checked by an e2e test
   proof: core/web/ui/e2e/move.e2e.ts test 'an open question asks in a work lane too'
-- [ ] /waiting page looks as before
+- [x] /waiting page looks as before
+  proof: screenshots of /waiting at 390px before and after identical; core/web/ui/src/app/styles.css .wait-page
 
 ## Options
 
