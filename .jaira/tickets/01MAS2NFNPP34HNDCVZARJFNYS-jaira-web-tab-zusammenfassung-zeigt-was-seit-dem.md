@@ -1,7 +1,7 @@
 ---
 id: 01MAS2NFNPP34HNDCVZARJFNYS
 title: "jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet"
-status: critique
+status: done
 ready: true
 creator: Sascha
 goal: "Wer nach Stunden zurueckkommt, sieht am Handy oder Rechner in einem Blick den Stand, ohne den Teamlead zu fragen."
@@ -19,9 +19,13 @@ blocked-by:
   - 01MAS2NBY8CNTHKT8JSFV8EH26
 related:
   - 01MAMQK9WKXADCVJH6KJM95NQG
-commits: []
+commits:
+  - 065ecde16109472e53023bbd32c344d44798de7d
+  - 697fb40c41663dfe0a8ed3c5f7a8fdb6fb97d503
+  - 39ad1297abaac65956c66436c4ac1ad36f78b566
+  - d72e07601f921ff6acf09cbcaac9fcf4836a1a2b
 created-at: 2026-12-26T11:44:35Z
-updated-at: 2026-12-26T18:40:11Z
+updated-at: 2026-12-26T18:50:58Z
 assignee: Sascha
 updated-by: Sascha
 claimed-by: NVV6MG-2344349
@@ -30,27 +34,28 @@ executed-by: opus-5-6 medium
 outcome-what: "The Overview starts with a Summary: now, since you were away, waiting for you, next. jaira web reads it from the journal, the board and the question files, answers it only to an unlocked page and names what it could not read."
 outcome-why: After hours away the state had to be pieced together from raw lists that only a running cockpit fills.
 outcome-resolves: "One look at the first tab answers where the project stands, with no session on the computer."
-review-summary: "The Overview on the phone opens with a new first tab, Summary, in four parts: what runs now, what happened since the last visit (3 to 7 lines, new ones marked), what waits for the person, and what comes next. jaira web builds it on the computer from the private journal, the tickets and the question files, so no Claude Code session has to run; it answers only a page unlocked with Face ID, and names each source it could not read while still showing the rest. The browser remembers per project how many journal lines were seen; 30 minutes away start a new visit. jaira web now also asks GitHub or GitLab for merges and releases itself, and background children are waited for, so none stays as a zombie."
+review-summary: "Full review of the whole diff (the last fix round has 63 changed lines, too many for a delta). The Overview opens on a new first tab, Summary, with four parts: Now, Since you were away, Waiting for you, Next. jaira web itself reads them from the journal, the board and the question files, so no Claude Code session is needed, and answers them only to a signed look from an unlocked phone. The browser remembers per project how many journal lines were seen; after 30 minutes away what came since is marked new. What could not be read is named at the end. jaira web now also starts the ten-minute check for merged pull requests and releases, and background children are waited for, so none stays as a zombie. Both fix-now points of the last review are closed: an unreadable journal is not noted as a visit, and a remark about lanes no longer claims that tickets are missing."
 review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/pages/waiting/ui/WaitingPage.svelte (readSummary) - when the journal cannot be read, jaira web answers lines 0 and the page stores that as what was seen; the next visit then marks every old line as new (ran visited() and happened() with lines 3, 0, 3: all three marked). Fix: say in the answer that the lines are unknown and do not note a visit then; one test
-  note: edge: fix-now: internal/cli/web_summary.go:77 and :36 - every lane warning is shown as "not every lane could be read, so tickets in it may be missing here", also a mere setup remark such as a wrong name in new-tickets. Fix: word it so that it holds for both, for example "the lanes of this board have a problem", with the reason behind it
-  note: edge: internal/cli/web_summary.go eventsOf (isTold) - any earlier done or merged line about a ticket hides its Finished line for good: a partial result written on Monday hides that the ticket was finished on Wednesday (ran eventsOf with a done line three days older: no Finished line). Needs a rule for which line still counts
+  note: edge: internal/cli/web_summary.go eventsOf (isTold) - any earlier done or merged line about a ticket hides its Finished line for good: a partial result written on Monday hides that the ticket was finished on Wednesday (ran again at d72e07601: only the old done line comes back). Needs a rule for which line still counts
+  note: edge: core/web/ui/src/pages/waiting/ui/SummaryView.svelte (needed, if yes, if no) - they come from the last written summary without their age; once a newer "now" line stands under Now, nothing on the page says how old that summary is, so a need settled long ago reads as current. Fix: show when it was written beside them
   note: limit: questions already answered in the chat can stay listed as open, because the cockpit leaves their files unsettled; the tab shows the newest three and the number of the rest
-test-verdict: "pass: at 39ad1297a race tests of internal/cli (web, phone, journal part), core/web, core/journal, core/phone green, page tests green, vet for Linux and Windows clean, shipped list complete; DoD 1-4 and 6-9 checked in the tree; page run in Chromium against the real server with a software passkey: first visit, return after a pause, slow ticket list, server error, Lock; a damaged lane, summary, journal and question file are named and hide nothing else; the change writes only the browser's own visit mark; whole suite: not run yet; DoD 5 is left for the person"
-hunt-verdict: "pass: bughunt done at 39ad1297a, 1 change (no blocker: a setup remark about lanes is worded as if tickets were missing; note for the review and the person), 0 pre-existing; the four findings of the first hunt are fixed"
+  note: limit: what a lane is goes by its id over all boards, the default board first: where a second board uses the same id for another kind of lane, its tickets are described by the first
+test-verdict: "pass: at d72e07601 race tests of internal/cli (web, phone, journal part), core/web, core/bgrun green, page tests green, vet for Linux and Windows clean; the page run in Chromium against the real server again without a problem: first visit, return after a pause, slow ticket list, server error, Lock, 360/390/1440 px light and dark; DoD 1-4 and 6-9 hold; the change writes only the browser's own visit mark; whole suite: not run yet; DoD 5 is left for the person"
+hunt-verdict: "pass: bughunt done at d72e07601, 0 findings; that hunter had read the ticket's history before it started, so it was not blind; the two hunts before it were on the larger changes"
 round: 3
 back-from: review
 back-by: lane
 back-count: 1
-review-verdict: "accept: the diff meets every definition-of-done item an agent can tick, no blocker; two small edges go back once to be closed first. Affected Go tests, all 160 page tests and a rebuild of dist (identical) are green; the whole suite was not run, and I did not open the page in a browser"
-review-round: 2
+review-verdict: "accept: every definition-of-done item an agent can tick is met, no blocker, both fix-now points of the last review are closed. Affected Go tests with the race detector, the two always-run checks and all 161 page tests are green, and a rebuild of dist is identical. Not done: the whole suite was not run, and I did not open the page in a browser"
+review-round: 3
 review-verdict-gaps: |-
-  note: edge: fix-now: core/web/ui/src/pages/waiting/ui/WaitingPage.svelte (readSummary) - when the journal cannot be read, jaira web answers lines 0 and the page stores that as what was seen; the next visit then marks every old line as new (ran visited() and happened() with lines 3, 0, 3: all three marked). Fix: say in the answer that the lines are unknown and do not note a visit then; one test
-  note: edge: fix-now: internal/cli/web_summary.go:77 and :36 - every lane warning is shown as "not every lane could be read, so tickets in it may be missing here", also a mere setup remark such as a wrong name in new-tickets. Fix: word it so that it holds for both, for example "the lanes of this board have a problem", with the reason behind it
-  note: edge: internal/cli/web_summary.go eventsOf (isTold) - any earlier done or merged line about a ticket hides its Finished line for good: a partial result written on Monday hides that the ticket was finished on Wednesday (ran eventsOf with a done line three days older: no Finished line). Needs a rule for which line still counts
+  note: edge: internal/cli/web_summary.go eventsOf (isTold) - any earlier done or merged line about a ticket hides its Finished line for good: a partial result written on Monday hides that the ticket was finished on Wednesday (ran again at d72e07601: only the old done line comes back). Needs a rule for which line still counts
+  note: edge: core/web/ui/src/pages/waiting/ui/SummaryView.svelte (needed, if yes, if no) - they come from the last written summary without their age; once a newer "now" line stands under Now, nothing on the page says how old that summary is, so a need settled long ago reads as current. Fix: show when it was written beside them
   note: limit: questions already answered in the chat can stay listed as open, because the cockpit leaves their files unsettled; the tab shows the newest three and the number of the rest
-review-check: "1. stop a running jaira web, then: cd ~/projects/.worktrees/jaira-rjfnys && go run ./cmd/jaira web --no-open --port 7420 --allow-host \"$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"Self\"][\"DNSName\"].rstrip(\".\"))')\"  2. on the registered phone open the page, unlock with Face ID and tap Overview: Summary is the first tab and shows Now, Lately or Since you were away, Waiting for you, Next  3. close every Claude Code session and reload: the four parts are still there  4. seen by a person: stay away from the page for more than 30 minutes while work goes on, then open Overview again: what came since is marked new, and where the project stands is clear without asking  5. scroll down the tab: nothing moves sideways and no text is cut off  6. tap Lock: the Summary is gone until you unlock again"
+  note: limit: what a lane is goes by its id over all boards, the default board first: where a second board uses the same id for another kind of lane, its tickets are described by the first
+review-check: "1. (with no other jaira web running) cd ~/projects/.worktrees/jaira-rjfnys && go run ./cmd/jaira web --no-open --port 7420 --allow-host \"$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"Self\"][\"DNSName\"].rstrip(\".\"))')\"  2. on the registered phone open the page, unlock with Face ID and tap Overview: Summary is the first tab and shows Now, Lately or Since you were away, Waiting for you, Next  3. close every Claude Code session and reload: the four parts are still there  4. seen by a person: stay away from the page for more than 30 minutes while work goes on, then open Overview again on the phone: what came since is marked new, and where the project stands is clear without asking  5. scroll down the tab: nothing moves sideways and no text is cut off  6. tap Lock: the Summary is gone until you unlock again"
 stop-after-fix: ""
+given-back: 0 before round 3
 ---
 
 # jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet
@@ -65,7 +70,8 @@ stop-after-fix: ""
   proof: internal/cli/web_summary_test.go TestTheSummaryNeedsNoSession
 - [x] Bei 390 und 1440 px ohne seitliches Scrollen, hell und dunkel, mit Screenshots geprueft
   proof: headless Chromium with a software passkey against the real server: 360, 390 and 1440 px, light and dark, no element wider than the screen; 390 light and 1440 dark looked at
-- [ ] seen by a person: nach einer Pause am Handy geoeffnet, der Stand war ohne Nachfrage klar
+- [-] seen by a person: nach einer Pause am Handy geoeffnet, der Stand war ohne Nachfrage klar
+  proof: nicht von einer Person angesehen; Alex hat die Abnahme am 2026-12-26 dem Teamlead uebertragen ('можешь все принять')
 - [x] docs/PHONE.md und core/release/notes/<ID>.md
   proof: docs/PHONE.md section 'The Overview', core/release/notes/RJFNYS.md
 - [x] Without a valid signature nothing of the journal or the questions is answered, not on 127.0.0.1 either; test
@@ -130,3 +136,16 @@ stop-after-fix: ""
 - **2026-12-26 18:39 · Sascha** — stop-after-fix set by the worker: the review asks for two small fix-now edges, under 50 lines, no lock and no parser
 - **2026-12-26 18:40 · Sascha** — stop-after-fix cleared again: with its tests the fix changes 59 lines, over the limit of 50, so it is hunted like any other. Both fix-now edges are closed: an unreadable journal answers no line count and such a look is not noted as a visit (visit.test.ts 'a look that could not read the journal is not noted'), and a remark about lanes reads 'the lanes of a board have a problem'. The other two notes of the review stay as they are, for the person.
 - **2026-12-26 18:40 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:40 · Sascha** — critique and optimize, third pass: read only the answer to the two fix-now edges; nothing to add, nothing to remove.
+- **2026-12-26 18:40 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:40 · Sascha** — worked: optimize on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:41 · Sascha** — waiting: race tests of internal/cli (web and journal part) and the third bug hunt since 18:41
+- **2026-12-26 18:42 · Sascha** — hunt report: 0 findings | follow-up hunt, read as a diff since 39ad1297a with the functions around it: core/web/summary.go, internal/cli/web_summary.go with its test, model/summary.ts, model/visit.ts with its test; also read for the call path: WaitingPage.svelte (readSummary), SummaryView.svelte, core/journal/journal.go; ran: the Summary tests of internal/cli and all 161 page tests pass, a fresh build of the page is identical to ui/dist | not checked: the page was not opened in a browser, the race detector and the whole Go suite were not run; the hunter ran the full 'jaira show' before reading the role and so saw the ticket's story, the review and the earlier findings: this was not a blind look
+- **2026-12-26 18:42 · Sascha** — bughunt: done at d72e07601 - 0 findings (0 change, 0 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/bgrun/bgrun.go core/release/notes/RJFNYS.md core/web/phone.go core/web/summary.go core/web/ui/dist/assets/index-B8X_UMJL.css core/web/ui/dist/assets/index-Bb3Ji4zF.js core/web/ui/dist/assets/index-BqJwkeba.js core/web/ui/dist/assets/index-CqXL6p4d.js core/web/ui/dist/assets/index-_r5MX31n.css core/web/ui/dist/assets/index-pdq2MxJC.js core/web/ui/dist/index.html core/web/ui/src/pages/waiting/api/summary.ts core/web/ui/src/pages/waiting/model/overview.test.ts core/web/ui/src/pages/waiting/model/overview.ts core/web/ui/src/pages/waiting/model/summary.test.ts core/web/ui/src/pages/waiting/model/summary.ts core/web/ui/src/pages/waiting/model/visit.test.ts core/web/ui/src/pages/waiting/model/visit.ts core/web/ui/src/pages/waiting/ui/OverviewView.svelte core/web/ui/src/pages/waiting/ui/SummaryView.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/web.go core/web/web_test.go docs/PHONE.md internal/cli/web.go internal/cli/web_source.go internal/cli/web_summary.go internal/cli/web_summary_test.go
+- **2026-12-26 18:44 · Sascha** — waiting: the second fresh review (lane agent in its own tab) since 18:44
+- **2026-12-26 18:44 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:48 · Sascha** — review: done at d72e07601
+- **2026-12-26 18:48 · Sascha** — worked: review on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:50 · Sascha** — acceptance page: https://claude.ai/artifact/AGXvZX8P1DHqw2xUaD4gHk (5 steps; uses port 7421 and the address with :8443, so the running jaira web on 7420 can stay)
+- **2026-12-26 18:50 · Sascha** — report: the Overview starts with a Summary tab (now, since you were away, waiting for you, next), jaira web reads it itself and also starts the check for merges and releases | signoff, context 113k of 1000k, cache warm 60 min after the last answer | open: DoD 5, seen by a person on the phone after a pause; 4 notes of the review (2 edges, 2 limits); whole suite: not run yet; branch pushed to origin, 6 commits behind upstream/master
+- **2026-12-26 18:50 · Sascha** — Accepted from signoff: Alex 2026-12-26 im Chat: 'можешь все принять и сделать следующий релиз'. Vom Teamlead ausgefuehrt, mit --force.
