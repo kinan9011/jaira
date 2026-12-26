@@ -894,3 +894,24 @@ func TestWebCreateNeedsATicketToFollow(t *testing.T) {
 	}
 	b.want(200, "POST", "", `{`+src+`,"title":"x"}`)
 }
+
+// The journal hears of a move made on the page as of one made by 'jaira move'.
+func TestAWebMoveReachesTheJournalOnce(t *testing.T) {
+	b := newWriteBoard(t)
+	id := b.want(200, "POST", "", "{"+b.follows()+`,"title":"T","goal":"g","context":"c","dod":["d"],"assignee":"ada"}`)["id"].(string)
+	b.want(200, "POST", "/"+id+"/move", `{"to":"blocked","reason":"r"}`)
+	out, err := runCLI(t, b.dir, "journal")
+	if err != nil {
+		t.Fatalf("journal: %v\n%s", err, out)
+	}
+	handle := ticket.Handle(id)
+	n := 0
+	for line := range strings.Lines(out) {
+		if strings.Contains(line, handle) && strings.Contains(line, "blocked") {
+			n++
+		}
+	}
+	if n != 1 {
+		t.Errorf("want one line for the move, got %d:\n%s", n, out)
+	}
+}

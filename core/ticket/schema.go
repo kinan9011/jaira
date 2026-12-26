@@ -982,6 +982,7 @@ func NewDoc(fields map[string]string, lists map[string][]string, body string) *D
 			return
 		}
 		if v, ok := fields[k]; ok && v != "" {
+			v = toLF(v)
 			switch {
 			case rawLiteralFields[k]:
 				b.WriteString(k + ": " + v + "\n")
@@ -1015,6 +1016,7 @@ func NewDoc(fields map[string]string, lists map[string][]string, body string) *D
 	}
 
 	b.WriteString("---\n")
+	body = toLF(body)
 	if body != "" {
 		if !strings.HasPrefix(body, "\n") {
 			b.WriteString("\n")

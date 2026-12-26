@@ -390,18 +390,22 @@ func webLanes(set *lane.Set) []web.Lane {
 	return out
 }
 
-// webLane is a lane as the page lists it, with the kind it is coloured by.
-func webLane(l *lane.Lane) web.Lane {
-	kind := web.LaneWork
+func laneKind(l *lane.Lane) string {
 	switch {
 	case l.Terminal:
-		kind = web.LaneTerminal
+		return web.LaneTerminal
 	case l.RequiresBlockedReason:
-		kind = web.LaneParking
+		return web.LaneParking
 	case l.RequiresHumanExit || l.RequiresQuestion:
 		// a person's lane, as the agent block in CLAUDE.md marks it
-		kind = web.LaneHuman
+		return web.LaneHuman
 	}
+	return web.LaneWork
+}
+
+// webLane is a lane as the page lists it, with the kind it is coloured by.
+func webLane(l *lane.Lane) web.Lane {
+	kind := laneKind(l)
 	return web.Lane{
 		ID: l.ID, Name: l.Name, Kind: kind,
 		RequiresQuestion: l.RequiresQuestion, RequiresHumanExit: l.RequiresHumanExit,

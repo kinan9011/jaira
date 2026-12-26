@@ -306,8 +306,8 @@ follows is on another one.`,
 			// On a board with a remote the ticket travels on its ref and the
 			// file stays away until somebody pulls it into work. See
 			// fileOnRefOnly for why.
-			onRefOnly, why := fileOnRefOnly(t)
-			firePlugins("create", s, t, "", lanes)
+			onRefOnly, why := fileOnRefOnly(refs, t)
+			firePlugins("create", s, t, "", lanes, shownName)
 			targetLane, _ := lanes.Get(target)
 			skipped, emptyInputs := skippedByCreate(lanes, t, targetLane)
 			// On stderr, so an agent reading --json is told as well.
@@ -999,11 +999,11 @@ gain it after a space instead.`,
 			if err != nil {
 				return err
 			}
-			firePlugins("set", s, t, "", env.Lanes)
+			firePlugins("set", s, t, "", env.Lanes, shownName)
 			// A board change that put the ticket into another lane is a move
 			// as well, and a plugin mirroring lanes has to hear it as one.
 			if landed != "" {
-				firePlugins("move", s, t, cur.Status, env.Lanes)
+				firePlugins("move", s, t, cur.Status, env.Lanes, shownName)
 			}
 			if g.jsonOut {
 				j := ticketJSON(t, env.Lanes)

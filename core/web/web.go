@@ -199,6 +199,8 @@ type Source interface {
 	Lanes() ([]Lane, error)
 	// Waiting is what waits for the person this command runs as.
 	Waiting() (Waiting, error)
+	// Summary is where the project stands for somebody who was away.
+	Summary() (Summary, error)
 	CreateEpic(name, title, description string) error
 	SetEpic(name string, edit EpicEdit) error
 	// Assign puts a ticket into epic; with from set it takes it out of that
@@ -233,8 +235,8 @@ type Server struct {
 	// nil on a board with no remote. Asked for with every sync record.
 	Refused func() []string
 	// AllowHost is one more host name GET requests may name, for a private
-	// proxy on this machine that passes the page on. It never writes. Empty:
-	// loopback only.
+	// proxy on this machine that passes the page on. It writes only what a
+	// phone signed. Empty: loopback only.
 	AllowHost string
 	// Phones are the phones that may decide under AllowHost; nil for none.
 	Phones *phone.Store
@@ -366,6 +368,7 @@ func (s *Server) apiMux() *http.ServeMux {
 	mux.HandleFunc("POST /api/decisions", s.signed(s.handleDecide))
 	mux.HandleFunc("POST /api/asks", s.signed(s.handleAsk))
 	mux.HandleFunc("POST /api/asks/answers", s.signed(s.handleAnswers))
+	mux.HandleFunc("POST /api/summary", s.signed(s.handleSummary))
 	return mux
 }
 

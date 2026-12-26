@@ -79,7 +79,7 @@ func TestEveryCLICallerReportsBeforeTheFlushError(t *testing.T) {
 		defer func() { refs, openedStore = old, nil }()
 		var err error
 		out := stderrOf(t, func() {
-			_, err = fileOnRefOnly(&ticket.Ticket{ID: "01YYYYYYYYYYYYYYYYYYYYYYYY"})
+			_, err = fileOnRefOnly(refs, &ticket.Ticket{ID: "01YYYYYYYYYYYYYYYYYYYYYYYY"})
 			tellLostRaces(false)
 		})
 		if err == nil || !strings.Contains(out, want) {

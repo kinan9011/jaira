@@ -40,7 +40,12 @@ func openWebRepo(root string) (*web.Handle, error) {
 	}
 	srv := &web.Server{Source: src, Phones: phonesOf(src.s)}
 	if src.y.Usable() == nil {
-		srv.Fetch = func() error { return fetchInChild(src.root) }
+		srv.Fetch = func() error {
+			// The fetch below is told to start nothing in the background, so the
+			// journal's merges and releases are asked for here.
+			spawnJournalSync(src.y.RepoState(), src.root, settings.Load().FetchInterval())
+			return fetchInChild(src.root)
+		}
 		srv.Push = src.push
 		srv.Refused = func() []string { return webRefused(src.y, src.s) }
 	}

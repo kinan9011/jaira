@@ -8,9 +8,11 @@ import (
 
 	"github.com/BeMuCa/jaira/core/edit"
 	"github.com/BeMuCa/jaira/core/gate"
+	"github.com/BeMuCa/jaira/core/gitref"
 	coreidentity "github.com/BeMuCa/jaira/core/identity"
 	"github.com/BeMuCa/jaira/core/milestone"
 	"github.com/BeMuCa/jaira/core/move"
+	"github.com/BeMuCa/jaira/core/refsync"
 	"github.com/BeMuCa/jaira/core/ticket"
 	"github.com/BeMuCa/jaira/core/web"
 )
@@ -48,7 +50,8 @@ func webErr(err error) error {
 		return fmt.Errorf("%w: %w", err, web.ErrConflict)
 	case errors.Is(err, ticket.ErrNotFound):
 		return fmt.Errorf("%w: %w", err, web.ErrNotFound)
-	case errors.Is(err, ticket.ErrStale), errors.Is(err, ticket.ErrOnRefOnly), errors.Is(err, ticket.ErrAmbiguous),
+	case errors.Is(err, gitref.ErrDenied), errors.Is(err, refsync.ErrRefused),
+		errors.Is(err, ticket.ErrStale), errors.Is(err, ticket.ErrOnRefOnly), errors.Is(err, ticket.ErrAmbiguous),
 		errors.Is(err, ticket.ErrLeftBehind),
 		errors.As(err, &fe), errors.As(err, &amb):
 		return fmt.Errorf("%w: %w", err, web.ErrConflict)

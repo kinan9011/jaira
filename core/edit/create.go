@@ -213,7 +213,17 @@ func Create(s *ticket.Store, who *people.List, sp Spec, now time.Time) (*Created
 	// what lets the terminal lane require evidence a model cannot manufacture.
 	if body == "" {
 		if hasTemplate {
+			// The template's body has its own checklist. What this ticket has to
+			// fulfil goes behind it, or it would be said nowhere.
 			body = tplBody
+			for _, item := range dods {
+				if strings.TrimSpace(item) == "" {
+					continue
+				}
+				if body, err = ticket.AddItem(body, ticket.SectionDoD, item); err != nil {
+					return nil, err
+				}
+			}
 			for k, v := range tplFields {
 				// An explicit value always beats a template default.
 				if cur, set := fields[k]; !set || strings.TrimSpace(cur) == "" {

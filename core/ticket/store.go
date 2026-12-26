@@ -255,6 +255,13 @@ func (s *Store) CheckFresh(t *Ticket) error {
 	return c.CheckFresh(t)
 }
 
+// LaneRecorder is what a Recorder implements when it wants to hear that a
+// ticket changed lanes: t as it is now on disk, and the lane it came from. It
+// is told after the write and cannot veto it.
+type LaneRecorder interface {
+	RecordLane(t *Ticket, from string)
+}
+
 func (s *Store) record(id string, content []byte) error {
 	if s.Recorder == nil {
 		return nil
@@ -1973,6 +1980,7 @@ func (s *Store) write(t *Ticket, fn func(*Ticket) error) (*Ticket, error) {
 		return nil, err
 	}
 	raw := t.doc.Bytes()
+	from := t.Status
 	before, _, _ := t.doc.Scalar(FieldAssignee)
 	if err := fn(t); err != nil {
 		return nil, err
@@ -2020,6 +2028,9 @@ func (s *Store) write(t *Ticket, fn func(*Ticket) error) (*Ticket, error) {
 	// bytes are then exactly the bytes a reader of this repository sees, and no
 	// second mutation can slip between the write and the record and queue an
 	// older state on top of a newer one.
+	if r, ok := s.Recorder.(LaneRecorder); ok && out.Status != from {
+		r.RecordLane(out, from)
+	}
 	return out, s.record(id, t.doc.Bytes())
 }
 

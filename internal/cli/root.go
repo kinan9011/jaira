@@ -261,6 +261,7 @@ Exit codes:
 		newNoteCmd(),
 		newReceiptCmd(),
 		newResumeCmd(),
+		newJournalCmd(),
 		newMoveCmd(),
 		newNextCmd(),
 		newLanesCmd(),
@@ -292,6 +293,7 @@ Exit codes:
 		newWebCmd(),
 		newPRCmd(),
 		newQueueCmd(),
+		newWorkerCmd(),
 	)
 	codeRefusals(root)
 	// Usage errors must exit 2 rather than 1.

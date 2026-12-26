@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { untrack } from 'svelte';
+  import { untrack, type Snippet } from 'svelte';
   import { dateTime } from '@/shared/lib';
   import MessageCard from './MessageCard.svelte';
   import { askedMessage, type Asked } from '../model/ask';
@@ -8,16 +8,18 @@
 
   // now is on the computer's clock. askOf: the last press for a view, or for
   // its reports older than that time; onread asks the cockpit
-  // for it, onopen only where what stands here is not fresh.
-  let { stands, now, askOf, onread, onopen }: {
+  // for it, onopen only where what stands here is not fresh. summaryTab is the first
+  // tab, which no cockpit is asked for; onsummary says whether it is on screen.
+  let { stands, now, askOf, onread, onopen, summaryTab, onsummary }: {
     stands: Stands; now: number; askOf: (kind: OverviewKind, before?: string) => Asked | undefined;
     onread: (kind: OverviewKind, before?: string) => void; onopen: (kind: OverviewKind) => void;
+    summaryTab: Snippet; onsummary: (isShown: boolean) => void;
   } = $props();
 
-  let tab = $state<Tab>('workers');
+  let tab = $state<Tab>('summary');
   const kind = $derived(TABS.find(([key]) => key === tab)![2]);
-  const stand = $derived(stands[kind]);
-  const asked = $derived(askOf(kind));
+  const stand = $derived(kind && stands[kind]);
+  const asked = $derived(kind && askOf(kind));
   const isReading = $derived(asked?.state === 'asking');
   const reports = $derived(stands['overview-reports']);
   const older = $derived(askOf('overview-reports', reports && lastAt(reports.data)));
@@ -27,8 +29,11 @@
   // Once per opening: a view that failed is read again when the person says so.
   // By the tab: Queue and Log are one read, and each is opened.
   $effect(() => {
-    void tab;
-    untrack(() => onopen(kind));
+    const isSummary = tab === 'summary';
+    untrack(() => {
+      onsummary(isSummary);
+      if (kind) onopen(kind);
+    });
   });
 </script>
 
@@ -49,15 +54,18 @@
   {/each}
 </div>
 
+{#if kind}
 <div class="stand">
   <p class="muted" role="status">
     {#if stand}As of {dateTime(new Date(stand.at).toISOString())}, {ageOf(stand.at, now)}, read by session {stand.session}{:else if isReading}Asking the cockpit…{:else}Never read yet{/if}
   </p>
   <button class="btn" disabled={isReading} onclick={() => onread(kind)}>{isReading ? 'reading…' : 'Reload'}</button>
 </div>
+{/if}
 {#if asked?.state === 'failed'}<MessageCard message={askedMessage(asked, undefined, stand ? 'This is the last state known.' : '')} isAlert />{/if}
 
-{#if tab === 'workers' && stands['overview-workers']}
+{#if tab === 'summary'}{@render summaryTab()}
+{:else if tab === 'workers' && stands['overview-workers']}
   {@const view = stands['overview-workers'].data}
   {@render unread(view.missing)}
   {#each heldFirst(view.workers) as w, i (i)}
