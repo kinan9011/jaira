@@ -81,6 +81,7 @@ func (f *fakeSource) SetAssignee(id, assignee, was string) (Sending, error) {
 func (f *fakeSource) Open() (OpenTickets, error) { return f.open, f.err }
 func (f *fakeSource) Lanes() ([]Lane, error)     { return nil, f.err }
 func (f *fakeSource) Waiting() (Waiting, error)  { return Waiting{Me: "ada"}, f.err }
+func (f *fakeSource) Summary() (Summary, error)  { return Summary{}, f.err }
 func (f *fakeSource) Ticket(id string) (TicketDetail, error) {
 	if id != "A" {
 		return TicketDetail{}, fmt.Errorf("ticket %s: %w", id, ErrNotFound)

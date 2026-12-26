@@ -1,0 +1,82 @@
+---
+id: 01MAS2NFNPP34HNDCVZARJFNYS
+title: "jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet"
+status: critique
+ready: true
+creator: Sascha
+goal: "Wer nach Stunden zurueckkommt, sieht am Handy oder Rechner in einem Blick den Stand, ohne den Teamlead zu fragen."
+context: |-
+  Heute zeigt der Overview auf /waiting rohe Listen: Workers, Queue, Pull requests, Log, Reports. Was fertig wurde und was als Naechstes kommt, muss man sich daraus selbst zusammenreimen.
+  Dazu holt die Seite diese Listen bei einer laufenden Cockpit-Session. Laeuft keine, steht dort nur der letzte bekannte Stand.
+  Ausloeser: Alex am 26.12.2026.
+  Vorschlag, von Alex angenommen: ein neuer erster Tab im Overview mit vier Teilen: Jetzt, Seit du weg warst (3 bis 7 kurze Zeilen mit Zeit und Ticketnummer), Wartet auf dich, Als Naechstes.
+  Die Daten kommen aus dem Journal in V8EH26 und den offenen Fragen in ~/.jaira/questions, beides vom Server gelesen.
+  Achtung: M95NQG baut dieselbe Overview-Ansicht um (OverviewView.svelte). Nicht gleichzeitig bauen; der Entwurf in M95NQG soll den neuen Tab beruecksichtigen.
+definition-of-done: "Der Tab ist der erste im Overview und zeigt die vier Teile in einfachen, kurzen Saetzen; Test (decision Alex 2026-12-26)"
+tags:
+  - web
+blocked-by:
+  - 01MAS2NBY8CNTHKT8JSFV8EH26
+related:
+  - 01MAMQK9WKXADCVJH6KJM95NQG
+commits: []
+created-at: 2026-12-26T11:44:35Z
+updated-at: 2026-12-26T18:17:31Z
+assignee: Sascha
+updated-by: Sascha
+claimed-by: NVV6MG-1436080
+claimed-at: 2026-12-26T18:02:30Z
+executed-by: opus-5-6 medium
+outcome-what: "The Overview starts with a Summary: now, since you were away, waiting for you, next. jaira web reads it from the journal, the board and the question files and answers it only to an unlocked page."
+outcome-why: After hours away the state had to be pieced together from raw lists that only a running cockpit fills.
+outcome-resolves: "One look at the first tab answers where the project stands, with no session on the computer."
+---
+
+# jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet
+
+## Definition of Done
+
+- [x] Der Tab ist der erste im Overview und zeigt die vier Teile in einfachen, kurzen Saetzen; Test (decision Alex 2026-12-26)
+  proof: core/web/ui/src/pages/waiting/model/overview.test.ts 'the Summary is the first tab'; model/summary.test.ts 'each line is one short sentence'
+- [x] Neues seit dem letzten Besuch ist hervorgehoben; Test
+  proof: model/summary.test.ts 'new lines are marked, three to seven are shown', model/visit.test.ts; seen in the browser run: 6 marks after a pause, none on the first visit
+- [x] Der Tab zeigt den Stand auch, wenn keine Teamlead-Session laeuft; Test (decision Alex 2026-12-26)
+  proof: internal/cli/web_summary_test.go TestTheSummaryNeedsNoSession
+- [x] Bei 390 und 1440 px ohne seitliches Scrollen, hell und dunkel, mit Screenshots geprueft
+  proof: headless Chromium with a software passkey against the real server: 360, 390 and 1440 px, light and dark, no element wider than the screen; 390 light and 1440 dark looked at
+- [ ] seen by a person: nach einer Pause am Handy geoeffnet, der Stand war ohne Nachfrage klar
+- [x] docs/PHONE.md und core/release/notes/<ID>.md
+  proof: docs/PHONE.md section 'The Overview', core/release/notes/RJFNYS.md
+- [x] Without a valid signature nothing of the journal or the questions is answered, not on 127.0.0.1 either; test
+  proof: internal/cli/web_summary_test.go TestTheSummaryIsAnsweredOnlyToASignedLook
+- [x] No journal, no summary, a broken question file, an unreadable journal: the rest is still shown and the tab says what is missing; test
+  proof: internal/cli/web_summary_test.go TestABrokenFileLeavesTheRestOfTheSummary; TestTheSummaryNeedsNoSession (nothing written yet)
+- [x] Merged pull requests and releases reach the journal while only 'jaira web' runs
+  proof: internal/cli/web.go openWebProject calls spawnJournalSync; real binary: journal-sync.json is written with only 'jaira web' running, not with JAIRA_NO_FETCH=1
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+- [x] core/web/summary.go: POST /api/summary, signed like a look; Source.Summary; tests for signed, unsigned, loopback
+- [x] internal/cli/web_summary.go: notable journal lines with their number, newest now/next, summary, tickets being worked, open questions of this project, problems; tests
+- [x] start the forge sync beside the fetch of jaira web
+- [x] model/visit.ts and model/summary.ts: what is new since the last visit, 3 to 7 lines, short sentences; tests
+- [x] SummaryView.svelte as first tab of OverviewView, read each minute by WaitingPage
+- [x] docs/PHONE.md, docs/COMMANDS.md if it names the views, release note, rebuild dist
+- [x] screenshots at 390 and 1440 px, light and dark, with a software passkey against a real jaira web
+
+## Progress
+- **2026-12-26 18:02 · Sascha** — parent session: uds:/run/user/1001/cc-socks/1916361.sock
+- **2026-12-26 18:05 · Sascha** — open decisions before the plan: none that needs the person. Settled here, disagree if wrong: (1) The tab is read only on an unlocked page, like the rest of the Overview: docs/PHONE.md promises that nobody reads chat questions or the Overview without Face ID, and ~/.jaira/questions is 0700. A computer gets it with CHNDPH. (2) Headings are English like the whole page; the teamlead's own sentences stay in the person's language. (3) A visit is remembered per browser and project; 30 minutes without looking at the tab start a new one.
+- **2026-12-26 18:05 · Sascha** — found: ~/.jaira/questions holds what the cockpit lists as open, 31 for jaira today, many long answered in the chat (compared with the cockpit's own list: the same ones). The tab therefore shows the newest three and the number of the rest. That questions stay open after a chat answer is the cockpit's fault, not this ticket's.
+- **2026-12-26 18:05 · Sascha** — found: with only 'jaira web' running, merged pull requests never reach the journal: its fetch child runs with JAIRA_NO_FETCH=1, which also stops 'journal sync'. The web process has to start that itself.
+- **2026-12-26 18:05 · Sascha** — why line numbers and not times mark what is new: a lane change from another machine is written into the journal long after it happened, with its old time. The journal only grows, so the number of lines seen is exact.
+- **2026-12-26 18:17 · Sascha** — The tab 'Pull requests' is called 'PRs' now: six tabs with the long name were wider than 390 px. The mock of M95NQG has the same word.
+- **2026-12-26 18:17 · Sascha** — The screenshot run is no part of the repository: a throwaway Go test served the hub with a phone registered in a temporary home, Playwright pressed the page. Fonts there lack plain digits, so the wide digits in the pictures are not the page's.
+- **2026-12-26 18:17 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
