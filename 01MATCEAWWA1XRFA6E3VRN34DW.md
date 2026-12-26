@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-26T23:58:01Z
+updated-at: 2026-12-26T23:58:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-3200166
 claimed-at: 2026-12-26T23:54:59Z
@@ -72,3 +72,7 @@ claimed-at: 2026-12-26T23:54:59Z
 4. webErr does not know ErrRaceLost, ErrUnsent or ErrOffline: a lost race would answer 500. rejectOnRef in core/edit/file.go already maps them; share that.
 5. usePhone reads /api/phone through projectRequest, which throws 'no project is chosen' on the board page: only /waiting calls useProject. The repo key and the project key are the same function (web.ProjectKey), so /p/{repo} works. Refused has lost its 'made' field and needs it back.
 6. CW2X0F line 2 is not true again as it stands: it ends 'and not from a phone, where the page still only reads'. ZRAAR3 line 4 (the form keeps what was typed) goes too.
+- **2026-12-26 23:58 · Kinan** — pre-process: decisions.
+- 'every other field stays read only' is met by the server: guard() answers 403 to every unsigned write through --allow-host. The panel does not know that today and still draws the other boxes as editable there; a save then fails with 'this address only reads'. The plan file says all other fields stay as they are, so this ticket does not change them. Hiding them would touch every control of the panel and is a ticket of its own.
+- SetAssignee holds w.mu over the network trip of a ref-only write, as Reject does. Master released it and ran the store outside the lock; here every store call is serialised on w.mu. Cost: a slow remote holds up that one board meanwhile.
+- The full Face ID press cannot run in e2e over plain HTTP (OriginOf wants https); the Go tests sign with core/phone/phonetest, the page is checked up to the Unlock button, the rest is the item for a person.
