@@ -78,8 +78,8 @@ func TestTheSummaryNeedsNoSession(t *testing.T) {
 	}
 	var texts []string
 	for _, e := range got.Events {
-		if e.Line < 1 || e.Line > got.Lines {
-			t.Errorf("line %d of %d", e.Line, got.Lines)
+		if e.Line < 1 || e.Line > *got.Lines {
+			t.Errorf("line %d of %d", e.Line, *got.Lines)
 		}
 		texts = append(texts, e.Text)
 	}
@@ -113,7 +113,7 @@ func TestABrokenFileLeavesTheRestOfTheSummary(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := b.summary()
-	if len(got.Questions) != 1 || got.Lines == 0 || len(got.Events) == 0 || got.Written != nil {
+	if len(got.Questions) != 1 || got.Lines == nil || *got.Lines == 0 || len(got.Events) == 0 || got.Written != nil {
 		t.Errorf("the rest is gone: %+v", got)
 	}
 	if p := strings.Join(got.Problems, "\n"); len(got.Problems) != 2 || !strings.Contains(p, "summary") || !strings.Contains(p, "ada-2") || strings.Contains(p, "other-2") {
@@ -128,7 +128,7 @@ func TestABrokenFileLeavesTheRestOfTheSummary(t *testing.T) {
 	if err := os.Mkdir(file, 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if got := b.summary(); len(got.Questions) != 1 || !strings.Contains(strings.Join(got.Problems, "\n"), "the journal could not be read") {
+	if got := b.summary(); len(got.Questions) != 1 || got.Lines != nil || !strings.Contains(strings.Join(got.Problems, "\n"), "the journal could not be read") {
 		t.Errorf("without a journal: %+v", got)
 	}
 }
@@ -178,7 +178,7 @@ func TestADamagedLaneIsNamedInTheSummary(t *testing.T) {
 		}
 	}
 	got := b.summary()
-	if len(got.Working) != 1 || !strings.Contains(strings.Join(got.Problems, "\n"), "not every lane could be read") {
+	if len(got.Working) != 1 || !strings.Contains(strings.Join(got.Problems, "\n"), "the lanes of a board have a problem") {
 		t.Errorf("working %+v, problems %q", got.Working, got.Problems)
 	}
 }

@@ -22,8 +22,9 @@ type Summary struct {
 	// Working are the tickets a session holds right now.
 	Working []SummaryTicket `json:"working"`
 	// Lines is how many lines the journal has: it only ever grows, so a page
-	// that remembers the number knows which came since.
-	Lines int `json:"lines"`
+	// that remembers the number knows which came since. nil where the journal
+	// could not be read.
+	Lines *int `json:"lines"`
 	// Events are the things worth telling that were written last, the newest
 	// first. IsCut says that ones written before them were left out.
 	Events []SummaryEvent `json:"events"`

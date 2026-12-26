@@ -29,3 +29,11 @@ test('each project is remembered alone, and a storage that is damaged or refused
   }
   assert.equal(visit('a', { at: T, lines: 1 }, () => { throw new Error('refused'); }), undefined);
 });
+
+test('a look that could not read the journal is not noted, so old lines are not new the next time', () => {
+  const { storage } = store();
+  visit('a', { at: T, lines: 5 }, storage);
+  const back = T + AWAY_MS + 1;
+  assert.deepEqual(visit('a', { at: back, lines: null }, storage), { at: T, lines: 5 });
+  assert.deepEqual(visit('a', { at: back + AWAY_MS + 1, lines: 5 }, storage), { at: T, lines: 5 });
+});

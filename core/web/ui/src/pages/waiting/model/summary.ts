@@ -16,7 +16,8 @@ export interface Summary {
   now: Entry | null;
   next: Entry | null;
   working: { handle: string; title: string; lane: string }[];
-  lines: number;
+  // null where the journal could not be read.
+  lines: number | null;
   events: Event[];
   is_cut: boolean;
   questions: Question[];
@@ -69,7 +70,7 @@ export function sentenceOf(e: Event): string {
 // undefined on a first visit, when nothing is marked.
 export function happened({ events, lines, is_cut }: Summary, before: Seen | undefined): Happened {
   // Fewer lines than were seen: the journal was started over.
-  const seen = before === undefined ? Infinity : before.lines > lines ? 0 : before.lines;
+  const seen = before === undefined ? Infinity : lines !== null && before.lines > lines ? 0 : before.lines;
   const isNew = (e: Event) => e.line > seen;
   const news = events.filter(isNew);
   const shown = new Set([...news, ...events.filter((e) => !isNew(e))].slice(0, before === undefined ? MOST : Math.min(MOST, Math.max(LEAST, news.length))));

@@ -21,11 +21,12 @@ export function visited(kept: Kept | undefined, now: Seen): Kept {
 const keyOf = (project: string) => `jaira.summary.seen:${project}`;
 
 // Notes this look and answers with what was seen before this visit, undefined
-// on the first or where the browser keeps nothing.
-export function visit(project: string, now: Seen, storage = () => localStorage): Seen | undefined {
+// on the first or where the browser keeps nothing. lines is null where the
+// journal could not be read: that look has seen nothing and is not noted.
+export function visit(project: string, now: { at: number; lines: number | null }, storage = () => localStorage): Seen | undefined {
   try {
-    const next = visited(read(storage().getItem(keyOf(project))), now);
-    storage().setItem(keyOf(project), JSON.stringify(next));
+    const next = visited(read(storage().getItem(keyOf(project))), { at: now.at, lines: now.lines ?? 0 });
+    if (now.lines !== null) storage().setItem(keyOf(project), JSON.stringify(next));
     return next.before;
   } catch {
     return undefined;

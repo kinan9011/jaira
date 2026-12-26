@@ -31,9 +31,9 @@ func (w *webSource) Summary() (web.Summary, error) {
 	out := web.Summary{At: time.Now().UTC(), Working: []web.SummaryTicket{}, Events: []web.SummaryEvent{}, Questions: []web.SummaryQuestion{}, Problems: []string{}}
 	missing := func(what string, err error) { out.Problems = append(out.Problems, fmt.Sprintf("%s: %v", what, err)) }
 
-	kinds, unread := w.laneKinds()
-	for _, why := range unread {
-		missing("not every lane could be read, so tickets in it may be missing here", errors.New(why))
+	kinds, remarks := w.laneKinds()
+	for _, why := range remarks {
+		missing("the lanes of a board have a problem", errors.New(why))
 	}
 	if j, err := journal.In(w.s, w.refs.RepoState()); err != nil {
 		missing("the journal could not be read", err)
@@ -44,7 +44,8 @@ func (w *webSource) Summary() (web.Summary, error) {
 		if all, err := j.All(); err != nil {
 			missing("the journal could not be read", err)
 		} else {
-			out.Lines = len(all)
+			lines := len(all)
+			out.Lines = &lines
 			out.Now, out.Next = newest(all, journal.Now), newest(all, journal.Next)
 			out.Events, out.IsCut = eventsOf(all, kinds)
 		}
@@ -63,18 +64,19 @@ func (w *webSource) Summary() (web.Summary, error) {
 }
 
 // laneKinds is the kind of each lane by its id, over all boards. A journal line
-// does not say which board its ticket is on; today's goes first. unread says
-// what is wrong with a lane that is missing from it.
-func (w *webSource) laneKinds() (kinds map[string]string, unread []string) {
+// does not say which board its ticket is on; today's goes first. remarks is
+// what a board has to say about its lanes: one that is missing from kinds, or
+// only a remark about the setup.
+func (w *webSource) laneKinds() (kinds map[string]string, remarks []string) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	kinds = map[string]string{}
 	add := func(set *lane.Set, err error) {
 		if err != nil {
-			unread = append(unread, err.Error())
+			remarks = append(remarks, err.Error())
 			return
 		}
-		unread = append(unread, set.Warnings...)
+		remarks = append(remarks, set.Warnings...)
 		for _, l := range set.Lanes {
 			if kinds[l.ID] == "" {
 				kinds[l.ID] = laneKind(l)
@@ -85,7 +87,7 @@ func (w *webSource) laneKinds() (kinds map[string]string, unread []string) {
 	for _, name := range lane.Boards(w.s.Root) {
 		add(lane.LoadBoard(w.s.Root, name))
 	}
-	return kinds, unread
+	return kinds, remarks
 }
 
 // working is every ticket in an agent's lane that a session holds. One in a

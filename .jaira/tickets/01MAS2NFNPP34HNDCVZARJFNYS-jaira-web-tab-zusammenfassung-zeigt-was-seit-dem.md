@@ -21,23 +21,36 @@ related:
   - 01MAMQK9WKXADCVJH6KJM95NQG
 commits: []
 created-at: 2026-12-26T11:44:35Z
-updated-at: 2026-12-26T18:27:34Z
+updated-at: 2026-12-26T18:40:11Z
 assignee: Sascha
 updated-by: Sascha
-claimed-by: NVV6MG-1436080
-claimed-at: 2026-12-26T18:02:30Z
+claimed-by: NVV6MG-2344349
+claimed-at: 2026-12-26T18:33:22Z
 executed-by: opus-5-6 medium
 outcome-what: "The Overview starts with a Summary: now, since you were away, waiting for you, next. jaira web reads it from the journal, the board and the question files, answers it only to an unlocked page and names what it could not read."
 outcome-why: After hours away the state had to be pieced together from raw lists that only a running cockpit fills.
 outcome-resolves: "One look at the first tab answers where the project stands, with no session on the computer."
-review-summary: none
-review-gaps: "took four exports back that nothing outside model/summary.ts uses; left sameDir beside the unexported one in core/milestone/write.go:328 (three lines, another package) and the claim check beside claimLive in internal/tui/snake.go (it needs the board's own state)"
-test-verdict: "pass: race tests of core/web, core/journal, core/phone green; page run in Chromium against the real server, failure path keeps the last state; 31 open questions read as the cockpit has them"
-hunt-verdict: "fail: a lane file that cannot be read hides tickets and events without a word (blocker), three smaller ones"
-round: 2
-back-from: testing
+review-summary: "The Overview on the phone opens with a new first tab, Summary, in four parts: what runs now, what happened since the last visit (3 to 7 lines, new ones marked), what waits for the person, and what comes next. jaira web builds it on the computer from the private journal, the tickets and the question files, so no Claude Code session has to run; it answers only a page unlocked with Face ID, and names each source it could not read while still showing the rest. The browser remembers per project how many journal lines were seen; 30 minutes away start a new visit. jaira web now also asks GitHub or GitLab for merges and releases itself, and background children are waited for, so none stays as a zombie."
+review-gaps: |-
+  note: edge: fix-now: core/web/ui/src/pages/waiting/ui/WaitingPage.svelte (readSummary) - when the journal cannot be read, jaira web answers lines 0 and the page stores that as what was seen; the next visit then marks every old line as new (ran visited() and happened() with lines 3, 0, 3: all three marked). Fix: say in the answer that the lines are unknown and do not note a visit then; one test
+  note: edge: fix-now: internal/cli/web_summary.go:77 and :36 - every lane warning is shown as "not every lane could be read, so tickets in it may be missing here", also a mere setup remark such as a wrong name in new-tickets. Fix: word it so that it holds for both, for example "the lanes of this board have a problem", with the reason behind it
+  note: edge: internal/cli/web_summary.go eventsOf (isTold) - any earlier done or merged line about a ticket hides its Finished line for good: a partial result written on Monday hides that the ticket was finished on Wednesday (ran eventsOf with a done line three days older: no Finished line). Needs a rule for which line still counts
+  note: limit: questions already answered in the chat can stay listed as open, because the cockpit leaves their files unsettled; the tab shows the newest three and the number of the rest
+test-verdict: "pass: at 39ad1297a race tests of internal/cli (web, phone, journal part), core/web, core/journal, core/phone green, page tests green, vet for Linux and Windows clean, shipped list complete; DoD 1-4 and 6-9 checked in the tree; page run in Chromium against the real server with a software passkey: first visit, return after a pause, slow ticket list, server error, Lock; a damaged lane, summary, journal and question file are named and hide nothing else; the change writes only the browser's own visit mark; whole suite: not run yet; DoD 5 is left for the person"
+hunt-verdict: "pass: bughunt done at 39ad1297a, 1 change (no blocker: a setup remark about lanes is worded as if tickets were missing; note for the review and the person), 0 pre-existing; the four findings of the first hunt are fixed"
+round: 3
+back-from: review
 back-by: lane
 back-count: 1
+review-verdict: "accept: the diff meets every definition-of-done item an agent can tick, no blocker; two small edges go back once to be closed first. Affected Go tests, all 160 page tests and a rebuild of dist (identical) are green; the whole suite was not run, and I did not open the page in a browser"
+review-round: 2
+review-verdict-gaps: |-
+  note: edge: fix-now: core/web/ui/src/pages/waiting/ui/WaitingPage.svelte (readSummary) - when the journal cannot be read, jaira web answers lines 0 and the page stores that as what was seen; the next visit then marks every old line as new (ran visited() and happened() with lines 3, 0, 3: all three marked). Fix: say in the answer that the lines are unknown and do not note a visit then; one test
+  note: edge: fix-now: internal/cli/web_summary.go:77 and :36 - every lane warning is shown as "not every lane could be read, so tickets in it may be missing here", also a mere setup remark such as a wrong name in new-tickets. Fix: word it so that it holds for both, for example "the lanes of this board have a problem", with the reason behind it
+  note: edge: internal/cli/web_summary.go eventsOf (isTold) - any earlier done or merged line about a ticket hides its Finished line for good: a partial result written on Monday hides that the ticket was finished on Wednesday (ran eventsOf with a done line three days older: no Finished line). Needs a rule for which line still counts
+  note: limit: questions already answered in the chat can stay listed as open, because the cockpit leaves their files unsettled; the tab shows the newest three and the number of the rest
+review-check: "1. stop a running jaira web, then: cd ~/projects/.worktrees/jaira-rjfnys && go run ./cmd/jaira web --no-open --port 7420 --allow-host \"$(tailscale status --json | python3 -c 'import json,sys; print(json.load(sys.stdin)[\"Self\"][\"DNSName\"].rstrip(\".\"))')\"  2. on the registered phone open the page, unlock with Face ID and tap Overview: Summary is the first tab and shows Now, Lately or Since you were away, Waiting for you, Next  3. close every Claude Code session and reload: the four parts are still there  4. seen by a person: stay away from the page for more than 30 minutes while work goes on, then open Overview again: what came since is marked new, and where the project stands is clear without asking  5. scroll down the tab: nothing moves sideways and no text is cut off  6. tap Lock: the Summary is gone until you unlock again"
+stop-after-fix: ""
 ---
 
 # jaira web: Tab 'Zusammenfassung' zeigt, was seit dem letzten Besuch geschah, was laeuft und was wartet
@@ -101,3 +114,19 @@ back-count: 1
 - **2026-12-26 18:25 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
 - **2026-12-26 18:27 · Sascha** — All four bughunt findings are fixed at their class: what lane files and boards say about themselves is named in the Summary and a ticket in an unreadable lane still counts as worked on (TestADamagedLaneIsNamedInTheSummary); bgrun waits for its child, so a long-running jaira web keeps no zombie (real binary: no defunct child after a sync); the cut goes by the journal line (TestEventsAreWhatAPersonAsksAbout); the tab tells an unread ticket list from an empty one and names what is missing from it (browser run with a slow list).
 - **2026-12-26 18:27 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:27 · Sascha** — critique, second pass: read only the answer to the four hunt findings; each is addressed at its class, nothing to add. optimize, second pass: nothing to remove.
+- **2026-12-26 18:27 · Sascha** — worked: critique on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:27 · Sascha** — worked: optimize on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:28 · Sascha** — waiting: race tests of internal/cli (web and journal part) and the second bug hunt since 18:28
+- **2026-12-26 18:29 · Sascha** — bughunt: change: internal/cli/web_summary.go:77 (worded at :36) - class: lane.Set.Warnings is taken as 'a lane could not be read', but it also carries setup remarks about lanes that were read fine (new-tickets rules, checkContracts, dropped protections, invalid context:, order, no requires-specified, setUp/migration); each shows as 'not every lane could be read, so tickets in it may be missing here' until somebody fixes the setup; example: .jaira/lanes/new-tickets names a lane the board does not have, every lane file is fine: the Summary says it may be incomplete although nothing is missing; edge, not a blocker: the card is false, the four parts above it are right and the real reason stands behind the colon; ran: scratch test on newPhoneBoard, problems [] before, that sentence after writing new-tickets
+- **2026-12-26 18:29 · Sascha** — hunt report: 1 finding, change, no blocker, as a note on RJFNYS | follow-up hunt: read as a diff since 697fb40c4 with the functions around it: core/bgrun/bgrun.go, core/web/summary.go, internal/cli/web_summary.go with its test, SummaryView.svelte, WaitingPage.svelte, model/summary.ts; read for the finding: lane loading in core/lane; Summary tests of internal/cli pass | not checked: built files in ui/dist only listed; the page was not run in a browser, the UI tests and the race detector were not run; the hunter had seen the whole ticket through 'jaira show' before reading the role, so this was not a blind look
+- **2026-12-26 18:29 · Sascha** — bughunt: done at 39ad1297a - 1 finding (1 change, 0 pre-existing) in 6 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/bgrun/bgrun.go core/release/notes/RJFNYS.md core/web/phone.go core/web/summary.go core/web/ui/dist/assets/index-B8X_UMJL.css core/web/ui/dist/assets/index-Bb3Ji4zF.js core/web/ui/dist/assets/index-BqJwkeba.js core/web/ui/dist/assets/index-_r5MX31n.css core/web/ui/dist/assets/index-pdq2MxJC.js core/web/ui/dist/index.html core/web/ui/src/pages/waiting/api/summary.ts core/web/ui/src/pages/waiting/model/overview.test.ts core/web/ui/src/pages/waiting/model/overview.ts core/web/ui/src/pages/waiting/model/summary.test.ts core/web/ui/src/pages/waiting/model/summary.ts core/web/ui/src/pages/waiting/model/visit.test.ts core/web/ui/src/pages/waiting/model/visit.ts core/web/ui/src/pages/waiting/ui/OverviewView.svelte core/web/ui/src/pages/waiting/ui/SummaryView.svelte core/web/ui/src/pages/waiting/ui/WaitingPage.svelte core/web/web.go core/web/web_test.go docs/PHONE.md internal/cli/web.go internal/cli/web_source.go internal/cli/web_summary.go internal/cli/web_summary_test.go
+- **2026-12-26 18:29 · Sascha** — waiting: race tests of internal/cli (web and journal part), place 1 in the queue since 18:20 because the machine is busy
+- **2026-12-26 18:32 · Sascha** — testing done, both verdicts pass. waiting: the fresh review (lane agent in its own tab) since 18:32
+- **2026-12-26 18:32 · Sascha** — worked: testing on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:38 · Sascha** — review: done at 39ad1297a
+- **2026-12-26 18:38 · Sascha** — review: fix-now: (1) WaitingPage.svelte readSummary: an unreadable journal is stored as 0 lines seen, so the next visit marks all old lines as new - do not note a visit when the lines are unknown, with a test; (2) web_summary.go:77/:36: a setup remark about lanes is shown as a lane that could not be read - word it so that it holds for both
+- **2026-12-26 18:38 · Sascha** — worked: review on opus-5-6 medium (by jaira move)
+- **2026-12-26 18:39 · Sascha** — stop-after-fix set by the worker: the review asks for two small fix-now edges, under 50 lines, no lock and no parser
+- **2026-12-26 18:40 · Sascha** — stop-after-fix cleared again: with its tests the fix changes 59 lines, over the limit of 50, so it is hunted like any other. Both fix-now edges are closed: an unreadable journal answers no line count and such a look is not noted as a visit (visit.test.ts 'a look that could not read the journal is not noted'), and a remark about lanes reads 'the lanes of a board have a problem'. The other two notes of the review stay as they are, for the person.
+- **2026-12-26 18:40 · Sascha** — worked: in-progress on opus-5-6 medium (by jaira move)
