@@ -10,7 +10,7 @@
   import * as NativeSelect from '@/shared/ui/native-select';
   import { Textarea } from '@/shared/ui/textarea';
   import { createTicket, fetchForm } from '../api/write';
-  import { draftFrom, keeper, newDraft, offeredOnly } from '../model/draft';
+  import { draftFrom, keeper, keptAs, newDraft, offeredOnly } from '../model/draft';
   import { outcome } from '../model/ticket';
   import type { Created, TicketForm } from '../model/types';
   import { useWriter } from '../model/writer.svelte';
@@ -42,11 +42,11 @@
   const result = $derived(made && outcome(made));
 
   $effect(() => store.keep(draft));
-  // Takes over what another tab wrote; not while this one sends its own.
-  function takeOver(): boolean {
-    const news = busy ? undefined : store.news();
+  // Takes over what another tab wrote, while this one sends its own too: what
+  // is sent is a copy.
+  function takeOver() {
+    const news = store.news();
     if (news) draft = draftFrom(news.kept, newId());
-    return !!news;
   }
 
   $effect(() => {
@@ -71,13 +71,15 @@
     error = '';
     missing = [];
     made = undefined;
+    const sent = $state.snapshot(draft);
     try {
-      made = await createTicket(ticket, await writer.signing(draft.id));
-      busy = false;
+      made = await createTicket(sent.ticket, await writer.signing(sent.id));
+      takeOver();
       // What another tab typed since is not what was sent, and stays.
-      if (!takeOver()) draft = newDraft(newId());
+      if (keptAs(draft) === keptAs(sent)) draft = newDraft(newId());
       oncreated();
     } catch (err) {
+      takeOver();
       error = failed(err as Error);
       missing = err instanceof Refused ? err.missing : [];
     } finally {
