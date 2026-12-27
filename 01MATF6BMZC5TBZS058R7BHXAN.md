@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:16Z
+updated-at: 2026-12-27T21:11:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -40,7 +40,8 @@ assigned-by: Kinan
   proof: untouched() in internal/cli/web_ref_decide_test.go; TestWebMovesACardWithoutACurrentFile, TestWebClaimsATicketWithoutACurrentFile (assignee kept)
 - [x] Remote not reachable, or changed by somebody else meanwhile: the page says so and writes nothing; one such ticket in a bulk move does not stop the others
   proof: TestWebMoveThatCannotBeWrittenWritesNothing, TestWebBulkMoveOverFileRefAndBehind, TestWebBulkMoveOfflineAsksOnce; e2e 'read it again' with the other cards landing
-- [ ] Go tests, an e2e test, release note and design spec cover it
+- [x] Go tests, an e2e test, release note and design spec cover it
+  proof: Go tests above, e2e/move.e2e.ts, core/release/notes/7BHXAN.md, docs/superpowers/specs/2026-12-19-web-board-design.md
 - [ ] Assignee on a ref, as on a file: a move that takes up a card of nobody (drag, picker, bulk) claims it for the person on the page, and assigned-by says so; a decision (a move out of a lane a question or a person holds, an answer, Accept) keeps the assignee, also nobody; a refused move sets none. One table test over ref and behind
 - [ ] Each card in a bulk move names the version it was shown in: a card without a current file that changed since, or that names no version, is refused alone with 409 and nothing written; ids and version keys take any spelling, two different versions for one ticket are 400 for that ticket alone. After such a refusal in the dialog the typed text stays and the next press lands on what the board shows then
 - [ ] Claim and release judge the ticket that is written, after the fetch: a claim another session took meanwhile is refused with 409, a rejected ticket too; the assignee stays; a claim made in the page does not let a decision pass over a change of somebody else that came in with it
