@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T07:26:57Z
+updated-at: 2026-12-27T07:58:35Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2485934"
 claimed-at: 2026-12-27T07:26:57Z
@@ -159,3 +159,4 @@ Read and let stand:
 - refsync.Reject with an old file: safe. 'jaira reject' and R on a card with an old file still go to Store.Reject and are refused as stale, because their ticket is not ReadOnly. Only a card read as ref-only whose file arrived and went old meanwhile now lands on the ref; a current file is still refused.
 - File away e2e: a race of the test only. It runs 'jaira show' right after the click on Restore, before the page has answered; no decision hangs on restore, so no pre-read there is right.
 - seen.ts is small enough; nothing to cut.
+- **2026-12-27 07:58 · Kinan** — round 4 (in-progress): POST notes answers noted {from,to}; from is read inside the write, the page carries the begun version only from there. Checked other writes: assignee names its version and Rewrite checks it after the fetch; Accept, Give back, answer and reject do the same. Milestone writes do not change the ticket, so their pre-read is dropped (it could only carry somebody else's write). dod/tags/claim/release keep the pre-read (critique).
