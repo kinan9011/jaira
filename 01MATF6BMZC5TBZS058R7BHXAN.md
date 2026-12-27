@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:36Z
+updated-at: 2026-12-27T21:11:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -52,7 +52,8 @@ assigned-by: Kinan
   proof: TestWebClaimsATicketWithoutACurrentFile, TestWebMoveThatCannotBeWrittenWritesNothing, TestWebBulkMoveOfflineAsksOnce, TestWebClaimAndMoveOnAnOvertakenQueuedWrite; lost race: the push lease in refsync.Rewrite and edit.refWriteErr, no dedicated test per action
 - [x] Permissions: a card of a colleague on its ref is refused with not_owner outside the lanes of a person unless forced, as with a file; through --allow-host move, claim and release answer 403
   proof: TestWebMovesACardWithoutACurrentFile/*/"grace"/* (not_owner, force); core/web TestHub guard rows for move, bulk, claim, release (hub_test.go)
-- [ ] Pull, Release, Rewrite and Reject of core/refsync refuse a ref that carries another ticket, or none, in one shared function; one table test over the four
+- [x] Pull, Release, Rewrite and Reject of core/refsync refuse a ref that carries another ticket, or none, in one shared function; one table test over the four
+  proof: refsync.go readTicket; TestARefThatCarriesAnotherTicketTakesNoWrite
 - [ ] acceptance rule: refusing a drop the person has to repeat is better than moving a ticket in a state they did not see
 
 ## Options
