@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T21:11:20Z
+updated-at: 2026-12-27T21:11:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-1367407
 claimed-at: 2026-12-27T19:29:59Z
@@ -40,6 +40,7 @@ review-gaps: |-
   3. folded: fetchFor returns fetchOutcome, no copying field by field in Move and MoveMany; expected texts in web_accept_test.go that the loop replaced at once
   4. fixed: a refusal for a ticket with no current file here names 'jaira pull <id>' before 'jaira dod', 'jaira set' and 'jaira receipt', which refuse without it
   5. left: the process group kill in core/queue/run_unix.go is a different thing (process tree, guard, usage), not shared with core/gitref/kill_unix.go
+test-verdict: "fail: e2e 291/293: 'Accept from the page fetches work that is only on the remote' fails 5 of 5 (words changed in 7d3ea671e, e2e not updated); DoD 6 unmet on ref/behind tickets (names a drag that is not offered); npm test 539/539, dist unchanged, Go green except the 2 known role failures; DoD 13 left for the person"
 ---
 
 # Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
