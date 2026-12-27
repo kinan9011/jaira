@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:43:47Z
+updated-at: 2026-12-27T12:43:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-3137219
 claimed-at: 2026-12-27T12:40:23Z
@@ -79,3 +79,7 @@ Limit taken: with a filter that hides the whole last lane, List leaves that lane
 Tried in Chromium at 390px touch: a lane folded from 900px down comes back into view with the focus on its button; folds under a filter reset with the filter and survive a live refresh, the kept lanes stay as they were; the read-only mark shows in List (open until now); no sideways scroll at 320px; with List stored, 1200px shows the normal board. Lane buttons are 44px high.
 Small, left as they are: 1. The switch buttons are 36px high and File away 28px; both come from the shared Choice and .btn.sm, not from this change. 2. After m moves the current card into a folded lane, no card has the focus and the next j starts at the first card on screen.
 New screenshots lie beside the older ones: lane button light and dark, sticky header, read-only, no match, 320px, 1200px with List stored.
+- **2026-12-27 12:43 · Kinan** — optimize: merged feat/web-board (1b507ce0d, with RNHVRK) as b4a88b50a. Only dist/index.html conflicted; dist is rebuilt from the merged source. BoardPage.svelte, move.e2e.ts and the design spec merged cleanly, both sides kept.
+Ran on b4a88b50a: npm test 538/538; a fresh build equals the committed dist; 24 of 24 e2e cases in Chromium (switch, create buttons, File away, empty board, phone width). Item 4's proof names the state before the merge: the full e2e and the Go suite have not run on the merge.
+Tried on a throwaway board at 390px and 320px: the header's create button and the switch do not overlap, no sideways scroll. A ticket made under a filter that does not match it shows in the unfolded lane.
+Limit, left as it is: in List without a filter a new ticket opens in the panel; after closing it, it lies in the Backlog lane, which stays folded and only counts one more.
