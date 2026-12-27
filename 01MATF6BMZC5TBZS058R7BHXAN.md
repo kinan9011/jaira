@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T16:37:32Z
+updated-at: 2026-12-27T16:37:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-607760
 claimed-at: 2026-12-27T16:34:41Z
@@ -73,3 +73,5 @@ assigned-by: Kinan
 1. Version per ticket: a map {id: version} in the bulk route, like from and shown. The board JSON has no version today, so the card gets one, only where a file here is missing or old.
 2. Claim on pull: a card of nobody is claimed when it is taken up, as with a file; without that the gate refuses it for its missing assignee. Leaving a lane of a person or of a question, or answering, is a decision and keeps the assignee. That is the split 6WAKAA asked for and fits DoD 4: such a move is the action that sets the assignee.
 3. Commits and bug hunt: inOwnTree as it is. 2YEXWV adds the remote branches there; nothing for it is planned here.
+- **2026-12-27 16:37 · Kinan** — pre-process, why the page sends no version for a card with a current file: a refused move on a file saves the typed question, reason or outcome into the file, so Retry with the version from the drop would be refused by our own write. Also an agent that writes a note during a drag would refuse the drop, which passes today. Lane and question (from, shown) guard such a card as before. A file that goes old during the drag names no version and is refused; the version is then read again and the next press lands on the ref.
+Fingerprint: Scan hashes updated_at, which has one second. With a version on the card a second write in the same second would go unseen.
