@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:26:22Z
+updated-at: 2026-12-27T00:26:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-26T23:58:29Z
   proof: internal/cli/web_write_test.go TestWebSetsTheAssigneeInAFileAndOnARef (input table, NUL 400)
 - [x] Two writers and half failures: a write of another clone between read and write answers 409; a refused push or an unreachable remote leaves the ref-only ticket unchanged and says so; an answer lost on the way and pressed again writes once
   proof: internal/cli/web_write_test.go TestWebAssigneeThatCannotBeWrittenSaysSo; core/web/change_test.go (sent twice: made)
-- [ ] Permissions: through --allow-host PATCH tickets/{id} still answers 403, and a change signed for another project is refused, covered by tests
+- [x] Permissions: through --allow-host PATCH tickets/{id} still answers 403, and a change signed for another project is refused, covered by tests
+  proof: core/web/hub_test.go TestHubAllowHostReadsEveryProjectAndNeverWrites (PATCH 403); core/web/change_test.go (signed for another project)
 - [ ] seen by a person: on a registered phone through Tailscale (HTTPS), open a ticket under Board, unlock with Face ID, change the assignee, and see the new name there and on the computer
 
 ## Options
