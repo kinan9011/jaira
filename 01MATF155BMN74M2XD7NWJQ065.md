@@ -1,7 +1,7 @@
 ---
 id: 01MATF155BMN74M2XD7NWJQ065
 title: "Web board: collapse or expand all epics on the Epics page with one click"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:29:37Z
+updated-at: 2026-12-27T02:29:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-4061488
 claimed-at: 2026-12-27T02:24:42Z
@@ -45,6 +45,7 @@ review-check: |-
   4. Click '1 ticket' under beta, then reload the page: only beta is open, and the button says 'Collapse all'.
   5. Open Filters, type ticket into Search and click outside the menu: all three lists are open, 'Collapse all' is grey, and a click on '1 ticket' folds nothing.
   6. Click the x beside 'search: ticket': only beta is open again, as you left it in step 4.
+given-back: 0 before round 1
 ---
 
 # Web board: collapse or expand all epics on the Epics page with one click
