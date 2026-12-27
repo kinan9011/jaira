@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:08:20Z
+updated-at: 2026-12-27T02:08:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-1806174
 claimed-at: 2026-12-27T02:04:56Z
@@ -80,3 +80,11 @@ claimed-at: 2026-12-27T02:04:56Z
 - A nearer model is master's features/write-ticket/ui/NewTicketForm.svelte (git show f632334c1:<path>): fields, item list, tags. Its look (tailwind, Face ID, localStorage) does not fit this page.
 - Of what PKKCQJ removed on the server only the refusal changes. CreateTicket in internal/cli/web_write.go is still complete.
 - The milestone form is not moved onto the shared frame: Esc while it is sending closes it and reports the refusal on the page, and e2e tests pin that.
+- **2026-12-27 02:08 · Kinan** — pre-process, decisions a reader may question:
+- Default place of a milestone from the header: a swimlane of its own, like the far [+]. Not 'after the selected one': the page always selects a box by itself, so the person would get an arrow nobody asked for. More than one predecessor: Edit, as today.
+- Epic in the same create: two requests from the page. A failed second one leaves a good ticket, so the dialog says so and has no Create any more.
+- --allow-host: no button at all. The server answers 403 to every such write, and nobody should type five fields on a phone to learn that. A broken repository keeps the disabled button of today.
+- The button today is on but does nothing while no repository is loaded; it goes off then.
+- The new ticket opens in the panel, as a follow-up does: warnings of an unsent write are shown there, and at 390px its lane may be off screen.
+- A ticket made here is a file in the served checkout and on its ref (jaira create leaves only the ref). So it can be moved from the page at once. That is how follow-ups work today and stays.
+- Left out: keeping a half-typed form over Esc or a reload, new tag names in the form (the panel adds them), pasted '- [ ]' marks being stripped.
