@@ -1,7 +1,7 @@
 ---
 id: 01MATKVYTH23RSCH5EXJRNHVRK
 title: "Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,9 +19,15 @@ tags:
 blocked-by: []
 related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
-commits: []
+commits:
+  - b337e13eaf31cf09e29c91ff1dfa2f7cfb97c267
+  - 041a33ff780c8bc992b79342ab78aaa4d092ff92
+  - 368106d26fd4fba056c58d86500f0add781dc671
+  - c8ebfa6554b12aac3c1ca16443e80fb4291a416e
+  - 1b507ce0d3a58a5904222da64eac5c985b57edfa
+  - ccf03d12e644ebc97aa671a46917b042092f5944
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T13:37:30Z
+updated-at: 2026-12-27T13:37:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
