@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T21:30:56Z
+updated-at: 2026-12-27T21:31:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -54,7 +54,7 @@ claimed-at: 2026-12-27T21:30:56Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] merge check: feat/2yexwv and feat/7bhxan are in this branch; take noted(), readTicket and pageErr/pageWords (internal/cli/web_words.go) as they are there, write no second one
+- [x] merge check: feat/2yexwv and feat/7bhxan are in this branch; take noted(), readTicket and pageErr/pageWords (internal/cli/web_words.go) as they are there, write no second one
 - [ ] core/edit: split the change function out of Patch, Checklist, AddItems and Tag (as NoteChange); the lane check (Writable) runs inside each change, on the ticket that is written. The old functions keep their order, messages and signatures, so the CLI and the terminal board stay as they are. Test: core/edit TestTheChangesRefuseInsideTheWrite (unknown lane, item gone, stale version); existing core/edit and internal/cli tests unchanged
 - [ ] internal/cli/web_write.go: PatchTicket and SetItem go through edit.Write with the version of the request as ifVersion; AddItems and SetTags through noted(). Each answer is the ticket that write left, never a later read. The tag list .jaira/tags is written only after the ref took the tag. Test: TestWebEditsATicketWithoutACurrentFile (ref, behind, file x title, goal, context, body, tier, question, mode, waiting_on, item state/text/proof, new item in dod/plan/after-done, tag on/off; ref written, untouched(), assignee and assigned-by kept, same result as on a file), TestWebAnswerOfARefWriteIsThatWrite (a teammate writes before the answer)
 - [ ] the same writes refused: TestWebEditThatCannotBeWrittenWritesNothing (offline, push denied, lost race, other version, ref gone, rejected, queued write x field, item, new item, tag; ref unmoved, file unchanged, no line in .jaira/tags). TestWebRefusesARefOnlyAndAStaleTicket turns into the 200 cases
