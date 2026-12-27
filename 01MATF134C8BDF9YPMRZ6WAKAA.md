@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:07:14Z
+updated-at: 2026-12-27T09:07:24Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1067799"
 claimed-at: 2026-12-27T09:07:14Z
@@ -34,13 +34,7 @@ round: 5
 back-from: review
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: edge: fix-now: core/release/notes/6WAKAA.md line 7 is untrue in two cases. (a) The ticket changed its LANE while a Give back or Reject dialog is open: every further press is refused until the dialog is closed (shown in a browser, 3 presses). (b) The ticket has a current file here and the teammate's write is not fetched yet: the press is not refused. Say both in that line, and (a) in the design spec under "What a decision names". A changed question alone is fine: the second press lands, contrary to the bughunt note of 08:13.
-  note: edge: fix-now: internal/cli/web_write.go Reject: on a ticket whose file is old, or that is only on its ref, the rejection is written with 'commits: []'; on a current file the commits are recorded (shown in a browser: old [], ref only [], file 1 commit). For the old file this path is new with this ticket. Fix: merge the commits derived as Accept does (inOwnTree) into the ticket inside the check, and test it. Git still holds the commits as long as their branch exists.
-  note: edge: fix-now: internal/cli/web_write.go Reject does not ask w.unseen, as move and answer do: a file whose unsent write was overtaken on the remote is rejected on a state the page never showed. Older than this ticket (fb45787863), but the same rule in the same function; one call and a test, and the release note line on overtaken writes then names Reject too. Read in the code; reproduced by the bughunt of 05:23, not again here.
-  note: elsewhere: new ticket: internal/cli/web_move.go moveOne and web_write.go Reject, on a CURRENT file: a teammate's write that is not fetched yet refuses nothing. Accept and Reject then land, are merged with the teammate's note and sent, though the person never saw it. Give back and an answer are saved here only, the card says Unsent and a red line in the panel says "held, not sent" and names 'jaira resolve' in a terminal; the remote keeps the old lane and the teammate's note. Older than this ticket: Give back and Reject do the same on 35303477e. A fix needs a fetch before the decision and a rule for offline.
-  note: elsewhere: 'jaira resolve <id> --take-ours' on such a held Give back sends it and the teammate's note is gone from the ticket; it stays only in the history of the ref. Two notes added at the same place count as a conflict of the whole body (core/refsync/ticketmerge.go). Older than this ticket; new ticket.
-  note: limit: dragging a card and the lane picker name no version; on a ticket without a current file they are refused. That is 7BHXAN.
+review-gaps: "none to cut in 03df0e3fd (only that commit was read). Left as it is: the commit write inside Reject's check repeats two lines of core/move apply and Store.StampCommits, but those write another document (a move, a file) and a shared helper would save nothing; inOwnTree(gate.Env{}) builds an unused Hunt closure, which costs nothing; the worktree setup in TestWebRejectOnARefRecordsTheCommits resembles the Accept test, whose order of steps differs."
 test-verdict: "pass: at ebb397c05 npm test 522/522, dist equals fresh build, go test ./... 47 ok, only core/role fails on the two known TestReap*SSHAlias*, full e2e 275/276 (1 load flake, 3/3 alone); browser desktop+390px with two clones: Give back/Reject/answer refused then landed on ref, outdated, fetched current file, text kept, own note/assignee in between ok; plain accept/give back/answer from own worktree leaves served status clean, assignee kept; edge: unfetched current file (pre-existing, noted)"
 hunt-verdict: "pass: bughunt done at ebb397c05, diff since f8f46523a, 2 change edges (Reject on behind ticket stamps no commits; dialog stays refused after lane/question change), 0 blockers, 0 pre-existing"
 review-verdict: "accept: no blocker; every definition-of-done item holds for a ticket that is only on its ref or has an old file here. Three fix-now edges go back once: an untrue release note line, Reject without commits, Reject on an overtaken file. For the person to know: on a current file a teammate's write that is not fetched yet does not stop a decision, as before this ticket. The whole Go suite was not run here (tests: affected)."
