@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:24:11Z
+updated-at: 2026-12-27T02:24:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1474159
 claimed-at: 2026-12-27T01:41:51Z
@@ -29,6 +29,7 @@ outcome-resolves: "One button folds/unfolds every shown epic and follows single 
 review-summary: none
 review-gaps: none
 test-verdict: "pass: at 9919eeb59 go build+vet core/web, go test -race core/web core/release internal/wintrap, core/role shipped test all RC=0; npm test 521/521; e2e file 259/260, the one failure (note-asked-first, Board move dialog, not epics) passed 3/3 alone; committed dist equals a fresh build; DoD 1-7 verified; tried on a throwaway board at 1440 and 390px: folded start, button, by hand, reload, filter on/off, new epic, keyboard, two repos, broken and refused storage, no page errors; button sits right in the heading; two tabs: last write wins (edge note)"
+hunt-verdict: "pass: bughunt done at 9919eeb59, 1 change (two tabs overwrite remembered folds, not a blocker, note for the person), 0 pre-existing"
 ---
 
 # Web board: collapse or expand all epics on the Epics page with one click
