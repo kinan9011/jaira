@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:55:51Z
+updated-at: 2026-12-27T23:55:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: internal/cli/web_ref_edit_test.go TestWebEditsATicketWithoutACurrentFile; e2e 'fields, checklist and tags of a ticket on its ref|behind are edited in the panel'
 - [x] Archive and delete work on a ref-only ticket, with the same confirmation as for one with a file
   proof: web_ref_file_test.go TestWebFilesATicketWithoutACurrentFile, TestWebDeletesATicketWithoutACurrentFile; e2e 'archive, Undo, file away and delete a ticket on its ref'
-- [ ] The same works for a ticket whose file here is older than its ref, and no unsent change in that file is lost
+- [x] The same works for a ticket whose file here is older than its ref, and no unsent change in that file is lost
+  proof: same tests, place behind; core/refsync/remove_test.go TestFileCopyKeepsTheOldFileAside and TestRemoveTakesTheRefThatWasRead
 - [ ] No ticket file is left in the served checkout, and the assignee changes only when the person edits it
 - [ ] Remote not reachable, or changed by somebody else meanwhile: the page says so, writes nothing and keeps the typed text
 - [ ] The panel and the card no longer call such a ticket read only or name 'jaira pull'
