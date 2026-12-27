@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T23:59:10Z
+updated-at: 2026-12-27T23:59:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-3279131
 claimed-at: 2026-12-27T23:47:02Z
@@ -36,13 +36,14 @@ review-gaps: |-
   note: elsewhere: core/phone/verify.go, open(): the refusal "the session was not signed by the phone <name>" tells somebody without a valid signature the name of a registered phone; the passkey ids it takes are public in GET /api/phone; there before this change, a new ticket
 test-verdict: "pass: at 18f456999 npm test 543/543, npm run build leaves dist unchanged, whole e2e file 289/289; go core/web core/phone core/release internal/wintrap (-race), core/role shipped-version, internal/cli -run 'Phone|Web' green; by hand at 390 px the look-first warning stays through unclear, locked, offline, a real refusal and a reload, one ticket is made, two parallel replays of its request are refused. DoD 12 (real phone) is left for the person"
 hunt-verdict: "pass: bughunt done at 18f456999, 0 change, 0 pre-existing"
-review-verdict: "accept: no blocker; signature, replay protection and what a phone may set hold; two small edges are to be closed before the merge (fix-now). DoD 12 is open for a person with a real phone"
-review-round: 1
+review-verdict: "accept: no blocker; definition of done 1 to 11 hold in the code, and signature, replay, registration, Face ID, origin and size checks run before anything is written. Item 12 (a real phone) is open for a person; the whole test suite still has to run before the pull request"
+review-round: 3
 review-check: "1. On the computer run: cd ~/orca/workspaces/jaira/.worktrees/web-board-B39BDQ && docker run --rm -u $(id -u):$(id -g) -v \"$HOME\":\"$HOME\" -v /tmp:/tmp -e HOME=\"$HOME/.cache/jaira-go-home\" -e GOFLAGS=-buildvcs=false -w \"$PWD\" golang:1.27 go build -o /tmp/jaira-b39bdq ./cmd/jaira && /tmp/jaira-b39bdq web --no-open --port 7421 --allow-host <machine>.<tailnet>.ts.net (your own HTTPS name; send the proxy there with 'tailscale serve --bg 7421'; the phone must be registered, see docs/PHONE.md); it prints an address on port 7421  2. On the phone open https://<machine>.<tailnet>.ts.net/ and choose a repository that is a main checkout, not a linked worktree: its board shows Create ticket at the top  3. Tap Create ticket, then 'Unlock with Face ID to create': Face ID asks once, and the unlock button disappears  4. Fill in every field with the on-screen keyboard open: the page does not zoom, and every field and the Create ticket button can be scrolled into view above the keyboard  5. Press Create ticket: the form closes and the new ticket opens on the phone with your text  6. On the computer open http://127.0.0.1:7421/ and choose the same repository: the ticket is in the backlog exactly once (definition of done 12)"
 review-verdict-gaps: |-
-  note: edge: fix-now: DoD 11, on the computer a refusal after a lost answer drops the warning "may already exist" (core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87, draft.sent = lost); run in a browser: answer lost with the ticket made, next press refused with 409, page reloaded, no warning, next press made a second ticket; fix: keep draft.sent when it was already true before this press, show the warning with the refusal too, and extend the e2e test "what was typed into Create ticket survives"
-  note: edge: fix-now: a signed request over 1 MiB is answered "the request cannot be read; reload the page", and a reload never helps (core/web/phone.go:266, readBody); run in a browser with 300000 quotes in Context; nothing is written and the text stays; fix: name the limit on *http.MaxBytesError as decode in core/web/write.go:341 does, with a Go test
+  note: edge: while a message of a send or the "may already exist" warning stands, a failed or cancelled Face ID unlock says nothing (core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte, error={error || signing?.unread}); nothing is sent and the Unlock button stays; fix: show both texts
   note: limit: a number is remembered for 30 days; a form whose answer was lost and that is sent again later than that makes a second ticket (core/phone/change.go:14, said in docs/PHONE.md)
+  note: limit: after "is there already" the form keeps its text under a new number and shows no warning when it is opened again, so one more press makes a second ticket (CreateTicketDialog.svelte, byPhone, e.before); the person was told once and the ticket was offered to open, as docs/PHONE.md says
+  note: elsewhere: core/phone/verify.go, open(): the refusal "the session was not signed by the phone <name>" tells somebody without a valid signature the name of a registered phone; the passkey ids it takes are public in GET /api/phone; there before this change, a new ticket
 round: 3
 back-from: critique
 back-by: lane
