@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T17:10:57Z
+updated-at: 2026-12-27T17:10:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205765
 claimed-at: 2026-12-27T17:07:49Z
@@ -78,3 +78,9 @@ claimed-at: 2026-12-27T17:07:49Z
 - complete() is only asked by the computer's route when follows is blank. The phone always asks it and takes no follows and no lane, or a signed request could go past the required fields or land outside the first lane.
 - From outside the button shows on the board to everybody, not only to a registered phone: which it is, is known only after a question to the server. The dialog then says how to register, as the assignee does.
 - Not a question for a person: the form keeps its text over Cancel too (definition of done 4: until created or emptied).
+- **2026-12-27 17:10 · Kinan** — pre-process, limits and practical things.
+- Limits: two tabs of one browser share a draft, the last letter typed wins; on the computer no number protects a repeated press, the message 'may already exist' stays as today. A number is known for 30 days. If jaira web dies between making the ticket and filing the answer, the page can only say 'look at the board'.
+- Left out: a button that empties the form, a phone writing for a linked worktree, creating follow-ups, epics or milestones from a phone. A clicked [+] on the Roadmap still opens its dialog from outside and ends in 403, as RNHVRK left it.
+- e2e over plain HTTP cannot sign: OriginOf wants https. RN34DW proved the way with a throwaway script (https://board.test routed to loopback, CDP authenticator). 'jaira web phone add' wants a person at a terminal: do not fake one, write the fixture key into the test's own JAIRA_HOME (fields: core/phone/verify.go Phone, file: core/phone/registry.go).
+- Neighbours: 2YEXWV changes Ask.svelte, actions, web_move.go, MoveInput; 7BHXAN changes web_write.go (notes, claim), core/web/write.go, edit-ticket/api/write.ts. This plan touches none of those files' changed parts; shared are index.ts of edit-ticket, move.e2e.ts, the spec, App.svelte perhaps, and dist (never merge dist by hand, build it).
+- Go runs in docker: docker run --rm --init -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Big runs under: flock ~/.cache/jaira-heavy.lock.
