@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:32:58Z
+updated-at: 2026-12-27T16:33:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-478269
 claimed-at: 2026-12-27T16:28:01Z
@@ -63,6 +63,7 @@ claimed-at: 2026-12-27T16:28:01Z
 - [ ] Offline answer: MoveNotes gets fetch_error, shown by moveNote in notices.ts; a needs_commits or hunt refusal says the same in its text; a ticket with no current file here is refused at once when the fetch got no answer, before its own fetch could hang. Tests: TestWebAcceptOffline (file lands with fetch_error, file without commits 409, ref nothing written), notices.test.ts
 - [ ] core/web MoveInput gets confirm [{n, text}]; moveOne takes it only on the board's accept and only with version, ticks each item inside Stage with SetItemState and SetItemProof ('confirmed by <actor> in the web board on <date>', after a proof already there), refuses a number whose text differs or that is settled, and then always writes through edit.Write, so core/move judges and writes in one callback for a file as well. A bulk move takes none. Tests: TestWebAcceptConfirmsCriteria and TestWebAcceptRefusedTicksNothing, both over ref, behind and file; proof kept, CRLF body, two items with the same text
 - [ ] internal/cli/web_move.go: pageWords(violation) rewrites the text of a refused move by its gate code, core/gate stays as it is: tick it in the Accept dialog, set the assignee in the panel, Give back, Move anyway; the terminal command stays only for what the page cannot do (push a branch, a receipt, record commits by hand, a plan step on a ticket without a current file). Same for the stale, unsent and left-behind refusals of Accept, Give back, Reject and an answer. Test: TestWebRefusalsNameThePage, a table over every gate code that fails on a new code without a row
+- [ ] core/web/ui: panel.accept_confirms from web_panel.go (the terminal lane requires-non-model-signal); confirms(ticket) in model/panel.ts gives the open criteria (todo, doing). With some, the Accept button and the key a open Ask.svelte with a new kind 'accept', else accept() goes at once as today. Tests: web_panel_test.go, panel.test.ts
 
 ## Progress
 - **2026-12-27 16:27 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
