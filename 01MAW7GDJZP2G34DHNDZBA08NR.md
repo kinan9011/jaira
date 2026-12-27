@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:46:24Z
+updated-at: 2026-12-27T17:46:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205069
 claimed-at: 2026-12-27T17:07:48Z
@@ -34,7 +34,8 @@ claimed-at: 2026-12-27T17:07:48Z
   proof: TestWebWaitingKnowsEveryNameOfMine (internal/cli/web_waiting_test.go): failed before the fix, passes after
 - [x] A ticket assigned to somebody else is not listed, also when the names look alike
   proof: TestWebWaitingKnowsEveryNameOfMine: gitad, gitada2, Ada, Ada Lovelace, gitada@example.org are not listed
-- [ ] The waiting page and the board agree on which tickets are the person's own, by one shared rule
+- [x] The waiting page and the board agree on which tickets are the person's own, by one shared rule
+  proof: internal/cli/web_waiting.go uses coreidentity.Matcher like web_board.go; same test compares list and gone with card.AssigneeMe
 - [ ] A release note tells the reader about it
 
 ## Options
