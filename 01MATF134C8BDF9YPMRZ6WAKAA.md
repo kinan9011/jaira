@@ -22,10 +22,10 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T05:24:00Z
+updated-at: 2026-12-27T05:24:27Z
 updated-by: Kinan
-claimed-by: ""
-claimed-at: ""
+claimed-by: "DZQ75T-3945051"
+claimed-at: 2026-12-27T05:24:27Z
 outcome-what: "Web board decides tickets on their ref (ref-only or file behind) via edit.Write/refsync.Rewrite and move.Request.Write/Check. Round 2: a move, answer or reject that names no version on a ticket with no current file is 409 and writes nothing, so a bulk move takes no such ticket; reject checks the version after the fetch (refsync.Reject); dead Reload dropped; the queued-write refusal no longer sends the person to a terminal. Merged feat/rn34dw and feat/web-board, dist rebuilt."
 outcome-why: "The panel told the person to run 'jaira pull' before they could decide; round 1 let a press land on a state the page never showed."
 outcome-resolves: "Accept, Give back and answer work on ref-only and behind tickets with no file written and assignee unchanged; a press on a state the person did not see is refused, keeps the text, and the next press lands (TestWebDecisionWithoutAVersionOnATicketThatWentStale, e2e meanwhile ref/file). Checked: concurrency (version on the written ticket, lease), error paths, input, permissions. On 0db147180: npm test 521/521, full e2e 265/265, Go ticket/refsync/edit/move/lane/web/internal cli/tui and tests-always ok, go vet ok."
