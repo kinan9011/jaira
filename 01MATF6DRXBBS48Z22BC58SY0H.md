@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:55:56Z
+updated-at: 2026-12-27T23:55:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: same tests, place behind; core/refsync/remove_test.go TestFileCopyKeepsTheOldFileAside and TestRemoveTakesTheRefThatWasRead
 - [x] No ticket file is left in the served checkout, and the assignee changes only when the person edits it
   proof: TestWebEditsATicketWithoutACurrentFile checks the file here and assignee/assigned_by after every write; e2e held() unchanged
-- [ ] Remote not reachable, or changed by somebody else meanwhile: the page says so, writes nothing and keeps the typed text
+- [x] Remote not reachable, or changed by somebody else meanwhile: the page says so, writes nothing and keeps the typed text
+  proof: TestWebEditThatCannotBeWrittenWritesNothing, TestWebFilingHalfFailures; e2e 'survives an unreachable remote' and 'a teammate writes a ticket ... while it is edited'
 - [ ] The panel and the card no longer call such a ticket read only or name 'jaira pull'
 - [ ] Go tests, an e2e test, release note and design spec cover it
 - [ ] File away works on such a ticket too, as the panel offers it for one with a file: only from the last lane and with no open after-done step
