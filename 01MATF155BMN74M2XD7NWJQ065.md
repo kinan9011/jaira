@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:29:40Z
+updated-at: 2026-12-27T09:54:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-4061488
 claimed-at: 2026-12-27T02:24:42Z
@@ -89,3 +89,4 @@ given-back: 0 before round 1
 - **2026-12-27 02:24 · Kinan** — testing: note: edge: two tabs on the Epics page overwrite each other's remembered lists (confirmed here: tab 1 unfolds alpha, tab 2 unfolds beta, alpha folded after reload); only a view preference is lost, see the bughunt note. Fix if wanted: remember() in EpicList.svelte starts from stored() instead of the copy read at mount, plus a two-page e2e case.
 - **2026-12-27 02:29 · Kinan** — review: checked by hand at 9919eeb59 with a build of this worktree: the review-check steps in Chromium and Firefox, plus close/reopen of an unfolded epic and 390px. Epic e2e 11/11, npm test 521/521, go test core/web core/release internal/wintrap and the role version test ok, dist rebuild identical. Not run: the full e2e file (testing had 259/260, its one failure passed alone) and the whole Go suite.
 - **2026-12-27 02:29 · Kinan** — review: done at 9919eeb59
+- **2026-12-27 09:54 · Kinan** — accepted by Kinan in the session of 2026-12-27; the agent only carried out the move to done
