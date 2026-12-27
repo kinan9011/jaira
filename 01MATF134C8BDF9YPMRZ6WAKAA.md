@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T04:29:13Z
+updated-at: 2026-12-27T05:23:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-2810182
 claimed-at: 2026-12-27T04:29:13Z
@@ -139,3 +139,4 @@ For 7BHXAN: ClaimOnPull is off for every move on a ref, not only for decisions, 
 - Merges: assign.go keeps edit.Write and takes CleanLine from RN34DW; places.ts and places.json agree; dist is identical to a fresh build of HEAD.
 - Ran: go test ./internal/cli -run "TestWeb(Decision|Reject|Places|Bulk|Move|Assign|Search)" ok. No e2e run in this lane.
 - **2026-12-27 04:28 · Kinan** — optimize: only small cleanups, almost all in tests. Ran: go test ./internal/cli -run TestWeb, ./core/refsync -run Rewrite, ./internal/wintrap, and the core/role check, all ok. The page did not change, so no dist build and no e2e run.
+- **2026-12-27 05:23 · Kinan** — bughunt: change: blocker: core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:17-20 (held), with ui/Ask.svelte:65 and widgets/ticket-panel/ui/TicketPanel.svelte:195 - class: a decision freezes what was shown (from, question) when its box opens but takes the version at press time from the live panel, so a write that arrived meanwhile passes the version check; applies to both dialogs (Give back, Reject) on a ref-only or behind ticket, where the modal covers the panel while the person types (the inline answer box uses the same held()); example: Give back dialog open, another clone notes 'STOP do not touch this', the panel behind refreshes, press: the ticket is given back, no refusal (Reject likewise rejects it). Contradicts DoD 6 and the acceptance rule. ran: scratch e2e on a copy (ref-only signoff ticket, dialog open, note from a second clone, 'jaira fetch', wait until the page holds the note, press): dialog closed, 'jaira show' = in-progress for Give back and 'rejected wontfix' for Reject, both with the unseen note on them. blame: held() is eed69fe774 (this ticket).
