@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:57:03Z
+updated-at: 2026-12-27T00:57:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -61,7 +61,7 @@ claimed-at: 2026-12-27T00:48:20Z
 - [x] core/refsync Rewrite: also take a ticket whose file here is older than its ref (isStale, asked after the fetch) and leave that file byte for byte as it is; keep refusing a current file and a queued write (ErrUnsent). The returned ticket says where it lies (ReadOnly, or Path with BehindRef). Tests: ref only, behind, behind after a lost race, current file, pending write
 - [x] core/edit: new Write(store, syncer, id, ifVersion, change), the one write path for 7BHXAN and 58SY0H: file current = Store.Mutate, ref only or behind (Store.Newest) = Syncer.Rewrite; it refuses a rejected ticket and a stale version inside the write and words the errors with refWriteErr. Move Assign onto it and let the web note use it; the CLI note stays as it is. Fix the refWriteErr text "lives only on its ref" for a behind file
 - [x] core/move: Request gets Write (func(id, change), nil = the file as today) and Check (run beside CheckFrom inside the write). With Write set, From, question, staged fields, gate, derived commits and the change all run on the ticket the write hands over, in one callback; a refusal leaves the callback with an error, so nothing is written, and comes back as Refused. Split judge and apply into functions both ways share; the file way keeps its order and its tests unchanged
-- [ ] internal/cli/web_move.go: load the shown state (Store.Newest), and for ref only or behind pass edit.Write as Write, no ClaimOnPull, and a gate environment whose DeriveCommits, CommitsElsewhere and Hunt read the ticket's own worktree (worktrees and ticketsTree in web_waiting.go, with its ticket file there), else the served checkout. MoveInput and NoteInput take an optional version, checked inside the write; AddNote goes through edit.Write. Map every refusal to 409, no remote to its message
+- [x] internal/cli/web_move.go: load the shown state (Store.Newest), and for ref only or behind pass edit.Write as Write, no ClaimOnPull, and a gate environment whose DeriveCommits, CommitsElsewhere and Hunt read the ticket's own worktree (worktrees and ticketsTree in web_waiting.go, with its ticket file there), else the served checkout. MoveInput and NoteInput take an optional version, checked inside the write; AddNote goes through edit.Write. Map every refusal to 409, no remote to its message
 - [ ] core/ticket FileLane and TrimLane: the lane rule after the move leaves a ref-only or behind ticket alone, with no trim_error about "jaira pull"; a chosen File away still names a behind ticket. Tests with a doorway lane and a capped lane
 - [ ] Go tests, table over {ref only, behind} x {accept, give back, answer and move, answer that stays}: ref written, no new file, old file unchanged, assignee kept when it is mine, a colleague's or empty, hook and plugin event once with from_lane; and over {gate refusal, changed meanwhile, push denied, offline, ref gone, rejected}: ref unmoved, message and status
 - [ ] places.json: move and note for ref and behind, assignee for behind; TestWebPlacesTableMatchesTheAPI moves to a lane the ticket is not in. drafts.ts lets the assignee save on a behind ticket. The Move button and dragging stay off (7BHXAN): Foot.svelte takes its reason from readOnly()
