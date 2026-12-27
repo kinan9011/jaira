@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T21:26:42Z
+updated-at: 2026-12-27T22:20:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-71214
 claimed-at: 2026-12-27T21:26:42Z
@@ -152,3 +152,4 @@ Fix: with draft.sent true, both messages carry `look`; the 'did not answer' one 
 2. core/web/ui/e2e/move.e2e.ts:2469-2470: the wait for Unlock swallows its own failure. The session survives the reload (seen: Unlock not visible, Create enabled), so it always waits the full 10 seconds and the click never runs. Fix: delete both lines, the line after them already waits for Create.
 Let stand: readBody beside decode (note of 21:14), the emptied form forgetting the send, the 30 days (review limit).
 For whoever repeats the ended session: move Date.now forward for the press, set it back, then dispatch visibilitychange, else the next session key gets a wrong end and is refused.
+- **2026-12-27 22:20 · Kinan** — Critique round 2 closed: CreateTicketDialog tell() sets every send message and adds 'may already exist' while draft.sent; the only other error text is the mount-time warning itself. half texts (ticket is there), epic read hint and signing.unread (shows only when error is empty) are not send results. The 'unclear' server text now gets the warning too, a little redundant on purpose. e2e: the new steps fail on HEAD 9657abcff at 'page is locked ... may already exist'. 'npm run e2e -- --test-name-pattern=X' does NOT filter (option lands after the file and the whole file runs): call node --test --test-name-pattern=X e2e/move.e2e.ts.
