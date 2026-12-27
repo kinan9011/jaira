@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T19:29:30Z
+updated-at: 2026-12-27T19:29:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-457350
 claimed-at: 2026-12-27T18:56:49Z
@@ -117,3 +117,4 @@ Small, can wait. Optimize may take them, none breaks the definition of done:
 6. A kept draft has no end: whoever uses the same browser later reads it, also while the page is locked or after Lock. docs/PHONE.md says it stays in the browser, not that Lock leaves it. One half sentence there.
 - **2026-12-27 18:56 · Kinan** — optimize: all six points of the critique held against the code. 2 is solved by naming the epic, not by emptying it: a changed body under the same number after a lost answer would be read as another text, and the choice was typed by a person. 1: the warning stays with the draft until a ticket is made, a later refusal on a phone does not clear it, because the first ticket may still exist. Tests: both in the existing e2e tests ('a registered phone creates a ticket', 'what was typed into Create ticket survives'); 3 and 5 are wording for the outside page and have no test. Not run: the whole suite, Firefox.
 - **2026-12-27 19:29 · Kinan** — bughunt: change: core/web/phone.go:266 (readBody, reached by handleChange) - class: a signed request over the 1 MiB limit of guard (core/web/web.go:435) is answered as unreadable, not as too long; the text is escaped twice on the way, so quotes, backslashes and line breaks count several times; example: a context of 1,100,000 letters, or one of 300,000 quotes, gets 400 "the request cannot be read; reload the page", and a reload never helps, while the computer route (decode in core/web/write.go) says "the request is over 1048576 bytes". Nothing is written and the form keeps the text. readBody is old, a text of this size reaches it only through kind create; ran: scratch go test posting signed creates (900,000 letters 200, the two above 400)
+- **2026-12-27 19:29 · Kinan** — bughunt: change: core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87 (byComputer, draft.sent = lost) - class: on the computer a refusal (4xx) after a lost answer clears the kept warning of the earlier send, although that first ticket may exist; the phone path keeps its warning in the same case; example: the answer to press 1 is lost and the ticket was made, press 2 is refused with 400 or 409, the warning "may already exist" is gone, also after a reload, and press 3 makes a second ticket without a word. Edge: the person saw the warning once before press 2; read
