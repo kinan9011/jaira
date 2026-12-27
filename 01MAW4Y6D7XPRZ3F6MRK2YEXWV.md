@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T19:06:10Z
+updated-at: 2026-12-27T19:29:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-601716
 claimed-at: 2026-12-27T19:06:10Z
@@ -34,6 +34,12 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: |-
+  1. removed: gitAt in internal/cli/web_fetch.go, now gitref.Remotes and gitrepo.Repo.Branch
+  2. removed: test helper git2 in core/gitrepo/derive_test.go, the same as shell in addworktree_test.go
+  3. folded: fetchFor returns fetchOutcome, no copying field by field in Move and MoveMany; expected texts in web_accept_test.go that the loop replaced at once
+  4. fixed: a refusal for a ticket with no current file here names 'jaira pull <id>' before 'jaira dod', 'jaira set' and 'jaira receipt', which refuse without it
+  5. left: the process group kill in core/queue/run_unix.go is a different thing (process tree, guard, usage), not shared with core/gitref/kill_unix.go
 ---
 
 # Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
