@@ -19,10 +19,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:25:06.001Z
+updated-at: 2026-12-27T01:25:24Z
 updated-by: Kinan
-claimed-by: DZQ75T-3999245
-claimed-at: 2026-12-27T00:43:27Z
+claimed-by: DZQ75T-1227838
+claimed-at: 2026-12-27T01:25:24Z
 outcome-what: "Epics page: ticket lists start folded; a Collapse all / Expand all button in the Epics heading; unfolded epics are kept in localStorage per repository (jaira-epics-open:<repo>). Under a filter the button is disabled and a summary click does nothing. Existing e2e tests unfold first. Spec, release note and dist updated."
 outcome-why: With many epics the page got very long and each list had to be folded by hand; Kinan decided epics start folded and the choice is remembered.
 outcome-resolves: "One button folds/unfolds every shown epic and follows single folds; filter disables it and leaves the remembered state; works by keyboard and at 390px; new and later epics start folded; a refusing browser still works. Checked: two tabs (last write wins, not handled), broken or refused storage, unbounded stale names of removed epics (harmless unless the same name is created again, then it opens). Tests: e2e 260/260, npm test 521/521, go test internal/wintrap core/web core/release and the role version test ok. Not run: Firefox e2e."
