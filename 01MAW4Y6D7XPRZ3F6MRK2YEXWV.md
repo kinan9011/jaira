@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T19:29:59Z
+updated-at: 2026-12-27T20:11:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1367407
 claimed-at: 2026-12-27T19:29:59Z
@@ -142,3 +142,4 @@ Git 2.39 and no prompt at the server's terminal: agreed, no real harm. With a pa
 Small, no reason to send back: 'jaira dod <id> --add' (web_words.go:93) is refused for a ticket only on its ref with 'pull it first', so it takes two commands; the plan step's command has the same.
 Run: the gitref and gitrepo packages, tests-always, the web accept, hunt and refusal tests; go vet of gitref and gitrepo for windows and darwin. Not run: taskkill on Windows, a real git before 2.39, e2e.
 - **2026-12-27 19:29 · Kinan** — optimize: checked with a throwaway test on a ticket only on its ref and on one with an older file: 'jaira dod --add', 'dod --add --plan', 'dod --done', 'dod --option' and 'set commits=' are all refused before 'jaira pull' and all work after it. 'jaira receipt' writes the same way (read in the code, not run). So the pull is added in one place at the end of pageWords, for every such command. A pull makes the ticket the puller's; one that somebody else holds is refused there and names --steal.
+- **2026-12-27 20:11 · Kinan** — testing: class: a gate is red, the e2e file disagrees with the words changed in 7d3ea671e (optimize did not run e2e); example: e2e/move.e2e.ts:6324 'Accept from the page fetches work that is only on the remote' asserts no /jaira (dod|pull|move|claim)|--force/, the page now says: To record them by hand instead: 'jaira pull <id>', then 'jaira set <id> commits=<sha>[,<sha>]' (words from internal/cli/web_words.go, the onRef/behind pull rewrite); fails every time, not a load flake; fix: decide which is right (the page has no way to record commits, so the pull is needed and the assertion should allow 'jaira pull' before 'jaira set'), and run the whole e2e file after any change of refusal words
