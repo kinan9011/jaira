@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:09:59Z
+updated-at: 2026-12-27T08:13:13Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3360517"
 claimed-at: 2026-12-27T08:09:59Z
@@ -169,3 +169,4 @@ Read and let stand:
 - Also ran the e2e tests for 'begun', 'begins anew' and 'saves after beginning' (11 of 11, four times), go test ./internal/cli -run 'TestWeb(Note|Decid|Decision|Reject|Accept)', ./internal/wintrap and the core/role check: all ok. The committed dist equals a fresh build. No full e2e run in this lane.
 - Let stand, by the note of 07:26: the pre-read before dod, tags, claim and release.
 - **2026-12-27 08:09 · Kinan** — optimize round 4: three small cleanups (AddNote, e2e helper, e2e comment). Ran: go vet and go test ./internal/cli -run TestWeb, ./internal/wintrap, the core/role check, and the 15 e2e tests on deciding a ticket: all ok. The page did not change, so dist was not rebuilt. No full e2e run.
+- **2026-12-27 08:13 · Kinan** — bughunt: change: internal/cli/web_write.go:301 - class: the new ref path for a file older than its ref skips what the store path does before a ticket leaves the board (core/edit/file.go:346-348 StampCommits; rejectOnRef, file.go:362, stamps nothing); example: Reject in the web on a behind ticket with a commit 'feat(<handle>): x' in this checkout writes the ref with 'commits: []' (CLI 'jaira reject' refuses until pulled and then records it). Edge: git still holds the commits; ran: scratch go test with newDecidable(behind, signoff, commit) + POST /reject (200, ref shows commits: [])
