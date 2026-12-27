@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:04Z
+updated-at: 2026-12-27T04:46:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-27T02:08:59Z
   proof: columns.test.ts 'the ticket just created is shown...'; same e2e moves it to todo
 - [x] The server accepts a ticket without follows only when those required fields are filled in, and answers 400 naming the missing ones otherwise; follow-ups work as before
   proof: core/web/write.go complete(); TestWebCreateWithoutFollowsNeedsAllFields
-- [ ] A milestone created from the header button can be given its place on the roadmap in the form, and the [+] works as before
+- [x] A milestone created from the header button can be given its place on the roadmap in the form, and the [+] works as before
+  proof: RoadmapPage create()/MilestoneForm Place; e2e 'a milestone from the header goes where the form says...'
 - [ ] A refused or failed create keeps the typed text, and pressing Create twice makes one ticket
 - [ ] The empty board offers 'Create ticket'
 - [ ] Go tests and e2e tests cover it, also at 390px; release note, design spec and the unreleased notes that say a person creates epics only are corrected; dist rebuilt
