@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T00:41:05Z
+updated-at: 2026-12-27T00:41:07Z
 updated-by: Kinan
 ---
 
@@ -45,4 +45,4 @@ updated-by: Kinan
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-27 00:41 · Kinan** — decision (Kinan, 2026-12-27): epics start collapsed and the page remembers the choice. This replaces the context's last line ('Not asked for: folded as the default, or remembering the state after a reload'). Remembered per epic, not one all-or-nothing switch. A filter still opens every list while it is active and does not change what is remembered.
