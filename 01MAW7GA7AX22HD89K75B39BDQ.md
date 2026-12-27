@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:20:20Z
+updated-at: 2026-12-27T18:20:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -78,7 +78,7 @@ claimed-at: 2026-12-27T17:11:32Z
 - [x] CreateDialog.svelte below 760 px: fields at 16px (iOS zooms into smaller ones), fields and buttons 44px high, the dialog at the top instead of centred, its height following visualViewport so that Create can be scrolled above the keyboard. Test: 'at 390px all three forms fit the screen and send' extended by the font size and the dialog's top
 - [x] e2e 'a registered phone creates a ticket' at 390x844: channel chromium, https://board.test routed to the loopback server with its Host and Origin, a CDP virtual authenticator holding a passkey the test made, its public key written as a fixture into the throwaway JAIRA_HOME/phone. Unlock, fill in, reload (text still there), no request carries the text before Create, Create, the panel opens the new ticket, one ticket on disk. Then the answer dropped after the server made it: reload, Create again, the same ticket opens, still one; and an edited text after a lost answer opens the first and makes none
 - [x] Texts: core/release/notes/ZRAAR3.md (tab gone, the button makes it, on a registered phone too), new core/release/notes/B39BDQ.md (create from a phone in steps; the form keeps its text), docs/PHONE.md (Use it, What protects it), the design spec (row POST changes, Create, Create ticket), README.md, docs/COMMANDS.md row jaira web; internal/cli/web.go only if a sentence is no longer true. Nothing in a version folder
-- [ ] npm run build and commit core/web/ui/dist with the code; npm test, the e2e tests touched plus the assignee one, go test ./core/web ./core/phone and ./internal/cli -run 'Phone|TestWeb', .jaira/tests-always (Go in docker, see the note)
+- [x] npm run build and commit core/web/ui/dist with the code; npm test, the e2e tests touched plus the assignee one, go test ./core/web ./core/phone and ./internal/cli -run 'Phone|TestWeb', .jaira/tests-always (Go in docker, see the note)
 
 ## Progress
 - **2026-12-27 17:07 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
