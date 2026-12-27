@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:00Z
+updated-at: 2026-12-27T04:46:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-27T02:08:59Z
   proof: App.svelte create() behind button, n, command list; KeyMap create prop; e2e 'each page offers...' and 'with a placed milestone open, c after a [+]...'
 - [x] The ticket form requires title, goal, context, at least one definition of done item and an assignee, who is preset to the person; tags and epic are optional. Create stays off, and says what is missing, until all are filled in
   proof: features/create-ticket/model/ticket.test.ts; e2e 'a ticket made on the board needs every field...'
-- [ ] The new ticket lands in the backlog of the board that is shown, appears without a reload even when a filter would hide it, and can leave the backlog without further edits
+- [x] The new ticket lands in the backlog of the board that is shown, appears without a reload even when a filter would hide it, and can leave the backlog without further edits
+  proof: columns.test.ts 'the ticket just created is shown...'; same e2e moves it to todo
 - [ ] The server accepts a ticket without follows only when those required fields are filled in, and answers 400 naming the missing ones otherwise; follow-ups work as before
 - [ ] A milestone created from the header button can be given its place on the roadmap in the form, and the [+] works as before
 - [ ] A refused or failed create keeps the typed text, and pressing Create twice makes one ticket
