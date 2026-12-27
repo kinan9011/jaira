@@ -1,7 +1,7 @@
 ---
 id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
 title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T18:04:44Z
+updated-at: 2026-12-27T18:04:46.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2688976
 claimed-at: 2026-12-27T17:59:06Z
@@ -36,6 +36,10 @@ review-summary: |-
   4. internal/cli/web_words.go:551 a hunt owed by the old copy on the remote is told to hunt again or Move anyway: say to push the hunted branch
   5. internal/cli/web_words.go:532,535 says push in a repository without a remote: say to merge the branch or check it out
   6. internal/cli/web_words.go:546 says add a checklist in the panel for a ticket on its ref, where the panel is read-only: branch on onRef
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
