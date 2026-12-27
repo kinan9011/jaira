@@ -19,8 +19,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T00:43:05.001Z
+updated-at: 2026-12-27T00:43:27Z
 updated-by: Kinan
+claimed-by: DZQ75T-3999245
+claimed-at: 2026-12-27T00:43:27Z
 ---
 
 # Web board: collapse or expand all epics on the Epics page with one click
