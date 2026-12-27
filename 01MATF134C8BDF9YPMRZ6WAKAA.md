@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:14:57Z
+updated-at: 2026-12-27T11:17:01Z
 updated-by: Kinan
 claimed-by: "DZQ75T-810168"
 claimed-at: 2026-12-27T11:14:57Z
@@ -229,3 +229,9 @@ How often: 7 of about 220 ticket merges in the history of feat/web-board had lat
 Limit, not to be fixed here: a non-merge commit with code in the served checkout that names this ticket, even only in its body and for another ticket ("fix(ABCDEF): ..., found while working <ID>"), makes the served checkout owe a hunt of its own (409, was 200 at 96fd5049d). By the board's rule a commit that names the ticket is its work, so this follows the decision note. Way out: merge the served branch into the ticket's branch and hunt there, or force; the message names only the hunt and force, not the merge. Rare: none of the three ticket worktrees open today has such a commit.
 Not run: the whole suite, e2e.
 - **2026-12-27 11:14 · Kinan** — in-progress: critique's blocker fixed in 1326c59d1. env.Hunt compares places by non-merge commits (new gitrepo.Repo.NoMerges, rev-list --no-walk --no-merges); HuntCheck and DeriveCommits keep merges. Two cases added to TestWebHuntGateOverEveryPlaceOfTheTicket: named merge + hunted fix was 409 before, now 200; unhunted stays 409. Release note's last line now says 'merges aside'. Gates on 1326c59d1 (docker --init): go test ./internal/cli ok 564s, no flake; go test ./core/gitrepo, go vet internal/cli + core/gitrepo, wintrap, core/role check ok. No e2e, page unchanged.
+- **2026-12-27 11:17 · Kinan** — critique: read b330577f1..b8a777d4e only. No finding. The blocker of the 11:01 critique note is closed: named merge, then hunted work on the branch, answers 200; unhunted it stays 409 (ref and behind).
+Checked by running in a scratch copy, ref and behind, no fault: only merges name the ticket and nothing else = 200, as no code of the ticket is listed; the same plus a named fix on the branch = 409 unhunted, 200 hunted; a merge whose conflict resolution wrote code, alone = 409 until hunted in the served checkout, then 200; named merge plus an unhunted fix in the served checkout = 409.
+Failing git: NoMerges returns every commit it was given (unknown sha, unreadable directory), so a named merge again makes its checkout owe a hunt: it refuses, it does not let unhunted work through.
+Limit, not to be fixed here: code written while resolving a conflict in a merge that names the ticket is not hunted when the branch then gets a later, hunted fix (200 by running; by reading, 409 before this commit). gitrepo.HuntCoverage documents the same limit for conflict resolutions.
+Not skipping optimize: the fix since the review at ebb397c05 is 347 added lines, above the 50 of the lane prompt.
+Gates: the two hunt/worktree tests of internal/cli, internal/wintrap, core/role check ok. Not run: all of internal/cli, the whole suite, e2e.
