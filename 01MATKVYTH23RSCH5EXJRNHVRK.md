@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:25:28Z
+updated-at: 2026-12-27T05:25:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-3936579
 claimed-at: 2026-12-27T05:23:20Z
@@ -134,3 +134,4 @@ back-count: 1
 - A clicked [+] on an --allow-host page opens a dialog that ends in 403 (02:55 note): stays. Edit, colour and remove on that page do the same and DoD 12 does not name it. Hiding all roadmap writes there would be a ticket of its own.
 - Double tickets: busy is set before the first await and Esc is held; lost answer, broken-off 2xx and 5xx warn first; a failed epic step takes the form away. Create stays pressable after a lost answer, as the acceptance rule says.
 - Bundle 500.28 kB: only Vite's default warning line, served from the binary on this machine. No split, no silencing.
+- **2026-12-27 05:25 · Kinan** — decision (dispatcher, 2026-12-27), on critique round 1: both findings are settled in the web layer, not in core/milestone. Placement, Connectable, CreatePlaced and Connect are also what the terminal board uses (internal/tui/layer.go), and Kinan decided on 2026-12-22 that this milestone changes only the web board. Finding 1: internal/cli/web_roadmap.go gives a [+] the first predecessor that is on the roadmap. Finding 2: onRoadmap stays web-only; the terminal board still accepts such a predecessor, which is older than this ticket and belongs to the milestone terminal-and-sync.
