@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: pre-process
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:56Z
+updated-at: 2026-12-27T16:42:59.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
