@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,9 +20,23 @@ tags:
 blocked-by: []
 related: []
 commits:
+  - eed69fe7744d41ca9ac4775077c9ed9a4c47a668
+  - d6ab102ed33ba2f96e500501d74e70c3376b5422
+  - 50c2daad91976c8601add3ef623b1c0a1ffd38f2
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
+  - f8f46523a970c34be437bdf89e87567d8e2bf105
+  - faff7854602aa37736aaf2931669533e933ffd26
+  - 9ca60d1d3037194243a8d97a85bac7eeaeaf28ec
+  - ebb397c05336edba04172372a5c082534977ea70
+  - 03df0e3fd5b5e1d1b859072efabe6f0cdf91e639
+  - 74f420c8a2cdd254f047a353e17db82c09b770a8
+  - 96fd5049d18496d35a7d0fc7d1a27e6e0e6cb167
+  - b330577f147f33a19b37d2a3af5f59dd78b023ad
+  - b8a777d4efdace8837a979659a9cee4be4bb6a28
+  - 06731edbf8650f9c24f160a096bd674ce1c99bee
+  - ccf03d12e644ebc97aa671a46917b042092f5944
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T13:37:35Z
+updated-at: 2026-12-27T13:37:47Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1440920"
 claimed-at: 2026-12-27T11:29:31Z
