@@ -22,14 +22,14 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:04:27Z
+updated-at: 2026-12-27T08:04:29Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3112387"
 claimed-at: 2026-12-27T07:58:57Z
 outcome-what: "Web board decisions name the version begun on, carried over the page's own writes; an own note carries it only from the version the server applied it to (POST notes answers noted {from,to}). dist rebuilt."
 outcome-why: "Critique: a note fetches before it writes on a ref, so the pre-read let a teammate's unfetched change pass as read."
 outcome-resolves: "Press after an own note that brought in a teammate's write answers 409, text kept, second press lands (e2e 'own note' ref and behind, red before; Go TestWebNoteAnswersTheVersionItWasAppliedTo). npm test 522/522, full e2e 276/276, go test core/web and internal/cli, go vet, wintrap, core/role ok."
-review-summary: "BLOCKER core/web/ui/src/features/edit-ticket/api/write.ts:15-25 (send, EDITS): a plain note on a ref-only or behind ticket carries a teammate's unseen change into the decision, because the page reads the version from the local refs and the write fetches first - have POST notes answer the version its change was applied to (taken inside the change function in internal/cli/web_write.go AddNote) and pass that to wrote() instead of the pre-read"
+review-summary: "none"
 round: 4
 back-from: critique
 back-by: lane
