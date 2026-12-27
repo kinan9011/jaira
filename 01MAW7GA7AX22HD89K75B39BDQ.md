@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:19:57Z
+updated-at: 2026-12-27T18:19:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -49,7 +49,8 @@ claimed-at: 2026-12-27T17:11:32Z
   proof: e2e 'a registered phone creates a ticket' (lost answer, reload, edited after a lost answer: one ticket, opened); change_test.go TestAPhoneCreatesATicketIntoAnEpic (failed epic keeps the number); core/phone TestANumberIsKnownForDays
 - [x] A ticket from a phone obeys the computer's rules through the same functions (complete, edit.Create): required fields, one-line title, tags, names, board, lane. A signed lane, follows or unknown field is refused. Creator is the person jaira web runs as, assignee what the form says. One Go test compares both ways
   proof: internal/cli/web_phone_test.go TestAPhoneCreatesATicketAsTheComputerDoes; change_test.go rows 'a lane', 'a follow-up', 'a field nobody knows on a new ticket'. A line break in the title is folded by edit.Create for both, not refused
-- [ ] The draft handles: empty, very long, umlauts and line breaks, unreadable content, a storage that is full or refused, a tag or epic that is gone, another repository; it is in no request before Create is pressed
+- [x] The draft handles: empty, very long, umlauts and line breaks, unreadable content, a storage that is full or refused, a tag or epic that is gone, another repository; it is in no request before Create is pressed
+  proof: draft.test.ts (empty, 100k characters, umlauts, line breaks, unreadable, storage throwing/full, two repositories, gone tag); e2e survive test (gone epic) and phone test (no request carries the text before Create)
 - [ ] acceptance rule: asking the person to look at the board is better than making a second ticket, and keeping a text that is no longer needed is better than losing one
 - [ ] seen by a person: on a real registered phone through the HTTPS proxy, unlock with Face ID, fill in Create ticket with the on-screen keyboard open (no zoom, every field and Create reachable), create it, and see it open there and on the computer
 
