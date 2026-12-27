@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:08Z
+updated-at: 2026-12-27T23:56:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -47,7 +47,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: TestWebFilesATicketWithoutACurrentFile 'file away/not in the last lane' and 'open after-done step'; core/edit/file.go fileableIn
 - [x] After Archive or File away the only new file is the filed copy in .jaira/archive or .jaira/logbook, as for a ticket with a file; .jaira/tickets has none, and Undo leaves none there either
   proof: TestWebFilesATicketWithoutACurrentFile, TestWebRestoreAfterArchive; e2e 'archive, Undo, file away and delete'
-- [ ] Archive, File away and Delete write only on the version the person was shown: a ticket that changed since, also one not fetched yet, is refused with 409, nothing is filed and the ref still stands
+- [x] Archive, File away and Delete write only on the version the person was shown: a ticket that changed since, also one not fetched yet, is refused with 409, nothing is filed and the ref still stands
+  proof: TestWebFilingAndDeletingNameTheVersion (none, old, teammate wrote without a fetch, current)
 - [ ] Delete keeps the last text of the ref, and of an old file here, in a copy outside the repository; Archive and File away keep the old file the same way. The release note names the folder
 - [ ] Half failures, one table test: offline, push denied, lost race, ref gone, name taken in the archive, copy not writable; no ref is lost, no text is lost, the page says what happened
 - [ ] Input classes on a ref as on a file, one table test: empty value, CRLF, NUL refused, umlauts and quotes, very long, two items with the same text, a new title (the old file keeps its name)
