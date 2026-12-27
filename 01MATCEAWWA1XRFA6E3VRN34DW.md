@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-26T23:58:29Z
+updated-at: 2026-12-27T00:00:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -49,7 +49,7 @@ claimed-at: 2026-12-26T23:58:29Z
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] core/edit: new Assign(store, syncer, people, id, name, was *string, ifVersion): a ticket with a file goes through Store.Mutate, one only on its ref through Syncer.Rewrite, both with one callback (stale version, rejected, Writable, 'was' compared by canonical name, CleanText, foldLine, Canonical, setReady). Share the error switch of rejectOnRef (race, unsent, not found, no remote) instead of copying it
+- [~] core/edit: new Assign(store, syncer, people, id, name, was *string, ifVersion): a ticket with a file goes through Store.Mutate, one only on its ref through Syncer.Rewrite, both with one callback (stale version, rejected, Writable, 'was' compared by canonical name, CleanText, foldLine, Canonical, setReady). Share the error switch of rejectOnRef (race, unsent, not found, no remote) instead of copying it
 - [ ] internal/cli/web_write.go: PatchTicket with only assignee set calls edit.Assign with p.Version; every other patch stays on edit.Patch, so a ref-only ticket still refuses goal, title and the rest. For a ref-only write return a nil Written: the answer is then read by id and keeps on-ref-only. New webSource.SetAssignee(id, assignee, was) for the phone, under begin() like Reject
 - [ ] Go tests in internal/cli/web_write_test.go (port TestThePageSetsTheAssignee, TestAnAssigneeThatCannotBeWrittenSaysSo): ref-only by version 200 without a file here, changed meanwhile in another clone 409 and nothing written, alias stored as canonical name, NUL refused, assignee together with goal on a ref-only ticket 409, rejected 409, push denied and offline write nothing
 - [ ] core/web: add SetAssignee to the Source interface (the server behind /p/{key}/api has a Source and no Writer), handleChange in phone.go for kind 'assign' only, strict body, POST /api/changes behind s.signed, path in signedPaths; takeRecorded then pushNow as the other writes do; a phone refusal answers its kind, MadeBefore answers made or before
