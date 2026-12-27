@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:26:28Z
+updated-at: 2026-12-27T01:39:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-1258284
 claimed-at: 2026-12-27T01:26:28Z
@@ -62,3 +62,4 @@ review-summary: none
 - **2026-12-27 00:43 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
 - **2026-12-27 00:48 · Kinan** — Under a filter the summary click is now cancelled (preventDefault): before, a fold made there stayed in the DOM after the filter went, because Svelte does not rewrite an unchanged open value. Toggle events are stored only when the DOM disagrees with what is remembered, so programmatic opens write nothing. Two tabs: last write wins (not handled).
 - **2026-12-27 01:26 · Kinan** — critique round 1 at 9919eeb59: read the whole diff, no findings. Weighed and let stand: (1) ontoggle plus the cancelled summary click in EpicList.svelte, instead of one click handler that owns the state: Chrome's find-in-page opens a details without a click, and only toggle keeps the button's label right then. (2) A list of names inside EpicList.svelte, not a separate model file: one user, and it goes through readSetting/writeSetting like the other settings. (3) The storage key is stable: ProjectKey (core/web/key.go) is a hash of the path, so it survives a restart. (4) Two tabs, last write wins; and a removed epic's name stays stored, so an epic created again under that name opens unfolded. Both recorded by the implementer. Read only, no tests run.
+- **2026-12-27 01:39 · Kinan** — optimize round 1 at 9919eeb59: read the whole diff, nothing changed. Duplication: storage goes through readSetting/writeSetting (core/web/ui/src/shared/lib/theme.ts). Two places read a similar stored value and stay separate: core/web/ui/src/features/create-epic/model/fresh.svelte.ts reads a list of objects from sessionStorage, core/web/ui/src/pages/waiting/model/visit.ts reads one record; a shared JSON reader would save about three lines and couple the three. Dead code: the old 'folded' record is gone completely, nothing new is uncalled. Fluff: the string filter in stored() stays, it checks a value from outside the page. Cost: the name lookups run over the handful of epics shown, not worth a Set.
