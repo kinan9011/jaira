@@ -1,7 +1,7 @@
 ---
 id: 01MATCEAWWA1XRFA6E3VRN34DW
 title: "Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,10 +20,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:38:19Z
+updated-at: 2026-12-27T00:38:21.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
+outcome-what: "New edit.Assign writes the assignee on a file or, ref-only, on the ref (core/edit/assign.go). PATCH with only assignee uses it; POST /api/changes takes a signed 'assign' from a registered phone and nothing else (core/web/phone.go). The ticket panel offers the box on ref-only tickets with proposed names; through --allow-host it shows the name, 'Unlock with Face ID to change it' and Save (PhoneAssignee.svelte). Release notes CW2X0F, ZRAAR3, RN34DW, PHONE.md, design spec, README, COMMANDS.md, help text; dist rebuilt."
+outcome-why: "The merge of master f632334c1 kept the web board's pages, so assigning from a phone and on a ref-only ticket was gone without anybody deciding it."
+outcome-resolves: "DoD 1-4 and 6-8 met and proven on the items. Run: go test of core/edit, core/web, core/phone, core/refsync, internal/cli, internal/wintrap, the core/role check (all ok, in docker golang:1.27), npm test, npm run e2e 260/260, and a one-off full Face ID press with a CDP virtual authenticator (ref-only write, lost answer written once, somebody else's assignee 409). Checked: concurrency (version on PATCH, 'was' on the phone, ref lease, file lock), error paths (push denied, offline, lost answer, rejected, behind ref), input (empty, alias, line breaks, NUL, long, quotes, umlauts, YAML words, file and ref alike), permissions (PATCH 403 through --allow-host, other project/origin/phone, no Face ID, other kinds refused). Open: DoD 5 asks for go test ./..., which the board's test rule leaves to the final run before acceptance; DoD 9 is for a person on a real phone. Differs from the plan: a linked worktree board offers no phone write (repo key and project key differ there)."
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
