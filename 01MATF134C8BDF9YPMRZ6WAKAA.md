@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:51:17Z
+updated-at: 2026-12-27T09:51:20Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2363538"
 claimed-at: 2026-12-27T09:51:10Z
@@ -30,8 +30,8 @@ outcome-what: "Web board decisions name the version begun on, carried over the p
 outcome-why: "Critique: an unfetched teammate change passed as read. Bug hunt: inOwnTree asked only a worktree that could not answer, so Accept was refused and Reject recorded no commits."
 outcome-resolves: "Stale presses answer 409 with text kept. TestWebDecidesBesideAWorktreeThatCannotBeRead: deleted and no-repository worktree, ref and behind, merged and branch-only, Accept and Reject."
 review-summary: "internal/cli/web_move.go:83 (env.Hunt) skips the ticket's worktree when it has no ticket file, so the hunt gate passes unhunted code; drop the file != \"\" && IsRepo() condition, judge the worktree first and use the served checkout only when HuntCheck there reports CodeChanged false"
-round: 6
-back-from: testing
+round: 7
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none to cut in 03df0e3fd (only that commit was read). Left as it is: the commit write inside Reject's check repeats two lines of core/move apply and Store.StampCommits, but those write another document (a move, a file) and a shared helper would save nothing; inOwnTree(gate.Env{}) builds an unused Hunt closure, which costs nothing; the worktree setup in TestWebRejectOnARefRecordsTheCommits resembles the Accept test, whose order of steps differs."
