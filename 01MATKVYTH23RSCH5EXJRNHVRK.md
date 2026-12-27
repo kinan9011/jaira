@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:25:26Z
+updated-at: 2026-12-27T06:25:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1451886
 claimed-at: 2026-12-27T06:24:59Z
@@ -34,6 +34,8 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the focus action copied into both create dialogs (showModal already focuses the first field; now pinned by one line in the e2e 'each page offers', green in Chromium and Firefox), a dialogError reset in RoadmapPage create() that the form never shows, an export nobody imports in app/model/create.ts. Left: the 'may already exist' wording in CreateEpicDialog and CreateTicketDialog is similar but the rules differ (the epic one does not count a 5xx as lost; sharing it would change behaviour); one-line blank-line filter also in FollowUp.svelte:52; CreateDialog and MilestoneForm stay two frames (02:08 note); drawnAfter and onRoadmap stay in the web layer (05:25 decision); shared/lib/host.ts against RN34DW's Overview.svelte is settled when 6WAKAA is merged in."
+test-verdict: "pass: at 368106d26 npm test 525/525, e2e 267/267 chromium ('m with the panel open' passed, not seen again), dist equals a fresh build; go test ./... red only in core/role: 2 TestReap*SSHAlias* (known) and flaky TestWorkerStartsListsReadsAndStops/herdr, which also fails 2/40 on base a1d383bc3; DoD 1-16 checked in browser at 1280 and 390 on throwaway boards; DoD 17 (real phone) left for a person"
+hunt-verdict: "pass: bughunt done at 368106d26, 0 change, 0 pre-existing"
 ---
 
 # Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone
