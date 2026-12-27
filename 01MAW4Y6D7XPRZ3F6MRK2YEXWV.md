@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:33:12Z
+updated-at: 2026-12-27T16:33:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-478269
 claimed-at: 2026-12-27T16:28:01Z
@@ -71,3 +71,9 @@ claimed-at: 2026-12-27T16:28:01Z
 
 ## Progress
 - **2026-12-27 16:27 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
+- **2026-12-27 16:33 · Kinan** — pre-process, commits: which branches count.
+- All remote-tracking branches of the served repository, read in one git call, so a commit on several branches counts once. Merges are handled as locally: recorded when they name the ticket, no work of their own for the hunt.
+- The board's snapshot branch (jaira/board, or snapshot-branch in the settings) must be left out: its commit messages list full ticket ids ('added <id>', core/snapshot/snapshot.go message), so a ticket without any commit would pass the gate. Tried: git log --exclude='*/jaira/board' --remotes works.
+- A commit whose subject scope names only other tickets is left out: remote branches carry everybody's unmerged work, and 'fix(OTHER1): follow-up of 2YEXWV' is not this ticket's.
+- Union with the local places, not a fallback: a checkout that is behind can hold the first half of the commits.
+- A commit on a local branch without a worktree and not pushed stays refused and names the branch, as 6WAKAA settled (TestWebAcceptReadsTheTicketsOwnWorktree).
