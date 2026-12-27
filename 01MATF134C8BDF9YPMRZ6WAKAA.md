@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:13:15Z
+updated-at: 2026-12-27T08:13:18Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3360517"
 claimed-at: 2026-12-27T08:09:59Z
@@ -171,3 +171,4 @@ Read and let stand:
 - **2026-12-27 08:09 · Kinan** — optimize round 4: three small cleanups (AddNote, e2e helper, e2e comment). Ran: go vet and go test ./internal/cli -run TestWeb, ./internal/wintrap, the core/role check, and the 15 e2e tests on deciding a ticket: all ok. The page did not change, so dist was not rebuilt. No full e2e run.
 - **2026-12-27 08:13 · Kinan** — bughunt: change: internal/cli/web_write.go:301 - class: the new ref path for a file older than its ref skips what the store path does before a ticket leaves the board (core/edit/file.go:346-348 StampCommits; rejectOnRef, file.go:362, stamps nothing); example: Reject in the web on a behind ticket with a commit 'feat(<handle>): x' in this checkout writes the ref with 'commits: []' (CLI 'jaira reject' refuses until pulled and then records it). Edge: git still holds the commits; ran: scratch go test with newDecidable(behind, signoff, commit) + POST /reject (200, ref shows commits: [])
 - **2026-12-27 08:13 · Kinan** — bughunt: change: core/web/ui/src/features/edit-ticket/model/actions.svelte.ts:31 - class: a refused decision moves only seen.version on; the lane and question the dialog opened on (TicketPanel.svelte: asked.from, asked.question) stay; example: Give back or Reject dialog open, somebody else moves the ticket or (Give back) changes the question: every further press is refused until Cancel and reopen, while the release note says pressing again decides on what the panel shows now. Edge: nothing wrong is written, typed text is kept; read
+- **2026-12-27 08:13 · Kinan** — hunt report: 2 findings, both change, neither a blocker, as bughunt notes on 6WAKAA | read whole (new to the list): api/seen.ts, seen.test.ts, api/write.ts, Decide.svelte, TicketPanel.svelte; read as diff since f8f46523a: the rest | not filed: write.ts reads the version before, and core/web reads the answer after, a tags/claim/release/add-item write outside the lock, so another process writing in that gap is carried as the page's own (the code's own shortcut comment covers the first half; not reproduced). Go tests not rerun, only scratch tests (removed); e2e not run; dist only compared by asset names with a fresh build
