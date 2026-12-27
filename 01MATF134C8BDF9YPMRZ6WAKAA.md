@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:06:35Z
+updated-at: 2026-12-27T09:06:38Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1063420"
 claimed-at: 2026-12-27T09:06:28Z
@@ -200,3 +200,4 @@ Read and let stand:
 3. internal/cli/web_write.go Reject: ask w.unseen as move and answer do; with a test, and name Reject in the release note line on overtaken writes.
 Ran: go vet; go test core/refsync, edit, move, ticket, lane, web, internal/wintrap, the core/role check, internal/cli (TestWeb, Reject, Move, Note, Assign); npm test 522/522; the 16 e2e tests on decisions; dist equals a fresh build; review-check done in a browser. Not run: the full e2e and the whole Go suite.
 - **2026-12-27 08:52 · Kinan** — review's three fix-now closed: note/spec say what refuses; web Reject on a ref writes commits (inOwnTree, set inside the check, so one write); Reject asks w.unseen. Also narrowed note line 3: Reject on a ref does clear the assignee. 'jaira reject' on a ref-only ticket in the CLI still records no commits (not asked, untouched).
+- **2026-12-27 09:06 · Kinan** — critique: read ebb397c05..03df0e3fd only: all three fix-now of the review of 08:50 are closed, no finding. Reject asks unseen before the switch to the ref, as move does; the commits are set inside the check, on the document that is written, so one ref write; the refused press still sends the queue (writesWith pushes after a refusal). Every line of core/release/notes/6WAKAA.md checked against the code: true. Ran: go vet internal/cli; go test internal/cli TestWeb (Reject, Decide, Decision, Accept, Note), internal/wintrap, core/release, the core/role check: green. No e2e. The fix is 64 changed lines, so optimize stays its own lane.
