@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:19:42Z
+updated-at: 2026-12-27T18:19:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-27T17:11:32Z
   proof: e2e 'a registered phone creates a ticket, once, whatever became of the answer' (unlock, kind create on /api/changes, one ticket)
 - [x] A phone that is not registered, a missing Face ID check, another site and a changed body are refused; the same signed request sent twice creates one ticket. Go tests ported from master cover each
   proof: core/web/change_test.go TestOnlyARegisteredPhoneAfterFaceIDWrites (unregistered, posing, no Face ID, other site/origin), TestAChangeThatDoesNotHoldWritesNothing (changed body), TestAPhoneCreatesATicketOnce (sent twice)
-- [ ] Missing required fields are named in the form, and what was typed stays after a refusal
+- [x] Missing required fields are named in the form, and what was typed stays after a refusal
+  proof: change_test.go 'every field missing'/'blank fields' (400 naming them); e2e 'what was typed into Create ticket survives' (400 refusal keeps the text) and 'a ticket made on the board needs every field'
 - [ ] What was typed survives a reload, per repository, until the ticket is created or the form is emptied, on the phone and on the computer
 - [ ] Create epic and Create milestone stay off the phone
 - [ ] An e2e test at 390 px covers unlock, fill in, create, and the new ticket opening
