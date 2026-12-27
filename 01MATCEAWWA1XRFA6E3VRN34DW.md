@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:49:42Z
+updated-at: 2026-12-27T00:49:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-4063099
 claimed-at: 2026-12-27T00:48:09Z
@@ -95,3 +95,10 @@ review-summary: |-
 - core/web/ui/src/features/edit-ticket/model/people.ts lists assignees and creators once whatever the case; rows(data, "user") in features/filter-board/model/rows.ts already does that and is tested. Export rows from features/filter-board/index.ts, use rows(data, "user").map((r) => r.value) in widgets/ticket-panel/ui/Overview.svelte, delete people.ts, people.test.ts and the peopleOf export.
 - core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte load() fetches /api/repos on mount and on every return to the page only to learn whether the board is a linked worktree; App.svelte already holds it live as repoInfo (repoInfo.project). Hand it down through TicketPanel and Overview as a prop and drop the request and the RepoInfo import.
 - core/edit/assign.go calls CleanText, then foldLine; CleanLine in core/edit/edit.go is exactly those two. Call CleanLine(ticket.FieldAssignee, name).
+- **2026-12-27 00:49 · Kinan** — critique: let stand, do not raise again.
+- Linked worktree without a phone write: accepted. A signature names the project, which is the main checkout; written from there, the ticket's file in the worktree would fall behind. The panel says 'open the board of the main checkout' and docs/PHONE.md says it too.
+- Syncer.Rewrite skips assigned-by, the end of the handover fields and hiding the home directory: may wait for 6WAKAA (its plan step 1 and a definition-of-done item of its own), which fixes it in the shared code. A second fix here would only collide with it.
+  Effect until then: a ticket reassigned on its ref keeps the old assigned-by and handover note, so the inbox can name the wrong sender, or show nothing when the old assigned-by is the receiver.
+  Condition: RN34DW must not reach master without 6WAKAA. If 6WAKAA is dropped or leaves the pull request, this fix comes back here.
+- The other boxes look editable through --allow-host and w.mu is held over the network trip: decided in the pre-process notes.
+- edit.Assign beside edit.Patch: Patch cannot write a ref, and 6WAKAA moves Assign onto the shared edit.Write.
