@@ -18,10 +18,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T11:39:23.001Z
+updated-at: 2026-12-27T11:39:52Z
 updated-by: Kinan
-claimed-by: DZQ75T-1623940
-claimed-at: 2026-12-27T11:37:33Z
+claimed-by: DZQ75T-1656100
+claimed-at: 2026-12-27T11:39:52Z
 ---
 
 # Web board: List view of the lanes on a phone
