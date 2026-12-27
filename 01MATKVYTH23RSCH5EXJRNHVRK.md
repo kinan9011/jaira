@@ -21,10 +21,10 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:41:19.001Z
+updated-at: 2026-12-27T05:41:51Z
 updated-by: Kinan
-claimed-by: DZQ75T-43936
-claimed-at: 2026-12-27T05:38:39Z
+claimed-by: DZQ75T-152403
+claimed-at: 2026-12-27T05:41:51Z
 outcome-what: "The header button, n, Ctrl K, the key list and the empty board make what the page shows: a ticket (new dialog), an epic or a milestone (with a Place choice). POST tickets without follows accepts a complete ticket and names what is missing. Round 2: the Roadmap's [+] beside a milestone offers only a predecessor that is on the roadmap, or a swimlane of its own; connecting after one taken off meanwhile is refused like creating."
 outcome-why: "The one button said 'Create epic' on every page, and since PKKCQJ a person could not write a ticket on the page. Kinan chose to allow both."
 outcome-resolves: "One table per view (app/model/create.ts) drives every entry point; the server checks the request before any template; 16 of 17 definition-of-done items are proven by tests, open: the check on a real phone. Round 2 is web layer only (internal/cli/web_roadmap.go drawnAfter and onRoadmap), per the 2026-12-27 decision; the terminal board still accepts such a predecessor. Checked: concurrency (onRoadmap reads before the write's lock, shortcut comment), error paths (refused connect writes nothing), unusual input (several predecessors, all off), permissions (unchanged)."
