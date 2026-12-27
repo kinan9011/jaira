@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:14Z
+updated-at: 2026-12-27T12:37:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -28,7 +28,8 @@ claimed-at: 2026-12-27T11:39:52Z
 
 ## Definition of Done
 
-- [ ] Below 760px a Swipe / List switch stands above the lanes; List shows the filled lanes below each other, each unfoldable, and a filter unfolds every lane with a match
+- [x] Below 760px a Swipe / List switch stands above the lanes; List shows the filled lanes below each other, each unfoldable, and a filter unfolds every lane with a match
+  proof: core/web/ui/src/widgets/board/ui/Board.svelte (switch, lanes, isUnfolded); e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload'
 - [ ] The browser keeps the chosen view, and per project the open lanes, over a reload; an e2e case at 390px shows it
 - [ ] Release note N5VFPB and the web-board design spec match the switch
 - [ ] npm test and npm run e2e pass and core/web/ui/dist is rebuilt
