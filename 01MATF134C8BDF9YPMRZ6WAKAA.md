@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T10:05:15Z
+updated-at: 2026-12-27T10:10:34Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2775027"
 claimed-at: 2026-12-27T10:05:14Z
@@ -207,3 +207,8 @@ Ran: go vet; go test core/refsync, edit, move, ticket, lane, web, internal/wintr
 - **2026-12-27 09:51 · Kinan** — critique: read 03df0e3fd..74f420c8a only. The merged commit list stands: both sides use CommitsForTicket, so only commits that name the ticket or touch its file get in, and MergeCommits drops a sha found twice. Two edges, nothing to do: (1) commits only the served checkout reaches come after those of the worktree, not sorted in by date, and after a rebase or squash both the old and the new sha are listed; (2) by reading, not run: a worktree nested in another checkout whose .git is gone is answered by that outer checkout.
 - **2026-12-27 09:53 · Kinan** — in-progress: critique blocker (hunt gate) fixed as the note proposed, checked: inOwnTree judges the hunt by the worktree first, its ticket file there or not, and asks the served checkout only when the worktree reports no code changed. A deleted unpruned worktree falls through (git fails there). Test TestWebHuntGateBesideAWorktreeWithoutTheTicketFile (ref and behind, hunt gate on via 'lanes add testing'), red before the fix (200 on the branch-only case). Release note unchanged. The two edges and the Reject merge-conflict finding untouched.
 - **2026-12-27 10:04 · Kinan** — in-progress: gates on 8f6533a3e: go test ./internal/cli (docker --init, -timeout 60m, 549s) one failure, TestThePagesOwnFetchLeavesNoTicketSilentlyUnsent/held, only 'testing.go:1619: TempDir RemoveAll cleanup: unlinkat .../001/home: directory not empty'. go vet, internal/wintrap, core/role check ok. No e2e, page unchanged.
+- **2026-12-27 10:10 · Kinan** — critique: read 74f420c8a..96fd5049d only: the blocker of 09:51 is closed, no finding. POST move review -> signoff with a readable worktree, no ticket file in it, unhunted code on its branch answers 409 needs_bughunt (ref and behind).
+Judged, no new way past the hunt: worktree deleted but not pruned, code only on the branch = 200. Run in scratch copies: a removed worktree gives the same 200, and so did 03df0e3fd. Before this ticket (parent of eed69fe77) the page refused a ref-only ticket outright (pull it first), and after the pull the same move answered 200. The accept to done then still refuses with 409, git has none, in every one of these cases.
+Better than 03df0e3fd: code reached only by the served checkout, beside a worktree without it, is now 409 (was 200).
+Edge, pre-existing, not changed here: a ticket with a current file in the served checkout is judged by that checkout alone, so code only in its own worktree passes to signoff with 200; done refuses it.
+Ran: go vet internal/cli; go test internal/cli TestWeb (Decides, Decision, Hunt, Accept, Reject, Places), internal/wintrap, the core/role check: green. Not run: whole suite, e2e. The fix is 72 changed lines, so optimize stays its own lane.
