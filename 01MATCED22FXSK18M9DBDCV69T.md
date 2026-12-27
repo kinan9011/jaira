@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:27:14.001Z
+updated-at: 2026-12-27T13:37:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-243028
 claimed-at: 2026-12-27T13:24:52Z
@@ -109,3 +109,4 @@ Limit, left as it is: in List without a filter a new ticket opens in the panel; 
 - **2026-12-27 13:24 · Kinan** — testing: note: on b4a88b50a: go vet clean; go test ./... -timeout 60m: 47 packages ok, core/role FAIL only on TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias; both fail alone too (known, container, not this ticket). Hand run at 390px touch, Chromium and Playwright Firefox, two repositories: switch, unfold, reload, filter, mouse drag onto a folded lane, move from the panel, File away, create button, own open lanes per repository, second tab, back to Swipe: all as demanded. Not checked: drag by finger (a CDP long press moved nothing in emulation), a real phone, a screen reader. Both bughunt findings are edges, neither a blocker.
 - **2026-12-27 13:27 · Kinan** — review: ran at 390px on this repository's own board in Chromium, with step 1 of review-check verbatim: switch, unfold, reload, filter, needs me by h, fold under a filter, 1200px and back; no page error, no write sent. Not checked: the test suites again (testing's numbers taken), Firefox, a real phone, a screen reader, a drag by finger.
 - **2026-12-27 13:27 · Kinan** — review: done at b4a88b50a
+- **2026-12-27 13:37 · Kinan** — Kinan accepted this on 2026-12-27 in the session; the agent only carried out the move.
