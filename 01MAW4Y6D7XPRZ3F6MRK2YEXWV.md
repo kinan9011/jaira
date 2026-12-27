@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:49:17Z
+updated-at: 2026-12-27T17:57:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-27T16:34:05Z
 
 ## Definition of Done
 
-- [ ] Accept on a ticket whose commits are only on a remote-tracking branch of the served repository succeeds and records those commits; the board fetches first, and changes no file and no branch of the checkout. Covered by a test with a checkout that is behind and no worktree for the ticket
+- [x] Accept on a ticket whose commits are only on a remote-tracking branch of the served repository succeeds and records those commits; the board fetches first, and changes no file and no branch of the checkout. Covered by a test with a checkout that is behind and no worktree for the ticket
+  proof: internal/cli/web_accept_test.go TestWebAcceptFindsCommitsOnTheRemote (ref/behind/file, checkout unchanged); e2e 'Accept from the page fetches work that is only on the remote'
 - [ ] Commits that are on no local and no remote-tracking branch are still refused
 - [ ] When criteria are open, Accept opens a dialog that lists each one with a tick of its own; the person confirms the ones they checked, and one press ticks them and accepts. Nothing is ticked in advance, and an unticked one still refuses. Covered by an e2e test
 - [ ] Each criterion ticked this way carries a proof line that says who confirmed it and that it was in the web board
