@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:20:01Z
+updated-at: 2026-12-27T18:20:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -69,7 +69,7 @@ claimed-at: 2026-12-27T17:11:32Z
 - [x] Port master's 'create' cases into TestAChangeThatDoesNotHoldWritesNothing (each signed field changed: title, goal, context, dod, tags, assignee, board, epic; unknown field; lane; follows; missing fields = 400 that names them; line break in the title; the number stays free after each) and TestOnlyARegisteredPhoneAfterFaceIDWrites (unregistered, posing, no Face ID, other site; both kinds). The two 'create is refused' rows go away
 - [x] internal/cli/web_phone_test.go: TestAPhoneCreatesATicketAsTheComputerDoes on a real board: the same body through POST /api/repos/{repo}/tickets and signed through /p/{key}/api/changes gives the same lane, board, tags, creator, assignee and ready; a line break in the title is refused in both with the same text; creator is the person jaira web runs as; the signed request twice leaves one ticket
 - [x] core/phone/change.go: changeKept from 24 hours to 30 days, because the draft now keeps its number over days and a number forgotten makes a second ticket. Test: change_test.go TestANumberIsKnownForDays (29 days: made before; 31 days: file removed)
-- [~] shared/api/http.ts: Refused also carries 'before', next to 'made'. Test: http.test.ts
+- [x] shared/api/http.ts: Refused also carries 'before', next to 'made'. Test: http.test.ts
 - [ ] features/edit-ticket/api/phone.ts: the signed send of assignByPhone becomes one function for both kinds, with createByPhone beside assignByPhone; same 60 s limit, same reading of 'made'. entities/phone: a small usePhoneAccess(repo, project) with what PhoneAssignee.svelte does today (load, look again when the page comes back, worktree/unregistered/locked/open, unlock straight in the tap); PhoneAssignee uses it and keeps its words. Test: the assignee e2e stays green unchanged
 - [ ] features/create-ticket/model/draft.ts: read, keep and drop one draft per repository key in localStorage ('jaira.new-ticket:<repo>'), through readSetting/writeSetting of shared/lib/theme.ts: {id, title, goal, context, dod, assignee, tags, epic}. The id is the change's number and lives as long as the draft, whatever is edited. A form equal to the untouched one (assignee preset) is empty and keeps nothing; anything unreadable gives a fresh draft; a tag the board no longer has is dropped. Test: draft.test.ts (round trip with umlauts and line breaks, two repositories, empty, broken JSON, wrong types, a storage that throws, dropped after create)
 - [ ] CreateTicketDialog.svelte: starts from the draft and keeps every letter, on the computer too; Cancel, Esc, a reload and a refusal keep it, a created ticket or an emptied form drops it. An epic no longer open leaves the draft once the epics are read. While it is sent the fields are inert (CreateDialog.svelte), so no letter is typed into a form that is about to go. Test: e2e 'what was typed into Create ticket survives' (computer: reload, Cancel, a refusal, second repository empty, gone after create, gone after emptying)
