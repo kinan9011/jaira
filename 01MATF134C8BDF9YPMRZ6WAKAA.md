@@ -21,8 +21,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:43:00.001Z
+updated-at: 2026-12-27T00:43:21Z
 updated-by: Kinan
+claimed-by: DZQ75T-3998008
+claimed-at: 2026-12-27T00:43:21Z
 ---
 
 # Web board: accept, give back or answer a ticket that is only on its ref, without a terminal
