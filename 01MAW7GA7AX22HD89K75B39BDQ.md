@@ -21,16 +21,14 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T22:20:57Z
+updated-at: 2026-12-27T22:21:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-1092948
 claimed-at: 2026-12-27T22:20:57Z
 outcome-what: "POST /api/changes takes kind 'create' beside 'assign' (core/web/phone.go): strict decode, no lane or follows, complete() before the number is used, edit.Create through Source.CreateTicket, the epic afterwards with its failure as epic_error. A change's number is kept 30 days. The board shows Create ticket through --allow-host; the dialog unlocks with Face ID, signs under the number of its kept draft, and keeps what was typed per repository, on the computer too. After review: a refusal after a lost or unclear answer keeps the 'may already exist' warning (computer and phone), the locked-page and no-answer messages included, until the ticket is made or the form emptied; a signed request over 1 MiB names the limit."
 outcome-why: "The web board branch had removed creating a ticket from a registered phone, released in 0.7.3; Kinan decided it comes back before the pull request."
 outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: unlock, on-screen keyboard, create, see it on both. Review fix-now 1 and 2 closed: e2e 'what was typed into Create ticket survives' and the phone test, core/web TestAChangeOverTheLimitSaysSo. Checked: concurrency (same number twice, draft of two tabs: last letter wins), error paths (lost answer, refusal after it, failed epic, not queued, ticket not made), unusual input (empty, 100k, over 1 MiB, escaped quotes, umlauts, line breaks, broken draft, full storage), permissions (signature, origin, unknown/lane/follows fields). Deviation: a line break in a title is folded by edit.Create for both pages, not refused. Critique round 2: both findings closed (phone e2e test)."
-review-summary: |-
-  core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:115,121 'page is locked' and 'did not answer' on the phone drop the warning 'may already exist' after an unclear send and say press again; run: second ticket made; show the warning there when draft.sent, through one helper
-  core/web/ui/e2e/move.e2e.ts:2469-2470 waits 10 s for an Unlock button that never comes and swallows the failure; delete both lines
+review-summary: none
 review-gaps: |-
   note: edge: fix-now: DoD 11, on the computer a refusal after a lost answer drops the warning "may already exist" (core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87, draft.sent = lost); run in a browser: answer lost with the ticket made, next press refused with 409, page reloaded, no warning, next press made a second ticket; fix: keep draft.sent when it was already true before this press, show the warning with the refusal too, and extend the e2e test "what was typed into Create ticket survives"
   note: edge: fix-now: a signed request over 1 MiB is answered "the request cannot be read; reload the page", and a reload never helps (core/web/phone.go:266, readBody); run in a browser with 300000 quotes in Context; nothing is written and the text stays; fix: name the limit on *http.MaxBytesError as decode in core/web/write.go:341 does, with a Go test
