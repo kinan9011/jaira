@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:08:23Z
+updated-at: 2026-12-27T02:08:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1806174
 claimed-at: 2026-12-27T02:04:56Z
@@ -88,3 +88,10 @@ claimed-at: 2026-12-27T02:04:56Z
 - The new ticket opens in the panel, as a follow-up does: warnings of an unsent write are shown there, and at 390px its lane may be off screen.
 - A ticket made here is a file in the served checkout and on its ref (jaira create leaves only the ref). So it can be moved from the page at once. That is how follow-ups work today and stays.
 - Left out: keeping a half-typed form over Esc or a reload, new tag names in the form (the panel adds them), pasted '- [ ]' marks being stripped.
+- **2026-12-27 02:08 · Kinan** — pre-process, merge order: this ticket last, after RN34DW, 6WAKAA (built on RN34DW) and WJQ065. Compared with their worktrees at 2026-12-27:
+- core/web/ui/dist/**: conflicts with all three. Never merge it by hand, run npm run build.
+- docs/COMMANDS.md line 58: RN34DW changes the same one-line table row. Real conflict, keep both changes.
+- docs/superpowers/specs/2026-12-19-web-board-design.md: the POST tickets row (111) stands directly above the PATCH row (112) that RN34DW and 6WAKAA change. Real conflict, keep both.
+- core/web/ui/e2e/move.e2e.ts: RN34DW and 6WAKAA add at the end, so nothing of ours goes there. WJQ065 adds at 1889 and in the Epics tests, right beside ours: may conflict.
+- No overlap expected: App.svelte (RN34DW, one line in TicketPanel), core/web/write.go (6WAKAA, the input types), README.md, internal/cli/web.go, web_write_test.go.
+- CW2X0F.md and ZRAAR3.md: RN34DW already removes the untrue 'New ticket' lines. Not touched here.
