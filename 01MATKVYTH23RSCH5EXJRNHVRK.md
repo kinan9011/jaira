@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:24:59Z
+updated-at: 2026-12-27T06:25:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1451886
 claimed-at: 2026-12-27T06:24:59Z
@@ -96,7 +96,7 @@ review-gaps: "Removed: the focus action copied into both create dialogs (showMod
 - [x] BoardPage.svelte empty board: 'Create ticket' and a text to match; Hollow's action becomes optional for the read-only address
 - [x] e2e in move.e2e.ts, beside 'n and the header open Create epic' and not at the end of the file: button, n, key list and command per page, none on Logbook, Settings and Release notes; ticket created under a filter and with an epic; refused, lost answer, double press, epic step failed; back button to another repository meanwhile; milestone after a chosen one and as a swimlane, [+] as before; broken repository; all three forms at 390px. The existing epic tests open their dialog from the Epics page first
 - [x] Words: new core/release/notes/RNHVRK.md; correct 6F39PB.md line 1 (any page), ZQGNKV.md line 1 (create epic), PKKCQJ.md line 1 (epics, not tickets); README.md line 70; internal/cli/web.go line 72; docs/COMMANDS.md line 58; design spec: POST tickets row, Search, Header, Page states, Create epic, Roadmap view, the n row, and a new Create ticket entry; jaira-teamlead/SKILL.md line 78: a person may write tickets too, splitting an epic stays the teamlead's, with its new hash in core/shipped/shipped.sha256 (scripts/shipped-history.sh)
-- [ ] npm run build and commit core/web/ui/dist; npm test, npm run e2e; Go tests of core/web, core/role, core/shipped, internal/cli and ./internal/wintrap (docker, see the env note)
+- [x] npm run build and commit core/web/ui/dist; npm test, npm run e2e; Go tests of core/web, core/role, core/shipped, internal/cli and ./internal/wintrap (docker, see the env note)
 
 ## Progress
 - **2026-12-27 02:04 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. Start a full e2e or multi-package Go run as: flock ~/.cache/jaira-heavy.lock <command>. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
