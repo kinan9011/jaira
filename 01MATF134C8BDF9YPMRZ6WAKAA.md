@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:06Z
+updated-at: 2026-12-27T02:48:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -57,7 +57,8 @@ claimed-at: 2026-12-27T00:48:20Z
   proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile (pressed again), TestWebDecisionThatCannotBeWrittenWritesNothing
 - [x] Text input of Give back and answer: empty, CRLF, NUL refused, umlauts and quotes, several lines, very long; the same result on a file and on a ref
   proof: internal/cli/web_ref_decide_test.go TestWebDecisionTextOnAFileAndOnARef
-- [ ] Permissions: a colleague's ticket in signoff or human can be decided and stays theirs, elsewhere the not_owner refusal stands; through --allow-host the move and note routes still answer 403
+- [x] Permissions: a colleague's ticket in signoff or human can be decided and stays theirs, elsewhere the not_owner refusal stands; through --allow-host the move and note routes still answer 403
+  proof: internal/cli/web_ref_decide_test.go TestWebMoveOfAColleaguesRefTicketIsStillRefused; core/web/web_test.go TestAllowHostReadsAndNeverWrites
 - [ ] The hook and the plugin event fire once for a decision on a ref, and not for a refused one
 - [ ] acceptance rule: refusing a decision the person has to press again is better than deciding on a state they did not see
 
