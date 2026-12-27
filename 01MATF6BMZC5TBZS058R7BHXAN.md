@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T22:21:08Z
+updated-at: 2026-12-27T22:21:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1094069
 claimed-at: 2026-12-27T22:21:05Z
@@ -32,6 +32,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Removed: the lane condition in moveOne (now personsLane of web_waiting.go); a test-only field on decidable; three copies of the push denied, offline, ref gone and rejected cases in web_ref_decide_test.go (now one table, halfFailures, which also adds rejected to the move test); a Scan test that always skipped, replaced by TestWebScanSeesAHandEditOnARef, with the wrong reason beside the fingerprint corrected. Left: ticketOf beside readTicket and the claim check before and inside the write (settled in critique); the on-ref-only and behind-ref check in versionsOf, which the server's version field makes redundant today (a test pins the rule, and dropping it changes only the bundle); byTicket resolving the ids once per map, a few file reads per bulk move; the version hash of cards without a current file in every Scan."
 ---
 
 # Web board: drag, move and claim a ticket that is only on its ref
