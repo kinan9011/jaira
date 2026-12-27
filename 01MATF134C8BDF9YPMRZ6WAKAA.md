@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T05:23:55Z
+updated-at: 2026-12-27T05:23:57.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2810182
 claimed-at: 2026-12-27T04:29:13Z
@@ -30,8 +30,8 @@ outcome-what: "Web board decides tickets on their ref (ref-only or file behind) 
 outcome-why: "The panel told the person to run 'jaira pull' before they could decide; round 1 let a press land on a state the page never showed."
 outcome-resolves: "Accept, Give back and answer work on ref-only and behind tickets with no file written and assignee unchanged; a press on a state the person did not see is refused, keeps the text, and the next press lands (TestWebDecisionWithoutAVersionOnATicketThatWentStale, e2e meanwhile ref/file). Checked: concurrency (version on the written ticket, lease), error paths, input, permissions. On 0db147180: npm test 521/521, full e2e 265/265, Go ticket/refsync/edit/move/lane/web/internal cli/tui and tests-always ok, go vet ok."
 review-summary: none
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
