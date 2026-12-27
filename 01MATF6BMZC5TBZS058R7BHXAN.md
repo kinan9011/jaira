@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:39Z
+updated-at: 2026-12-27T21:11:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -54,7 +54,8 @@ assigned-by: Kinan
   proof: TestWebMovesACardWithoutACurrentFile/*/"grace"/* (not_owner, force); core/web TestHub guard rows for move, bulk, claim, release (hub_test.go)
 - [x] Pull, Release, Rewrite and Reject of core/refsync refuse a ref that carries another ticket, or none, in one shared function; one table test over the four
   proof: refsync.go readTicket; TestARefThatCarriesAnotherTicketTakesNoWrite
-- [ ] acceptance rule: refusing a drop the person has to repeat is better than moving a ticket in a state they did not see
+- [x] acceptance rule: refusing a drop the person has to repeat is better than moving a ticket in a state they did not see
+  proof: TestWebBulkMoveOverFileRefAndBehind (changed or unnamed version refused); moves.ts rereads keeps the version after a gate refusal
 
 ## Options
 
