@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,10 +21,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:22Z
+updated-at: 2026-12-27T02:48:25.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
+outcome-what: Web board decides tickets on their ref (ref-only or file behind) via new edit.Write/refsync.Rewrite and move.Request.Write/Check; ticket.Amend shared by file and ref writes; lane rules pass over behind files; page sends version and reloads on 409.
+outcome-why: "The panel told the person to run 'jaira pull' before they could accept, give back or answer a ticket worked in another worktree."
+outcome-resolves: "Accept, Give back, answer work on ref-only and behind tickets with no file written and assignee unchanged; refused or failed writes leave ref and file as they were (DoD proofs). Checked: concurrency (version, lease, queued write), error paths (denied, offline, ref gone, rejected), input (CRLF, NUL, long, umlauts), permissions (not_owner, allow-host)."
 ---
 
 # Web board: accept, give back or answer a ticket that is only on its ref, without a terminal
