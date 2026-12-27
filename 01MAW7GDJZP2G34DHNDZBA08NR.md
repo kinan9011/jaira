@@ -20,10 +20,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:47:28.001Z
+updated-at: 2026-12-27T17:47:48Z
 updated-by: Kinan
-claimed-by: DZQ75T-2298662
-claimed-at: 2026-12-27T17:46:50Z
+claimed-by: DZQ75T-2336593
+claimed-at: 2026-12-27T17:47:48Z
 outcome-what: "Waiting() decides 'mine' with coreidentity.Matcher, the rule the board's cards use, instead of comparing with the one name out.Me"
 outcome-why: "A name chosen without a remote is in no people list, so tickets assigned to the git name, email or alias file names dropped off 'Waiting for me' and counted as gone"
 outcome-resolves: "DoD 1-3: TestWebWaitingKnowsEveryNameOfMine covers every own name and look-alikes and agrees with the board cards; DoD 4: release note. internal/cli passes except the known TempDir cleanup flake; wintrap, shipped-version test, vet and gofmt pass"
