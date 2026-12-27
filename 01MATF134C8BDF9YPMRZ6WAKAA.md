@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T10:11:18Z
+updated-at: 2026-12-27T10:11:20Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3151357"
 claimed-at: 2026-12-27T10:11:18Z
@@ -34,7 +34,7 @@ round: 7
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none to cut in 03df0e3fd (only that commit was read). Left as it is: the commit write inside Reject's check repeats two lines of core/move apply and Store.StampCommits, but those write another document (a move, a file) and a shared helper would save nothing; inOwnTree(gate.Env{}) builds an unused Hunt closure, which costs nothing; the worktree setup in TestWebRejectOnARefRecordsTheCommits resembles the Accept test, whose order of steps differs."
+review-gaps: "none removed in 74f420c8a and 96fd5049d (inOwnTree and its two tests); everything before was cleaned in earlier rounds. inOwnTree reuses ticketsTree, CommitsForTicket, HuntCheck and MergeCommits; no dead code, both callers (move and reject on a ref) use it. Left: the 'branch, worktree, code commit' setup of about 8 lines stands in both new tests of web_ref_decide_test.go and in similar form in older ones; a shared helper changes no product code and is not worth another round of tests. Left: accept and move ask git in two checkouts, once per press, not on a path that runs often."
 test-verdict: "pass at 03df0e3fd: npm test 522/522; e2e 276/276; dist equals fresh build; go test ./... (docker --init) red only in TestReap*SSHAlias* x2 (known) and TestWebBulkMoveFromIsKeyedByTicket (TempDir cleanup 'directory not empty'; alone 10/10 pass); browser, two clones: Reject on ref-only and outdated file writes rejection + own-branch commit to the ref, no file written; overtaken unsent write with dialog open: 409, text kept, second press lands locally (see note on conflicted file)"
 hunt-verdict: "fail: bughunt done at 03df0e3fd, 1 change blocker: inOwnTree (web_move.go:57-71) asks only the ticket's worktree and drops the git error, so a deleted, unpruned worktree makes Accept refuse 'git has none' and Reject record no commits"
 review-verdict: "accept: no blocker; every definition-of-done item holds for a ticket that is only on its ref or has an old file here. Three fix-now edges go back once: an untrue release note line, Reject without commits, Reject on an overtaken file. For the person to know: on a current file a teammate's write that is not fetched yet does not stop a decision, as before this ticket. The whole Go suite was not run here (tests: affected)."
