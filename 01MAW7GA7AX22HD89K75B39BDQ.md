@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T17:15:31Z
+updated-at: 2026-12-27T17:15:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -56,7 +56,7 @@ claimed-at: 2026-12-27T17:11:32Z
 - [x] core/web/phone.go handleChange: a switch over the kind. 'create' decodes strictly into {TicketInput + epic}, refuses a non-empty lane or follows (errBody), and calls complete() of write.go, the function the computer's route calls, before the number is used up. The write calls Source.CreateTicket (new in the interface in web.go; webSource has the method already, so the same edit.Create), takes RecordedError apart as assign does and answers {id, handle, queued?, unqueued?, not_queued?, epic_error?}. Correct the comments that say 'the assignee and nothing else'. Test: core/web/change_test.go TestAPhoneCreatesATicketOnce (made, sent twice = 'made' with the same id, other text = 'before', stored although not queued)
 - [x] Same place: with an epic in the body, Source.Assign after the ticket exists. A failure there goes into epic_error and is never the error of the write, or Carry would free the number and the next press would make a second ticket. Test: TestAPhoneCreatesATicketIntoAnEpic (login, unknown, closed; one ticket each, a repeat answers 'made' with the same epic_error)
 - [x] Port master's 'create' cases into TestAChangeThatDoesNotHoldWritesNothing (each signed field changed: title, goal, context, dod, tags, assignee, board, epic; unknown field; lane; follows; missing fields = 400 that names them; line break in the title; the number stays free after each) and TestOnlyARegisteredPhoneAfterFaceIDWrites (unregistered, posing, no Face ID, other site; both kinds). The two 'create is refused' rows go away
-- [ ] internal/cli/web_phone_test.go: TestAPhoneCreatesATicketAsTheComputerDoes on a real board: the same body through POST /api/repos/{repo}/tickets and signed through /p/{key}/api/changes gives the same lane, board, tags, creator, assignee and ready; a line break in the title is refused in both with the same text; creator is the person jaira web runs as; the signed request twice leaves one ticket
+- [x] internal/cli/web_phone_test.go: TestAPhoneCreatesATicketAsTheComputerDoes on a real board: the same body through POST /api/repos/{repo}/tickets and signed through /p/{key}/api/changes gives the same lane, board, tags, creator, assignee and ready; a line break in the title is refused in both with the same text; creator is the person jaira web runs as; the signed request twice leaves one ticket
 - [ ] core/phone/change.go: changeKept from 24 hours to 30 days, because the draft now keeps its number over days and a number forgotten makes a second ticket. Test: change_test.go TestANumberIsKnownForDays (29 days: made before; 31 days: file removed)
 - [ ] shared/api/http.ts: Refused also carries 'before', next to 'made'. Test: http.test.ts
 - [ ] features/edit-ticket/api/phone.ts: the signed send of assignByPhone becomes one function for both kinds, with createByPhone beside assignByPhone; same 60 s limit, same reading of 'made'. entities/phone: a small usePhoneAccess(repo, project) with what PhoneAssignee.svelte does today (load, look again when the page comes back, worktree/unregistered/locked/open, unlock straight in the tap); PhoneAssignee uses it and keeps its words. Test: the assignee e2e stays green unchanged
