@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:41:15Z
+updated-at: 2026-12-27T05:41:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-43936
 claimed-at: 2026-12-27T05:38:39Z
@@ -141,3 +141,4 @@ review-gaps: "Removed: the focus action copied into both create dialogs (showMod
 - Checked in the repair: cutting b's list also feeds the loop check of Connectable. It hides no loop: a path through b would need the shared predecessor to come after b, which is a loop already.
 - Let stand: the read before the lock (shortcut comment); editing still accepts an unplaced predecessor, as round 1 said it must.
 - Ran: go test ./internal/cli -run 'Roadmap|Milestone', ok.
+- **2026-12-27 05:41 · Kinan** — optimize: small removals only, no behaviour change, dist rebuilt. drawnAfter cannot be replaced by handing core only the placed milestones: Connectable must still offer the unplaced ones as choices. Ran: npm test 525/525; the 13 e2e tests of the create dialogs and the roadmap [+] in Chromium, 12 in Firefox (allow-host is skipped there); go test core/web, internal/wintrap, the shipped-version test of core/role. Not the full e2e.
