@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:24:32Z
+updated-at: 2026-12-27T18:56:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-3852667
 claimed-at: 2026-12-27T18:24:32Z
@@ -29,6 +29,7 @@ outcome-what: "POST /api/changes takes kind 'create' beside 'assign' (core/web/p
 outcome-why: "The web board branch had removed creating a ticket from a registered phone, released in 0.7.3; Kinan decided it comes back before the pull request."
 outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: unlock, on-screen keyboard, create, see it on both. Checked: concurrency (same number twice, draft of two tabs: last letter wins), error paths (lost answer, failed epic, not queued, ticket not made), unusual input (empty, 100k, umlauts, line breaks, broken draft, full storage), permissions (signature, origin, unknown/lane/follows fields). Deviation: a line break in a title is folded by edit.Create for both pages, not refused."
 review-summary: none
+review-gaps: "visibilitychange line of both phone forms moved into usePhoneAccess, its load no longer exported; the phone e2e fills the form through typeTicket instead of its own copy; the viewport guard in CreateDialog stands before what needs it, two '!' gone. Critique points 1, 2, 3, 5 fixed, 6 documented. Left: the like listener in the two waiting pages (older code, does more than load), the computer's epic as a second request beside the phone's signed one (they differ on purpose), no expiry for a kept draft."
 ---
 
 # Web board: create a ticket from a registered phone again
