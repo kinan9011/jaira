@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:26:13Z
+updated-at: 2026-12-27T00:26:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -34,7 +34,8 @@ claimed-at: 2026-12-26T23:58:29Z
   proof: core/web/change_test.go TestAPhoneGivesATicketToSomebodyOnce, TestAChangeThatDoesNotHoldWritesNothing ('create' refused), TestOnlyARegisteredPhoneAfterFaceIDWrites; web_test.go TestThePhonesPathsAnswerToAProofOnly (other origin)
 - [x] The assignee of a ref-only ticket can be changed in the ticket panel without jaira pull; somebody else having changed it meanwhile answers 409 and writes nothing
   proof: internal/cli/web_write_test.go TestWebAssigneeThatCannotBeWrittenSaysSo (409, ref unmoved), TestWebSetsTheAssigneeInAFileAndOnARef (no file); e2e 'the assignee of a ticket on its ref is changed without a pull'
-- [ ] Through --allow-host the panel shows the assignee with an Unlock with Face ID button and sends the change signed; every other field stays read only
+- [x] Through --allow-host the panel shows the assignee with an Unlock with Face ID button and sends the change signed; every other field stays read only
+  proof: core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte; e2e 'the assignee of a ticket on its ref ...' (Unlock button, no assignee box); guard() 403: core/web/hub_test.go TestHubAllowHostReadsEveryProjectAndNeverWrites
 - [ ] Release notes CW2X0F and ZRAAR3 describe only what the branch does; docs/PHONE.md and the web-board design spec say how it works
 - [ ] go test ./... (only the two TestReap*SSHAlias* failures that master has), npm test, npm run e2e pass and core/web/ui/dist is rebuilt
 - [ ] Assignee input: empty (nobody), alias, CRLF or line break (folded to one line), NUL refused, a very long name, a name with quotes or umlauts; the same result on a file and on a ref-only ticket, covered by tests
