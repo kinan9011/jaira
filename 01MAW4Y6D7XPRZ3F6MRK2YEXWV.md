@@ -1,0 +1,51 @@
+---
+id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
+title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A person can accept a ticket in signoff with the Accept button alone. No terminal is needed when the work is merged on the remote, or when the only open criteria are ones a person has to confirm."
+context: |-
+  Accept in the web board refuses tickets that are ready, and its message only names terminal commands.
+  Seen on 2026-12-27 by Kinan in another repository, on a ticket in signoff. Two reasons came together:
+  1. 'git has none for <ID> yet'. The work was merged into the story branch on the remote. The served checkout had that branch, 550 commits behind, and the ticket's worktree was deleted. jaira looks only at local checkouts (inOwnTree in internal/cli/web_move.go, since 6WAKAA: the served checkout and every worktree of the ticket). The remote-tracking branch origin/<branch> held the commits and was not asked.
+  2. 'the definition of done is not met: criterion 9 (seen by a person: ...) is still open'. The person pressing Accept is the one who has to confirm it, but Accept does not offer that. They must find the checklist, tick it, and press Accept again.
+  Where: Decide.svelte in core/web/ui/src/features/edit-ticket/ui prints the refusal as plain text. internal/cli/web_move.go builds the gate.
+  Ruled out: an automatic git pull in the person's checkout. It changes their files and can conflict; reading the remote-tracking branches is enough to find the commits.
+  Ruled out: Accept that forces past the gate. The ticket would be filed without its commits.
+definition-of-done: "Accept on a ticket whose commits are only on a remote-tracking branch of the served repository succeeds and records those commits; the board fetches first, and changes no file and no branch of the checkout. Covered by a test with a checkout that is behind and no worktree for the ticket"
+tags:
+  - web
+blocked-by: []
+related: []
+follows: 01MATF134C8BDF9YPMRZ6WAKAA
+commits: []
+created-at: 2026-12-27T16:22:01Z
+updated-at: 2026-12-27T16:22:01.001Z
+updated-by: Kinan
+---
+
+# Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
+
+## Definition of Done
+
+- [ ] Accept on a ticket whose commits are only on a remote-tracking branch of the served repository succeeds and records those commits; the board fetches first, and changes no file and no branch of the checkout. Covered by a test with a checkout that is behind and no worktree for the ticket
+- [ ] Commits that are on no local and no remote-tracking branch are still refused
+- [ ] When criteria are open, Accept opens a dialog that lists each one with a tick of its own; the person confirms the ones they checked, and one press ticks them and accepts. Nothing is ticked in advance, and an unticked one still refuses. Covered by an e2e test
+- [ ] Each criterion ticked this way carries a proof line that says who confirmed it and that it was in the web board
+- [ ] The dialog works the same for a ticket that is only on its ref
+- [ ] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
+- [ ] Release note in core/release/notes/<ID>.md
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
