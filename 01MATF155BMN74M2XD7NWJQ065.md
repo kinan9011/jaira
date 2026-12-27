@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:26:03Z
+updated-at: 2026-12-27T01:26:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1227838
 claimed-at: 2026-12-27T01:25:24Z
@@ -61,3 +61,4 @@ review-summary: none
 - **2026-12-27 00:41 · Kinan** — decision (Kinan, 2026-12-27): epics start collapsed and the page remembers the choice. This replaces the context's last line ('Not asked for: folded as the default, or remembering the state after a reload'). Remembered per epic, not one all-or-nothing switch. A filter still opens every list while it is active and does not change what is remembered.
 - **2026-12-27 00:43 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
 - **2026-12-27 00:48 · Kinan** — Under a filter the summary click is now cancelled (preventDefault): before, a fold made there stayed in the DOM after the filter went, because Svelte does not rewrite an unchanged open value. Toggle events are stored only when the DOM disagrees with what is remembered, so programmatic opens write nothing. Two tabs: last write wins (not handled).
+- **2026-12-27 01:26 · Kinan** — critique round 1 at 9919eeb59: read the whole diff, no findings. Weighed and let stand: (1) ontoggle plus the cancelled summary click in EpicList.svelte, instead of one click handler that owns the state: Chrome's find-in-page opens a details without a click, and only toggle keeps the button's label right then. (2) A list of names inside EpicList.svelte, not a separate model file: one user, and it goes through readSetting/writeSetting like the other settings. (3) The storage key is stable: ProjectKey (core/web/key.go) is a hash of the path, so it survives a restart. (4) Two tabs, last write wins; and a removed epic's name stays stored, so an epic created again under that name opens unfolded. Both recorded by the implementer. Read only, no tests run.
