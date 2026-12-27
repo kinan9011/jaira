@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:27:26Z
+updated-at: 2026-12-27T16:27:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-465815
 claimed-at: 2026-12-27T16:27:26Z
@@ -38,7 +38,7 @@ claimed-at: 2026-12-27T16:27:26Z
 - [ ] Each criterion ticked this way carries a proof line that says who confirmed it and that it was in the web board
 - [ ] The dialog works the same for a ticket that is only on its ref
 - [ ] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
-- [ ] Release note in core/release/notes/<ID>.md
+- [ ] Release note in core/release/notes/2YEXWV.md
 
 ## Options
 
