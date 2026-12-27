@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:11:18Z
+updated-at: 2026-12-27T02:11:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -95,3 +95,4 @@ claimed-at: 2026-12-27T02:08:59Z
 - core/web/ui/e2e/move.e2e.ts: RN34DW and 6WAKAA add at the end, so nothing of ours goes there. WJQ065 adds at 1889 and in the Epics tests, right beside ours: may conflict.
 - No overlap expected: App.svelte (RN34DW, one line in TicketPanel), core/web/write.go (6WAKAA, the input types), README.md, internal/cli/web.go, web_write_test.go.
 - CW2X0F.md and ZRAAR3.md: RN34DW already removes the untrue 'New ticket' lines. Not touched here.
+- **2026-12-27 02:11 · Kinan** — in-progress: RN34DW not in feat/web-board at start; started without merge (no shared host test to reuse in Overview.svelte; shared/lib/host.ts added, RN34DW's local 'remote' stays until whoever merges second swaps it).
