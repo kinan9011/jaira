@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T18:51:30Z
+updated-at: 2026-12-27T19:05:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-279335
 claimed-at: 2026-12-27T18:51:30Z
@@ -133,3 +133,11 @@ back-count: 1
 6. internal/cli/web_words.go:546, no definition of done on a ticket on its ref or with an older file: 'Add one in the panel' is not possible there (places.json has no add-item for ref and behind). Fix: with onRef keep core/gate's 'Add one to the body' and name the command for it.
 Small, can wait, no reason to send back: a scope of six capitals that is no ticket ('docs(README): <id>') reads as another ticket's and the commit is left out on the remote (derive.go:139). A revert and a re-apply of one patch count as one key in holds (web_move.go:65). A press that joins a fetch begun before the push is judged on the older branches and does not say so; the next press is right. edit.Write's own fetch for a ref ticket has no deadline either and holds the write lock; that is from 6WAKAA.
 - **2026-12-27 18:21 · Kinan** — Critique round 1 fixed, all six. 1: patch ids now 'git patch-id --verbatim' (git >= 2.39; the project promises no git version; an older git gives no patch id, so every commit keeps its sha: more hunts, never fewer; noted in the release note). 2: snapshot commits are told by their whole message in gitrepo.ticketLog, the --exclude and the settings read are gone. 3: replaces the old 'shortcut: a fetch never returns' note: a fetch ends after 10 min; on unix its process group gets SIGTERM (git removes its locks), then SIGKILL. Because of the group, ssh cannot prompt at the terminal of 'jaira web' for this fetch and Ctrl-C does not reach it. Windows uses taskkill /T /F and may leave a ref lock (shortcut in core/gitref/kill_windows.go), not run there, cross-build only. 4-6: pageWords takes pageAt. Small matters left as they were.
+- **2026-12-27 19:05 · Kinan** — critique round 2 of dcd4d09c4: all six findings are fixed, nothing goes back.
+1. Patch ids: --verbatim gives a copy moved by other lines the same id, whitespace alone another one. An older git falls back to the sha.
+2. Snapshots: the pattern matches everything core/snapshot message() writes; their files lie in board/, so the ticket file's own history does not find them either.
+3. Hung fetch: also tried with git and its transport stopped on a prompt at a real terminal (state T, where SIGTERM waits): SIGKILL after 2 s ends both.
+4-6. Words: read, and TestWebRefusalsNameThePage and the amended row of the hunt table pass.
+Git 2.39 and no prompt at the server's terminal: agreed, no real harm. With a passphrase key and no ssh-agent, Accept of a ticket on its ref is refused each time; an agent solves it.
+Small, no reason to send back: 'jaira dod <id> --add' (web_words.go:93) is refused for a ticket only on its ref with 'pull it first', so it takes two commands; the plan step's command has the same.
+Run: the gitref and gitrepo packages, tests-always, the web accept, hunt and refusal tests; go vet of gitref and gitrepo for windows and darwin. Not run: taskkill on Windows, a real git before 2.39, e2e.
