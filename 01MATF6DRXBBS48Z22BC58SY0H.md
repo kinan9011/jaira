@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:51Z
+updated-at: 2026-12-27T16:42:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
@@ -90,3 +90,13 @@ claimed-at: 2026-12-27T16:38:29Z
 - A write still queued here: the file counts as current, an edit goes into it and is merged with the next send, as today. Archive, File away and Delete refuse when the ref moved past it (unseen()).
 - Typed text: drafts.ts already keeps it on every error and compares the field after a 409, three tries. Another field changed by a teammate: saved. The same field: both texts are shown. Nothing new is needed there but dropping its refusal for behind.
 - One fetch and one push per saved field under w.mu, so a slow remote slows every save. Known from 6WAKAA.
+- **2026-12-27 16:42 · Kinan** — pre-process, every text that names jaira pull and can reach the page, and what it says instead:
+1. entities/ticket/model/card.ts, badges Pull and Read-only: 7BHXAN renames them and drops the command; here only the title follows: changes go to the ref.
+2. entities/ticket/model/behind.ts, shown by TicketCard.svelte (epic rows): 'The file in this checkout is older; this shows the newer ticket, and changes go there.'
+3. features/edit-ticket/model/drafts.ts, error under a field: goes away, the save lands.
+4. features/edit-ticket/model/places.ts, line under the title (no pull, but 'read only'): 'No file in this checkout: changes go to the ticket on its ref and are sent at once.' and for behind 'The file in this checkout is older and stays as it is; changes go to the newer ticket on its ref.'
+5. core/refsync StaleError (three of its texts), core/ticket ErrStale and ErrOnRefOnly ('pull it first'), passed on by webErr for fields, items, tags, claim, archive, logbook, delete: pageErr of 2YEXWV, 'changed on the remote meanwhile; nothing was written - press again'. The core texts stay for the CLI.
+6. The same StaleError in the kept list of File away for the whole lane (web_logbook.go): 'its file here is older than its ref; open it and press File away'.
+7. core/edit/claim.go, claim of a rejected ticket: 'is rejected and off the board; nothing was written'.
+8. internal/cli/web_late.go RecordFiled: 'Fix that, press Restore, then file it away or reject it again.' RecordDelete: 'Fix that, then delete it again; it is still on its ref.' Both steps have to be tried in the test, the pull was needed before.
+Not on the page: core/link Whereabouts, jaira show, jaira fetch, the agent block.
