@@ -22,10 +22,10 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T07:26:24.001Z
+updated-at: 2026-12-27T07:26:57Z
 updated-by: Kinan
-claimed-by: "DZQ75T-2449237"
-claimed-at: 2026-12-27T07:23:31Z
+claimed-by: "DZQ75T-2485934"
+claimed-at: 2026-12-27T07:26:57Z
 outcome-what: "Web board decisions (Accept, Give back, Reject, answer) name the version begun on, carried over the page's own writes; web Reject also takes a ticket whose file is older than its ref. dist rebuilt."
 outcome-why: "Testing: the version was read at press time, so a teammate's write behind an open dialog or under typed text was decided on unread."
 outcome-resolves: "A change by somebody else after the decision was begun answers 409, text kept, panel refreshed, next press lands (e2e 'begun' x6, 'begins anew', own-save x2). On the final commit: npm test 522/522, full e2e 274/274, wintrap and core/role ok; on the same Go code go test core/{ticket,refsync,edit,move,lane,web} internal/{cli,tui} ok, go vet ok."
