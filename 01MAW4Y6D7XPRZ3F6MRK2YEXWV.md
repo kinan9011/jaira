@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:33:17Z
+updated-at: 2026-12-27T16:33:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-478269
 claimed-at: 2026-12-27T16:28:01Z
@@ -83,3 +83,10 @@ claimed-at: 2026-12-27T16:28:01Z
 - The hunt's commit counts when any remote-tracking branch reaches it. A later ticket commit on hunted files refuses, as locally.
 - Compared by patch id: a branch rebased, hunted and not pushed must not owe a second hunt for its old copy on the remote. By sha it would, and that passes today.
 - Known edge that stays: an amended commit whose old version is still on the remote, or a squash merge without the hunted branch, is refused. Push or 'Move anyway' gets past it; a checkout of that branch would be refused too.
+- **2026-12-27 16:33 · Kinan** — pre-process, fetch and the one decision.
+- The page's own fetch ('jaira fetch --background', once a minute, HoldFetch) brings refs/jaira only. The branch fetch is a second one, on a press only. It needs no HoldFetch: other refs.
+- Fetched before the write lock (w.mu), or a slow remote would stop every write of the page. It goes on after the 15 s wait, so a big first fetch is not thrown away.
+- No prune: a remote-tracking branch may be the last copy of somebody's work.
+- Ticks go through edit.Write also for a current file, because move.Move without Write keeps the staged fields of a refused move: the ticks would stay behind. moveThrough writes nothing on a refusal. core/move needs no change.
+- version covers the whole ticket as the page showed it (its bytes: criteria, proofs, notes, lane, question), checked on the ticket that is written. It does not cover the branches, the lane files or blockers; those are read at the press. On a current file a teammate's write that is not fetched yet does not refuse (known from 6WAKAA); the next sync merges it.
+- Not in this ticket: refusals of other writes (epics, milestones, fields, claim) keep their texts; ticking plan steps in the dialog; Accept in the terminal board and the CLI.
