@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:47:41Z
+updated-at: 2026-12-27T12:47:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-3166667
 claimed-at: 2026-12-27T12:44:19Z
@@ -84,3 +84,4 @@ Ran on b4a88b50a: npm test 538/538; a fresh build equals the committed dist; 24 
 Tried on a throwaway board at 390px and 320px: the header's create button and the switch do not overlap, no sideways scroll. A ticket made under a filter that does not match it shows in the unfolded lane.
 Limit, left as it is: in List without a filter a new ticket opens in the panel; after closing it, it lies in the Backlog lane, which stays folded and only counts one more.
 - **2026-12-27 12:47 · Kinan** — bughunt: change: core/web/ui/src/pages/board/ui/BoardPage.svelte:52-58,64-69 and widgets/board/ui/Board.svelte:40-48 - class: folding hides cards but does not unpick them, so picked cards stay actionable while off screen (also on Swipe to List, which folds lanes, and a drag of a picked card carries the hidden ones); example: in List Ctrl+click a Todo card, fold Todo, press m: the picker opens for the unseen card, bar still says '1 picked'; not a blocker (needs a modifier key in a window under 760px; the count stays visible); ran: scratch e2e in zz copy of move.e2e.ts (removed), picker count 1 after fold
+- **2026-12-27 12:47 · Kinan** — bughunt: change: core/web/ui/src/widgets/board/ui/Board.svelte:39,181,187 - class: what hangs on a lane is lost when List leaves out a lane with no cards on screen, here File away on the terminal lane under a filter or needs-me; example: todo and done ticket, filter matching only the todo one: List shows lanes [todo] and no File away button, Swipe keeps it on the thin done strip; not a blocker (clearing the filter brings it back); ran: scratch e2e (List File away count 0, Swipe 1)
