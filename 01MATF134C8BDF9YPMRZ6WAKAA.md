@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:36:05Z
+updated-at: 2026-12-27T08:36:07Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3360517"
 claimed-at: 2026-12-27T08:09:59Z
@@ -40,7 +40,7 @@ review-gaps: |-
   Round 4 (faff78546, 9ca60d1d3 only). Folded: AddNote wrapped the note's change in a second function only to read the version; the check it already passes to NoteChange runs on the same ticket inside the write, so it reads it there. e2e: decidingBoard returned 'bare', which nobody used any more; the comment on the 'meanwhile' test said the first press names no version, which is no longer true. No behaviour changed, no dead production code found.
   Round 4, left on purpose: the pre-read before dod, tags, claim and release (critique 07:26); decide() reads and puts the panel itself instead of calling loadPanel, because it needs the version it read for the next press; api/seen.ts, for 7BHXAN and 58SY0H; the list of own writes in seen.ts is never emptied, a pair of short strings per own write until the page is reloaded.
 test-verdict: "pass: at ebb397c05 npm test 522/522, dist equals fresh build, go test ./... 47 ok, only core/role fails on the two known TestReap*SSHAlias*, full e2e 275/276 (1 load flake, 3/3 alone); browser desktop+390px with two clones: Give back/Reject/answer refused then landed on ref, outdated, fetched current file, text kept, own note/assignee in between ok; plain accept/give back/answer from own worktree leaves served status clean, assignee kept; edge: unfetched current file (pre-existing, noted)"
-hunt-verdict: "fail: bughunt done at f8f46523a - 1 change blocker (version taken at press time, same as test-verdict), 1 pre-existing (web Reject on an overtaken file, note for the person)"
+hunt-verdict: "pass: bughunt done at ebb397c05, diff since f8f46523a, 2 change edges (Reject on behind ticket stamps no commits; dialog stays refused after lane/question change), 0 blockers, 0 pre-existing"
 ---
 
 # Web board: accept, give back or answer a ticket that is only on its ref, without a terminal
