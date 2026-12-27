@@ -4,7 +4,7 @@ title: "Web board: drag, move and claim a ticket that is only on its ref"
 status: backlog
 ready: true
 creator: Kinan
-assignee: ""
+assignee: "Kinan"
 goal: A card without a file in this checkout moves between lanes and is claimed on the web board like any other card.
 context: |-
   On the web board a ticket whose file is not in the served checkout is read only: the panel tells the person to run 'jaira pull'. Kinan does not want to use a terminal and decided on 2026-12-27 that every action the panel offers for a normal ticket must work there too.
@@ -19,10 +19,11 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T12:15:36Z
+updated-at: 2026-12-27T16:34:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-2719347
 claimed-at: 2026-12-27T12:15:19Z
+assigned-by: Kinan
 ---
 
 # Web board: drag, move and claim a ticket that is only on its ref
