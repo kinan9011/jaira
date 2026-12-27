@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T04:28:02Z
+updated-at: 2026-12-27T04:28:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-2658443
 claimed-at: 2026-12-27T04:21:23Z
@@ -138,3 +138,4 @@ For 7BHXAN: ClaimOnPull is off for every move on a ref, not only for decisions, 
 - Let stand: a decision on a current file takes no version. Right for this ticket: its subject is a ticket with no current file, the file route is unchanged from before it, and from, shown and answers still guard lane and question. Known limit: a note or field written by another session between showing and pressing, or by a clone whose push was not fetched here yet, does not refuse a decision on a current file. Closing it means the page sends the version always, also after its own queued saves; that is a ticket of its own.
 - Merges: assign.go keeps edit.Write and takes CleanLine from RN34DW; places.ts and places.json agree; dist is identical to a fresh build of HEAD.
 - Ran: go test ./internal/cli -run "TestWeb(Decision|Reject|Places|Bulk|Move|Assign|Search)" ok. No e2e run in this lane.
+- **2026-12-27 04:28 · Kinan** — optimize: only small cleanups, almost all in tests. Ran: go test ./internal/cli -run TestWeb, ./core/refsync -run Rewrite, ./internal/wintrap, and the core/role check, all ok. The page did not change, so no dist build and no e2e run.
