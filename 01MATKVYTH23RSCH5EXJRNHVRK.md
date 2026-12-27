@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:11:20Z
+updated-at: 2026-12-27T02:15:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -59,7 +59,7 @@ claimed-at: 2026-12-27T02:08:59Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 - [x] Start: merge feat/web-board into this branch once RN34DW is in it (then CW2X0F.md and ZRAAR3.md are already right: do not touch them here). Not in yet: start anyway, the overlap is named in the merge-order note
-- [~] core/web/write.go, POST tickets: with a blank follows, collect which of title, goal, context, dod (at least one non-blank line), assignee are blank and answer 400 'a new ticket needs goal, context'; drop blank dod lines. With follows nothing changes. Go tests: turn TestWebCreateNeedsATicketToFollow (internal/cli/web_write_test.go) into a table over each missing field, spaces only and NUL; one full create lands in the default lane, is ready and moves on to todo; one on a second board; one with a .jaira/template.md that names an assignee and a board; one POST through --allow-host is 403
+- [x] core/web/write.go, POST tickets: with a blank follows, collect which of title, goal, context, dod (at least one non-blank line), assignee are blank and answer 400 'a new ticket needs goal, context'; drop blank dod lines. With follows nothing changes. Go tests: turn TestWebCreateNeedsATicketToFollow (internal/cli/web_write_test.go) into a table over each missing field, spaces only and NUL; one full create lands in the default lane, is ready and moves on to todo; one on a second board; one with a .jaira/template.md that names an assignee and a board; one POST through --allow-host is 403
 - [ ] core/web/hub.go Board gets 'me' (w.s.Actor), filled in internal/cli/web_board.go; BoardData in entities/board/model/types.ts too. It is the preset assignee. Go test in web_hub_test.go
 - [ ] app/model/create.ts: the one table view -> what is created (board: ticket, epics: epic, roadmap: milestone; no entry = no button) and its label. Unit test over all VIEWS. shared/lib/host.ts: is this page opened through --allow-host (the test RN34DW has as 'remote' in Overview.svelte; use the shared one there too after the merge)
 - [ ] Header.svelte: props create (label, '' = no button) and off, instead of the fixed 'Create epic' and broken for the button. App.svelte: one function create() behind button, n, command list and empty board; it opens the ticket or epic dialog, or calls the exported create() of RoadmapPage through bind:this. KeyMap.svelte takes the label and shows the n row with it, or leaves the row out; keys.ts keeps the row with a neutral text
