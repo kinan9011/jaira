@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:37:34Z
+updated-at: 2026-12-27T05:38:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-29188
 claimed-at: 2026-12-27T05:37:34Z
@@ -136,3 +136,9 @@ back-count: 1
 - Bundle 500.28 kB: only Vite's default warning line, served from the binary on this machine. No split, no silencing.
 - **2026-12-27 05:25 · Kinan** — decision (dispatcher, 2026-12-27), on critique round 1: both findings are settled in the web layer, not in core/milestone. Placement, Connectable, CreatePlaced and Connect are also what the terminal board uses (internal/tui/layer.go), and Kinan decided on 2026-12-22 that this milestone changes only the web board. Finding 1: internal/cli/web_roadmap.go gives a [+] the first predecessor that is on the roadmap. Finding 2: onRoadmap stays web-only; the terminal board still accepts such a predecessor, which is older than this ticket and belongs to the milestone terminal-and-sync.
 - **2026-12-27 05:30 · Kinan** — round 2: finding 1 fixed by drawnAfter in internal/cli/web_roadmap.go (copy of the list handed to core Connectable/Placement, core untouched). Finding 2: connect had the same hole (200, drawn as swimlane), now onRoadmap 409 too. No page change, so no dist rebuild and no full e2e.
+- **2026-12-27 05:38 · Kinan** — critique round 2: no findings. Read only 041a33ff7 against the two findings of round 1 (web layer only, per the 05:25 decision).
+- (1) Fixed for creating and connecting: the page sends the 'after' of GET roadmap/connectable in both writes, and drawnAfter cuts it to a predecessor that is on the roadmap. A predecessor whose name nobody carries any more is skipped too.
+- (2) Fixed: ConnectMilestone asks onRoadmap before it writes, as CreateMilestone does, and answers 409.
+- Checked in the repair: cutting b's list also feeds the loop check of Connectable. It hides no loop: a path through b would need the shared predecessor to come after b, which is a loop already.
+- Let stand: the read before the lock (shortcut comment); editing still accepts an unplaced predecessor, as round 1 said it must.
+- Ran: go test ./internal/cli -run 'Roadmap|Milestone', ok.
