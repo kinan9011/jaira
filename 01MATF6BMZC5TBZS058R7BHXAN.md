@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T22:21:05Z
+updated-at: 2026-12-27T22:21:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1094069
 claimed-at: 2026-12-27T22:21:05Z
@@ -121,3 +121,4 @@ Test: TestWebBulkMoveOfflineAsksOnce with three cards on their ref; the text of 
 Let stand: the claim check before and inside the write (note 20:22, 2), no version for a card with a file (note 16:37), version read again only after a 409 that is no gate refusal (note 20:22, 3), the lock held over fetch and push (note 16:37), the id check in both ticketOf and readTicket (plan step 1).
 - **2026-12-27 21:30 · Kinan** — in-progress round 2: critique finding reproduced before the fix (TestWebBulkMoveOfflineAsksOnce with three ref-only cards: card 2 and 3 named the earlier ones). webSource.noRemote is gone; fetchOutcome.offline carries it. Field name is short on purpose: a longer one makes gofmt realign the struct lines 2YEXWV's branch also sits in. The underlying git error is now said on the first refused card only.
 - **2026-12-27 21:31 · Kinan** — critique, round 2: nothing left. Judged only ab314b1f3..efaf38aca against the round 1 finding, by reading, no test run. The webSource field and its defer are gone; fetchOutcome.offline is set on MoveMany's local value and read in moveOne beside noAnswer; a later card names only itself and stays 500; the test has three cards on their ref. The first card alone carries the git error (note 21:30): let stand.
+- **2026-12-27 22:21 · Kinan** — optimize: the 16:37 note that updated_at has one second is wrong. ticket.Touch moves it on by a millisecond, so two jaira writes in one second already differ in the Scan fingerprint; TestWebScanSeesTwoRefWritesInOneSecond therefore always skipped and proved nothing. The version in the fingerprint is still needed for a hand edit somebody sent, which keeps updated_at: TestWebScanSeesAHandEditOnARef (replaces the old test) fails without it.
