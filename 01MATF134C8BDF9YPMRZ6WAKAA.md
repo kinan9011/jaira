@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T10:29:09Z
+updated-at: 2026-12-27T10:29:11Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3260533"
 claimed-at: 2026-12-27T10:17:50Z
@@ -214,3 +214,4 @@ Edge, pre-existing, not changed here: a ticket with a current file in the served
 Ran: go vet internal/cli; go test internal/cli TestWeb (Decides, Decision, Hunt, Accept, Reject, Places), internal/wintrap, the core/role check: green. Not run: whole suite, e2e. The fix is 72 changed lines, so optimize stays its own lane.
 - **2026-12-27 10:29 · Kinan** — bughunt: change: blocker: internal/cli/web_move.go:81-91 - class: the hunt is judged in one checkout (the ticket worktree whenever it reaches any ticket code) without asking whether the served checkout holds later ticket commits, although DeriveCommits above asks both; example: branch hunted and fast-forwarded into the served branch, its worktree left there, then a further fix(<ID>) commit on a hunted file in the served checkout: web move review->signoff answers 200 with no needs_bughunt, unhunted code passes; jaira move from the served checkout judges HEAD there. The reverse (hunt run in the served checkout, worktree behind it) reads as fail and refuses wrongly (read only). For a tree without the ticket file this is new in 96fd5049d (74f420c8a judged served). ran: scratch go test on a copy, case "stale tree" (200, expected 409; control 200)
 - **2026-12-27 10:29 · Kinan** — bughunt: change: blocker: internal/cli/web_move.go:62 with web_waiting.go:231-247 - class: an unreadable worktree is not "as none": ticketsTree still picks it, so a second readable tree holding the code is never asked (commits and hunt); example: feat/<id> tree deleted and not pruned beside a review/feat/<id> tree with the unmerged commit: web move review->signoff answers 200 without a hunt, with the directory kept it answers 409 needs_bughunt; narrow setup (two trees for one ticket). ran: scratch go test on a copy, cases "shadow" (200) and "shadow, dir kept" (409)
+- **2026-12-27 10:29 · Kinan** — hunt report: 2 findings, both change and blocker, as notes on 6WAKAA | read as diff since 03df0e3fd: internal/cli/web_move.go, internal/cli/web_ref_decide_test.go, plus callees (CommitsForTicket, HuntCheck, HuntCoverage, ticketsTree, worktrees); no module read whole | not run: the reverse false refusal (read only), the existing tests of the two commits, a subdirectory board, Windows paths
