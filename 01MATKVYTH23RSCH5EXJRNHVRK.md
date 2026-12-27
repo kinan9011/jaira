@@ -1,7 +1,7 @@
 ---
 id: 01MATKVYTH23RSCH5EXJRNHVRK
 title: "Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:25:18Z
+updated-at: 2026-12-27T05:25:20.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3936579
 claimed-at: 2026-12-27T05:23:20Z
@@ -31,6 +31,10 @@ outcome-resolves: "One table per view (app/model/create.ts) drives every entry p
 review-summary: |-
   1. internal/cli/web_roadmap.go onRoadmap breaks the right-hand [+] of a milestone whose first predecessor is not on the roadmap (DoD 7): 409 on every try. Let core/milestone/roadmap.go Placement (SlotRight) take the first PLACED predecessor, none = a swimlane of its own.
   2. internal/cli/web_roadmap.go onRoadmap is in the wrong place: a web-only rule, read before the lock, resolving everything twice. Delete it and check in core/milestone/roadmap.go CreatePlaced and Connect, on the list they already load under the lock; map it to 409 in msErr.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone
