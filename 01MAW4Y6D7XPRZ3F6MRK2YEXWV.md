@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:36:23Z
+updated-at: 2026-12-27T16:49:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -57,7 +57,7 @@ claimed-at: 2026-12-27T16:34:05Z
 
 - [x] core/gitrepo: Repo gets Revs, the git revision arguments it reads instead of HEAD (empty = HEAD, so CLI and terminal board stay as they are). CommitsForTicket, HuntCoverage and HuntCheck use it; with Revs set there is no working tree to look at, and a commit whose subject scope names only other tickets is left out. Tests: core/gitrepo derive_test.go TestCommitsForTicketOnRemoteBranches (behind checkout, one commit on several branches once, merge naming the ticket, stranger's commit, snapshot branch), huntcoverage_test.go TestHuntCoverageOnRemoteBranches
 - [x] core/gitrepo: PatchIDs(shas), 'git show' piped to 'git patch-id --stable' in one call; a commit without a patch (empty, merge) keeps its sha as key. Test: derive_test.go TestPatchIDs (rebased copy equal, amended one not, empty commit)
-- [~] core/gitref: FetchBranches(remote): 'git fetch --quiet --no-tags --refmap= <remote> +refs/heads/*:refs/remotes/<remote>/*', no prune, metAnother retry and classify shared with Fetch. Test: core/gitref TestFetchBranchesTouchesOnlyTrackingBranches (HEAD, refs/heads, tags, index and files unchanged, also with a configured refspec that writes refs/heads)
+- [ ] core/gitref: FetchBranches(remote): 'git fetch --quiet --no-tags --refmap= <remote> +refs/heads/*:refs/remotes/<remote>/*', no prune, metAnother retry and classify shared with Fetch. Test: core/gitref TestFetchBranchesTouchesOnlyTrackingBranches (HEAD, refs/heads, tags, index and files unchanged, also with a configured refspec that writes refs/heads)
 - [ ] internal/cli/web_move.go: before the write lock, Move and MoveMany fetch once when a target lane requires commits or a person's exit: the board's remote, and the one the served branch tracks when it is another. The fetch runs in a goroutine; the press waits 15 s at most and the fetch goes on, so the next press joins it. No remote: no fetch and no message. Tests: TestWebAcceptFetchesTheBranches, TestWebAcceptWithAFetchThatNeverReturns (hook for the fetch and a short wait; a second press starts no second fetch)
 - [ ] internal/cli/web_move.go inOwnTree: one more place, the remote-tracking branches of the served repository (--exclude the snapshot branch of the settings, --remotes); places compare by patch id instead of sha; used for a ticket with a current file too, not only onRef. Tests: TestWebAcceptFindsCommitsOnTheRemote (ref, behind, file; checkout behind, no worktree; commits recorded; HEAD, branches and files unchanged; on no branch still 409), new rows and place 'file' in TestWebHuntGateOverEveryPlaceOfTheTicket
 - [ ] Offline answer: MoveNotes gets fetch_error, shown by moveNote in notices.ts; a needs_commits or hunt refusal says the same in its text; a ticket with no current file here is refused at once when the fetch got no answer, before its own fetch could hang. Tests: TestWebAcceptOffline (file lands with fetch_error, file without commits 409, ref nothing written), notices.test.ts
@@ -67,7 +67,7 @@ claimed-at: 2026-12-27T16:34:05Z
 - [ ] Ask.svelte kind 'accept': one label with a native checkbox per open criterion and its proof, none ticked, ticks kept by number and text so a changed text loses its tick; the button sends the ticked ones through accept() with the version, lane and question the dialog opened on; a refusal stays in the dialog. Escape while it writes is held, as for the others. e2e: 'Accept with open criteria asks for each one' (none ticked, one of two refuses and ticks nothing, both land with proof), over ref, behind and file; 'a criterion reworded meanwhile refuses the press and loses its tick'
 - [ ] e2e with a bare remote: Accept from the page on a checkout behind with the commits only on the remote lands; the refusal for commits nowhere names no 'jaira' command the page can replace
 - [ ] core/release/notes/2YEXWV.md (Accept dialog, commits from the remote, fetch on press, hunt over remote branches and for a file too, new API fields confirm and fetch_error); docs/superpowers/specs/2026-12-19-web-board-design.md: the POST move row, Decision box, Dialogs, What a decision names
-- [ ] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/gitrepo, core/gitref, core/move, core/edit, core/web, internal/cli, and .jaira/tests-always
+- [~] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/gitrepo, core/gitref, core/move, core/edit, core/web, internal/cli, and .jaira/tests-always
 
 ## Progress
 - **2026-12-27 16:27 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
