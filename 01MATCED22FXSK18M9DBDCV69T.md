@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:23Z
+updated-at: 2026-12-27T12:37:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-27T11:39:52Z
   proof: core/release/notes/N5VFPB.md; docs/superpowers/specs/2026-12-19-web-board-design.md Board, Flow map, Drag and drop, Key map
 - [x] npm test and npm run e2e pass and core/web/ui/dist is rebuilt
   proof: on a01f5d858: npm test 534/534, npm run e2e 278/278, npm run build leaves dist clean
-- [ ] List by keyboard and screen reader: the switch is a named group of two buttons with aria-pressed, a lane header is a heading holding a button with aria-expanded, name and count; j, k and the arrows step only over cards on screen, and m never takes the current card of a folded lane
+- [x] List by keyboard and screen reader: the switch is a named group of two buttons with aria-pressed, a lane header is a heading holding a button with aria-expanded, name and count; j, k and the arrows step only over cards on screen, and m never takes the current card of a folded lane
+  proof: core/web/ui/src/widgets/board/ui/Board.svelte .fold button and shared/ui/Choice; e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload' (group, pressed, expanded, name Todo 1, Enter, j and m pass folded lanes)
 - [ ] In List a lane, folded or open, keeps File away, the read-only mark, the same count as in Swipe and its drop target; empty lanes are left out; at 760px and wider nothing changes, also with List stored
 - [ ] A stored value that is broken, or a storage the browser refuses, gives Swipe with every lane folded and no error; two tabs and two repositories do not overwrite each other's open lanes
 
