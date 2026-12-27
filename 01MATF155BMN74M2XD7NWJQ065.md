@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:29:30Z
+updated-at: 2026-12-27T02:29:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-4061488
 claimed-at: 2026-12-27T02:24:42Z
@@ -37,6 +37,14 @@ review-round: 1
 review-verdict-gaps: |-
   note: edge: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte:44 - two tabs of the same repository overwrite each other: tab 1 unfolds alpha, tab 2 unfolds gamma, after a reload alpha is folded again (seen in Chromium and Firefox). Only a view choice is lost. Not marked fix-now: reading the stored list again before each write, as the testing note proposes, makes the other tab's lists open here too, and forgets earlier unfolds where storage is refused, so it needs a rule first.
   note: limit: an epic name stays stored after its epic is gone, so an epic made again under the same name would start open; jaira has no command that deletes or renames an epic.
+review-check: |-
+  1. Paste this; it builds this change and starts it on a throwaway board with three epics, your own jaira web on 4747 is not touched. It is ready when it prints http://127.0.0.1:4765/ (stop it later with Ctrl-C):
+  cd ~/orca/workspaces/jaira/.worktrees/web-board-WJQ065 && docker run --rm -u $(id -u):$(id -g) -v "$HOME:$HOME" -e HOME="$HOME/.cache/jaira-go-home" -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o "$HOME/.cache/jaira-go-home/wjq065/jaira" ./cmd/jaira && ( export J="$HOME/.cache/jaira-go-home/wjq065/jaira" T=$(mktemp -d); export HOME="$T" JAIRA_HOME="$T/.jaira"; git init -q --bare "$T/remote.git" && git init -q "$T/demo" && cd "$T/demo" && git config user.name demo && git config user.email demo@example.invalid && git commit -q --allow-empty -m init && git remote add origin "$T/remote.git" && git push -q -u origin HEAD && "$J" init >/dev/null && for e in alpha beta gamma; do "$J" epic create $e --description "demo $e" && "$J" epic add $e $("$J" create "$e ticket" --goal g --context c --dod d --json | "$J" json get id); done; "$J" web --no-open --port 4765 )
+  2. Open http://127.0.0.1:4765/ and click Epics in the sidebar: alpha, beta and gamma each show only '1 ticket', folded, and the Epics heading has 'Expand all'.
+  3. Click 'Expand all': all three ticket lines appear and the button now says 'Collapse all'. Click it again: all three are folded and it says 'Expand all'.
+  4. Click '1 ticket' under beta, then reload the page: only beta is open, and the button says 'Collapse all'.
+  5. Open Filters, type ticket into Search and click outside the menu: all three lists are open, 'Collapse all' is grey, and a click on '1 ticket' folds nothing.
+  6. Click the x beside 'search: ticket': only beta is open again, as you left it in step 4.
 ---
 
 # Web board: collapse or expand all epics on the Epics page with one click
