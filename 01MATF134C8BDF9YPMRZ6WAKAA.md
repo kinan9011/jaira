@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T04:17:29Z
+updated-at: 2026-12-27T04:20:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-2582117
 claimed-at: 2026-12-27T04:17:29Z
@@ -133,3 +133,9 @@ How 1 was shown (scratch copy, Go test, both cases answered 409 on the parent co
 Read and let stand: move.Move and moveThrough share check, asked, stage, judge, apply and landed; only the order of the steps is written twice, and the persisted staging of a refused file move is the reason (note 00:47). Rewrite: one lease from read to push, a refusal in the callback writes nothing, old file untouched. If the push landed but the answer or the local ref update failed, the page says it failed; the next press is refused by version or lane, so nothing is written twice. Overtaken outside edit.Write is right, because fields and plain notes merge (note 01:43). edit.Write fits 58SY0H's fields, checklist, notes and tags (each already is one change function under Mutate); archive and delete need their own way (note 00:47). EnterDoorway is needed, as FileLane has to keep naming a behind file. Commits from the ticket's own worktree: same choice as the cockpit.
 For 7BHXAN: ClaimOnPull is off for every move on a ref, not only for decisions, so dragging an unassigned card needs that split.
 - **2026-12-27 03:08 · Kinan** — round 2 (critique): four findings fixed. Rule: a decision with no version on a ticket with no current file is 409 - move (bulk too), note with answers, and reject on a ref (sibling found, was written unchecked; now version required and checked after the fetch in refsync.Reject). Not changed: PATCH assignee and a plain note on a ref (no decisions); phone /api/decisions is carried out by the cockpit through the CLI after a pull; a decision on a CURRENT file still takes no version (from+shown only), as before this ticket.
+- **2026-12-27 04:20 · Kinan** — critique round 2: no findings.
+- Round 1, all four answered in d6ab102ed: moveOne refuses a move on a ref without a version, AddNote does so for an answer (Path is "" only on a ticket read off its ref); the bulk route falls under the same check and its e2e keeps the note until the pull; Reload is gone; the queued-write refusal and the release note say to read and press again.
+- Reject: the page has one caller (Ask.svelte -> actions.svelte.ts reject), it sends held() like the other decisions. The check runs in refsync.Reject after the fetch, before anything is stamped, and the lease covers the push. CLI and terminal board pass no check and behave as before. Release note line is clear, and rightly marked as one to act on.
+- Let stand: a decision on a current file takes no version. Right for this ticket: its subject is a ticket with no current file, the file route is unchanged from before it, and from, shown and answers still guard lane and question. Known limit: a note or field written by another session between showing and pressing, or by a clone whose push was not fetched here yet, does not refuse a decision on a current file. Closing it means the page sends the version always, also after its own queued saves; that is a ticket of its own.
+- Merges: assign.go keeps edit.Write and takes CleanLine from RN34DW; places.ts and places.json agree; dist is identical to a fresh build of HEAD.
+- Ran: go test ./internal/cli -run "TestWeb(Decision|Reject|Places|Bulk|Move|Assign|Search)" ok. No e2e run in this lane.
