@@ -1,0 +1,46 @@
+---
+id: 01MATF155BMN74M2XD7NWJQ065
+title: "Web board: collapse or expand all epics on the Epics page with one click"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "A long Epics page can be folded to one short block per epic with one click, and unfolded again."
+context: |-
+  On the Epics page of jaira web every epic shows its ticket list unfolded. With many epics the page gets very long, and each list has to be folded by hand, one at a time.
+  Reported by Kinan on 2026-12-27, who wants to collapse all with one click.
+  The list is core/web/ui/src/widgets/epic-list/ui/EpicList.svelte: 'folded' holds which epics are folded, by name, and starts empty. The heading row already has the 'Show closed' button, so the new one belongs beside it.
+  Known: while a filter is active, 'expanded' forces every list open so that no match is hidden. That stays.
+  Not asked for: folded as the default, or remembering the state after a reload.
+definition-of-done: One button in the heading of the Epics list folds the ticket list of every epic shown; when all are folded the same button unfolds them all
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-27T00:39:55Z
+updated-at: 2026-12-27T00:39:55.001Z
+updated-by: Kinan
+---
+
+# Web board: collapse or expand all epics on the Epics page with one click
+
+## Definition of Done
+
+- [ ] One button in the heading of the Epics list folds the ticket list of every epic shown; when all are folded the same button unfolds them all
+- [ ] A single epic can still be folded and unfolded on its own afterwards, and the button's label follows the real state
+- [ ] While a filter forces the lists open the button is disabled, and without the filter each epic is back as it was left
+- [ ] The button works by keyboard and at 390px width; covered by an e2e test
+- [ ] Release note written and dist rebuilt
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
