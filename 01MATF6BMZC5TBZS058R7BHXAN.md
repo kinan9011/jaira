@@ -1,7 +1,7 @@
 ---
 id: 01MATF6BMZC5TBZS058R7BHXAN
 title: "Web board: drag, move and claim a ticket that is only on its ref"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -19,11 +19,14 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:12:11Z
+updated-at: 2026-12-27T21:12:15.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
 assigned-by: Kinan
+outcome-what: "A web board card with no current file here is dragged, moved (also in bulk) and claimed like any other; written on its ref. POST tickets/move takes version {id: version}; claim and release answer noted; badges read 'On ref' and 'Old file'; refsync reads refs through one readTicket with the id check."
+outcome-why: "Kinan does not use a terminal, so every panel action must work without 'jaira pull'."
+outcome-resolves: "Drag, picker, panel Move, bulk, Claim and Release take ref-only and behind cards with the gates of a file, claim a card of nobody when it is taken up, keep the assignee on a decision, and write nothing on a half failure. Checked: concurrency (version per card, claim judged inside the write), error paths (offline, push denied, ref gone, queued write), unusual input (id spellings, version clash), permissions (not_owner, allow-host 403)."
 ---
 
 # Web board: drag, move and claim a ticket that is only on its ref
