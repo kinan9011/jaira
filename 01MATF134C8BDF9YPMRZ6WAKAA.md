@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:38:00Z
+updated-at: 2026-12-27T09:38:02Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1073047"
 claimed-at: 2026-12-27T09:07:56Z
@@ -199,3 +199,4 @@ Ran: go vet; go test core/refsync, edit, move, ticket, lane, web, internal/wintr
 - **2026-12-27 09:37 · Kinan** — testing: note: edge (pre-existing, same on ebb397c05): class: a web Reject on a current file that holds an unresolved merge conflict answers 200 and closes the dialog, but the rejection never reaches the ref; example (browser, two clones): ada's unsent note on a signoff ticket, bob takes over and notes, page merges to a conflicted file (panel shows the conflict), Reject: file moves to .jaira/archive, ref stays unrejected after jaira fetch, bob does not see it, ada's note stays only in that archived file; a merge without conflict sends rejection, both writes and bob's note correctly; fix: refuse a web decision on a conflicted file, or say it is held. CLI not checked.
 - **2026-12-27 09:37 · Kinan** — testing: note: flake: TestWebBulkMoveFromIsKeyedByTicket failed once in the full docker run on 'TempDir RemoveAll cleanup: directory not empty' (no assertion), 10/10 pass alone.
 - **2026-12-27 09:38 · Kinan** — bughunt: change: blocker: internal/cli/web_move.go:57-71 - class: inOwnTree asks ONLY the worktree ticketsTree names, not that one plus the served checkout, and drops the git error, so a tree that cannot answer reads as "no commits"; example: the ticket's worktree directory was deleted without `git worktree prune` (git still lists it, as prunable) and the branch is already merged into the served checkout: Accept of a ticket on its ref or with a file behind it is refused 409 "git has none" although HEAD holds the commit, and the Reject added in 03df0e3fd (web_write.go:329) answers 200 and records no commits. Same override feeds env.Hunt (web_move.go:74-76, read only, not run). blame: eed69fe77 (names 6WAKAA); ran: scratch test in a copy of 03df0e3fd, ref and behind, worktree add + commit naming the id + ff-merge + rm -rf tree, then POST /move to done (409) and /reject (200, sha not on the ref)
+- **2026-12-27 09:38 · Kinan** — hunt report: 1 finding, 1 change (blocker), note on 6WAKAA | no module read whole; read as a diff since ebb397c05: web_write.go (Reject) with its callees, web_ref_decide_test.go, 6WAKAA release note, web board spec | not checked: the release note and spec claim that a lane change under an open Give back or Reject dialog refuses every further press (UI code unchanged in this diff, not driven in a browser); only the three targeted Go tests ran, not the suite
