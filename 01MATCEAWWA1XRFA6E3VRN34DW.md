@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T04:04:47Z
+updated-at: 2026-12-27T13:37:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
@@ -147,3 +147,4 @@ given-back: 0 before round 2
 - **2026-12-27 02:27 · Kinan** — testing: full 'go test ./...' in docker needs 'docker run --init': without an init as PID 1, TestQueueStoppedRunMayCleanUp/background_job,_SIGINT and _SIGHUP fail ('it took 12s'), the same on master d40aeb826; with --init they pass. Throwaway check of permissions against the built binary (not committed): unregistered, posing phone, no Face ID, expired and 13h session, stale time, other site, tampered value or ticket, other project, decision/ask signature, other kinds, extra field, other Origin/Host and plain writes through --allow-host all refused without a write; reused number answers made/before.
 - **2026-12-27 04:04 · Kinan** — review: ran at 35303477e: go vet and go test core/edit, core/web, core/phone, internal/wintrap, the core/role check, and the assignee, places, patch and phone tests of internal/cli, all ok. Tried on a throwaway board on port 7420: a ref-only assignee changed in the browser with no file here, unsigned writes through --allow-host refused, and a second clone that had pulled the ticket kept its notes when the assignee changed on the ref. Not tried: Face ID, Tailscale (not installed on this computer), 'jaira web phone add' (refuses an agent's shell).
 - **2026-12-27 04:04 · Kinan** — review: done at 35303477e
+- **2026-12-27 13:37 · Kinan** — Kinan accepted this on 2026-12-27 in the session. Criterion 9 (real phone through Tailscale) has no recorded check and stays open on purpose.
