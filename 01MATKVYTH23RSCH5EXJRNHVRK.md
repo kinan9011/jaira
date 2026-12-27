@@ -1,7 +1,7 @@
 ---
 id: 01MATKVYTH23RSCH5EXJRNHVRK
 title: "Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:41:17Z
+updated-at: 2026-12-27T05:41:19.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-43936
 claimed-at: 2026-12-27T05:38:39Z
