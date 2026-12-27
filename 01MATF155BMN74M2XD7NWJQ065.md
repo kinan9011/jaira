@@ -19,14 +19,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:24:42Z
+updated-at: 2026-12-27T02:29:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-4061488
 claimed-at: 2026-12-27T02:24:42Z
 outcome-what: "Epics page: ticket lists start folded; a Collapse all / Expand all button in the Epics heading; unfolded epics are kept in localStorage per repository (jaira-epics-open:<repo>). Under a filter the button is disabled and a summary click does nothing. Existing e2e tests unfold first. Spec, release note and dist updated."
 outcome-why: With many epics the page got very long and each list had to be folded by hand; Kinan decided epics start folded and the choice is remembered.
 outcome-resolves: "One button folds/unfolds every shown epic and follows single folds; filter disables it and leaves the remembered state; works by keyboard and at 390px; new and later epics start folded; a refusing browser still works. Checked: two tabs (last write wins, not handled), broken or refused storage, unbounded stale names of removed epics (harmless unless the same name is created again, then it opens). Tests: e2e 260/260, npm test 521/521, go test internal/wintrap core/web core/release and the role version test ok. Not run: Firefox e2e."
-review-summary: none
+review-summary: "On the Epics page every ticket list now starts folded, so the page opens short. The Epics heading has one button: it says 'Collapse all' while any shown list is open and folds them all, else 'Expand all' and opens them all. Single lists still fold on their own and the button follows. The names of the unfolded epics are kept in the browser's localStorage, one entry per repository, so a reload shows the page as it was left and a new epic starts folded. A filter opens every list, greys the button out and ignores clicks on a list; without it the page is back as it was left. A browser that refuses storage, or a broken stored value, gives a folded page that still works."
 review-gaps: none
 test-verdict: "pass: at 9919eeb59 go build+vet core/web, go test -race core/web core/release internal/wintrap, core/role shipped test all RC=0; npm test 521/521; e2e file 259/260, the one failure (note-asked-first, Board move dialog, not epics) passed 3/3 alone; committed dist equals a fresh build; DoD 1-7 verified; tried on a throwaway board at 1440 and 390px: folded start, button, by hand, reload, filter on/off, new epic, keyboard, two repos, broken and refused storage, no page errors; button sits right in the heading; two tabs: last write wins (edge note)"
 hunt-verdict: "pass: bughunt done at 9919eeb59, 1 change (two tabs overwrite remembered folds, not a blocker, note for the person), 0 pre-existing"
