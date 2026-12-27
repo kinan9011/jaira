@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:33:56Z
+updated-at: 2026-12-27T06:33:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
@@ -56,6 +56,14 @@ review-verdict-gaps: |-
   note: limit: a clicked [+] on an --allow-host page still opens its dialog, which ends in a 403. Nothing is written; edit, colour and remove there behave the same, and the ticket names only the button, n, the command and the empty board.
   note: limit: the check for a predecessor taken off the roadmap reads before the write lock (shortcut comment in web_roadmap.go), so another process can slip in between. The milestone would then stand in a swimlane of its own.
   note: limit: merging into feat/web-board (d1a5f8c19) conflicts in core/web/ui/dist and in the design spec. Keep both spec changes and rebuild dist with npm run build.
+review-check: |-
+  1. Paste this in a terminal. It builds this change with docker and starts it on a new, empty board on port 4791; your own projects and port 4747 are not touched. Wait for the line 'jaira web: http://127.0.0.1:4791/', then open that address. You see 'No tickets on this board yet' and 'Create ticket' at the top right. Ctrl-C stops it.
+  (cd ~/orca/workspaces/jaira/.worktrees/web-board-RNHVRK && B="$HOME/.cache/rnhvrk/jaira" && docker run --rm -u "$(id -u):$(id -g)" -v "$HOME:$HOME" -e HOME="$HOME/.cache/jaira-go-home" -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o "$B" ./cmd/jaira && export HOME="$(mktemp -d)" && unset JAIRA_HOME JAIRA_SESSION && git config --global user.name tester && git config --global user.email t@example.invalid && git init -q --bare "$HOME/remote.git" && git init -q "$HOME/try" && cd "$HOME/try" && git commit -q --allow-empty -m init && git remote add origin "$HOME/remote.git" && git push -q origin HEAD && "$B" init && "$B" web --port 4791 --no-open)
+  2. Press 'Create ticket' at the top right and fill in Title, Goal, Context and 'Done when'. Assignee already says 'tester'; the line 'Still missing: ...' gets shorter with each field, and the button works only when it is gone. Send it: the ticket opens and stands in Backlog.
+  3. Click Epics, Roadmap, Logbook, Settings and Release notes one after the other. The button says 'Create epic', then 'Create milestone', then it is gone on the last three, and the key n does nothing there.
+  4. On the Board type zzz into the filter, then create a second ticket. It shows in Backlog although the filter does not match it. Change the filter to zzzz: it disappears.
+  5. On the Roadmap create a milestone 'one', then a second one 'two' with Place 'After one'. An arrow goes from 'one' to 'two'.
+  6. The phone (criterion 17, only you can tick it): the form is offered only at a localhost address, so --allow-host and tailscale serve do not show it. Android with USB debugging: with step 1 still running, run 'adb reverse tcp:4791 tcp:4791' on the computer and open http://localhost:4791 on the phone. iPhone: forward port 4791 through an SSH app and open the same address. Press + at the top right and fill in the form with the on-screen keyboard open. Every field can be reached and read while you type, 'Create ticket' can be reached by scrolling, and the ticket opens after you press it.
 ---
 
 # Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone
