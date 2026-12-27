@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:57:28Z
+updated-at: 2026-12-27T17:57:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-27T16:34:05Z
   proof: internal/cli/web_accept_test.go TestWebAcceptFindsCommitsOnTheRemote (ref/behind/file, checkout unchanged); e2e 'Accept from the page fetches work that is only on the remote'
 - [x] Commits that are on no local and no remote-tracking branch are still refused
   proof: TestWebAcceptFindsCommitsOnTheRemote: first press, commits on no branch, 409 needs_commits and nothing written; TestWebAcceptReadsTheTicketsOwnWorktree: unpushed local branch refused
-- [ ] When criteria are open, Accept opens a dialog that lists each one with a tick of its own; the person confirms the ones they checked, and one press ticks them and accepts. Nothing is ticked in advance, and an unticked one still refuses. Covered by an e2e test
+- [x] When criteria are open, Accept opens a dialog that lists each one with a tick of its own; the person confirms the ones they checked, and one press ticks them and accepts. Nothing is ticked in advance, and an unticked one still refuses. Covered by an e2e test
+  proof: e2e 'Accept with open criteria asks for each one' (ref, behind, file): none ticked, unticked one refuses, both land
 - [ ] Each criterion ticked this way carries a proof line that says who confirmed it and that it was in the web board
 - [ ] The dialog works the same for a ticket that is only on its ref
 - [ ] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
