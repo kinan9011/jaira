@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:26:07Z
+updated-at: 2026-12-27T00:26:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -61,7 +61,7 @@ claimed-at: 2026-12-26T23:58:29Z
 - [x] e2e in core/web/ui/e2e/move.e2e.ts: a board with a bare remote, change the assignee of a ref-only ticket on the computer and find it on the ref with no file here; the page under --allow-host with /p/*/api/phone stubbed shows the name and the Unlock button and no editable assignee box
 - [x] Release notes: CW2X0F delete line 1 and take 'and not from a phone, where the page still only reads' out of line 2, keep lines 3 and 4 (checked, both true here); ZRAAR3 keep only the assignee line, worded for the ticket panel, delete the three about New ticket. Leave N5VFPB to the list-view ticket
 - [x] Docs: docs/PHONE.md (how to change an assignee; 'writing stays refused' gets its exception; What protects it), design spec (POST /p/{key}/api/changes, PATCH row: assignee also on a ref-only ticket), README.md and docs/COMMANDS.md where they list what a phone may write, comments of Server.AllowHost if they no longer hold
-- [ ] npm run build and commit core/web/ui/dist with the source; npm test, npm run e2e, the Go tests of the touched packages (core/edit, core/web, core/phone, core/refsync, internal/cli) and the two commands of .jaira/tests-always
+- [~] npm run build and commit core/web/ui/dist with the source; npm test, npm run e2e, the Go tests of the touched packages (core/edit, core/web, core/phone, core/refsync, internal/cli) and the two commands of .jaira/tests-always
 
 ## Progress
 - **2026-12-26 23:55 · Kinan** — env: no local Go. Run it as: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW golang:1.27 go test ./... ; node/npm are local, page lives in core/web/ui. Ticket branch feat/rn34dw, worktree ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW; it merges into feat/web-board, no PR per ticket.
