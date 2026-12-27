@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T21:52:56Z
+updated-at: 2026-12-27T21:52:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -105,3 +105,4 @@ Not on the page: core/link Whereabouts, jaira show, jaira fetch, the agent block
 - Taking back a rejection that lies only on a ref: the page has no way, the logbook page says so. Edits on such a ticket are refused as already rejected.
 - Archive, logbook, delete, set, dod and tag in the CLI and the terminal board: unchanged, they still ask for a pull.
 - Restore of a filed copy whose ref is gone puts the file into .jaira/tickets, as today: it is the only copy.
+- **2026-12-27 21:52 · Kinan** — Steps 1-12 done and committed. Left: e2e in move.e2e.ts (step 13), release note + design spec, npm run build + dist, final Go runs. edit.Claim's 'jaira pull' text is unreachable from the page (Write refuses a rejected ticket first), left as it is. web_words keeps pageAt.onRef only to drop the 'jaira set commits=' advice, which refuses on a ref-only ticket.
