@@ -22,14 +22,14 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:29:31Z
+updated-at: 2026-12-27T11:36:22Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1440920"
 claimed-at: 2026-12-27T11:29:31Z
 outcome-what: "Web board decisions name the version begun on, carried over the page's own writes. On a ref, Accept and Reject merge the ticket's commits of the served checkout and every worktree of the ticket. The hunt gate asks each of those places whose commits no other one holds; of places with the same commits one passing hunt is enough."
 outcome-why: "Critique: an unfetched teammate change passed as read. Testing and bug hunt: commits and hunt were judged in one worktree, not in every place that can hold the ticket's code, so unhunted code passed or hunted code was refused."
 outcome-resolves: "Stale presses answer 409 with text kept. TestWebHuntGateOverEveryPlaceOfTheTicket: stale tree, hunt run in the served checkout, deleted tree beside a second one, partly merged branch, tree without the ticket file. TestWebDecidesBesideAWorktreeThatCannotBeRead: unreadable worktrees."
-review-summary: "none"
+review-summary: "On the web board, Accept, Give back, Reject and an answer now work on a ticket that has no file here, or an old one. The server fetches, checks and writes the ticket on its ref in one step; no file comes into the checkout. Each decision names the version the person began on, so a change that came in between refuses the press and the typed text stays. Since the review at ebb397c05: a Reject on a ref records the ticket's commits, and a Reject on a file with an overtaken unsent write is refused, as Accept is. For a ticket without a current file, commits and bug hunt are now read from the served checkout and from every worktree of the ticket; each of them that holds work no other one has needs a bug hunt that covers it. A worktree that cannot be read counts for nothing. This review read all code changed after ebb397c05 and the functions it uses; the page itself has not changed since."
 round: 9
 back-from: critique
 back-by: lane
