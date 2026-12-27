@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:43Z
+updated-at: 2026-12-27T16:42:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
@@ -36,6 +36,14 @@ claimed-at: 2026-12-27T16:38:29Z
 - [ ] Remote not reachable, or changed by somebody else meanwhile: the page says so, writes nothing and keeps the typed text
 - [ ] The panel and the card no longer call such a ticket read only or name 'jaira pull'
 - [ ] Go tests, an e2e test, release note and design spec cover it
+- [ ] File away works on such a ticket too, as the panel offers it for one with a file: only from the last lane and with no open after-done step
+- [ ] After Archive or File away the only new file is the filed copy in .jaira/archive or .jaira/logbook, as for a ticket with a file; .jaira/tickets has none, and Undo leaves none there either
+- [ ] Archive, File away and Delete write only on the version the person was shown: a ticket that changed since, also one not fetched yet, is refused with 409, nothing is filed and the ref still stands
+- [ ] Delete keeps the last text of the ref, and of an old file here, in a copy outside the repository; Archive and File away keep the old file the same way. The release note names the folder
+- [ ] Half failures, one table test: offline, push denied, lost race, ref gone, name taken in the archive, copy not writable; no ref is lost, no text is lost, the page says what happened
+- [ ] Input classes on a ref as on a file, one table test: empty value, CRLF, NUL refused, umlauts and quotes, very long, two items with the same text, a new title (the old file keeps its name)
+- [ ] Permissions: through --allow-host every one of these writes answers 403; a ticket of a colleague can be edited and filed as one with a file can, and stays theirs
+- [ ] acceptance rule: refusing a write the person has to repeat is better than writing, filing or deleting a text they did not see
 
 ## Options
 
