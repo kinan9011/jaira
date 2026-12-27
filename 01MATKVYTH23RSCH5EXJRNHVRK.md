@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:08Z
+updated-at: 2026-12-27T04:46:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -47,7 +47,8 @@ claimed-at: 2026-12-27T02:08:59Z
   proof: RoadmapPage create()/MilestoneForm Place; e2e 'a milestone from the header goes where the form says...'
 - [x] A refused or failed create keeps the typed text, and pressing Create twice makes one ticket
   proof: e2e 'a refused or lost create keeps the text, and two presses make one ticket'
-- [ ] The empty board offers 'Create ticket'
+- [x] The empty board offers 'Create ticket'
+  proof: BoardPage.svelte empty board; e2e 'loading, a failed first read, no match, an empty board...'
 - [ ] Go tests and e2e tests cover it, also at 390px; release note, design spec and the unreleased notes that say a person creates epics only are corrected; dist rebuilt
 - [ ] Release notes, a page with nothing of its own to create, shows no create button either, and n does nothing there; a page added later gets one by one entry in one table, and none without it
 - [ ] Where nothing can be written the button does not pretend: broken repository, or board not loaded yet: shown but off, n and the command list offer nothing; page opened through --allow-host: no button, no n, no command, no 'Create ticket' on the empty board. The server still answers 403 there
