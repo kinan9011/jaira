@@ -1,7 +1,7 @@
 ---
 id: 01MATCED22FXSK18M9DBDCV69T
 title: "Web board: List view of the lanes on a phone"
-status: critique
+status: optimize
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:39:58Z
+updated-at: 2026-12-27T12:40:00.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3121458
 claimed-at: 2026-12-27T12:38:07Z
