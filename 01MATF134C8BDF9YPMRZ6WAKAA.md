@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T10:17:50Z
+updated-at: 2026-12-27T10:29:06Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3260533"
 claimed-at: 2026-12-27T10:17:50Z
@@ -212,3 +212,4 @@ Judged, no new way past the hunt: worktree deleted but not pruned, code only on 
 Better than 03df0e3fd: code reached only by the served checkout, beside a worktree without it, is now 409 (was 200).
 Edge, pre-existing, not changed here: a ticket with a current file in the served checkout is judged by that checkout alone, so code only in its own worktree passes to signoff with 200; done refuses it.
 Ran: go vet internal/cli; go test internal/cli TestWeb (Decides, Decision, Hunt, Accept, Reject, Places), internal/wintrap, the core/role check: green. Not run: whole suite, e2e. The fix is 72 changed lines, so optimize stays its own lane.
+- **2026-12-27 10:29 · Kinan** — bughunt: change: blocker: internal/cli/web_move.go:81-91 - class: the hunt is judged in one checkout (the ticket worktree whenever it reaches any ticket code) without asking whether the served checkout holds later ticket commits, although DeriveCommits above asks both; example: branch hunted and fast-forwarded into the served branch, its worktree left there, then a further fix(<ID>) commit on a hunted file in the served checkout: web move review->signoff answers 200 with no needs_bughunt, unhunted code passes; jaira move from the served checkout judges HEAD there. The reverse (hunt run in the served checkout, worktree behind it) reads as fail and refuses wrongly (read only). For a tree without the ticket file this is new in 96fd5049d (74f420c8a judged served). ran: scratch go test on a copy, case "stale tree" (200, expected 409; control 200)
