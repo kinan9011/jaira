@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T21:12:08Z
+updated-at: 2026-12-27T21:27:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-3890841
 claimed-at: 2026-12-27T21:12:08Z
@@ -58,7 +58,7 @@ hunt-verdict: "fail: bughunt done at 7d3ea671e, 3 change (1 blocker: web_fetch.g
   proof: TestWebAcceptConfirmsCriteria; e2e 'Accept with open criteria asks for each one' reads the proof lines
 - [x] The dialog works the same for a ticket that is only on its ref
   proof: TestWebAcceptConfirmsCriteria/ref and e2e 'Accept with open criteria asks for each one (ref)'
-- [x] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
+- [ ] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
   proof: internal/cli/web_words.go; TestWebRefusalsNameThePage (move and decision refusals only, as the plan says)
 - [x] Release note in core/release/notes/2YEXWV.md
   proof: core/release/notes/2YEXWV.md; go test ./core/release ok
