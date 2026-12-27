@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T16:37:36Z
+updated-at: 2026-12-27T16:37:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-607760
 claimed-at: 2026-12-27T16:34:41Z
@@ -77,3 +77,10 @@ assigned-by: Kinan
 Fingerprint: Scan hashes updated_at, which has one second. With a version on the card a second write in the same second would go unseen.
 - **2026-12-27 16:37 · Kinan** — build order: feat/2yexwv is merged before this is built. It changes the same places in moveOne (fetch before the lock, confirm, edit.Write for a file with ticks, inOwnTree for a file too) and pageWords for refusals. Take them as they are after the merge. Where its press already refuses a ticket on its ref because the fetch got no answer, use that answer for the rest of the bulk too instead of a second memory of it. Lanes without commits and without a person at the exit do no branch fetch there, so the no_remote rule of this plan is still needed for them.
 Known limit, left: a bulk move holds the write lock of the board for one fetch and one push per card on a ref. git fetch has no timeout in core/gitref, so a remote that hangs instead of failing holds it too, as 6WAKAA does for one ticket.
+- **2026-12-27 16:37 · Kinan** — for 58SY0H, the shared way to reuse:
+- noted(id, doing, change) in internal/cli/web_write.go: a write on file, ref or old file with the version it was applied to. Fields, checklist, tags and new items each give it their change function; the ones in core/edit (Patch, Checklist, AddItems, Tag) have to be split from their Store.Mutate as NoteChange and ClaimChange are.
+- After that EDITS in core/web/ui/src/features/edit-ticket/api/write.ts can go: every such write answers noted.
+- A write that names a version in the request (fields, item) passes it to edit.Write as ifVersion, as Assign does.
+- places.json opens the action for ref and behind; TestWebPlacesTableMatchesTheAPI holds it.
+- Archive, File away and Delete do not fit edit.Write: they take the ref down or file it. New ref writes read through readTicket in core/refsync, which holds the id check.
+Not planned here: any of those actions.
