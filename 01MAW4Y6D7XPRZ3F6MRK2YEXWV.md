@@ -1,7 +1,7 @@
 ---
 id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
 title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T22:21:57Z
+updated-at: 2026-12-27T22:22:05.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3890841
 claimed-at: 2026-12-27T21:12:08Z
-outcome-what: "Accept in jaira web finds commits on remote-tracking branches (fetched on the press, nothing else written), opens a dialog that ticks the open criteria in the move's own write with a proof line, and words refusals for the page. The bug hunt also reads remote-tracking branches and, for a current file, the ticket's worktrees."
+outcome-what: "Accept in jaira web finds commits on remote-tracking branches (fetched on the press, nothing else written), opens a dialog that ticks the open criteria in the move's own write with a proof line, and words refusals for the page. The bug hunt also reads remote-tracking branches and, for a current file, the ticket's worktrees. Round 4: the fetch is decided on the same ticket version the move is judged on, and a refusal on a card that cannot be dragged names 'jaira pull' first."
 outcome-why: "A ready ticket was refused: the work was merged only on the server, or a criterion only the person could confirm was open, and the message named only terminal commands."
-outcome-resolves: "DoD 1-12 ticked with tests; 13 (seen by a person) open. Four categories: concurrency (fetch runs outside the write lock on its own git handle, one fetch joined; ticks and move one write under version), error paths (failed or hung fetch reported, refused move writes nothing), unusual input (duplicate or reworded or out of range confirm, CRLF, duplicate texts, binary patches), permissions (confirm only on accept with version, not in a bulk move; any local request can still accept, as before)."
+outcome-resolves: "DoD 1-12 ticked with tests; 13 (seen by a person) open. Four categories for round 4: concurrency (the fetch decision reads w.s.Newest under the write lock, as moveOne does), error paths (no new ones), unusual input (a file naming the target lane while its ref does not), permissions (--steal is named only for a ref-only ticket held by somebody else). Known limit: hunted work rebase- or squash-merged on the server is refused."
 review-summary: none
 round: 3
 back-from: testing
