@@ -1,7 +1,7 @@
 ---
 id: 01MATCEAWWA1XRFA6E3VRN34DW
 title: "Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,9 +18,12 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 23291b0d10c388628719e4785ac6b55c162f18df
+  - 35303477e5c0c84ee3c97b041ff7c00ac9799faf
+  - 50c2daad91976c8601add3ef623b1c0a1ffd38f2
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T13:37:32Z
+updated-at: 2026-12-27T13:37:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
