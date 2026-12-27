@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T03:48:42Z
+updated-at: 2026-12-27T03:48:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
@@ -32,7 +32,11 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Nothing removed, no code changed. Searched for duplicates of the assignee write, ref error texts, name list, passkey session, loopback check and proposal list: none left after critique. Left on purpose: 'export' on the type Assigned (features/edit-ticket/api/phone.ts) is not needed, type only, nothing reaches dist; fakeSource.SetAssignee (core/web/web_test.go) appends the same line in two branches; denyPushes (internal/cli/web_write_test.go) has one caller here, 6WAKAA already uses it; older tests write the same hook by hand, not touched."
+review-gaps: |-
+  note: limit: ship only together with 6WAKAA - until then an assignee written on a ref (core/refsync/refsync.go Rewrite) keeps the old assigned-by and handover note and does not hide a home path; 6WAKAA contains this branch and replaces that code with ticket.Amend
+  note: limit: through --allow-host the other boxes of a ticket with a file still look editable; the server refuses the save with 403 and "this address only reads", as before this change
+  note: limit: a linked worktree board takes no assignee from a phone; the panel and docs/PHONE.md send the person to the main checkout
+  note: limit: a ref-only write holds the lock of that one board while it talks to the remote, as Reject does, so a slow remote delays its other writes
 hunt-verdict: "pass: bughunt done at 35303477e, 1 change finding (blocker: a ref-only assign skips assigned-by, handover fields and hideHome) is the known one that 6WAKAA fixes; RN34DW must not reach master without 6WAKAA; 0 pre-existing"
 test-verdict: "pass: at 35303477e go test ./... only the two TestReap*SSHAlias* fail (47 ok), npm test 521/521, e2e 260/260, dist identical; permissions, parallel writes, unreachable remote and the panel (desktop and 390px, file and ref-only, real passkey) exercised on a throwaway board, all held; DoD 9 left for a person"
 ---
