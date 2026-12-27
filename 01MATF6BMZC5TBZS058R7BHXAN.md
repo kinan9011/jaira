@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T16:37:34Z
+updated-at: 2026-12-27T16:37:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-607760
 claimed-at: 2026-12-27T16:34:41Z
@@ -75,3 +75,5 @@ assigned-by: Kinan
 3. Commits and bug hunt: inOwnTree as it is. 2YEXWV adds the remote branches there; nothing for it is planned here.
 - **2026-12-27 16:37 · Kinan** — pre-process, why the page sends no version for a card with a current file: a refused move on a file saves the typed question, reason or outcome into the file, so Retry with the version from the drop would be refused by our own write. Also an agent that writes a note during a drag would refuse the drop, which passes today. Lane and question (from, shown) guard such a card as before. A file that goes old during the drag names no version and is refused; the version is then read again and the next press lands on the ref.
 Fingerprint: Scan hashes updated_at, which has one second. With a version on the card a second write in the same second would go unseen.
+- **2026-12-27 16:37 · Kinan** — build order: feat/2yexwv is merged before this is built. It changes the same places in moveOne (fetch before the lock, confirm, edit.Write for a file with ticks, inOwnTree for a file too) and pageWords for refusals. Take them as they are after the merge. Where its press already refuses a ticket on its ref because the fetch got no answer, use that answer for the rest of the bulk too instead of a second memory of it. Lanes without commits and without a person at the exit do no branch fetch there, so the no_remote rule of this plan is still needed for them.
+Known limit, left: a bulk move holds the write lock of the board for one fetch and one push per card on a ref. git fetch has no timeout in core/gitref, so a remote that hangs instead of failing holds it too, as 6WAKAA does for one ticket.
