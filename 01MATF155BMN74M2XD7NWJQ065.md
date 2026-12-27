@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:24:06Z
+updated-at: 2026-12-27T02:24:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1474159
 claimed-at: 2026-12-27T01:41:51Z
@@ -68,3 +68,4 @@ review-gaps: none
 - **2026-12-27 01:43 · Kinan** — hunt report: 1 finding (1 change, no blocker), as a note on WJQ065 | read whole: widgets/epic-list, pages/epics, release note; read as diff only: e2e/move.e2e.ts and the design doc; dist checked by rebuild (byte-identical) | not run: the e2e suite (no Go toolchain here to build the branch binary); concurrency, error paths, input, permissions checked
 - **2026-12-27 01:44 · Kinan** — bughunt: done at 9919eeb59 - 1 findings (1 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/WJQ065.md core/web/ui/dist/assets/index-DtiipYOM.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/epics/ui/EpicsPage.svelte core/web/ui/src/widgets/epic-list/ui/EpicList.svelte docs/superpowers/specs/2026-12-19-web-board-design.md
 - **2026-12-27 02:24 · Kinan** — testing: note: e2e flake outside this change: 'a note asked first survives a later gate refusal and the force' (core/web/ui/e2e/move.e2e.ts:379) failed once in the full file run under load (259/260; 'locator.fill: Timeout 8000ms exceeded' waiting for label 'What is still open'), passed 3 of 3 alone. It drags on the Board view; no epic code on its path.
+- **2026-12-27 02:24 · Kinan** — testing: note: edge: two tabs on the Epics page overwrite each other's remembered lists (confirmed here: tab 1 unfolds alpha, tab 2 unfolds beta, alpha folded after reload); only a view preference is lost, see the bughunt note. Fix if wanted: remember() in EpicList.svelte starts from stored() instead of the copy read at mount, plus a two-page e2e case.
