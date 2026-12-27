@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T07:58:57Z
+updated-at: 2026-12-27T08:04:27Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3112387"
 claimed-at: 2026-12-27T07:58:57Z
@@ -160,3 +160,9 @@ Read and let stand:
 - File away e2e: a race of the test only. It runs 'jaira show' right after the click on Restore, before the page has answered; no decision hangs on restore, so no pre-read there is right.
 - seen.ts is small enough; nothing to cut.
 - **2026-12-27 07:58 · Kinan** — round 4 (in-progress): POST notes answers noted {from,to}; from is read inside the write, the page carries the begun version only from there. Checked other writes: assignee names its version and Rewrite checks it after the fetch; Accept, Give back, answer and reject do the same. Milestone writes do not change the ticket, so their pre-read is dropped (it could only carry somebody else's write). dod/tags/claim/release keep the pre-read (critique).
+- **2026-12-27 08:04 · Kinan** — critique round 4: no findings; the blocker of 07:26 is repaired in 9ca60d1d3.
+- The version is read inside the write, off the ticket that is written (web_write.go AddNote), so on a ref it is the one after the fetch. The page carries the begun version only from there; an answer without noted carries nothing, which refuses.
+- Milestones no longer take the pre-read. SetMilestones writes the milestone, not the ticket, so nothing has to be carried.
+- Repeated the check that showed the fault, in a browser on a scratch copy: answer typed, teammate's note not fetched, own note, Send answer. Ref-only and behind: refused with the text kept, second press lands, 4 of 4 runs each. Control: the same test with write.ts of faff78546 fails on both places, 2 of 2 runs.
+- Also ran the e2e tests for 'begun', 'begins anew' and 'saves after beginning' (11 of 11, four times), go test ./internal/cli -run 'TestWeb(Note|Decid|Decision|Reject|Accept)', ./internal/wintrap and the core/role check: all ok. The committed dist equals a fresh build. No full e2e run in this lane.
+- Let stand, by the note of 07:26: the pre-read before dod, tags, claim and release.
