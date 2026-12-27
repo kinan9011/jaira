@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:24:50Z
+updated-at: 2026-12-27T01:24:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-3999245
 claimed-at: 2026-12-27T00:43:27Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-27T00:43:27Z
 
 - [x] One button in the heading of the Epics list folds the ticket list of every epic shown; when all are folded the same button unfolds them all
   proof: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte heading button 'Collapse all'/'Expand all'; e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts)
-- [ ] A single epic can still be folded and unfolded on its own afterwards, and the button's label follows the real state
+- [x] A single epic can still be folded and unfolded on its own afterwards, and the button's label follows the real state
+  proof: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte anyOpen + ontoggle; e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts)
 - [ ] While a filter forces the lists open the button is disabled, and without the filter each epic is back as it was left
 - [ ] The button works by keyboard and at 390px width; covered by an e2e test
 - [ ] Release note written and dist rebuilt
