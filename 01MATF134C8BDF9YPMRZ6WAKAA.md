@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:36:39Z
+updated-at: 2026-12-27T13:37:35Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1440920"
 claimed-at: 2026-12-27T11:29:31Z
@@ -258,3 +258,4 @@ Gates: the two hunt/worktree tests of internal/cli, internal/wintrap, core/role 
 - **2026-12-27 11:29 · Kinan** — testing: note: the 3 bughunt edges of 11:24 rated: (1) two checkouts each holding a commit the other lacks refuse wrongly (needs squash/rebase merge or amend with a tree left, rare here with --no-ff); (2) uncommitted code in the ticket worktree is ignored beside a hunted served checkout, lets unhunted work through only while still uncommitted (rare); (3) leftover review worktree adds pre-amend shas to commits (rare, read only). None a blocker. Also seen in the live run: web Reject on a ref-only ticket clears the assignee, as 'jaira reject' on a ref does (66600c3aa), a reject on a file keeps it; pre-existing, not this change.
 - **2026-12-27 11:36 · Kinan** — review: ran on b8a777d4e: go vet internal/cli and core/gitrepo; go test internal/wintrap, core/gitrepo, core/refsync, core/edit, core/move, core/release, the core/role check, internal/cli -run TestWeb (305s): all ok. review-check done in a browser on port 4790: accept, give back and answer landed on the ref, no ticket file came in, assignee kept. Reject on a ref there: 409 without a version, 200 with it, assignee taken off. Not run: whole Go suite, e2e.
 - **2026-12-27 11:36 · Kinan** — review: done at b8a777d4e
+- **2026-12-27 13:37 · Kinan** — Kinan accepted this on 2026-12-27 in the session; the agent only carried out the move.
