@@ -22,13 +22,20 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:59:06Z
+updated-at: 2026-12-27T18:04:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-2688976
 claimed-at: 2026-12-27T17:59:06Z
 outcome-what: "Accept in jaira web finds commits on remote-tracking branches (fetched on the press, nothing else written), opens a dialog that ticks the open criteria in the move's own write with a proof line, and words refusals for the page. The bug hunt also reads remote-tracking branches and, for a current file, the ticket's worktrees."
 outcome-why: "A ready ticket was refused: the work was merged only on the server, or a criterion only the person could confirm was open, and the message named only terminal commands."
 outcome-resolves: "DoD 1-12 ticked with tests; 13 (seen by a person) open. Four categories: concurrency (fetch runs outside the write lock on its own git handle, one fetch joined; ticks and move one write under version), error paths (failed or hung fetch reported, refused move writes nothing), unusual input (duplicate or reworded or out of range confirm, CRLF, duplicate texts, binary patches), permissions (confirm only on accept with version, not in a bulk move; any local request can still accept, as before)."
+review-summary: |-
+  1. core/gitrepo/derive.go:160 patch-id --stable ignores whitespace, so unhunted code passes the hunt gate: use --verbatim
+  2. internal/cli/web_move.go:78,99 skips only this machine's snapshot branch, so another one's commits pass the commit gate: skip snapshot commits by their subject
+  3. internal/cli/web_fetch.go:447 a hung fetch blocks Accept of ref tickets until a restart: give the fetch a deadline
+  4. internal/cli/web_words.go:551 a hunt owed by the old copy on the remote is told to hunt again or Move anyway: say to push the hunted branch
+  5. internal/cli/web_words.go:532,535 says push in a repository without a remote: say to merge the branch or check it out
+  6. internal/cli/web_words.go:546 says add a checklist in the panel for a ticket on its ref, where the panel is read-only: branch on onRef
 ---
 
 # Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
