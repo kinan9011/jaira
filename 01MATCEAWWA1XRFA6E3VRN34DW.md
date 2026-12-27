@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:26:20Z
+updated-at: 2026-12-27T00:26:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -41,7 +41,8 @@ claimed-at: 2026-12-26T23:58:29Z
 - [ ] go test ./... (only the two TestReap*SSHAlias* failures that master has), npm test, npm run e2e pass and core/web/ui/dist is rebuilt
 - [x] Assignee input: empty (nobody), alias, CRLF or line break (folded to one line), NUL refused, a very long name, a name with quotes or umlauts; the same result on a file and on a ref-only ticket, covered by tests
   proof: internal/cli/web_write_test.go TestWebSetsTheAssigneeInAFileAndOnARef (input table, NUL 400)
-- [ ] Two writers and half failures: a write of another clone between read and write answers 409; a refused push or an unreachable remote leaves the ref-only ticket unchanged and says so; an answer lost on the way and pressed again writes once
+- [x] Two writers and half failures: a write of another clone between read and write answers 409; a refused push or an unreachable remote leaves the ref-only ticket unchanged and says so; an answer lost on the way and pressed again writes once
+  proof: internal/cli/web_write_test.go TestWebAssigneeThatCannotBeWrittenSaysSo; core/web/change_test.go (sent twice: made)
 - [ ] Permissions: through --allow-host PATCH tickets/{id} still answers 403, and a change signed for another project is refused, covered by tests
 - [ ] seen by a person: on a registered phone through Tailscale (HTTPS), open a ticket under Board, unlock with Face ID, change the assignee, and see the new name there and on the computer
 
