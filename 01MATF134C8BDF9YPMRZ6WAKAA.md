@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:04:51Z
+updated-at: 2026-12-27T08:09:28Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3231787"
 claimed-at: 2026-12-27T08:04:51Z
@@ -37,6 +37,8 @@ back-count: 1
 review-gaps: |-
   Folded: the hook-log script of TestWebMoveFiresTheMoveHook and the new hookLog helper were the same thing, now one helper; the hand-made updated-at surgery in newDecidable is one regexp; the gate case overwrote its own expected text, now it is stated once; a needless alias in rewrite_test.go; four lines of error handling in inOwnTree that dropped the error anyway. No behaviour changed, no dead production code found.
   Left on purpose: inOwnTree (web_move.go) repeats the few lines of edit.DeriveCommits and of the fallback to the served checkout, because it looks the worktree up per ticket and the lane trim after a move stamps other tickets with it; EnterDoorway beside FileLane, because an "only" filter there also changes which problems are reported; Move and moveThrough write the step order twice (critique: staging of a refused file move); edit.Write and move.Request.Write stay for 7BHXAN and 58SY0H; Rewrite reads the ref twice, which is nothing beside its fetch and push.
+  Round 4 (faff78546, 9ca60d1d3 only). Folded: AddNote wrapped the note's change in a second function only to read the version; the check it already passes to NoteChange runs on the same ticket inside the write, so it reads it there. e2e: decidingBoard returned 'bare', which nobody used any more; the comment on the 'meanwhile' test said the first press names no version, which is no longer true. No behaviour changed, no dead production code found.
+  Round 4, left on purpose: the pre-read before dod, tags, claim and release (critique 07:26); decide() reads and puts the panel itself instead of calling loadPanel, because it needs the version it read for the next press; api/seen.ts, for 7BHXAN and 58SY0H; the list of own writes in seen.ts is never emptied, a pair of short strings per own write until the page is reloaded.
 test-verdict: "fail: DoD 6 and 16 unmet - an open Give back/Reject dialog or typed answer lands over a teammate's change after a live refresh; all else green (npm 521/521, e2e 265/265, go test ./... only the 2 known SSHAlias fails, replay 50/50)"
 hunt-verdict: "fail: bughunt done at f8f46523a - 1 change blocker (version taken at press time, same as test-verdict), 1 pre-existing (web Reject on an overtaken file, note for the person)"
 ---
