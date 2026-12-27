@@ -1,7 +1,7 @@
 ---
 id: 01MATCEAWWA1XRFA6E3VRN34DW
 title: "Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T04:04:42Z
+updated-at: 2026-12-27T04:04:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
@@ -57,6 +57,7 @@ review-verdict-gaps: |-
   note: limit: through --allow-host the other boxes of a ticket with a file still look editable; the server refuses the save with 403 and "this address only reads", as before this change
   note: limit: a linked worktree board takes no assignee from a phone; the panel and docs/PHONE.md send the person to the main checkout
   note: limit: a ref-only write holds the lock of that one board while it talks to the remote, as Reject does, so a slow remote delays its other writes
+given-back: 0 before round 2
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
