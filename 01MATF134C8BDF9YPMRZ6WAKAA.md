@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:01:32Z
+updated-at: 2026-12-27T11:01:34Z
 updated-by: Kinan
 claimed-by: "DZQ75T-306006"
 claimed-at: 2026-12-27T10:57:38Z
@@ -225,3 +225,6 @@ Blocker: internal/cli/web_move.go, inOwnTree, env.Hunt: the comparison of places
 What the person reads: "<ID> committed changes to hunted files after its last hunt at X (HEAD <served>): run /jaira-role-bughunt <ID>, then try this move again - or, as the person deciding, pass --force". The first half is false. Running the hunt again on the branch gives the same answer, and running it in the served checkout is refused too, because the newest hunt is then not in the branch. Only force, or merging the two checkouts again, gets past it.
 Change: in env.Hunt compare the places by their non-merge commits (e.g. git rev-list --no-walk --no-merges over p.shas, one call per place). gitrepo.HuntCoverage already leaves merges out for the same reason. Keep the merges in DeriveCommits. Tried in a scratch copy: this case answers 200 and all eight existing cases, ref and behind, stay green. Add the case to TestWebHuntGateOverEveryPlaceOfTheTicket.
 How often: 7 of about 220 ticket merges in the history of feat/web-board had later commits of the same ticket; it also needs a person to press review -> signoff on the page, which an agent usually does by command.
+- **2026-12-27 11:01 · Kinan** — critique: checked by running, no fault: a second worktree whose git is broken (.git points nowhere) and one without a ticket commit stay out of the way (hunted branch = 200); named merge with nothing after it = 200; merged a second time after the later hunt = 200; served checkout merged into the branch and hunted there = 200.
+Limit, not to be fixed here: a non-merge commit with code in the served checkout that names this ticket, even only in its body and for another ticket ("fix(ABCDEF): ..., found while working <ID>"), makes the served checkout owe a hunt of its own (409, was 200 at 96fd5049d). By the board's rule a commit that names the ticket is its work, so this follows the decision note. Way out: merge the served branch into the ticket's branch and hunt there, or force; the message names only the hunt and force, not the merge. Rare: none of the three ticket worktrees open today has such a commit.
+Not run: the whole suite, e2e.
