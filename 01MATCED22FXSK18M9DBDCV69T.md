@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:29Z
+updated-at: 2026-12-27T12:37:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -69,3 +69,4 @@ claimed-at: 2026-12-27T11:39:52Z
 Class of fault to watch: code that takes "in cols" for "on screen". List adds folded lanes, so the keyboard cursor and m would reach cards nobody sees; hence inSight(). j and k in the open ticket panel step through the data of the lane, not the screen, and stay as they are.
 Inputs named: no tickets or no match (only the page state stands there, the switch stays), a lane with logbook cards only (shown, count 0 as in Swipe), an unknown lane, 500 cards (built only when unfolded), a move by another session into a folded lane (count changes), broken or refused storage, two tabs, two repositories. Lane ids are JSON strings, so special characters are safe. Permissions, CRLF, Windows paths: do not apply, nothing is written on the server.
 Limit taken: with a filter that hides the whole last lane, List leaves that lane out and its File away with it; clearing the filter brings it back.
+- **2026-12-27 12:37 · Kinan** — Beside the plan: the kind icon is aria-hidden inside the list's lane button (its title would join the button name); folds under a filter are a $derived reset by the filter, not an effect. Full e2e ran here on a01f5d858: 278/278, targeted 46/46. Not checked: Firefox, a real phone or screen reader, the read-only mark in List on screen.
