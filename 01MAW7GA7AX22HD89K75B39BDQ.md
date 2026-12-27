@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T17:11:32Z
+updated-at: 2026-12-27T17:13:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -84,3 +84,4 @@ claimed-at: 2026-12-27T17:11:32Z
 - e2e over plain HTTP cannot sign: OriginOf wants https. RN34DW proved the way with a throwaway script (https://board.test routed to loopback, CDP authenticator). 'jaira web phone add' wants a person at a terminal: do not fake one, write the fixture key into the test's own JAIRA_HOME (fields: core/phone/verify.go Phone, file: core/phone/registry.go).
 - Neighbours: 2YEXWV changes Ask.svelte, actions, web_move.go, MoveInput; 7BHXAN changes web_write.go (notes, claim), core/web/write.go, edit-ticket/api/write.ts. This plan touches none of those files' changed parts; shared are index.ts of edit-ticket, move.e2e.ts, the spec, App.svelte perhaps, and dist (never merge dist by hand, build it).
 - Go runs in docker: docker run --rm --init -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Big runs under: flock ~/.cache/jaira-heavy.lock.
+- **2026-12-27 17:13 · Kinan** — in-progress, deviation from plan step 4: the computer's route does not refuse a line break in a title or a DoD line, edit.Create folds it into one line (edit.CleanLine). Master 0.7.3 refused it in its own tidy(), which this branch no longer has. DoD 9 asks for the computer's rules through the same functions, so the phone folds too and the test compares the folded result; no new refusal was added.
