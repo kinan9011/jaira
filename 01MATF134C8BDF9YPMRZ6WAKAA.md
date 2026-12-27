@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:07:56Z
+updated-at: 2026-12-27T09:37:13Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1073047"
 claimed-at: 2026-12-27T09:07:56Z
@@ -35,7 +35,7 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: "none to cut in 03df0e3fd (only that commit was read). Left as it is: the commit write inside Reject's check repeats two lines of core/move apply and Store.StampCommits, but those write another document (a move, a file) and a shared helper would save nothing; inOwnTree(gate.Env{}) builds an unused Hunt closure, which costs nothing; the worktree setup in TestWebRejectOnARefRecordsTheCommits resembles the Accept test, whose order of steps differs."
-test-verdict: "pass: at ebb397c05 npm test 522/522, dist equals fresh build, go test ./... 47 ok, only core/role fails on the two known TestReap*SSHAlias*, full e2e 275/276 (1 load flake, 3/3 alone); browser desktop+390px with two clones: Give back/Reject/answer refused then landed on ref, outdated, fetched current file, text kept, own note/assignee in between ok; plain accept/give back/answer from own worktree leaves served status clean, assignee kept; edge: unfetched current file (pre-existing, noted)"
+test-verdict: "pass at 03df0e3fd: npm test 522/522; e2e 276/276; dist equals fresh build; go test ./... (docker --init) red only in TestReap*SSHAlias* x2 (known) and TestWebBulkMoveFromIsKeyedByTicket (TempDir cleanup 'directory not empty'; alone 10/10 pass); browser, two clones: Reject on ref-only and outdated file writes rejection + own-branch commit to the ref, no file written; overtaken unsent write with dialog open: 409, text kept, second press lands locally (see note on conflicted file)"
 hunt-verdict: "pass: bughunt done at ebb397c05, diff since f8f46523a, 2 change edges (Reject on behind ticket stamps no commits; dialog stays refused after lane/question change), 0 blockers, 0 pre-existing"
 review-verdict: "accept: no blocker; every definition-of-done item holds for a ticket that is only on its ref or has an old file here. Three fix-now edges go back once: an untrue release note line, Reject without commits, Reject on an overtaken file. For the person to know: on a current file a teammate's write that is not fetched yet does not stop a decision, as before this ticket. The whole Go suite was not run here (tests: affected)."
 review-round: 4
