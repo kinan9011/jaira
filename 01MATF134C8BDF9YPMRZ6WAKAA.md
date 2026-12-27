@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:01:37Z
+updated-at: 2026-12-27T11:01:39.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-306006"
 claimed-at: 2026-12-27T10:57:38Z
@@ -30,8 +30,8 @@ outcome-what: "Web board decisions name the version begun on, carried over the p
 outcome-why: "Critique: an unfetched teammate change passed as read. Testing and bug hunt: commits and hunt were judged in one worktree, not in every place that can hold the ticket's code, so unhunted code passed or hunted code was refused."
 outcome-resolves: "Stale presses answer 409 with text kept. TestWebHuntGateOverEveryPlaceOfTheTicket: stale tree, hunt run in the served checkout, deleted tree beside a second one, partly merged branch, tree without the ticket file. TestWebDecidesBesideAWorktreeThatCannotBeRead: unreadable worktrees."
 review-summary: "internal/cli/web_move.go inOwnTree env.Hunt: holds() counts merge commits as ticket work, so after a named merge into the served checkout and further hunted work on the branch review -> signoff is refused (409 needs_bughunt, 200 at 96fd5049d) and another hunt never clears it; compare the places by non-merge commits only, as gitrepo.HuntCoverage does, keep merges in DeriveCommits, add the case to TestWebHuntGateOverEveryPlaceOfTheTicket"
-round: 8
-back-from: testing
+round: 9
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none removed in 74f420c8a and 96fd5049d (inOwnTree and its two tests); everything before was cleaned in earlier rounds. inOwnTree reuses ticketsTree, CommitsForTicket, HuntCheck and MergeCommits; no dead code, both callers (move and reject on a ref) use it. Left: the 'branch, worktree, code commit' setup of about 8 lines stands in both new tests of web_ref_decide_test.go and in similar form in older ones; a shared helper changes no product code and is not worth another round of tests. Left: accept and move ask git in two checkouts, once per press, not on a path that runs often."
