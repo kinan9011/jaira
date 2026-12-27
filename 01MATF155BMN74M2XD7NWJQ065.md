@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:24:55Z
+updated-at: 2026-12-27T01:24:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3999245
 claimed-at: 2026-12-27T00:43:27Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-27T00:43:27Z
   proof: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte anyOpen + ontoggle; e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts)
 - [x] While a filter forces the lists open the button is disabled, and without the filter each epic is back as it was left
   proof: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte button disabled={expanded}, summary click cancelled; e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts)
-- [ ] The button works by keyboard and at 390px width; covered by an e2e test
+- [x] The button works by keyboard and at 390px width; covered by an e2e test
+  proof: e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts): Enter, Space, 390px; full e2e 260/260
 - [ ] Release note written and dist rebuilt
 - [ ] Every epic's ticket list starts collapsed for somebody who has not chosen yet, and so does an epic created later
 - [ ] What the person folded or unfolded, one by one or with the button, is kept in the browser per repository and is the same after a reload; where the browser refuses storage the page still works, collapsed
