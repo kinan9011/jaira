@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:19:40Z
+updated-at: 2026-12-27T18:19:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-27T17:11:32Z
 
 - [x] On a registered phone through the proxy the board shows Create ticket; after the unlock the same form as on the computer creates the ticket, signed as kind 'create' on /api/changes
   proof: e2e 'a registered phone creates a ticket, once, whatever became of the answer' (unlock, kind create on /api/changes, one ticket)
-- [ ] A phone that is not registered, a missing Face ID check, another site and a changed body are refused; the same signed request sent twice creates one ticket. Go tests ported from master cover each
+- [x] A phone that is not registered, a missing Face ID check, another site and a changed body are refused; the same signed request sent twice creates one ticket. Go tests ported from master cover each
+  proof: core/web/change_test.go TestOnlyARegisteredPhoneAfterFaceIDWrites (unregistered, posing, no Face ID, other site/origin), TestAChangeThatDoesNotHoldWritesNothing (changed body), TestAPhoneCreatesATicketOnce (sent twice)
 - [ ] Missing required fields are named in the form, and what was typed stays after a refusal
 - [ ] What was typed survives a reload, per repository, until the ticket is created or the form is emptied, on the phone and on the computer
 - [ ] Create epic and Create milestone stay off the phone
