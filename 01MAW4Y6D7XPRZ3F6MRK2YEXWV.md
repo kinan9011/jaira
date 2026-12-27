@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:57:32Z
+updated-at: 2026-12-27T17:57:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -40,7 +40,8 @@ claimed-at: 2026-12-27T16:34:05Z
   proof: e2e 'Accept with open criteria asks for each one' (ref, behind, file): none ticked, unticked one refuses, both land
 - [x] Each criterion ticked this way carries a proof line that says who confirmed it and that it was in the web board
   proof: TestWebAcceptConfirmsCriteria; e2e 'Accept with open criteria asks for each one' reads the proof lines
-- [ ] The dialog works the same for a ticket that is only on its ref
+- [x] The dialog works the same for a ticket that is only on its ref
+  proof: TestWebAcceptConfirmsCriteria/ref and e2e 'Accept with open criteria asks for each one (ref)'
 - [ ] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
 - [ ] Release note in core/release/notes/2YEXWV.md
 - [ ] The commit list from remote-tracking branches holds no snapshot commit of the board branch, no commit whose subject scope names only other tickets, and no copy of a patch already listed (a rebased branch); one table test
