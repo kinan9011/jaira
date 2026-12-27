@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T23:28:33Z
+updated-at: 2026-12-27T23:38:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-2943972
 claimed-at: 2026-12-27T23:28:33Z
@@ -125,3 +125,7 @@ Let stand: the claim check before and inside the write (note 20:22, 2), no versi
 - **2026-12-27 22:21 · Kinan** — optimize: the 16:37 note that updated_at has one second is wrong. ticket.Touch moves it on by a millisecond, so two jaira writes in one second already differ in the Scan fingerprint; TestWebScanSeesTwoRefWritesInOneSecond therefore always skipped and proved nothing. The version in the fingerprint is still needed for a hand edit somebody sent, which keeps updated_at: TestWebScanSeesAHandEditOnARef (replaces the old test) fails without it.
 - **2026-12-27 22:45 · Kinan** — Claimed with --steal and sent back from testing: the base (feat/2yexwv) got two more commits whose refusal texts send a person to 'jaira pull' for cards that this branch can drag. Merge them and reword here.
 - **2026-12-27 23:28 · Kinan** — in-progress round 3: merged feat/2yexwv (d260235eb) without conflicts; ui/src unchanged by it, so dist stays. web_words.go: a refusal names the drag directly on a ref-only or behind card; 'jaira pull' stays only before jaira dod/set/receipt, which write a current file and the page offers neither on a ref (places.json: no fields, items, add-item); --steal stays for a ref-only card held by somebody else. Blocked reason is given with the move. Full e2e file not run (testing lane).
+- **2026-12-27 23:38 · Kinan** — critique, round 3: nothing to change. Read c61cfb20d and 7a8657d41 only, plus the code they meet; no test run (the shared lock was queued behind full e2e runs, my run was cancelled).
+Merge: needsBranches and moveOne both judge Store.Newest, so fetch and move see the same version, in a bulk too. fetchOutcome.offline is set only by MoveMany after a no_remote refusal and is read before any write; the merge does not touch it. pageAt.theirs is the rule of 'jaira pull' (only on its ref, assignee somebody else), false for an old file, which a plain pull refreshes. Claim and release do not go through pageWords.
+Words on a card without a current file: not_owner, needs_reason, verdict_sendback and both hunt codes name page steps only. needs_commits names the push first, then pull and 'jaira set'. An open criterion in signoff names the Accept dialog. step_not_chosen names the next step first. A pull stays only before dod, set and receipt, which the page does not offer there.
+Let stand: with no checklist at all the text names pull and 'jaira dod --add' before Move anyway. Move anyway only overrides the gate, it does not meet it, a card with a file has the same order, and 58SY0H replaces the pull with the panel.
