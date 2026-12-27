@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:41:51Z
+updated-at: 2026-12-27T05:44:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-152403
 claimed-at: 2026-12-27T05:41:51Z
@@ -142,3 +142,4 @@ review-gaps: "Removed: the focus action copied into both create dialogs (showMod
 - Let stand: the read before the lock (shortcut comment); editing still accepts an unplaced predecessor, as round 1 said it must.
 - Ran: go test ./internal/cli -run 'Roadmap|Milestone', ok.
 - **2026-12-27 05:41 · Kinan** — optimize: small removals only, no behaviour change, dist rebuilt. drawnAfter cannot be replaced by handing core only the placed milestones: Connectable must still offer the unplaced ones as choices. Ran: npm test 525/525; the 13 e2e tests of the create dialogs and the roadmap [+] in Chromium, 12 in Firefox (allow-host is skipped there); go test core/web, internal/wintrap, the shipped-version test of core/role. Not the full e2e.
+- **2026-12-27 05:44 · Kinan** — hunt report: 0 findings, 0 change | read: core/web write.go hub.go; internal/cli web_write.go web_roadmap.go web_board.go web.go (RunE and helpers); UI App.svelte, RoadmapPage.svelte, the create dialogs, MilestoneForm, columns.ts, create/roadmap helpers; the rest as the ticket diff | not checked: nothing run (no Go tests, no browser), findings search was reading only; e2e, unit tests and built dist assets not reviewed for defects; cli/web.go help text only as diff
