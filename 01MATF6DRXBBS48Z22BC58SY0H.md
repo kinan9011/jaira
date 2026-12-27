@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:47Z
+updated-at: 2026-12-27T16:42:49Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
@@ -79,3 +79,9 @@ claimed-at: 2026-12-27T16:38:29Z
 - Undo: Restore in the toast, the logbook page or the panel.
 - Why not a mark on the ref that hides it everywhere: Store.List would have to read it, which changes the CLI and the terminal board, and older builds would still show the card. Reject does exactly that and is in the same menu.
 - DoD 4 read together with DoD 2: "no ticket file" is about .jaira/tickets. An archive without a file in .jaira/archive does not exist. Added as an item of its own so that the person sees it at signoff.
+- **2026-12-27 16:42 · Kinan** — pre-process, Delete on a ticket without a current file.
+- Written: the ref is deleted on the remote and here, at once, only while it still is the version the person was shown. An old file here goes too, or the ticket would come back as a card.
+- Others see: the card is gone after their next fetch. A checkout that has a file of it keeps the file, jaira fetch names it, and a later write there puts the ticket back; the same as after a delete of a ticket with a file.
+- Push refused, offline or changed meanwhile: ref, file and typed handle stay. The dialog says why.
+- Undo: none on the page, as for a file; the dialog still says "for good". A copy of the last text lies in ~/.jaira/state/<tree>/replaced/ (where jaira pull puts replaced files) and can be put into .jaira/tickets by hand. Kept because on a ref nobody has a second copy.
+- Normal delete of a current file stays queued: when a teammate wrote it meanwhile the push loses and the ref stays (core/refsync/send.go).
