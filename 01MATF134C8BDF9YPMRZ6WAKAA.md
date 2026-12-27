@@ -22,10 +22,10 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T10:41:47Z
+updated-at: 2026-12-27T10:42:25Z
 updated-by: Kinan
-claimed-by: "DZQ75T-3260533"
-claimed-at: 2026-12-27T10:17:50Z
+claimed-by: "DZQ75T-4103447"
+claimed-at: 2026-12-27T10:42:25Z
 outcome-what: "Web board decisions name the version begun on, carried over the page's own writes. Accept and Reject on a ref look commits up in the served checkout and the ticket's worktree. The hunt gate judges the ticket's worktree, its ticket file there or not, and the served checkout where the worktree reaches no code."
 outcome-why: "Critique: an unfetched teammate change passed as read. Bug hunt: inOwnTree asked only a worktree that could not answer. Critique: a worktree without the ticket file let unhunted code into signoff."
 outcome-resolves: "Stale presses answer 409 with text kept. TestWebDecidesBesideAWorktreeThatCannotBeRead: unreadable worktrees. TestWebHuntGateBesideAWorktreeWithoutTheTicketFile: branch-only code and a deleted unpruned worktree with the hunt gate on."
