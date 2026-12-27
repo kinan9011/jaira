@@ -1,7 +1,7 @@
 ---
 id: 01MATCED22FXSK18M9DBDCV69T
 title: "Web board: List view of the lanes on a phone"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -16,12 +16,16 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - a01f5d85881f5e072397a8acc04ed87296e8b54e
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:31Z
+updated-at: 2026-12-27T12:37:33.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
+outcome-what: "Swipe / List switch for the lanes below 760px; List shows filled lanes below each other, unfoldable, kept per browser and repository; keys step over cards on screen only"
+outcome-why: "the web-board merge dropped upstream's N5VFPB switch; 14 lanes are slow to swipe"
+outcome-resolves: "all seven items: switch and list in Board.svelte, kept state via view.ts, inSight() for keys and m, e2e at 390px, spec and release note N5VFPB, dist rebuilt; npm test 534/534, e2e 278/278"
 ---
 
 # Web board: List view of the lanes on a phone
