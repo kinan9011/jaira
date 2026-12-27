@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:36:28Z
+updated-at: 2026-12-27T11:36:30Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1440920"
 claimed-at: 2026-12-27T11:29:31Z
@@ -64,7 +64,7 @@ review-check: |-
   1. cd ~/orca/workspaces/jaira/.worktrees/web-board-6WAKAA && T=$(mktemp -d) && docker run --rm -u $(id -u):$(id -g) -v "$HOME:$HOME" -v $T:$T -e HOME="$HOME/.cache/jaira-go-home" -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o $T/jaira ./cmd/jaira && ( export HOME=$T/home JAIRA_HOME=$T/home/.jaira PATH=$T:$PATH; unset JAIRA_SESSION; mkdir $HOME; git config --global user.name me; git config --global user.email me@example.invalid; git init -q --bare $T/r.git; git init -q $T/demo; cd $T/demo; git remote add origin $T/r.git; git commit -q --allow-empty -m init; jaira init; for n in accept giveback answer; do id=$(jaira create "try $n" --goal g --context c --dod d --assignee me --json | jaira json get id); jaira pull $id; if [ $n = answer ]; then jaira move $id --to human --question "Blue or green?"; else jaira dod $id 1 --done --proof x; git commit -q --allow-empty -m "feat(${id: -6}): x"; jaira move $id --to signoff --what w --why y --resolves r --force; fi; done; jaira fetch; rm .jaira/tickets/*.md; jaira web --no-open --port 4790 )
   2. Wait for the line "jaira web: http://127.0.0.1:4790/", then open http://127.0.0.1:4790/ in the browser. You see the board "demo" with "try accept" and "try giveback" in Human Review and "try answer" in HITL. The terminal is not needed again until step 6.
   3. Open "try accept". The panel says the ticket is on its ref, not on your disk, and does not mention 'jaira pull'. Press Accept: the message says "moved to Done" and the card is in Done.
-  4. Open "try giveback", press Give back, type "one edge is open" and press Give back in the dialog. The card is in Implementing, and the Notes tab shows your text.
+  4. Open "try giveback", press Give back, type "one edge is open" under "What is still open" and press Give back in the dialog. The card is in Implementing, and the Notes tab shows your text.
   5. Open "try answer". It asks "Blue or green?". Type "green" and press "Answer and resume". The card is in Implementing, the question is gone, and the Notes tab shows "green" with the question under it.
   6. Look at the three cards: each still says Read-only, so no file came into the checkout, and each still has you (M) as assignee. Stop the server with Ctrl-C.
 ---
