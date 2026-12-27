@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:08:16Z
+updated-at: 2026-12-27T02:08:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-1806174
 claimed-at: 2026-12-27T02:04:56Z
@@ -57,6 +57,21 @@ claimed-at: 2026-12-27T02:04:56Z
 ## Plan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
+
+- [ ] Start: merge feat/web-board into this branch once RN34DW is in it (then CW2X0F.md and ZRAAR3.md are already right: do not touch them here). Not in yet: start anyway, the overlap is named in the merge-order note
+- [ ] core/web/write.go, POST tickets: with a blank follows, collect which of title, goal, context, dod (at least one non-blank line), assignee are blank and answer 400 'a new ticket needs goal, context'; drop blank dod lines. With follows nothing changes. Go tests: turn TestWebCreateNeedsATicketToFollow (internal/cli/web_write_test.go) into a table over each missing field, spaces only and NUL; one full create lands in the default lane, is ready and moves on to todo; one on a second board; one with a .jaira/template.md that names an assignee and a board; one POST through --allow-host is 403
+- [ ] core/web/hub.go Board gets 'me' (w.s.Actor), filled in internal/cli/web_board.go; BoardData in entities/board/model/types.ts too. It is the preset assignee. Go test in web_hub_test.go
+- [ ] app/model/create.ts: the one table view -> what is created (board: ticket, epics: epic, roadmap: milestone; no entry = no button) and its label. Unit test over all VIEWS. shared/lib/host.ts: is this page opened through --allow-host (the test RN34DW has as 'remote' in Overview.svelte; use the shared one there too after the merge)
+- [ ] Header.svelte: props create (label, '' = no button) and off, instead of the fixed 'Create epic' and broken for the button. App.svelte: one function create() behind button, n, command list and empty board; it opens the ticket or epic dialog, or calls the exported create() of RoadmapPage through bind:this. KeyMap.svelte takes the label and shows the n row with it, or leaves the row out; keys.ts keeps the row with a neutral text
+- [ ] shared/ui/CreateDialog.svelte: the frame out of CreateEpicDialog (showModal, stays open while busy, focus taken back, error line, Cancel and Create, what is missing). CreateEpicDialog uses it and behaves as before: its e2e tests are the check
+- [ ] features/create-ticket (new, small): CreateTicketDialog on that frame. Title, goal, context, 'Done when (one per line)', assignee as a text field with a datalist of rows(data, 'user') preset to me, tags as tick boxes of the board's tags, epic as a select of the open epics (left out when there are none; a failed read says so and does not block). Sends board as the name shown ('default' too, so a template cannot choose another). A pure model/ticket.ts for body and missing, with tests. The deleted draft.ts, TitleBox and DraftForm do not come back
+- [ ] After Create: POST tickets, then assignToEpic when an epic is chosen; on success refresh and open the ticket in the panel. The epic step failed: the dialog stays, without the form, and says '<handle> is created, but not put into <epic>: <reason>. Set the epic in the ticket.', with Open ticket. Lost answer: the wording of CreateEpicDialog, for the board
+- [ ] entities/board/model/columns.ts: Shown gets back one id (made) that is shown whatever filter and needs-me say; App keeps {id, repo, q, me} and passes it only while filter and needs-me are as they were at the create. Unit test
+- [ ] Milestone from the header: RoadmapPage exports create(), which opens MilestoneForm with a Place select: 'A swimlane of its own' (default) and 'After <label>' for every placed milestone, the list as it was when the form opened. The [+] keeps its fixed place. submit() sends the chosen after, else plus.after; server unchanged. Heading 'Create milestone'. The page's own n at a [+] stays
+- [ ] BoardPage.svelte empty board: 'Create ticket' and a text to match; Hollow's action becomes optional for the read-only address
+- [ ] e2e in move.e2e.ts, beside 'n and the header open Create epic' and not at the end of the file: button, n, key list and command per page, none on Logbook, Settings and Release notes; ticket created under a filter and with an epic; refused, lost answer, double press, epic step failed; back button to another repository meanwhile; milestone after a chosen one and as a swimlane, [+] as before; broken repository; all three forms at 390px. The existing epic tests open their dialog from the Epics page first
+- [ ] Words: new core/release/notes/RNHVRK.md; correct 6F39PB.md line 1 (any page), ZQGNKV.md line 1 (create epic), PKKCQJ.md line 1 (epics, not tickets); README.md line 70; internal/cli/web.go line 72; docs/COMMANDS.md line 58; design spec: POST tickets row, Search, Header, Page states, Create epic, Roadmap view, the n row, and a new Create ticket entry; jaira-teamlead/SKILL.md line 78: a person may write tickets too, splitting an epic stays the teamlead's, with its new hash in core/shipped/shipped.sha256 (scripts/shipped-history.sh)
+- [ ] npm run build and commit core/web/ui/dist; npm test, npm run e2e; Go tests of core/web, core/role, core/shipped, internal/cli and ./internal/wintrap (docker, see the env note)
 
 ## Progress
 - **2026-12-27 02:04 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. Start a full e2e or multi-package Go run as: flock ~/.cache/jaira-heavy.lock <command>. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
