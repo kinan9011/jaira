@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:35Z
+updated-at: 2026-12-27T04:46:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -81,7 +81,7 @@ claimed-at: 2026-12-27T02:08:59Z
 - [x] shared/ui/CreateDialog.svelte: the frame out of CreateEpicDialog (showModal, stays open while busy, focus taken back, error line, Cancel and Create, what is missing). CreateEpicDialog uses it and behaves as before: its e2e tests are the check
 - [x] features/create-ticket (new, small): CreateTicketDialog on that frame. Title, goal, context, 'Done when (one per line)', assignee as a text field with a datalist of rows(data, 'user') preset to me, tags as tick boxes of the board's tags, epic as a select of the open epics (left out when there are none; a failed read says so and does not block). Sends board as the name shown ('default' too, so a template cannot choose another). A pure model/ticket.ts for body and missing, with tests. The deleted draft.ts, TitleBox and DraftForm do not come back
 - [x] After Create: POST tickets, then assignToEpic when an epic is chosen; on success refresh and open the ticket in the panel. The epic step failed: the dialog stays, without the form, and says '<handle> is created, but not put into <epic>: <reason>. Set the epic in the ticket.', with Open ticket. Lost answer: the wording of CreateEpicDialog, for the board
-- [ ] entities/board/model/columns.ts: Shown gets back one id (made) that is shown whatever filter and needs-me say; App keeps {id, repo, q, me} and passes it only while filter and needs-me are as they were at the create. Unit test
+- [x] entities/board/model/columns.ts: Shown gets back one id (made) that is shown whatever filter and needs-me say; App keeps {id, repo, q, me} and passes it only while filter and needs-me are as they were at the create. Unit test
 - [ ] Milestone from the header: RoadmapPage exports create(), which opens MilestoneForm with a Place select: 'A swimlane of its own' (default) and 'After <label>' for every placed milestone, the list as it was when the form opened. The [+] keeps its fixed place. submit() sends the chosen after, else plus.after; server unchanged. Heading 'Create milestone'. The page's own n at a [+] stays
 - [ ] BoardPage.svelte empty board: 'Create ticket' and a text to match; Hollow's action becomes optional for the read-only address
 - [ ] e2e in move.e2e.ts, beside 'n and the header open Create epic' and not at the end of the file: button, n, key list and command per page, none on Logbook, Settings and Release notes; ticket created under a filter and with an epic; refused, lost answer, double press, epic step failed; back button to another repository meanwhile; milestone after a chosen one and as a swimlane, [+] as before; broken repository; all three forms at 390px. The existing epic tests open their dialog from the Epics page first
