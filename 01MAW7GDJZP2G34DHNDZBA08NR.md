@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:46:28Z
+updated-at: 2026-12-27T17:46:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205069
 claimed-at: 2026-12-27T17:07:48Z
@@ -50,3 +50,4 @@ claimed-at: 2026-12-27T17:07:48Z
 
 ## Progress
 - **2026-12-27 17:07 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
+- **2026-12-27 17:46 · Kinan** — Other name comparisons checked: web_board.go and web_card.go already use Matcher; web_move.go passes Aliases; the page compares only against j[assignee], which Waiting() sets to out.Me. gate, move, filter and tui comparisons are outside the waiting page. Offline remote is the same code path, not tested on its own.
