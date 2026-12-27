@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:27Z
+updated-at: 2026-12-27T12:37:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -40,7 +40,8 @@ claimed-at: 2026-12-27T11:39:52Z
   proof: core/web/ui/src/widgets/board/ui/Board.svelte .fold button and shared/ui/Choice; e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload' (group, pressed, expanded, name Todo 1, Enter, j and m pass folded lanes)
 - [x] In List a lane, folded or open, keeps File away, the read-only mark, the same count as in Swipe and its drop target; empty lanes are left out; at 760px and wider nothing changes, also with List stored
   proof: core/web/ui/src/widgets/board/ui/Board.svelte extras snippet and isList; e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload' (File away folded, filled lanes, 1200px) and 'in the list a card dragged onto a folded lane moves there'; read-only mark by code only (same snippet as Swipe)
-- [ ] A stored value that is broken, or a storage the browser refuses, gives Swipe with every lane folded and no error; two tabs and two repositories do not overwrite each other's open lanes
+- [x] A stored value that is broken, or a storage the browser refuses, gives Swipe with every lane folded and no error; two tabs and two repositories do not overwrite each other's open lanes
+  proof: widgets/board/model/view.test.ts (broken, refused, two tabs, two projects); e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload' (broken and refused storage)
 
 ## Options
 
