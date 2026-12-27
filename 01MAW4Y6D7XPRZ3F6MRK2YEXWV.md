@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T22:22:27Z
+updated-at: 2026-12-27T22:27:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1116364
 claimed-at: 2026-12-27T22:22:27Z
@@ -155,3 +155,10 @@ Run: the gitref and gitrepo packages, tests-always, the web accept, hunt and ref
 - **2026-12-27 21:27 · Kinan** — in-progress round 4: (1) stale-file fetch decision reproduced (200 before the fix, 409 after), needsBranches now takes w.s.Newest. (2) a card with no current file cannot be dragged, so refusals name 'jaira pull <id>' first; --steal only for a ref-only ticket of somebody else (a behind file is brought up by a plain pull, which refuses nothing). Dragging is ticket 7BHXAN, which adapts these words. (3) e2e: the wording was right - 'jaira set commits=' is refused on a behind file until pulled; the test now requires exactly that pair and no other command.
 - **2026-12-27 21:27 · Kinan** — known limit, not fixed: hunted work that was rebase- or squash-merged on the server is refused as unhunted (strict side: HuntCoverage wants the hunt commit as ancestor); 'Move anyway' gets past it. Also left: the template line '<A checkable statement, ...>' is offered in the Accept dialog (hiding it there would contradict the refusal text; needs the parser and gate to treat it as no criterion, more than a few lines); a file ticket's answer waits on a hung remote in the send path.
 - **2026-12-27 22:21 · Kinan** — in-progress round 4, e2e: my whole-file run (npm's pattern flag landed after the file, so it ran everything) passed 97 tests and then every later one failed at ~8s each; I stopped it before the error text printed. Three of those (epics, roadmap) pass alone, so it looks like the browser or server dying mid-run, not proven. The testing lane should watch for it. To filter: node --test ... --test-name-pattern=X e2e/move.e2e.ts (flag before the file).
+- **2026-12-27 22:27 · Kinan** — critique round 3, of 12a3225b4 (diff since 7d3ea671e): nothing goes back.
+1. Ticket version: needsBranches and moveOne now judge the same one (Load, then Newest), its board included. Commits, criteria, hunt notes and lane in moveOne all come from that ticket; the write asks lane and version again. The file's path is only used to find commits. A file newer than its ref stays the file in both places; one with a queued write the ref has passed is refused by unseen. No other place in a move or an Accept decides from the old file.
+2. Words: --steal is named exactly where 'jaira pull' refuses (no file here, held by somebody else); refresh of an old file asks for no owner. The assignee can be set in the panel for such a ticket too, so that part is right.
+3. e2e: the assertion wants the exact pair pull + set and no other of dod, set, pull, move, claim; a wrong id, a missing pull or a stray --steal fails it.
+Small, no reason to send back: after 'pull --steal' the card is the person's own, so 'press Move anyway' is not needed for not_owner; the plain drag lands.
+Template line as a criterion: a person can tick it, and it needs no --force to get there, unlike the 21:11 note says: 'jaira create' without --dod, then 'jaira move --to todo' passes, because fieldFilled (core/gate/gate.go:813) counts the line as a definition of done; 'jaira dod <id> 1 --done' ticks it as well. So it is older than this ticket and the same in every interface; the dialog shows the text and ticks nothing by itself. Not fixed here: hiding it in the dialog alone would leave a refusal nobody can clear. Worth a ticket of its own: treat the line as no criterion in core/ticket (as planPlaceholder is for the plan), so the ticket is stopped in the backlog.
+Run: TestWebFetchReads*, TestWebRefusal*, TestWebAcceptFinds*, TestWebHuntGate*, TestWebAcceptOffline: pass. Not run: e2e, the full suite.
