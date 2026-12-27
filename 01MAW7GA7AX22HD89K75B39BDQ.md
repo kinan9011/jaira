@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T23:46:20Z
+updated-at: 2026-12-27T23:46:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1129518
 claimed-at: 2026-12-27T22:23:12Z
@@ -31,7 +31,7 @@ outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: 
 review-summary: none
 review-gaps: "none removed in 02711df98..18f456999. Left on purpose: readBody (core/web/phone.go) and decode (core/web/write.go) both turn MaxBytesError into 'the request is over N bytes'; they differ in strictness and in how the error reaches the client, so only that one line is shared. handleAddRepo (core/web/hub.go) answers 413 with its own words, older than this ticket. tell()'s second parameter has one caller, but it keeps 'it is made once' out of the message when an earlier send is unclear."
 test-verdict: "pass: at 18f456999 npm test 543/543, npm run build leaves dist unchanged, whole e2e file 289/289; go core/web core/phone core/release internal/wintrap (-race), core/role shipped-version, internal/cli -run 'Phone|Web' green; by hand at 390 px the look-first warning stays through unclear, locked, offline, a real refusal and a reload, one ticket is made, two parallel replays of its request are refused. DoD 12 (real phone) is left for the person"
-hunt-verdict: "pass: bughunt done at 02711df98, 2 change (both edges, no blocker: over 1 MiB from a phone gets a misleading refusal; on the computer a refusal after a lost answer drops the kept warning), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at 18f456999, 0 change, 0 pre-existing"
 review-verdict: "accept: no blocker; signature, replay protection and what a phone may set hold; two small edges are to be closed before the merge (fix-now). DoD 12 is open for a person with a real phone"
 review-round: 1
 review-check: "1. On the computer run: cd ~/orca/workspaces/jaira/.worktrees/web-board-B39BDQ && docker run --rm -u $(id -u):$(id -g) -v \"$HOME\":\"$HOME\" -v /tmp:/tmp -e HOME=\"$HOME/.cache/jaira-go-home\" -e GOFLAGS=-buildvcs=false -w \"$PWD\" golang:1.27 go build -o /tmp/jaira-b39bdq ./cmd/jaira && /tmp/jaira-b39bdq web --no-open --port 7421 --allow-host <machine>.<tailnet>.ts.net (your own HTTPS name; send the proxy there with 'tailscale serve --bg 7421'; the phone must be registered, see docs/PHONE.md); it prints an address on port 7421  2. On the phone open https://<machine>.<tailnet>.ts.net/ and choose a repository that is a main checkout, not a linked worktree: its board shows Create ticket at the top  3. Tap Create ticket, then 'Unlock with Face ID to create': Face ID asks once, and the unlock button disappears  4. Fill in every field with the on-screen keyboard open: the page does not zoom, and every field and the Create ticket button can be scrolled into view above the keyboard  5. Press Create ticket: the form closes and the new ticket opens on the phone with your text  6. On the computer open http://127.0.0.1:7421/ and choose the same repository: the ticket is in the backlog exactly once (definition of done 12)"
