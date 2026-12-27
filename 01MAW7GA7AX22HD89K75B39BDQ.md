@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T19:31:50Z
+updated-at: 2026-12-27T19:31:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-457350
 claimed-at: 2026-12-27T18:56:49Z
@@ -31,6 +31,7 @@ outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: 
 review-summary: none
 review-gaps: "visibilitychange line of both phone forms moved into usePhoneAccess, its load no longer exported; the phone e2e fills the form through typeTicket instead of its own copy; the viewport guard in CreateDialog stands before what needs it, two '!' gone. Critique points 1, 2, 3, 5 fixed, 6 documented. Left: the like listener in the two waiting pages (older code, does more than load), the computer's epic as a second request beside the phone's signed one (they differ on purpose), no expiry for a kept draft."
 test-verdict: "pass: at 02711df98 e2e 289/289, npm test 543/543, build leaves dist unchanged, go core/web, core/phone, core/release, internal/wintrap and internal/cli (-run Phone|Web) green, core/role red only on the two known ssh-alias tests; DoD 1-11 verified; computer create on a scratch board: missing fields 400, read-only store 500 with no leftover file, two parallel creates both land; 16 parallel copies of one signed create make one ticket (-race, 20 rounds); DoD 12 (real phone) open for the person"
+hunt-verdict: "pass: bughunt done at 02711df98, 2 change (both edges, no blocker: over 1 MiB from a phone gets a misleading refusal; on the computer a refusal after a lost answer drops the kept warning), 0 pre-existing"
 ---
 
 # Web board: create a ticket from a registered phone again
