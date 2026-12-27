@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:27:10Z
+updated-at: 2026-12-27T13:27:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-243028
 claimed-at: 2026-12-27T13:24:52Z
@@ -107,3 +107,4 @@ Limit, left as it is: in List without a filter a new ticket opens in the panel; 
 - **2026-12-27 12:47 · Kinan** — bughunt: done at b4a88b50a - 2 findings (2 change, 0 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/N5VFPB.md core/web/ui/dist/assets/index-CwPH_xm-.css core/web/ui/dist/assets/index-D4yGNJfp.js core/web/ui/dist/assets/index-DBfIzZtl.css core/web/ui/dist/assets/index-DhAQzi25.js core/web/ui/dist/assets/index-DtoafkLg.js core/web/ui/dist/assets/index-cauLF_xl.css core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/widgets/board/model/view.test.ts core/web/ui/src/widgets/board/model/view.ts core/web/ui/src/widgets/board/ui/Board.svelte docs/superpowers/specs/2026-12-19-web-board-design.md
 - **2026-12-27 13:24 · Kinan** — testing: note: on b4a88b50a: go vet clean; go test ./... -timeout 60m: 47 packages ok, core/role FAIL only on TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias; both fail alone too (known, container, not this ticket). Hand run at 390px touch, Chromium and Playwright Firefox, two repositories: switch, unfold, reload, filter, mouse drag onto a folded lane, move from the panel, File away, create button, own open lanes per repository, second tab, back to Swipe: all as demanded. Not checked: drag by finger (a CDP long press moved nothing in emulation), a real phone, a screen reader. Both bughunt findings are edges, neither a blocker.
 - **2026-12-27 13:27 · Kinan** — review: ran at 390px on this repository's own board in Chromium, with step 1 of review-check verbatim: switch, unfold, reload, filter, needs me by h, fold under a filter, 1200px and back; no page error, no write sent. Not checked: the test suites again (testing's numbers taken), Firefox, a real phone, a screen reader, a drag by finger.
+- **2026-12-27 13:27 · Kinan** — review: done at b4a88b50a
