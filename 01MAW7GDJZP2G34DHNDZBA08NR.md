@@ -1,7 +1,7 @@
 ---
 id: 01MAW7GDJZP2G34DHNDZBA08NR
 title: "Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:48:32Z
+updated-at: 2026-12-27T17:48:34.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2336593
 claimed-at: 2026-12-27T17:47:48Z
