@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:24:24Z
+updated-at: 2026-12-27T18:24:26Z
 updated-by: Kinan
 claimed-by: DZQ75T-3750384
 claimed-at: 2026-12-27T18:20:52Z
@@ -33,6 +33,11 @@ review-gaps: |-
   note: elsewhere: workCommit greps the ticket id case-sensitively (internal/cli/web_phone.go:312), there before this change, filed as 1J211N
 test-verdict: "pass: at 6f8990fb6 go vet RC=0; full suite (test-shard 0 1) red only in the 4 failures known on master (TestReapLooksUpAnSSHAlias, TestReapTellsGlabTheProjectBehindAnSSHAlias, TestEnterOnAMessageOpensTheChatWithItsSender, TestTheChatKeepsItsPersonWhileTheListChanges), internal/cli ok, wintrap and core/role shipped versions ran in it apart from the 2 named Reap tests; DoD 1-4 verified (new test fails on 38fa2d824, passes here); in Chromium against 'jaira web': base lists no own ticket in /waiting after choosing a name, this build keeps git name and git email tickets with no remote, an unreachable ssh remote and a missing-path remote; bob and gitada2 not listed; name write refused gives HTTP 500, no name file, list unchanged; unreadable identity file leaves list unchanged; 2 e2e tests (name form, Waiting for me) pass; the change writes nothing, so no two-writer case"
 hunt-verdict: "pass: bughunt done at 6f8990fb6, 0 change, 2 pre-existing (1 note for the person: 'me' label vs filtered names; 1 filed as 1J211N)"
+review-verdict: "accept: all four criteria hold in the code and in a browser; one narrow edge with a name another person already has, no blocker"
+review-round: 1
+review-verdict-gaps: |-
+  note: edge: while the question whether a taken name is you is still open, the page can say it is for bob and leave out the tickets assigned to bob. Seen with the people list "bob: vscode, id=<other computer>" and "carol: cc", git name vscode and chosen name carol: the old build listed the bob and vscode tickets, this one only vscode. The page label comes from People().Canonical (internal/cli/web_waiting.go:49), the filter from Aliases, which drops the listed name (core/identity/identity.go, list.Names(me)[1:]). The board uses the same rule. It ends when the question is answered; the fix needs a decision whether that person counts as bob until then, and a test
+  note: elsewhere: workCommit greps the ticket id case-sensitively (internal/cli/web_phone.go:312), there before this change, filed as 1J211N
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
