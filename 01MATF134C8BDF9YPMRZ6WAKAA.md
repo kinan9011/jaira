@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:36:35Z
+updated-at: 2026-12-27T11:36:39Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1440920"
 claimed-at: 2026-12-27T11:29:31Z
@@ -67,6 +67,7 @@ review-check: |-
   4. Open "try giveback", press Give back, type "one edge is open" under "What is still open" and press Give back in the dialog. The card is in Implementing, and the Notes tab shows your text.
   5. Open "try answer". It asks "Blue or green?". Type "green" and press "Answer and resume". The card is in Implementing, the question is gone, and the Notes tab shows "green" with the question under it.
   6. Look at the three cards: each still says Read-only, so no file came into the checkout, and each still has you (M) as assignee. Stop the server with Ctrl-C.
+given-back: 0 before round 9
 ---
 
 # Web board: accept, give back or answer a ticket that is only on its ref, without a terminal
