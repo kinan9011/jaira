@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:20Z
+updated-at: 2026-12-27T02:48:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -85,7 +85,7 @@ claimed-at: 2026-12-27T00:48:20Z
 - [x] places.ts: the line for ref and behind says what works here (decide, note, assignee) and what is read only, without "jaira pull"; places.test.ts
 - [x] e2e in core/web/ui/e2e/move.e2e.ts with a bare remote: accept, give back and answer a ref-only ticket, a behind one, and one changed by another clone meanwhile (text kept, second press lands); no ticket file appears in the served checkout
 - [x] core/release/notes/6WAKAA.md; design spec: POST move and notes rows (ref, version), the intro line "a ticket on its ref only 409", the decision box line
-- [ ] npm run build and commit core/web/ui/dist; npm test, npm run e2e, Go tests of core/ticket, core/refsync, core/edit, core/move, core/lane, core/web, internal/cli, internal/tui and the two commands of .jaira/tests-always (Go in docker, see the env note)
+- [x] npm run build and commit core/web/ui/dist; npm test, npm run e2e, Go tests of core/ticket, core/refsync, core/edit, core/move, core/lane, core/web, internal/cli, internal/tui and the two commands of .jaira/tests-always (Go in docker, see the env note)
 
 ## Progress
 - **2026-12-27 00:42 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
