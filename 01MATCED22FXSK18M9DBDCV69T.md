@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:24:25Z
+updated-at: 2026-12-27T13:24:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-3166667
 claimed-at: 2026-12-27T12:44:19Z
@@ -27,6 +27,8 @@ outcome-why: "the web-board merge dropped upstream's N5VFPB switch; 14 lanes are
 outcome-resolves: "all seven items: switch and list in Board.svelte, kept state via view.ts, inSight() for keys and m, e2e at 390px, spec and release note N5VFPB, dist rebuilt; npm test 534/534, e2e 278/278"
 review-summary: none
 review-gaps: "Removed in Board.svelte: three list styles with no visible effect (min-width and min-height on .lanes; width on .lead and .lane). Left: view.ts and its test equal f632334c1 on purpose, so its storage try/catch beside shared/lib/theme.ts readSetting/writeSetting and toggled beside move-ticket toggle stay double; the 759px media query beside app/model/layout.svelte.ts (a widget may not import from app). No dead code found."
+test-verdict: "pass: on b4a88b50a npm test 538/538, e2e 286/286, dist = fresh build, go vet clean, go test ./... 47 ok, only the 2 known TestReap*SSHAlias fail (also alone); DoD 1-7 verified; 390px touch by hand in Chromium and Firefox ok; change writes only localStorage, two tabs and two repos keep both; broken/refused storage give Swipe (e2e); not checked: finger drag, real phone, screen reader"
+hunt-verdict: "pass: bughunt done at b4a88b50a, 2 change (both edges, no blocker: folded lane keeps picked cards picked; File away gone under a filter hiding the last lane, already settled), 0 pre-existing"
 ---
 
 # Web board: List view of the lanes on a phone
