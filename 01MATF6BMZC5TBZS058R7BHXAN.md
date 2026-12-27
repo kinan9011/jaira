@@ -1,7 +1,7 @@
 ---
 id: 01MATF6BMZC5TBZS058R7BHXAN
 title: "Web board: drag, move and claim a ticket that is only on its ref"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T22:21:10Z
+updated-at: 2026-12-27T22:21:13.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1094069
 claimed-at: 2026-12-27T22:21:05Z
