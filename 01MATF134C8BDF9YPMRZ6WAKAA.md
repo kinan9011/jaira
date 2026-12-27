@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:36:22Z
+updated-at: 2026-12-27T11:36:25Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1440920"
 claimed-at: 2026-12-27T11:29:31Z
@@ -34,7 +34,17 @@ round: 9
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "none removed in b330577f1 and b8a777d4e, by reading; no test run, as no code changed. Duplication: nothing else in core or internal lists shas without merges (HuntCoverage in core/gitrepo/git.go uses --no-merges on a range, not a list), so NoMerges stays; isFor is one rule shared by ticketsTree and inOwnTree. Dead code: none; ticketsTree keeps its caller in web_waiting.go, every field of workPlace is read. Left: HuntCheck lists each place's commits a second time after places() did; that is a few git calls per press, not a path that runs often. Left: in TestWebHuntGateOverEveryPlaceOfTheTicket merge takes a directory it ignores; a cut there changes no product code and is not worth another round of tests."
+review-gaps: |-
+  note: edge: internal/cli/web_move.go inOwnTree, env.Hunt: two checkouts that each hold a ticket commit the other lacks both need a hunt, but only the newest hunt note is read, so no hunt clears the refusal. Can wait: it refuses and lets nothing through, needs a squash or rebase merge or an amend with the old worktree left, and removing that worktree or forcing the move gets past it. A fix needs a new rule.
+  note: edge: internal/cli/web_move.go inOwnTree, env.Hunt: code not yet committed in the ticket's worktree is not seen when the served checkout has all its commits and a passing hunt; the move to signoff then lands. Can wait: only committed work is judged and recorded, the later commit makes that hunt stale again, and a current file in the served checkout is judged without that worktree too.
+  note: edge: internal/cli/web_move.go inOwnTree, DeriveCommits: a leftover worktree of the ticket adds commits from before an amend or rebase to the commit list. Can wait: the right commits are in the list as well and no gate gives a wrong answer from it; it needs a stale second worktree.
+  note: edge: core/release/notes/6WAKAA.md does not say that Reject takes the assignee off, also on a file older than its ref, where that is new. The behaviour is intended (core/refsync/refsync.go Reject: else 'jaira pull' refuses everybody else as taken) and the 0.6.2 note of 4539MZ says it for a ref. The page also does not name who was taken off, as 'jaira reject' does. One clause in the note closes the first half; nothing in the note is untrue.
+  note: elsewhere: new ticket: internal/cli/web_write.go Reject on a current file that holds an unresolved merge conflict answers 200 and archives the file, but the rejection does not reach the ref (testing note of 09:37). The same before this ticket's last commits; not run again here.
+  note: elsewhere: new ticket: internal/cli/web_move.go moveOne and web_write.go Reject, on a CURRENT file: a teammate's write that is not fetched yet refuses nothing. The release note says so and names 'jaira fetch'. Older than this ticket.
+  note: elsewhere: new ticket: 'jaira resolve <id> --take-ours' on a held Give back drops the teammate's note from the ticket; it stays only in the history of the ref (core/refsync/ticketmerge.go). Older than this ticket.
+  note: elsewhere: new ticket: 'jaira reject' in the terminal on a ref-only ticket records no commits, while the web now does (core/edit/file.go rejectOnRef).
+  note: limit: dragging a card and the lane picker name no version; on a ticket without a current file they are refused. That is 7BHXAN.
+  note: limit: a commit in the served checkout that names this ticket makes that checkout need its own hunt; code written while resolving a merge conflict is not hunted (notes of 11:01 and 11:17).
 test-verdict: "pass at b8a777d4e: whole 'go test -count=1 -timeout 60m ./...' in docker --init, RC=1 with only the two known TestReap*SSHAlias* failures in core/role (fail again rerun alone); internal/cli ok 593s, no flake. core/web/ui unchanged since 96fd5049d (git diff), so npm test and e2e not repeated. Real 'jaira web' on a throwaway board: stale tree + later unhunted served fix 409 needs_bughunt, ref unchanged; named merge + hunted fix 200; ref-only Accept and Reject in own worktree 200 with the branch commit recorded, no ticket file written; offline Accept 500 nothing written; parallel Accept and Give back one 200, one 409"
 hunt-verdict: "pass: bughunt done at b8a777d4e over b330577f1 and b8a777d4e, 3 change findings, all edges, no blocker (notes for review and the person), 0 pre-existing"
 review-verdict: "accept: no blocker; every definition-of-done item holds for a ticket that is only on its ref or has an old file here. Three fix-now edges go back once: an untrue release note line, Reject without commits, Reject on an overtaken file. For the person to know: on a current file a teammate's write that is not fetched yet does not stop a decision, as before this ticket. The whole Go suite was not run here (tests: affected)."
