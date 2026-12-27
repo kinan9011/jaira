@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:52:09Z
+updated-at: 2026-12-27T03:08:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-744518
 claimed-at: 2026-12-27T02:52:09Z
@@ -131,3 +131,4 @@ For 7BHXAN and 58SY0H: move and note reach a ref through the API after this tick
 How 1 was shown (scratch copy, Go test, both cases answered 409 on the parent commit 23291b0d1 and 200 with the ref written on eed69fe77): (a) the page shows a signoff ticket with a current file, so held() in actions.svelte.ts sends no version; grace writes a note 'do NOT accept this'; the background fetch makes the file old; Accept without version lands on done. (b) ref-only ticket, grace writes a note, no fetch here; POST tickets/move or /move without version: the fetch inside Rewrite brings the note and the move lands on it. Add both as Go tests. No page change is needed for (a): the server knows that the file it would have written is old.
 Read and let stand: move.Move and moveThrough share check, asked, stage, judge, apply and landed; only the order of the steps is written twice, and the persisted staging of a refused file move is the reason (note 00:47). Rewrite: one lease from read to push, a refusal in the callback writes nothing, old file untouched. If the push landed but the answer or the local ref update failed, the page says it failed; the next press is refused by version or lane, so nothing is written twice. Overtaken outside edit.Write is right, because fields and plain notes merge (note 01:43). edit.Write fits 58SY0H's fields, checklist, notes and tags (each already is one change function under Mutate); archive and delete need their own way (note 00:47). EnterDoorway is needed, as FileLane has to keep naming a behind file. Commits from the ticket's own worktree: same choice as the cockpit.
 For 7BHXAN: ClaimOnPull is off for every move on a ref, not only for decisions, so dragging an unassigned card needs that split.
+- **2026-12-27 03:08 · Kinan** — round 2 (critique): four findings fixed. Rule: a decision with no version on a ticket with no current file is 409 - move (bulk too), note with answers, and reject on a ref (sibling found, was written unchecked; now version required and checked after the fetch in refsync.Reject). Not changed: PATCH assignee and a plain note on a ref (no decisions); phone /api/decisions is carried out by the cockpit through the CLI after a pull; a decision on a CURRENT file still takes no version (from+shown only), as before this ticket.
