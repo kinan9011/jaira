@@ -1,7 +1,7 @@
 ---
 id: 01MAW7GDJZP2G34DHNDZBA08NR
 title: "Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,10 +20,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:46:31Z
+updated-at: 2026-12-27T17:46:33.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205069
 claimed-at: 2026-12-27T17:07:48Z
+outcome-what: "Waiting() decides 'mine' with coreidentity.Matcher, the rule the board's cards use, instead of comparing with the one name out.Me"
+outcome-why: "A name chosen without a remote is in no people list, so tickets assigned to the git name, email or alias file names dropped off 'Waiting for me' and counted as gone"
+outcome-resolves: "DoD 1-3: TestWebWaitingKnowsEveryNameOfMine covers every own name and look-alikes and agrees with the board cards; DoD 4: release note. internal/cli passes except the known TempDir cleanup flake; wintrap, shipped-version test, vet and gofmt pass"
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
