@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:26:15Z
+updated-at: 2026-12-27T00:26:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-26T23:58:29Z
   proof: internal/cli/web_write_test.go TestWebAssigneeThatCannotBeWrittenSaysSo (409, ref unmoved), TestWebSetsTheAssigneeInAFileAndOnARef (no file); e2e 'the assignee of a ticket on its ref is changed without a pull'
 - [x] Through --allow-host the panel shows the assignee with an Unlock with Face ID button and sends the change signed; every other field stays read only
   proof: core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte; e2e 'the assignee of a ticket on its ref ...' (Unlock button, no assignee box); guard() 403: core/web/hub_test.go TestHubAllowHostReadsEveryProjectAndNeverWrites
-- [ ] Release notes CW2X0F and ZRAAR3 describe only what the branch does; docs/PHONE.md and the web-board design spec say how it works
+- [x] Release notes CW2X0F and ZRAAR3 describe only what the branch does; docs/PHONE.md and the web-board design spec say how it works
+  proof: core/release/notes/CW2X0F.md, ZRAAR3.md; docs/PHONE.md 'Change an assignee'; docs/superpowers/specs/2026-12-19-web-board-design.md POST /p/{key}/api/changes
 - [ ] go test ./... (only the two TestReap*SSHAlias* failures that master has), npm test, npm run e2e pass and core/web/ui/dist is rebuilt
 - [ ] Assignee input: empty (nobody), alias, CRLF or line break (folded to one line), NUL refused, a very long name, a name with quotes or umlauts; the same result on a file and on a ref-only ticket, covered by tests
 - [ ] Two writers and half failures: a write of another clone between read and write answers 409; a refused push or an unreachable remote leaves the ref-only ticket unchanged and says so; an answer lost on the way and pressed again writes once
