@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T05:24:27Z
+updated-at: 2026-12-27T05:45:49Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3945051"
 claimed-at: 2026-12-27T05:24:27Z
@@ -55,8 +55,8 @@ hunt-verdict: "fail: bughunt done at f8f46523a - 1 change blocker (version taken
   proof: core/move/move.go moveThrough runs the same judge/apply; internal/cli/web_ref_decide_test.go TestWebDecisionThatCannotBeWrittenWritesNothing/*/gate
 - [x] After the decision, accepted or refused, the served checkout has no new ticket file, and the assignee is unchanged, also when it is somebody else
   proof: internal/cli/web_ref_decide_test.go untouched(), assignee rotated ada/grace/nobody
-- [ ] When the remote cannot be reached, or somebody else changed the ticket meanwhile, the page says so, writes nothing and keeps the typed text
-  proof: internal/cli/web_ref_decide_test.go TestWebDecisionThatCannotBeWrittenWritesNothing (written meanwhile, offline); e2e 'a decision on a ticket another clone wrote meanwhile keeps the text'
+- [x] When the remote cannot be reached, or somebody else changed the ticket meanwhile, the page says so, writes nothing and keeps the typed text
+  proof: e2e 'on a ref|file ticket written by a teammate after it was begun' (give back, reject, answer, live updates on); 'a decision on a ticket another clone wrote meanwhile'; offline: TestWebDecisionThatCannotBeWrittenWritesNothing
 - [x] The panel of a waiting ref-only ticket no longer tells the person to run 'jaira pull' in order to decide
   proof: core/web/ui/src/features/edit-ticket/model/places.ts readOnly; places.test.ts; e2e open() asserts no 'jaira pull' in the panel
 - [x] Release note, and the design spec's lines on read-only tickets, say what now works
