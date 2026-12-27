@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:47:45Z
+updated-at: 2026-12-27T02:47:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -37,7 +37,8 @@ claimed-at: 2026-12-27T00:48:20Z
   proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile (ref/answer, ref/answer stays); e2e same
 - [x] The same decisions work on a ticket whose file here is older than its ref, and no unsent change in that file is lost
   proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile (behind/*), TestWebDecisionLeavesALostOrQueuedWriteAlone
-- [ ] The same gates apply as for a ticket on disk: a move that is refused there is refused here with the same reason, and nothing is written
+- [x] The same gates apply as for a ticket on disk: a move that is refused there is refused here with the same reason, and nothing is written
+  proof: core/move/move.go moveThrough runs the same judge/apply; internal/cli/web_ref_decide_test.go TestWebDecisionThatCannotBeWrittenWritesNothing/*/gate
 - [ ] After the decision, accepted or refused, the served checkout has no new ticket file, and the assignee is unchanged, also when it is somebody else
 - [ ] When the remote cannot be reached, or somebody else changed the ticket meanwhile, the page says so, writes nothing and keeps the typed text
 - [ ] The panel of a waiting ref-only ticket no longer tells the person to run 'jaira pull' in order to decide
