@@ -20,14 +20,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T03:32:05Z
+updated-at: 2026-12-27T03:48:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
 outcome-what: "New edit.Assign writes the assignee on a file or, ref-only, on the ref (core/edit/assign.go). PATCH with only assignee uses it; POST /api/changes takes a signed 'assign' from a registered phone and nothing else (core/web/phone.go). The ticket panel offers the box on ref-only tickets with proposed names; through --allow-host it shows the name, 'Unlock with Face ID to change it' and Save (PhoneAssignee.svelte). Release notes CW2X0F, ZRAAR3, RN34DW, PHONE.md, design spec, README, COMMANDS.md, help text; dist rebuilt. Round 2: names come from rows() of filter-board (people.ts and its test deleted), the project key is a prop, assign.go calls CleanLine; the e2e now covers the linked worktree."
 outcome-why: "The merge of master f632334c1 kept the web board's pages, so assigning from a phone and on a ref-only ticket was gone without anybody deciding it."
 outcome-resolves: "DoD 1-4 and 6-8 met and proven on the items. Round 2 run: go test core/edit, core/web, core/phone, core/refsync, internal/cli, internal/wintrap, the core/role check, go vet and gofmt on core/edit (all ok, docker golang:1.27), npm test 521/521, npm run e2e 260/260 under the shared lock. Checked: proposed names unchanged, linked worktree says where to write and offers no Unlock. Open: DoD 5 asks for go test ./..., left to the final run before acceptance; DoD 9 is for a person on a real phone."
-review-summary: none
+review-summary: "The ticket panel of jaira web can change the assignee again. On this computer that is a box that proposes the names on the board; it also works on a ticket that is only on its ref (no file here): jaira fetches, checks that nobody wrote it meanwhile, and pushes the new name straight to the ref, so no file appears and no 'jaira pull' is needed. Through --allow-host the panel shows the name instead of a box; a registered phone unlocks it with Face ID, types a name and presses Save. That goes to the new route POST /p/<project>/api/changes, which accepts one kind of change, 'assign', with exactly ticket, new name and the name the page showed. Before it writes, the server checks the session was signed by a registered passkey with Face ID for this host, that it is at most 12 hours old, that the change was signed in that session for this project within the last two minutes, and that its number was not used before; a repeat after a lost answer reports the first result and writes nothing. If somebody else has the ticket by then it answers 409. Every other write through --allow-host still gets 403. Release notes, PHONE.md, README, COMMANDS.md, help text and the design spec say the same. Full review of 23291b0d1 and 35303477e."
 round: 2
 back-from: critique
 back-by: lane
