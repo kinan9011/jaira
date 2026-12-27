@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:47:48Z
+updated-at: 2026-12-27T17:48:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-2336593
 claimed-at: 2026-12-27T17:47:48Z
@@ -28,6 +28,7 @@ outcome-what: "Waiting() decides 'mine' with coreidentity.Matcher, the rule the 
 outcome-why: "A name chosen without a remote is in no people list, so tickets assigned to the git name, email or alias file names dropped off 'Waiting for me' and counted as gone"
 outcome-resolves: "DoD 1-3: TestWebWaitingKnowsEveryNameOfMine covers every own name and look-alikes and agrees with the board cards; DoD 4: release note. internal/cli passes except the known TempDir cleanup flake; wintrap, shipped-version test, vet and gofmt pass"
 review-summary: none
+review-gaps: "TestWebWaitingKnowsEveryNameOfMine: replaced its own run closure with cliOK (web_hub_test.go:496) and its identity-file write with mustWrite (updatesetup_test.go:73), same behaviour. Left: the repository setup in the test, because no helper gives a board with a git name, no remote and no lanes directory; web_waiting.go, which already calls the shared Matcher once before the loop, and whose 'who' and 'strings' are still used elsewhere in the file."
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
