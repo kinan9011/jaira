@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T00:43:27Z
+updated-at: 2026-12-27T00:48:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3999245
 claimed-at: 2026-12-27T00:43:27Z
@@ -49,3 +49,4 @@ claimed-at: 2026-12-27T00:43:27Z
 ## Progress
 - **2026-12-27 00:41 · Kinan** — decision (Kinan, 2026-12-27): epics start collapsed and the page remembers the choice. This replaces the context's last line ('Not asked for: folded as the default, or remembering the state after a reload'). Remembered per epic, not one all-or-nothing switch. A filter still opens every list while it is active and does not change what is remembered.
 - **2026-12-27 00:43 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
+- **2026-12-27 00:48 · Kinan** — Under a filter the summary click is now cancelled (preventDefault): before, a fold made there stayed in the DOM after the filter went, because Svelte does not rewrite an unchanged open value. Toggle events are stored only when the DOM disagrees with what is remembered, so programmatic opens write nothing. Two tabs: last write wins (not handled).
