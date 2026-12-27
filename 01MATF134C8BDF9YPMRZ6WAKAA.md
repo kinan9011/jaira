@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:11Z
+updated-at: 2026-12-27T02:48:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -61,7 +61,8 @@ claimed-at: 2026-12-27T00:48:20Z
   proof: internal/cli/web_ref_decide_test.go TestWebMoveOfAColleaguesRefTicketIsStillRefused; core/web/web_test.go TestAllowHostReadsAndNeverWrites
 - [x] The hook and the plugin event fire once for a decision on a ref, and not for a refused one
   proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile (move.Moved and hookLog)
-- [ ] acceptance rule: refusing a decision the person has to press again is better than deciding on a state they did not see
+- [x] acceptance rule: refusing a decision the person has to press again is better than deciding on a state they did not see
+  proof: version checked inside the write (MoveInput.Version), e2e meanwhile test; web_move.go unseen()
 
 ## Options
 
