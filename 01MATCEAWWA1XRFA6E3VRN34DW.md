@@ -1,7 +1,7 @@
 ---
 id: 01MATCEAWWA1XRFA6E3VRN34DW
 title: "Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:49:45Z
+updated-at: 2026-12-27T00:49:48.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4063099
 claimed-at: 2026-12-27T00:48:09Z
@@ -31,6 +31,10 @@ review-summary: |-
   core/web/ui/src/features/edit-ticket/model/people.ts lists assignees and creators once whatever the case; rows(data, "user") in features/filter-board/model/rows.ts already does that and is tested. Export rows from features/filter-board/index.ts, use rows(data, "user").map((r) => r.value) in widgets/ticket-panel/ui/Overview.svelte, delete people.ts, people.test.ts and the peopleOf export.
   core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte load() fetches /api/repos on mount and on every return to the page only to learn whether the board is a linked worktree; App.svelte already holds it live as repoInfo (repoInfo.project). Hand it down through TicketPanel and Overview as a prop and drop the request and the RepoInfo import.
   core/edit/assign.go calls CleanText, then foldLine; CleanLine in core/edit/edit.go is exactly those two. Call CleanLine(ticket.FieldAssignee, name).
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
