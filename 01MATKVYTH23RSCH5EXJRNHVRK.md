@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:33:59Z
+updated-at: 2026-12-27T06:34:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
@@ -177,3 +177,4 @@ review-check: |-
 - **2026-12-27 06:25 · Kinan** — testing: note: edge: milestone form, answer lost (jaira web stopped): shows only 'Failed to fetch', no 'may already exist' as the ticket form does; typed text is kept, a second press is refused by the name. Example: header Create milestone, stop the server, Create.
 - **2026-12-27 06:25 · Kinan** — testing: note: edge: epic closed while the ticket form is open: the half-made message carries CLI wording ('confirm to put the ticket in anyway: does not apply'). Ticket is made, no second Create.
 - **2026-12-27 06:25 · Kinan** — testing: note: edge: the milestone dialog has Create left of Cancel and 'Create' as label; the ticket and epic dialogs have Cancel first. Older dialog, kept by plan.
+- **2026-12-27 06:34 · Kinan** — review: done at 368106d26
