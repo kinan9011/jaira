@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:32:50Z
+updated-at: 2026-12-27T16:32:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-478269
 claimed-at: 2026-12-27T16:28:01Z
@@ -60,6 +60,7 @@ claimed-at: 2026-12-27T16:28:01Z
 - [ ] core/gitref: FetchBranches(remote): 'git fetch --quiet --no-tags --refmap= <remote> +refs/heads/*:refs/remotes/<remote>/*', no prune, metAnother retry and classify shared with Fetch. Test: core/gitref TestFetchBranchesTouchesOnlyTrackingBranches (HEAD, refs/heads, tags, index and files unchanged, also with a configured refspec that writes refs/heads)
 - [ ] internal/cli/web_move.go: before the write lock, Move and MoveMany fetch once when a target lane requires commits or a person's exit: the board's remote, and the one the served branch tracks when it is another. The fetch runs in a goroutine; the press waits 15 s at most and the fetch goes on, so the next press joins it. No remote: no fetch and no message. Tests: TestWebAcceptFetchesTheBranches, TestWebAcceptWithAFetchThatNeverReturns (hook for the fetch and a short wait; a second press starts no second fetch)
 - [ ] internal/cli/web_move.go inOwnTree: one more place, the remote-tracking branches of the served repository (--exclude the snapshot branch of the settings, --remotes); places compare by patch id instead of sha; used for a ticket with a current file too, not only onRef. Tests: TestWebAcceptFindsCommitsOnTheRemote (ref, behind, file; checkout behind, no worktree; commits recorded; HEAD, branches and files unchanged; on no branch still 409), new rows and place 'file' in TestWebHuntGateOverEveryPlaceOfTheTicket
+- [ ] Offline answer: MoveNotes gets fetch_error, shown by moveNote in notices.ts; a needs_commits or hunt refusal says the same in its text; a ticket with no current file here is refused at once when the fetch got no answer, before its own fetch could hang. Tests: TestWebAcceptOffline (file lands with fetch_error, file without commits 409, ref nothing written), notices.test.ts
 
 ## Progress
 - **2026-12-27 16:27 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
