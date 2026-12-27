@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:19Z
+updated-at: 2026-12-27T04:46:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -58,7 +58,8 @@ claimed-at: 2026-12-27T02:08:59Z
   proof: TestWebCreateWithoutFollowsNeedsAllFields, TestWebCreateIgnoresWhatATemplateNames, ticket.test.ts
 - [x] Half failures: a create whose answer is lost says the ticket may already exist and to look on the board first; a ticket made but not put into its epic is reported as made, with the reason, and that dialog offers no second Create
   proof: e2e 'a refused or lost create...', 'a ticket not put into its epic is reported as made, with no second Create'
-- [ ] The dialog writes to the repository and board it was opened on, also when the page behind it changes; a predecessor milestone taken away meanwhile is refused by the server, never silently turned into a swimlane of its own
+- [x] The dialog writes to the repository and board it was opened on, also when the page behind it changes; a predecessor milestone taken away meanwhile is refused by the server, never silently turned into a swimlane of its own
+  proof: e2e 'the ticket dialog writes to the repository it was opened on'; TestWebRoadmapCreateAfterAnUnplacedMilestoneIsRefused
 - [ ] acceptance rule: telling the person to look before pressing Create again is better than making a second ticket
 - [ ] seen by a person: on a real phone-sized screen the ticket form can be filled in and sent with the on-screen keyboard open
 
