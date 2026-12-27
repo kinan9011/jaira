@@ -1,7 +1,7 @@
 ---
 id: 01MATF6BMZC5TBZS058R7BHXAN
 title: "Web board: drag, move and claim a ticket that is only on its ref"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T22:45:06Z
+updated-at: 2026-12-27T22:45:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-1914198
 claimed-at: 2026-12-27T22:45:03Z
@@ -28,8 +28,8 @@ outcome-what: "A web board card with no current file here is dragged, moved (als
 outcome-why: "Kinan does not use a terminal, so every panel action must work without 'jaira pull'."
 outcome-resolves: "Drag, picker, panel Move, bulk, Claim and Release take ref-only and behind cards with the gates of a file, claim a card of nobody when it is taken up, keep the assignee on a decision, and write nothing on a half failure. Checked: concurrency (version per card, claim judged inside the write), error paths (offline, push denied, ref gone, queued write), unusual input (id spellings, version clash), permissions (not_owner, allow-host 403). Critique round 1: each card a bulk move refuses for an unreachable remote names only itself."
 review-summary: "none"
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Removed: the lane condition in moveOne (now personsLane of web_waiting.go); a test-only field on decidable; three copies of the push denied, offline, ref gone and rejected cases in web_ref_decide_test.go (now one table, halfFailures, which also adds rejected to the move test); a Scan test that always skipped, replaced by TestWebScanSeesAHandEditOnARef, with the wrong reason beside the fingerprint corrected. Left: ticketOf beside readTicket and the claim check before and inside the write (settled in critique); the on-ref-only and behind-ref check in versionsOf, which the server's version field makes redundant today (a test pins the rule, and dropping it changes only the bundle); byTicket resolving the ids once per map, a few file reads per bulk move; the version hash of cards without a current file in every Scan."
