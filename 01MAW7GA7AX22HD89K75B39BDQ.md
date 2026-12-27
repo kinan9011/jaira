@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T22:24:16Z
+updated-at: 2026-12-27T23:46:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1129518
 claimed-at: 2026-12-27T22:23:12Z
@@ -30,7 +30,7 @@ outcome-why: "The web board branch had removed creating a ticket from a register
 outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: unlock, on-screen keyboard, create, see it on both. Review fix-now 1 and 2 closed: e2e 'what was typed into Create ticket survives' and the phone test, core/web TestAChangeOverTheLimitSaysSo. Checked: concurrency (same number twice, draft of two tabs: last letter wins), error paths (lost answer, refusal after it, failed epic, not queued, ticket not made), unusual input (empty, 100k, over 1 MiB, escaped quotes, umlauts, line breaks, broken draft, full storage), permissions (signature, origin, unknown/lane/follows fields). Deviation: a line break in a title is folded by edit.Create for both pages, not refused. Critique round 2: both findings closed (phone e2e test)."
 review-summary: none
 review-gaps: "none removed in 02711df98..18f456999. Left on purpose: readBody (core/web/phone.go) and decode (core/web/write.go) both turn MaxBytesError into 'the request is over N bytes'; they differ in strictness and in how the error reaches the client, so only that one line is shared. handleAddRepo (core/web/hub.go) answers 413 with its own words, older than this ticket. tell()'s second parameter has one caller, but it keeps 'it is made once' out of the message when an earlier send is unclear."
-test-verdict: "pass: at 02711df98 e2e 289/289, npm test 543/543, build leaves dist unchanged, go core/web, core/phone, core/release, internal/wintrap and internal/cli (-run Phone|Web) green, core/role red only on the two known ssh-alias tests; DoD 1-11 verified; computer create on a scratch board: missing fields 400, read-only store 500 with no leftover file, two parallel creates both land; 16 parallel copies of one signed create make one ticket (-race, 20 rounds); DoD 12 (real phone) open for the person"
+test-verdict: "pass: at 18f456999 npm test 543/543, npm run build leaves dist unchanged, whole e2e file 289/289; go core/web core/phone core/release internal/wintrap (-race), core/role shipped-version, internal/cli -run 'Phone|Web' green; by hand at 390 px the look-first warning stays through unclear, locked, offline, a real refusal and a reload, one ticket is made, two parallel replays of its request are refused. DoD 12 (real phone) is left for the person"
 hunt-verdict: "pass: bughunt done at 02711df98, 2 change (both edges, no blocker: over 1 MiB from a phone gets a misleading refusal; on the computer a refusal after a lost answer drops the kept warning), 0 pre-existing"
 review-verdict: "accept: no blocker; signature, replay protection and what a phone may set hold; two small edges are to be closed before the merge (fix-now). DoD 12 is open for a person with a real phone"
 review-round: 1
