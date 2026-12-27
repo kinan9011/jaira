@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:12:04Z
+updated-at: 2026-12-27T21:12:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -76,7 +76,7 @@ assigned-by: Kinan
 - [x] move-ticket: canDrag no longer stops at on-ref-only and behind-ref (select.ts; picking, range, m and Move follow from it). versionsOf beside questionsOf: the version of each card without a current file, from the open panel if it shows that ticket, else from the card; taken in look() with shown, kept in the Dialog, sent by postMove. A file card names none: a refused move saves its typed text into the file, so its Retry would refuse itself. After a 409 that is not elsewhere the version is read again (fetchFull), so the next Retry lands. Tests: select.test.ts, moves.test.ts
 - [x] card.ts badges: "Read-only" becomes "On ref", "Pull" becomes "Old file", their titles say that a move, a claim or a note is written to the ref, without jaira pull. Test: card.test.ts, the badge line in move.e2e.ts
 - [x] e2e with a bare remote in core/web/ui/e2e/move.e2e.ts: drag, m, the Move button of the panel and a bulk move of file, ref and behind cards; one changed by another clone after the drag began is refused alone and lands on the next drop; claim and release from the panel; no new ticket file, the old one unchanged. "a retry on a file older than its ref keeps the note until the pull" becomes "... keeps the note and lands on the next press"
-- [ ] core/release/notes/7BHXAN.md (drag, move, bulk and claim without a pull; who is assigned; "- !" for version in POST tickets/move as a map, required for such a ticket); correct nothing in 6WAKAA.md unless it is still unreleased and a line is no longer true. docs/superpowers/specs/2026-12-19-web-board-design.md: rows POST move, tickets/move, claim and release, the board JSON, "What a decision names", "not draggable", the badges
+- [x] core/release/notes/7BHXAN.md (drag, move, bulk and claim without a pull; who is assigned; "- !" for version in POST tickets/move as a map, required for such a ticket); correct nothing in 6WAKAA.md unless it is still unreleased and a line is no longer true. docs/superpowers/specs/2026-12-19-web-board-design.md: rows POST move, tickets/move, claim and release, the board JSON, "What a decision names", "not draggable", the badges
 - [ ] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/refsync, core/edit, core/move, core/web, internal/cli -run TestWeb, the claim tests of internal/cli, and .jaira/tests-always (Go in docker, see the note)
 
 ## Progress
