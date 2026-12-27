@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:47:31Z
+updated-at: 2026-12-27T00:47:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-3998008
 claimed-at: 2026-12-27T00:43:21Z
@@ -90,3 +90,6 @@ Cost: move.Move must judge and write inside the callback of the write. That is a
 - a queued, unsent note there: merged into the decision with the next send, nothing lost, our version kept in outbox/refused.
 - a hand edit in the file that no jaira command wrote: jaira pull overwrites it and keeps no copy. Pre-existing, the same after any write of a teammate; not made worse here and not part of this ticket.
 The outbox is per working tree, so an unsent write in the own worktree does not stop the decision in the served checkout.
+- **2026-12-27 00:47 · Kinan** — where decisions are offered: the ticket panel (Decide.svelte, keys a) through POST move and POST notes. /waiting decides only by phone: POST /api/decisions stores a signed decision, the cockpit carries it out and pulls first (ticketHere); the list holds only my own tickets, so the pull limit does not bite. No change there. POST /api/changes takes assign only.
+Found in the code: Rewrite skips what Store.write does (hideHome, handover fields, assigned-by), so an assignee set on a ref by RN34DW lacks assigned-by. Plan step 1 fixes it for both.
+For 7BHXAN and 58SY0H: move and note reach a ref through the API after this ticket, bulk moves too (one network trip per ticket under w.mu); the note box and, on a behind ticket, the assignee are open on the page. Archive and delete need more than edit.Write: they take the ref down or file it.
