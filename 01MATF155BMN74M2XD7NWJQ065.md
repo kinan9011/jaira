@@ -5,7 +5,7 @@ status: backlog
 ready: true
 creator: Kinan
 assignee: Kinan
-goal: "A long Epics page can be folded to one short block per epic with one click, and unfolded again."
+goal: "The Epics page opens short, with every epic collapsed; one click unfolds or folds all of them, and the page remembers what the person chose."
 context: |-
   On the Epics page of jaira web every epic shows its ticket list unfolded. With many epics the page gets very long, and each list has to be folded by hand, one at a time.
   Reported by Kinan on 2026-12-27, who wants to collapse all with one click.
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T00:41:03Z
+updated-at: 2026-12-27T00:41:05Z
 updated-by: Kinan
 ---
 
