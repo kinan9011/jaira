@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T19:55:36Z
+updated-at: 2026-12-27T20:22:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -88,3 +88,4 @@ Not planned here: any of those actions.
 The id check changes the CLI in one case only: jaira release and jaira reject on a ref that carries another ticket are refused; jaira pull does so already.
 A ref that carries another ticket is on no board (decodeRefs drops it), so the page meets it only when it changes under an open card.
 - **2026-12-27 16:37 · Kinan** — plan step 3, queued write: edit.Write takes a file with a queued write as current, so a claim or release there is written on the file and merged by the next send, as today. The test expects 200 there and the queued text kept, not a refusal.
+- **2026-12-27 20:22 · Kinan** — in-progress, merged feat/web-board and feat/2yexwv (clean). Departures from the plan: (1) the bulk 'remote unreachable' memory is fetchOutcome.noRemote, set from the edit.Refusal reason no_remote; 2YEXWV's noAnswer covers only a hung branch fetch. (2) Claim keeps its check before the write (CLI order and message) and ClaimChange asks it again inside. (3) The version is read again after a 409 that is neither elsewhere nor a gate refusal (rereads in moves.ts): a gate refusal wrote nothing, so adopting a newer version there would pass a change the person did not see. (4) 6WAKAA.md left as is: its lines stay true without the version map. (5) core/web/hub_test.go gained the 403 rows for move, bulk, claim, release; a queued-write test needs a pause of over a second, as 'older than its ref' compares updated-at.
