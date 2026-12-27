@@ -22,10 +22,10 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:58:38.001Z
+updated-at: 2026-12-27T17:59:06Z
 updated-by: Kinan
-claimed-by: DZQ75T-595815
-claimed-at: 2026-12-27T16:34:05Z
+claimed-by: DZQ75T-2688976
+claimed-at: 2026-12-27T17:59:06Z
 outcome-what: "Accept in jaira web finds commits on remote-tracking branches (fetched on the press, nothing else written), opens a dialog that ticks the open criteria in the move's own write with a proof line, and words refusals for the page. The bug hunt also reads remote-tracking branches and, for a current file, the ticket's worktrees."
 outcome-why: "A ready ticket was refused: the work was merged only on the server, or a criterion only the person could confirm was open, and the message named only terminal commands."
 outcome-resolves: "DoD 1-12 ticked with tests; 13 (seen by a person) open. Four categories: concurrency (fetch runs outside the write lock on its own git handle, one fetch joined; ticks and move one write under version), error paths (failed or hung fetch reported, refused move writes nothing), unusual input (duplicate or reworded or out of range confirm, CRLF, duplicate texts, binary patches), permissions (confirm only on accept with version, not in a bulk move; any local request can still accept, as before)."
