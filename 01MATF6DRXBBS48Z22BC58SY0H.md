@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:53Z
+updated-at: 2026-12-27T16:42:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
@@ -100,3 +100,8 @@ claimed-at: 2026-12-27T16:38:29Z
 7. core/edit/claim.go, claim of a rejected ticket: 'is rejected and off the board; nothing was written'.
 8. internal/cli/web_late.go RecordFiled: 'Fix that, press Restore, then file it away or reject it again.' RecordDelete: 'Fix that, then delete it again; it is still on its ref.' Both steps have to be tried in the test, the pull was needed before.
 Not on the page: core/link Whereabouts, jaira show, jaira fetch, the agent block.
+- **2026-12-27 16:42 · Kinan** — pre-process, left out on purpose:
+- File away for the whole lane still takes only tickets with a file here; a ref-only one goes by its own panel.
+- Taking back a rejection that lies only on a ref: the page has no way, the logbook page says so. Edits on such a ticket are refused as already rejected.
+- Archive, logbook, delete, set, dod and tag in the CLI and the terminal board: unchanged, they still ask for a pull.
+- Restore of a filed copy whose ref is gone puts the file into .jaira/tickets, as today: it is the only copy.
