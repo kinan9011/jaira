@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:33:53Z
+updated-at: 2026-12-27T06:33:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
@@ -47,6 +47,15 @@ review-gaps: |-
   note: limit: merging into feat/web-board (d1a5f8c19) conflicts in core/web/ui/dist and in the design spec. Keep both spec changes and rebuild dist with npm run build.
 test-verdict: "pass: at 368106d26 npm test 525/525, e2e 267/267 chromium ('m with the panel open' passed, not seen again), dist equals a fresh build; go test ./... red only in core/role: 2 TestReap*SSHAlias* (known) and flaky TestWorkerStartsListsReadsAndStops/herdr, which also fails 2/40 on base a1d383bc3; DoD 1-16 checked in browser at 1280 and 390 on throwaway boards; DoD 17 (real phone) left for a person"
 hunt-verdict: "pass: bughunt done at 368106d26, 0 change, 0 pre-existing"
+review-verdict: "accept: no blocker and nothing to fix before the merge. 16 of 17 criteria hold in the code and in a browser run on a throwaway board; criterion 17 needs a person with a real phone and stays open. The full test suite was not run here."
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: milestone form, answer lost: it says only "Failed to fetch" (MilestoneForm.svelte). Not needed before the merge: the text is kept, and a second press is refused with "already exists", so no second milestone is made.
+  note: elsewhere: epic closed while the ticket form is open: the reason shown says "confirm to put the ticket in anyway: does not apply". Not needed before the merge: the ticket is reported as made. The sentence is the server's own and older than this change (internal/cli/web_source.go:529).
+  note: limit: the milestone dialog has Create left of Cancel, the ticket and epic dialogs have it right. Not needed before the merge: Edit milestone, Remove and Edit epic use the same order, so changing this one alone would not make them equal.
+  note: limit: a clicked [+] on an --allow-host page still opens its dialog, which ends in a 403. Nothing is written; edit, colour and remove there behave the same, and the ticket names only the button, n, the command and the empty board.
+  note: limit: the check for a predecessor taken off the roadmap reads before the write lock (shortcut comment in web_roadmap.go), so another process can slip in between. The milestone would then stand in a swimlane of its own.
+  note: limit: merging into feat/web-board (d1a5f8c19) conflicts in core/web/ui/dist and in the design spec. Keep both spec changes and rebuild dist with npm run build.
 ---
 
 # Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone
