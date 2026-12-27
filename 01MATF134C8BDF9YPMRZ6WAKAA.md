@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T01:03:47Z
+updated-at: 2026-12-27T01:43:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -94,3 +94,4 @@ The outbox is per working tree, so an unsent write in the own worktree does not 
 Found in the code: Rewrite skips what Store.write does (hideHome, handover fields, assigned-by), so an assignee set on a ref by RN34DW lacks assigned-by. Plan step 1 fixes it for both.
 For 7BHXAN and 58SY0H: move and note reach a ref through the API after this ticket, bulk moves too (one network trip per ticket under w.mu); the note box and, on a behind ticket, the assignee are open on the page. Archive and delete need more than edit.Write: they take the ref down or file it.
 - **2026-12-27 01:03 · Kinan** — in-progress, where the plan was bent: (a) edit.Write does NOT check the lane set (Writable): the web note is taken on an unknown-lane ticket today (places.json), so Assign keeps that check itself. (b) The version check and guardOutcome ride in move.Request.Check, so a file and a ref are judged the same; on a ref the web also pins From to the shown lane when a client names none. (c) Doorway skip is Store.EnterDoorway, not FileLane: 'jaira logbook --all' keeps naming a behind file. (d) ref Release and Reject do not go through ticket.Amend: they have no file write to mirror (Reject already hides home in StampRejection). (e) The old e2e 'behind file keeps the note until the pull' now lands on the ref: the bulk route writes it (plan step 8 note). (f) The page reloads the ticket on a 409, else the version stays old for ever.
+- **2026-12-27 01:43 · Kinan** — in-progress: a queued write makes Ahead call the file NOT behind, so the page shows the file and Store.Mutate would write on it although the ref moved. New refsync.Overtaken; web move and answer refuse that with 409 (DoD 10). The CLI and a plain note still write and merge as before.
