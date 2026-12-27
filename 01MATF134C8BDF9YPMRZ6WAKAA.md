@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:47:07Z
+updated-at: 2026-12-27T00:47:10Z
 updated-by: Kinan
 claimed-by: DZQ75T-3998008
 claimed-at: 2026-12-27T00:43:21Z
@@ -39,6 +39,14 @@ claimed-at: 2026-12-27T00:43:21Z
 - [ ] When the remote cannot be reached, or somebody else changed the ticket meanwhile, the page says so, writes nothing and keeps the typed text
 - [ ] The panel of a waiting ref-only ticket no longer tells the person to run 'jaira pull' in order to decide
 - [ ] Release note, and the design spec's lines on read-only tickets, say what now works
+- [ ] Accept takes the commits from the worktree the ticket was worked in: a ref-only ticket whose commits are on its own branch, not in the served checkout, is accepted and gets its commit list; without such a worktree the refusal names the branch. Covered by a Go test
+- [ ] The old file of a behind ticket is byte for byte unchanged after a decision, also when it holds a hand edit, an uncommitted change or a write that lost a race; a write still queued here refuses the decision and says so
+- [ ] Every write on a ref does what the same write on a file does: home directory hidden as ~, handover fields ended and assigned-by set on a new assignee, updated-by stamped; one table test over file and ref
+- [ ] Two writers and half failures: a write of another clone between showing and pressing answers 409; push denied, offline and ref gone write nothing; a decision whose answer was lost, pressed again, writes no second note and moves nothing twice
+- [ ] Text input of Give back and answer: empty, CRLF, NUL refused, umlauts and quotes, several lines, very long; the same result on a file and on a ref
+- [ ] Permissions: a colleague's ticket in signoff or human can be decided and stays theirs, elsewhere the not_owner refusal stands; through --allow-host the move and note routes still answer 403
+- [ ] The hook and the plugin event fire once for a decision on a ref, and not for a refused one
+- [ ] acceptance rule: refusing a decision the person has to press again is better than deciding on a state they did not see
 
 ## Options
 
