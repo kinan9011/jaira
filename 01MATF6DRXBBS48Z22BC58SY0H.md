@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:45Z
+updated-at: 2026-12-27T16:42:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
@@ -72,3 +72,10 @@ claimed-at: 2026-12-27T16:38:29Z
 
 ## Progress
 - **2026-12-27 16:38 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request, together with 7BHXAN and 2YEXWV.
+- **2026-12-27 16:42 · Kinan** — pre-process, Archive and File away on a ticket without a current file.
+- Written: first the ref (commits added, version checked after the fetch, pushed under its lease), then the same bytes as a file in .jaira/archive or .jaira/logbook/<initials-date> of the served checkout. The ref stays.
+- Others see: the card stays on every other board until that file is merged into a landing branch and the snapshot run takes the ref down. That is so for a ticket with a file today (RecordFiled in core/refsync says why). A person who never commits the file keeps the card on the boards of the others.
+- Push refused or offline: nothing is written, not here either. Push taken and the copy fails: the ticket stays on the board, only its commit list is newer.
+- Undo: Restore in the toast, the logbook page or the panel.
+- Why not a mark on the ref that hides it everywhere: Store.List would have to read it, which changes the CLI and the terminal board, and older builds would still show the card. Reject does exactly that and is in the same menu.
+- DoD 4 read together with DoD 2: "no ticket file" is about .jaira/tickets. An archive without a file in .jaira/archive does not exist. Added as an item of its own so that the person sees it at signoff.
