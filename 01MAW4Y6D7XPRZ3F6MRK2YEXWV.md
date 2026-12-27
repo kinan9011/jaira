@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T22:21:54Z
+updated-at: 2026-12-27T22:21:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3890841
 claimed-at: 2026-12-27T21:12:08Z
@@ -154,3 +154,4 @@ Run: the gitref and gitrepo packages, tests-always, the web accept, hunt and ref
 - **2026-12-27 21:11 · Kinan** — testing: note: edge: (1) a ticket created without --dod and forced on has the template line '<A checkable statement, ...>' as a criterion; the Accept dialog offers it for ticking and a tick records it as confirmed. (2) hung remote: a ref ticket is refused after 15s as specified, a file ticket is judged and written after 15s but the page answer waits about 180s for the ref send; a plain note post on the same board takes the same 180s, so the send path, not this change. (3) e2e run also reported ENOTEMPTY from the after() cleanup of the temp dir (move.e2e.ts:99), not seen in the 4 single-test repeats.
 - **2026-12-27 21:27 · Kinan** — in-progress round 4: (1) stale-file fetch decision reproduced (200 before the fix, 409 after), needsBranches now takes w.s.Newest. (2) a card with no current file cannot be dragged, so refusals name 'jaira pull <id>' first; --steal only for a ref-only ticket of somebody else (a behind file is brought up by a plain pull, which refuses nothing). Dragging is ticket 7BHXAN, which adapts these words. (3) e2e: the wording was right - 'jaira set commits=' is refused on a behind file until pulled; the test now requires exactly that pair and no other command.
 - **2026-12-27 21:27 · Kinan** — known limit, not fixed: hunted work that was rebase- or squash-merged on the server is refused as unhunted (strict side: HuntCoverage wants the hunt commit as ancestor); 'Move anyway' gets past it. Also left: the template line '<A checkable statement, ...>' is offered in the Accept dialog (hiding it there would contradict the refusal text; needs the parser and gate to treat it as no criterion, more than a few lines); a file ticket's answer waits on a hung remote in the send path.
+- **2026-12-27 22:21 · Kinan** — in-progress round 4, e2e: my whole-file run (npm's pattern flag landed after the file, so it ran everything) passed 97 tests and then every later one failed at ~8s each; I stopped it before the error text printed. Three of those (epics, roadmap) pass alone, so it looks like the browser or server dying mid-run, not proven. The testing lane should watch for it. To filter: node --test ... --test-name-pattern=X e2e/move.e2e.ts (flag before the file).
