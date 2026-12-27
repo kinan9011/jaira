@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T16:37:51Z
+updated-at: 2026-12-27T16:37:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-607760
 claimed-at: 2026-12-27T16:34:41Z
@@ -87,3 +87,4 @@ Not planned here: any of those actions.
 - **2026-12-27 16:37 · Kinan** — env: no Go on this machine; run it in docker as the first note of 6WAKAA says (docker run --init, golang:1.27, GOFLAGS=-buildvcs=false, -timeout 60m for internal/cli). Node and npm are local.
 The id check changes the CLI in one case only: jaira release and jaira reject on a ref that carries another ticket are refused; jaira pull does so already.
 A ref that carries another ticket is on no board (decodeRefs drops it), so the page meets it only when it changes under an open card.
+- **2026-12-27 16:37 · Kinan** — plan step 3, queued write: edit.Write takes a file with a queued write as current, so a claim or release there is written on the file and merged by the next send, as today. The test expects 200 there and the queued text kept, not a refusal.
