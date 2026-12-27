@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:27:03Z
+updated-at: 2026-12-27T13:27:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-243028
 claimed-at: 2026-12-27T13:24:52Z
@@ -32,6 +32,12 @@ review-gaps: |-
   note: limit: in List without a filter a ticket just created goes into the folded Backlog lane; after its panel is closed only the count shows it
 test-verdict: "pass: on b4a88b50a npm test 538/538, e2e 286/286, dist = fresh build, go vet clean, go test ./... 47 ok, only the 2 known TestReap*SSHAlias fail (also alone); DoD 1-7 verified; 390px touch by hand in Chromium and Firefox ok; change writes only localStorage, two tabs and two repos keep both; broken/refused storage give Swipe (e2e); not checked: finger drag, real phone, screen reader"
 hunt-verdict: "pass: bughunt done at b4a88b50a, 2 change (both edges, no blocker: folded lane keeps picked cards picked; File away gone under a filter hiding the last lane, already settled), 0 pre-existing"
+review-verdict: "accept: all seven definition-of-done items hold in the code and in a browser at 390px; no blocker, one edge about picked cards in folded lanes"
+review-round: 1
+review-verdict-gaps: |-
+  note: edge: BoardPage.svelte:52-58 and Board.svelte:49-59 - cards hidden from sight stay picked: folding a lane, or going from Swipe to List, does not unpick its cards, so m or a drag still moves them (needs Ctrl or Shift click in a narrow window; the bar keeps showing the count). Fix: unpick what is folded, or decide to keep it and say so in the spec
+  note: limit: Board.svelte:39 - when a filter hides every card of the last lane, List leaves that lane out and File away with it; clearing the filter brings both back (the plan takes this on purpose)
+  note: limit: in List without a filter a ticket just created goes into the folded Backlog lane; after its panel is closed only the count shows it
 ---
 
 # Web board: List view of the lanes on a phone
