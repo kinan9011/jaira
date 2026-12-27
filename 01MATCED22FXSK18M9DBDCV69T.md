@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:43:51.001Z
+updated-at: 2026-12-27T12:43:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-3137219
 claimed-at: 2026-12-27T12:40:23Z
@@ -26,7 +26,7 @@ outcome-what: "Swipe / List switch for the lanes below 760px; List shows filled 
 outcome-why: "the web-board merge dropped upstream's N5VFPB switch; 14 lanes are slow to swipe"
 outcome-resolves: "all seven items: switch and list in Board.svelte, kept state via view.ts, inSight() for keys and m, e2e at 390px, spec and release note N5VFPB, dist rebuilt; npm test 534/534, e2e 278/278"
 review-summary: none
-review-gaps: "Removed in Board.svelte: four list styles that change nothing (min-width, min-height on .lanes; width on .lead and .lane). Left: view.ts and its test equal f632334c1 on purpose, so its storage try/catch beside shared/lib/theme.ts readSetting/writeSetting and toggled beside move-ticket toggle stay double; the 759px media query beside app/model/layout.svelte.ts (a widget may not import from app). No dead code found."
+review-gaps: "Removed in Board.svelte: three list styles with no visible effect (min-width and min-height on .lanes; width on .lead and .lane). Left: view.ts and its test equal f632334c1 on purpose, so its storage try/catch beside shared/lib/theme.ts readSetting/writeSetting and toggled beside move-ticket toggle stay double; the 759px media query beside app/model/layout.svelte.ts (a widget may not import from app). No dead code found."
 ---
 
 # Web board: List view of the lanes on a phone
