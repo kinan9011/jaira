@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:24:26Z
+updated-at: 2026-12-27T18:24:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3750384
 claimed-at: 2026-12-27T18:20:52Z
@@ -38,6 +38,13 @@ review-round: 1
 review-verdict-gaps: |-
   note: edge: while the question whether a taken name is you is still open, the page can say it is for bob and leave out the tickets assigned to bob. Seen with the people list "bob: vscode, id=<other computer>" and "carol: cc", git name vscode and chosen name carol: the old build listed the bob and vscode tickets, this one only vscode. The page label comes from People().Canonical (internal/cli/web_waiting.go:49), the filter from Aliases, which drops the listed name (core/identity/identity.go, list.Names(me)[1:]). The board uses the same rule. It ends when the question is answered; the fix needs a decision whether that person counts as bob until then, and a test
   note: elsewhere: workCommit greps the ticket id case-sensitively (internal/cli/web_phone.go:312), there before this change, filed as 1J211N
+review-check: |-
+  1. In a terminal, paste this one line. It builds this branch in docker, makes a scratch board in /tmp/ba08nr with a throwaway HOME and serves it on port 4794; your own page on port 4747 is not touched. The first build downloads modules and takes a few minutes. It ends with 'jaira web: http://127.0.0.1:4794/  (Ctrl-C to stop)'. Leave it running:
+  (cd ~/orca/workspaces/jaira/.worktrees/web-board-BA08NR && rm -rf /tmp/ba08nr && mkdir -p /tmp/ba08nr/home /tmp/ba08nr/board && docker run --rm -u "$(id -u):$(id -g)" -v "$PWD:/src:ro" -v /tmp/ba08nr:/out -e HOME=/tmp -e GOFLAGS=-buildvcs=false -w /src golang:1.27 go build -o /out/jaira ./cmd/jaira && cd /tmp/ba08nr/board && export HOME=/tmp/ba08nr/home && unset JAIRA_USER JAIRA_HOME && git init -q && git config user.name gitada && git config user.email gitada@example.test && ../jaira init >/dev/null && for who in gitada GitAda gitada@example.test gitada2 grace; do ../jaira create "For $who" --assignee "$who" --goal g --context c --dod d >/dev/null; done && for f in .jaira/tickets/*.md; do id=$(basename "$f" | cut -c1-26); ../jaira move "$id" --to signoff --force >/dev/null; done; ../jaira web --port 4794 --no-open)
+  2. Open http://127.0.0.1:4794/ in a browser. The board shows five cards in 'Human Review' (For gitada, For GitAda, For gitada@example.test, For gitada2, For grace) and above them the question 'What should jaira call you?' with gitada filled in.
+  3. Replace gitada with Ada L and press Save. The question disappears and the five cards stay. The round letter at the top right is grey on the first three cards, which means yours, and purple on For gitada2 and For grace, which means somebody else's.
+  4. Click 'Waiting for me' on the left. The line under the title starts with 'Ada L', the filter says 'All 3', and the list holds exactly For gitada, For GitAda and For gitada@example.test. For gitada2 and For grace are missing: they belong to others. Before this change the list was empty here.
+  5. Press Ctrl-C in the terminal, then run: rm -rf /tmp/ba08nr. The page on port 4794 no longer loads; your page on port 4747 still does.
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
