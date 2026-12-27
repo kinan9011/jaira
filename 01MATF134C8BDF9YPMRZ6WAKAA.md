@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:02Z
+updated-at: 2026-12-27T02:48:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -53,7 +53,8 @@ claimed-at: 2026-12-27T00:48:20Z
   proof: internal/cli/web_ref_decide_test.go untouched() with hand edit, TestWebDecisionLeavesALostOrQueuedWriteAlone; core/refsync/rewrite_test.go
 - [x] Every write on a ref does what the same write on a file does: home directory hidden as ~, handover fields ended and assigned-by set on a new assignee, updated-by stamped; one table test over file and ref
   proof: core/refsync/rewrite_test.go TestRewriteTakesARefOnlyAndABehindTicket, TestRewriteEndsTheLastHandover
-- [ ] Two writers and half failures: a write of another clone between showing and pressing answers 409; push denied, offline and ref gone write nothing; a decision whose answer was lost, pressed again, writes no second note and moves nothing twice
+- [x] Two writers and half failures: a write of another clone between showing and pressing answers 409; push denied, offline and ref gone write nothing; a decision whose answer was lost, pressed again, writes no second note and moves nothing twice
+  proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile (pressed again), TestWebDecisionThatCannotBeWrittenWritesNothing
 - [ ] Text input of Give back and answer: empty, CRLF, NUL refused, umlauts and quotes, several lines, very long; the same result on a file and on a ref
 - [ ] Permissions: a colleague's ticket in signoff or human can be decided and stays theirs, elsewhere the not_owner refusal stands; through --allow-host the move and note routes still answer 403
 - [ ] The hook and the plugin event fire once for a decision on a ref, and not for a refused one
