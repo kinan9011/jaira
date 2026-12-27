@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:30:13Z
+updated-at: 2026-12-27T05:30:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-4056257
 claimed-at: 2026-12-27T05:30:13Z
@@ -135,3 +135,4 @@ back-count: 1
 - Double tickets: busy is set before the first await and Esc is held; lost answer, broken-off 2xx and 5xx warn first; a failed epic step takes the form away. Create stays pressable after a lost answer, as the acceptance rule says.
 - Bundle 500.28 kB: only Vite's default warning line, served from the binary on this machine. No split, no silencing.
 - **2026-12-27 05:25 · Kinan** — decision (dispatcher, 2026-12-27), on critique round 1: both findings are settled in the web layer, not in core/milestone. Placement, Connectable, CreatePlaced and Connect are also what the terminal board uses (internal/tui/layer.go), and Kinan decided on 2026-12-22 that this milestone changes only the web board. Finding 1: internal/cli/web_roadmap.go gives a [+] the first predecessor that is on the roadmap. Finding 2: onRoadmap stays web-only; the terminal board still accepts such a predecessor, which is older than this ticket and belongs to the milestone terminal-and-sync.
+- **2026-12-27 05:30 · Kinan** — round 2: finding 1 fixed by drawnAfter in internal/cli/web_roadmap.go (copy of the list handed to core Connectable/Placement, core untouched). Finding 2: connect had the same hole (200, drawn as swimlane), now onRoadmap 409 too. No page change, so no dist rebuild and no full e2e.
