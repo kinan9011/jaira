@@ -21,10 +21,10 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T21:14:40.001Z
+updated-at: 2026-12-27T21:14:58Z
 updated-by: Kinan
-claimed-by: DZQ75T-1625439
-claimed-at: 2026-12-27T19:43:09Z
+claimed-by: DZQ75T-3954713
+claimed-at: 2026-12-27T21:14:58Z
 outcome-what: "POST /api/changes takes kind 'create' beside 'assign' (core/web/phone.go): strict decode, no lane or follows, complete() before the number is used, edit.Create through Source.CreateTicket, the epic afterwards with its failure as epic_error. A change's number is kept 30 days. The board shows Create ticket through --allow-host; the dialog unlocks with Face ID, signs under the number of its kept draft, and keeps what was typed per repository, on the computer too. After review: a refusal after a lost or unclear answer keeps the 'may already exist' warning (computer and phone) until the ticket is made or the form emptied; a signed request over 1 MiB names the limit."
 outcome-why: "The web board branch had removed creating a ticket from a registered phone, released in 0.7.3; Kinan decided it comes back before the pull request."
 outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: unlock, on-screen keyboard, create, see it on both. Review fix-now 1 and 2 closed: e2e 'what was typed into Create ticket survives' and the phone test, core/web TestAChangeOverTheLimitSaysSo. Checked: concurrency (same number twice, draft of two tabs: last letter wins), error paths (lost answer, refusal after it, failed epic, not queued, ticket not made), unusual input (empty, 100k, over 1 MiB, escaped quotes, umlauts, line breaks, broken draft, full storage), permissions (signature, origin, unknown/lane/follows fields). Deviation: a line break in a title is folded by edit.Create for both pages, not refused."
