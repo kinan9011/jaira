@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:47:46Z
+updated-at: 2026-12-27T12:47:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-3166667
 claimed-at: 2026-12-27T12:44:19Z
@@ -86,3 +86,4 @@ Limit, left as it is: in List without a filter a new ticket opens in the panel; 
 - **2026-12-27 12:47 · Kinan** — bughunt: change: core/web/ui/src/pages/board/ui/BoardPage.svelte:52-58,64-69 and widgets/board/ui/Board.svelte:40-48 - class: folding hides cards but does not unpick them, so picked cards stay actionable while off screen (also on Swipe to List, which folds lanes, and a drag of a picked card carries the hidden ones); example: in List Ctrl+click a Todo card, fold Todo, press m: the picker opens for the unseen card, bar still says '1 picked'; not a blocker (needs a modifier key in a window under 760px; the count stays visible); ran: scratch e2e in zz copy of move.e2e.ts (removed), picker count 1 after fold
 - **2026-12-27 12:47 · Kinan** — bughunt: change: core/web/ui/src/widgets/board/ui/Board.svelte:39,181,187 - class: what hangs on a lane is lost when List leaves out a lane with no cards on screen, here File away on the terminal lane under a filter or needs-me; example: todo and done ticket, filter matching only the todo one: List shows lanes [todo] and no File away button, Swipe keeps it on the thin done strip; not a blocker (clearing the filter brings it back); ran: scratch e2e (List File away count 0, Swipe 1)
 - **2026-12-27 12:47 · Kinan** — hunt report: 2 findings, both change, neither a blocker, as notes on DCV69T | read whole: Board.svelte, BoardPage.svelte, view.ts, view.test.ts, release note N5VFPB; move.e2e.ts only harness and the new tests, the design spec only its diff; dist not read, rebuilt and identical to the committed one | checked: npm test 538/538, the two list e2e tests pass in chromium; not checked: firefox, real touch device, screen reader, the rest of the e2e suite
+- **2026-12-27 12:47 · Kinan** — bughunt: done at b4a88b50a - 2 findings (2 change, 0 pre-existing) in 5 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/N5VFPB.md core/web/ui/dist/assets/index-CwPH_xm-.css core/web/ui/dist/assets/index-D4yGNJfp.js core/web/ui/dist/assets/index-DBfIzZtl.css core/web/ui/dist/assets/index-DhAQzi25.js core/web/ui/dist/assets/index-DtoafkLg.js core/web/ui/dist/assets/index-cauLF_xl.css core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/widgets/board/model/view.test.ts core/web/ui/src/widgets/board/model/view.ts core/web/ui/src/widgets/board/ui/Board.svelte docs/superpowers/specs/2026-12-19-web-board-design.md
