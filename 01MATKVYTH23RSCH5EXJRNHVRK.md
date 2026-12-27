@@ -21,10 +21,10 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:25:50Z
+updated-at: 2026-12-27T05:30:13Z
 updated-by: Kinan
-claimed-by: DZQ75T-3936579
-claimed-at: 2026-12-27T05:23:20Z
+claimed-by: DZQ75T-4056257
+claimed-at: 2026-12-27T05:30:13Z
 outcome-what: "The header button, n, Ctrl K, the key list and the empty board make what the page shows: a ticket (new dialog, all fields a ticket needs to leave the backlog), an epic (from the Epics page) or a milestone (with a Place choice). POST tickets without follows accepts a complete ticket and names what is missing."
 outcome-why: "The one button said 'Create epic' on every page, and since PKKCQJ a person could not write a ticket on the page. Kinan chose to allow both."
 outcome-resolves: "One table per view (app/model/create.ts) drives every entry point; the server checks the request before any template; 16 of 17 definition-of-done items are proven by tests. Open: the check on a real phone. Checked: concurrency (double press, repository switched under the dialog, predecessor taken off the roadmap meanwhile), error paths (refused, lost, 5xx, epic step failed), unusual input (blank, NUL, CRLF, umlauts, templates), permissions (--allow-host 403 and no controls)."
