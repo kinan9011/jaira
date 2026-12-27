@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:57:45Z
+updated-at: 2026-12-27T17:57:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -52,7 +52,8 @@ claimed-at: 2026-12-27T16:34:05Z
   proof: TestWebHuntGateOverEveryPlaceOfTheTicket: the three remote rows, over ref, behind, file
 - [x] Offline, or no answer in 15 s: a ticket with a current file is judged on what was fetched last and the page says so, landed or refused; a ticket only on its ref is refused with nothing written. Covered by tests with a missing remote and with a fetch that never returns
   proof: TestWebAcceptOffline (missing remote), TestWebAcceptWithAFetchThatNeverReturns
-- [ ] The ticks and the move are one write: a refusal for any reason (an unticked criterion, no commits, an open plan step, another version, a lost race, offline) leaves every tick and proof as it was; table test over ref, behind and file
+- [x] The ticks and the move are one write: a refusal for any reason (an unticked criterion, no commits, an open plan step, another version, a lost race, offline) leaves every tick and proof as it was; table test over ref, behind and file
+  proof: TestWebAcceptRefusedTicksNothing over ref, behind, file
 - [ ] acceptance rule: refusing a press the person has to repeat is better than accepting without the ticket's commits, or ticking a criterion whose text they did not see
 - [ ] seen by a person: in 'jaira web' in the browser, press Accept on a ticket in signoff with two open criteria; the dialog is readable, nothing is ticked, and tick both + Accept moves it to done
 
