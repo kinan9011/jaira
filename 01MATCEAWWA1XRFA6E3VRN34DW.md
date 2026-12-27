@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T02:02:20Z
+updated-at: 2026-12-27T02:06:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-1756939
 claimed-at: 2026-12-27T02:02:20Z
@@ -115,3 +115,4 @@ review-gaps: "Nothing removed, no code changed. Searched for duplicates of the a
 - The three leftovers are in review-gaps. Each is a line or a word without effect on the binary, and 6WAKAA has the same Go files open: an edit here would only cost it a conflict.
 - Cost: the name list in Overview.svelte is only computed where the assignee box is shown; PhoneAssignee asks /api/phone once per return to the page, not in a loop.
 - Run: go test ./internal/wintrap and the core/role check, go vet core/edit core/web, all ok. Nothing else, since no code changed.
+- **2026-12-27 02:06 · Kinan** — bughunt: change: blocker: core/edit/assign.go:51 (through core/refsync/refsync.go:2742-2750) - class: an assignee written on a ref skips what Store.write (core/ticket/store.go:1986-2014) does on every change of assignee: assigned-by is not set to the writer, handover-message/-branch/-commit of the previous assignee stay, hideHome does not run; every ref-only assign from the page and from a phone is affected. example: ada hands a ticket to grace with a note; grace, with no file here, sets the assignee back to ada in jaira web; the ref keeps 'assigned-by: ada' and the note meant for grace, and ada's inbox stays empty, because assignmentEntries (refsync.go:1440) takes ada as the sender; the same steps with a file give 'assigned to you by grace'. Marked change although Rewrite is older: it had no caller before this change (git grep at a1d383bc3). ran: go test -overlay with a scratch test in internal/cli doing both paths (handover, PATCH, fetch, inbox), removed again
