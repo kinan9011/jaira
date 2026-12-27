@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:45:53Z
+updated-at: 2026-12-27T04:45:56Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -33,7 +33,8 @@ claimed-at: 2026-12-27T02:08:59Z
 
 - [x] The header button reads 'Create ticket' on the board page, 'Create epic' on the Epics page and 'Create milestone' on the Roadmap page, and opens that form
   proof: app/model/create.ts CREATES, create.test.ts; e2e 'each page offers what it shows...'
-- [ ] Waiting, Logbook and Settings show no create button, and the key n does nothing there
+- [x] Waiting, Logbook and Settings show no create button, and the key n does nothing there
+  proof: no entry in CREATES for logbook/settings/notes; /waiting is its own page without the header; e2e 'each page offers...'
 - [ ] The key n, the key list and the command list offer the same thing as the button of the page; n on a selected [+] of the Roadmap still makes a milestone at that place
 - [ ] The ticket form requires title, goal, context, at least one definition of done item and an assignee, who is preset to the person; tags and epic are optional. Create stays off, and says what is missing, until all are filled in
 - [ ] The new ticket lands in the backlog of the board that is shown, appears without a reload even when a filter would hide it, and can leave the backlog without further edits
