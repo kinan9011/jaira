@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T18:05:15Z
+updated-at: 2026-12-27T18:21:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-2980759
 claimed-at: 2026-12-27T18:05:14Z
@@ -132,3 +132,4 @@ back-count: 1
 5. internal/cli/web_words.go:532 and 535, needs_commits without a remote: 'push its branch and press again' cannot be done. Fix: with no remote say 'merge <branch> into the served checkout, or check it out in a worktree of the ticket'.
 6. internal/cli/web_words.go:546, no definition of done on a ticket on its ref or with an older file: 'Add one in the panel' is not possible there (places.json has no add-item for ref and behind). Fix: with onRef keep core/gate's 'Add one to the body' and name the command for it.
 Small, can wait, no reason to send back: a scope of six capitals that is no ticket ('docs(README): <id>') reads as another ticket's and the commit is left out on the remote (derive.go:139). A revert and a re-apply of one patch count as one key in holds (web_move.go:65). A press that joins a fetch begun before the push is judged on the older branches and does not say so; the next press is right. edit.Write's own fetch for a ref ticket has no deadline either and holds the write lock; that is from 6WAKAA.
+- **2026-12-27 18:21 · Kinan** — Critique round 1 fixed, all six. 1: patch ids now 'git patch-id --verbatim' (git >= 2.39; the project promises no git version; an older git gives no patch id, so every commit keeps its sha: more hunts, never fewer; noted in the release note). 2: snapshot commits are told by their whole message in gitrepo.ticketLog, the --exclude and the settings read are gone. 3: replaces the old 'shortcut: a fetch never returns' note: a fetch ends after 10 min; on unix its process group gets SIGTERM (git removes its locks), then SIGKILL. Because of the group, ssh cannot prompt at the terminal of 'jaira web' for this fetch and Ctrl-C does not reach it. Windows uses taskkill /T /F and may leave a ref lock (shortcut in core/gitref/kill_windows.go), not run there, cross-build only. 4-6: pageWords takes pageAt. Small matters left as they were.
