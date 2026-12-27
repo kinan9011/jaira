@@ -1,7 +1,7 @@
 ---
 id: 01MATF155BMN74M2XD7NWJQ065
 title: "Web board: collapse or expand all epics on the Epics page with one click"
-status: optimize
+status: testing
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:39:18Z
+updated-at: 2026-12-27T01:41:23.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1258284
 claimed-at: 2026-12-27T01:26:28Z
