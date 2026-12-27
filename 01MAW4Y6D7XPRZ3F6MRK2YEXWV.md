@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:32:43Z
+updated-at: 2026-12-27T16:32:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-478269
 claimed-at: 2026-12-27T16:28:01Z
@@ -57,6 +57,7 @@ claimed-at: 2026-12-27T16:28:01Z
 
 - [ ] core/gitrepo: Repo gets Revs, the git revision arguments it reads instead of HEAD (empty = HEAD, so CLI and terminal board stay as they are). CommitsForTicket, HuntCoverage and HuntCheck use it; with Revs set there is no working tree to look at, and a commit whose subject scope names only other tickets is left out. Tests: core/gitrepo derive_test.go TestCommitsForTicketOnRemoteBranches (behind checkout, one commit on several branches once, merge naming the ticket, stranger's commit, snapshot branch), huntcoverage_test.go TestHuntCoverageOnRemoteBranches
 - [ ] core/gitrepo: PatchIDs(shas), 'git show' piped to 'git patch-id --stable' in one call; a commit without a patch (empty, merge) keeps its sha as key. Test: derive_test.go TestPatchIDs (rebased copy equal, amended one not, empty commit)
+- [ ] core/gitref: FetchBranches(remote): 'git fetch --quiet --no-tags --refmap= <remote> +refs/heads/*:refs/remotes/<remote>/*', no prune, metAnother retry and classify shared with Fetch. Test: core/gitref TestFetchBranchesTouchesOnlyTrackingBranches (HEAD, refs/heads, tags, index and files unchanged, also with a configured refspec that writes refs/heads)
 
 ## Progress
 - **2026-12-27 16:27 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
