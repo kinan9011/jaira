@@ -1,7 +1,7 @@
 ---
 id: 01MAW7GDJZP2G34DHNDZBA08NR
 title: "Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:24:33Z
+updated-at: 2026-12-27T18:24:36.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3750384
 claimed-at: 2026-12-27T18:20:52Z
@@ -45,6 +45,7 @@ review-check: |-
   3. Replace gitada with Ada L and press Save. The question disappears and the five cards stay. The round letter at the top right is grey on the first three cards, which means yours, and purple on For gitada2 and For grace, which means somebody else's.
   4. Click 'Waiting for me' on the left. The line under the title starts with 'Ada L', the filter says 'All 3', and the list holds exactly For gitada, For GitAda and For gitada@example.test. For gitada2 and For grace are missing: they belong to others. Before this change the list was empty here.
   5. Press Ctrl-C in the terminal, then run: rm -rf /tmp/ba08nr. The page on port 4794 no longer loads; your page on port 4747 still does.
+given-back: 0 before round 1
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
