@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T10:57:14Z
+updated-at: 2026-12-27T10:57:17.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-4103447"
 claimed-at: 2026-12-27T10:42:25Z
-outcome-what: "Web board decisions name the version begun on, carried over the page's own writes. Accept and Reject on a ref look commits up in the served checkout and the ticket's worktree. The hunt gate judges the ticket's worktree, its ticket file there or not, and the served checkout where the worktree reaches no code."
-outcome-why: "Critique: an unfetched teammate change passed as read. Bug hunt: inOwnTree asked only a worktree that could not answer. Critique: a worktree without the ticket file let unhunted code into signoff."
-outcome-resolves: "Stale presses answer 409 with text kept. TestWebDecidesBesideAWorktreeThatCannotBeRead: unreadable worktrees. TestWebHuntGateBesideAWorktreeWithoutTheTicketFile: branch-only code and a deleted unpruned worktree with the hunt gate on."
+outcome-what: "Web board decisions name the version begun on, carried over the page's own writes. On a ref, Accept and Reject merge the ticket's commits of the served checkout and every worktree of the ticket. The hunt gate asks each of those places whose commits no other one holds; of places with the same commits one passing hunt is enough."
+outcome-why: "Critique: an unfetched teammate change passed as read. Testing and bug hunt: commits and hunt were judged in one worktree, not in every place that can hold the ticket's code, so unhunted code passed or hunted code was refused."
+outcome-resolves: "Stale presses answer 409 with text kept. TestWebHuntGateOverEveryPlaceOfTheTicket: stale tree, hunt run in the served checkout, deleted tree beside a second one, partly merged branch, tree without the ticket file. TestWebDecidesBesideAWorktreeThatCannotBeRead: unreadable worktrees."
 review-summary: "none"
 round: 8
 back-from: testing
