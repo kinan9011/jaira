@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T02:01:44Z
+updated-at: 2026-12-27T02:01:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-1741180
 claimed-at: 2026-12-27T02:00:39Z
@@ -111,3 +111,7 @@ review-gaps: "Nothing removed, no code changed. Searched for duplicates of the a
 - assign.go calls CleanLine.
 - core/web/ui/dist is what a build of this source gives.
 - Not run here: Go tests and e2e. The definition-of-done item for the whole suite stays open.
+- **2026-12-27 02:01 · Kinan** — optimize: whole source diff read in four passes (duplication, dead code, fluff, cost); nothing worth an edit, so no commit.
+- The three leftovers are in review-gaps. Each is a line or a word without effect on the binary, and 6WAKAA has the same Go files open: an edit here would only cost it a conflict.
+- Cost: the name list in Overview.svelte is only computed where the assignee box is shown; PhoneAssignee asks /api/phone once per return to the page, not in a loop.
+- Run: go test ./internal/wintrap and the core/role check, go vet core/edit core/web, all ok. Nothing else, since no code changed.
