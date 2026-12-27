@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T02:00:40Z
+updated-at: 2026-12-27T02:01:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1741180
 claimed-at: 2026-12-27T02:00:39Z
@@ -32,6 +32,7 @@ round: 2
 back-from: critique
 back-by: lane
 back-count: 1
+review-gaps: "Nothing removed, no code changed. Searched for duplicates of the assignee write, ref error texts, name list, passkey session, loopback check and proposal list: none left after critique. Left on purpose: 'export' on the type Assigned (features/edit-ticket/api/phone.ts) is not needed, type only, nothing reaches dist; fakeSource.SetAssignee (core/web/web_test.go) appends the same line in two branches; denyPushes (internal/cli/web_write_test.go) has one caller here, 6WAKAA already uses it; older tests write the same hook by hand, not touched."
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
