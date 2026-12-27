@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:16:09Z
+updated-at: 2026-12-27T21:30:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-3994937
 claimed-at: 2026-12-27T21:16:08Z
@@ -119,3 +119,4 @@ Shape: this is the state of one call, kept on webSource and cleared by a defer; 
 Fix: drop the webSource field and the defer. Add one field to fetchOutcome (not named noRemote), set it once on MoveMany's local 'fetched' from the first card's refusal, and read it in moveOne beside fetched.noAnswer. Say it for the card itself: its own handle once, no other handle, that the ref could not be reached, nothing was written, try again when the remote is reachable; same status as the first card (500). That is one line in the struct in web_fetch.go, which 2YEXWV also edits; its fetch decision stays untouched.
 Test: TestWebBulkMoveOfflineAsksOnce with three cards on their ref; the text of the second and third holds its own handle and no other.
 Let stand: the claim check before and inside the write (note 20:22, 2), no version for a card with a file (note 16:37), version read again only after a 409 that is no gate refusal (note 20:22, 3), the lock held over fetch and push (note 16:37), the id check in both ticketOf and readTicket (plan step 1).
+- **2026-12-27 21:30 · Kinan** — in-progress round 2: critique finding reproduced before the fix (TestWebBulkMoveOfflineAsksOnce with three ref-only cards: card 2 and 3 named the earlier ones). webSource.noRemote is gone; fetchOutcome.offline carries it. Field name is short on purpose: a longer one makes gofmt realign the struct lines 2YEXWV's branch also sits in. The underlying git error is now said on the first refused card only.
