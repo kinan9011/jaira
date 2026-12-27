@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:47:27Z
+updated-at: 2026-12-27T00:47:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3998008
 claimed-at: 2026-12-27T00:43:21Z
@@ -77,3 +77,12 @@ claimed-at: 2026-12-27T00:43:21Z
 - **2026-12-27 00:47 · Kinan** — decision (pre-process): the shared write path is refsync.Syncer.Rewrite behind a new edit.Write, not pull + decide + remove the copy.
 Why: pull refuses a ticket of a colleague (Kinan wants those decided too) and puts an assignee on one without; the copy has to be removed on every way out, and its hunt found two ways it stays behind; for a behind ticket pull overwrites the file. Rewrite is one fetch, one check, one push under the lease of what was read: it lands whole or not at all.
 Cost: move.Move must judge and write inside the callback of the write. That is a split of one function, not a second set of rules.
+- **2026-12-27 00:47 · Kinan** — how move.Move behaves without a file:
+- gates: the same CheckAdvance, on the ticket as fetched. Blockers come from the local refs, as today.
+- a refused move writes nothing. On a file it keeps the typed question, reason or outcome; on a ref the page keeps the text.
+- Give back note, given-back record, round, approval, closing the question: pure changes of the document, unchanged.
+- commits: derived from git, no file needed. HEAD of the served checkout does not reach the branch of a ticket worked elsewhere, so done would refuse nearly every such Accept with needs_commits. Read them in the own worktree of the ticket, as the cockpit does (ticketsTree). No worktree and commits not reachable: the refusal stands and names the branch.
+- claim on pull: off. DoD 5 wants the assignee unchanged, an empty one too.
+- lane rule after the move: files only (filesInLane). In a doorway lane (logbook-on-entry) a ref-only ticket stays in the lane until a checkout with its file files it; the board here has no such lane.
+- plugin event and hook: carry id, lane and from_lane, no file needed; path is empty.
+- journal: with a remote it is read off the refs (journal.ReadRefs), RecordLane does nothing there.
