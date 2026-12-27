@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:26:00Z
+updated-at: 2026-12-27T00:26:02Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -58,7 +58,7 @@ claimed-at: 2026-12-26T23:58:29Z
 - [x] SavedText: optional suggest list rendered as <datalist>; Overview: the assignee field follows takes(ticket, 'assignee'), names from the assignees and creators of data.tickets, deduplicated without case, by a small tested function
 - [x] Phone transport: usePhone().load(project) and a request under /p/{repo} that does not need useProject (only /waiting sets that); Refused carries 'made' from a 409; signed assign call with a timeout that takes 'made' as success and keeps the change number until the outcome is known
 - [x] PhoneAssignee.svelte in features/edit-ticket, shown in Overview when location.hostname is not loopback and the ticket takes 'assignee': the name; locked: button 'Unlock with Face ID to change it', called straight in the tap; no phone registered or no HTTPS: the name and one line how to register; unlocked: input with the same datalist and Save. Write through act() and re-read the ticket after it, after a refusal too
-- [ ] e2e in core/web/ui/e2e/move.e2e.ts: a board with a bare remote, change the assignee of a ref-only ticket on the computer and find it on the ref with no file here; the page under --allow-host with /p/*/api/phone stubbed shows the name and the Unlock button and no editable assignee box
+- [x] e2e in core/web/ui/e2e/move.e2e.ts: a board with a bare remote, change the assignee of a ref-only ticket on the computer and find it on the ref with no file here; the page under --allow-host with /p/*/api/phone stubbed shows the name and the Unlock button and no editable assignee box
 - [ ] Release notes: CW2X0F delete line 1 and take 'and not from a phone, where the page still only reads' out of line 2, keep lines 3 and 4 (checked, both true here); ZRAAR3 keep only the assignee line, worded for the ticket panel, delete the three about New ticket. Leave N5VFPB to the list-view ticket
 - [ ] Docs: docs/PHONE.md (how to change an assignee; 'writing stays refused' gets its exception; What protects it), design spec (POST /p/{key}/api/changes, PATCH row: assignee also on a ref-only ticket), README.md and docs/COMMANDS.md where they list what a phone may write, comments of Server.AllowHost if they no longer hold
 - [ ] npm run build and commit core/web/ui/dist with the source; npm test, npm run e2e, the Go tests of the touched packages (core/edit, core/web, core/phone, core/refsync, internal/cli) and the two commands of .jaira/tests-always
