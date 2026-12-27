@@ -1,7 +1,7 @@
 ---
 id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
 title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
-status: backlog
+status: todo
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:27:35Z
+updated-at: 2026-12-27T16:27:39.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-465815
 claimed-at: 2026-12-27T16:27:26Z
