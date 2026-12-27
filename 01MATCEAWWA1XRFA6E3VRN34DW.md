@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T03:48:46Z
+updated-at: 2026-12-27T04:04:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
@@ -50,6 +50,13 @@ review-check: |-
   In the second terminal: tailscale serve --bg 7420 ; JAIRA_HOME=/tmp/rn34dw/home ../jaira web phone add iPhone
   You should see 'Code: ...'. On the phone open https://<machine>.<tailnet>.ts.net/waiting, type the code, press 'Check code', then 'Register with Face ID'. The page then offers 'Unlock with Face ID to decide'. docs/PHONE.md has the same setup.
   6. Seen by a person (definition of done 9): on the phone tap Board, open 'Try the assignee', tap 'Unlock with Face ID to change it', type Grace and press Save. You should see Face ID ask once and Grace in the box; reload http://127.0.0.1:7420/ on the computer and the ticket shows Grace there too.
+review-verdict: "accept: no blocker found in the full diff; definition of done 1-8 hold, 9 waits for a person with a real phone. Ship only together with 6WAKAA. The whole suite, npm test and e2e were not run again in this review."
+review-round: 2
+review-verdict-gaps: |-
+  note: limit: ship only together with 6WAKAA - until then an assignee written on a ref (core/refsync/refsync.go Rewrite) keeps the old assigned-by and handover note and does not hide a home path; 6WAKAA contains this branch and replaces that code with ticket.Amend
+  note: limit: through --allow-host the other boxes of a ticket with a file still look editable; the server refuses the save with 403 and "this address only reads", as before this change
+  note: limit: a linked worktree board takes no assignee from a phone; the panel and docs/PHONE.md send the person to the main checkout
+  note: limit: a ref-only write holds the lock of that one board while it talks to the remote, as Reject does, so a slow remote delays its other writes
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
