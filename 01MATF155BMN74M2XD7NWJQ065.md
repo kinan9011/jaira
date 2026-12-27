@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T00:41:00Z
+updated-at: 2026-12-27T00:41:03Z
 updated-by: Kinan
 ---
 
@@ -33,6 +33,7 @@ updated-by: Kinan
 - [ ] The button works by keyboard and at 390px width; covered by an e2e test
 - [ ] Release note written and dist rebuilt
 - [ ] Every epic's ticket list starts collapsed for somebody who has not chosen yet, and so does an epic created later
+- [ ] What the person folded or unfolded, one by one or with the button, is kept in the browser per repository and is the same after a reload; where the browser refuses storage the page still works, collapsed
 
 ## Options
 
