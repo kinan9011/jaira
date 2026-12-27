@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:09:28Z
+updated-at: 2026-12-27T08:09:30Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3231787"
 claimed-at: 2026-12-27T08:04:51Z
@@ -168,3 +168,4 @@ Read and let stand:
 - Repeated the check that showed the fault, in a browser on a scratch copy: answer typed, teammate's note not fetched, own note, Send answer. Ref-only and behind: refused with the text kept, second press lands, 4 of 4 runs each. Control: the same test with write.ts of faff78546 fails on both places, 2 of 2 runs.
 - Also ran the e2e tests for 'begun', 'begins anew' and 'saves after beginning' (11 of 11, four times), go test ./internal/cli -run 'TestWeb(Note|Decid|Decision|Reject|Accept)', ./internal/wintrap and the core/role check: all ok. The committed dist equals a fresh build. No full e2e run in this lane.
 - Let stand, by the note of 07:26: the pre-read before dod, tags, claim and release.
+- **2026-12-27 08:09 · Kinan** — optimize round 4: three small cleanups (AddNote, e2e helper, e2e comment). Ran: go vet and go test ./internal/cli -run TestWeb, ./internal/wintrap, the core/role check, and the 15 e2e tests on deciding a ticket: all ok. The page did not change, so dist was not rebuilt. No full e2e run.
