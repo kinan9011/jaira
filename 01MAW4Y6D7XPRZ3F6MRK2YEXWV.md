@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:57:37Z
+updated-at: 2026-12-27T17:57:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -44,7 +44,8 @@ claimed-at: 2026-12-27T16:34:05Z
   proof: TestWebAcceptConfirmsCriteria/ref and e2e 'Accept with open criteria asks for each one (ref)'
 - [x] A refusal shown in the web board names what to do on the page; a terminal command appears only when the page has no way to do it
   proof: internal/cli/web_words.go; TestWebRefusalsNameThePage (move and decision refusals only, as the plan says)
-- [ ] Release note in core/release/notes/2YEXWV.md
+- [x] Release note in core/release/notes/2YEXWV.md
+  proof: core/release/notes/2YEXWV.md; go test ./core/release ok
 - [ ] The commit list from remote-tracking branches holds no snapshot commit of the board branch, no commit whose subject scope names only other tickets, and no copy of a patch already listed (a rebased branch); one table test
 - [ ] A move into signoff counts remote-tracking code for the bug hunt: unhunted code only there is refused, a hunt whose commit is on such a branch passes, and a local branch that was rebased, hunted and not pushed passes beside its old copy on the remote; one table test over ref, behind and file
 - [ ] Offline, or no answer in 15 s: a ticket with a current file is judged on what was fetched last and the page says so, landed or refused; a ticket only on its ref is refused with nothing written. Covered by tests with a missing remote and with a fetch that never returns
