@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:24:36.001Z
+updated-at: 2026-12-27T18:30:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-3750384
 claimed-at: 2026-12-27T18:20:52Z
@@ -83,3 +83,4 @@ given-back: 0 before round 1
 - **2026-12-27 18:20 · Kinan** — testing: of the two pre-existing bughunt notes, the case-sensitive id grep in workCommit (web_phone.go:312) is filed as 1J211N; the 'me' label resolved apart from the filter (web_waiting.go:34) stays here for the person to decide.
 - **2026-12-27 18:24 · Kinan** — review: the bughunt note on the 'me' label calls it all pre-existing. Old and new build side by side (git name vscode, chosen name carol, both listed for others): the label bob is old, but the bob ticket was listed before this change and is not listed now. No blocker: DoD 3 asks for the board's rule, and jaira has no answer yet whether this person is bob.
 - **2026-12-27 18:24 · Kinan** — review: done at 6f8990fb6
+- **2026-12-27 18:30 · Kinan** — Kinan accepted this on 2026-12-27 in the session; the agent only carried out the move.
