@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T07:26:22Z
+updated-at: 2026-12-27T07:26:24.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2449237"
 claimed-at: 2026-12-27T07:23:31Z
@@ -30,8 +30,8 @@ outcome-what: "Web board decisions (Accept, Give back, Reject, answer) name the 
 outcome-why: "Testing: the version was read at press time, so a teammate's write behind an open dialog or under typed text was decided on unread."
 outcome-resolves: "A change by somebody else after the decision was begun answers 409, text kept, panel refreshed, next press lands (e2e 'begun' x6, 'begins anew', own-save x2). On the final commit: npm test 522/522, full e2e 274/274, wintrap and core/role ok; on the same Go code go test core/{ticket,refsync,edit,move,lane,web} internal/{cli,tui} ok, go vet ok."
 review-summary: "BLOCKER core/web/ui/src/features/edit-ticket/api/write.ts:15-25 (send, EDITS): a plain note on a ref-only or behind ticket carries a teammate's unseen change into the decision, because the page reads the version from the local refs and the write fetches first - have POST notes answer the version its change was applied to (taken inside the change function in internal/cli/web_write.go AddNote) and pass that to wrote() instead of the pre-read"
-round: 3
-back-from: testing
+round: 4
+back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: |-
