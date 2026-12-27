@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:49:48.001Z
+updated-at: 2026-12-27T01:59:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-4063099
 claimed-at: 2026-12-27T00:48:09Z
@@ -106,3 +106,4 @@ back-count: 1
   Condition: RN34DW must not reach master without 6WAKAA. If 6WAKAA is dropped or leaves the pull request, this fix comes back here.
 - The other boxes look editable through --allow-host and w.mu is held over the network trip: decided in the pre-process notes.
 - edit.Assign beside edit.Patch: Patch cannot write a ref, and 6WAKAA moves Assign onto the shared edit.Write.
+- **2026-12-27 01:59 · Kinan** — in-progress round 2: the three critique findings are fixed (people.ts gone, rows() used with logbook dropped and sorted by name, so the proposed names are unchanged: compared old and new on 20000 random boards, throwaway; project key passed down from App.svelte, no /api/repos in PhoneAssignee; CleanLine in assign.go). Learned: a linked worktree board is visible in the page only when added to a running jaira web (POST /api/repos); a hidden start repo is filtered out in shared/lib/live.ts. The e2e adds it that way and checks 'open the board of the main checkout' and no Unlock button. Under load 30+ internal/cli passes 600s: run go test with -timeout 60m.
