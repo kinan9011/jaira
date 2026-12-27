@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T21:14:58Z
+updated-at: 2026-12-27T21:26:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-3954713
 claimed-at: 2026-12-27T21:14:58Z
@@ -143,3 +143,10 @@ Small, can wait. Optimize may take them, none breaks the definition of done:
 2. core/web/phone.go:266 (readBody): a signed request over 1 MiB says 'the request cannot be read; reload the page'. Confirmed in a browser with 300000 quotes. Name the limit on *http.MaxBytesError, as decode in core/web/write.go:341 does; Go test in core/web/change_test.go.
 Rebuild core/web/ui/dist with the first.
 - **2026-12-27 21:14 · Kinan** — fix-now round after review, both done. Not in the review text: the phone page had the same gap on screen (a refusal after an 'unclear' answer hid the warning until reload), fixed too. An emptied form now clears draft.sent in memory as well, else text typed next in the same open dialog was saved as already sent. readBody does not reuse decode(): decode refuses unknown keys, readBody is lax. Tests seen failing without the fix: Go TestAChangeOverTheLimitSaysSo, e2e draft test (refusal step, and the emptied step against a build without only the reset line) and phone test. Unchanged: phone 'page is locked' / 'did not answer' messages still show no warning beside them. npm 'run e2e -- --test-name-pattern' does not filter; put the flag before e2e/move.e2e.ts.
+- **2026-12-27 21:26 · Kinan** — critique round 2, judged 02711df98..9657abcff: both fix-now items are closed on the computer and in core/web/phone.go. Two findings, both in the answer to item 1.
+1. core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:115 and :121 (byPhone): 'The page is locked' and 'did not answer' ignore draft.sent and replace the warning. Both then tell the person to press again. Breaks DoD 11.
+Failing case, run in Chromium at 390 px in a scratch copy: the first send makes the ticket and is answered 'unclear', so the form gets a new number. The session ends, the next press says only 'The page is locked. Unlock it with Face ID and press Create ticket again.', and that text stays after the unlock. The next press never reaches the server and says 'Press Create ticket again: it is made once.' The press after that makes a second ticket. 'made once' is wrong here: the new number does not know the first ticket.
+Fix: with draft.sent true, both messages carry `look`; the 'did not answer' one then drops 'Press Create ticket again: it is made once.' Without draft.sent both stay as they are. Put the rule in one helper in the dialog, used by byComputer and byPhone, instead of a third and fourth `draft.sent ?` line. Extend the phone e2e test after 'unclear' with a press that gets no answer and one with an ended session. Rebuild dist.
+2. core/web/ui/e2e/move.e2e.ts:2469-2470: the wait for Unlock swallows its own failure. The session survives the reload (seen: Unlock not visible, Create enabled), so it always waits the full 10 seconds and the click never runs. Fix: delete both lines, the line after them already waits for Create.
+Let stand: readBody beside decode (note of 21:14), the emptied form forgetting the send, the 30 days (review limit).
+For whoever repeats the ended session: move Date.now forward for the press, set it back, then dispatch visibilitychange, else the next session key gets a wrong end and is refused.
