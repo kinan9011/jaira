@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:19:59Z
+updated-at: 2026-12-27T18:20:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -51,7 +51,8 @@ claimed-at: 2026-12-27T17:11:32Z
   proof: internal/cli/web_phone_test.go TestAPhoneCreatesATicketAsTheComputerDoes; change_test.go rows 'a lane', 'a follow-up', 'a field nobody knows on a new ticket'. A line break in the title is folded by edit.Create for both, not refused
 - [x] The draft handles: empty, very long, umlauts and line breaks, unreadable content, a storage that is full or refused, a tag or epic that is gone, another repository; it is in no request before Create is pressed
   proof: draft.test.ts (empty, 100k characters, umlauts, line breaks, unreadable, storage throwing/full, two repositories, gone tag); e2e survive test (gone epic) and phone test (no request carries the text before Create)
-- [ ] acceptance rule: asking the person to look at the board is better than making a second ticket, and keeping a text that is no longer needed is better than losing one
+- [x] acceptance rule: asking the person to look at the board is better than making a second ticket, and keeping a text that is no longer needed is better than losing one
+  proof: lost answer: e2e shows 'may already exist' again after a reload on the computer; phone 'unclear' says look at the board; draft.test.ts: a full storage keeps the last text and number
 - [ ] seen by a person: on a real registered phone through the HTTPS proxy, unlock with Face ID, fill in Create ticket with the on-screen keyboard open (no zoom, every field and Create reachable), create it, and see it open there and on the computer
 
 ## Options
