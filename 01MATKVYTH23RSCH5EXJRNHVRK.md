@@ -21,14 +21,19 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:26:04Z
+updated-at: 2026-12-27T06:33:50Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
 outcome-what: "The header button, n, Ctrl K, the key list and the empty board make what the page shows: a ticket (new dialog), an epic or a milestone (with a Place choice). POST tickets without follows accepts a complete ticket and names what is missing. Round 2: the Roadmap's [+] beside a milestone offers only a predecessor that is on the roadmap, or a swimlane of its own; connecting after one taken off meanwhile is refused like creating."
 outcome-why: "The one button said 'Create epic' on every page, and since PKKCQJ a person could not write a ticket on the page. Kinan chose to allow both."
 outcome-resolves: "One table per view (app/model/create.ts) drives every entry point; the server checks the request before any template; 16 of 17 definition-of-done items are proven by tests, open: the check on a real phone. Round 2 is web layer only (internal/cli/web_roadmap.go drawnAfter and onRoadmap), per the 2026-12-27 decision; the terminal board still accepts such a predecessor. Checked: concurrency (onRoadmap reads before the write's lock, shortcut comment), error paths (refused connect writes nothing), unusual input (several predecessors, all off), permissions (unchanged)."
-review-summary: none
+review-summary: |-
+  The button at the top right of 'jaira web' now makes what the page shows: a ticket on the Board, an epic on the Epics page, a milestone on the Roadmap. Every other page has no button. The key n, the command list and the key list follow the same small table (app/model/create.ts), so they cannot disagree with the button.
+  The ticket form is new. It asks for title, goal, context, 'Done when' lines and an assignee, and says what is still missing. The server checks the same five fields and answers 400 naming the missing ones. A follow-up still needs only a title.
+  The new ticket opens at once and stays visible under a filter until the filter changes. If the answer is lost, the form says the ticket may already exist. If only the epic step fails, the form says the ticket is made and offers no second Create.
+  A milestone made from the header can be given its place. The page now refuses a predecessor that was taken off the roadmap, and the [+] no longer offers one. That rule is in the web layer only, as decided; the terminal board is unchanged.
+  Through --allow-host nothing offers to create, and the server still refuses the write.
 round: 2
 back-from: critique
 back-by: lane
