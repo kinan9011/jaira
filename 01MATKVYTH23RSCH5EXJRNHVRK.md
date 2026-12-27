@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:22:51Z
+updated-at: 2026-12-27T05:22:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -86,7 +86,7 @@ claimed-at: 2026-12-27T02:08:59Z
 - [x] Milestone from the header: RoadmapPage exports create(), which opens MilestoneForm with a Place select: 'A swimlane of its own' (default) and 'After <label>' for every placed milestone, the list as it was when the form opened. The [+] keeps its fixed place. submit() sends the chosen after, else plus.after; server unchanged. Heading 'Create milestone'. The page's own n at a [+] stays
 - [x] BoardPage.svelte empty board: 'Create ticket' and a text to match; Hollow's action becomes optional for the read-only address
 - [x] e2e in move.e2e.ts, beside 'n and the header open Create epic' and not at the end of the file: button, n, key list and command per page, none on Logbook, Settings and Release notes; ticket created under a filter and with an epic; refused, lost answer, double press, epic step failed; back button to another repository meanwhile; milestone after a chosen one and as a swimlane, [+] as before; broken repository; all three forms at 390px. The existing epic tests open their dialog from the Epics page first
-- [~] Words: new core/release/notes/RNHVRK.md; correct 6F39PB.md line 1 (any page), ZQGNKV.md line 1 (create epic), PKKCQJ.md line 1 (epics, not tickets); README.md line 70; internal/cli/web.go line 72; docs/COMMANDS.md line 58; design spec: POST tickets row, Search, Header, Page states, Create epic, Roadmap view, the n row, and a new Create ticket entry; jaira-teamlead/SKILL.md line 78: a person may write tickets too, splitting an epic stays the teamlead's, with its new hash in core/shipped/shipped.sha256 (scripts/shipped-history.sh)
+- [x] Words: new core/release/notes/RNHVRK.md; correct 6F39PB.md line 1 (any page), ZQGNKV.md line 1 (create epic), PKKCQJ.md line 1 (epics, not tickets); README.md line 70; internal/cli/web.go line 72; docs/COMMANDS.md line 58; design spec: POST tickets row, Search, Header, Page states, Create epic, Roadmap view, the n row, and a new Create ticket entry; jaira-teamlead/SKILL.md line 78: a person may write tickets too, splitting an epic stays the teamlead's, with its new hash in core/shipped/shipped.sha256 (scripts/shipped-history.sh)
 - [ ] npm run build and commit core/web/ui/dist; npm test, npm run e2e; Go tests of core/web, core/role, core/shipped, internal/cli and ./internal/wintrap (docker, see the env note)
 
 ## Progress
