@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:18Z
+updated-at: 2026-12-27T12:37:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-27T11:39:52Z
   proof: core/web/ui/src/widgets/board/ui/Board.svelte (switch, lanes, isUnfolded); e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload'
 - [x] The browser keeps the chosen view, and per project the open lanes, over a reload; an e2e case at 390px shows it
   proof: e2e 'at phone width the lanes list below each other, unfold, and are kept over a reload' (reload keeps view and lane); widgets/board/model/view.test.ts
-- [ ] Release note N5VFPB and the web-board design spec match the switch
+- [x] Release note N5VFPB and the web-board design spec match the switch
+  proof: core/release/notes/N5VFPB.md; docs/superpowers/specs/2026-12-19-web-board-design.md Board, Flow map, Drag and drop, Key map
 - [ ] npm test and npm run e2e pass and core/web/ui/dist is rebuilt
 - [ ] List by keyboard and screen reader: the switch is a named group of two buttons with aria-pressed, a lane header is a heading holding a button with aria-expanded, name and count; j, k and the arrows step only over cards on screen, and m never takes the current card of a folded lane
 - [ ] In List a lane, folded or open, keeps File away, the read-only mark, the same count as in Swipe and its drop target; empty lanes are left out; at 760px and wider nothing changes, also with List stored
