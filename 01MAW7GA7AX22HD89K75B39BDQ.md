@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T22:21:53Z
+updated-at: 2026-12-27T22:22:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1109150
 claimed-at: 2026-12-27T22:21:53Z
@@ -29,10 +29,7 @@ outcome-what: "POST /api/changes takes kind 'create' beside 'assign' (core/web/p
 outcome-why: "The web board branch had removed creating a ticket from a registered phone, released in 0.7.3; Kinan decided it comes back before the pull request."
 outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: unlock, on-screen keyboard, create, see it on both. Review fix-now 1 and 2 closed: e2e 'what was typed into Create ticket survives' and the phone test, core/web TestAChangeOverTheLimitSaysSo. Checked: concurrency (same number twice, draft of two tabs: last letter wins), error paths (lost answer, refusal after it, failed epic, not queued, ticket not made), unusual input (empty, 100k, over 1 MiB, escaped quotes, umlauts, line breaks, broken draft, full storage), permissions (signature, origin, unknown/lane/follows fields). Deviation: a line break in a title is folded by edit.Create for both pages, not refused. Critique round 2: both findings closed (phone e2e test)."
 review-summary: none
-review-gaps: |-
-  note: edge: fix-now: DoD 11, on the computer a refusal after a lost answer drops the warning "may already exist" (core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87, draft.sent = lost); run in a browser: answer lost with the ticket made, next press refused with 409, page reloaded, no warning, next press made a second ticket; fix: keep draft.sent when it was already true before this press, show the warning with the refusal too, and extend the e2e test "what was typed into Create ticket survives"
-  note: edge: fix-now: a signed request over 1 MiB is answered "the request cannot be read; reload the page", and a reload never helps (core/web/phone.go:266, readBody); run in a browser with 300000 quotes in Context; nothing is written and the text stays; fix: name the limit on *http.MaxBytesError as decode in core/web/write.go:341 does, with a Go test
-  note: limit: a number is remembered for 30 days; a form whose answer was lost and that is sent again later than that makes a second ticket (core/phone/change.go:14, said in docs/PHONE.md)
+review-gaps: "none removed in 02711df98..18f456999. Left on purpose: readBody (core/web/phone.go) and decode (core/web/write.go) both turn MaxBytesError into 'the request is over N bytes'; they differ in strictness and in how the error reaches the client, so only that one line is shared. handleAddRepo (core/web/hub.go) answers 413 with its own words, older than this ticket. tell()'s second parameter has one caller, but it keeps 'it is made once' out of the message when an earlier send is unclear."
 test-verdict: "pass: at 02711df98 e2e 289/289, npm test 543/543, build leaves dist unchanged, go core/web, core/phone, core/release, internal/wintrap and internal/cli (-run Phone|Web) green, core/role red only on the two known ssh-alias tests; DoD 1-11 verified; computer create on a scratch board: missing fields 400, read-only store 500 with no leftover file, two parallel creates both land; 16 parallel copies of one signed create make one ticket (-race, 20 rounds); DoD 12 (real phone) open for the person"
 hunt-verdict: "pass: bughunt done at 02711df98, 2 change (both edges, no blocker: over 1 MiB from a phone gets a misleading refusal; on the computer a refusal after a lost answer drops the kept warning), 0 pre-existing"
 review-verdict: "accept: no blocker; signature, replay protection and what a phone may set hold; two small edges are to be closed before the merge (fix-now). DoD 12 is open for a person with a real phone"
