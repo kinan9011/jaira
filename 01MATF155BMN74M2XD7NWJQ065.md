@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:29:28Z
+updated-at: 2026-12-27T02:29:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-4061488
 claimed-at: 2026-12-27T02:24:42Z
@@ -32,6 +32,11 @@ review-gaps: |-
   note: limit: an epic name stays stored after its epic is gone, so an epic made again under the same name would start open; jaira has no command that deletes or renames an epic.
 test-verdict: "pass: at 9919eeb59 go build+vet core/web, go test -race core/web core/release internal/wintrap, core/role shipped test all RC=0; npm test 521/521; e2e file 259/260, the one failure (note-asked-first, Board move dialog, not epics) passed 3/3 alone; committed dist equals a fresh build; DoD 1-7 verified; tried on a throwaway board at 1440 and 390px: folded start, button, by hand, reload, filter on/off, new epic, keyboard, two repos, broken and refused storage, no page errors; button sits right in the heading; two tabs: last write wins (edge note)"
 hunt-verdict: "pass: bughunt done at 9919eeb59, 1 change (two tabs overwrite remembered folds, not a blocker, note for the person), 0 pre-existing"
+review-verdict: "accept: every definition-of-done item holds in the code and in the running page, no blocker; one open edge (two tabs, the last write wins). The whole Go suite was not run here: it runs once per branch."
+review-round: 1
+review-verdict-gaps: |-
+  note: edge: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte:44 - two tabs of the same repository overwrite each other: tab 1 unfolds alpha, tab 2 unfolds gamma, after a reload alpha is folded again (seen in Chromium and Firefox). Only a view choice is lost. Not marked fix-now: reading the stored list again before each write, as the testing note proposes, makes the other tab's lists open here too, and forgets earlier unfolds where storage is refused, so it needs a rule first.
+  note: limit: an epic name stays stored after its epic is gone, so an epic made again under the same name would start open; jaira has no command that deletes or renames an epic.
 ---
 
 # Web board: collapse or expand all epics on the Epics page with one click
