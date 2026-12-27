@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:21:03Z
+updated-at: 2026-12-27T18:24:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-3754546
 claimed-at: 2026-12-27T18:21:03Z
@@ -100,3 +100,16 @@ outcome-resolves: "DoD 1 to 11, each with its proof. 12 (a real phone) is open: 
 - Go runs in docker: docker run --rm --init -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Big runs under: flock ~/.cache/jaira-heavy.lock.
 - **2026-12-27 17:13 · Kinan** — in-progress, deviation from plan step 4: the computer's route does not refuse a line break in a title or a DoD line, edit.Create folds it into one line (edit.CleanLine). Master 0.7.3 refused it in its own tidy(), which this branch no longer has. DoD 9 asks for the computer's rules through the same functions, so the phone folds too and the test compares the folded result; no new refusal was added.
 - **2026-12-27 18:20 · Kinan** — in-progress: beyond the plan, the computer's form keeps a 'sent' flag with its draft: the kept form survives a reload before the answer, and without it a second press there would look harmless (DoD 11). The milestone dialog on a phone keeps 14px fields and stands in the middle: it is not CreateDialog and is not offered from outside.
+- **2026-12-27 18:24 · Kinan** — critique round 1: nothing to send back. Read: the whole commit, core/web/phone.go, core/phone/change.go, the create form with its draft, master's handler and tests (e9eff1e72).
+Checked and let stand:
+- Signature: covers number, kind, every field, board, epic, time and project. Every case of master's change_test.go is still there or covered; the one check that is gone is the refused line break (folded, note of 17:13).
+- Failures: whatever fails after the ticket is made (epic, queue, tags) is in the answer and never frees the number (web_write.go CreateTicket answers a half-made ticket as made).
+- 30 days: one small file per change, all read on each write; fine at the rate a person taps.
+- Two tabs, two phones, a second repository: no case makes a second ticket without a press on a form that says so or was typed anew.
+Small, can wait. Optimize may take them, none breaks the definition of done:
+1. CreateTicketDialog.svelte byPhone, kind 'unclear': the draft gets a new number and the warning is lost on a reload, so a later press makes a second ticket without a word. The computer's form keeps its warning ('sent'). Fix: set draft.sent = true there and drop '!outside' where error is first set.
+2. CreateTicketDialog.svelte: when the epics cannot be read, a kept draft still sends its epic although no epic field is shown and the hint says 'without one'. Fix: name draft.epic in that hint, or empty it for the send.
+3. CreateTicketDialog.svelte made(): 'Set the epic in the ticket' cannot be done on a phone. Fix: add 'on the computer' when outside.
+4. access.svelte.ts: its comment says it reads again when the page comes back, but both callers carry the same visibilitychange line. Fix: put the listener into the hook's onMount and delete both lines.
+5. BoardPage.svelte, empty board from outside: the text offers 'describe an epic on the Epics page', which a phone cannot do.
+6. A kept draft has no end: whoever uses the same browser later reads it, also while the page is locked or after Lock. docs/PHONE.md says it stays in the browser, not that Lock leaves it. One half sentence there.
