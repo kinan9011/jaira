@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:04:56Z
+updated-at: 2026-12-27T02:08:16Z
 updated-by: Kinan
 claimed-by: DZQ75T-1806174
 claimed-at: 2026-12-27T02:04:56Z
@@ -41,6 +41,13 @@ claimed-at: 2026-12-27T02:04:56Z
 - [ ] A refused or failed create keeps the typed text, and pressing Create twice makes one ticket
 - [ ] The empty board offers 'Create ticket'
 - [ ] Go tests and e2e tests cover it, also at 390px; release note, design spec and the unreleased notes that say a person creates epics only are corrected; dist rebuilt
+- [ ] Release notes, a page with nothing of its own to create, shows no create button either, and n does nothing there; a page added later gets one by one entry in one table, and none without it
+- [ ] Where nothing can be written the button does not pretend: broken repository, or board not loaded yet: shown but off, n and the command list offer nothing; page opened through --allow-host: no button, no n, no command, no 'Create ticket' on the empty board. The server still answers 403 there
+- [ ] Ticket input, checked in Go and in the form: only spaces or blank lines count as missing, blank definition of done lines are dropped, NUL is refused with 400, quotes, umlauts, CRLF and several lines of context arrive unchanged; a board template neither fills in a missing field nor moves the ticket to another board
+- [ ] Half failures: a create whose answer is lost says the ticket may already exist and to look on the board first; a ticket made but not put into its epic is reported as made, with the reason, and that dialog offers no second Create
+- [ ] The dialog writes to the repository and board it was opened on, also when the page behind it changes; a predecessor milestone taken away meanwhile is refused by the server, never silently turned into a swimlane of its own
+- [ ] acceptance rule: telling the person to look before pressing Create again is better than making a second ticket
+- [ ] seen by a person: on a real phone-sized screen the ticket form can be filled in and sent with the on-screen keyboard open
 
 ## Options
 
