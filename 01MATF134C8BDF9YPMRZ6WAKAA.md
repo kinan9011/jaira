@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:24:22Z
+updated-at: 2026-12-27T11:24:24Z
 updated-by: Kinan
 claimed-by: "DZQ75T-858691"
 claimed-at: 2026-12-27T11:18:22Z
@@ -237,3 +237,4 @@ Not skipping optimize: the fix since the review at ebb397c05 is 347 added lines,
 Gates: the two hunt/worktree tests of internal/cli, internal/wintrap, core/role check ok. Not run: all of internal/cli, the whole suite, e2e.
 - **2026-12-27 11:24 · Kinan** — bughunt: change: internal/cli/web_move.go:112 - class (edge, refuses wrongly): two checkouts that each hold a commit the other lacks both owe a hunt, but only the newest hunt note is read (hunt.go newestHunt), so no single hunt can satisfy both and running the named bughunt never clears it; only --force or removing the worktree does. Refusal does not say which checkout. Examples: (a) branch squash- or rebase-merged into the served checkout, worktree left behind, hunted at served head: 409; (b) branch amended after a second (detached review) worktree was made on the old head: 409; (c) merged, fix on served hunted there, then one empty/board-only commit naming the id on the branch (nothing unhunted): 409 - board-only and file-history commits count in holds(). Only tickets with no current file served. How likely: low in this repo (no-ff merges), higher where a team squash-merges and keeps worktrees. ran: scratch cases added to TestWebHuntGateOverEveryPlaceOfTheTicket, a b c all 409 on ref and behind
 - **2026-12-27 11:24 · Kinan** — bughunt: change: internal/cli/web_move.go:112,128 - class (edge, lets unhunted work through): checkouts are ranked by commits only, so uncommitted code in a ticket worktree is ignored when the served checkout has the same or more ticket commits and its hunt passes; before this change the worktree was judged and read unknown (refused). Example: branch merged into served, hunted there, then an uncommitted edit to code.go in the worktree: move to signoff answers 200. A person gets there by dragging a ticket while a fix is still uncommitted in its worktree; rare. ran: scratch case in the same test, 200 and ref written on ref and behind
+- **2026-12-27 11:24 · Kinan** — bughunt: change: internal/cli/web_move.go:95-101 - class (edge, wrong record, neither lets through nor refuses): DeriveCommits now unions every worktree of the ticket, where it took one tree chosen by fewest branch parts before, so a leftover review/detached worktree adds pre-amend or pre-rebase shas to the ticket's commits list on move and on reject (web_write.go:329). A person gets there by amending after a second worktree exists; rare. read
