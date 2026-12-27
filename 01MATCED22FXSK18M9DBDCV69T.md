@@ -18,14 +18,14 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:24:52Z
+updated-at: 2026-12-27T13:27:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-243028
 claimed-at: 2026-12-27T13:24:52Z
 outcome-what: "Swipe / List switch for the lanes below 760px; List shows filled lanes below each other, unfoldable, kept per browser and repository; keys step over cards on screen only"
 outcome-why: "the web-board merge dropped upstream's N5VFPB switch; 14 lanes are slow to swipe"
 outcome-resolves: "all seven items: switch and list in Board.svelte, kept state via view.ts, inSight() for keys and m, e2e at 390px, spec and release note N5VFPB, dist rebuilt; npm test 534/534, e2e 278/278"
-review-summary: none
+review-summary: "On a window narrower than 760px the board now has a \"Show lanes as: Swipe / List\" switch above the lanes. Swipe is the board as it was. List drops the flow map and puts every lane that holds a card below the other, folded; a tap on the lane name unfolds its cards, and File away and the read-only mark stay on the lane header. While a filter or \"needs me\" is on, every lane with a match is open, and what is folded then is forgotten when the filter changes. The browser remembers the view for all repositories and the open lanes per repository; a tap writes only its own lane, so two tabs do not undo each other. The keys j, k, the arrows and m now skip cards in folded lanes. Wide windows draw the same board as before from the same card code, moved into a shared snippet. The merge of feat/web-board fits: its create buttons, its \"just created\" ticket and this switch work side by side."
 review-gaps: "Removed in Board.svelte: three list styles with no visible effect (min-width and min-height on .lanes; width on .lead and .lane). Left: view.ts and its test equal f632334c1 on purpose, so its storage try/catch beside shared/lib/theme.ts readSetting/writeSetting and toggled beside move-ticket toggle stay double; the 759px media query beside app/model/layout.svelte.ts (a widget may not import from app). No dead code found."
 test-verdict: "pass: on b4a88b50a npm test 538/538, e2e 286/286, dist = fresh build, go vet clean, go test ./... 47 ok, only the 2 known TestReap*SSHAlias fail (also alone); DoD 1-7 verified; 390px touch by hand in Chromium and Firefox ok; change writes only localStorage, two tabs and two repos keep both; broken/refused storage give Swipe (e2e); not checked: finger drag, real phone, screen reader"
 hunt-verdict: "pass: bughunt done at b4a88b50a, 2 change (both edges, no blocker: folded lane keeps picked cards picked; File away gone under a filter hiding the last lane, already settled), 0 pre-existing"
