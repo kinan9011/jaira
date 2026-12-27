@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:58:19Z
+updated-at: 2026-12-27T17:58:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -79,7 +79,7 @@ claimed-at: 2026-12-27T16:34:05Z
 - [x] Ask.svelte kind 'accept': one label with a native checkbox per open criterion and its proof, none ticked, ticks kept by number and text so a changed text loses its tick; the button sends the ticked ones through accept() with the version, lane and question the dialog opened on; a refusal stays in the dialog. Escape while it writes is held, as for the others. e2e: 'Accept with open criteria asks for each one' (none ticked, one of two refuses and ticks nothing, both land with proof), over ref, behind and file; 'a criterion reworded meanwhile refuses the press and loses its tick'
 - [x] e2e with a bare remote: Accept from the page on a checkout behind with the commits only on the remote lands; the refusal for commits nowhere names no 'jaira' command the page can replace
 - [x] core/release/notes/2YEXWV.md (Accept dialog, commits from the remote, fetch on press, hunt over remote branches and for a file too, new API fields confirm and fetch_error); docs/superpowers/specs/2026-12-19-web-board-design.md: the POST move row, Decision box, Dialogs, What a decision names
-- [~] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/gitrepo, core/gitref, core/move, core/edit, core/web, internal/cli, and .jaira/tests-always
+- [x] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/gitrepo, core/gitref, core/move, core/edit, core/web, internal/cli, and .jaira/tests-always
 
 ## Progress
 - **2026-12-27 16:27 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
