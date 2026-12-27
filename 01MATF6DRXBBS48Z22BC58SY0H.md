@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:55:58Z
+updated-at: 2026-12-27T23:56:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: TestWebEditsATicketWithoutACurrentFile checks the file here and assignee/assigned_by after every write; e2e held() unchanged
 - [x] Remote not reachable, or changed by somebody else meanwhile: the page says so, writes nothing and keeps the typed text
   proof: TestWebEditThatCannotBeWrittenWritesNothing, TestWebFilingHalfFailures; e2e 'survives an unreachable remote' and 'a teammate writes a ticket ... while it is edited'
-- [ ] The panel and the card no longer call such a ticket read only or name 'jaira pull'
+- [x] The panel and the card no longer call such a ticket read only or name 'jaira pull'
+  proof: core/web/ui/src entities/ticket/model/behind.ts, features/edit-ticket/model/places.ts, wording.test.ts; TestWebNoAnswerNamesJairaPull
 - [ ] Go tests, an e2e test, release note and design spec cover it
 - [ ] File away works on such a ticket too, as the panel offers it for one with a file: only from the last lane and with no open after-done step
 - [ ] After Archive or File away the only new file is the filed copy in .jaira/archive or .jaira/logbook, as for a ticket with a file; .jaira/tickets has none, and Undo leaves none there either
