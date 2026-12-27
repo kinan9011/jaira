@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:46:26Z
+updated-at: 2026-12-27T17:46:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205069
 claimed-at: 2026-12-27T17:07:48Z
@@ -36,7 +36,8 @@ claimed-at: 2026-12-27T17:07:48Z
   proof: TestWebWaitingKnowsEveryNameOfMine: gitad, gitada2, Ada, Ada Lovelace, gitada@example.org are not listed
 - [x] The waiting page and the board agree on which tickets are the person's own, by one shared rule
   proof: internal/cli/web_waiting.go uses coreidentity.Matcher like web_board.go; same test compares list and gone with card.AssigneeMe
-- [ ] A release note tells the reader about it
+- [x] A release note tells the reader about it
+  proof: core/release/notes/BA08NR.md
 
 ## Options
 
