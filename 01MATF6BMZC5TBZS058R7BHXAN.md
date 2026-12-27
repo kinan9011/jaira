@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:12Z
+updated-at: 2026-12-27T21:11:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -36,7 +36,8 @@ assigned-by: Kinan
   proof: TestWebClaimsATicketWithoutACurrentFile/ref; e2e Claim and Release in the panel
 - [x] The same works for a ticket whose file here is older than its ref, and no unsent change in that file is lost
   proof: behind subtests of TestWebClaimsATicketWithoutACurrentFile and TestWebMovesACardWithoutACurrentFile (untouched()); TestWebClaimAndMoveOnAnOvertakenQueuedWrite
-- [ ] No ticket file is left in the served checkout, and only an action that sets the assignee changes it
+- [x] No ticket file is left in the served checkout, and only an action that sets the assignee changes it
+  proof: untouched() in internal/cli/web_ref_decide_test.go; TestWebMovesACardWithoutACurrentFile, TestWebClaimsATicketWithoutACurrentFile (assignee kept)
 - [ ] Remote not reachable, or changed by somebody else meanwhile: the page says so and writes nothing; one such ticket in a bulk move does not stop the others
 - [ ] Go tests, an e2e test, release note and design spec cover it
 - [ ] Assignee on a ref, as on a file: a move that takes up a card of nobody (drag, picker, bulk) claims it for the person on the page, and assigned-by says so; a decision (a move out of a lane a question or a person holds, an answer, Accept) keeps the assignee, also nobody; a refused move sets none. One table test over ref and behind
