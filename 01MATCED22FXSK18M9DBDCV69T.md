@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:12Z
+updated-at: 2026-12-27T12:37:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -55,7 +55,7 @@ claimed-at: 2026-12-27T11:39:52Z
 - [x] e2e/move.e2e.ts, a case in its own browser context (390x844, storage of its own, pageerror into `errors`): Swipe first; List shows filled lanes only, folded, no flow map; Enter on a lane button unfolds it (aria-expanded, card seen); File away shows on a folded last lane; reload keeps view and lane; a filter unfolds each lane with a match, one folded there is as left before once the filter is gone; j and m skip a folded lane; no sideways scroll; at 1200px the normal board, back at 390px List; broken storage and refused storage give Swipe.
 - [x] Same e2e file: with a mouse at 390px in List, drag a card onto the header of a folded filled lane and check the lane with onDisk().
 - [x] Docs, same commit: docs/superpowers/specs/2026-12-19-web-board-design.md, sections Board (switch, List, what is kept and where, filter), Flow map (not drawn in List), Drag and drop (folded lane is a target, an empty one is not there: use Move), Key map (keys step over cards on screen). core/release/notes/N5VFPB.md stays one line; say filled lanes and that a filter unfolds the matches.
-- [ ] Checks: npm ci, npm test, npm run build in core/web/ui, then go build the binary (dist is embedded) and run the new e2e cases plus the drag, picker and File away ones with --test-name-pattern; the two always-run go tests of the lane payload. Commit dist with the source. The full npm run e2e belongs to the whole-suite run before acceptance, so item 4 stays open until then. When feat/rnhvrk is merged, rebuild dist instead of merging it by hand.
+- [x] Checks: npm ci, npm test, npm run build in core/web/ui, then go build the binary (dist is embedded) and run the new e2e cases plus the drag, picker and File away ones with --test-name-pattern; the two always-run go tests of the lane payload. Commit dist with the source. The full npm run e2e belongs to the whole-suite run before acceptance, so item 4 stays open until then. When feat/rnhvrk is merged, rebuild dist instead of merging it by hand.
 
 ## Progress
 - **2026-12-27 11:39 · Kinan** — Why the plan looks like this. No question is open: the original (Board.svelte at f632334c1) decides the switch, empty lanes left out, lanes folded at first, filter folds not kept, no lane strip in List.
