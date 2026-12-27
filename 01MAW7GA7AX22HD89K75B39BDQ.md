@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T22:22:37Z
+updated-at: 2026-12-27T22:22:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1109150
 claimed-at: 2026-12-27T22:21:53Z
@@ -153,3 +153,4 @@ For whoever repeats the ended session: move Date.now forward for the press, set 
 - Limit, let stand: after 'unclear' the person reads 'look at the board' twice (core/phone/change.go:113 and the added warning). Same advice, no contradiction, no code needed.
 - Limit, older than this fix: while a send message stands, the dialog does not show why a Face ID unlock failed (CreateTicketDialog.svelte:160, error before signing.unread). The Unlock button stays and nothing is sent.
 - Read, not run: no test, no build, no browser.
+- **2026-12-27 22:22 · Kinan** — optimize, third pass, judged 02711df98..18f456999: no code changed. tell(), isUntouched and look each have more than one use; nothing is orphaned. Run: core/web 110, internal/wintrap 6, core/role shipped-version 1, all green. Not run: npm test and e2e, because the page did not change; the whole suite.
