@@ -22,14 +22,14 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:17:01Z
+updated-at: 2026-12-27T11:17:03Z
 updated-by: Kinan
 claimed-by: "DZQ75T-810168"
 claimed-at: 2026-12-27T11:14:57Z
 outcome-what: "Web board decisions name the version begun on, carried over the page's own writes. On a ref, Accept and Reject merge the ticket's commits of the served checkout and every worktree of the ticket. The hunt gate asks each of those places whose commits no other one holds; of places with the same commits one passing hunt is enough."
 outcome-why: "Critique: an unfetched teammate change passed as read. Testing and bug hunt: commits and hunt were judged in one worktree, not in every place that can hold the ticket's code, so unhunted code passed or hunted code was refused."
 outcome-resolves: "Stale presses answer 409 with text kept. TestWebHuntGateOverEveryPlaceOfTheTicket: stale tree, hunt run in the served checkout, deleted tree beside a second one, partly merged branch, tree without the ticket file. TestWebDecidesBesideAWorktreeThatCannotBeRead: unreadable worktrees."
-review-summary: "internal/cli/web_move.go inOwnTree env.Hunt: holds() counts merge commits as ticket work, so after a named merge into the served checkout and further hunted work on the branch review -> signoff is refused (409 needs_bughunt, 200 at 96fd5049d) and another hunt never clears it; compare the places by non-merge commits only, as gitrepo.HuntCoverage does, keep merges in DeriveCommits, add the case to TestWebHuntGateOverEveryPlaceOfTheTicket"
+review-summary: "none"
 round: 9
 back-from: critique
 back-by: lane
