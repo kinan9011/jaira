@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T00:40:59Z
+updated-at: 2026-12-27T00:41:00Z
 updated-by: Kinan
 ---
 
@@ -32,6 +32,7 @@ updated-by: Kinan
 - [ ] While a filter forces the lists open the button is disabled, and without the filter each epic is back as it was left
 - [ ] The button works by keyboard and at 390px width; covered by an e2e test
 - [ ] Release note written and dist rebuilt
+- [ ] Every epic's ticket list starts collapsed for somebody who has not chosen yet, and so does an epic created later
 
 ## Options
 
