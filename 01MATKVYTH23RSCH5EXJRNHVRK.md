@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:55:01Z
+updated-at: 2026-12-27T02:55:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -97,3 +97,4 @@ claimed-at: 2026-12-27T02:08:59Z
 - CW2X0F.md and ZRAAR3.md: RN34DW already removes the untrue 'New ticket' lines. Not touched here.
 - **2026-12-27 02:11 · Kinan** — in-progress: RN34DW not in feat/web-board at start; started without merge (no shared host test to reuse in Overview.svelte; shared/lib/host.ts added, RN34DW's local 'remote' stays until whoever merges second swaps it).
 - **2026-12-27 02:55 · Kinan** — Left the plan twice. (1) 'server unchanged' for milestones was wrong: core accepts a predecessor that exists but was taken off the roadmap, and then draws the new milestone as its own swimlane, against DoD 15. So web CreateMilestone refuses it (409), internal/cli/web_roadmap.go onRoadmap; CLI unchanged; read before CreatePlaced's lock (shortcut comment). (2) Ticket dialog also treats a 5xx answer as 'may already exist': the server can fail after writing.
+- **2026-12-27 02:55 · Kinan** — Not covered: a clicked [+] on an --allow-host page still opens its dialog (server 403, as before; only n is gone there). The [+] 'Connect an existing one' can still connect after a predecessor taken away meanwhile. Vite now warns the one chunk is just over 500 kB (500.26); not silenced. Throwaway-board browser check at 1280 and 390 done. shared/lib/host.ts duplicates RN34DW's 'remote' regex in Overview.svelte: whoever merges second uses the shared one.
