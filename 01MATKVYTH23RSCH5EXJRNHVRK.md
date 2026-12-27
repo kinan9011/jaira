@@ -1,7 +1,7 @@
 ---
 id: 01MATKVYTH23RSCH5EXJRNHVRK
 title: "Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T06:34:04Z
+updated-at: 2026-12-27T06:34:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
@@ -64,6 +64,7 @@ review-check: |-
   4. On the Board type zzz into the filter, then create a second ticket. It shows in Backlog although the filter does not match it. Change the filter to zzzz: it disappears.
   5. On the Roadmap create a milestone 'one', then a second one 'two' with Place 'After one'. An arrow goes from 'one' to 'two'.
   6. The phone (criterion 17, only you can tick it): the form is offered only at a localhost address, so --allow-host and tailscale serve do not show it. Android with USB debugging: with step 1 still running, run 'adb reverse tcp:4791 tcp:4791' on the computer and open http://localhost:4791 on the phone. iPhone: forward port 4791 through an SSH app and open the same address. Press + at the top right and fill in the form with the on-screen keyboard open. Every field can be reached and read while you type, 'Create ticket' can be reached by scrolling, and the ticket opens after you press it.
+given-back: 0 before round 2
 ---
 
 # Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone
