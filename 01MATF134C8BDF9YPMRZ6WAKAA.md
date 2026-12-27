@@ -22,18 +22,14 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T04:20:57Z
+updated-at: 2026-12-27T04:20:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-2582117
 claimed-at: 2026-12-27T04:17:29Z
 outcome-what: "Web board decides tickets on their ref (ref-only or file behind) via edit.Write/refsync.Rewrite and move.Request.Write/Check. Round 2: a move, answer or reject that names no version on a ticket with no current file is 409 and writes nothing, so a bulk move takes no such ticket; reject checks the version after the fetch (refsync.Reject); dead Reload dropped; the queued-write refusal no longer sends the person to a terminal. Merged feat/rn34dw and feat/web-board, dist rebuilt."
 outcome-why: "The panel told the person to run 'jaira pull' before they could decide; round 1 let a press land on a state the page never showed."
 outcome-resolves: "Accept, Give back and answer work on ref-only and behind tickets with no file written and assignee unchanged; a press on a state the person did not see is refused, keeps the text, and the next press lands (TestWebDecisionWithoutAVersionOnATicketThatWentStale, e2e meanwhile ref/file). Checked: concurrency (version on the written ticket, lease), error paths, input, permissions. On 0db147180: npm test 521/521, full e2e 265/265, Go ticket/refsync/edit/move/lane/web/internal cli/tui and tests-always ok, go vet ok."
-review-summary: |-
-  1. BLOCKER internal/cli/web_move.go:217 (moveOne, onRef): a move with no version is written onto a ref state the page never showed (breaks DoD 12 and 16). Pin nothing, refuse instead: onRef and in.Version == "" answers 409 "changed since the page read it; read it again", before move.Move. Same rule in internal/cli/web_write.go AddNote when n.Answers is set and the ticket has no current file; a plain note stays as it is.
-  2. internal/cli/web_move.go:314 (MoveMany): the bulk route now writes behind and ref-only tickets with no version at all. That is 7BHXAN's work and unsafe here; finding 1 refuses them again. Put the e2e 'a retry on a file older than its ref' back to a refusal that keeps the note; 7BHXAN adds a version per ticket beside from and shown.
-  3. internal/cli/web_move.go:199 and :220: Reload is dead, since Check is always set and move.Move then never calls it. Drop the field here and the nil assignment.
-  4. internal/cli/web_move.go:90 (unseen) and core/release/notes/6WAKAA.md last line: both send the person to a terminal for 'jaira fetch', though the refused request itself sends the queued write. Say that it is being sent and to read the ticket and press again.
+review-summary: none
 round: 2
 back-from: critique
 back-by: lane
