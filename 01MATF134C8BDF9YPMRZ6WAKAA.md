@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:37:15Z
+updated-at: 2026-12-27T09:37:18Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1073047"
 claimed-at: 2026-12-27T09:07:56Z
@@ -197,3 +197,4 @@ Ran: go vet; go test core/refsync, edit, move, ticket, lane, web, internal/wintr
 - **2026-12-27 09:06 · Kinan** — critique: read ebb397c05..03df0e3fd only: all three fix-now of the review of 08:50 are closed, no finding. Reject asks unseen before the switch to the ref, as move does; the commits are set inside the check, on the document that is written, so one ref write; the refused press still sends the queue (writesWith pushes after a refusal). Every line of core/release/notes/6WAKAA.md checked against the code: true. Ran: go vet internal/cli; go test internal/cli TestWeb (Reject, Decide, Decision, Accept, Note), internal/wintrap, core/release, the core/role check: green. No e2e. The fix is 64 changed lines, so optimize stays its own lane.
 - **2026-12-27 09:07 · Kinan** — optimize: read ebb397c05..03df0e3fd only, nothing to cut, no code changed. Reject reuses unseen, inOwnTree and MergeCommits; the commits are derived once, in the one ref write. No tests run in this lane: the critique ran them on this same commit.
 - **2026-12-27 09:37 · Kinan** — testing: note: edge (pre-existing, same on ebb397c05): class: a web Reject on a current file that holds an unresolved merge conflict answers 200 and closes the dialog, but the rejection never reaches the ref; example (browser, two clones): ada's unsent note on a signoff ticket, bob takes over and notes, page merges to a conflicted file (panel shows the conflict), Reject: file moves to .jaira/archive, ref stays unrejected after jaira fetch, bob does not see it, ada's note stays only in that archived file; a merge without conflict sends rejection, both writes and bob's note correctly; fix: refuse a web decision on a conflicted file, or say it is held. CLI not checked.
+- **2026-12-27 09:37 · Kinan** — testing: note: flake: TestWebBulkMoveFromIsKeyedByTicket failed once in the full docker run on 'TempDir RemoveAll cleanup: directory not empty' (no assertion), 10/10 pass alone.
