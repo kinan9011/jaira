@@ -21,10 +21,10 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:08:28.001Z
+updated-at: 2026-12-27T02:08:59Z
 updated-by: Kinan
-claimed-by: DZQ75T-1806174
-claimed-at: 2026-12-27T02:04:56Z
+claimed-by: DZQ75T-1887677
+claimed-at: 2026-12-27T02:08:59Z
 ---
 
 # Web board: each page's create button makes what the page shows: a ticket, an epic or a milestone
