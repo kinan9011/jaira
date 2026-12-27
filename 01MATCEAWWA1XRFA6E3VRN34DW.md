@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:05:45Z
+updated-at: 2026-12-27T00:22:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-3221425
 claimed-at: 2026-12-26T23:58:29Z
@@ -76,3 +76,4 @@ claimed-at: 2026-12-26T23:58:29Z
 - 'every other field stays read only' is met by the server: guard() answers 403 to every unsigned write through --allow-host. The panel does not know that today and still draws the other boxes as editable there; a save then fails with 'this address only reads'. The plan file says all other fields stay as they are, so this ticket does not change them. Hiding them would touch every control of the panel and is a ticket of its own.
 - SetAssignee holds w.mu over the network trip of a ref-only write, as Reject does. Master released it and ran the store outside the lock; here every store call is serialised on w.mu. Cost: a slow remote holds up that one board meanwhile.
 - The full Face ID press cannot run in e2e over plain HTTP (OriginOf wants https); the Go tests sign with core/phone/phonetest, the page is checked up to the Unlock button, the rest is the item for a person.
+- **2026-12-27 00:22 · Kinan** — in-progress: full Face ID press verified once with a throwaway Playwright script (CDP virtual authenticator, https://board.test routed to loopback, not committed): ref-only ticket written, lost answer written once, somebody else's assignee 409. e2e in move.e2e.ts needs channel 'chromium': the headless shell ignores --unsafely-treat-insecure-origin-as-secure. Plan note 5 was wrong: repo key and project key differ for a linked worktree, so PhoneAssignee offers no write there.
