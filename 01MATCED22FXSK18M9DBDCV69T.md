@@ -18,10 +18,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:40:00.001Z
+updated-at: 2026-12-27T12:40:23Z
 updated-by: Kinan
-claimed-by: DZQ75T-3121458
-claimed-at: 2026-12-27T12:38:07Z
+claimed-by: DZQ75T-3137219
+claimed-at: 2026-12-27T12:40:23Z
 outcome-what: "Swipe / List switch for the lanes below 760px; List shows filled lanes below each other, unfoldable, kept per browser and repository; keys step over cards on screen only"
 outcome-why: "the web-board merge dropped upstream's N5VFPB switch; 14 lanes are slow to swipe"
 outcome-resolves: "all seven items: switch and list in Board.svelte, kept state via view.ts, inSight() for keys and m, e2e at 390px, spec and release note N5VFPB, dist rebuilt; npm test 534/534, e2e 278/278"
