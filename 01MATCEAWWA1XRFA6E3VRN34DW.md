@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T03:48:44Z
+updated-at: 2026-12-27T03:48:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-1801744
 claimed-at: 2026-12-27T03:32:05Z
@@ -39,6 +39,17 @@ review-gaps: |-
   note: limit: a ref-only write holds the lock of that one board while it talks to the remote, as Reject does, so a slow remote delays its other writes
 hunt-verdict: "pass: bughunt done at 35303477e, 1 change finding (blocker: a ref-only assign skips assigned-by, handover fields and hideHome) is the known one that 6WAKAA fixes; RN34DW must not reach master without 6WAKAA; 0 pre-existing"
 test-verdict: "pass: at 35303477e go test ./... only the two TestReap*SSHAlias* fail (47 ok), npm test 521/521, e2e 260/260, dist identical; permissions, parallel writes, unreachable remote and the panel (desktop and 390px, file and ref-only, real passkey) exercised on a throwaway board, all held; DoD 9 left for a person"
+review-check: |-
+  1. In a terminal, build this change and start it on a throwaway board, port 7420 (your own jaira web on 4747 is not touched): cd ~/orca/workspaces/jaira/.worktrees/web-board-RN34DW && rm -rf /tmp/rn34dw && mkdir -p /tmp/rn34dw && docker run --rm -u "$(id -u):$(id -g)" -v "$HOME:$HOME" -v /tmp/rn34dw:/tmp/rn34dw -e "HOME=$HOME/.cache/jaira-go-home" -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /tmp/rn34dw/jaira ./cmd/jaira && export JAIRA_HOME=/tmp/rn34dw/home && git init -q --bare /tmp/rn34dw/remote.git && git init -q /tmp/rn34dw/board && cd /tmp/rn34dw/board && git remote add origin /tmp/rn34dw/remote.git && git commit -q --allow-empty -m start && git push -q origin HEAD && ../jaira init && ../jaira create "Try the assignee" --goal g --context c --dod d --assignee Kinan && ../jaira web --port 7420 --no-open --allow-host board.localhost
+  You should see 'jaira web: http://127.0.0.1:7420/'. Leave it running.
+  2. Open http://127.0.0.1:7420/ on this computer, click the card 'Try the assignee', and in the row 'assignee' replace Kinan with Anna and press Enter. You should see the line 'Read only but for the assignee', Anna stays in the box, and the goal cannot be typed into.
+  3. In a second terminal run: cd /tmp/rn34dw/board && JAIRA_HOME=/tmp/rn34dw/home ../jaira list ; ls -A .jaira/tickets
+  You should see 'Try the assignee' with Anna, and no ticket file listed.
+  4. Open http://board.localhost:7420/ on this computer (it stands for a page opened from outside) and click the same card. You should see Anna as plain text without a box, and 'To change it here: run jaira web phone add on the computer'.
+  5. Set up the phone (Tailscale must run on this computer and on the phone; it was not installed here at the review). Press Ctrl-C in the first terminal, then there: ../jaira web --port 7420 --no-open --allow-host <machine>.<tailnet>.ts.net
+  In the second terminal: tailscale serve --bg 7420 ; JAIRA_HOME=/tmp/rn34dw/home ../jaira web phone add iPhone
+  You should see 'Code: ...'. On the phone open https://<machine>.<tailnet>.ts.net/waiting, type the code, press 'Check code', then 'Register with Face ID'. The page then offers 'Unlock with Face ID to decide'. docs/PHONE.md has the same setup.
+  6. Seen by a person (definition of done 9): on the phone tap Board, open 'Try the assignee', tap 'Unlock with Face ID to change it', type Grace and press Save. You should see Face ID ask once and Grace in the box; reload http://127.0.0.1:7420/ on the computer and the ticket shows Grace there too.
 ---
 
 # Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket
