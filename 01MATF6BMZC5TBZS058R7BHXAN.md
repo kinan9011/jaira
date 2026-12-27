@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:41Z
+updated-at: 2026-12-27T21:11:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -66,7 +66,7 @@ assigned-by: Kinan
 
 <Steps, in order — filled in by the pre-process step, or by you.>
 
-- [ ] core/refsync/refsync.go: one readTicket(id) (ticket, lease, error) = Repo.Read + parseTicket + the id check of ticketOf; Pull, Release, Rewrite and Reject read through it, each keeps its own ErrNoRef wording. Test: rewrite_test.go TestARefThatCarriesAnotherTicketTakesNoWrite (four calls x another id, no ticket; ref unmoved, no file written or removed)
+- [x] core/refsync/refsync.go: one readTicket(id) (ticket, lease, error) = Repo.Read + parseTicket + the id check of ticketOf; Pull, Release, Rewrite and Reject read through it, each keeps its own ErrNoRef wording. Test: rewrite_test.go TestARefThatCarriesAnotherTicketTakesNoWrite (four calls x another id, no ticket; ref unmoved, no file written or removed)
 - [ ] core/edit/claim.go: ClaimChange and ReleaseChange, the check of a live claim plus the fields, as functions a write runs (as NoteChange); Claim and ReleaseClaim keep their order and their messages and pass them to Store.Mutate, so the CLI stays as it is. Test: core/edit TestClaimIsJudgedInsideTheWrite; the claim tests of internal/cli unchanged
 - [ ] internal/cli/web_write.go: one helper noted(id, doing, change) = edit.Write plus the version read inside the write (From) and the one it left (To); AddNote, Claim and Release go through it, the web.Writer methods Claim and Release answer *web.Noted and core/web/write.go puts it into the answer as for a note. Test: internal/cli/web_ref_decide_test.go TestWebClaimsATicketWithoutACurrentFile (ref, behind, file x claim, release; ref written, untouched(), assignee kept, noted; claimed by another session meanwhile, rejected, offline, push denied, ref gone, queued write)
 - [ ] internal/cli/web_move.go moveOne: ClaimOnPull stays on for a move on a ref unless it decides: the lane left has RequiresHumanExit or RequiresQuestion, or the move brings answers. From stays pinned, so the lane judged is the lane written. core/move is not changed. Test: TestWebMovesACardWithoutACurrentFile (ref, behind x assignee me, nobody, a colleague x todo, in-progress, human, signoff; assigned-by, gate refusals equal to those of a file, not_owner and force, hook once, untouched())
