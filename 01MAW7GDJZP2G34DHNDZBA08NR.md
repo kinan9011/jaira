@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:20:17Z
+updated-at: 2026-12-27T18:20:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-2367562
 claimed-at: 2026-12-27T17:49:02Z
@@ -64,3 +64,4 @@ test-verdict: "pass: at 6f8990fb6 go vet RC=0; full suite (test-shard 0 1) red o
 - **2026-12-27 18:20 · Kinan** — bughunt: done at 6f8990fb6 - 2 findings (0 change, 2 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/BA08NR.md internal/cli/web_waiting.go internal/cli/web_waiting_test.go
 - **2026-12-27 18:20 · Kinan** — hunt report correction: in the two findings above read web_waiting.go:49 for web_waiting.go:34, and web_waiting.go:35 for web_waiting.go:33
 - **2026-12-27 18:20 · Kinan** — bughunt: done at 6f8990fb6 - 2 findings (0 change, 2 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/BA08NR.md internal/cli/web_waiting.go internal/cli/web_waiting_test.go
+- **2026-12-27 18:20 · Kinan** — testing: of the two pre-existing bughunt notes, the case-sensitive id grep in workCommit (web_phone.go:312) is filed as 1J211N; the 'me' label resolved apart from the filter (web_waiting.go:34) stays here for the person to decide.
