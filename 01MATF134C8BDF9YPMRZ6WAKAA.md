@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:42:15Z
+updated-at: 2026-12-27T09:42:18.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2056125"
 claimed-at: 2026-12-27T09:39:29Z
-outcome-what: "Web board decisions name the version begun on, carried over the page's own writes; an own note carries it only from the version the server applied it to (POST notes answers noted {from,to}). dist rebuilt."
-outcome-why: "Critique: a note fetches before it writes on a ref, so the pre-read let a teammate's unfetched change pass as read."
-outcome-resolves: "Press after an own note that brought in a teammate's write answers 409, text kept, second press lands (e2e 'own note' ref and behind, red before; Go TestWebNoteAnswersTheVersionItWasAppliedTo). npm test 522/522, full e2e 276/276, go test core/web and internal/cli, go vet, wintrap, core/role ok."
+outcome-what: "Web board decisions name the version begun on, carried over the page's own writes. Accept and Reject on a ref look commits up in the served checkout and the ticket's worktree, so a deleted, unpruned worktree counts as none."
+outcome-why: "Critique: an unfetched teammate change passed as read. Bug hunt: inOwnTree asked only a worktree that could not answer, so Accept was refused and Reject recorded no commits."
+outcome-resolves: "Stale presses answer 409 with text kept. TestWebDecidesBesideAWorktreeThatCannotBeRead: deleted and no-repository worktree, ref and behind, merged and branch-only, Accept and Reject."
 review-summary: none
 round: 6
 back-from: testing
