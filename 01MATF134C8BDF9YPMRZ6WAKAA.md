@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:51:36Z
+updated-at: 2026-12-27T02:51:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-593515
 claimed-at: 2026-12-27T02:48:46Z
@@ -33,6 +33,10 @@ review-summary: |-
   2. internal/cli/web_move.go:314 (MoveMany): the bulk route now writes behind and ref-only tickets with no version at all. That is 7BHXAN's work and unsafe here; finding 1 refuses them again. Put the e2e 'a retry on a file older than its ref' back to a refusal that keeps the note; 7BHXAN adds a version per ticket beside from and shown.
   3. internal/cli/web_move.go:199 and :220: Reload is dead, since Check is always set and move.Move then never calls it. Drop the field here and the nil assignment.
   4. internal/cli/web_move.go:90 (unseen) and core/release/notes/6WAKAA.md last line: both send the person to a terminal for 'jaira fetch', though the refused request itself sends the queued write. Say that it is being sent and to read the ticket and press again.
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: accept, give back or answer a ticket that is only on its ref, without a terminal
