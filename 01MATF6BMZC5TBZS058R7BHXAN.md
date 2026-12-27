@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:34Z
+updated-at: 2026-12-27T21:11:36Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -50,7 +50,8 @@ assigned-by: Kinan
   proof: TestClaimIsJudgedInsideTheWrite, TestWebClaimsATicketWithoutACurrentFile/*/claimed meanwhile and rejected, TestWebClaimNamesTheVersionItWasAppliedTo, api/write.ts NOTED
 - [x] Half failures, over move, bulk, claim and release on a ref: offline, push denied, ref gone and a lost race write nothing on the ref or the file, and the page says why; in a bulk move an unreachable remote is asked once, not once per card. A file whose queued write was overtaken on the remote refuses a move, in a bulk too; a claim there goes into the file and is sent with the queue, as a note does today
   proof: TestWebClaimsATicketWithoutACurrentFile, TestWebMoveThatCannotBeWrittenWritesNothing, TestWebBulkMoveOfflineAsksOnce, TestWebClaimAndMoveOnAnOvertakenQueuedWrite; lost race: the push lease in refsync.Rewrite and edit.refWriteErr, no dedicated test per action
-- [ ] Permissions: a card of a colleague on its ref is refused with not_owner outside the lanes of a person unless forced, as with a file; through --allow-host move, claim and release answer 403
+- [x] Permissions: a card of a colleague on its ref is refused with not_owner outside the lanes of a person unless forced, as with a file; through --allow-host move, claim and release answer 403
+  proof: TestWebMovesACardWithoutACurrentFile/*/"grace"/* (not_owner, force); core/web TestHub guard rows for move, bulk, claim, release (hub_test.go)
 - [ ] Pull, Release, Rewrite and Reject of core/refsync refuse a ref that carries another ticket, or none, in one shared function; one table test over the four
 - [ ] acceptance rule: refusing a drop the person has to repeat is better than moving a ticket in a state they did not see
 
