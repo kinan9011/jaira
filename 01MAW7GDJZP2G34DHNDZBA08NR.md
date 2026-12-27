@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:19:57Z
+updated-at: 2026-12-27T18:20:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-2367562
 claimed-at: 2026-12-27T17:49:02Z
@@ -61,3 +61,4 @@ test-verdict: "pass: at 6f8990fb6 go vet RC=0; full suite (test-shard 0 1) red o
 - **2026-12-27 18:19 · Kinan** — bughunt: pre-existing: internal/cli/web_waiting.go:34 (label reused at :150) - class: the name shown as "me" is resolved apart from the names the filter counts, so it can name a person whose tickets are not mine; example: list "bob: vscode, id=<other computer>" and "carol: cc", chosen name carol, git user.name vscode: /api/waiting says me=bob, shows the vscode ticket as assigned to bob, and leaves bob tickets out (the board marks them the same way); blame: older than the ticket, the same label and ticket came out before it; ran: scratch test calling webSource.Waiting in a copy of the tree
 - **2026-12-27 18:19 · Kinan** — bughunt: pre-existing: internal/cli/web_phone.go:312 (workCommit, used by the waiting page at web_waiting.go:33) - class: the ticket id is grepped case-sensitively here while core/gitrepo/derive.go and git.go use --regexp-ignore-case; example: after "feat(A3K9QP): one", a newer "fix(a3k9qp): two" on a branch no worktree holds leaves Commit unchanged, so a phone decision on the older work is not refused; blame: 061a8fb4af (before the ticket); ran: scratch test calling workCommit before and after the lower-case commit (same value)
 - **2026-12-27 18:19 · Kinan** — hunt report: 2 findings, 0 change, 2 pre-existing, both notes on BA08NR | read whole: internal/cli/web_waiting.go, web_waiting_test.go, release note, plus the helpers they call; no earlier hunt | not checked: a phone decision end to end through the cockpit, a deleted but unpruned worktree of a ticket, and the full suite (another agent runs it); ticket waiting and helper tests passed
+- **2026-12-27 18:20 · Kinan** — bughunt: done at 6f8990fb6 - 2 findings (0 change, 2 pre-existing) in 1 module, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/BA08NR.md internal/cli/web_waiting.go internal/cli/web_waiting_test.go
