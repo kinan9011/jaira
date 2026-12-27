@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T17:10:52Z
+updated-at: 2026-12-27T17:10:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205765
 claimed-at: 2026-12-27T17:07:49Z
@@ -38,6 +38,11 @@ claimed-at: 2026-12-27T17:07:49Z
 - [ ] Create epic and Create milestone stay off the phone
 - [ ] An e2e test at 390 px covers unlock, fill in, create, and the new ticket opening
 - [ ] core/release/notes/ZRAAR3.md no longer says a phone cannot create a ticket; docs/PHONE.md and the design spec describe it; no file in a version folder is changed
+- [ ] One ticket from one form: sent twice, answered too late, reloaded before the answer, or edited after a lost answer never makes a second ticket by itself, and the phone can open the one that was made; a failed epic step does not free the number. Go and e2e tests
+- [ ] A ticket from a phone obeys the computer's rules through the same functions (complete, edit.Create): required fields, one-line title, tags, names, board, lane. A signed lane, follows or unknown field is refused. Creator is the person jaira web runs as, assignee what the form says. One Go test compares both ways
+- [ ] The draft handles: empty, very long, umlauts and line breaks, unreadable content, a storage that is full or refused, a tag or epic that is gone, another repository; it is in no request before Create is pressed
+- [ ] acceptance rule: asking the person to look at the board is better than making a second ticket, and keeping a text that is no longer needed is better than losing one
+- [ ] seen by a person: on a real registered phone through the HTTPS proxy, unlock with Face ID, fill in Create ticket with the on-screen keyboard open (no zoom, every field and Create reachable), create it, and see it open there and on the computer
 
 ## Options
 
