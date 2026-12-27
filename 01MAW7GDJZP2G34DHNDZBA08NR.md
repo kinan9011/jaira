@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T18:19:49Z
+updated-at: 2026-12-27T18:19:53Z
 updated-by: Kinan
 claimed-by: DZQ75T-2367562
 claimed-at: 2026-12-27T17:49:02Z
@@ -59,3 +59,4 @@ test-verdict: "pass: at 6f8990fb6 go vet RC=0; full suite (test-shard 0 1) red o
 - **2026-12-27 17:46 · Kinan** — Other name comparisons checked: web_board.go and web_card.go already use Matcher; web_move.go passes Aliases; the page compares only against j[assignee], which Waiting() sets to out.Me. gate, move, filter and tui comparisons are outside the waiting page. Offline remote is the same code path, not tested on its own.
 - **2026-12-27 17:47 · Kinan** — critique: nothing to send back at 51402416f. Matcher is built once per read, before the ticket loop. No other place in the web server or the waiting page decides 'mine' by one name: web_board.go and web_card.go use Matcher, web_move.go passes Aliases, phone, hub count and page all read through waiting(), the Overview gets its names from the cockpit's whoami with aliases. The page still compares with one name in waiting.ts:65, and that is right because waiting() writes out.Me into each listed ticket.
 - **2026-12-27 18:19 · Kinan** — bughunt: pre-existing: internal/cli/web_waiting.go:34 (label reused at :150) - class: the name shown as "me" is resolved apart from the names the filter counts, so it can name a person whose tickets are not mine; example: list "bob: vscode, id=<other computer>" and "carol: cc", chosen name carol, git user.name vscode: /api/waiting says me=bob, shows the vscode ticket as assigned to bob, and leaves bob tickets out (the board marks them the same way); blame: older than the ticket, the same label and ticket came out before it; ran: scratch test calling webSource.Waiting in a copy of the tree
+- **2026-12-27 18:19 · Kinan** — bughunt: pre-existing: internal/cli/web_phone.go:312 (workCommit, used by the waiting page at web_waiting.go:33) - class: the ticket id is grepped case-sensitively here while core/gitrepo/derive.go and git.go use --regexp-ignore-case; example: after "feat(A3K9QP): one", a newer "fix(a3k9qp): two" on a branch no worktree holds leaves Commit unchanged, so a phone decision on the older work is not refused; blame: 061a8fb4af (before the ticket); ran: scratch test calling workCommit before and after the lower-case commit (same value)
