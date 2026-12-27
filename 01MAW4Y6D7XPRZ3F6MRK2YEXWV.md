@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:33:14Z
+updated-at: 2026-12-27T16:33:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-478269
 claimed-at: 2026-12-27T16:28:01Z
@@ -77,3 +77,9 @@ claimed-at: 2026-12-27T16:28:01Z
 - A commit whose subject scope names only other tickets is left out: remote branches carry everybody's unmerged work, and 'fix(OTHER1): follow-up of 2YEXWV' is not this ticket's.
 - Union with the local places, not a fallback: a checkout that is behind can hold the first half of the commits.
 - A commit on a local branch without a worktree and not pushed stays refused and names the branch, as 6WAKAA settled (TestWebAcceptReadsTheTicketsOwnWorktree).
+- **2026-12-27 16:33 · Kinan** — pre-process, bug hunt: the remote branches are one more place in inOwnTree, judged as if they were checked out.
+- Accept itself never asks for a hunt (gate.CheckAdvance: only a move INTO a person's lane, not Interactive). This is about a move into signoff made on the page.
+- Today code that is only on the remote reads as 'no code changed' and passes. With the new place it owes a hunt.
+- The hunt's commit counts when any remote-tracking branch reaches it. A later ticket commit on hunted files refuses, as locally.
+- Compared by patch id: a branch rebased, hunted and not pushed must not owe a second hunt for its old copy on the remote. By sha it would, and that passes today.
+- Known edge that stays: an amended commit whose old version is still on the remote, or a squash merge without the hunted branch, is refused. Push or 'Move anyway' gets past it; a checkout of that branch would be refused too.
