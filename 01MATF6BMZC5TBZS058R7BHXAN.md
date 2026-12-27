@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T12:15:19Z
+updated-at: 2026-12-27T12:15:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-2719347
 claimed-at: 2026-12-27T12:15:19Z
@@ -46,4 +46,4 @@ claimed-at: 2026-12-27T12:15:19Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-27 12:15 · Kinan** — From 6WAKAA, to settle in the plan: (1) a bulk move needs a version per ticket beside 'from' and 'shown'; until then 6WAKAA refuses tickets without a current file there. (2) Claim-on-pull is off for every move written on the ref, so dragging an unassigned card needs that split: a decision keeps the assignee, taking up work claims. (3) The commits and the bug hunt are read from every checkout of the ticket (inOwnTree in internal/cli/web_move.go); use it, do not write a second rule.
