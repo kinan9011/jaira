@@ -1,7 +1,7 @@
 ---
 id: 01MATCEAWWA1XRFA6E3VRN34DW
 title: "Web board: change a ticket's assignee from a registered phone, and on a ref-only ticket"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,13 +20,13 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T01:59:03Z
+updated-at: 2026-12-27T01:59:06.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4063099
 claimed-at: 2026-12-27T00:48:09Z
-outcome-what: "New edit.Assign writes the assignee on a file or, ref-only, on the ref (core/edit/assign.go). PATCH with only assignee uses it; POST /api/changes takes a signed 'assign' from a registered phone and nothing else (core/web/phone.go). The ticket panel offers the box on ref-only tickets with proposed names; through --allow-host it shows the name, 'Unlock with Face ID to change it' and Save (PhoneAssignee.svelte). Release notes CW2X0F, ZRAAR3, RN34DW, PHONE.md, design spec, README, COMMANDS.md, help text; dist rebuilt."
+outcome-what: "New edit.Assign writes the assignee on a file or, ref-only, on the ref (core/edit/assign.go). PATCH with only assignee uses it; POST /api/changes takes a signed 'assign' from a registered phone and nothing else (core/web/phone.go). The ticket panel offers the box on ref-only tickets with proposed names; through --allow-host it shows the name, 'Unlock with Face ID to change it' and Save (PhoneAssignee.svelte). Release notes CW2X0F, ZRAAR3, RN34DW, PHONE.md, design spec, README, COMMANDS.md, help text; dist rebuilt. Round 2: names come from rows() of filter-board (people.ts and its test deleted), the project key is a prop, assign.go calls CleanLine; the e2e now covers the linked worktree."
 outcome-why: "The merge of master f632334c1 kept the web board's pages, so assigning from a phone and on a ref-only ticket was gone without anybody deciding it."
-outcome-resolves: "DoD 1-4 and 6-8 met and proven on the items. Run: go test of core/edit, core/web, core/phone, core/refsync, internal/cli, internal/wintrap, the core/role check (all ok, in docker golang:1.27), npm test, npm run e2e 260/260, and a one-off full Face ID press with a CDP virtual authenticator (ref-only write, lost answer written once, somebody else's assignee 409). Checked: concurrency (version on PATCH, 'was' on the phone, ref lease, file lock), error paths (push denied, offline, lost answer, rejected, behind ref), input (empty, alias, line breaks, NUL, long, quotes, umlauts, YAML words, file and ref alike), permissions (PATCH 403 through --allow-host, other project/origin/phone, no Face ID, other kinds refused). Open: DoD 5 asks for go test ./..., which the board's test rule leaves to the final run before acceptance; DoD 9 is for a person on a real phone. Differs from the plan: a linked worktree board offers no phone write (repo key and project key differ there)."
+outcome-resolves: "DoD 1-4 and 6-8 met and proven on the items. Round 2 run: go test core/edit, core/web, core/phone, core/refsync, internal/cli, internal/wintrap, the core/role check, go vet and gofmt on core/edit (all ok, docker golang:1.27), npm test 521/521, npm run e2e 260/260 under the shared lock. Checked: proposed names unchanged, linked worktree says where to write and offers no Unlock. Open: DoD 5 asks for go test ./..., left to the final run before acceptance; DoD 9 is for a person on a real phone."
 review-summary: |-
   core/web/ui/src/features/edit-ticket/model/people.ts lists assignees and creators once whatever the case; rows(data, "user") in features/filter-board/model/rows.ts already does that and is tested. Export rows from features/filter-board/index.ts, use rows(data, "user").map((r) => r.value) in widgets/ticket-panel/ui/Overview.svelte, delete people.ts, people.test.ts and the peopleOf export.
   core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte load() fetches /api/repos on mount and on every return to the page only to learn whether the board is a linked worktree; App.svelte already holds it live as repoInfo (repoInfo.project). Hand it down through TicketPanel and Overview as a prop and drop the request and the RepoInfo import.
