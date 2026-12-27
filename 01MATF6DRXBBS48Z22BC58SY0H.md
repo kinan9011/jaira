@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:11Z
+updated-at: 2026-12-27T23:56:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -49,7 +49,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: TestWebFilesATicketWithoutACurrentFile, TestWebRestoreAfterArchive; e2e 'archive, Undo, file away and delete'
 - [x] Archive, File away and Delete write only on the version the person was shown: a ticket that changed since, also one not fetched yet, is refused with 409, nothing is filed and the ref still stands
   proof: TestWebFilingAndDeletingNameTheVersion (none, old, teammate wrote without a fetch, current)
-- [ ] Delete keeps the last text of the ref, and of an old file here, in a copy outside the repository; Archive and File away keep the old file the same way. The release note names the folder
+- [x] Delete keeps the last text of the ref, and of an old file here, in a copy outside the repository; Archive and File away keep the old file the same way. The release note names the folder
+  proof: TestRemoveTakesTheRefThatWasRead, TestFileCopyKeepsTheOldFileAside, TestWebDeletesATicketWithoutACurrentFile; release note names ~/.jaira/state/<tree>/replaced/
 - [ ] Half failures, one table test: offline, push denied, lost race, ref gone, name taken in the archive, copy not writable; no ref is lost, no text is lost, the page says what happened
 - [ ] Input classes on a ref as on a file, one table test: empty value, CRLF, NUL refused, umlauts and quotes, very long, two items with the same text, a new title (the old file keeps its name)
 - [ ] Permissions: through --allow-host every one of these writes answers 403; a ticket of a colleague can be edited and filed as one with a file can, and stays theirs
