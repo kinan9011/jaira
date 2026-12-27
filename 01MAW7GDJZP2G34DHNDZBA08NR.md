@@ -1,0 +1,46 @@
+---
+id: 01MAW7GDJZP2G34DHNDZBA08NR
+title: "Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen"
+status: backlog
+ready: true
+creator: Kinan
+assignee: Kinan
+goal: "Choosing a jaira name does not make a person's own tickets disappear from 'Waiting for me'."
+context: |-
+  After a person answers 'What should jaira call you?', 'Waiting for me' loses every ticket assigned to their git name, on a board without a remote.
+  Where: internal/cli/web_waiting.go:104 compares the assignee with one name (out.Me). The board uses all names of a person (coreidentity.Aliases), so the card there still says it is theirs.
+  The git name becomes an alias only once the people list is written; without a remote there is no list. By reading, the same happens with a remote that is offline, until a later fetch.
+  Proven in the review of the merge of master 0.8.0: assignee 'gitada', chosen name 'Ada L', Waiting() went from 1 to 0 while the board card said AssigneeMe: true.
+  Master has the same bug. The web board now asks everybody without a name, so more people meet it. Kinan wants it fixed in the web board pull request.
+  Likely fix: coreidentity.Matcher(w.s.Root) at that line.
+definition-of-done: "A Go test chooses a name on a board without a remote and still finds the ticket assigned to the git name in 'Waiting for me'"
+tags:
+  - web
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-27T17:06:55Z
+updated-at: 2026-12-27T17:06:55.001Z
+updated-by: Kinan
+---
+
+# Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
+
+## Definition of Done
+
+- [ ] A Go test chooses a name on a board without a remote and still finds the ticket assigned to the git name in 'Waiting for me'
+- [ ] A ticket assigned to somebody else is not listed, also when the names look alike
+- [ ] The waiting page and the board agree on which tickets are the person's own, by one shared rule
+- [ ] A release note tells the reader about it
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
