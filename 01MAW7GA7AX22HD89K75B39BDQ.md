@@ -1,7 +1,7 @@
 ---
 id: 01MAW7GA7AX22HD89K75B39BDQ
 title: "Web board: create a ticket from a registered phone again"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T21:26:16Z
+updated-at: 2026-12-27T21:26:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-3954713
 claimed-at: 2026-12-27T21:14:58Z
@@ -44,8 +44,8 @@ review-verdict-gaps: |-
   note: edge: fix-now: DoD 11, on the computer a refusal after a lost answer drops the warning "may already exist" (core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87, draft.sent = lost); run in a browser: answer lost with the ticket made, next press refused with 409, page reloaded, no warning, next press made a second ticket; fix: keep draft.sent when it was already true before this press, show the warning with the refusal too, and extend the e2e test "what was typed into Create ticket survives"
   note: edge: fix-now: a signed request over 1 MiB is answered "the request cannot be read; reload the page", and a reload never helps (core/web/phone.go:266, readBody); run in a browser with 300000 quotes in Context; nothing is written and the text stays; fix: name the limit on *http.MaxBytesError as decode in core/web/write.go:341 does, with a Go test
   note: limit: a number is remembered for 30 days; a form whose answer was lost and that is sent again later than that makes a second ticket (core/phone/change.go:14, said in docs/PHONE.md)
-round: 2
-back-from: review
+round: 3
+back-from: critique
 back-by: lane
 back-count: 1
 ---
