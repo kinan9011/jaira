@@ -22,10 +22,10 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:09:33Z
+updated-at: 2026-12-27T08:09:59Z
 updated-by: Kinan
-claimed-by: "DZQ75T-3231787"
-claimed-at: 2026-12-27T08:04:51Z
+claimed-by: "DZQ75T-3360517"
+claimed-at: 2026-12-27T08:09:59Z
 outcome-what: "Web board decisions name the version begun on, carried over the page's own writes; an own note carries it only from the version the server applied it to (POST notes answers noted {from,to}). dist rebuilt."
 outcome-why: "Critique: a note fetches before it writes on a ref, so the pre-read let a teammate's unfetched change pass as read."
 outcome-resolves: "Press after an own note that brought in a teammate's write answers 409, text kept, second press lands (e2e 'own note' ref and behind, red before; Go TestWebNoteAnswersTheVersionItWasAppliedTo). npm test 522/522, full e2e 276/276, go test core/web and internal/cli, go vet, wintrap, core/role ok."
