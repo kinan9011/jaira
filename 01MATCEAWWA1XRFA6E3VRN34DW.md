@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:41Z
-updated-at: 2026-12-27T00:49:40Z
+updated-at: 2026-12-27T00:49:42Z
 updated-by: Kinan
 claimed-by: DZQ75T-4063099
 claimed-at: 2026-12-27T00:48:09Z
@@ -91,3 +91,7 @@ review-summary: |-
 - SetAssignee holds w.mu over the network trip of a ref-only write, as Reject does. Master released it and ran the store outside the lock; here every store call is serialised on w.mu. Cost: a slow remote holds up that one board meanwhile.
 - The full Face ID press cannot run in e2e over plain HTTP (OriginOf wants https); the Go tests sign with core/phone/phonetest, the page is checked up to the Unlock button, the rest is the item for a person.
 - **2026-12-27 00:22 · Kinan** — in-progress: full Face ID press verified once with a throwaway Playwright script (CDP virtual authenticator, https://board.test routed to loopback, not committed): ref-only ticket written, lost answer written once, somebody else's assignee 409. e2e in move.e2e.ts needs channel 'chromium': the headless shell ignores --unsafely-treat-insecure-origin-as-secure. Plan note 5 was wrong: repo key and project key differ for a linked worktree, so PhoneAssignee offers no write there.
+- **2026-12-27 00:49 · Kinan** — critique: round 1, whole diff read; three findings, all code that exists already.
+- core/web/ui/src/features/edit-ticket/model/people.ts lists assignees and creators once whatever the case; rows(data, "user") in features/filter-board/model/rows.ts already does that and is tested. Export rows from features/filter-board/index.ts, use rows(data, "user").map((r) => r.value) in widgets/ticket-panel/ui/Overview.svelte, delete people.ts, people.test.ts and the peopleOf export.
+- core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte load() fetches /api/repos on mount and on every return to the page only to learn whether the board is a linked worktree; App.svelte already holds it live as repoInfo (repoInfo.project). Hand it down through TicketPanel and Overview as a prop and drop the request and the RepoInfo import.
+- core/edit/assign.go calls CleanText, then foldLine; CleanLine in core/edit/edit.go is exactly those two. Call CleanLine(ticket.FieldAssignee, name).
