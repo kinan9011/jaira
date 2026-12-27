@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T17:58:21Z
+updated-at: 2026-12-27T17:58:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-595815
 claimed-at: 2026-12-27T16:34:05Z
@@ -102,3 +102,11 @@ claimed-at: 2026-12-27T16:34:05Z
 - Ticks go through edit.Write also for a current file, because move.Move without Write keeps the staged fields of a refused move: the ticks would stay behind. moveThrough writes nothing on a refusal. core/move needs no change.
 - version covers the whole ticket as the page showed it (its bytes: criteria, proofs, notes, lane, question), checked on the ticket that is written. It does not cover the branches, the lane files or blockers; those are read at the press. On a current file a teammate's write that is not fetched yet does not refuse (known from 6WAKAA); the next sync merges it.
 - Not in this ticket: refusals of other writes (epics, milestones, fields, claim) keep their texts; ticking plan steps in the dialog; Accept in the terminal board and the CLI.
+- **2026-12-27 17:58 · Kinan** — in-progress, where the build differs from the plan or goes past its words:
+- A file older than its ref (behind) counts as 'no current file': offline or no answer refuses it, nothing written.
+- The reword press: the dialog is on the version it opened on, so after any write meanwhile the first press is refused and the second lands. That is DoD 12, not a bug.
+- needs_commits on the page still names 'jaira set <h> commits=' (record by hand: the page has no way).
+- Refusals say 'drag the card there and press Move anyway': the Accept box has no override button of its own.
+- Bulk move result also shows fetch_error (MoveDialog), a line the plan did not name.
+- shortcut: a fetch that never returns is joined by every press until jaira web restarts (internal/cli/web_fetch.go).
+- go test ./internal/cli needs -timeout above the default 10m on a loaded machine.
