@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:15:35Z
+updated-at: 2026-12-27T02:55:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -96,3 +96,4 @@ claimed-at: 2026-12-27T02:08:59Z
 - No overlap expected: App.svelte (RN34DW, one line in TicketPanel), core/web/write.go (6WAKAA, the input types), README.md, internal/cli/web.go, web_write_test.go.
 - CW2X0F.md and ZRAAR3.md: RN34DW already removes the untrue 'New ticket' lines. Not touched here.
 - **2026-12-27 02:11 · Kinan** — in-progress: RN34DW not in feat/web-board at start; started without merge (no shared host test to reuse in Overview.svelte; shared/lib/host.ts added, RN34DW's local 'remote' stays until whoever merges second swaps it).
+- **2026-12-27 02:55 · Kinan** — Left the plan twice. (1) 'server unchanged' for milestones was wrong: core accepts a predecessor that exists but was taken off the roadmap, and then draws the new milestone as its own swimlane, against DoD 15. So web CreateMilestone refuses it (409), internal/cli/web_roadmap.go onRoadmap; CLI unchanged; read before CreatePlaced's lock (shortcut comment). (2) Ticket dialog also treats a 5xx answer as 'may already exist': the server can fail after writing.
