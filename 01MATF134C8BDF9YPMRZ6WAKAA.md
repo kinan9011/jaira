@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: testing
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:29:06Z
+updated-at: 2026-12-27T11:29:11.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-858691"
 claimed-at: 2026-12-27T11:18:22Z
