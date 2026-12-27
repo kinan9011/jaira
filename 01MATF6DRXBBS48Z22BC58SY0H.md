@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:42:49Z
+updated-at: 2026-12-27T16:42:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-660585
 claimed-at: 2026-12-27T16:38:29Z
@@ -85,3 +85,8 @@ claimed-at: 2026-12-27T16:38:29Z
 - Push refused, offline or changed meanwhile: ref, file and typed handle stay. The dialog says why.
 - Undo: none on the page, as for a file; the dialog still says "for good". A copy of the last text lies in ~/.jaira/state/<tree>/replaced/ (where jaira pull puts replaced files) and can be put into .jaira/tickets by hand. Kept because on a ref nobody has a second copy.
 - Normal delete of a current file stays queued: when a teammate wrote it meanwhile the push loses and the ref stays (core/refsync/send.go).
+- **2026-12-27 16:42 · Kinan** — pre-process, old file (behind), unsent changes and typed text.
+- Edits: written on the ref, the old file stays byte for byte. Archive, File away, Delete: the old file leaves .jaira/tickets, always with a copy in replaced/. Left there it would make Restore refuse ("already on the board") and be committed beside the filed copy. If it held something the ref never had, the page names the copy (w.late.warn).
+- A write still queued here: the file counts as current, an edit goes into it and is merged with the next send, as today. Archive, File away and Delete refuse when the ref moved past it (unseen()).
+- Typed text: drafts.ts already keeps it on every error and compares the field after a 409, three tries. Another field changed by a teammate: saved. The same field: both texts are shown. Nothing new is needed there but dropping its refusal for behind.
+- One fetch and one push per saved field under w.mu, so a slow remote slows every save. Known from 6WAKAA.
