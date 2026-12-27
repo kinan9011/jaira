@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T17:10:54Z
+updated-at: 2026-12-27T17:10:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205765
 claimed-at: 2026-12-27T17:07:49Z
@@ -71,3 +71,10 @@ claimed-at: 2026-12-27T17:07:49Z
 
 ## Progress
 - **2026-12-27 17:07 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request.
+- **2026-12-27 17:10 · Kinan** — pre-process, why the plan looks like this.
+- The assignee's way makes a new number whenever the content changes (PhoneAssignee, pending). For create that would make a second ticket after a lost answer and one edited letter. So the number belongs to the draft and survives a reload, as on master.
+- core/phone Carry frees the number when the write returns an error. Everything that can fail after the ticket exists (queueing, epic) must therefore be in the answer, not the error.
+- The epic is in the signed body: the computer sends it as a second, unsigned request, which the proxy answers 403.
+- complete() is only asked by the computer's route when follows is blank. The phone always asks it and takes no follows and no lane, or a signed request could go past the required fields or land outside the first lane.
+- From outside the button shows on the board to everybody, not only to a registered phone: which it is, is known only after a question to the server. The dialog then says how to register, as the assignee does.
+- Not a question for a person: the form keeps its text over Cancel too (definition of done 4: until created or emptied).
