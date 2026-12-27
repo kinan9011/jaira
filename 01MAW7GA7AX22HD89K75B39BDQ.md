@@ -21,10 +21,10 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T17:11:02Z
+updated-at: 2026-12-27T17:11:32Z
 updated-by: Kinan
-claimed-by: DZQ75T-1205765
-claimed-at: 2026-12-27T17:07:49Z
+claimed-by: DZQ75T-1331821
+claimed-at: 2026-12-27T17:11:32Z
 ---
 
 # Web board: create a ticket from a registered phone again
