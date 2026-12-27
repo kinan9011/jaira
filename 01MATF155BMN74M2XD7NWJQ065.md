@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:43:58Z
+updated-at: 2026-12-27T01:44:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1474159
 claimed-at: 2026-12-27T01:41:51Z
@@ -66,3 +66,4 @@ review-gaps: none
 - **2026-12-27 01:39 · Kinan** — optimize round 1 at 9919eeb59: read the whole diff, nothing changed. Duplication: storage goes through readSetting/writeSetting (core/web/ui/src/shared/lib/theme.ts). Two places read a similar stored value and stay separate: core/web/ui/src/features/create-epic/model/fresh.svelte.ts reads a list of objects from sessionStorage, core/web/ui/src/pages/waiting/model/visit.ts reads one record; a shared JSON reader would save about three lines and couple the three. Dead code: the old 'folded' record is gone completely, nothing new is uncalled. Fluff: the string filter in stored() stays, it checks a value from outside the page. Cost: the name lookups run over the handful of epics shown, not worth a Set.
 - **2026-12-27 01:43 · Kinan** — bughunt: change: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte:35-47 - class: read-modify-write on a shared store from a copy read once at mount, no re-read and no 'storage' listener; example: two tabs on the Epics page, tab 1 unfolds epic a (stored ["a"]), tab 2 unfolds b (stored ["b"]), a is folded again on the next load. Not a blocker: only a view preference is lost. ran: playwright with two pages of one context, this branch's dist served over the installed jaira web API; blame: 9919eeb59
 - **2026-12-27 01:43 · Kinan** — hunt report: 1 finding (1 change, no blocker), as a note on WJQ065 | read whole: widgets/epic-list, pages/epics, release note; read as diff only: e2e/move.e2e.ts and the design doc; dist checked by rebuild (byte-identical) | not run: the e2e suite (no Go toolchain here to build the branch binary); concurrency, error paths, input, permissions checked
+- **2026-12-27 01:44 · Kinan** — bughunt: done at 9919eeb59 - 1 findings (1 change, 0 pre-existing) in 2 modules, first hunt; concurrency, error paths, input, permissions checked; files: core/release/notes/WJQ065.md core/web/ui/dist/assets/index-DtiipYOM.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/pages/epics/ui/EpicsPage.svelte core/web/ui/src/widgets/epic-list/ui/EpicList.svelte docs/superpowers/specs/2026-12-19-web-board-design.md
