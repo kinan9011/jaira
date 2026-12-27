@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:51:01Z
+updated-at: 2026-12-27T08:52:48Z
 updated-by: Kinan
 claimed-by: "DZQ75T-513142"
 claimed-at: 2026-12-27T08:51:01Z
@@ -202,3 +202,4 @@ Read and let stand:
 2. internal/cli/web_write.go Reject: record the commits on a ticket whose file is old or that is only on its ref, as Accept does; with a test.
 3. internal/cli/web_write.go Reject: ask w.unseen as move and answer do; with a test, and name Reject in the release note line on overtaken writes.
 Ran: go vet; go test core/refsync, edit, move, ticket, lane, web, internal/wintrap, the core/role check, internal/cli (TestWeb, Reject, Move, Note, Assign); npm test 522/522; the 16 e2e tests on decisions; dist equals a fresh build; review-check done in a browser. Not run: the full e2e and the whole Go suite.
+- **2026-12-27 08:52 · Kinan** — review's three fix-now closed: note/spec say what refuses; web Reject on a ref writes commits (inOwnTree, set inside the check, so one write); Reject asks w.unseen. Also narrowed note line 3: Reject on a ref does clear the assignee. 'jaira reject' on a ref-only ticket in the CLI still records no commits (not asked, untouched).
