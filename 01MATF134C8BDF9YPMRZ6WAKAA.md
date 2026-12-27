@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:24:29Z
+updated-at: 2026-12-27T11:29:04Z
 updated-by: Kinan
 claimed-by: "DZQ75T-858691"
 claimed-at: 2026-12-27T11:18:22Z
@@ -35,8 +35,8 @@ back-from: critique
 back-by: lane
 back-count: 1
 review-gaps: "none removed in b330577f1 and b8a777d4e, by reading; no test run, as no code changed. Duplication: nothing else in core or internal lists shas without merges (HuntCoverage in core/gitrepo/git.go uses --no-merges on a range, not a list), so NoMerges stays; isFor is one rule shared by ticketsTree and inOwnTree. Dead code: none; ticketsTree keeps its caller in web_waiting.go, every field of workPlace is read. Left: HuntCheck lists each place's commits a second time after places() did; that is a few git calls per press, not a path that runs often. Left: in TestWebHuntGateOverEveryPlaceOfTheTicket merge takes a directory it ignores; a cut there changes no product code and is not worth another round of tests."
-test-verdict: "pass: at 96fd5049d, full go test ./... (docker --init, -timeout 60m) has 3 known failures only, internal/cli all green; TestReap*SSHAlias (2) fail in the run and alone, herdr worker test fails in the run and passes alone; e2e move.e2e.ts 276/276; npm test NOT repeated (git diff 03df0e3fd..96fd5049d on core/web/ui is empty, so page and dist unchanged); by HTTP on throwaway boards (ref and behind): Accept and Reject with the worktree rm -rf'd and not pruned answer 200 with the sha on the ref, unmerged answers 409 needs_commits, review->signoff with unhunted code in a worktree without the ticket file answers 409 needs_bughunt, two presses give 200+409, checkout untouched; DoD not re-ticked item by item this round, only what the two new commits touch"
-hunt-verdict: "fail: bughunt done at 96fd5049d, 2 change blockers (web review->signoff passes unhunted code: stale ticket worktree behind the served checkout; deleted unpruned tree shadows a second readable one), 0 pre-existing"
+test-verdict: "pass at b8a777d4e: whole 'go test -count=1 -timeout 60m ./...' in docker --init, RC=1 with only the two known TestReap*SSHAlias* failures in core/role (fail again rerun alone); internal/cli ok 593s, no flake. core/web/ui unchanged since 96fd5049d (git diff), so npm test and e2e not repeated. Real 'jaira web' on a throwaway board: stale tree + later unhunted served fix 409 needs_bughunt, ref unchanged; named merge + hunted fix 200; ref-only Accept and Reject in own worktree 200 with the branch commit recorded, no ticket file written; offline Accept 500 nothing written; parallel Accept and Give back one 200, one 409"
+hunt-verdict: "pass: bughunt done at b8a777d4e over b330577f1 and b8a777d4e, 3 change findings, all edges, no blocker (notes for review and the person), 0 pre-existing"
 review-verdict: "accept: no blocker; every definition-of-done item holds for a ticket that is only on its ref or has an old file here. Three fix-now edges go back once: an untrue release note line, Reject without commits, Reject on an overtaken file. For the person to know: on a current file a teammate's write that is not fetched yet does not stop a decision, as before this ticket. The whole Go suite was not run here (tests: affected)."
 review-round: 4
 review-verdict-gaps: |-
