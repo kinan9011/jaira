@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T11:02:06Z
+updated-at: 2026-12-27T11:14:34Z
 updated-by: Kinan
 claimed-by: "DZQ75T-397143"
 claimed-at: 2026-12-27T11:02:06Z
@@ -228,3 +228,4 @@ How often: 7 of about 220 ticket merges in the history of feat/web-board had lat
 - **2026-12-27 11:01 · Kinan** — critique: checked by running, no fault: a second worktree whose git is broken (.git points nowhere) and one without a ticket commit stay out of the way (hunted branch = 200); named merge with nothing after it = 200; merged a second time after the later hunt = 200; served checkout merged into the branch and hunted there = 200.
 Limit, not to be fixed here: a non-merge commit with code in the served checkout that names this ticket, even only in its body and for another ticket ("fix(ABCDEF): ..., found while working <ID>"), makes the served checkout owe a hunt of its own (409, was 200 at 96fd5049d). By the board's rule a commit that names the ticket is its work, so this follows the decision note. Way out: merge the served branch into the ticket's branch and hunt there, or force; the message names only the hunt and force, not the merge. Rare: none of the three ticket worktrees open today has such a commit.
 Not run: the whole suite, e2e.
+- **2026-12-27 11:14 · Kinan** — in-progress: critique's blocker fixed in 1326c59d1. env.Hunt compares places by non-merge commits (new gitrepo.Repo.NoMerges, rev-list --no-walk --no-merges); HuntCheck and DeriveCommits keep merges. Two cases added to TestWebHuntGateOverEveryPlaceOfTheTicket: named merge + hunted fix was 409 before, now 200; unhunted stays 409. Release note's last line now says 'merges aside'. Gates on 1326c59d1 (docker --init): go test ./internal/cli ok 564s, no flake; go test ./core/gitrepo, go vet internal/cli + core/gitrepo, wintrap, core/role check ok. No e2e, page unchanged.
