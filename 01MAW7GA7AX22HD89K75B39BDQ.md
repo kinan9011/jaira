@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:56:17Z
+updated-at: 2026-12-27T18:56:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-3852667
 claimed-at: 2026-12-27T18:24:32Z
@@ -115,3 +115,4 @@ Small, can wait. Optimize may take them, none breaks the definition of done:
 4. access.svelte.ts: its comment says it reads again when the page comes back, but both callers carry the same visibilitychange line. Fix: put the listener into the hook's onMount and delete both lines.
 5. BoardPage.svelte, empty board from outside: the text offers 'describe an epic on the Epics page', which a phone cannot do.
 6. A kept draft has no end: whoever uses the same browser later reads it, also while the page is locked or after Lock. docs/PHONE.md says it stays in the browser, not that Lock leaves it. One half sentence there.
+- **2026-12-27 18:56 · Kinan** — optimize: all six points of the critique held against the code. 2 is solved by naming the epic, not by emptying it: a changed body under the same number after a lost answer would be read as another text, and the choice was typed by a person. 1: the warning stays with the draft until a ticket is made, a later refusal on a phone does not clear it, because the first ticket may still exist. Tests: both in the existing e2e tests ('a registered phone creates a ticket', 'what was typed into Create ticket survives'); 3 and 5 are wording for the outside page and have no test. Not run: the whole suite, Firefox.
