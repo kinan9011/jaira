@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:49:02Z
+updated-at: 2026-12-27T18:18:46Z
 updated-by: Kinan
 claimed-by: DZQ75T-2367562
 claimed-at: 2026-12-27T17:49:02Z
@@ -29,6 +29,7 @@ outcome-why: "A name chosen without a remote is in no people list, so tickets as
 outcome-resolves: "DoD 1-3: TestWebWaitingKnowsEveryNameOfMine covers every own name and look-alikes and agrees with the board cards; DoD 4: release note. internal/cli passes except the known TempDir cleanup flake; wintrap, shipped-version test, vet and gofmt pass"
 review-summary: none
 review-gaps: "TestWebWaitingKnowsEveryNameOfMine: replaced its own run closure with cliOK (web_hub_test.go:496) and its identity-file write with mustWrite (updatesetup_test.go:73), same behaviour. Left: the repository setup in the test, because no helper gives a board with a git name, no remote and no lanes directory; web_waiting.go, which already calls the shared Matcher once before the loop, and whose 'who' and 'strings' are still used elsewhere in the file."
+test-verdict: "pass: at 6f8990fb6 go vet RC=0; full suite (test-shard 0 1) red only in the 4 failures known on master (TestReapLooksUpAnSSHAlias, TestReapTellsGlabTheProjectBehindAnSSHAlias, TestEnterOnAMessageOpensTheChatWithItsSender, TestTheChatKeepsItsPersonWhileTheListChanges), internal/cli ok, wintrap and core/role shipped versions ran in it apart from the 2 named Reap tests; DoD 1-4 verified (new test fails on 38fa2d824, passes here); in Chromium against 'jaira web': base lists no own ticket in /waiting after choosing a name, this build keeps git name and git email tickets with no remote, an unreachable ssh remote and a missing-path remote; bob and gitada2 not listed; name write refused gives HTTP 500, no name file, list unchanged; unreadable identity file leaves list unchanged; 2 e2e tests (name form, Waiting for me) pass; the change writes nothing, so no two-writer case"
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
