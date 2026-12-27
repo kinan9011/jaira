@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T09:38:22Z
+updated-at: 2026-12-27T09:38:25Z
 updated-by: Kinan
 claimed-by: "DZQ75T-1073047"
 claimed-at: 2026-12-27T09:07:56Z
@@ -30,8 +30,8 @@ outcome-what: "Web board decisions name the version begun on, carried over the p
 outcome-why: "Critique: a note fetches before it writes on a ref, so the pre-read let a teammate's unfetched change pass as read."
 outcome-resolves: "Press after an own note that brought in a teammate's write answers 409, text kept, second press lands (e2e 'own note' ref and behind, red before; Go TestWebNoteAnswersTheVersionItWasAppliedTo). npm test 522/522, full e2e 276/276, go test core/web and internal/cli, go vet, wintrap, core/role ok."
 review-summary: none
-round: 5
-back-from: review
+round: 6
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "none to cut in 03df0e3fd (only that commit was read). Left as it is: the commit write inside Reject's check repeats two lines of core/move apply and Store.StampCommits, but those write another document (a move, a file) and a shared helper would save nothing; inOwnTree(gate.Env{}) builds an unused Hunt closure, which costs nothing; the worktree setup in TestWebRejectOnARefRecordsTheCommits resembles the Accept test, whose order of steps differs."
