@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T22:23:12Z
+updated-at: 2026-12-27T22:24:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1129518
 claimed-at: 2026-12-27T22:23:12Z
@@ -154,3 +154,4 @@ For whoever repeats the ended session: move Date.now forward for the press, set 
 - Limit, older than this fix: while a send message stands, the dialog does not show why a Face ID unlock failed (CreateTicketDialog.svelte:160, error before signing.unread). The Unlock button stays and nothing is sent.
 - Read, not run: no test, no build, no browser.
 - **2026-12-27 22:22 · Kinan** — optimize, third pass, judged 02711df98..18f456999: no code changed. tell(), isUntouched and look each have more than one use; nothing is orphaned. Run: core/web 110, internal/wintrap 6, core/role shipped-version 1, all green. Not run: npm test and e2e, because the page did not change; the whole suite.
+- **2026-12-27 22:24 · Kinan** — hunt report: 0 findings, nothing filed | follow-up hunt, read as a diff since 02711df98: core/web/phone.go, create-ticket dialog and draft.ts, change_test.go, move.e2e.ts, with their surroundings (core/phone/change.go, shared/api/http.ts, edit-ticket/api/phone.ts, body limit in web.go); concurrency, error paths, input, permissions checked | not run: no tests or browser run by this hunt, the findings rest on reading; rebuilt bundle checked only for the new strings, not rebuilt and compared
