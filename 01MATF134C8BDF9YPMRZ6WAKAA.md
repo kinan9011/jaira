@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:47:53Z
+updated-at: 2026-12-27T02:47:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -45,7 +45,8 @@ claimed-at: 2026-12-27T00:48:20Z
   proof: internal/cli/web_ref_decide_test.go TestWebDecisionThatCannotBeWrittenWritesNothing (written meanwhile, offline); e2e 'a decision on a ticket another clone wrote meanwhile keeps the text'
 - [x] The panel of a waiting ref-only ticket no longer tells the person to run 'jaira pull' in order to decide
   proof: core/web/ui/src/features/edit-ticket/model/places.ts readOnly; places.test.ts; e2e open() asserts no 'jaira pull' in the panel
-- [ ] Release note, and the design spec's lines on read-only tickets, say what now works
+- [x] Release note, and the design spec's lines on read-only tickets, say what now works
+  proof: core/release/notes/6WAKAA.md; docs/superpowers/specs/2026-12-19-web-board-design.md
 - [ ] Accept takes the commits from the worktree the ticket was worked in: a ref-only ticket whose commits are on its own branch, not in the served checkout, is accepted and gets its commit list; without such a worktree the refusal names the branch. Covered by a Go test
 - [ ] The old file of a behind ticket is byte for byte unchanged after a decision, also when it holds a hand edit, an uncommitted change or a write that lost a race; a write still queued here refuses the decision and says so
 - [ ] Every write on a ref does what the same write on a file does: home directory hidden as ~, handover fields ended and assigned-by set on a new assignee, updated-by stamped; one table test over file and ref
