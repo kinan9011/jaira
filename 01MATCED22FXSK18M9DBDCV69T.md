@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T11:39:18Z
+updated-at: 2026-12-27T11:39:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-1623940
 claimed-at: 2026-12-27T11:37:33Z
@@ -58,4 +58,7 @@ claimed-at: 2026-12-27T11:37:33Z
 - [ ] Checks: npm ci, npm test, npm run build in core/web/ui, then go build the binary (dist is embedded) and run the new e2e cases plus the drag, picker and File away ones with --test-name-pattern; the two always-run go tests of the lane payload. Commit dist with the source. The full npm run e2e belongs to the whole-suite run before acceptance, so item 4 stays open until then. When feat/rnhvrk is merged, rebuild dist instead of merging it by hand.
 
 ## Progress
-
+- **2026-12-27 11:39 · Kinan** — Why the plan looks like this. No question is open: the original (Board.svelte at f632334c1) decides the switch, empty lanes left out, lanes folded at first, filter folds not kept, no lane strip in List.
+Class of fault to watch: code that takes "in cols" for "on screen". List adds folded lanes, so the keyboard cursor and m would reach cards nobody sees; hence inSight(). j and k in the open ticket panel step through the data of the lane, not the screen, and stay as they are.
+Inputs named: no tickets or no match (only the page state stands there, the switch stays), a lane with logbook cards only (shown, count 0 as in Swipe), an unknown lane, 500 cards (built only when unfolded), a move by another session into a folded lane (count changes), broken or refused storage, two tabs, two repositories. Lane ids are JSON strings, so special characters are safe. Permissions, CRLF, Windows paths: do not apply, nothing is written on the server.
+Limit taken: with a filter that hides the whole last lane, List leaves that lane out and its File away with it; clearing the filter brings it back.
