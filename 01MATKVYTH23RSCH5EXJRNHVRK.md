@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:10Z
+updated-at: 2026-12-27T04:46:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -50,7 +50,8 @@ claimed-at: 2026-12-27T02:08:59Z
 - [x] The empty board offers 'Create ticket'
   proof: BoardPage.svelte empty board; e2e 'loading, a failed first read, no match, an empty board...'
 - [ ] Go tests and e2e tests cover it, also at 390px; release note, design spec and the unreleased notes that say a person creates epics only are corrected; dist rebuilt
-- [ ] Release notes, a page with nothing of its own to create, shows no create button either, and n does nothing there; a page added later gets one by one entry in one table, and none without it
+- [x] Release notes, a page with nothing of its own to create, shows no create button either, and n does nothing there; a page added later gets one by one entry in one table, and none without it
+  proof: app/model/create.test.ts maps every view in VIEWS, notes to nothing
 - [ ] Where nothing can be written the button does not pretend: broken repository, or board not loaded yet: shown but off, n and the command list offer nothing; page opened through --allow-host: no button, no n, no command, no 'Create ticket' on the empty board. The server still answers 403 there
 - [ ] Ticket input, checked in Go and in the form: only spaces or blank lines count as missing, blank definition of done lines are dropped, NUL is refused with 400, quotes, umlauts, CRLF and several lines of context arrive unchanged; a board template neither fills in a missing field nor moves the ticket to another board
 - [ ] Half failures: a create whose answer is lost says the ticket may already exist and to look on the board first; a ticket made but not put into its epic is reported as made, with the reason, and that dialog offers no second Create
