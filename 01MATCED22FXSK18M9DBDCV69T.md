@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T12:37:04Z
+updated-at: 2026-12-27T12:37:06Z
 updated-by: Kinan
 claimed-by: DZQ75T-1656100
 claimed-at: 2026-12-27T11:39:52Z
@@ -51,7 +51,7 @@ claimed-at: 2026-12-27T11:39:52Z
 - [x] Board.svelte, shared cards: move the whole `<ul class="cards">` with its li handlers, transitions and BoardCard into one snippet `cards(c)`. Keep ONE each-block and ONE <section> with data-lane, --lane and the drag handlers over `lanes`; only its inside branches: isList (list header, then cards(c) if unfolded), thin, else the Swipe header and cards(c).
 - [x] Board.svelte, list header: <header> with <h2><button aria-expanded> holding Icon down/up, lane icon, title and c.count (min-height 44px); beside that button, never inside it, the read-only mark and File away under the same `canFile`. The two extras are used by both headers, so put them in a small snippet. After folding, `await tick()` and scroll the section into view with block nearest: the header is sticky and the lane may have been folded from far down.
 - [x] Board.svelte, CSS: class:list on .board, inside the 759px media query: .lanes as a column of full width, .lane and .lead `flex: none; width: auto` (their flex-basis would become a height), no scroll snap. Tokens and .btn/.seg of this branch only.
-- [ ] Keyboard: Board.svelte exports `inSight()`: `lanes`, in List only the unfolded ones. pages/board/ui/BoardPage.svelte binds the Board and uses it in key() for moveCursor and in pick() for the cursor.id branch, falling back to cols. Leave visible() and the pruning alone: folding does not unpick, the picked bar still counts those cards. BoardPage passes `filter` as the query plus the needs-me state, since both narrow.
+- [x] Keyboard: Board.svelte exports `inSight()`: `lanes`, in List only the unfolded ones. pages/board/ui/BoardPage.svelte binds the Board and uses it in key() for moveCursor and in pick() for the cursor.id branch, falling back to cols. Leave visible() and the pruning alone: folding does not unpick, the picked bar still counts those cards. BoardPage passes `filter` as the query plus the needs-me state, since both narrow.
 - [ ] e2e/move.e2e.ts, a case in its own browser context (390x844, storage of its own, pageerror into `errors`): Swipe first; List shows filled lanes only, folded, no flow map; Enter on a lane button unfolds it (aria-expanded, card seen); File away shows on a folded last lane; reload keeps view and lane; a filter unfolds each lane with a match, one folded there is as left before once the filter is gone; j and m skip a folded lane; no sideways scroll; at 1200px the normal board, back at 390px List; broken storage and refused storage give Swipe.
 - [ ] Same e2e file: with a mouse at 390px in List, drag a card onto the header of a folded filled lane and check the lane with onDisk().
 - [ ] Docs, same commit: docs/superpowers/specs/2026-12-19-web-board-design.md, sections Board (switch, List, what is kept and where, filter), Flow map (not drawn in List), Drag and drop (folded lane is a target, an empty one is not there: use Move), Key map (keys step over cards on screen). core/release/notes/N5VFPB.md stays one line; say filled lanes and that a filter unfolds the matches.
