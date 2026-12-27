@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,15 +19,16 @@ tags:
   - web
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T03:08:11Z
+updated-at: 2026-12-27T04:16:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-744518
 claimed-at: 2026-12-27T02:52:09Z
-outcome-what: Web board decides tickets on their ref (ref-only or file behind) via new edit.Write/refsync.Rewrite and move.Request.Write/Check; ticket.Amend shared by file and ref writes; lane rules pass over behind files; page sends version and reloads on 409.
-outcome-why: "The panel told the person to run 'jaira pull' before they could accept, give back or answer a ticket worked in another worktree."
-outcome-resolves: "Accept, Give back, answer work on ref-only and behind tickets with no file written and assignee unchanged; refused or failed writes leave ref and file as they were (DoD proofs). Checked: concurrency (version, lease, queued write), error paths (denied, offline, ref gone, rejected), input (CRLF, NUL, long, umlauts), permissions (not_owner, allow-host)."
+outcome-what: "Web board decides tickets on their ref (ref-only or file behind) via edit.Write/refsync.Rewrite and move.Request.Write/Check. Round 2: a move, answer or reject that names no version on a ticket with no current file is 409 and writes nothing, so a bulk move takes no such ticket; reject checks the version after the fetch (refsync.Reject); dead Reload dropped; the queued-write refusal no longer sends the person to a terminal. Merged feat/rn34dw and feat/web-board, dist rebuilt."
+outcome-why: "The panel told the person to run 'jaira pull' before they could decide; round 1 let a press land on a state the page never showed."
+outcome-resolves: "Accept, Give back and answer work on ref-only and behind tickets with no file written and assignee unchanged; a press on a state the person did not see is refused, keeps the text, and the next press lands (TestWebDecisionWithoutAVersionOnATicketThatWentStale, e2e meanwhile ref/file). Checked: concurrency (version on the written ticket, lease), error paths, input, permissions. On 0db147180: npm test 521/521, full e2e 265/265, Go ticket/refsync/edit/move/lane/web/internal cli/tui and tests-always ok, go vet ok."
 review-summary: |-
   1. BLOCKER internal/cli/web_move.go:217 (moveOne, onRef): a move with no version is written onto a ref state the page never showed (breaks DoD 12 and 16). Pin nothing, refuse instead: onRef and in.Version == "" answers 409 "changed since the page read it; read it again", before move.Move. Same rule in internal/cli/web_write.go AddNote when n.Answers is set and the ticket has no current file; a plain note stays as it is.
   2. internal/cli/web_move.go:314 (MoveMany): the bulk route now writes behind and ref-only tickets with no version at all. That is 7BHXAN's work and unsafe here; finding 1 refuses them again. Put the e2e 'a retry on a file older than its ref' back to a refusal that keeps the note; 7BHXAN adds a version per ticket beside from and shown.
