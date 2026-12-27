@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:31Z
+updated-at: 2026-12-27T21:11:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -48,7 +48,8 @@ assigned-by: Kinan
   proof: TestWebBulkMoveOverFileRefAndBehind, TestWebBulkMoveVersionSpellings; e2e 'a retry on a file older than its ref keeps the note and lands on the next press'
 - [x] Claim and release judge the ticket that is written, after the fetch: a claim another session took meanwhile is refused with 409, a rejected ticket too; the assignee stays; a claim made in the page does not let a decision pass over a change of somebody else that came in with it
   proof: TestClaimIsJudgedInsideTheWrite, TestWebClaimsATicketWithoutACurrentFile/*/claimed meanwhile and rejected, TestWebClaimNamesTheVersionItWasAppliedTo, api/write.ts NOTED
-- [ ] Half failures, over move, bulk, claim and release on a ref: offline, push denied, ref gone and a lost race write nothing on the ref or the file, and the page says why; in a bulk move an unreachable remote is asked once, not once per card. A file whose queued write was overtaken on the remote refuses a move, in a bulk too; a claim there goes into the file and is sent with the queue, as a note does today
+- [x] Half failures, over move, bulk, claim and release on a ref: offline, push denied, ref gone and a lost race write nothing on the ref or the file, and the page says why; in a bulk move an unreachable remote is asked once, not once per card. A file whose queued write was overtaken on the remote refuses a move, in a bulk too; a claim there goes into the file and is sent with the queue, as a note does today
+  proof: TestWebClaimsATicketWithoutACurrentFile, TestWebMoveThatCannotBeWrittenWritesNothing, TestWebBulkMoveOfflineAsksOnce, TestWebClaimAndMoveOnAnOvertakenQueuedWrite; lost race: the push lease in refsync.Rewrite and edit.refWriteErr, no dedicated test per action
 - [ ] Permissions: a card of a colleague on its ref is refused with not_owner outside the lanes of a person unless forced, as with a file; through --allow-host move, claim and release answer 403
 - [ ] Pull, Release, Rewrite and Reject of core/refsync refuse a ref that carries another ticket, or none, in one shared function; one table test over the four
 - [ ] acceptance rule: refusing a drop the person has to repeat is better than moving a ticket in a state they did not see
