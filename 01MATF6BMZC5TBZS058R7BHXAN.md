@@ -1,7 +1,7 @@
 ---
 id: 01MATF6BMZC5TBZS058R7BHXAN
 title: "Web board: drag, move and claim a ticket that is only on its ref"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -19,14 +19,14 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T23:28:01Z
+updated-at: 2026-12-27T23:28:04.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1914198
 claimed-at: 2026-12-27T22:45:03Z
 assigned-by: Kinan
-outcome-what: "A web board card with no current file here is dragged, moved (also in bulk) and claimed like any other; written on its ref. POST tickets/move takes version {id: version}; claim and release answer noted; badges read 'On ref' and 'Old file'; refsync reads refs through one readTicket with the id check."
+outcome-what: "A web board card with no current file here is dragged, moved (also in bulk) and claimed like any other; written on its ref. POST tickets/move takes version {id: version}; claim and release answer noted; badges read 'On ref' and 'Old file'; refsync reads refs through one readTicket with the id check. Refusals on such a card name the drag and the panel directly; 'jaira pull' only before a command that writes the file."
 outcome-why: "Kinan does not use a terminal, so every panel action must work without 'jaira pull'."
-outcome-resolves: "Drag, picker, panel Move, bulk, Claim and Release take ref-only and behind cards with the gates of a file, claim a card of nobody when it is taken up, keep the assignee on a decision, and write nothing on a half failure. Checked: concurrency (version per card, claim judged inside the write), error paths (offline, push denied, ref gone, queued write), unusual input (id spellings, version clash), permissions (not_owner, allow-host 403). Critique round 1: each card a bulk move refuses for an unreachable remote names only itself."
+outcome-resolves: "Drag, picker, panel Move, bulk, Claim and Release take ref-only and behind cards with the gates of a file, claim a card of nobody when it is taken up, keep the assignee on a decision, and write nothing on a half failure. A refused card is forced or given its reason on the page as the refusal says (TestWebRefusedCardWithoutACurrentFileIsForced, ...TakesTheReason). Checked: concurrency, error paths, unusual input, permissions."
 review-summary: "none"
 round: 3
 back-from: testing
