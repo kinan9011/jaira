@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:17Z
+updated-at: 2026-12-27T23:56:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -55,7 +55,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: TestWebFilingHalfFailures (offline, push denied, lost race, ref gone, name taken, copy not writable)
 - [x] Input classes on a ref as on a file, one table test: empty value, CRLF, NUL refused, umlauts and quotes, very long, two items with the same text, a new title (the old file keeps its name)
   proof: TestWebInputsOnARefAsOnAFile
-- [ ] Permissions: through --allow-host every one of these writes answers 403; a ticket of a colleague can be edited and filed as one with a file can, and stays theirs
+- [x] Permissions: through --allow-host every one of these writes answers 403; a ticket of a colleague can be edited and filed as one with a file can, and stays theirs
+  proof: TestWebFilingAndDeletingNameTheVersion 'through the allowed host' (403 each); colleague grace stays assignee in TestWebFilesATicketWithoutACurrentFile and TestWebEditsATicketWithoutACurrentFile
 - [ ] acceptance rule: refusing a write the person has to repeat is better than writing, filing or deleting a text they did not see
 
 ## Options
