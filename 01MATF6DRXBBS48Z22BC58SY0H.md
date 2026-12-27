@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:13Z
+updated-at: 2026-12-27T23:56:15Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -51,7 +51,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: TestWebFilingAndDeletingNameTheVersion (none, old, teammate wrote without a fetch, current)
 - [x] Delete keeps the last text of the ref, and of an old file here, in a copy outside the repository; Archive and File away keep the old file the same way. The release note names the folder
   proof: TestRemoveTakesTheRefThatWasRead, TestFileCopyKeepsTheOldFileAside, TestWebDeletesATicketWithoutACurrentFile; release note names ~/.jaira/state/<tree>/replaced/
-- [ ] Half failures, one table test: offline, push denied, lost race, ref gone, name taken in the archive, copy not writable; no ref is lost, no text is lost, the page says what happened
+- [x] Half failures, one table test: offline, push denied, lost race, ref gone, name taken in the archive, copy not writable; no ref is lost, no text is lost, the page says what happened
+  proof: TestWebFilingHalfFailures (offline, push denied, lost race, ref gone, name taken, copy not writable)
 - [ ] Input classes on a ref as on a file, one table test: empty value, CRLF, NUL refused, umlauts and quotes, very long, two items with the same text, a new title (the old file keeps its name)
 - [ ] Permissions: through --allow-host every one of these writes answers 403; a ticket of a colleague can be edited and filed as one with a file can, and stays theirs
 - [ ] acceptance rule: refusing a write the person has to repeat is better than writing, filing or deleting a text they did not see
