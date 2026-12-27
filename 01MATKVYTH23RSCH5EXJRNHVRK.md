@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T02:08:18Z
+updated-at: 2026-12-27T02:08:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1806174
 claimed-at: 2026-12-27T02:04:56Z
@@ -75,3 +75,8 @@ claimed-at: 2026-12-27T02:04:56Z
 
 ## Progress
 - **2026-12-27 02:04 · Kinan** — env: no Go on this machine. Run Go in docker: docker run --rm -u $(id -u):$(id -g) -v ~:/home/rukawa -e HOME=/home/rukawa/.cache/jaira-go-home -e GOFLAGS=-buildvcs=false -w <this worktree> golang:1.27 go test <packages>. Node and npm are local; the page is core/web/ui, its built dist is committed. Start a full e2e or multi-package Go run as: flock ~/.cache/jaira-heavy.lock <command>. TestReapLooksUpAnSSHAlias and TestReapTellsGlabTheProjectBehindAnSSHAlias also fail on clean master.
+- **2026-12-27 02:08 · Kinan** — pre-process, the approach: one small table says per page what its button creates; ticket and epic share one dialog frame; the milestone keeps the Roadmap's own dialog.
+- The form deleted in ae982aa68 (601 lines of draft.ts) wrote the ticket at the first line typed and then merged every later edit. Not needed: this form sends once, when all is filled in.
+- A nearer model is master's features/write-ticket/ui/NewTicketForm.svelte (git show f632334c1:<path>): fields, item list, tags. Its look (tailwind, Face ID, localStorage) does not fit this page.
+- Of what PKKCQJ removed on the server only the refusal changes. CreateTicket in internal/cli/web_write.go is still complete.
+- The milestone form is not moved onto the shared frame: Esc while it is sending closes it and reports the refusal on the page, and e2e tests pin that.
