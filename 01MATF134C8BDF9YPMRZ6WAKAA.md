@@ -21,13 +21,18 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:46Z
+updated-at: 2026-12-27T02:51:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-593515
 claimed-at: 2026-12-27T02:48:46Z
 outcome-what: Web board decides tickets on their ref (ref-only or file behind) via new edit.Write/refsync.Rewrite and move.Request.Write/Check; ticket.Amend shared by file and ref writes; lane rules pass over behind files; page sends version and reloads on 409.
 outcome-why: "The panel told the person to run 'jaira pull' before they could accept, give back or answer a ticket worked in another worktree."
 outcome-resolves: "Accept, Give back, answer work on ref-only and behind tickets with no file written and assignee unchanged; refused or failed writes leave ref and file as they were (DoD proofs). Checked: concurrency (version, lease, queued write), error paths (denied, offline, ref gone, rejected), input (CRLF, NUL, long, umlauts), permissions (not_owner, allow-host)."
+review-summary: |-
+  1. BLOCKER internal/cli/web_move.go:217 (moveOne, onRef): a move with no version is written onto a ref state the page never showed (breaks DoD 12 and 16). Pin nothing, refuse instead: onRef and in.Version == "" answers 409 "changed since the page read it; read it again", before move.Move. Same rule in internal/cli/web_write.go AddNote when n.Answers is set and the ticket has no current file; a plain note stays as it is.
+  2. internal/cli/web_move.go:314 (MoveMany): the bulk route now writes behind and ref-only tickets with no version at all. That is 7BHXAN's work and unsafe here; finding 1 refuses them again. Put the e2e 'a retry on a file older than its ref' back to a refusal that keeps the note; 7BHXAN adds a version per ticket beside from and shown.
+  3. internal/cli/web_move.go:199 and :220: Reload is dead, since Check is always set and move.Move then never calls it. Drop the field here and the nil assignment.
+  4. internal/cli/web_move.go:90 (unseen) and core/release/notes/6WAKAA.md last line: both send the person to a terminal for 'jaira fetch', though the refused request itself sends the queued write. Say that it is being sent and to read the ticket and press again.
 ---
 
 # Web board: accept, give back or answer a ticket that is only on its ref, without a terminal
