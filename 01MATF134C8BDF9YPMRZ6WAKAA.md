@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T08:50:25Z
+updated-at: 2026-12-27T08:50:27Z
 updated-by: Kinan
 claimed-by: "DZQ75T-181416"
 claimed-at: 2026-12-27T08:36:47Z
@@ -197,3 +197,8 @@ Read and let stand:
 - **2026-12-27 08:36 · Kinan** — testing: note: edge: class: a decision on a CURRENT file takes no account of a teammate's write this checkout has not fetched; example (browser, real clones): page open, clone B notes STOP, no fetch here, Give back/answer lands on the local file, the write is held unsent, the page reports success; with an own note first, Give back lands in 4 of 6 runs and is refused in 2. Same on 23291b0d1 and f8f46523a (those also landed after a fetch in the own-note case, HEAD refuses it except Reject, which is the settled older one); nothing of the teammate is overwritten; known limit of critique 04:20; fix would be a fetch before judging a file decision
 - **2026-12-27 08:36 · Kinan** — testing: e2e 275/276 under load: 'Force after another session moved the ticket does not undo that move' timed out waiting for 'Move anyway'; alone 3/3 pass. The two bughunt change notes (08:13) are edges, neither a blocker; finding 2 means the release note line 'pressing again decides on what the panel shows now' does not hold when the lane or question itself changed (Cancel and reopen needed) - for the person.
 - **2026-12-27 08:50 · Kinan** — review: done at ebb397c05
+- **2026-12-27 08:50 · Kinan** — review: fix-now: no blocker, three small edges to close in one round (details in review-gaps).
+1. core/release/notes/6WAKAA.md line 7, and the design spec under "What a decision names": a changed lane needs the dialog closed and opened again; on a current file only a change that has reached this clone refuses the press.
+2. internal/cli/web_write.go Reject: record the commits on a ticket whose file is old or that is only on its ref, as Accept does; with a test.
+3. internal/cli/web_write.go Reject: ask w.unseen as move and answer do; with a test, and name Reject in the release note line on overtaken writes.
+Ran: go vet; go test core/refsync, edit, move, ticket, lane, web, internal/wintrap, the core/role check, internal/cli (TestWeb, Reject, Move, Note, Assign); npm test 522/522; the 16 e2e tests on decisions; dist equals a fresh build; review-check done in a browser. Not run: the full e2e and the whole Go suite.
