@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T19:42:20Z
+updated-at: 2026-12-27T19:42:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-1419574
 claimed-at: 2026-12-27T19:32:26Z
@@ -134,3 +134,7 @@ Small, can wait. Optimize may take them, none breaks the definition of done:
 - **2026-12-27 19:29 · Kinan** — bughunt: done at 02711df98 - 2 findings (2 change, 0 pre-existing) in 8 modules, first hunt; concurrency, error paths, input, permissions checked; files: README.md core/phone/change.go core/phone/change_test.go core/release/notes/B39BDQ.md core/release/notes/ZRAAR3.md core/web/change_test.go core/web/phone.go core/web/ui/dist/assets/index-B4N49rqY.css core/web/ui/dist/assets/index-CF2l5gEP.js core/web/ui/dist/assets/index-CLe0YLo0.css core/web/ui/dist/assets/index-TL3JuXTk.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/app/App.svelte core/web/ui/src/app/model/create.test.ts core/web/ui/src/app/model/create.ts core/web/ui/src/entities/phone/index.ts core/web/ui/src/entities/phone/model/access.svelte.ts core/web/ui/src/features/create-ticket/model/draft.test.ts core/web/ui/src/features/create-ticket/model/draft.ts core/web/ui/src/features/create-ticket/model/ticket.ts core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte core/web/ui/src/features/edit-ticket/api/phone.ts core/web/ui/src/features/edit-ticket/index.ts core/web/ui/src/features/edit-ticket/ui/PhoneAssignee.svelte core/web/ui/src/pages/board/ui/BoardPage.svelte core/web/ui/src/shared/api/http.test.ts core/web/ui/src/shared/api/http.ts core/web/ui/src/shared/ui/CreateDialog.svelte core/web/web.go core/web/web_test.go docs/COMMANDS.md docs/PHONE.md docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web.go internal/cli/web_phone_test.go
 - **2026-12-27 19:31 · Kinan** — testing: note: round 1 at 02711df98. The two e2e checks added there were seen failing in a temporary copy with their fixes reverted: move.e2e.ts:2444 (phone warning after reload) with '!outside && draft.sent', and :2305 ('as chosen before') with the old hint text. The other half of the first fix (draft.sent = true on 'unclear') was not reverted separately. Both bughunt notes are edges, not blockers, left for review and acceptance. DoD 12 (real phone) is open. Not run: full Go suite, Firefox e2e.
 - **2026-12-27 19:42 · Kinan** — review: done at 02711df98
+- **2026-12-27 19:42 · Kinan** — review: fix-now: two edges, close both before the merge.
+1. core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87: on the computer a refusal after a lost answer drops the warning 'may already exist'. Confirmed in a browser: two tickets, no warning before the last press. Keep draft.sent when it was true before this press, and show the warning beside the refusal; extend the e2e test 'what was typed into Create ticket survives'.
+2. core/web/phone.go:266 (readBody): a signed request over 1 MiB says 'the request cannot be read; reload the page'. Confirmed in a browser with 300000 quotes. Name the limit on *http.MaxBytesError, as decode in core/web/write.go:341 does; Go test in core/web/change_test.go.
+Rebuild core/web/ui/dist with the first.
