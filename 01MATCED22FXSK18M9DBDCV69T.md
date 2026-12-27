@@ -1,7 +1,7 @@
 ---
 id: 01MATCED22FXSK18M9DBDCV69T
 title: "Web board: List view of the lanes on a phone"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:27:12Z
+updated-at: 2026-12-27T13:27:14.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-243028
 claimed-at: 2026-12-27T13:24:52Z
@@ -45,6 +45,7 @@ review-check: |-
   4. Press the lane name Human Review, then reload the page - its cards show below the name, and after the reload List is still chosen and Human Review is still open, the other lanes folded.
   5. Type phone into the filter field - only lanes with a match are left, all open; press Human Review to fold it, then empty the field - all filled lanes are back and Human Review is open again, as you left it in step 4.
   6. Set the width to 1200, then back to 390 - at 1200 the switch is gone and the normal board shows every lane side by side; at 390 List is back with Human Review open.
+given-back: 0 before round 1
 ---
 
 # Web board: List view of the lanes on a phone
