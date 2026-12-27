@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T19:43:10Z
+updated-at: 2026-12-27T21:14:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-1625439
 claimed-at: 2026-12-27T19:43:09Z
@@ -142,3 +142,4 @@ Small, can wait. Optimize may take them, none breaks the definition of done:
 1. core/web/ui/src/features/create-ticket/ui/CreateTicketDialog.svelte:87: on the computer a refusal after a lost answer drops the warning 'may already exist'. Confirmed in a browser: two tickets, no warning before the last press. Keep draft.sent when it was true before this press, and show the warning beside the refusal; extend the e2e test 'what was typed into Create ticket survives'.
 2. core/web/phone.go:266 (readBody): a signed request over 1 MiB says 'the request cannot be read; reload the page'. Confirmed in a browser with 300000 quotes. Name the limit on *http.MaxBytesError, as decode in core/web/write.go:341 does; Go test in core/web/change_test.go.
 Rebuild core/web/ui/dist with the first.
+- **2026-12-27 21:14 · Kinan** — fix-now round after review, both done. Not in the review text: the phone page had the same gap on screen (a refusal after an 'unclear' answer hid the warning until reload), fixed too. An emptied form now clears draft.sent in memory as well, else text typed next in the same open dialog was saved as already sent. readBody does not reuse decode(): decode refuses unknown keys, readBody is lax. Tests seen failing without the fix: Go TestAChangeOverTheLimitSaysSo, e2e draft test (refusal step, and the emptied step against a build without only the reset line) and phone test. Unchanged: phone 'page is locked' / 'did not answer' messages still show no warning beside them. npm 'run e2e -- --test-name-pattern' does not filter; put the flag before e2e/move.e2e.ts.
