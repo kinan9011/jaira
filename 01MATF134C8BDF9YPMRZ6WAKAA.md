@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T07:58:35Z
+updated-at: 2026-12-27T07:58:38.001Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2485934"
 claimed-at: 2026-12-27T07:26:57Z
-outcome-what: "Web board decisions (Accept, Give back, Reject, answer) name the version begun on, carried over the page's own writes; web Reject also takes a ticket whose file is older than its ref. dist rebuilt."
-outcome-why: "Testing: the version was read at press time, so a teammate's write behind an open dialog or under typed text was decided on unread."
-outcome-resolves: "A change by somebody else after the decision was begun answers 409, text kept, panel refreshed, next press lands (e2e 'begun' x6, 'begins anew', own-save x2). On the final commit: npm test 522/522, full e2e 274/274, wintrap and core/role ok; on the same Go code go test core/{ticket,refsync,edit,move,lane,web} internal/{cli,tui} ok, go vet ok."
+outcome-what: "Web board decisions name the version begun on, carried over the page's own writes; an own note carries it only from the version the server applied it to (POST notes answers noted {from,to}). dist rebuilt."
+outcome-why: "Critique: a note fetches before it writes on a ref, so the pre-read let a teammate's unfetched change pass as read."
+outcome-resolves: "Press after an own note that brought in a teammate's write answers 409, text kept, second press lands (e2e 'own note' ref and behind, red before; Go TestWebNoteAnswersTheVersionItWasAppliedTo). npm test 522/522, full e2e 276/276, go test core/web and internal/cli, go vet, wintrap, core/role ok."
 review-summary: "BLOCKER core/web/ui/src/features/edit-ticket/api/write.ts:15-25 (send, EDITS): a plain note on a ref-only or behind ticket carries a teammate's unseen change into the decision, because the page reads the version from the local refs and the write fetches first - have POST notes answer the version its change was applied to (taken inside the change function in internal/cli/web_write.go AddNote) and pass that to wrote() instead of the pre-read"
 round: 4
 back-from: critique
