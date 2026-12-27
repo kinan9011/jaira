@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T05:25:20.001Z
+updated-at: 2026-12-27T05:25:28Z
 updated-by: Kinan
 claimed-by: DZQ75T-3936579
 claimed-at: 2026-12-27T05:23:20Z
@@ -128,3 +128,9 @@ back-count: 1
 - **2026-12-27 05:25 · Kinan** — critique round 1: two findings, one repair in core/milestone/roadmap.go.
 - (1) Defect, reproduced through the API in a scratch copy: 'jaira milestone create a' (not on the roadmap), 'jaira milestone create b --after a' (b is drawn as a swimlane). GET roadmap/connectable?kind=right&id=b answers after [a]; POST milestones with that answers 409 'a is no longer on the roadmap'. The server offers a place it then refuses, every time. Before this ticket it was accepted. Fix: Placement, SlotRight: first predecessor that is Placed; none: empty list, which is how b is drawn. Add the case to TestPlacementPerSlot and one web test: connectable, then create with its answer = 200.
 - (2) The refusal itself is needed (DoD 15, the Place choice can go stale), but not in internal/cli/web_roadmap.go. The header of core/milestone/roadmap.go says a [+] does the same on both screens; now the terminal accepts what the page refuses. Fix: delete onRoadmap; refuse an unplaced predecessor inside CreatePlaced and Connect, where the list is loaded under the lock. That also closes the shortcut's gap and the open 'Connect an existing one' of the 02:55 note. Only the page and the terminal board call these two; 'jaira milestone create|set --after' and EditFields do not and must keep accepting an unplaced predecessor. Do not put it into ResolveRefs, which they share. The terminal board now refuses it too: say so in RNHVRK.md if a user can see it.
+- **2026-12-27 05:25 · Kinan** — critique round 1, looked at and let stand:
+- CREATES is the one table. Header, n, Ctrl K and key list get kind or label from it through App.svelte. The empty board's fixed 'Create ticket' is fine: BoardPage only exists on the board view, and its press goes through create().
+- Ticket without follows: probed line breaks and '- [ ]' marks as dod, on top of the blank cases in the Go test; none gives a ticket that is not ready. A line of only '- [ ]' counts as text; pasted marks were left out in the 02:08 note. The rule sits in the web route only, so 'jaira create', the teamlead and follow-ups are unchanged.
+- A clicked [+] on an --allow-host page opens a dialog that ends in 403 (02:55 note): stays. Edit, colour and remove on that page do the same and DoD 12 does not name it. Hiding all roadmap writes there would be a ticket of its own.
+- Double tickets: busy is set before the first await and Esc is held; lost answer, broken-off 2xx and 5xx warn first; a failed epic step takes the form away. Create stays pressable after a lost answer, as the acceptance rule says.
+- Bundle 500.28 kB: only Vite's default warning line, served from the binary on this machine. No split, no silencing.
