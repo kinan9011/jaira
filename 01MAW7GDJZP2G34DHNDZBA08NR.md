@@ -20,7 +20,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:46:22Z
+updated-at: 2026-12-27T17:46:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1205069
 claimed-at: 2026-12-27T17:07:48Z
@@ -32,7 +32,8 @@ claimed-at: 2026-12-27T17:07:48Z
 
 - [x] A Go test chooses a name on a board without a remote and still finds the ticket assigned to the git name in 'Waiting for me'
   proof: TestWebWaitingKnowsEveryNameOfMine (internal/cli/web_waiting_test.go): failed before the fix, passes after
-- [ ] A ticket assigned to somebody else is not listed, also when the names look alike
+- [x] A ticket assigned to somebody else is not listed, also when the names look alike
+  proof: TestWebWaitingKnowsEveryNameOfMine: gitad, gitada2, Ada, Ada Lovelace, gitada@example.org are not listed
 - [ ] The waiting page and the board agree on which tickets are the person's own, by one shared rule
 - [ ] A release note tells the reader about it
 
