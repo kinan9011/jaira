@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:03Z
+updated-at: 2026-12-27T23:56:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -43,7 +43,8 @@ claimed-at: 2026-12-27T21:30:56Z
   proof: core/web/ui/src entities/ticket/model/behind.ts, features/edit-ticket/model/places.ts, wording.test.ts; TestWebNoAnswerNamesJairaPull
 - [x] Go tests, an e2e test, release note and design spec cover it
   proof: web_ref_edit_test.go, web_ref_file_test.go, move.e2e.ts, core/release/notes/58SY0H.md, docs/superpowers/specs/2026-12-19-web-board-design.md
-- [ ] File away works on such a ticket too, as the panel offers it for one with a file: only from the last lane and with no open after-done step
+- [x] File away works on such a ticket too, as the panel offers it for one with a file: only from the last lane and with no open after-done step
+  proof: TestWebFilesATicketWithoutACurrentFile 'file away/not in the last lane' and 'open after-done step'; core/edit/file.go fileableIn
 - [ ] After Archive or File away the only new file is the filed copy in .jaira/archive or .jaira/logbook, as for a ticket with a file; .jaira/tickets has none, and Undo leaves none there either
 - [ ] Archive, File away and Delete write only on the version the person was shown: a ticket that changed since, also one not fetched yet, is refused with 409, nothing is filed and the ref still stands
 - [ ] Delete keeps the last text of the ref, and of an old file here, in a copy outside the repository; Archive and File away keep the old file the same way. The release note names the folder
