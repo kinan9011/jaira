@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T22:28:10Z
+updated-at: 2026-12-27T22:44:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1272316
 claimed-at: 2026-12-27T22:28:10Z
@@ -34,12 +34,7 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: |-
-  1. removed: gitAt in internal/cli/web_fetch.go, now gitref.Remotes and gitrepo.Repo.Branch
-  2. removed: test helper git2 in core/gitrepo/derive_test.go, the same as shell in addworktree_test.go
-  3. folded: fetchFor returns fetchOutcome, no copying field by field in Move and MoveMany; expected texts in web_accept_test.go that the loop replaced at once
-  4. fixed: a refusal for a ticket with no current file here names 'jaira pull <id>' before 'jaira dod', 'jaira set' and 'jaira receipt', which refuse without it
-  5. left: the process group kill in core/queue/run_unix.go is a different thing (process tree, guard, usage), not shared with core/gitref/kill_unix.go
+review-gaps: "Round 4, diff 7d3ea671e..12a3225b4 only. Removed: in web_move.go the check for a missing IsMine (newRefSyncer always sets it) and its one-use variable; whether a pull needs --steal is now worked out only for a refused move, beside noRemote, not on every move. In TestWebRefusalsOfACardThatCannotBeDragged the unused two-board setup (11 lines); an empty lane set is enough. Left: the ownership rule stands here and in refsync.Pull (Pull reads the raw ref document, a shared helper would be a new export for one line); Load then Newest in both needsBranches and moveOne (one runs before the write lock, the other inside it). No shared function renamed, no signature changed."
 test-verdict: "fail: e2e 291/293: 'Accept from the page fetches work that is only on the remote' fails 5 of 5 (words changed in 7d3ea671e, e2e not updated); DoD 6 unmet on ref/behind tickets (names a drag that is not offered); npm test 539/539, dist unchanged, Go green except the 2 known role failures; DoD 13 left for the person"
 hunt-verdict: "fail: bughunt done at 7d3ea671e, 3 change (1 blocker: web_fetch.go:40 decides the fetch from a stale file, unhunted pushed code passes into signoff), 0 pre-existing"
 ---
