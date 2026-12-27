@@ -1,7 +1,7 @@
 ---
 id: 01MAW7GA7AX22HD89K75B39BDQ
 title: "Web board: create a ticket from a registered phone again"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T23:59:20Z
+updated-at: 2026-12-27T23:59:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-3279131
 claimed-at: 2026-12-27T23:47:02Z
@@ -48,6 +48,7 @@ round: 3
 back-from: critique
 back-by: lane
 back-count: 1
+given-back: 0 before round 3
 ---
 
 # Web board: create a ticket from a registered phone again
