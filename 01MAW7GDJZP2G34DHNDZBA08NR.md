@@ -20,8 +20,10 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T17:06:55Z
-updated-at: 2026-12-27T17:07:31Z
+updated-at: 2026-12-27T17:07:33Z
 updated-by: Kinan
+claimed-by: DZQ75T-1196270
+claimed-at: 2026-12-27T17:07:33Z
 ---
 
 # Web board: 'Waiting for me' keeps tickets assigned to the git name after a jaira name is chosen
