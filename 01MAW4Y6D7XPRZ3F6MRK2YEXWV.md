@@ -22,8 +22,10 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T16:27:24Z
+updated-at: 2026-12-27T16:27:26Z
 updated-by: Kinan
+claimed-by: DZQ75T-465815
+claimed-at: 2026-12-27T16:27:26Z
 ---
 
 # Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
