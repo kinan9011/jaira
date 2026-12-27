@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T02:24:09Z
+updated-at: 2026-12-27T02:24:11Z
 updated-by: Kinan
 claimed-by: DZQ75T-1474159
 claimed-at: 2026-12-27T01:41:51Z
@@ -28,6 +28,7 @@ outcome-why: With many epics the page got very long and each list had to be fold
 outcome-resolves: "One button folds/unfolds every shown epic and follows single folds; filter disables it and leaves the remembered state; works by keyboard and at 390px; new and later epics start folded; a refusing browser still works. Checked: two tabs (last write wins, not handled), broken or refused storage, unbounded stale names of removed epics (harmless unless the same name is created again, then it opens). Tests: e2e 260/260, npm test 521/521, go test internal/wintrap core/web core/release and the role version test ok. Not run: Firefox e2e."
 review-summary: none
 review-gaps: none
+test-verdict: "pass: at 9919eeb59 go build+vet core/web, go test -race core/web core/release internal/wintrap, core/role shipped test all RC=0; npm test 521/521; e2e file 259/260, the one failure (note-asked-first, Board move dialog, not epics) passed 3/3 alone; committed dist equals a fresh build; DoD 1-7 verified; tried on a throwaway board at 1440 and 390px: folded start, button, by hand, reload, filter on/off, new epic, keyboard, two repos, broken and refused storage, no page errors; button sits right in the heading; two tabs: last write wins (edge note)"
 ---
 
 # Web board: collapse or expand all epics on the Epics page with one click
