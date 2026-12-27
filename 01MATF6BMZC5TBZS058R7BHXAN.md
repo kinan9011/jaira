@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T16:37:30Z
+updated-at: 2026-12-27T16:37:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-607760
 claimed-at: 2026-12-27T16:34:41Z
@@ -69,3 +69,7 @@ assigned-by: Kinan
 ## Progress
 - **2026-12-27 12:15 · Kinan** — From 6WAKAA, to settle in the plan: (1) a bulk move needs a version per ticket beside 'from' and 'shown'; until then 6WAKAA refuses tickets without a current file there. (2) Claim-on-pull is off for every move written on the ref, so dragging an unassigned card needs that split: a decision keeps the assignee, taking up work claims. (3) The commits and the bug hunt are read from every checkout of the ticket (inOwnTree in internal/cli/web_move.go); use it, do not write a second rule.
 - **2026-12-27 16:34 · Kinan** — Kinan, 2026-12-27: goes into the web board pull request, together with 58SY0H and 2YEXWV.
+- **2026-12-27 16:37 · Kinan** — pre-process, the three points of 6WAKAA:
+1. Version per ticket: a map {id: version} in the bulk route, like from and shown. The board JSON has no version today, so the card gets one, only where a file here is missing or old.
+2. Claim on pull: a card of nobody is claimed when it is taken up, as with a file; without that the gate refuses it for its missing assignee. Leaving a lane of a person or of a question, or answering, is a decision and keeps the assignee. That is the split 6WAKAA asked for and fits DoD 4: such a move is the action that sets the assignee.
+3. Commits and bug hunt: inOwnTree as it is. 2YEXWV adds the remote branches there; nothing for it is planned here.
