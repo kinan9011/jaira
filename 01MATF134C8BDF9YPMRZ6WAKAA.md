@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T01:43:18Z
+updated-at: 2026-12-27T02:47:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-27T00:48:20Z
 
 ## Definition of Done
 
-- [ ] In the web board, Accept and Give back work on a ticket in signoff that is only on its ref, with no 'jaira pull' before it; covered by a Go test and an e2e test
+- [x] In the web board, Accept and Give back work on a ticket in signoff that is only on its ref, with no 'jaira pull' before it; covered by a Go test and an e2e test
+  proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile; e2e 'accept, give back and answer a ticket that lies ref'
 - [ ] Answering an open question in the human lane works on a ref-only ticket in the same way
 - [ ] The same decisions work on a ticket whose file here is older than its ref, and no unsent change in that file is lost
 - [ ] The same gates apply as for a ticket on disk: a move that is refused there is refused here with the same reason, and nothing is written
