@@ -21,7 +21,7 @@ related: []
 follows: 01MAFZQTMD13789QP1Z3PKKCQJ
 commits: []
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T04:46:28Z
+updated-at: 2026-12-27T04:46:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887677
 claimed-at: 2026-12-27T02:08:59Z
@@ -78,7 +78,7 @@ claimed-at: 2026-12-27T02:08:59Z
 - [x] core/web/hub.go Board gets 'me' (w.s.Actor), filled in internal/cli/web_board.go; BoardData in entities/board/model/types.ts too. It is the preset assignee. Go test in web_hub_test.go
 - [x] app/model/create.ts: the one table view -> what is created (board: ticket, epics: epic, roadmap: milestone; no entry = no button) and its label. Unit test over all VIEWS. shared/lib/host.ts: is this page opened through --allow-host (the test RN34DW has as 'remote' in Overview.svelte; use the shared one there too after the merge)
 - [x] Header.svelte: props create (label, '' = no button) and off, instead of the fixed 'Create epic' and broken for the button. App.svelte: one function create() behind button, n, command list and empty board; it opens the ticket or epic dialog, or calls the exported create() of RoadmapPage through bind:this. KeyMap.svelte takes the label and shows the n row with it, or leaves the row out; keys.ts keeps the row with a neutral text
-- [ ] shared/ui/CreateDialog.svelte: the frame out of CreateEpicDialog (showModal, stays open while busy, focus taken back, error line, Cancel and Create, what is missing). CreateEpicDialog uses it and behaves as before: its e2e tests are the check
+- [x] shared/ui/CreateDialog.svelte: the frame out of CreateEpicDialog (showModal, stays open while busy, focus taken back, error line, Cancel and Create, what is missing). CreateEpicDialog uses it and behaves as before: its e2e tests are the check
 - [ ] features/create-ticket (new, small): CreateTicketDialog on that frame. Title, goal, context, 'Done when (one per line)', assignee as a text field with a datalist of rows(data, 'user') preset to me, tags as tick boxes of the board's tags, epic as a select of the open epics (left out when there are none; a failed read says so and does not block). Sends board as the name shown ('default' too, so a template cannot choose another). A pure model/ticket.ts for body and missing, with tests. The deleted draft.ts, TitleBox and DraftForm do not come back
 - [ ] After Create: POST tickets, then assignToEpic when an epic is chosen; on success refresh and open the ticket in the panel. The epic step failed: the dialog stays, without the form, and says '<handle> is created, but not put into <epic>: <reason>. Set the epic in the ticket.', with Open ticket. Lost answer: the wording of CreateEpicDialog, for the board
 - [ ] entities/board/model/columns.ts: Shown gets back one id (made) that is shown whatever filter and needs-me say; App keeps {id, repo, q, me} and passes it only while filter and needs-me are as they were at the create. Unit test
