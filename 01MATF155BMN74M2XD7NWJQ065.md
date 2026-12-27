@@ -19,7 +19,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:55Z
-updated-at: 2026-12-27T01:24:59Z
+updated-at: 2026-12-27T01:25:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-3999245
 claimed-at: 2026-12-27T00:43:27Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-27T00:43:27Z
   proof: e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts): Enter, Space, 390px; full e2e 260/260
 - [x] Release note written and dist rebuilt
   proof: core/release/notes/WJQ065.md; core/web/ui/dist rebuilt
-- [ ] Every epic's ticket list starts collapsed for somebody who has not chosen yet, and so does an epic created later
+- [x] Every epic's ticket list starts collapsed for somebody who has not chosen yet, and so does an epic created later
+  proof: core/web/ui/src/widgets/epic-list/ui/EpicList.svelte unfolded starts empty; e2e 'epics start folded, fold and unfold all at once, and are kept as the person left them' (core/web/ui/e2e/move.e2e.ts): fold-c created later is folded
 - [ ] What the person folded or unfolded, one by one or with the button, is kept in the browser per repository and is the same after a reload; where the browser refuses storage the page still works, collapsed
 
 ## Options
