@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:11:09Z
+updated-at: 2026-12-27T21:11:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -34,7 +34,8 @@ assigned-by: Kinan
   proof: e2e/move.e2e.ts 'a card on its ref or behind it is dragged, moved, bulk moved and claimed like any other'; TestWebMovesACardWithoutACurrentFile, TestWebRefusedMoveOfACardSetsNoAssignee, TestWebBulkMoveOverFileRefAndBehind
 - [x] Claim and release work on a ref-only ticket
   proof: TestWebClaimsATicketWithoutACurrentFile/ref; e2e Claim and Release in the panel
-- [ ] The same works for a ticket whose file here is older than its ref, and no unsent change in that file is lost
+- [x] The same works for a ticket whose file here is older than its ref, and no unsent change in that file is lost
+  proof: behind subtests of TestWebClaimsATicketWithoutACurrentFile and TestWebMovesACardWithoutACurrentFile (untouched()); TestWebClaimAndMoveOnAnOvertakenQueuedWrite
 - [ ] No ticket file is left in the served checkout, and only an action that sets the assignee changes it
 - [ ] Remote not reachable, or changed by somebody else meanwhile: the page says so and writes nothing; one such ticket in a bulk move does not stop the others
 - [ ] Go tests, an e2e test, release note and design spec cover it
