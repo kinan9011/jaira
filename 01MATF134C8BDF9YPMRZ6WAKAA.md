@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:48:18Z
+updated-at: 2026-12-27T02:48:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -84,7 +84,7 @@ claimed-at: 2026-12-27T00:48:20Z
 - [x] actions.svelte.ts: accept, giveBack and both answer ways send version for a ref or behind ticket, read inside the queued job from the ticket the page holds then, so an assignee saved by the same click does not refuse the Accept; a 409 keeps the text and the next press uses the refreshed ticket
 - [x] places.ts: the line for ref and behind says what works here (decide, note, assignee) and what is read only, without "jaira pull"; places.test.ts
 - [x] e2e in core/web/ui/e2e/move.e2e.ts with a bare remote: accept, give back and answer a ref-only ticket, a behind one, and one changed by another clone meanwhile (text kept, second press lands); no ticket file appears in the served checkout
-- [ ] core/release/notes/6WAKAA.md; design spec: POST move and notes rows (ref, version), the intro line "a ticket on its ref only 409", the decision box line
+- [x] core/release/notes/6WAKAA.md; design spec: POST move and notes rows (ref, version), the intro line "a ticket on its ref only 409", the decision box line
 - [ ] npm run build and commit core/web/ui/dist; npm test, npm run e2e, Go tests of core/ticket, core/refsync, core/edit, core/move, core/lane, core/web, internal/cli, internal/tui and the two commands of .jaira/tests-always (Go in docker, see the env note)
 
 ## Progress
