@@ -22,7 +22,7 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T05:45:49Z
+updated-at: 2026-12-27T05:45:52Z
 updated-by: Kinan
 claimed-by: "DZQ75T-3945051"
 claimed-at: 2026-12-27T05:24:27Z
@@ -75,8 +75,8 @@ hunt-verdict: "fail: bughunt done at f8f46523a - 1 change blocker (version taken
   proof: internal/cli/web_ref_decide_test.go TestWebMoveOfAColleaguesRefTicketIsStillRefused; core/web/web_test.go TestAllowHostReadsAndNeverWrites
 - [x] The hook and the plugin event fire once for a decision on a ref, and not for a refused one
   proof: internal/cli/web_ref_decide_test.go TestWebDecidesATicketWithoutACurrentFile (move.Moved and hookLog)
-- [ ] acceptance rule: refusing a decision the person has to press again is better than deciding on a state they did not see
-  proof: version checked inside the write (MoveInput.Version), e2e meanwhile test; web_move.go unseen()
+- [x] acceptance rule: refusing a decision the person has to press again is better than deciding on a state they did not see
+  proof: a decision names the version it was begun on: actions.svelte.ts decide(), api/seen.ts; e2e 'begun', 'begins anew', 'a field the person saves after beginning refuses no decision'
 
 ## Options
 
