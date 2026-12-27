@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T02:47:49Z
+updated-at: 2026-12-27T02:47:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -41,7 +41,8 @@ claimed-at: 2026-12-27T00:48:20Z
   proof: core/move/move.go moveThrough runs the same judge/apply; internal/cli/web_ref_decide_test.go TestWebDecisionThatCannotBeWrittenWritesNothing/*/gate
 - [x] After the decision, accepted or refused, the served checkout has no new ticket file, and the assignee is unchanged, also when it is somebody else
   proof: internal/cli/web_ref_decide_test.go untouched(), assignee rotated ada/grace/nobody
-- [ ] When the remote cannot be reached, or somebody else changed the ticket meanwhile, the page says so, writes nothing and keeps the typed text
+- [x] When the remote cannot be reached, or somebody else changed the ticket meanwhile, the page says so, writes nothing and keeps the typed text
+  proof: internal/cli/web_ref_decide_test.go TestWebDecisionThatCannotBeWrittenWritesNothing (written meanwhile, offline); e2e 'a decision on a ticket another clone wrote meanwhile keeps the text'
 - [ ] The panel of a waiting ref-only ticket no longer tells the person to run 'jaira pull' in order to decide
 - [ ] Release note, and the design spec's lines on read-only tickets, say what now works
 - [ ] Accept takes the commits from the worktree the ticket was worked in: a ref-only ticket whose commits are on its own branch, not in the served checkout, is accepted and gets its commit list; without such a worktree the refusal names the branch. Covered by a Go test
