@@ -18,7 +18,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-26T23:54:43Z
-updated-at: 2026-12-27T13:27:05Z
+updated-at: 2026-12-27T13:27:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-243028
 claimed-at: 2026-12-27T13:24:52Z
@@ -38,6 +38,13 @@ review-verdict-gaps: |-
   note: edge: BoardPage.svelte:52-58 and Board.svelte:49-59 - cards hidden from sight stay picked: folding a lane, or going from Swipe to List, does not unpick its cards, so m or a drag still moves them (needs Ctrl or Shift click in a narrow window; the bar keeps showing the count). Fix: unpick what is folded, or decide to keep it and say so in the spec
   note: limit: Board.svelte:39 - when a filter hides every card of the last lane, List leaves that lane out and File away with it; clearing the filter brings both back (the plan takes this on purpose)
   note: limit: in List without a filter a ticket just created goes into the folded Backlog lane; after its panel is closed only the count shows it
+review-check: |-
+  1. In a terminal: cd ~/orca/workspaces/jaira/.worktrees/web-board-DCV69T && docker run --rm --init -u $(id -u):$(id -g) -v "$HOME:$HOME" -v /tmp:/tmp -e HOME="$HOME/.cache/jaira-go-home" -e GOFLAGS=-buildvcs=false -w "$PWD" golang:1.27 go build -o /tmp/jaira-dcv69t ./cmd/jaira && /tmp/jaira-dcv69t web --port 4791 --no-open - after the build it prints "jaira web: http://127.0.0.1:4791/". Your own board on port 4747 is not touched; Ctrl-C stops this one.
+  2. Open http://127.0.0.1:4791/ in Chrome, press F12, then Ctrl+Shift+M, and set the width to 390 - above the lanes stands "Show lanes as" with Swipe chosen, and the lanes lie side by side as before.
+  3. Press List - the row of lane marks goes away and the lanes stand below each other, all folded, each with its name and its number of tickets; lanes without cards, such as Todo when it is empty, are not there; Done shows File away (do not press it, it files real tickets).
+  4. Press the lane name Human Review, then reload the page - its cards show below the name, and after the reload List is still chosen and Human Review is still open, the other lanes folded.
+  5. Type phone into the filter field - only lanes with a match are left, all open; press Human Review to fold it, then empty the field - all filled lanes are back and Human Review is open again, as you left it in step 4.
+  6. Set the width to 1200, then back to 390 - at 1200 the switch is gone and the normal board shows every lane side by side; at 390 List is back with Human Review open.
 ---
 
 # Web board: List view of the lanes on a phone
