@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:25Z
+updated-at: 2026-12-27T23:56:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -82,7 +82,7 @@ claimed-at: 2026-12-27T21:30:56Z
 - [x] web page: drafts.ts no longer refuses a behind ticket; api/write.ts loses EDITS and its extra read (new items and tags take noted from the answer); actions.svelte.ts sends archive, logbook and delete through decide() with the version seen at the click or when the dialog opened, a 409 reads the ticket again. Test: drafts.test.ts (a behind ticket saves; refusal, no answer and a teammate write of the same and of another field keep the text), seen.test.ts
 - [x] texts: replace each place of the note "every text that names jaira pull". places.ts says where a change goes instead of "read only"; card.ts and behind.ts follow; web_late.go; pageErr on all ticket writes, claim and the kept list of File away; pageWords loses onRef, the page can tick there now. Test: TestWebNoAnswerNamesJairaPull (every write x stale, on a ref, left behind, queued, rejected, not queued), TestWebNotQueuedAdvice... follows the new words without a pull, card.test.ts, and a test that no string in core/web/ui/src names it
 - [x] e2e in core/web/ui/e2e/move.e2e.ts on decidingBoard, ref and behind: edit goal, context, one item, a proof, a new item and a tag; archive and Undo; file away; delete with the handle typed. A teammate writes meanwhile: other field lands, same field shows both texts, delete is refused, the typed handle stays and the panel shows the new text. Remote moved away: the goal and the new item keep their text and land on the next press. held() is unchanged after every edit
-- [ ] core/release/notes/58SY0H.md: edit, archive, file away, delete without a pull; who still sees an archived card; where the kept copies lie; "- !" for the version that archive, logbook and DELETE need. Design spec: intro line of the writes, rows PATCH, dod, tags, archive, logbook, restore, DELETE, the badges, "What a decision names", Dialogs
+- [x] core/release/notes/58SY0H.md: edit, archive, file away, delete without a pull; who still sees an archived card; where the kept copies lie; "- !" for the version that archive, logbook and DELETE need. Design spec: intro line of the writes, rows PATCH, dod, tags, archive, logbook, restore, DELETE, the badges, "What a decision names", Dialogs
 - [ ] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/edit, core/refsync, core/web, internal/cli -run TestWeb and the CLI tests of set, dod, tag, archive, logbook, delete, restore, and .jaira/tests-always (Go in docker, first note of 6WAKAA)
 
 ## Progress
