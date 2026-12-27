@@ -1,7 +1,7 @@
 ---
 id: 01MATF134C8BDF9YPMRZ6WAKAA
 title: "Web board: accept, give back or answer a ticket that is only on its ref, without a terminal"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,13 +22,13 @@ related: []
 commits:
   - 0db1471802c8da8b6aa86936aebbb7459552ffbd
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T07:23:02Z
+updated-at: 2026-12-27T07:23:06Z
 updated-by: Kinan
 claimed-by: "DZQ75T-2128542"
 claimed-at: 2026-12-27T07:02:06Z
-outcome-what: "Web board decides tickets on their ref (ref-only or file behind) via edit.Write/refsync.Rewrite and move.Request.Write/Check. Round 2: a move, answer or reject that names no version on a ticket with no current file is 409 and writes nothing, so a bulk move takes no such ticket; reject checks the version after the fetch (refsync.Reject); dead Reload dropped; the queued-write refusal no longer sends the person to a terminal. Merged feat/rn34dw and feat/web-board, dist rebuilt."
-outcome-why: "The panel told the person to run 'jaira pull' before they could decide; round 1 let a press land on a state the page never showed."
-outcome-resolves: "Accept, Give back and answer work on ref-only and behind tickets with no file written and assignee unchanged; a press on a state the person did not see is refused, keeps the text, and the next press lands (TestWebDecisionWithoutAVersionOnATicketThatWentStale, e2e meanwhile ref/file). Checked: concurrency (version on the written ticket, lease), error paths, input, permissions. On 0db147180: npm test 521/521, full e2e 265/265, Go ticket/refsync/edit/move/lane/web/internal cli/tui and tests-always ok, go vet ok."
+outcome-what: "Web board decisions (Accept, Give back, Reject, answer) name the version begun on, carried over the page's own writes; web Reject also takes a ticket whose file is older than its ref. dist rebuilt."
+outcome-why: "Testing: the version was read at press time, so a teammate's write behind an open dialog or under typed text was decided on unread."
+outcome-resolves: "A change by somebody else after the decision was begun answers 409, text kept, panel refreshed, next press lands (e2e 'begun' x6, 'begins anew', own-save x2). On the final commit: npm test 522/522, full e2e 274/274, wintrap and core/role ok; on the same Go code go test core/{ticket,refsync,edit,move,lane,web} internal/{cli,tui} ok, go vet ok."
 review-summary: none
 round: 3
 back-from: testing
