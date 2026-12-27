@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-27T21:12:07Z
+updated-at: 2026-12-27T21:12:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-1887887
 claimed-at: 2026-12-27T19:55:36Z
@@ -77,7 +77,7 @@ assigned-by: Kinan
 - [x] card.ts badges: "Read-only" becomes "On ref", "Pull" becomes "Old file", their titles say that a move, a claim or a note is written to the ref, without jaira pull. Test: card.test.ts, the badge line in move.e2e.ts
 - [x] e2e with a bare remote in core/web/ui/e2e/move.e2e.ts: drag, m, the Move button of the panel and a bulk move of file, ref and behind cards; one changed by another clone after the drag began is refused alone and lands on the next drop; claim and release from the panel; no new ticket file, the old one unchanged. "a retry on a file older than its ref keeps the note until the pull" becomes "... keeps the note and lands on the next press"
 - [x] core/release/notes/7BHXAN.md (drag, move, bulk and claim without a pull; who is assigned; "- !" for version in POST tickets/move as a map, required for such a ticket); correct nothing in 6WAKAA.md unless it is still unreleased and a line is no longer true. docs/superpowers/specs/2026-12-19-web-board-design.md: rows POST move, tickets/move, claim and release, the board JSON, "What a decision names", "not draggable", the badges
-- [ ] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/refsync, core/edit, core/move, core/web, internal/cli -run TestWeb, the claim tests of internal/cli, and .jaira/tests-always (Go in docker, see the note)
+- [x] npm run build and commit core/web/ui/dist; npm test, the e2e tests touched, Go tests of core/refsync, core/edit, core/move, core/web, internal/cli -run TestWeb, the claim tests of internal/cli, and .jaira/tests-always (Go in docker, see the note)
 
 ## Progress
 - **2026-12-27 12:15 · Kinan** — From 6WAKAA, to settle in the plan: (1) a bulk move needs a version per ticket beside 'from' and 'shown'; until then 6WAKAA refuses tickets without a current file there. (2) Claim-on-pull is off for every move written on the ref, so dragging an unassigned card needs that split: a decision keeps the assignee, taking up work claims. (3) The commits and the bug hunt are read from every checkout of the ticket (inOwnTree in internal/cli/web_move.go); use it, do not write a second rule.
