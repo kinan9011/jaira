@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T18:19:46Z
+updated-at: 2026-12-27T18:19:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-1331821
 claimed-at: 2026-12-27T17:11:32Z
@@ -39,7 +39,8 @@ claimed-at: 2026-12-27T17:11:32Z
   proof: change_test.go 'every field missing'/'blank fields' (400 naming them); e2e 'what was typed into Create ticket survives' (400 refusal keeps the text) and 'a ticket made on the board needs every field'
 - [x] What was typed survives a reload, per repository, until the ticket is created or the form is emptied, on the phone and on the computer
   proof: e2e 'what was typed into Create ticket survives' (computer) and 'a registered phone creates a ticket' (phone, reload); features/create-ticket/model/draft.test.ts (per repository, dropped after create and when emptied)
-- [ ] Create epic and Create milestone stay off the phone
+- [x] Create epic and Create milestone stay off the phone
+  proof: app/model/create.test.ts 'through --allow-host only the board creates'; e2e 'through --allow-host only the board offers to create'
 - [ ] An e2e test at 390 px covers unlock, fill in, create, and the new ticket opening
 - [ ] core/release/notes/ZRAAR3.md no longer says a phone cannot create a ticket; docs/PHONE.md and the design spec describe it; no file in a version folder is changed
 - [ ] One ticket from one form: sent twice, answered too late, reloaded before the answer, or edited after a lost answer never makes a second ticket by itself, and the phone can open the one that was made; a failed epic step does not free the number. Go and e2e tests
