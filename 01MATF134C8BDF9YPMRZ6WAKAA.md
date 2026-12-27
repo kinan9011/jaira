@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:57:19Z
+updated-at: 2026-12-27T01:03:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-4065232
 claimed-at: 2026-12-27T00:48:20Z
@@ -93,3 +93,4 @@ The outbox is per working tree, so an unsent write in the own worktree does not 
 - **2026-12-27 00:47 · Kinan** — where decisions are offered: the ticket panel (Decide.svelte, keys a) through POST move and POST notes. /waiting decides only by phone: POST /api/decisions stores a signed decision, the cockpit carries it out and pulls first (ticketHere); the list holds only my own tickets, so the pull limit does not bite. No change there. POST /api/changes takes assign only.
 Found in the code: Rewrite skips what Store.write does (hideHome, handover fields, assigned-by), so an assignee set on a ref by RN34DW lacks assigned-by. Plan step 1 fixes it for both.
 For 7BHXAN and 58SY0H: move and note reach a ref through the API after this ticket, bulk moves too (one network trip per ticket under w.mu); the note box and, on a behind ticket, the assignee are open on the page. Archive and delete need more than edit.Write: they take the ref down or file it.
+- **2026-12-27 01:03 · Kinan** — in-progress, where the plan was bent: (a) edit.Write does NOT check the lane set (Writable): the web note is taken on an unknown-lane ticket today (places.json), so Assign keeps that check itself. (b) The version check and guardOutcome ride in move.Request.Check, so a file and a ref are judged the same; on a ref the web also pins From to the shown lane when a client names none. (c) Doorway skip is Store.EnterDoorway, not FileLane: 'jaira logbook --all' keeps naming a behind file. (d) ref Release and Reject do not go through ticket.Amend: they have no file write to mirror (Reject already hides home in StampRejection). (e) The old e2e 'behind file keeps the note until the pull' now lands on the ref: the bulk route writes it (plan step 8 note). (f) The page reloads the ticket on a 409, else the version stays old for ever.
