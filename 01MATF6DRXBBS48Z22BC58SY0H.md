@@ -19,8 +19,10 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T16:38:13Z
+updated-at: 2026-12-27T16:38:15Z
 updated-by: Kinan
+claimed-by: DZQ75T-658268
+claimed-at: 2026-12-27T16:38:15Z
 ---
 
 # Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it
