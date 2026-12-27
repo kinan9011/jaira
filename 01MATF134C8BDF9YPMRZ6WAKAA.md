@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-27T00:39:53Z
-updated-at: 2026-12-27T00:47:29Z
+updated-at: 2026-12-27T00:47:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-3998008
 claimed-at: 2026-12-27T00:43:21Z
@@ -86,3 +86,7 @@ Cost: move.Move must judge and write inside the callback of the write. That is a
 - lane rule after the move: files only (filesInLane). In a doorway lane (logbook-on-entry) a ref-only ticket stays in the lane until a checkout with its file files it; the board here has no such lane.
 - plugin event and hook: carry id, lane and from_lane, no file needed; path is empty.
 - journal: with a remote it is read off the refs (journal.ReadRefs), RecordLane does nothing there.
+- **2026-12-27 00:47 · Kinan** — the ticket file in its own worktree after a decision: nobody touches it, it is behind its ref at once (worktrees share the local refs). The next jaira write there is refused as stale and names jaira pull. Tried on a scratch board with two clones:
+- a queued, unsent note there: merged into the decision with the next send, nothing lost, our version kept in outbox/refused.
+- a hand edit in the file that no jaira command wrote: jaira pull overwrites it and keeps no copy. Pre-existing, the same after any write of a teammate; not made worse here and not part of this ticket.
+The outbox is per working tree, so an unsent write in the own worktree does not stop the decision in the served checkout.
