@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:21:43Z
+updated-at: 2026-12-28T01:21:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1560551
 claimed-at: 2026-12-28T01:17:03Z
@@ -39,6 +39,13 @@ review-gaps: |-
   note: elsewhere: the commits refusal can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); the hint comes from the gate and the words from 2YEXWV, new ticket
 test-verdict: "pass: merge 45ce76f76; npm test 546/546, build leaves dist unchanged, e2e 294/295 with 1 load flake green 3/3 alone; Go packages and shipped-version test green; by hand in a browser: drag/panel/bulk move, claim, release on ref and behind, colleague card + Move anyway, claim by another, write mid drag, parallel note vs claim (both land or claim refused aloud), remote gone bulk, Accept dialog ticks; files unchanged"
 hunt-verdict: "pass: bughunt done at 45ce76f76, 1 change finding (edge, no blocker; note for the person), 0 pre-existing"
+review-verdict: "accept: every definition-of-done item is met in the code and no blocker found; one fix-now edge (Move anyway after a version refusal overrides an unlisted rule) goes back once before the merge"
+review-round: 3
+review-verdict-gaps: |-
+  note: edge: fix-now: core/web/ui/src/features/move-ticket/model/move.svelte.ts:160-164 - after "read it again" the page takes the new version by itself but keeps the old refusals, so the next Move anyway overrides a rule the dialog never listed (seen in a browser: "overrides 5 refusals", a sixth, a criterion somebody added meanwhile, was overridden too, and the toast only said moved). The dialog keeping old refusals is from 8BKBNK; this ticket made it reachable for cards on their ref and added the re-read that gets past the version check. Against DoD 13. Fix: where the re-read finds another version, set force_allowed of that kept refusal to false, so only Move it is left, which asks the rules again and lists them; the typed text stays (DoD 8). Add one test
+  note: elsewhere: core/web/ui/src/widgets/board/ui/Board.svelte:105-109 (drag from 8BKBNK) - a live refresh is held only from the start of the drag; one that shifts the cards before that, even with the button already down, makes the browser take the card now under the pointer. A person can meet it too, in the moment before the card lifts; the lifted card and the drag image are then the card that moves, so it can be seen and dropped back. During the drag nothing refreshes. It explains how the failed e2e run could happen, not that it did. New ticket if wanted
+  note: elsewhere: core/web/ui/src/features/move-ticket/model/select.ts:52-54 - Move anyway on a card with a current file names no version, so it overrides whatever holds at that moment without any "changed since"; there before this change, a design choice for a new ticket
+  note: elsewhere: the commits refusal can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); the hint comes from the gate and the words from 2YEXWV, new ticket
 ---
 
 # Web board: drag, move and claim a ticket that is only on its ref
