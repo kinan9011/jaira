@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T01:25:16Z
+updated-at: 2026-12-28T01:25:19Z
 updated-by: Kinan
 claimed-by: DZQ75T-1387236
 claimed-at: 2026-12-28T01:12:41Z
@@ -172,3 +172,6 @@ Left open by the worker, decided:
 - localPath by name in Release and TakeRefused: older than this ticket (same lines at 16de8a204), not touched by it. For a hand-named file Release leaves the file, and TakeRefused clears the refusal mark without refreshing the file. Worth a ticket of its own.
 - back-count=0 cannot reach the page: confirmed. The only gate call behind the page is core/move/move.go:343, and web_move.go sets Interactive or ByPerson on every request; gate.go:489 asks for neither.
 For optimize, no findings: remove.go DropCopy fetches before it asks git whether the copy is tracked; the other order saves the network trip for every committed copy. internal/cli/web_ref_file_test.go:397: the comment of TestWebRestoreAfterArchive now stands above TestWebFilingNamesAnOldFileItCannotRemove.
+- **2026-12-28 01:25 · Kinan** — optimize: no check, copy or re-read before a delete was removed; in DropCopy only the order changed, both still have to pass before the file goes. Go tests: core/edit, core/refsync, wintrap, the role check and the matching internal/cli tests are green.
+Red and not from this ticket: core/ticket TestDecodeParsesOnceAndMatchesBefore. It decodes every ticket file of this repository with an old copy of Decode (decodeBefore in core/ticket/decode_once_test.go) that does not read assigned-by, and the ticket file of 7BHXAN has that field. The test and that file are the same at 16de8a204. It will turn a whole-suite run red until decodeBefore reads assigned-by.
+Not run: npm test and e2e (no page change).
