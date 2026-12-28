@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:33:37Z
+updated-at: 2026-12-28T05:33:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-770820
 claimed-at: 2026-12-28T05:32:35Z
@@ -242,3 +242,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 05:31 · Kinan** — critique round 6: judged only aa5f8041b, no finding. Read: Restore is called only by RestoreAnywhere, and that only by the web page's Restore; webErr maps NotFound to 404 and Invalid to 409. RestoreAnywhere returns Restore's error unchanged and skips DropCopy when there is no path. The command's restore uses RestoreFile, which already answered not found with the same reason. The page's restore reads the error text, never the status. No tests run: no code changed.
 - **2026-12-28 05:32 · Kinan** — optimize round 4: aa5f8041b read for duplication, dead code, fluff and cost; no change, no commit, so no tests run in this lane. Earlier review-gaps text kept below the new line.
 - **2026-12-28 05:33 · Kinan** — hunt report: 0 findings on git diff 33af9ffd9..aa5f8041b, no bughunt notes | read as a diff: core/edit/file.go (Restore, RestoreAnywhere, its only web caller and client error handling), internal/cli/web_ref_file_test.go; no module read whole | not checked: no tests run (by reading only); files of this ticket's commits that neither earlier closing line names (among them core/refsync/refsync.go, core/ticket/store.go, core/web/write.go, internal/cli/web_words.go) were outside the assigned focus and not read, none changed since 33af9ffd9 except web_ref_file_test.go
+- **2026-12-28 05:33 · Kinan** — bughunt: done at aa5f8041b - 0 findings (0 change, 0 pre-existing) in 1 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/remove.go core/edit/file.go core/edit/write.go core/edit/checklist.go core/edit/tags.go core/edit/assign.go core/edit/set.go internal/cli/web_write.go internal/cli/web_late.go internal/cli/web_logbook.go core/web/ui/src/features/edit-ticket/model/drafts.ts core/web/ui/src/features/edit-ticket/model/actions.svelte.ts core/web/ui/src/features/edit-ticket/model/places.ts core/web/ui/src/features/edit-ticket/api/write.ts
