@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-28T01:08:07.001Z
+updated-at: 2026-12-28T10:54:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-535411
 claimed-at: 2026-12-28T00:41:27Z
@@ -182,3 +182,4 @@ Run: TestWebFetchReads*, TestWebRefusal*, TestWebAcceptFinds*, TestWebHuntGate*,
 - **2026-12-28 00:40 · Kinan** — testing: note: edge: by design, not a failure: the Accept button (signoff to done) asks no bug hunt (core/gate checks it only on a move INTO a person's lane), so on a file behind its ref with unhunted code pushed after signoff, Accept lands and records that commit. The last blocker was the move INTO signoff, and that is refused now (409, nothing written).
 - **2026-12-28 00:40 · Kinan** — testing: whole e2e file 292/292 in 24 min at d260235eb; the mid-run breakage seen at 12a3225b4 (97 passes, then every test failing at about 8 s) did not come back, its cause stays unknown.
 - **2026-12-28 01:08 · Kinan** — review: done at d260235eb
+- **2026-12-28 10:54 · Kinan** — Kinan accepted this ticket on 2026-12-28 in the conversation; the agent carried out the move. Criterion 13 (seen by a person in the browser) was not checked and stays open.
