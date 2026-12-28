@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T01:26:03Z
+updated-at: 2026-12-28T01:26:05.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1833549
 claimed-at: 2026-12-28T01:26:00Z
@@ -39,8 +39,8 @@ outcome-what: "The web board edits fields, checklist, notes and tags of a ticket
 outcome-why: "Such a card was read only on the web board, so the person had to go to a terminal for it."
 outcome-resolves: "All 15 DoD items, each with its proof. Critique round 1: all six findings fixed, each with a test that failed first. Checked: concurrency (file read under the ticket lock in FileCopy), error paths (fetch failure, git not answering, old file not removable), unusual input (hand-named file, staged and committed copy), permissions (unchanged). The max_rounds text of finding 6 cannot reach the page, so it is unchanged."
 review-summary: none
-round: 2
-back-from: critique
+round: 3
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Removed: edit.Patch, ItemEdit.IfVersion and three unused parts of edit.Assign (ifVersion, nil was, two results), all without a caller since the page writes through edit.Write. Folded: the fetch preamble and the refused-push block of Remove and Rewrite (fetchUnqueued, pushRefused), the 'still referenced' refusal of Delete and DeleteAnywhere (unreferenced), the symlink removal of Store.Delete and dropOld (ticket.RemoveFile), test helpers in web_ref_file_test.go and web_ref_edit_test.go. DropCopy asks git before it fetches, so Undo of a committed copy needs no network. Comment of TestWebRestoreAfterArchive moved back to it. Left: Reject's own preamble (one plain fetch, other results), the .jaira search in FileCopy (the logbook can lie in another worktree than Store.Root), the double lane check in Set, Checklist, AddItems and Tag (keeps which refusal comes first), both rejection checks before an Undo, the equal rows in places.json."
