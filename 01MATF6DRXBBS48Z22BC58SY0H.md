@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T04:29:55Z
+updated-at: 2026-12-28T04:29:58.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-2315127
 claimed-at: 2026-12-28T04:16:23Z
@@ -39,8 +39,8 @@ outcome-what: "The web board edits fields, checklist, notes and tags of a ticket
 outcome-why: "A ticket that is only on its ref was read only in the web board."
 outcome-resolves: "All 15 DoD items as proven before. Fresh review: both fix-now notes and the small edge fixed, each with a test seen failing first: refsync TestRemoveKeepsAnOldFileWrittenDuringThePush and TestDropCopyKeepsACopyWrittenMeanwhile; cli TestWebDeleteKeepsAnOldFileWrittenDuringThePush, TestWebFilesATicketWithoutACurrentFile (open after-done step), TestWebRestoreOfAHandNamedCopy."
 review-summary: "none"
-round: 5
-back-from: review
+round: 6
+back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
