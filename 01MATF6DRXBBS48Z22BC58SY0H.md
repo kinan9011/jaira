@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -17,12 +17,27 @@ blocked-by:
   - 01MATF134C8BDF9YPMRZ6WAKAA
 related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
-commits: []
+commits:
+  - 179138ac3c30f374c4cd730727cfbcf6f9d55d1e
+  - b3d4fef39a3df08d132be784ee4b5ca8f4c79db2
+  - 5492b97b925862055c318e07af796cb8c4fc68c2
+  - a9ca3401414735f4d29f990dcc70c7cc183816e3
+  - c0eb651c290f3236b9198b15fc8ddf568e27667f
+  - 4814ac3dd9b42a5fdf11e3bc88fa9ff64c841f80
+  - ae9b929837e116245bd61c2ca7f6977502a21c67
+  - e2fa348a797921a5547a31fbcff9e1f38c90c91c
+  - aaf4ec02f4035224207760993936ec1bf9258614
+  - 14ac4d97575502a92e7b337545eead6857d36ba2
+  - bb19d69513c486a34bdb9c9970838bb1ade3eafa
+  - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T00:10:21Z
+updated-at: 2026-12-28T00:10:24.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
+outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown."
+outcome-why: "Such a card was read only on the web board, so the person had to go to a terminal for it."
+outcome-resolves: "All 15 DoD items, each with its proof. Checked: concurrency (version and lease, checked after fetch: teammate write, lost race), error paths (offline, push denied, ref gone, name taken, copy not writable), unusual input (empty, CRLF, NUL, umlauts, quotes, very long, duplicate items, new title), permissions (--allow-host answers 403, colleague's ticket stays theirs). Known limit (shortcut comment in core/edit/file.go): a ticket with a current file is version-checked just before the archive or logbook write, not inside it."
 ---
 
 # Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it
