@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-27T23:56:29Z
+updated-at: 2026-12-28T00:10:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-144325
 claimed-at: 2026-12-27T21:30:56Z
@@ -122,3 +122,4 @@ Not on the page: core/link Whereabouts, jaira show, jaira fetch, the agent block
 - Restore of a filed copy whose ref is gone puts the file into .jaira/tickets, as today: it is the only copy.
 - **2026-12-27 21:52 · Kinan** — Steps 1-12 done and committed. Left: e2e in move.e2e.ts (step 13), release note + design spec, npm run build + dist, final Go runs. edit.Claim's 'jaira pull' text is unreachable from the page (Write refuses a rejected ticket first), left as it is. web_words keeps pageAt.onRef only to drop the 'jaira set commits=' advice, which refuses on a ref-only ticket.
 - **2026-12-27 23:29 · Kinan** — From coordinator: feat/7bhxan moved past efaf38aca (up to 7a8657d41, feat/2yexwv merged in). Do NOT merge yet, you will be told when final. After that merge: web_words.go refusal texts there still say 'jaira pull <id>' before editing a criterion, adding a checklist, ticking a plan step or choosing a step; this ticket makes checklists editable on such cards, so those texts must name the panel instead (Kinan wants no terminal when the page can do it). af6a03888 folded tests in web_ref_decide_test.go into table halfFailures: expect a conflict there. No shared signature changed. On this branch TestWebNoAnswerNamesJairaPull and core/web/ui wording.test.ts guard the wording; extend the former to those texts after the merge.
+- **2026-12-28 00:10 · Kinan** — in-progress finished. Full e2e: 300/301, the one failure was a stale readonly assertion, fixed and rerun green (full file not run again after that fix). Departures from plan: PatchTicket lost its assignee special case; pageAt.onRef kept only to drop the commits hint; edit.Claim's rejected text unchanged (unreachable from the page). Not checked: tsc, Firefox e2e, a real phone, Windows/macOS, internal/cli tests outside TestWeb|Set|Dod|Tag|Archive|Logbook|Delete|Restore.
