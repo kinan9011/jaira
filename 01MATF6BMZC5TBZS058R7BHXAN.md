@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T02:22:27Z
+updated-at: 2026-12-28T02:22:29Z
 updated-by: Kinan
 claimed-by: DZQ75T-3242830
 claimed-at: 2026-12-28T02:20:09Z
@@ -155,3 +155,4 @@ Let stand: with no checklist at all the text names pull and 'jaira dod --add' be
 - **2026-12-28 01:44 · Kinan** — hunt report: 1 finding, 0 change, note on 7BHXAN | read as a diff since 45ce76f76: move.svelte.ts, moves.ts, moves.test.ts, move.e2e.ts, release note, design spec, dist bundle (checked that it carries reread()) | not run: no tests or e2e, and the unseen() path is confirmed by reading only, not reproduced with two clones
 - **2026-12-28 01:44 · Kinan** — bughunt: done at ab3bfe026 - 1 findings (0 change, 1 pre-existing) in the move-ticket web UI, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/edit/claim.go core/edit/claim_test.go core/refsync/refsync.go core/refsync/rewrite_test.go core/release/notes/7BHXAN.md core/web/hub_test.go core/web/ui/dist/assets/index-LWTSmJoQ.js core/web/ui/dist/assets/index-R9wkkvPN.js core/web/ui/dist/index.html core/web/ui/e2e/move.e2e.ts core/web/ui/src/entities/board/model/types.ts core/web/ui/src/entities/ticket/model/card.test.ts core/web/ui/src/entities/ticket/model/card.ts core/web/ui/src/features/edit-ticket/api/write.ts core/web/ui/src/features/edit-ticket/model/places.json core/web/ui/src/features/edit-ticket/model/places.test.ts core/web/ui/src/features/edit-ticket/model/places.ts core/web/ui/src/features/move-ticket/model/move.svelte.ts core/web/ui/src/features/move-ticket/model/moves.test.ts core/web/ui/src/features/move-ticket/model/moves.ts core/web/ui/src/features/move-ticket/model/select.test.ts core/web/ui/src/features/move-ticket/model/select.ts core/web/ui/src/widgets/ticket-panel/ui/Foot.svelte core/web/write.go docs/superpowers/specs/2026-12-19-web-board-design.md internal/cli/web_accept_test.go internal/cli/web_board.go internal/cli/web_fetch.go internal/cli/web_move.go internal/cli/web_move_test.go internal/cli/web_ref_decide_test.go internal/cli/web_source.go internal/cli/web_test.go internal/cli/web_words.go internal/cli/web_write.go
 - **2026-12-28 02:22 · Kinan** — review: the old review-check opened the second clone 'other' instead of 'board', because both shared one JAIRA_HOME; the clone now has a home of its own. Steps 1-6 and the rest of step 6 run with it in chromium at ab3bfe026, all as written.
+- **2026-12-28 02:22 · Kinan** — review: done at ab3bfe026
