@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:32:54Z
+updated-at: 2026-12-28T01:42:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-1953617
 claimed-at: 2026-12-28T01:32:54Z
@@ -33,7 +33,7 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/web/ui/src/features/move-ticket/model/move.svelte.ts:160-164 - after "read it again" the page takes the new version by itself but keeps the old refusals, so the next Move anyway overrides a rule the dialog never listed (seen in a browser: "overrides 5 refusals", a sixth, a criterion somebody added meanwhile, was overridden too, and the toast only said moved). The dialog keeping old refusals is from 8BKBNK; this ticket made it reachable for cards on their ref and added the re-read that gets past the version check. Against DoD 13. Fix: where the re-read finds another version, set force_allowed of that kept refusal to false, so only Move it is left, which asks the rules again and lists them; the typed text stays (DoD 8). Add one test
+  optimize round 4 (only 21376b6b7): e2e helper teammate() takes text and the command that writes it, instead of a note its new caller passed empty. Page code left as it is: reread() has no counterpart in the page, merge() works on an answer and not on a re-read version; the dist is unchanged. The review's fix-now is done in 21376b6b7. Still open from the review:
   note: elsewhere: core/web/ui/src/widgets/board/ui/Board.svelte:105-109 (drag from 8BKBNK) - a live refresh is held only from the start of the drag; one that shifts the cards before that, even with the button already down, makes the browser take the card now under the pointer. A person can meet it too, in the moment before the card lifts; the lifted card and the drag image are then the card that moves, so it can be seen and dropped back. During the drag nothing refreshes. It explains how the failed e2e run could happen, not that it did. New ticket if wanted
   note: elsewhere: core/web/ui/src/features/move-ticket/model/select.ts:52-54 - Move anyway on a card with a current file names no version, so it overrides whatever holds at that moment without any "changed since"; there before this change, a design choice for a new ticket
   note: elsewhere: the commits refusal can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); the hint comes from the gate and the words from 2YEXWV, new ticket
