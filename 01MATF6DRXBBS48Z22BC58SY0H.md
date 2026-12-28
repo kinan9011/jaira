@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T02:34:21Z
+updated-at: 2026-12-28T02:39:33Z
 updated-by: Kinan
 claimed-by: DZQ75T-3566948
 claimed-at: 2026-12-28T02:34:21Z
@@ -43,7 +43,7 @@ round: 4
 back-from: critique
 back-by: lane
 back-count: 1
-review-gaps: "Removed: edit.Patch, ItemEdit.IfVersion and three unused parts of edit.Assign (ifVersion, nil was, two results), all without a caller since the page writes through edit.Write. Folded: the fetch preamble and the refused-push block of Remove and Rewrite (fetchUnqueued, pushRefused), the 'still referenced' refusal of Delete and DeleteAnywhere (unreferenced), the symlink removal of Store.Delete and dropOld (ticket.RemoveFile), test helpers in web_ref_file_test.go and web_ref_edit_test.go. DropCopy asks git before it fetches, so Undo of a committed copy needs no network. Comment of TestWebRestoreAfterArchive moved back to it. Left: Reject's own preamble (one plain fetch, other results), the .jaira search in FileCopy (the logbook can lie in another worktree than Store.Root), the double lane check in Set, Checklist, AddItems and Tag (keeps which refusal comes first), both rejection checks before an Undo, the equal rows in places.json."
+review-gaps: "After the merges 9ebb6283f and e23245699 and ca908edb9: removed TestWebRefusalPullStepsWork (no refusal names a pull). Kept its refusal half as TestPlainPullOfSomebodyElsesTicketIsRefused in handover_test.go: core/refsync tests the rule, but no other test ran the command. Nothing else to remove in the three hand edits; no check, copy or re-read touched."
 ---
 
 # Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it
