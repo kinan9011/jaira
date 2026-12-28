@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:51:14Z
+updated-at: 2026-12-28T10:54:20Z
 updated-by: Kinan
 claimed-by: DZQ75T-1251393
 claimed-at: 2026-12-28T05:46:36Z
@@ -246,3 +246,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 05:46 · Kinan** — testing: at aa5f8041b, round 6: restore of a ticket rejected on its ref: the Logbook row says it cannot be restored here and has no Restore button; a direct POST answers 404. Undo after renaming the filed copy (ref-only and file card): 'Not restored: <ID> (<ID> is not filed away: not found)', the copy stays. The ': not found' tail is the same internal-chain wording as the earlier edge note.
 - **2026-12-28 05:50 · Kinan** — review: done at aa5f8041b. Read: git diff 150e3925b..aa5f8041b in full, core/refsync/remove.go and core/edit/write.go whole, core/edit/file.go, internal/cli/web_write.go, web_words.go, web_logbook.go and refsync.go in the parts this change uses. Tried over HTTP on a scratch board with two clones, built by step 1 of review-check: edit, archive (409 without a version), Undo, Restore of a card that is not filed (404), Delete with a line written into the old file during the push (ref gone, file and line kept, also after a fetch, second Delete works), Delete of a ticket a teammate changed (409, then deleted, copy kept). Green: vet, core/edit, wintrap, shipped-version, core/refsync and internal/cli tests for removing, filing, restoring and refusals. Not checked: the page in a browser, e2e, race detector, whole suite, Windows, macOS.
 - **2026-12-28 05:51 · Kinan** — worked: review on opus-5-6 (by jaira move)
+- **2026-12-28 10:54 · Kinan** — Kinan accepted this ticket on 2026-12-28 in the conversation; the agent carried out the move.
