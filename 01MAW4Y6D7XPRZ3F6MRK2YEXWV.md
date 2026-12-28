@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-27T23:13:49Z
+updated-at: 2026-12-28T00:40:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-1908582
 claimed-at: 2026-12-27T22:44:45Z
@@ -35,7 +35,7 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: "Round 4, diff 7d3ea671e..12a3225b4 only. Removed: in web_move.go the check for a missing IsMine (newRefSyncer always sets it) and its one-use variable; whether a pull needs --steal is now worked out only for a refused move, beside noRemote, not on every move. In TestWebRefusalsOfACardThatCannotBeDragged the unused two-board setup (11 lines); an empty lane set is enough. Left: the ownership rule stands here and in refsync.Pull (Pull reads the raw ref document, a shared helper would be a new export for one line); Load then Newest in both needsBranches and moveOne (one runs before the write lock, the other inside it). No shared function renamed, no signature changed."
-test-verdict: "fail: e2e 291/293: 'Accept from the page fetches work that is only on the remote' fails 5 of 5 (words changed in 7d3ea671e, e2e not updated); DoD 6 unmet on ref/behind tickets (names a drag that is not offered); npm test 539/539, dist unchanged, Go green except the 2 known role failures; DoD 13 left for the person"
+test-verdict: "pass: at d260235eb npm test 539/539, ui build leaves dist unchanged, e2e whole file 292/292; Go race on gitrepo gitref snapshot core/web release wintrap and TestWeb of internal/cli green, shipped-version test green, all of internal/cli red only on the known TempDir-cleanup flake (TestThePagesOwnFetchLeavesNoTicketSilentlyUnsent, 3/3 green alone); by hand: last blocker 409 and nothing written, refusal commands work with and without --steal, work only on the remote lands (ref/behind/file), two presses one 200 one 409, remote gone writes nothing; DoD 13 left for the person"
 hunt-verdict: "fail: bughunt done at 7d3ea671e, 3 change (1 blocker: web_fetch.go:40 decides the fetch from a stale file, unhunted pushed code passes into signoff), 0 pre-existing"
 ---
 
