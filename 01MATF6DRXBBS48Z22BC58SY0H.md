@@ -31,14 +31,14 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:40:53Z
+updated-at: 2026-12-28T03:47:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-974101
 claimed-at: 2026-12-28T03:40:53Z
 outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown. A refusal for missing commits names Move anyway. An old file or filed copy written to while the action runs is kept and the page says so. File away with an open after-done step says to tick it in the panel. Restore of a card whose filed copy was renamed by hand says it is not filed away."
 outcome-why: "A ticket that is only on its ref was read only in the web board."
 outcome-resolves: "All 15 DoD items as proven before. Fresh review: both fix-now notes and the small edge fixed, each with a test seen failing first: refsync TestRemoveKeepsAnOldFileWrittenDuringThePush and TestDropCopyKeepsACopyWrittenMeanwhile; cli TestWebDeleteKeepsAnOldFileWrittenDuringThePush, TestWebFilesATicketWithoutACurrentFile (open after-done step), TestWebRestoreOfAHandNamedCopy."
-review-summary: "On the web board a ticket without a current file in the checkout (only on its ref, or with an older file) now takes every action of the panel. Edits of fields, checklist items, notes and tags go straight to the ref: fetch, check the version the person saw, push only if the ref is still that one; no file appears and an old one stays as it is. Archive and File away first add the commits on the ref, then write the same text as a new file into .jaira/archive or .jaira/logbook. Delete removes the ref. Where an old file leaves .jaira/tickets, and before a ref is deleted, a copy goes into the state folder replaced/. Restore removes the filed copy instead of making a ticket file, but only after a successful fetch and only for a copy git does not track; in doubt it moves the file back. No text of the page names jaira pull any more."
+review-summary: "none"
 round: 5
 back-from: review
 back-by: lane
