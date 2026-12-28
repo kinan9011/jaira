@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:47:52Z
+updated-at: 2026-12-28T04:15:47Z
 updated-by: Kinan
 claimed-by: DZQ75T-1212714
 claimed-at: 2026-12-28T03:47:52Z
@@ -44,9 +44,7 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  note: edge: fix-now: core/refsync/remove.go:103-110 (Remove, dropOld) - text lost: the old file is copied to replaced/ before the push that deletes the ref and removed after it without another look. A line written into that file while the push runs is in no place afterwards; reproduced with a pre-push hook that appends a line: Delete answers 200, the line is gone from the checkout and from replaced/. Class: check before a network trip, delete after it. Fix: in dropOld read the file again and, when it differs from the kept copy, keep it once more before removing it; that covers FileCopy too. Test: a write into the old file during the push is found in replaced/
-  note: edge: fix-now: core/edit/file.go:540 with internal/cli/web_words.go:122 (pageErr) - File away of a ticket on its ref in the last lane with an open after-done step says "tick each with 'jaira dod <id> <n> --after-done --done'". That command refuses there with "on its ref and not on your disk; pull it first"; ticking the step in the panel works and File away then lands (both tried). Class: a refusal names a step that fails for a ticket without a current file; new on the page for such tickets. Fix: the page's wording for this refusal says to tick the step in the panel under After done. TestWebNoAnswerNamesJairaPull does not see it, because the text itself names no pull
-  note: edge: core/edit/file.go:665 (RestoreAnywhere) - a filed copy renamed by hand, then Undo in the message or the restore route: 500 "open : no such file or directory" when the folder the server was started in has untracked files, else the older 404 with the name ".". Nothing is lost. The panel of such a card offers no Restore, so only an Undo pressed after the rename shows it. Fix: refuse when the path is empty
+  optimize round 3, judged only efd54bad9. Removed: the hand-built git wrapper in TestDropCopyKeepsACopyWrittenMeanwhile (now wrapGit from flushrace_test.go). Corrected: the comment above the after_done_open case in internal/cli/web_words.go; the kept-file text says 'differs from the copy' instead of 'holds more than the copy'. Left: every check, copy and re-read before a delete, also the empty-path check in both Restore functions. The two fix-now notes and the Restore edge of the review are fixed in efd54bad9.
   note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
 test-verdict: "pass: npm test, build (dist unchanged), e2e 305/305 tests (only red: ENOTEMPTY in temp-dir cleanup, known), Go core/edit refsync gitrepo move web phone release wintrap, shipped-version and all of internal/cli green, core/ticket only the known TestDecodeParsesOnceAndMatchesBefore; by hand in Chromium on scratch boards with a remote and second clone, ref and behind: edits, teammate write refused with typed text kept, stale/offline/denied archive and delete write nothing, restore offline, after ref deleted, of a git-tracked and of a hand-named old file keep the text, Accept without handle lands via drag and Move anyway; 2 edge notes"
 hunt-verdict: "pass: bughunt done at 150e3925b, 0 change, 0 pre-existing"
