@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T02:19:41Z
+updated-at: 2026-12-28T02:19:44Z
 updated-by: Kinan
 claimed-by: DZQ75T-2354386
 claimed-at: 2026-12-28T01:43:02Z
@@ -38,7 +38,7 @@ review-gaps: |-
   note: elsewhere: core/web/ui/src/features/move-ticket/model/select.ts:52-54 - Move anyway on a card with a current file names no version, so it overrides whatever holds at that moment without any "changed since"; there before this change, a design choice for a new ticket
   note: elsewhere: the commits refusal can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); the hint comes from the gate and the words from 2YEXWV, new ticket
 test-verdict: "pass: at ab3bfe026: npm test 547/547, build leaves dist unchanged, full move e2e file 297/297 with a fresh binary (tests: affected, whole suite stays for the branch end). No Go change since 45ce76f76; core/web, core/release, internal/wintrap and the shipped-version test green. By hand in chromium with a second clone: (a) after 'read it again' no Move anyway and f does nothing, Move it lists the new criterion, then Move anyway lands; (b) the same in a bulk move with both cards changed; (c) remote gone and a failed re-read write nothing, and the card can still be moved afterwards. DoD 1-13 stand."
-hunt-verdict: "pass: bughunt done at 45ce76f76, 1 change finding (edge, no blocker; note for the person), 0 pre-existing"
+hunt-verdict: "pass: bughunt done at ab3bfe026, 0 change, 1 pre-existing (a card with a current file keeps 'Move anyway' after a 'changed' 409; read only, not reproduced; note for the person)"
 review-verdict: "accept: every definition-of-done item is met in the code and no blocker found; one fix-now edge (Move anyway after a version refusal overrides an unlisted rule) goes back once before the merge"
 review-round: 3
 review-verdict-gaps: |-
