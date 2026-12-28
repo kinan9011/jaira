@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:50:40Z
+updated-at: 2026-12-28T05:50:43Z
 updated-by: Kinan
 claimed-by: DZQ75T-1251393
 claimed-at: 2026-12-28T05:46:36Z
@@ -44,9 +44,9 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
-  optimize round 4, judged only aa5f8041b: nothing to remove. Left: the two one-line comments beside the 404/409 split in core/edit/file.go Restore, they say why the kinds differ.
-  optimize round 3, judged only efd54bad9. Removed: the hand-built git wrapper in TestDropCopyKeepsACopyWrittenMeanwhile (now wrapGit from flushrace_test.go). Corrected: the comment above the after_done_open case in internal/cli/web_words.go; the kept-file text says 'differs from the copy' instead of 'holds more than the copy'. Left: every check, copy and re-read before a delete, also the empty-path check in both Restore functions. The two fix-now notes and the Restore edge of the review are fixed in efd54bad9.
   note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
+  note: elsewhere: core/ticket/trim.go:241 and :257 (shown by internal/cli/web_logbook.go FileAway) - File away for a whole lane on the page still says "tick each with 'jaira dod ...'" for a ticket with an open after-done step; only the panel's File away has the new words. Older than this ticket, and tickets with an old file are named with a line of their own there. New ticket
+  note: elsewhere: core/refsync/refsync.go:2692 (Release) - 'jaira release' removes the ticket file after its push without reading it again and without a copy, so a line written into it during the push is lost. Older than this ticket, read in the code and not reproduced. New ticket
 test-verdict: "pass: at aa5f8041b build and vet ok; ^TestWeb 795 pass, core/edit, core/refsync, wintrap, shipped-version green; core/ticket only the known red TestDecodeParsesOnceAndMatchesBefore (AssignedBy); e2e Restore/Undo 8/8; browser on a scratch repo: rejected-on-ref restore 404 with clear page text, Undo after renamed copy says not filed away, nothing lost; two parallel restores (ref and file): one 200, one refused. Not run: whole suite, full e2e, race detector"
 hunt-verdict: "pass: bughunt done at aa5f8041b, 0 change, 0 pre-existing"
 review-verdict: "accept: the definition of done is met and no blocker was found; two small edges are closed before the merge (text written into an old file during a delete, a File away refusal that names a command which fails)"
