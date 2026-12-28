@@ -31,10 +31,10 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:28:35.001Z
+updated-at: 2026-12-28T03:29:04Z
 updated-by: Kinan
-claimed-by: DZQ75T-587121
-claimed-at: 2026-12-28T03:23:29Z
+claimed-by: DZQ75T-620335
+claimed-at: 2026-12-28T03:29:04Z
 outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown. A refusal for missing commits on such a card now also names Move anyway, for work committed without the handle."
 outcome-why: "A ticket that is only on its ref was read only in the web board."
 outcome-resolves: "All 15 DoD items as proven before. Critique round 3: the one finding fixed; a real forced move without commits lands on ref and behind and records none. Checked: error path (refusal and override through real requests), unusual input (card only on ref, old file with unsent edit untouched). Concurrency and permissions: no change, text only."
