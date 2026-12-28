@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: review
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:28:32Z
+updated-at: 2026-12-28T03:28:35.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-587121
 claimed-at: 2026-12-28T03:23:29Z
@@ -39,8 +39,8 @@ outcome-what: "The web board edits fields, checklist, notes and tags of a ticket
 outcome-why: "A ticket that is only on its ref was read only in the web board."
 outcome-resolves: "All 15 DoD items as proven before. Critique round 3: the one finding fixed; a real forced move without commits lands on ref and behind and records none. Checked: error path (refusal and override through real requests), unusual input (card only on ref, old file with unsent edit untouched). Concurrency and permissions: no change, text only."
 review-summary: "On the web board a ticket without a current file in the checkout (only on its ref, or with an older file) now takes every action of the panel. Edits of fields, checklist items, notes and tags go straight to the ref: fetch, check the version the person saw, push only if the ref is still that one; no file appears and an old one stays as it is. Archive and File away first add the commits on the ref, then write the same text as a new file into .jaira/archive or .jaira/logbook. Delete removes the ref. Where an old file leaves .jaira/tickets, and before a ref is deleted, a copy goes into the state folder replaced/. Restore removes the filed copy instead of making a ticket file, but only after a successful fetch and only for a copy git does not track; in doubt it moves the file back. No text of the page names jaira pull any more."
-round: 4
-back-from: critique
+round: 5
+back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
@@ -64,6 +64,7 @@ review-check: |-
   4. Click the card 'Old me' (badge Old file), three dots, Archive: the panel says its file here held changes the remote never had, and names the file with the copy. Open that file: its last line is 'my own line'.
   5. Click 'Delete me', three dots, Delete..., and leave the dialog open. In a second terminal run: sh /tmp/jaira-58sy0h/other.sh (a teammate changes the ticket). Now type the ID and press Delete for good: the dialog refuses, the typed ID stays, and the panel behind it shows the goal 'changed by Grace'. Press Delete for good again: the card is gone.
   6. In the second terminal run: ls /tmp/jaira-58sy0h/board/.jaira/tickets; grep goal: /tmp/jaira-58sy0h/home/state/*/replaced/* - the first prints nothing (no ticket file was left), the second shows the kept texts, among them 'changed by Grace'.
+executed-by: opus-5-6
 ---
 
 # Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it
@@ -220,3 +221,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 03:22 · Kinan** — testing: note: edge: wording older than this ticket: a stale Archive, a stale field save and a push refused by the remote answer with core texts ending ': does not apply' ('... read it again: does not apply', 'denied by hook: does not apply'); class: internal error chain shown to the person (core/web ErrConflict, core/edit/set.go stale).
 - **2026-12-28 03:28 · Kinan** — review: done at 150e3925b. Tried on scratch boards with two clones and in Chromium: edit, archive, Undo, file away, delete, a teammate's change not fetched yet, a teammate's write between Archive and Undo, archive and Undo of a current file, a delete from another site (403), a write without JSON type (415). Read: core/refsync/remove.go, core/edit/file.go, set.go, write.go, internal/cli/web_write.go whole; refsync.go, store.go, gitref.go and the page in the parts this change uses. Not checked: Firefox, a phone, Windows, macOS, a crash of the machine in the middle of a write. No test suite was run again.
 - **2026-12-28 03:28 · Kinan** — review: fix-now: 1. core/refsync/remove.go:103-110: a line written into the old file while the push of a Delete runs is lost; read the file again in dropOld and keep it when it differs from the copy. 2. internal/cli/web_words.go:122 (pageErr) for core/edit/file.go:540: File away with an open after-done step names 'jaira dod', which refuses for a ticket without a current file; say to tick it in the panel. Each needs a test that fails first. The Restore edge in review-gaps (core/edit/file.go:665, empty path) is one line and can go along.
+- **2026-12-28 03:28 · Kinan** — worked: review on opus-5-6 (by jaira move)
