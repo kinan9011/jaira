@@ -1,7 +1,7 @@
 ---
 id: 01MAT1G27H2Q542BNRDAW457DX
 title: "Web board: waiting marks in the flow map are far too big"
-status: in-progress
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -11,9 +11,10 @@ definition-of-done: "offsetWidth of .pip.wait is 7, checked by an e2e test"
 tags: []
 blocked-by: []
 related: []
-commits: []
+commits:
+  - 86fe28119a245ff31484ef5fcf0bc1dc206a3165
 created-at: 2026-12-26T20:43:23Z
-updated-at: 2026-12-26T21:07:41.001Z
+updated-at: 2026-12-28T14:25:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-4122179
 claimed-at: 2026-12-26T20:43:31Z
