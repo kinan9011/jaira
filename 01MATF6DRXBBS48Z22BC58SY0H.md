@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T04:17:39Z
+updated-at: 2026-12-28T04:17:41Z
 updated-by: Kinan
 claimed-by: DZQ75T-2315127
 claimed-at: 2026-12-28T04:16:23Z
@@ -233,3 +233,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 04:15 · Kinan** — optimize round 3: safety code unchanged. The rewritten DropCopy test still fails when the re-read is taken out (tried with a go build overlay). Green: core/refsync 218, core/edit 18, wintrap 6, shipped-version 1, internal/cli 17 (TestWebRestore|Delete|Fil|Refusal|NoAnswer), go vet of core/refsync and internal/cli. Not run: npm test and e2e (no page change), the rest of the Go suite.
 - **2026-12-28 04:17 · Kinan** — bughunt: pre-existing: core/ticket/trim.go:251 (also :266) - class: a core refusal reaches the web page in the command's words, bypassing pageErr; example: File away for a whole lane in jaira web, one ticket with an open after-done step: the dialog's 'Kept on the board' line says "tick each with 'jaira dod <ID> <n> --after-done --done'" (internal/cli/web_logbook.go FileAway copies res.Kept unworded; only single-card filing goes through web_words.go pageErr); blame: a448c35b3 (FileAway, JSB4P0) and 7963197ef (the text), both older than this ticket; read
 - **2026-12-28 04:17 · Kinan** — hunt report: 1 finding, 0 change, 1 pre-existing, noted on 58SY0H | follow-up hunt: diff 150e3925b..33af9ffd9 read, with core/refsync/remove.go, internal/cli/web_late.go and web_logbook.go read whole and their callers read in parts | not checked: no tests or scratch run this round; the other files the ticket's commits touch and the last closing line did not name were not read whole (scope set to the diff by the launcher)
+- **2026-12-28 04:17 · Kinan** — bughunt: done at 33af9ffd9 - 1 findings (0 change, 1 pre-existing) in 5 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: core/refsync/remove.go core/edit/file.go core/edit/write.go core/edit/checklist.go core/edit/tags.go core/edit/assign.go core/edit/set.go internal/cli/web_write.go internal/cli/web_late.go internal/cli/web_logbook.go core/web/ui/src/features/edit-ticket/model/drafts.ts core/web/ui/src/features/edit-ticket/model/actions.svelte.ts core/web/ui/src/features/edit-ticket/model/places.ts core/web/ui/src/features/edit-ticket/api/write.ts
