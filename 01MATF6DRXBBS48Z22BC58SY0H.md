@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:47:21Z
+updated-at: 2026-12-28T03:47:23Z
 updated-by: Kinan
 claimed-by: DZQ75T-974101
 claimed-at: 2026-12-28T03:40:53Z
@@ -223,3 +223,12 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 03:28 · Kinan** — review: fix-now: 1. core/refsync/remove.go:103-110: a line written into the old file while the push of a Delete runs is lost; read the file again in dropOld and keep it when it differs from the copy. 2. internal/cli/web_words.go:122 (pageErr) for core/edit/file.go:540: File away with an open after-done step names 'jaira dod', which refuses for a ticket without a current file; say to tick it in the panel. Each needs a test that fails first. The Restore edge in review-gaps (core/edit/file.go:665, empty path) is one line and can go along.
 - **2026-12-28 03:28 · Kinan** — worked: review on opus-5-6 (by jaira move)
 - **2026-12-28 03:40 · Kinan** — in-progress, after the fresh review: fixed the two fix-now notes and the hand-named Restore edge. dropOld (Remove, FileCopy) and DropCopy now re-read right before removing; a changed file stays (Delete answers an error naming file and copy, filing warns). Restore refuses an empty path, in Restore and RestoreAnywhere. Each new test failed first. A write between that last read and the remove is still possible (microseconds); Store.Delete/RemoveFile for a current file is unchanged, outside remove.go and edit/file.go. No page change, so no npm/e2e.
+- **2026-12-28 03:47 · Kinan** — critique round 5, judged only efd54bad9. No finding: both fix-now notes and the Restore edge are answered. optimize not done in the same pass: the lane counts tests too, and the fix is 123 lines outside .jaira.
+- Re-read before the remove: Remove and FileCopy both go through dropOld, DropCopy re-reads itself. No other removal in this ticket follows a push or a git question.
+- Delete with a file written meanwhile: an error, and true: the ref is deleted, the old file is kept, both paths named. The dialog stays open and the file is the card then; a second Delete takes the plain file way. Archive and File away stand and warn; the file is a copy left behind.
+- "holds more than the copy" is also said when the file holds less. Wording only, nothing is lost.
+- Restore: an empty path is refused in both functions; without the check in RestoreAnywhere, DropCopy would be asked about "". A copy under its normal name still restores (TestWebRestoreAfterArchive).
+- Store.Delete, current file: a write between its read and its remove can be lost, without a copy. No push or fetch lies between, only local git questions. Same order before this ticket (compared with 16de8a204), so not a finding here.
+- Seen, older than this ticket: 'jaira release' (core/refsync/refsync.go, Release) removes the file after its push without reading it again and without a copy.
+- For optimize: internal/cli/web_words.go:126 says "Only filing a card without a current file refuses with this". Logbook on a current file gives the same reason and gets the same words. The words are right for both, the comment is not.
+- Green: core/refsync Remove|DropCopy|FileCopy, internal/cli TestWebRestore|TestWebDelete|TestWebFil, wintrap, shipped-version. Not run: npm test, e2e, the rest of the Go suite.
