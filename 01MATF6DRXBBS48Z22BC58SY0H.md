@@ -31,14 +31,14 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:46:36Z
+updated-at: 2026-12-28T05:50:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1251393
 claimed-at: 2026-12-28T05:46:36Z
 outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown. A refusal for missing commits names Move anyway. An old file or filed copy written to while the action runs is kept and the page says so. File away with an open after-done step says to tick it in the panel. Restore of a card whose filed copy was renamed by hand says it is not filed away."
 outcome-why: "A ticket that is only on its ref was read only in the web board."
 outcome-resolves: "All 15 DoD items as proven before. Testing's regression fixed: Restore of a card with no filed copy to restore answers 404 again (ref only, hand-named copy), a card still on the board keeps 409; TestWebListsATicketRejectedOnItsRef, TestWebRestoreOfAHandNamedCopy and TestWebFilesAndRemovesATicket pass."
-review-summary: "none"
+review-summary: "On the web board a ticket without a current file in the checkout (only on its ref, or with an older file) now takes every action of the panel. Edits of fields, checklist items, notes and tags go straight to the ref: fetch, check, push only if the ref is still that one; no file appears and an old one stays as it is. Archive and File away first add the commits on the ref, then write the same text as a new file into .jaira/archive or .jaira/logbook. Delete removes the ref. All three need the version the person was shown. Before an old file leaves .jaira/tickets or a ref is deleted, a copy goes into the state folder replaced/. Restore removes the filed copy instead of making a ticket file, and in doubt moves it back. No text of the page names jaira pull. New since the review at 150e3925b, read in full: before an old file or a filed copy is removed it is read once more, and one written to meanwhile stays, with a message that names the file and its copy; File away with an open after-done step says to tick it in the panel; Restore of a card with no filed copy under its name answers 'is not filed away'."
 round: 6
 back-from: testing
 back-by: lane
