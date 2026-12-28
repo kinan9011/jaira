@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:50:51Z
+updated-at: 2026-12-28T05:51:00Z
 updated-by: Kinan
 claimed-by: DZQ75T-1251393
 claimed-at: 2026-12-28T05:46:36Z
@@ -43,18 +43,12 @@ round: 6
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: |-
-  note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
-  note: elsewhere: core/ticket/trim.go:241 and :257 (shown by internal/cli/web_logbook.go FileAway) - File away for a whole lane on the page still says "tick each with 'jaira dod ...'" for a ticket with an open after-done step; only the panel's File away has the new words. Older than this ticket, and tickets with an old file are named with a line of their own there. New ticket
-  note: elsewhere: core/refsync/refsync.go:2692 (Release) - 'jaira release' removes the ticket file after its push without reading it again and without a copy, so a line written into it during the push is lost. Older than this ticket, read in the code and not reproduced. New ticket
+review-gaps: ""
 test-verdict: "pass: at aa5f8041b build and vet ok; ^TestWeb 795 pass, core/edit, core/refsync, wintrap, shipped-version green; core/ticket only the known red TestDecodeParsesOnceAndMatchesBefore (AssignedBy); e2e Restore/Undo 8/8; browser on a scratch repo: rejected-on-ref restore 404 with clear page text, Undo after renamed copy says not filed away, nothing lost; two parallel restores (ref and file): one 200, one refused. Not run: whole suite, full e2e, race detector"
 hunt-verdict: "pass: bughunt done at aa5f8041b, 0 change, 0 pre-existing"
 review-verdict: "accept: the definition of done is met, both fix-now notes and the Restore edge of the last review are closed and tried on a scratch board, no blocker found"
 review-round: 6
-review-verdict-gaps: |-
-  note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
-  note: elsewhere: core/ticket/trim.go:241 and :257 (shown by internal/cli/web_logbook.go FileAway) - File away for a whole lane on the page still says "tick each with 'jaira dod ...'" for a ticket with an open after-done step; only the panel's File away has the new words. Older than this ticket, and tickets with an old file are named with a line of their own there. New ticket
-  note: elsewhere: core/refsync/refsync.go:2692 (Release) - 'jaira release' removes the ticket file after its push without reading it again and without a copy, so a line written into it during the push is lost. Older than this ticket, read in the code and not reproduced. New ticket
+review-verdict-gaps: ""
 review-check: |-
   1. Paste this one line into a terminal; it builds this change and opens a practice board in /tmp/jaira-58sy0h, your real board is not touched: (D=/tmp/jaira-58sy0h; rm -rf $D; mkdir -p $D/home $D/home-other && echo Kinan > $D/home/name && echo Grace > $D/home-other/name && cd ~/orca/workspaces/jaira/.worktrees/web-board-58SY0H && docker run --rm -u $(id -u):$(id -g) -v $HOME:$HOME -v $D:$D -e HOME=$D/home -e GOPATH=$HOME/.cache/jaira-go-home/go -e GOCACHE=$HOME/.cache/jaira-go-home/.cache/go-build -e GOFLAGS=-buildvcs=false -e CGO_ENABLED=0 -w $PWD golang:1.27 go build -o $D/jaira ./cmd/jaira && unset JAIRA_USER; export JAIRA_HOME=$D/home J=$D/jaira && git init -q --bare $D/origin.git && git clone -q $D/origin.git $D/board && cd $D/board && git commit -q --allow-empty -m init && git push -q origin HEAD && $J init && for t in Edit Old Delete; do $J create "$t me" --goal "first text" --context c --dod d --json > $D/$t.json; done && O=$($J json get id < $D/Old.json) && X=$($J json get id < $D/Delete.json) && $J pull $O && $J fetch && echo 'my own line' >> .jaira/tickets/$O-old-me.md && git clone -q $D/origin.git $D/other && cd $D/other && export JAIRA_HOME=$D/home-other && $J init && $J pull $O --steal && $J set $O goal='newer text from Grace' && $J fetch && printf 'cd %s/other && export JAIRA_HOME=%s/home-other && %s pull %s --steal && %s set %s goal="changed by Grace" && %s fetch\n' $D $D $J $X $J $X $J > $D/other.sh && cd $D/board && export JAIRA_HOME=$D/home && $J fetch && $J web --no-open --port 4758)
   2. Open http://127.0.0.1:4758/ and click the card 'Edit me' (badge On ref): the panel says 'No file in this checkout: changes go to the ticket on its ref and are sent at once.' Change the Goal, click beside it and reload the page: your text is still there.
