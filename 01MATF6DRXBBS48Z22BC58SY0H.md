@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T01:26:05.001Z
+updated-at: 2026-12-28T02:20:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1833549
 claimed-at: 2026-12-28T01:26:00Z
@@ -176,3 +176,4 @@ For optimize, no findings: remove.go DropCopy fetches before it asks git whether
 Red and not from this ticket: core/ticket TestDecodeParsesOnceAndMatchesBefore. It decodes every ticket file of this repository with an old copy of Decode (decodeBefore in core/ticket/decode_once_test.go) that does not read assigned-by, and the ticket file of 7BHXAN has that field. The test and that file are the same at 16de8a204. It will turn a whole-suite run red until decodeBefore reads assigned-by.
 Not run: npm test and e2e (no page change).
 - **2026-12-28 01:26 · Kinan** — Lane in-progress again: the base moved (feat/web-board with 2YEXWV and B39BDQ, via 609b5d69a from feat/7bhxan) and needs a code change here: merge, and refusal texts that name the panel instead of 'jaira pull' where the panel now edits the checklist. Ticket goes back from testing.
+- **2026-12-28 02:20 · Kinan** — Merged 609b5d69a. Refusal texts of a card without a current file are those of any card: every step they name is one the panel takes (TestWebRefusalPanelStepsWork, real requests, ref and behind). No pull is named; dropped pageAt.theirs, the writesFile prefix and TestWebRefusalPullStepsWork. 'jaira set commits=' stays hidden without a current file (push and press again does it). StepNotChosen now says 'under Edit body': the panel has no option tickbox. Green: internal/cli filter (only the new test failed on its own setup first, fixed, TestWebRefusal* rerun), core/edit, refsync, web, release, wintrap, shipped-version, go vet, npm test 548/548, affected e2e 98/98.
