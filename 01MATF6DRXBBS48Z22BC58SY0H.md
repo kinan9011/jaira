@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T02:28:14Z
+updated-at: 2026-12-28T02:32:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-3452569
 claimed-at: 2026-12-28T02:28:07Z
@@ -187,3 +187,4 @@ Checked, no finding:
 - Restore, Archive, File away, Delete, edits: core/edit, core/refsync, core/ticket, core/gitrepo, core/gate, core/move, core/snapshot and internal/cli/web_write.go are byte for byte those of 64736a668.
 Run: go test ./internal/cli for TestWeb Refus, Phone, Restore, Filing, Files, Deletes, Edits, Inputs, NoAnswer, Places, Accept, Fetch, Scan, Card: green. Not run: npm test, e2e, the rest of the Go suite.
 - **2026-12-28 02:28 · Kinan** — Round 4 started: merging 37c07b680, then web_words.go:78.
+- **2026-12-28 02:32 · Kinan** — Round 4: merged 37c07b680 (dist rebuilt; e2e teammate() takes their (id, text, write) form, three calls adapted). web_words.go: needs_commits without a current file now names Move anyway. Real request checked, ref and behind, signoff to done, no commit: force=true lands, commits stay empty (TestWebRefusalPanelStepsWork 'without commits'). Seen, left: web_accept_test.go TestWebRefusalPullStepsWork is still there although the round-3 merge note says dropped; it passes, only its comment is stale.
