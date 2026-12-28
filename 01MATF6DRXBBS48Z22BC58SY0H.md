@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T04:39:51Z
+updated-at: 2026-12-28T05:30:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-2787946
 claimed-at: 2026-12-28T04:30:21Z
@@ -237,3 +237,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 04:29 · Kinan** — testing: class: the empty-path refusal efd54bad9 added to Restore (core/edit/file.go:215) changed the web answer for every ticket with only a ref, not just a hand-named copy, and the test over the neighbour was not run; example: internal/cli TestWebListsATicketRejectedOnItsRef, verbatim "web_logbook_test.go:128: POST /01MAXE348YQD4H1D3HWAJMSTGQ/restore {} = 409 map[error:JMSTGQ is not filed away: does not apply]; want 404"; fix: decide the status for Restore of a ticket rejected on its ref: keep 409 and update web_logbook_test.go:128 (also assert the words, and that the ref and tickets/ are untouched), or keep 404 for that case in Restore; then run all of ^TestWeb, not only TestWeb(Restore|Delete|Fil...).
 - **2026-12-28 04:29 · Kinan** — testing: note: at 33af9ffd9, real browser: a line written into the old file while Archive pushes is taken into the replaced/ copy (copy is made after the push), the old file leaves and the page names the copy; nothing lost. "The file stays" happens only for Delete (copy made before the push). Delete race, after-done text then filing, hand-named Restore (ref-only and file card), Restore under normal name, Delete with remote gone: all as expected.
 - **2026-12-28 04:39 · Kinan** — in-progress after testing: the Restore guard (core/edit/file.go) now answers not found (404), as before efd54bad9 for a ticket only on its ref, and also for a hand-renamed copy; text stays 'is not filed away'. No release note: a released build answered 404 too. No page change: the page shows the error text whatever the status. Test run waits for the heavy lock.
+- **2026-12-28 05:30 · Kinan** — Restore guard: 404 only for a card with no board file and no filed copy under its name (ref only, hand-named copy too). A card still on the board keeps 409: the older TestWebFilesAndRemovesATicket (web_write_test.go:277) expects it, and 404 for both broke it. Page shows the text '<ID> is not filed away: not found' beside Restore and in the Undo toast ('Not restored: <ID> (...)'), whatever the status. Green: ^TestWeb all, core/edit, refsync, web, wintrap, shipped-version, go vet.
