@@ -1,7 +1,7 @@
 ---
 id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
 title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -20,9 +20,19 @@ tags:
 blocked-by: []
 related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
-commits: []
+commits:
+  - e82f460f09f3ce0651c93e9aff0a241c17b769f6
+  - dcd4d09c465f082793b84160789c676f85b054da
+  - 7d3ea671e816248126afd92e4aa35d0f62d8056f
+  - d05c94524de35e420608dcc39e3af66db711953f
+  - 12a3225b45c771d488bfdef9daae8f4ed3c3ab36
+  - d260235eb612aeb2255be402994f26817992ad65
+  - c61cfb20d4459631327cc20a94a29dfb78611c63
+  - c152a2e0d791bab8c3deeba1b12432e78ff3f74d
+  - eb7ec6ccc9365850d255f03284beeb69cca1bb59
+  - 9ebb6283f17bc8a6b03c51ae02a31562a380a593
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-28T10:54:04Z
+updated-at: 2026-12-28T10:54:07.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-535411
 claimed-at: 2026-12-28T00:41:27Z
