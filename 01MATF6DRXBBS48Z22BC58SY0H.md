@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:29:04Z
+updated-at: 2026-12-28T03:40:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-620335
 claimed-at: 2026-12-28T03:29:04Z
@@ -222,3 +222,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 03:28 · Kinan** — review: done at 150e3925b. Tried on scratch boards with two clones and in Chromium: edit, archive, Undo, file away, delete, a teammate's change not fetched yet, a teammate's write between Archive and Undo, archive and Undo of a current file, a delete from another site (403), a write without JSON type (415). Read: core/refsync/remove.go, core/edit/file.go, set.go, write.go, internal/cli/web_write.go whole; refsync.go, store.go, gitref.go and the page in the parts this change uses. Not checked: Firefox, a phone, Windows, macOS, a crash of the machine in the middle of a write. No test suite was run again.
 - **2026-12-28 03:28 · Kinan** — review: fix-now: 1. core/refsync/remove.go:103-110: a line written into the old file while the push of a Delete runs is lost; read the file again in dropOld and keep it when it differs from the copy. 2. internal/cli/web_words.go:122 (pageErr) for core/edit/file.go:540: File away with an open after-done step names 'jaira dod', which refuses for a ticket without a current file; say to tick it in the panel. Each needs a test that fails first. The Restore edge in review-gaps (core/edit/file.go:665, empty path) is one line and can go along.
 - **2026-12-28 03:28 · Kinan** — worked: review on opus-5-6 (by jaira move)
+- **2026-12-28 03:40 · Kinan** — in-progress, after the fresh review: fixed the two fix-now notes and the hand-named Restore edge. dropOld (Remove, FileCopy) and DropCopy now re-read right before removing; a changed file stays (Delete answers an error naming file and copy, filing warns). Restore refuses an empty path, in Restore and RestoreAnywhere. Each new test failed first. A write between that last read and the remove is still possible (microseconds); Store.Delete/RemoveFile for a current file is unchanged, outside remove.go and edit/file.go. No page change, so no npm/e2e.
