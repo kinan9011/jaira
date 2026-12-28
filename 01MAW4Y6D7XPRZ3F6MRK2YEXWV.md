@@ -22,10 +22,10 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-28T00:41:03.001Z
+updated-at: 2026-12-28T00:41:27Z
 updated-by: Kinan
-claimed-by: DZQ75T-1908582
-claimed-at: 2026-12-27T22:44:45Z
+claimed-by: DZQ75T-535411
+claimed-at: 2026-12-28T00:41:27Z
 outcome-what: "Accept in jaira web finds commits on remote-tracking branches (fetched on the press, nothing else written), opens a dialog that ticks the open criteria in the move's own write with a proof line, and words refusals for the page. The bug hunt also reads remote-tracking branches and, for a current file, the ticket's worktrees. Round 4: the fetch is decided on the same ticket version the move is judged on, and a refusal on a card that cannot be dragged names 'jaira pull' first."
 outcome-why: "A ready ticket was refused: the work was merged only on the server, or a criterion only the person could confirm was open, and the message named only terminal commands."
 outcome-resolves: "DoD 1-12 ticked with tests; 13 (seen by a person) open. Four categories for round 4: concurrency (the fetch decision reads w.s.Newest under the write lock, as moveOne does), error paths (no new ones), unusual input (a file naming the target lane while its ref does not), permissions (--steal is named only for a ref-only ticket held by somebody else). Known limit: hunted work rebase- or squash-merged on the server is refused."
