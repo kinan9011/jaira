@@ -21,7 +21,7 @@ related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
 commits: []
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-27T23:59:24Z
+updated-at: 2026-12-28T10:54:27Z
 updated-by: Kinan
 claimed-by: DZQ75T-3279131
 claimed-at: 2026-12-27T23:47:02Z
@@ -165,3 +165,4 @@ For whoever repeats the ended session: move Date.now forward for the press, set 
 - **2026-12-27 23:46 · Kinan** — testing: note: round 2 at 18f456999. Hand run: a scratch script (virtual authenticator, carried proxy), not a real phone; unclear and offline were injected, the refusals and the success came from the real server. Computer page at 390 px: lost answer then real refusal keeps the warning too. Not run: the whole Go suite, Firefox e2e. The 8 s e2e breakage seen on another branch did not happen here.
 - **2026-12-27 23:59 · Kinan** — review, second one, by a reviewer who took no part: read whole core/web/phone.go, core/phone (change, verify, store, registry), the guard in core/web/web.go, core/web/outside.go, edit.Create, the dialog, draft and phone access. Read in full as a diff: Go and e2e tests, docs, notes. The page bundle was held against the source by diffing it with the bundle of 02711df98, which the first hunt had rebuilt: only the lines of the later source changes differ. Not run: Go tests, npm, e2e (testing ran them on this commit; the queue for heavy runs was taken), Firefox, a real phone.
 - **2026-12-27 23:59 · Kinan** — review: done at 18f456999
+- **2026-12-28 10:54 · Kinan** — Kinan accepted this ticket on 2026-12-28 in the conversation; the agent carried out the move. Criterion 12 (a real registered phone with Face ID) was not checked and stays open.
