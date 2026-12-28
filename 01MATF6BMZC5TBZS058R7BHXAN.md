@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T02:22:18Z
+updated-at: 2026-12-28T02:22:21Z
 updated-by: Kinan
 claimed-by: DZQ75T-3242830
 claimed-at: 2026-12-28T02:20:09Z
@@ -33,10 +33,9 @@ back-from: review
 back-by: lane
 back-count: 1
 review-gaps: |-
-  optimize round 4 (only 21376b6b7): e2e helper teammate() takes text and the command that writes it, instead of a note its new caller passed empty. Page code left as it is: reread() has no counterpart in the page, merge() works on an answer and not on a re-read version; the dist is unchanged. The review's fix-now is done in 21376b6b7. Still open from the review:
-  note: elsewhere: core/web/ui/src/widgets/board/ui/Board.svelte:105-109 (drag from 8BKBNK) - a live refresh is held only from the start of the drag; one that shifts the cards before that, even with the button already down, makes the browser take the card now under the pointer. A person can meet it too, in the moment before the card lifts; the lifted card and the drag image are then the card that moves, so it can be seen and dropped back. During the drag nothing refreshes. It explains how the failed e2e run could happen, not that it did. New ticket if wanted
-  note: elsewhere: core/web/ui/src/features/move-ticket/model/select.ts:52-54 - Move anyway on a card with a current file names no version, so it overrides whatever holds at that moment without any "changed since"; there before this change, a design choice for a new ticket
-  note: elsewhere: the commits refusal can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); the hint comes from the gate and the words from 2YEXWV, new ticket
+  note: elsewhere: core/web/ui/src/widgets/board/ui/Board.svelte:105-109 (drag from 8BKBNK) - a live refresh is held only from the start of the drag; one that shifts the cards just before that makes the browser pick up the card now under the pointer. The lifted card is the one that moves, so it can be seen and dropped back. New ticket if wanted
+  note: elsewhere: core/web/ui/src/features/move-ticket/model/select.ts:62-64 - "Move anyway" on a card with a current file names no version, so it can override a rule the dialog never listed. The bug hunt's case is this same gap: after the "changed on the remote" refusal (internal/cli/web_move.go:234) there is no version to compare, so "Move anyway" stays and the second press goes through. Older than this ticket (8BKBNK, 6WAKAA); read in the code, not reproduced. A design choice for a new ticket
+  note: elsewhere: the refusal for missing commits can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); seen again in the browser. The hint comes from the gate and the words from 2YEXWV, new ticket
 test-verdict: "pass: at ab3bfe026: npm test 547/547, build leaves dist unchanged, full move e2e file 297/297 with a fresh binary (tests: affected, whole suite stays for the branch end). No Go change since 45ce76f76; core/web, core/release, internal/wintrap and the shipped-version test green. By hand in chromium with a second clone: (a) after 'read it again' no Move anyway and f does nothing, Move it lists the new criterion, then Move anyway lands; (b) the same in a bulk move with both cards changed; (c) remote gone and a failed re-read write nothing, and the card can still be moved afterwards. DoD 1-13 stand."
 hunt-verdict: "pass: bughunt done at ab3bfe026, 0 change, 1 pre-existing (a card with a current file keeps 'Move anyway' after a 'changed' 409; read only, not reproduced; note for the person)"
 review-verdict: "accept: every definition-of-done item is met in the code and no blocker found; one fix-now edge (Move anyway after a version refusal overrides an unlisted rule) goes back once before the merge"
