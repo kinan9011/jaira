@@ -1,7 +1,7 @@
 ---
 id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
 title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-28T01:08:04Z
+updated-at: 2026-12-28T01:08:07.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-535411
 claimed-at: 2026-12-28T00:41:27Z
@@ -57,6 +57,7 @@ review-verdict-gaps: |-
   note: limit: on Windows a killed fetch may leave a git lock file (core/gitref/kill_windows.go:12); built for it, never run there
   note: elsewhere: the template line '<A checkable statement, ...>' counts as a criterion and can be ticked in the dialog, as in the command line; core/ticket/body.go:47 and core/gate, there before this change, new ticket
   note: elsewhere: with a hung remote the answer for a ticket with a file here can take about 180 s, because sending the ticket has no deadline; a plain note waits as long (seen by the testing lane, not repeated), new ticket
+given-back: 0 before round 3
 ---
 
 # Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open
