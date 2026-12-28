@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:43:02Z
+updated-at: 2026-12-28T01:44:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-2354386
 claimed-at: 2026-12-28T01:43:02Z
@@ -153,3 +153,4 @@ Let stand: with no checklist at all the text names pull and 'jaira dod --add' be
 - **2026-12-28 01:31 · Kinan** — in-progress round 4, the review's fix-now: a kept refusal loses force_allowed when the re-read after a 409 finds another version (moves.ts reread). e2e single and bulk seen failing without the fix (Move anyway still offered). In a bulk move only the card written meanwhile loses the override; the others are forced as asked. DoD 8 holds: Move it keeps the text and lands on what the board shows then. Ran: npm test 547, move.e2e.ts filtered 103; the full move e2e file not run, no Go test (no Go change).
 - **2026-12-28 01:32 · Kinan** — critique, round 4: nothing to change. Judged only 21376b6b7 (the fix since 45ce76f76); the merge 609b5d69a changed two other tickets' files and nothing else. Traced: a re-read that fails keeps the old version, so the next Move anyway is refused 409 again; closing drops the refusals and a new drag asks the gates; a live refresh does not touch the dialog; in a bulk move each card loses its override alone. No dead end: Move it brings fresh refusals and with them Move anyway; with an asked field empty, leave and drag again (accepted in the review's fix-now note). Ran moves.test.ts (13) and the two new e2e tests, green. Optimize not done here: the fix is 86+31 lines outside .jaira, over the 50-line limit.
 - **2026-12-28 01:42 · Kinan** — optimize, round 4: only the e2e helper changed, no page code. Ran: npm test 547, move.e2e.ts filtered 16, build leaves dist unchanged, wintrap and the shipped-version test. Not run: the full move e2e file.
+- **2026-12-28 01:44 · Kinan** — bughunt: pre-existing: internal/cli/web_move.go:234 with core/web/ui/src/features/move-ticket/model/moves.ts:110 - class: a kept gate refusal keeps 'Move anyway' after a 409 that says the ticket changed, when the card has a current file (no version to compare, so reread() at move.svelte.ts:164 leaves it); example: refusals are listed, a teammate writes the ticket while a write here is unsent, the first override gets the unseen() 409, the queued write is merged into the file and sent, the second override forces rules that were never listed; blame: merge() 11fb2b4f4/3c8205bd7 (8BKBNK), unseen() eed69fe77/d6ab102ed (6WAKAA), both before this ticket's commits, same outcome without reread(); read, not run
