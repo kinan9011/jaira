@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: in-progress
+status: critique
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -31,13 +31,13 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T00:52:40Z
+updated-at: 2026-12-28T01:09:42.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-4010758
 claimed-at: 2026-12-28T00:21:11Z
-outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown."
+outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown. Round 2: Undo keeps the filed copy as a ticket file whenever in doubt (fetch failed, or git tracks the copy), an old file is found by the id inside it, a file that became current is not removed, a filed ticket whose old file stays is reported as filed, and a move held by a receipt names Move anyway."
 outcome-why: "Such a card was read only on the web board, so the person had to go to a terminal for it."
-outcome-resolves: "All 15 DoD items, each with its proof. Checked: concurrency (version and lease, checked after fetch: teammate write, lost race), error paths (offline, push denied, ref gone, name taken, copy not writable), unusual input (empty, CRLF, NUL, umlauts, quotes, very long, duplicate items, new title), permissions (--allow-host answers 403, colleague's ticket stays theirs). Known limit (shortcut comment in core/edit/file.go): a ticket with a current file is version-checked just before the archive or logbook write, not inside it."
+outcome-resolves: "All 15 DoD items, each with its proof. Critique round 1: all six findings fixed, each with a test that failed first. Checked: concurrency (file read under the ticket lock in FileCopy), error paths (fetch failure, git not answering, old file not removable), unusual input (hand-named file, staged and committed copy), permissions (unchanged). The max_rounds text of finding 6 cannot reach the page, so it is unchanged."
 review-summary: |-
   core/refsync/remove.go:205 DropCopy deletes the filed copy on a failed fetch; return false and move it to tickets/ instead
   core/refsync/remove.go:223 DropCopy deletes a copy git tracks, the snapshot run then takes the ref down; drop only an untracked copy
