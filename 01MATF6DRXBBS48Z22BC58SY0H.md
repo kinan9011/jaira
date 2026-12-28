@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T01:10:08Z
+updated-at: 2026-12-28T01:12:08Z
 updated-by: Kinan
 claimed-by: DZQ75T-1321151
 claimed-at: 2026-12-28T01:10:08Z
@@ -165,3 +165,15 @@ Let stand:
 6, half not changed: the back-count=0 (max_rounds) text cannot reach the page. core/gate refuses it only when neither Interactive nor ByPerson, and web_move.go sets one of the two on every move.
 Walk through the deletes (remove.go, edit/file.go): dropOld runs only after the old file's copy is in replaced/ (FileCopy: after the filed copy too); writeNew removes only the file it made with O_EXCL; Remove deletes the ref leased on what was read, after both copies; DropCopy only after a successful fetch, untracked copy, ref that has or had the text; Delete is the handle-typed delete of a current file as before.
 Seen, left alone: refsync.go still finds a file by its name in localPath (release removal, TakeRefused). Web Delete whose old file cannot be removed answers the error and loses the kept-copy hint. gofmt -l lists internal/cli/web_ref_edit_test.go from an earlier commit of this ticket; CI runs no gofmt.
+- **2026-12-28 01:12 · Kinan** — critique round 2, judged 179138ac3..29168a4b3 by reading; no Go test was run. All six findings of round 1 are answered; no new finding.
+Every delete, and the copy that is certain at that moment:
+- Remove (core/refsync/remove.go): the ref goes under the lease of the text that was read, after that text and the old file are in replaced/. Offline, denied, lost race: returns before any delete. A push that landed but reported an error, or a crash after it: both copies exist and the old file still stands.
+- FileCopy: the old file goes after its copy in replaced/ and after the filed copy; the ref stays. A crash between the steps leaves one file too many, never one too few.
+- DropCopy: only after a fetch that succeeded (it prunes, so a ref deleted by a teammate is gone here too), only for a copy git does not track, only while the ref has or had that text. Tried git ls-files --others in a scratch repository: names an ignored file, nothing for a staged or committed one.
+- writeNew removes only the file it made itself (O_EXCL).
+oldFile by the id inside the file: right for edits and Reject too. A hand-named current file is now refused instead of being bypassed, a hand-named old one counts as behind. An unreadable file still refuses.
+Left open by the worker, decided:
+- web Delete without the kept-copy hint when the old file cannot be removed: no finding. The answer is true (ref deleted, old file not removed, with its path), and the old file with its unsent text still stands and is shown as the card.
+- localPath by name in Release and TakeRefused: older than this ticket (same lines at 16de8a204), not touched by it. For a hand-named file Release leaves the file, and TakeRefused clears the refusal mark without refreshing the file. Worth a ticket of its own.
+- back-count=0 cannot reach the page: confirmed. The only gate call behind the page is core/move/move.go:343, and web_move.go sets Interactive or ByPerson on every request; gate.go:489 asks for neither.
+For optimize, no findings: remove.go DropCopy fetches before it asks git whether the copy is tracked; the other order saves the network trip for every committed copy. internal/cli/web_ref_file_test.go:397: the comment of TestWebRestoreAfterArchive now stands above TestWebFilingNamesAnOldFileItCannotRemove.
