@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:46:07Z
+updated-at: 2026-12-28T05:46:09Z
 updated-by: Kinan
 claimed-by: DZQ75T-770820
 claimed-at: 2026-12-28T05:32:35Z
@@ -48,7 +48,7 @@ review-gaps: |-
   optimize round 3, judged only efd54bad9. Removed: the hand-built git wrapper in TestDropCopyKeepsACopyWrittenMeanwhile (now wrapGit from flushrace_test.go). Corrected: the comment above the after_done_open case in internal/cli/web_words.go; the kept-file text says 'differs from the copy' instead of 'holds more than the copy'. Left: every check, copy and re-read before a delete, also the empty-path check in both Restore functions. The two fix-now notes and the Restore edge of the review are fixed in efd54bad9.
   note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
 test-verdict: "pass: at aa5f8041b build and vet ok; ^TestWeb 795 pass, core/edit, core/refsync, wintrap, shipped-version green; core/ticket only the known red TestDecodeParsesOnceAndMatchesBefore (AssignedBy); e2e Restore/Undo 8/8; browser on a scratch repo: rejected-on-ref restore 404 with clear page text, Undo after renamed copy says not filed away, nothing lost; two parallel restores (ref and file): one 200, one refused. Not run: whole suite, full e2e, race detector"
-hunt-verdict: "pass: bughunt done at 33af9ffd9, 0 change, 1 pre-existing (lane File away shows the 'jaira dod' command for open after-done steps, core/ticket/trim.go:251; left as note for the person)"
+hunt-verdict: "pass: bughunt done at aa5f8041b, 0 change, 0 pre-existing"
 review-verdict: "accept: the definition of done is met and no blocker was found; two small edges are closed before the merge (text written into an old file during a delete, a File away refusal that names a command which fails)"
 review-round: 4
 review-verdict-gaps: |-
