@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T04:29:53Z
+updated-at: 2026-12-28T04:29:55Z
 updated-by: Kinan
 claimed-by: DZQ75T-2315127
 claimed-at: 2026-12-28T04:16:23Z
@@ -46,8 +46,8 @@ back-count: 1
 review-gaps: |-
   optimize round 3, judged only efd54bad9. Removed: the hand-built git wrapper in TestDropCopyKeepsACopyWrittenMeanwhile (now wrapGit from flushrace_test.go). Corrected: the comment above the after_done_open case in internal/cli/web_words.go; the kept-file text says 'differs from the copy' instead of 'holds more than the copy'. Left: every check, copy and re-read before a delete, also the empty-path check in both Restore functions. The two fix-now notes and the Restore edge of the review are fixed in efd54bad9.
   note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
-test-verdict: "pass: npm test, build (dist unchanged), e2e 305/305 tests (only red: ENOTEMPTY in temp-dir cleanup, known), Go core/edit refsync gitrepo move web phone release wintrap, shipped-version and all of internal/cli green, core/ticket only the known TestDecodeParsesOnceAndMatchesBefore; by hand in Chromium on scratch boards with a remote and second clone, ref and behind: edits, teammate write refused with typed text kept, stale/offline/denied archive and delete write nothing, restore offline, after ref deleted, of a git-tracked and of a hand-named old file keep the text, Accept without handle lands via drag and Move anyway; 2 edge notes"
-hunt-verdict: "pass: bughunt done at 150e3925b, 0 change, 0 pre-existing"
+test-verdict: "fail: at 33af9ffd9 internal/cli TestWebListsATicketRejectedOnItsRef is red (restore answers 409, test wants 404; from efd54bad9); 880 other internal/cli tests, refsync/edit/web/release/wintrap/shipped-version and 22 e2e green; browser checks as expected"
+hunt-verdict: "pass: bughunt done at 33af9ffd9, 0 change, 1 pre-existing (lane File away shows the 'jaira dod' command for open after-done steps, core/ticket/trim.go:251; left as note for the person)"
 review-verdict: "accept: the definition of done is met and no blocker was found; two small edges are closed before the merge (text written into an old file during a delete, a File away refusal that names a command which fails)"
 review-round: 4
 review-verdict-gaps: |-
