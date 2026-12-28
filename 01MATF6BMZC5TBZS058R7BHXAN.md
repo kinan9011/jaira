@@ -19,10 +19,10 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:32:36.001Z
+updated-at: 2026-12-28T01:32:54Z
 updated-by: Kinan
-claimed-by: DZQ75T-1936599
-claimed-at: 2026-12-28T01:31:40Z
+claimed-by: DZQ75T-1953617
+claimed-at: 2026-12-28T01:32:54Z
 assigned-by: Kinan
 outcome-what: "A web board card with no current file here is dragged, moved (also in bulk) and claimed like any other; written on its ref. POST tickets/move takes version {id: version}; claim and release answer noted; badges read 'On ref' and 'Old file'; refsync reads refs through one readTicket with the id check. Refusals on such a card name the drag and the panel directly; 'jaira pull' only before a command that writes the file."
 outcome-why: "Kinan does not use a terminal, so every panel action must work without 'jaira pull'."
