@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T00:21:11Z
+updated-at: 2026-12-28T00:52:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-4010758
 claimed-at: 2026-12-28T00:21:11Z
@@ -161,3 +161,7 @@ Let stand:
 - Remove: check after the fetch, on the ticket that is deleted, lease of what was read, copies kept first. A teammate's newer version is refused. A queued write is refused.
 - Edits: version checked inside the write; new items and tags only add. Rights: the --allow-host test covers every route with 403.
 - "jaira pull" texts of the newer 7BHXAN commits: adapted after the merge, as the note of 2026-12-27 23:29 says.
+- **2026-12-28 00:52 · Kinan** — critique round 1 fixed. Each finding's test failed first: 1 and 2 TestWebRestoreAfterArchive (offline deleted by teammate, fetch fails otherwise, committed copy, staged copy); 3 and 4 core/refsync remove_test.go (hand-named, became current); 5 TestWebFilingNamesAnOldFileItCannotRemove; 6 TestWebRefMoveHeldByAReceiptNamesThePage (receipt).
+6, half not changed: the back-count=0 (max_rounds) text cannot reach the page. core/gate refuses it only when neither Interactive nor ByPerson, and web_move.go sets one of the two on every move.
+Walk through the deletes (remove.go, edit/file.go): dropOld runs only after the old file's copy is in replaced/ (FileCopy: after the filed copy too); writeNew removes only the file it made with O_EXCL; Remove deletes the ref leased on what was read, after both copies; DropCopy only after a successful fetch, untracked copy, ref that has or had the text; Delete is the handle-typed delete of a current file as before.
+Seen, left alone: refsync.go still finds a file by its name in localPath (release removal, TakeRefused). Web Delete whose old file cannot be removed answers the error and loses the kept-copy hint. gofmt -l lists internal/cli/web_ref_edit_test.go from an earlier commit of this ticket; CI runs no gofmt.
