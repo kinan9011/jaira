@@ -1,7 +1,7 @@
 ---
 id: 01MAW4Y6D7XPRZ3F6MRK2YEXWV
 title: "Web board: Accept works from the button alone, also when the code is only on the server or a check by a person is open"
-status: testing
+status: review
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -22,7 +22,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-28T00:40:58Z
+updated-at: 2026-12-28T00:41:03.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1908582
 claimed-at: 2026-12-27T22:44:45Z
