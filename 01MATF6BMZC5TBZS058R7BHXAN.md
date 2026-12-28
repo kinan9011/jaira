@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T00:32:23Z
+updated-at: 2026-12-28T00:32:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-39385
 claimed-at: 2026-12-28T00:28:36Z
@@ -130,3 +130,4 @@ Merge: needsBranches and moveOne both judge Store.Newest, so fetch and move see 
 Words on a card without a current file: not_owner, needs_reason, verdict_sendback and both hunt codes name page steps only. needs_commits names the push first, then pull and 'jaira set'. An open criterion in signoff names the Accept dialog. step_not_chosen names the next step first. A pull stays only before dod, set and receipt, which the page does not offer there.
 Let stand: with no checklist at all the text names pull and 'jaira dod --add' before Move anyway. Move anyway only overrides the gate, it does not meet it, a card with a file has the same order, and 58SY0H replaces the pull with the panel.
 - **2026-12-28 00:32 · Kinan** — bughunt: change: core/web/ui/src/features/move-ticket/model/move.svelte.ts:160-164 (with merge in moves.ts) - class: after a version refusal the dialog takes the new version by itself while it still shows the old refusals, so the next press writes on a ref state the person never saw; example: a ref card is refused by one gate, the typed retry or Move anyway is then refused 'changed since the page read it', the dialog keeps the old refusal list and 'overrides 1 refusal', and a second Move anyway overrides whatever the new state refuses; a forced move that lands closes the dialog with the plain 'moved' toast, the overridden rules unsaid (worthTelling ignores overrode). Edge, not blocker: the person is told it changed and presses again, and a card with a current file has no version guard on Move anyway at all, so this is parity with it; read, not run.
+- **2026-12-28 00:32 · Kinan** — hunt report: 1 finding (1 change, edge, no blocker), a note on 7BHXAN | read whole: core/edit/claim.go, core/edit/write.go, core/move/move.go (to line 520), internal/cli/web_fetch.go, the move-ticket UI feature, places.ts, write.ts, seen.ts; read as diff plus the surrounding functions, NOT whole: core/refsync/refsync.go, core/web/write.go, internal/cli/web_board.go, web_move.go, web_write.go, web_words.go, card.ts, Board.svelte, Foot.svelte; not read: test files, e2e, design spec, built bundle (only checked that it holds the new strings) | not checked: nothing run (no go, node or browser tests, no rebuild of dist)
