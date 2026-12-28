@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T04:16:23Z
+updated-at: 2026-12-28T04:17:37Z
 updated-by: Kinan
 claimed-by: DZQ75T-2315127
 claimed-at: 2026-12-28T04:16:23Z
@@ -231,3 +231,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - For optimize: internal/cli/web_words.go:126 says "Only filing a card without a current file refuses with this". Logbook on a current file gives the same reason and gets the same words. The words are right for both, the comment is not.
 - Green: core/refsync Remove|DropCopy|FileCopy, internal/cli TestWebRestore|TestWebDelete|TestWebFil, wintrap, shipped-version. Not run: npm test, e2e, the rest of the Go suite.
 - **2026-12-28 04:15 · Kinan** — optimize round 3: safety code unchanged. The rewritten DropCopy test still fails when the re-read is taken out (tried with a go build overlay). Green: core/refsync 218, core/edit 18, wintrap 6, shipped-version 1, internal/cli 17 (TestWebRestore|Delete|Fil|Refusal|NoAnswer), go vet of core/refsync and internal/cli. Not run: npm test and e2e (no page change), the rest of the Go suite.
+- **2026-12-28 04:17 · Kinan** — bughunt: pre-existing: core/ticket/trim.go:251 (also :266) - class: a core refusal reaches the web page in the command's words, bypassing pageErr; example: File away for a whole lane in jaira web, one ticket with an open after-done step: the dialog's 'Kept on the board' line says "tick each with 'jaira dod <ID> <n> --after-done --done'" (internal/cli/web_logbook.go FileAway copies res.Kept unworded; only single-card filing goes through web_words.go pageErr); blame: a448c35b3 (FileAway, JSB4P0) and 7963197ef (the text), both older than this ticket; read
