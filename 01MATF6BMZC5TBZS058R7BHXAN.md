@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T02:20:09Z
+updated-at: 2026-12-28T02:22:18Z
 updated-by: Kinan
 claimed-by: DZQ75T-3242830
 claimed-at: 2026-12-28T02:20:09Z
@@ -27,7 +27,7 @@ assigned-by: Kinan
 outcome-what: "A web board card with no current file here is dragged, moved (also in bulk) and claimed like any other; written on its ref. POST tickets/move takes version {id: version}; claim and release answer noted; badges read 'On ref' and 'Old file'; refsync reads refs through one readTicket with the id check. Refusals on such a card name the drag and the panel directly; 'jaira pull' only before a command that writes the file."
 outcome-why: "Kinan does not use a terminal, so every panel action must work without 'jaira pull'."
 outcome-resolves: "Drag, picker, panel Move, bulk, Claim and Release take ref-only and behind cards with the gates of a file, claim a card of nobody when it is taken up, keep the assignee on a decision, and write nothing on a half failure. A refused card is forced or given its reason on the page as the refusal says (TestWebRefusedCardWithoutACurrentFileIsForced, ...TakesTheReason). Checked: concurrency, error paths, unusual input, permissions."
-review-summary: "none"
+review-summary: "Review of the fix since 45ce76f76, with the page and server code of the whole ticket read again. What ships: a card that is only on its ref, or whose file here is older than its ref, is dragged, moved from the panel, moved with others and claimed on the web board like any other card, and the change is written on the ref without a file coming here. Each such card names the version it was shown in; if somebody changed it since, the move is refused and nothing is written. New in this round: when a refused card changed meanwhile and the page reads it again, the dialog takes \"Move anyway\" away from that card. \"Move it\" asks the rules again and lists them as they are now, and only then can they be overridden. In a bulk move only the changed card loses the override; typed text stays. This answers the fix-now note of the last review."
 round: 4
 back-from: review
 back-by: lane
