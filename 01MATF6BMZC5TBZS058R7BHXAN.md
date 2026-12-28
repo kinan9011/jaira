@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:32:31Z
+updated-at: 2026-12-28T01:32:34Z
 updated-by: Kinan
 claimed-by: DZQ75T-1936599
 claimed-at: 2026-12-28T01:31:40Z
@@ -151,3 +151,4 @@ Let stand: with no checklist at all the text names pull and 'jaira dod --add' be
 - **2026-12-28 01:21 · Kinan** — review: done at 45ce76f76
 - **2026-12-28 01:21 · Kinan** — review: fix-now: move.svelte.ts:160-164 - after 'read it again' the next Move anyway overrides a rule the dialog never listed. Where the re-read in send() finds another version, set force_allowed of the kept refusal to false: only Move it is left, it asks the gates again and lists the rules as they are now. merge() and its table test in moves.test.ts can stay (the 409 row there expects Force to stay). Know: Move it is off while an asked field is empty; then the person leaves it and drags again, which DoD 13 prefers. Typed text must stay (DoD 8). Test: refused card on its ref, a criterion added from another clone, Move anyway, then no Move anyway is offered and Move it lists the new criterion. Rebuild dist.
 - **2026-12-28 01:31 · Kinan** — in-progress round 4, the review's fix-now: a kept refusal loses force_allowed when the re-read after a 409 finds another version (moves.ts reread). e2e single and bulk seen failing without the fix (Move anyway still offered). In a bulk move only the card written meanwhile loses the override; the others are forced as asked. DoD 8 holds: Move it keeps the text and lands on what the board shows then. Ran: npm test 547, move.e2e.ts filtered 103; the full move e2e file not run, no Go test (no Go change).
+- **2026-12-28 01:32 · Kinan** — critique, round 4: nothing to change. Judged only 21376b6b7 (the fix since 45ce76f76); the merge 609b5d69a changed two other tickets' files and nothing else. Traced: a re-read that fails keeps the old version, so the next Move anyway is refused 409 again; closing drops the refusals and a new drag asks the gates; a live refresh does not touch the dialog; in a bulk move each card loses its override alone. No dead end: Move it brings fresh refusals and with them Move anyway; with an asked field empty, leave and drag again (accepted in the review's fix-now note). Ran moves.test.ts (13) and the two new e2e tests, green. Optimize not done here: the fix is 86+31 lines outside .jaira, over the 50-line limit.
