@@ -1,7 +1,7 @@
 ---
 id: 01MATF6BMZC5TBZS058R7BHXAN
 title: "Web board: drag, move and claim a ticket that is only on its ref"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: "Kinan"
@@ -17,9 +17,24 @@ blocked-by:
   - 01MATF134C8BDF9YPMRZ6WAKAA
 related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
-commits: []
+commits:
+  - bdaa60ea02bdaa0980a15ac4dcb742ecf8553be3
+  - d05c94524de35e420608dcc39e3af66db711953f
+  - ab314b1f3a857f7156253b26cd963147f75b7e51
+  - efaf38aca03812b0e807720945924804086c959c
+  - 16de8a20446615d9a2b29baae0b2d553bff6f691
+  - af6a038889d4d5544ac70ebf636417ad4b36f59d
+  - c61cfb20d4459631327cc20a94a29dfb78611c63
+  - 7a8657d415be410a59e769aabbf2066c1fe8caf6
+  - fd5148fc49ac37cd2b08bc35b4c551f022c3b37a
+  - 45ce76f769ee9d5401f07cb4ec960538104089f9
+  - 609b5d69a37a66b5f41476cc01477daaaa948a23
+  - 21376b6b7ff371da56942fd9afcd31f6ecb53352
+  - ab3bfe026793189337cc3a49cc146fb72f30e109
+  - 37c07b68056b4b841ee636f2b0e94d24d6bc91aa
+  - e232456995a848f900ccb61d0edd77f14e68b726
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T10:54:12Z
+updated-at: 2026-12-28T10:54:15.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3242830
 claimed-at: 2026-12-28T02:20:09Z
