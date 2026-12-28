@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T00:19:53Z
+updated-at: 2026-12-28T00:28:04Z
 updated-by: Kinan
 claimed-by: DZQ75T-3968671
 claimed-at: 2026-12-28T00:19:53Z
@@ -32,7 +32,7 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 1
-review-gaps: "Removed: the lane condition in moveOne (now personsLane of web_waiting.go); a test-only field on decidable; three copies of the push denied, offline, ref gone and rejected cases in web_ref_decide_test.go (now one table, halfFailures, which also adds rejected to the move test); a Scan test that always skipped, replaced by TestWebScanSeesAHandEditOnARef, with the wrong reason beside the fingerprint corrected. Left: ticketOf beside readTicket and the claim check before and inside the write (settled in critique); the on-ref-only and behind-ref check in versionsOf, which the server's version field makes redundant today (a test pins the rule, and dropping it changes only the bundle); byTicket resolving the ids once per map, a few file reads per bulk move; the version hash of cards without a current file in every Scan."
+review-gaps: "Judged only c61cfb20d and 7a8657d41. Removed TestWebRefusedCardWithoutACurrentFileIsForced: TestWebMovesACardWithoutACurrentFile already makes the same refused and forced press over ref and behind; its check of the words moved there. Left: the merge joins the sides without a second rule (needsBranches and moveOne both judge Store.Newest); web_words.go has no dead code from the rewording; TestWebMoveOfAColleaguesRefTicketIsStillRefused overlaps too, but is older than this round."
 ---
 
 # Web board: drag, move and claim a ticket that is only on its ref
