@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:28:30Z
+updated-at: 2026-12-28T03:28:32Z
 updated-by: Kinan
 claimed-by: DZQ75T-587121
 claimed-at: 2026-12-28T03:23:29Z
@@ -219,3 +219,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 03:22 · Kinan** — testing: note: edge: pre-existing, not from this ticket: Restore from the panel of a card only on its ref whose filed copy was renamed by hand (.jaira/archive/by-hand.md) answers 404 '. is in both the archive and <logbook folder>'. Nothing is lost, the copy stays. Class: core/edit/file.go Restore compares FiledAwayIDs()[id] ('' for a hand name) with the path of a ref ticket ('') and restores the name '.'; fix: refuse not_archived when path is empty.
 - **2026-12-28 03:22 · Kinan** — testing: note: edge: wording older than this ticket: a stale Archive, a stale field save and a push refused by the remote answer with core texts ending ': does not apply' ('... read it again: does not apply', 'denied by hook: does not apply'); class: internal error chain shown to the person (core/web ErrConflict, core/edit/set.go stale).
 - **2026-12-28 03:28 · Kinan** — review: done at 150e3925b. Tried on scratch boards with two clones and in Chromium: edit, archive, Undo, file away, delete, a teammate's change not fetched yet, a teammate's write between Archive and Undo, archive and Undo of a current file, a delete from another site (403), a write without JSON type (415). Read: core/refsync/remove.go, core/edit/file.go, set.go, write.go, internal/cli/web_write.go whole; refsync.go, store.go, gitref.go and the page in the parts this change uses. Not checked: Firefox, a phone, Windows, macOS, a crash of the machine in the middle of a write. No test suite was run again.
+- **2026-12-28 03:28 · Kinan** — review: fix-now: 1. core/refsync/remove.go:103-110: a line written into the old file while the push of a Delete runs is lost; read the file again in dropOld and keep it when it differs from the copy. 2. internal/cli/web_words.go:122 (pageErr) for core/edit/file.go:540: File away with an open after-done step names 'jaira dod', which refuses for a ticket without a current file; say to tick it in the panel. Each needs a test that fails first. The Restore edge in review-gaps (core/edit/file.go:665, empty path) is one line and can go along.
