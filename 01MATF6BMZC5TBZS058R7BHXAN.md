@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:21:50Z
+updated-at: 2026-12-28T01:21:52Z
 updated-by: Kinan
 claimed-by: DZQ75T-1560551
 claimed-at: 2026-12-28T01:17:03Z
@@ -149,3 +149,4 @@ Let stand: with no checklist at all the text names pull and 'jaira dod --add' be
 - **2026-12-28 01:16 · Kinan** — testing: note: edge: hunter finding (move.svelte.ts:160-164) seen in a browser: after a 'changed since the page read it' refusal the dialog keeps the old refusals with that line added, and the next 'Move anyway' moves. The line is shown, so the person is told; a gate the new state adds is overridden without being listed. Fix if wanted: on a version refusal replace the refusals instead of merging them.
 - **2026-12-28 01:16 · Kinan** — testing: note: e2e full file 294/295; 'signoff to done is accept' failed once (the page sent a move of another test's card, from in-progress, so the drag picked the wrong card), then 3 of 3 alone green. Cause not proven: likely the board shifting between hover and mouse down; test is from 8BKBNK. Merge of feat/web-board is 45ce76f76, only dist conflicted, rebuilt.
 - **2026-12-28 01:21 · Kinan** — review: done at 45ce76f76
+- **2026-12-28 01:21 · Kinan** — review: fix-now: move.svelte.ts:160-164 - after 'read it again' the next Move anyway overrides a rule the dialog never listed. Where the re-read in send() finds another version, set force_allowed of the kept refusal to false: only Move it is left, it asks the gates again and lists the rules as they are now. merge() and its table test in moves.test.ts can stay (the 409 row there expects Force to stay). Know: Move it is off while an asked field is empty; then the person leaves it and drags again, which DoD 13 prefers. Typed text must stay (DoD 8). Test: refused card on its ref, a criterion added from another clone, Move anyway, then no Move anyway is offered and Move it lists the new criterion. Rebuild dist.
