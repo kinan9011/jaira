@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:17:03Z
+updated-at: 2026-12-28T01:21:40Z
 updated-by: Kinan
 claimed-by: DZQ75T-1560551
 claimed-at: 2026-12-28T01:17:03Z
@@ -27,7 +27,7 @@ assigned-by: Kinan
 outcome-what: "A web board card with no current file here is dragged, moved (also in bulk) and claimed like any other; written on its ref. POST tickets/move takes version {id: version}; claim and release answer noted; badges read 'On ref' and 'Old file'; refsync reads refs through one readTicket with the id check. Refusals on such a card name the drag and the panel directly; 'jaira pull' only before a command that writes the file."
 outcome-why: "Kinan does not use a terminal, so every panel action must work without 'jaira pull'."
 outcome-resolves: "Drag, picker, panel Move, bulk, Claim and Release take ref-only and behind cards with the gates of a file, claim a card of nobody when it is taken up, keep the assignee on a decision, and write nothing on a half failure. A refused card is forced or given its reason on the page as the refusal says (TestWebRefusedCardWithoutACurrentFileIsForced, ...TakesTheReason). Checked: concurrency, error paths, unusual input, permissions."
-review-summary: "none"
+review-summary: "A card that is only on its ref, or whose file here is older than its ref, is no longer locked on the web board. Dragging, the lane picker, a bulk move, Claim and Release now fetch once, check the ticket as it is on the remote, and push the change to its ref; no file appears in the checkout and an old one stays byte for byte. Each such card sends the version the page showed, so a card somebody changed meanwhile is refused alone and nothing is written. Taking up a card of nobody claims it for the person on the page, a decision out of a person's lane keeps the assignee. After an unreachable remote the rest of a bulk move is answered without asking again. Claim and release are judged inside the write. Pull, release, rewrite and reject share one read that refuses a ref carrying another ticket or none. The refusal texts now tell a person to drag such a card; a pull is named only before a command that writes the file. The merges with 2YEXWV and B39BDQ join cleanly: the move and write code of this ticket is unchanged by them except one line that knows whose card it is, and the built page equals a fresh build of the merged sources."
 round: 3
 back-from: testing
 back-by: lane
