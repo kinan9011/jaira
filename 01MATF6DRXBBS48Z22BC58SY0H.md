@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T02:40:17Z
+updated-at: 2026-12-28T03:11:22Z
 updated-by: Kinan
 claimed-by: DZQ75T-3707861
 claimed-at: 2026-12-28T02:40:17Z
@@ -195,3 +195,4 @@ Commits renamed: a ticket-only commit was folded into the merge, content unchang
 For optimize, no finding: internal/cli/web_accept_test.go TestWebRefusalPullStepsWork is left over. It never dropped out in 9ebb6283f, the round 3 notes are wrong there. It presses nothing on the page and no refusal of a move names a pull now; it only runs the commands dod and pull. The old-file half is covered by TestPullBringsAStaleFileUpToItsRef (stalefile_test.go), --steal by core/refsync/refsync_test.go. Before deleting it, check that a plain pull of somebody else's ticket being refused is still tested elsewhere.
 Optimize was not done in the same pass: the lane allows that under 50 changed lines of the whole diff, or since a review's commit; this ticket's diff is far larger and no review has run.
 - **2026-12-28 02:39 · Kinan** — optimize round 2, judged only the hand edits of 9ebb6283f, e23245699 and ca908edb9. TestWebRefusalPullStepsWork is gone. That 'jaira pull' of somebody else's ticket is refused was tested only in core/refsync, and that 'jaira dod' refuses a ticket with no file here was tested nowhere else; both are now TestPlainPullOfSomebodyElsesTicketIsRefused (internal/cli/handover_test.go), which also checks that no file is left. Green: 13 tests in internal/cli (refusal texts, no answer names a pull, pull), go vet internal/cli, wintrap, shipped-version. Not run: npm test and e2e (no page change), the rest of the Go suite.
+- **2026-12-28 03:11 · Kinan** — bughunt: done at 150e3925b - 0 findings, first hunt, data loss first; concurrency, error paths, input, permissions checked. Read whole only the files listed; refsync.go, store.go, gitrepo, gitref, web_words/logbook/late, core/web and the other UI files were read in the parts this change touches; ran: scratch Archive then Restore of a ticket with a current file, untracked and committed, the file came back. files: core/refsync/remove.go core/edit/file.go core/edit/write.go core/edit/checklist.go core/edit/tags.go core/edit/assign.go core/edit/set.go internal/cli/web_write.go core/web/ui/src/features/edit-ticket/model/drafts.ts core/web/ui/src/features/edit-ticket/model/actions.svelte.ts core/web/ui/src/features/edit-ticket/model/places.ts core/web/ui/src/features/edit-ticket/api/write.ts
