@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:31:59Z
+updated-at: 2026-12-28T05:32:01Z
 updated-by: Kinan
 claimed-by: DZQ75T-732471
 claimed-at: 2026-12-28T05:31:02Z
@@ -240,3 +240,4 @@ Optimize was not done in the same pass: the lane allows that under 50 changed li
 - **2026-12-28 04:39 · Kinan** — in-progress after testing: the Restore guard (core/edit/file.go) now answers not found (404), as before efd54bad9 for a ticket only on its ref, and also for a hand-renamed copy; text stays 'is not filed away'. No release note: a released build answered 404 too. No page change: the page shows the error text whatever the status. Test run waits for the heavy lock.
 - **2026-12-28 05:30 · Kinan** — Restore guard: 404 only for a card with no board file and no filed copy under its name (ref only, hand-named copy too). A card still on the board keeps 409: the older TestWebFilesAndRemovesATicket (web_write_test.go:277) expects it, and 404 for both broke it. Page shows the text '<ID> is not filed away: not found' beside Restore and in the Undo toast ('Not restored: <ID> (...)'), whatever the status. Green: ^TestWeb all, core/edit, refsync, web, wintrap, shipped-version, go vet.
 - **2026-12-28 05:31 · Kinan** — critique round 6: judged only aa5f8041b, no finding. Read: Restore is called only by RestoreAnywhere, and that only by the web page's Restore; webErr maps NotFound to 404 and Invalid to 409. RestoreAnywhere returns Restore's error unchanged and skips DropCopy when there is no path. The command's restore uses RestoreFile, which already answered not found with the same reason. The page's restore reads the error text, never the status. No tests run: no code changed.
+- **2026-12-28 05:32 · Kinan** — optimize round 4: aa5f8041b read for duplication, dead code, fluff and cost; no change, no commit, so no tests run in this lane. Earlier review-gaps text kept below the new line.
