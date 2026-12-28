@@ -19,7 +19,7 @@ related: []
 follows: 01MATF134C8BDF9YPMRZ6WAKAA
 commits: []
 created-at: 2026-12-27T00:42:45Z
-updated-at: 2026-12-28T01:21:45Z
+updated-at: 2026-12-28T01:21:48Z
 updated-by: Kinan
 claimed-by: DZQ75T-1560551
 claimed-at: 2026-12-28T01:17:03Z
@@ -46,6 +46,7 @@ review-verdict-gaps: |-
   note: elsewhere: core/web/ui/src/widgets/board/ui/Board.svelte:105-109 (drag from 8BKBNK) - a live refresh is held only from the start of the drag; one that shifts the cards before that, even with the button already down, makes the browser take the card now under the pointer. A person can meet it too, in the moment before the card lifts; the lifted card and the drag image are then the card that moves, so it can be seen and dropped back. During the drag nothing refreshes. It explains how the failed e2e run could happen, not that it did. New ticket if wanted
   note: elsewhere: core/web/ui/src/features/move-ticket/model/select.ts:52-54 - Move anyway on a card with a current file names no version, so it overrides whatever holds at that moment without any "changed since"; there before this change, a design choice for a new ticket
   note: elsewhere: the commits refusal can name jaira/board, the hidden snapshot branch, as a branch to push ("Commits naming ... sit on jaira/board"); the hint comes from the gate and the words from 2YEXWV, new ticket
+review-check: "1. Paste this into a terminal; it builds this change and opens a practice board, nothing of your real board is touched: D=/tmp/jaira-7bhxan; rm -rf $D; mkdir -p $D/home && printf 'Kinan\\n' > $D/home/name && export JAIRA_HOME=$D/home PATH=$D:$PATH && cd ~/orca/workspaces/jaira/.worktrees/web-board-7BHXAN && docker run --rm -u $(id -u):$(id -g) -v $HOME:$HOME -v $D:$D -e HOME=$D/home -e GOPATH=$HOME/.cache/jaira-go-home/go -e GOCACHE=$HOME/.cache/jaira-go-home/.cache/go-build -e GOFLAGS=-buildvcs=false -w $PWD golang:1.27 go build -o $D/jaira ./cmd/jaira && git init -q --bare $D/origin.git && git clone -q $D/origin.git $D/board && cd $D/board && git commit -q --allow-empty -m init && git push -q origin HEAD && jaira init && for t in One Two Three; do jaira create $t --goal g --context c --dod d --json > $D/$t.json; done && git clone -q $D/origin.git $D/other && (cd $D/other && jaira init) && H=$(grep -o '01[0-9A-Z]\\{24\\}' $D/One.json | head -1) && echo \"cd $D/other && export JAIRA_HOME=$D/home && ../jaira fetch; ../jaira pull $H && ../jaira dod $H --add 'a rule added by somebody else'\" > $D/other.sh && cd $D/board && jaira web --no-open --port 4751  2. Open http://127.0.0.1:4751/ in the browser: three cards One, Two and Three are in Backlog, each with the badge On ref.  3. Drag One to Todo: it stays there, carries your initial K and still says On ref.  4. Click One and press Claim in the panel: the claim line says this page and the button now reads Release.  5. Close the panel, Ctrl-click Two and Three, then drag one of them to Todo: both land in Todo.  6. Drag One to Done and leave the dialog open; run 'sh /tmp/jaira-7bhxan/other.sh' in a second terminal, then press Move anyway and confirm: the dialog says One was written after the version you saw, and One is still in Todo."
 ---
 
 # Web board: drag, move and claim a ticket that is only on its ref
