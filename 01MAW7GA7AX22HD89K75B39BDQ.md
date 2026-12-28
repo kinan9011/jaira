@@ -1,7 +1,7 @@
 ---
 id: 01MAW7GA7AX22HD89K75B39BDQ
 title: "Web board: create a ticket from a registered phone again"
-status: signoff
+status: done
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -19,9 +19,15 @@ tags:
 blocked-by: []
 related: []
 follows: 01MATKVYTH23RSCH5EXJRNHVRK
-commits: []
+commits:
+  - e9411269817855595b01eaa31a3a273d8373929f
+  - 02711df987cb5dca86e81ff6c480dcb2233df79c
+  - 9657abcff29124171ebc4034e8b98fc344959ab1
+  - 18f456999093d2bdbe77f99981fdbe7520f89952
+  - 5c06ef813b24d228a623d56bc517a7854ada7807
+  - 9ebb6283f17bc8a6b03c51ae02a31562a380a593
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-28T10:54:27Z
+updated-at: 2026-12-28T10:54:30Z
 updated-by: Kinan
 claimed-by: DZQ75T-3279131
 claimed-at: 2026-12-27T23:47:02Z
