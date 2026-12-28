@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T01:26:00Z
+updated-at: 2026-12-28T01:26:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1833549
 claimed-at: 2026-12-28T01:26:00Z
@@ -175,3 +175,4 @@ For optimize, no findings: remove.go DropCopy fetches before it asks git whether
 - **2026-12-28 01:25 · Kinan** — optimize: no check, copy or re-read before a delete was removed; in DropCopy only the order changed, both still have to pass before the file goes. Go tests: core/edit, core/refsync, wintrap, the role check and the matching internal/cli tests are green.
 Red and not from this ticket: core/ticket TestDecodeParsesOnceAndMatchesBefore. It decodes every ticket file of this repository with an old copy of Decode (decodeBefore in core/ticket/decode_once_test.go) that does not read assigned-by, and the ticket file of 7BHXAN has that field. The test and that file are the same at 16de8a204. It will turn a whole-suite run red until decodeBefore reads assigned-by.
 Not run: npm test and e2e (no page change).
+- **2026-12-28 01:26 · Kinan** — Lane in-progress again: the base moved (feat/web-board with 2YEXWV and B39BDQ, via 609b5d69a from feat/7bhxan) and needs a code change here: merge, and refusal texts that name the panel instead of 'jaira pull' where the panel now edits the checklist. Ticket goes back from testing.
