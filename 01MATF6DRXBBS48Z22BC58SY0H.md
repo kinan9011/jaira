@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T02:39:33Z
+updated-at: 2026-12-28T02:39:35Z
 updated-by: Kinan
 claimed-by: DZQ75T-3566948
 claimed-at: 2026-12-28T02:34:21Z
@@ -194,3 +194,4 @@ Commits renamed: a ticket-only commit was folded into the merge, content unchang
 2. The merge keeps 7BHXAN's last fix whole: features/move-ticket is the same as at 37c07b680 and the built bundle has it. After a version refusal the dialog has no Move anyway until 'Move it' lists the rules anew; web_move.go then allows it again, so the new text can be followed. The three adapted teammate() calls in move.e2e.ts pass the same arguments as before.
 For optimize, no finding: internal/cli/web_accept_test.go TestWebRefusalPullStepsWork is left over. It never dropped out in 9ebb6283f, the round 3 notes are wrong there. It presses nothing on the page and no refusal of a move names a pull now; it only runs the commands dod and pull. The old-file half is covered by TestPullBringsAStaleFileUpToItsRef (stalefile_test.go), --steal by core/refsync/refsync_test.go. Before deleting it, check that a plain pull of somebody else's ticket being refused is still tested elsewhere.
 Optimize was not done in the same pass: the lane allows that under 50 changed lines of the whole diff, or since a review's commit; this ticket's diff is far larger and no review has run.
+- **2026-12-28 02:39 · Kinan** — optimize round 2, judged only the hand edits of 9ebb6283f, e23245699 and ca908edb9. TestWebRefusalPullStepsWork is gone. That 'jaira pull' of somebody else's ticket is refused was tested only in core/refsync, and that 'jaira dod' refuses a ticket with no file here was tested nowhere else; both are now TestPlainPullOfSomebodyElsesTicketIsRefused (internal/cli/handover_test.go), which also checks that no file is left. Green: 13 tests in internal/cli (refusal texts, no answer names a pull, pull), go vet internal/cli, wintrap, shipped-version. Not run: npm test and e2e (no page change), the rest of the Go suite.
