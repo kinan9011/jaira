@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T02:28:07Z
+updated-at: 2026-12-28T02:28:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-3452569
 claimed-at: 2026-12-28T02:28:07Z
@@ -186,3 +186,4 @@ Checked, no finding:
 - waiting-on: the field 'Waiting on' is shown there for every editable ticket, and the next press is no longer refused. Assignee, tick, add, plan step: same, by TestWebRefusalPanelStepsWork.
 - Restore, Archive, File away, Delete, edits: core/edit, core/refsync, core/ticket, core/gitrepo, core/gate, core/move, core/snapshot and internal/cli/web_write.go are byte for byte those of 64736a668.
 Run: go test ./internal/cli for TestWeb Refus, Phone, Restore, Filing, Files, Deletes, Edits, Inputs, NoAnswer, Places, Accept, Fetch, Scan, Card: green. Not run: npm test, e2e, the rest of the Go suite.
+- **2026-12-28 02:28 · Kinan** — Round 4 started: merging 37c07b680, then web_words.go:78.
