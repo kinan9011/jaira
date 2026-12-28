@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T05:31:42.001Z
+updated-at: 2026-12-28T05:31:59Z
 updated-by: Kinan
 claimed-by: DZQ75T-732471
 claimed-at: 2026-12-28T05:31:02Z
@@ -44,6 +44,7 @@ back-from: testing
 back-by: lane
 back-count: 1
 review-gaps: |-
+  optimize round 4, judged only aa5f8041b: nothing to remove. Left: the two one-line comments beside the 404/409 split in core/edit/file.go Restore, they say why the kinds differ.
   optimize round 3, judged only efd54bad9. Removed: the hand-built git wrapper in TestDropCopyKeepsACopyWrittenMeanwhile (now wrapGit from flushrace_test.go). Corrected: the comment above the after_done_open case in internal/cli/web_words.go; the kept-file text says 'differs from the copy' instead of 'holds more than the copy'. Left: every check, copy and re-read before a delete, also the empty-path check in both Restore functions. The two fix-now notes and the Restore edge of the review are fixed in efd54bad9.
   note: elsewhere: core/web/web.go:558 (ErrConflict) - refusals end in ": does not apply", and a changed ticket says "read it again" although the page has already done so. The words are older and stand on every 409 of the page; this ticket only adds Archive, File away and Delete to the places where the changed-ticket one shows. New ticket
 test-verdict: "fail: at 33af9ffd9 internal/cli TestWebListsATicketRejectedOnItsRef is red (restore answers 409, test wants 404; from efd54bad9); 880 other internal/cli tests, refsync/edit/web/release/wintrap/shipped-version and 22 e2e green; browser checks as expected"
