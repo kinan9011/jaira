@@ -31,10 +31,10 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T03:40:33Z
+updated-at: 2026-12-28T03:40:53Z
 updated-by: Kinan
-claimed-by: DZQ75T-620335
-claimed-at: 2026-12-28T03:29:04Z
+claimed-by: DZQ75T-974101
+claimed-at: 2026-12-28T03:40:53Z
 outcome-what: "The web board edits fields, checklist, notes and tags of a ticket with no current file here, and archives, files away and deletes it, all on its ref. No answer of the page sends the person to jaira pull. Archive, File away and Delete need the version shown. A refusal for missing commits names Move anyway. An old file or filed copy written to while the action runs is kept and the page says so. File away with an open after-done step says to tick it in the panel. Restore of a card whose filed copy was renamed by hand says it is not filed away."
 outcome-why: "A ticket that is only on its ref was read only in the web board."
 outcome-resolves: "All 15 DoD items as proven before. Fresh review: both fix-now notes and the small edge fixed, each with a test seen failing first: refsync TestRemoveKeepsAnOldFileWrittenDuringThePush and TestDropCopyKeepsACopyWrittenMeanwhile; cli TestWebDeleteKeepsAnOldFileWrittenDuringThePush, TestWebFilesATicketWithoutACurrentFile (open after-done step), TestWebRestoreOfAHandNamedCopy."
