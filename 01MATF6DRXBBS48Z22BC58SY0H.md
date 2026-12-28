@@ -1,7 +1,7 @@
 ---
 id: 01MATF6DRXBBS48Z22BC58SY0H
 title: "Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it"
-status: critique
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -31,7 +31,7 @@ commits:
   - bb19d69513c486a34bdb9c9970838bb1ade3eafa
   - 16de8a20446615d9a2b29baae0b2d553bff6f691
 created-at: 2026-12-27T00:42:47Z
-updated-at: 2026-12-28T00:20:35Z
+updated-at: 2026-12-28T00:20:37.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-3715139
 claimed-at: 2026-12-28T00:10:53Z
@@ -45,6 +45,10 @@ review-summary: |-
   core/refsync/remove.go:148 FileCopy removes a file that became current; use y.oldFile under the lock as Remove does
   core/edit/file.go:616 says 'not archived' when the copy was filed and only the old file stayed; use dst to tell the two apart
   internal/cli/web_words.go pageWords names 'jaira receipt' and 'jaira set back-count=0' for a ticket on its ref, where both refuse; say in which checkout to run them
+round: 2
+back-from: critique
+back-by: lane
+back-count: 1
 ---
 
 # Web board: edit fields, checklist, notes and tags of a ticket that is only on its ref, and archive or delete it
