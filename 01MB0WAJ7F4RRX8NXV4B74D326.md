@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:34:28Z
+updated-at: 2026-12-29T12:34:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -67,3 +67,4 @@ back-count: 1
 - **2026-12-29 12:34 · Kinan** — hunt report: 1 finding, 1 change (edge), 0 pre-existing, note on 74D326 | read as a diff since 7c8167059: scripts/upstream-tags.sh; no other file of the list changed | not checked: no real GitHub Actions run; shipped-history.sh --check was read, not run against a manifest with a missing line
 - **2026-12-29 12:34 · Kinan** — bughunt: done at b9913db87 - 1 findings (1 change, 0 pre-existing) in 1 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .github/workflows/release-notes.yaml .github/workflows/release-tag.yaml .github/workflows/release.yaml README.md core/release/notes/74D326.md core/selfupdate/install.go core/selfupdate/install_test.go core/selfupdate/selfupdate.go internal/cli/self.go scripts/install.ps1 scripts/install.sh scripts/upstream-tags.sh
 - **2026-12-29 12:34 · Kinan** — decision (testing 2026-12-29): the hunt's edge at b9913db87 stands as it is. It needs one version name in both repositories; this fork's versions are X.Y.100 and up so that they never meet.
+- **2026-12-29 12:34 · Kinan** — hunt report: 0 new findings, no notes added | read: nothing, HEAD b9913db87 is the commit the last closing line names, no diff outside .jaira and no new file | not checked: no code re-read in this round; the earlier bughunt findings are not re-verified
