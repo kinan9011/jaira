@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the latest jaira release binary.
 #
-#   curl -fsSL https://raw.githubusercontent.com/BeMuCa/jaira/master/scripts/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/kinan9011/jaira/main/scripts/install.sh | sh
 #
 # Downloads the release archive for this OS/arch, verifies its checksum, and
 # puts the binary in ~/.local/bin (override with JAIRA_INSTALL_DIR). No root,
@@ -10,10 +10,10 @@
 # too; JAIRA_NO_ROLES=1 installs only the binary. It asks for your jaira name;
 # with no terminal it says how to set it instead. On Windows, use install.ps1 in
 # PowerShell instead:
-#   irm https://raw.githubusercontent.com/BeMuCa/jaira/master/scripts/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/kinan9011/jaira/main/scripts/install.ps1 | iex
 set -eu
 
-REPO="BeMuCa/jaira"
+REPO="kinan9011/jaira"
 INSTALL_DIR="${JAIRA_INSTALL_DIR:-$HOME/.local/bin}"
 
 fetch() {
@@ -42,7 +42,7 @@ case "$os" in
 linux | darwin) ;;
 *)
 	echo "error: unsupported OS '$os' — on Windows, run this in PowerShell instead:" >&2
-	echo "  irm https://raw.githubusercontent.com/$REPO/master/scripts/install.ps1 | iex" >&2
+	echo "  irm https://raw.githubusercontent.com/$REPO/main/scripts/install.ps1 | iex" >&2
 	exit 1
 	;;
 esac
@@ -61,7 +61,7 @@ tag=$(fetch "https://api.github.com/repos/$REPO/releases/latest" 2>/dev/null |
 	sed -n 's/^ *"tag_name": *"\([^"]*\)".*/\1/p' | head -n1)
 if [ -z "$tag" ]; then
 	echo "error: no release found — install from source instead:" >&2
-	echo "  go install github.com/$REPO/cmd/jaira@latest" >&2
+	echo "  git clone https://github.com/$REPO && cd jaira && go install ./cmd/jaira" >&2
 	exit 1
 fi
 version=${tag#v}

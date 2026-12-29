@@ -1,6 +1,6 @@
 # Installs the latest jaira release binary on Windows.
 #
-#   irm https://raw.githubusercontent.com/BeMuCa/jaira/master/scripts/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/kinan9011/jaira/main/scripts/install.ps1 | iex
 #
 # The Windows twin of install.sh: downloads the release zip for this
 # architecture, verifies its checksum, and puts jaira.exe in
@@ -87,7 +87,7 @@ function Install-Jaira {
 	$ProgressPreference = 'SilentlyContinue'
 	$interactive = [Environment]::UserInteractive
 
-	$repo = 'BeMuCa/jaira'
+	$repo = 'kinan9011/jaira'
 	$installDir = $env:JAIRA_INSTALL_DIR
 	if (-not $installDir) { $installDir = Join-Path $env:LOCALAPPDATA 'Programs\jaira' }
 	$arch = Get-JairaArch
@@ -96,7 +96,7 @@ function Install-Jaira {
 		$tag = (Invoke-RestMethod -UseBasicParsing "https://api.github.com/repos/$repo/releases/latest").tag_name
 	} catch { $tag = $null }
 	if (-not $tag) {
-		throw "no release found - install from source instead: go install github.com/$repo/cmd/jaira@latest"
+		throw "no release found - build from source instead: clone https://github.com/$repo and run go install ./cmd/jaira in it"
 	}
 	$version = $tag.TrimStart('v')
 

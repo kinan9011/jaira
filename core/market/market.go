@@ -26,7 +26,7 @@ import (
 
 // repo and dir name where the catalogue lives.
 const (
-	repo = "BeMuCa/jaira"
+	repo = "kinan9011/jaira"
 	dir  = "lanes"
 )
 

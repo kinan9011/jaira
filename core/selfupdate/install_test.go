@@ -88,7 +88,7 @@ func TestDetectGoInstallGOBIN(t *testing.T) {
 	if kind != GoInstall {
 		t.Fatalf("Detect(%q) kind = %q, want %q", target, kind, GoInstall)
 	}
-	if !strings.Contains(instr, "go install github.com/BeMuCa/jaira/cmd/jaira@latest") {
+	if !strings.Contains(instr, "go install ./cmd/jaira") {
 		t.Errorf("instr = %q, want it to name the go install command", instr)
 	}
 }

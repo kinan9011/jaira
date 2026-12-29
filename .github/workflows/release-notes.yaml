@@ -1,9 +1,9 @@
 name: release-notes
 
-# The release button: run it from the Actions tab on master with the version
+# The release button: run it from the Actions tab on main with the version
 # to release. It moves every file directly in core/release/notes/ into
 # core/release/notes/<version>/ on a branch release/<version> and opens a pull
-# request. Nothing is pushed to master; merging that pull request is the
+# request. Nothing is pushed to main; merging that pull request is the
 # release (release-tag.yaml tags it).
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ permissions:
 
 jobs:
   cut:
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
@@ -26,6 +26,7 @@ jobs:
           # all history and every tag: the shipped-manifest check below holds
           # core/shipped/shipped.sha256 against every earlier release
           fetch-depth: 0
+      - run: scripts/upstream-tags.sh
       - uses: actions/setup-go@v6
         with:
           go-version: '1.26'
@@ -51,7 +52,8 @@ jobs:
       # pushed. v0.3.7 failed in the tag build for want of this:
       # .gitattributes did not pin the new notes/<version>/ folder.
       - name: Test the cut tree
-        run: go test ./...
+        # Without -timeout a package gets 10 minutes, which internal/cli can need.
+        run: go test -timeout 40m ./...
       # The release about to be cut embeds core/shipped/shipped.sha256; a
       # version an earlier tag shipped and the manifest lost would be reported
       # as hand-edited by every 'jaira update --roles' from this build on.
@@ -72,6 +74,6 @@ jobs:
           git add core/release/notes
           git commit -m "chore(release): cut $VERSION"
           git push origin "release/$VERSION"
-          gh pr create --base master --head "release/$VERSION" \
+          gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "release/$VERSION" \
             --title "release: v$VERSION" \
             --body "Moves the release notes into core/release/notes/$VERSION/. Merging this pull request tags v$VERSION and builds the release."
