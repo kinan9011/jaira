@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:24:57Z
+updated-at: 2026-12-29T13:25:05Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -46,7 +46,8 @@ back-count: 2
   proof: scripts/upstream-tags.sh, used by release-notes, release and ci; in a clone of the branch it left 65 tags, newest v0.8.8
 - [x] self upgrade, install.sh, install.ps1 and the README's install section use kinan9011/jaira on main
   proof: core/selfupdate/selfupdate.go:34, scripts/install.sh, scripts/install.ps1, README.md Install
-- [ ] go vet, go test, shipped-history --check and a goreleaser snapshot pass
+- [x] go vet, go test, shipped-history --check and a goreleaser snapshot pass
+  proof: whole suite and vet green on b9913db87, core/market and the market commands again on 190bc9c00; shipped-history --check passes with 65 tags; goreleaser built all six 0.8.100 archives
 
 ## Options
 
