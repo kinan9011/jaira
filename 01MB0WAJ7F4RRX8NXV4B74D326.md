@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:34:12Z
+updated-at: 2026-12-29T12:34:14Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -65,3 +65,4 @@ back-count: 1
 - **2026-12-29 12:33 · Kinan** — testing: the hunt's blocker is right: a tag both repositories have stopped upstream-tags.sh and with it every release. Fixed in b9913db87: this fork's own tag stays. Tried in a clone with a clashing v0.8.7: exit 0, own tag kept.
 - **2026-12-29 12:34 · Kinan** — bughunt: change: scripts/upstream-tags.sh:13-16 - edge, not a blocker. class: a tag name already in refs/tags shadows the main repository's tag of that name, so the main repository's release drops out of 'shipped-history.sh --check' even when HEAD contains it; example: this fork's v0.8.9 sits on a commit HEAD lacks, the main repository's v0.8.9 is merged: the first run skips the main one (name taken), line 16 then deletes the fork one, so no v0.8.9 is left and the check passes without it (a second run brings it back). Same pattern: a fork tag that HEAD contains hides the main repository's same-named release for good; in a long-lived local clone a tag the main repository moved is never updated. ran: the script against a local stand-in repository in a scratch dir; after run 1 only v0.8.8 is left (exit 0), after run 2 v0.8.9 is back
 - **2026-12-29 12:34 · Kinan** — hunt report: 1 finding, 1 change (edge), 0 pre-existing, note on 74D326 | read as a diff since 7c8167059: scripts/upstream-tags.sh; no other file of the list changed | not checked: no real GitHub Actions run; shipped-history.sh --check was read, not run against a manifest with a missing line
+- **2026-12-29 12:34 · Kinan** — bughunt: done at b9913db87 - 1 findings (1 change, 0 pre-existing) in 1 modules, follow-up hunt; concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .github/workflows/release-notes.yaml .github/workflows/release-tag.yaml .github/workflows/release.yaml README.md core/release/notes/74D326.md core/selfupdate/install.go core/selfupdate/install_test.go core/selfupdate/selfupdate.go internal/cli/self.go scripts/install.ps1 scripts/install.sh scripts/upstream-tags.sh
