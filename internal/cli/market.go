@@ -22,7 +22,7 @@ func newLanesMarketCmd() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "market",
 		Short: "List the lanes published in jaira's own repository, or adopt one",
-		Long: `Lists the lanes in the lanes/ directory of github.com/BeMuCa/jaira — the
+		Long: `Lists the lanes in the lanes/ directory of github.com/kinan9011/jaira — the
 catalogue anyone can add to with a pull request. Each is fetched and parsed, so
 the listing shows what a lane is, not a filename.
 
