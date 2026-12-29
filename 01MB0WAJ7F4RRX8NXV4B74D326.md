@@ -1,7 +1,7 @@
 ---
 id: 01MB0WAJ7F4RRX8NXV4B74D326
 title: "Release this fork's jaira from main"
-status: backlog
+status: todo
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:27:59Z
+updated-at: 2026-12-29T12:27:59.001Z
 updated-by: Kinan
 ---
 
