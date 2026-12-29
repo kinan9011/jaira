@@ -32,7 +32,7 @@ commits:
   - eb7ec6ccc9365850d255f03284beeb69cca1bb59
   - 9ebb6283f17bc8a6b03c51ae02a31562a380a593
 created-at: 2026-12-27T16:22:01Z
-updated-at: 2026-12-29T11:17:00Z
+updated-at: 2026-12-29T11:17:07Z
 updated-by: Kinan
 claimed-by: DZQ75T-535411
 claimed-at: 2026-12-28T00:41:27Z
@@ -98,7 +98,7 @@ given-back: 0 before round 3
   proof: TestWebAcceptRefusedTicksNothing over ref, behind, file
 - [x] acceptance rule: refusing a press the person has to repeat is better than accepting without the ticket's commits, or ticking a criterion whose text they did not see
   proof: TestWebAcceptRefusedTicksNothing (reworded criterion, another version), e2e 'a criterion reworded meanwhile refuses the press and loses its tick', TestWebAcceptFindsCommitsOnTheRemote
-- [~] seen by a person: in 'jaira web' in the browser, press Accept on a ticket in signoff with two open criteria; the dialog is readable, nothing is ticked, and tick both + Accept moves it to done
+- [x] seen by a person: in 'jaira web' in the browser, press Accept on a ticket in signoff with two open criteria; the dialog is readable, nothing is ticked, and tick both + Accept moves it to done
 
 ## Options
 
