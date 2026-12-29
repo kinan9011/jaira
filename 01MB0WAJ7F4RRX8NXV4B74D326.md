@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:26:49Z
+updated-at: 2026-12-29T13:26:51Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -75,3 +75,4 @@ back-count: 2
 - **2026-12-29 12:36 · Kinan** — bughunt: done at b9913db87 - closing hunt, 1 findings (1 change, 1 of them blockers, 0 pre-existing); concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .github/workflows/release-notes.yaml .github/workflows/release-tag.yaml .github/workflows/release.yaml README.md core/release/notes/74D326.md core/selfupdate/install.go core/selfupdate/install_test.go core/selfupdate/selfupdate.go internal/cli/self.go scripts/install.ps1 scripts/install.sh scripts/upstream-tags.sh
 - **2026-12-29 13:24 · Kinan** — decision (Kinan 2026-12-29): hunt: correct it, the lane market reads its catalogue from kinan9011/jaira. The ticket's context said to leave it; that was wrong, because the market asks for the tag of the running version and the main repository has no v0.8.100.
 - **2026-12-29 13:26 · Kinan** — bughunt: pre-existing: core/market/market.go:231 - class: a remote body over maxBody (4 MiB) is cut silently and treated as complete (lane file; also the directory listing, which then fails as a JSON error); example: a 5 MiB lane file is adopted as 4194304 bytes, prompt tail gone, exit 0; blame: 0782f6e (before the ticket); ran: 'jaira lanes market adopt dup' against a loopback JAIRA_MARKET_API (exit 0, end marker missing). Far-fetched for real lane files.
+- **2026-12-29 13:26 · Kinan** — bughunt: pre-existing: internal/cli/market.go:112 - class: two catalogue files with one id are both listed and adopt silently picks the last (sort.Slice at core/market/market.go:185 is not stable); example: a.md and b.md both 'id: dup' list twice and adopt installs b.md's prompt, no warning; blame: 0782f6e, 94cc5bb (before the ticket); ran: loopback JAIRA_MARKET_API with two such files (exit 0)
