@@ -1,7 +1,7 @@
 ---
 id: 01MB0WAJ7F4RRX8NXV4B74D326
 title: "Release this fork's jaira from main"
-status: testing
+status: in-progress
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:24:55Z
+updated-at: 2026-12-29T13:24:55.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -30,10 +30,10 @@ outcome-why: "Released as it was, self upgrade would have replaced this build wi
 outcome-resolves: "A release cut on main is built, published and found by self upgrade and the install scripts of this fork."
 review-summary: none
 review-gaps: none
-round: 2
+round: 3
 back-from: testing
 back-by: lane
-back-count: 1
+back-count: 2
 ---
 
 # Release this fork's jaira from main
