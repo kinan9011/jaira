@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:36:57Z
+updated-at: 2026-12-29T13:24:45Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -72,3 +72,4 @@ back-count: 1
 - **2026-12-29 12:36 · Kinan** — bughunt: change: blocker: core/market/market.go:29 - class: an address of the upstream repository left behind while releases moved to kinan9011/jaira; example: the catalogue is read from BeMuCa/jaira at ?ref=v<version of the binary>, so any fork release with a version upstream never tagged gets 404 and "jaira lanes market" (and adopt) fails with "listing the lane marketplace: not found"; same class: internal/cli/market.go:25 help text, .goreleaser.yaml:73-86 winget publisher/identifier/URLs, docs/WINDOWS.md:59-75 ("winget install BeMuCa.jaira" installs the upstream build); note: these lines are older than the ticket (blame 0782f6e35f), marked change because the move of the release host is what gives them version tags upstream does not have; ran: go run -ldflags "-X main.version=0.8.9" ./cmd/jaira lanes market (exit 1), same with 0.8.8 (exit 0); curl of the contents API at ?ref=v0.8.9 answers 404
 - **2026-12-29 12:36 · Kinan** — hunt report: 1 finding (1 change, a blocker), note on 74D326 | read whole: all 13 listed files (closing reading), plus core/market/market.go and the address lines it led to | not checked: no workflow was run on GitHub, install.ps1 was not executed (no PowerShell), the fork has no release or tag yet so neither install script nor self upgrade could be run against it; of the Go tests only core/selfupdate
 - **2026-12-29 12:36 · Kinan** — bughunt: done at b9913db87 - closing hunt, 1 findings (1 change, 1 of them blockers, 0 pre-existing); concurrency, error paths, input, permissions checked; files: .github/workflows/ci.yaml .github/workflows/release-notes.yaml .github/workflows/release-tag.yaml .github/workflows/release.yaml README.md core/release/notes/74D326.md core/selfupdate/install.go core/selfupdate/install_test.go core/selfupdate/selfupdate.go internal/cli/self.go scripts/install.ps1 scripts/install.sh scripts/upstream-tags.sh
+- **2026-12-29 13:24 · Kinan** — decision (Kinan 2026-12-29): hunt: correct it, the lane market reads its catalogue from kinan9011/jaira. The ticket's context said to leave it; that was wrong, because the market asks for the tag of the running version and the main repository has no v0.8.100.
