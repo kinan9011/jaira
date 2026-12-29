@@ -297,9 +297,9 @@ The format is a line scan, and breaking it silently corrupts what users read:
 Write each line as an instruction: what the reader must DO differently, not a
 record of what a commit did.
 
-Releasing is a button, and nothing in it lands on master directly:
+Releasing is a button, and nothing in it lands on main directly:
 
-1. Run the `release-notes` workflow from the Actions tab on master with the
+1. Run the `release-notes` workflow from the Actions tab on main with the
    version, `X.Y.Z`. It moves every file directly in `core/release/notes/` into
    `core/release/notes/<version>/` on a branch `release/<version>` and opens a
    pull request.
