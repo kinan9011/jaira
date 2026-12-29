@@ -11,7 +11,7 @@ context: |-
   Released like that, 'jaira self upgrade' would replace this fork's build with the main repository's and remove the web board.
   Branches: master stays equal to BeMuCa/jaira; feat/web-board holds the web board; main is both plus the changes of this ticket, and releases are cut there.
   Versions: 0.8.100, 0.8.101, then 0.9.100 after the main repository's 0.9.x.
-  Left as they are on purpose: the Go module path (renaming it touches every import and makes each sync conflict), the lane market's repository, winget and SignPath.
+  Left as they are on purpose: the Go module path (renaming it touches every import and makes each sync conflict), winget and SignPath.
   The fork holds none of the main repository's v* tags, and they are not pushed to it, because a pushed v* tag starts a release. The workflows that need them fetch them in the runner.
 definition-of-done: "release-notes, release-tag and ci run on main, and the release pull request is opened in this repository against main"
 tags:
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:24:55.001Z
+updated-at: 2026-12-29T13:24:57Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
