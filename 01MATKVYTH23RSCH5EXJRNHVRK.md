@@ -27,7 +27,7 @@ commits:
   - 1b507ce0d3a58a5904222da64eac5c985b57edfa
   - ccf03d12e644ebc97aa671a46917b042092f5944
 created-at: 2026-12-27T02:04:27Z
-updated-at: 2026-12-27T13:37:56Z
+updated-at: 2026-12-29T11:17:25Z
 updated-by: Kinan
 claimed-by: DZQ75T-1476651
 claimed-at: 2026-12-27T06:26:04Z
@@ -109,7 +109,7 @@ given-back: 0 before round 2
   proof: e2e 'the ticket dialog writes to the repository it was opened on'; TestWebRoadmapCreateAfterAnUnplacedMilestoneIsRefused
 - [x] acceptance rule: telling the person to look before pressing Create again is better than making a second ticket
   proof: CreateTicketDialog.svelte: no answer, broken-off success and 5xx say the ticket may already exist; e2e 'a refused or lost create...'
-- [ ] seen by a person: on a real phone-sized screen the ticket form can be filled in and sent with the on-screen keyboard open
+- [x] seen by a person: on a real phone-sized screen the ticket form can be filled in and sent with the on-screen keyboard open
 
 ## Options
 
