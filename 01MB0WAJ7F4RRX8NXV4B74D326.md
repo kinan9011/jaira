@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:31:21.001Z
+updated-at: 2026-12-29T12:31:24Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -29,6 +29,7 @@ outcome-what: "The release workflows run on main and open their pull request in 
 outcome-why: "Released as it was, self upgrade would have replaced this build with the main repository's, without the web board."
 outcome-resolves: "A release cut on main is built, published and found by self upgrade and the install scripts of this fork."
 review-summary: none
+review-gaps: none
 ---
 
 # Release this fork's jaira from main
