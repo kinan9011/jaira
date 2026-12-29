@@ -2,7 +2,7 @@
 id: 01MB0WAMGVJWJ5JWVR7RQQ5PA8
 title: A merge brings back a field a teammate emptied
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 assignee: Kinan
 goal: "After a refused send, a field a teammate has emptied stays empty in the merge, or the ticket is held on it."
@@ -20,7 +20,8 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:44Z
-updated-at: 2026-12-29T12:27:44Z
+updated-at: 2026-12-29T12:27:44.001Z
+updated-by: Kinan
 ---
 
 # A merge brings back a field a teammate emptied
