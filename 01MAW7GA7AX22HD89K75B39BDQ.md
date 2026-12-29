@@ -27,7 +27,7 @@ commits:
   - 5c06ef813b24d228a623d56bc517a7854ada7807
   - 9ebb6283f17bc8a6b03c51ae02a31562a380a593
 created-at: 2026-12-27T17:06:52Z
-updated-at: 2026-12-29T11:16:31Z
+updated-at: 2026-12-29T11:16:39Z
 updated-by: Kinan
 claimed-by: DZQ75T-3279131
 claimed-at: 2026-12-27T23:47:02Z
@@ -83,7 +83,7 @@ given-back: 0 before round 3
   proof: draft.test.ts (empty, 100k characters, umlauts, line breaks, unreadable, storage throwing/full, two repositories, gone tag); e2e survive test (gone epic) and phone test (no request carries the text before Create)
 - [x] acceptance rule: asking the person to look at the board is better than making a second ticket, and keeping a text that is no longer needed is better than losing one
   proof: lost answer: e2e shows 'may already exist' again after a reload on the computer; phone 'unclear' says look at the board; draft.test.ts: a full storage keeps the last text and number
-- [~] seen by a person: on a real registered phone through the HTTPS proxy, unlock with Face ID, fill in Create ticket with the on-screen keyboard open (no zoom, every field and Create reachable), create it, and see it open there and on the computer
+- [ ] seen by a person: on a real registered phone through the HTTPS proxy, unlock with Face ID, fill in Create ticket with the on-screen keyboard open (no zoom, every field and Create reachable), create it, and see it open there and on the computer
 
 ## Options
 
