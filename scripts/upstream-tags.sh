@@ -8,5 +8,9 @@
 # it: a pushed v* tag starts release.yaml. Needs a full clone; run it in CI, or
 # expect it to remove local tags that are not merged into HEAD.
 set -euo pipefail
-git fetch --quiet --no-tags https://github.com/BeMuCa/jaira.git 'refs/tags/v*:refs/tags/v*'
+git fetch --quiet --no-tags https://github.com/BeMuCa/jaira.git '+refs/tags/v*:refs/upstream-tags/v*'
+# A tag of the same name in this fork stays: it names the release built here.
+git for-each-ref --format='%(refname:lstrip=2) %(objectname)' refs/upstream-tags | while read -r tag sha; do
+	git rev-parse --quiet --verify "refs/tags/$tag" >/dev/null || git update-ref "refs/tags/$tag" "$sha"
+done
 git tag --list 'v*' --no-merged HEAD | xargs -r git tag -d
