@@ -21,21 +21,42 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:29:15.001Z
+updated-at: 2026-12-29T13:29:17Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
 outcome-what: "The release workflows run on main and open their pull request in this repository; scripts/upstream-tags.sh gives the jobs the main repository's release tags and keeps this fork's own on a clash; self upgrade, the lane market, the install scripts and the README point at kinan9011/jaira."
 outcome-why: "Released as it was, self upgrade would have replaced this build with the main repository's, without the web board, and the lane market would have asked for a tag that does not exist there."
 outcome-resolves: "A release cut on main is built, published and found by self upgrade and the install scripts of this fork."
-review-summary: none
-review-gaps: none
+review-summary: "The release button, the tagging workflow and CI run on main, and the release pull request is opened in kinan9011/jaira against main. scripts/upstream-tags.sh fetches BeMuCa/jaira's v* tags inside the runner, keeps this fork's own on a clash and drops those HEAD does not contain. self upgrade, the lane market, the install scripts and the README's install commands point at kinan9011/jaira."
+review-gaps: |-
+  note: edge: fixed after the review: CLAUDE.md said to release from master
+  note: edge: notes of a main-repository release numbered below this fork's (0.8.9 merged after 0.8.100) are not shown by 'jaira update' to a board stamped 0.8.100, must-act lines included
+  note: limit: a fork tag shadows a main-repository tag of the same name; X.Y.100 numbers avoid it
+  note: limit: users of the main repository's jaira must run this fork's install command once
+  note: limit: winget and SignPath stay the main repository's; without their secrets nothing is submitted or signed
+  note: limit: until v0.8.100 is published the install scripts stop with 'no release found'
 round: 3
 back-from: testing
 back-by: lane
 back-count: 2
 test-verdict: "pass: whole suite and vet on b9913db87, market packages on 190bc9c00; release rehearsed in a scratch clone up to six 0.8.100 archives; no workflow has run on GitHub yet"
 hunt-verdict: "pass: five readings, two blockers found and corrected (tag clash, lane market address), last reading 0 findings in the change"
+review-verdict: "accept: all four definition-of-done items hold and the rehearsed release path to v0.8.100 works; no blocker"
+review-round: 3
+review-check: |-
+  1. After the merge to main: Actions, release-notes, Run workflow, branch main, version 0.8.100 - green, and a pull request 'release: v0.8.100' against main appears
+  2. Merge it - release-tag tags v0.8.100 and a release run starts
+  3. Releases page - v0.8.100 is Latest with six archives, checksums.txt and install.ps1
+  4. Run the README's install command - 'installed jaira version 0.8.100'
+  5. jaira self upgrade --check and jaira lanes market - already the latest; lanes are listed
+review-verdict-gaps: |-
+  note: edge: fixed after the review: CLAUDE.md said to release from master
+  note: edge: notes of a main-repository release numbered below this fork's (0.8.9 merged after 0.8.100) are not shown by 'jaira update' to a board stamped 0.8.100, must-act lines included
+  note: limit: a fork tag shadows a main-repository tag of the same name; X.Y.100 numbers avoid it
+  note: limit: users of the main repository's jaira must run this fork's install command once
+  note: limit: winget and SignPath stay the main repository's; without their secrets nothing is submitted or signed
+  note: limit: until v0.8.100 is published the install scripts stop with 'no release found'
 ---
 
 # Release this fork's jaira from main
