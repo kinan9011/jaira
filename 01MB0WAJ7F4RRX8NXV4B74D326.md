@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:31:00Z
+updated-at: 2026-12-29T12:31:03Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -35,7 +35,8 @@ claimed-at: 2026-12-29T12:28:02Z
   proof: .github/workflows/release-notes.yaml, release-tag.yaml, ci.yaml
 - [x] The jobs that need release tags fetch the main repository's and keep only those merged into HEAD
   proof: scripts/upstream-tags.sh, used by release-notes, release and ci; in a clone of the branch it left 65 tags, newest v0.8.8
-- [ ] self upgrade, install.sh, install.ps1 and the README's install section use kinan9011/jaira on main
+- [x] self upgrade, install.sh, install.ps1 and the README's install section use kinan9011/jaira on main
+  proof: core/selfupdate/selfupdate.go:34, scripts/install.sh, scripts/install.ps1, README.md Install
 - [ ] go vet, go test, shipped-history --check and a goreleaser snapshot pass
 
 ## Options
