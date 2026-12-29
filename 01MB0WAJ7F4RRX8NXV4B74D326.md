@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:32:28Z
+updated-at: 2026-12-29T12:32:31Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -56,3 +56,4 @@ review-gaps: none
 ## Progress
 - **2026-12-29 12:31 · Kinan** — Rehearsed in a scratch clone: upstream-tags.sh, 'cut 0.8.100', shipped-history --check and goreleaser with --skip=publish build all six archives; the binary says 0.8.100 and self upgrade --check asks this fork (no release yet: not found). The release button now runs go test with -timeout 40m, because Go's default of 10 minutes per package is short for internal/cli here. Still BeMuCa/jaira on purpose: module path, core/market, winget block of .goreleaser.yaml.
 - **2026-12-29 12:32 · Kinan** — bughunt: change: blocker: scripts/upstream-tags.sh:11 - class: the fork's own release tags and the main repository's share one namespace (refs/tags/v*); example: the fork releases v0.8.9 (the next number on both sides), BeMuCa later tags its own v0.8.9 (or the fork picks a number BeMuCa already used): the fetch is rejected ('would clobber existing tag'), set -e stops the script, and shipped-manifest CI, the release-notes button and release.yaml all fail from then on. release-notes.yaml checks only origin for 'v$VERSION', core/release.Cut only its notes folders, so nothing refuses such a number up front. ran: scratch repos, both with annotated tag v0.8.9 on different commits, git fetch --no-tags <up> 'refs/tags/v*:refs/tags/v*' (exit 1)
+- **2026-12-29 12:32 · Kinan** — hunt report: 1 finding (1 change, blocker), noted on 74D326 | read whole: the four workflows, install.sh, install.ps1, upstream-tags.sh, core/selfupdate selfupdate.go install.go, internal/cli/self.go, the release note; README only as the change's diff; concurrency, error paths, input, permissions checked | not checked: no workflow run on GitHub, install.ps1 not run, no real fetch from BeMuCa, fork repository settings for Actions; core/selfupdate address/cache/replace files were outside the list and not reviewed
