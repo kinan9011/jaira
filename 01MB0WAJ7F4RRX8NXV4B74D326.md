@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:31:03Z
+updated-at: 2026-12-29T12:31:13Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -49,4 +49,4 @@ claimed-at: 2026-12-29T12:28:02Z
 <Steps, in order — filled in by the pre-process step, or by you.>
 
 ## Progress
-
+- **2026-12-29 12:31 · Kinan** — Rehearsed in a scratch clone: upstream-tags.sh, 'cut 0.8.100', shipped-history --check and goreleaser with --skip=publish build all six archives; the binary says 0.8.100 and self upgrade --check asks this fork (no release yet: not found). The release button now runs go test with -timeout 40m, because Go's default of 10 minutes per package is short for internal/cli here. Still BeMuCa/jaira on purpose: module path, core/market, winget block of .goreleaser.yaml.
