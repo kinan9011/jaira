@@ -1,7 +1,7 @@
 ---
 id: 01MB0WAJ7F4RRX8NXV4B74D326
 title: "Release this fork's jaira from main"
-status: review
+status: signoff
 ready: true
 creator: Kinan
 assignee: Kinan
@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:29:20Z
+updated-at: 2026-12-29T13:29:20.001Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -57,6 +57,7 @@ review-verdict-gaps: |-
   note: limit: users of the main repository's jaira must run this fork's install command once
   note: limit: winget and SignPath stay the main repository's; without their secrets nothing is submitted or signed
   note: limit: until v0.8.100 is published the install scripts stop with 'no release found'
+given-back: 0 before round 3
 ---
 
 # Release this fork's jaira from main
