@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:26:56Z
+updated-at: 2026-12-29T13:29:12Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -34,6 +34,8 @@ round: 3
 back-from: testing
 back-by: lane
 back-count: 2
+test-verdict: "pass: whole suite and vet on b9913db87, market packages on 190bc9c00; release rehearsed in a scratch clone up to six 0.8.100 archives; no workflow has run on GitHub yet"
+hunt-verdict: "pass: five readings, two blockers found and corrected (tag clash, lane market address), last reading 0 findings in the change"
 ---
 
 # Release this fork's jaira from main
