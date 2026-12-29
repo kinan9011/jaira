@@ -2,7 +2,7 @@
 id: 01MB0WAJ7F4RRX8NXV4B74D326
 title: "Release this fork's jaira from main"
 status: backlog
-ready: false
+ready: true
 creator: Kinan
 assignee: Kinan
 goal: "A release cut on main of kinan9011/jaira builds and publishes the web board jaira, and 'jaira self upgrade' and the install scripts fetch that release."
@@ -21,7 +21,8 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:27:41Z
+updated-at: 2026-12-29T12:27:41.001Z
+updated-by: Kinan
 ---
 
 # Release this fork's jaira from main
