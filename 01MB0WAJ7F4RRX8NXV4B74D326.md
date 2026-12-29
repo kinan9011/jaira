@@ -1,0 +1,46 @@
+---
+id: 01MB0WAJ7F4RRX8NXV4B74D326
+title: "Release this fork's jaira from main"
+status: backlog
+ready: false
+creator: Kinan
+assignee: Kinan
+goal: "A release cut on main of kinan9011/jaira builds and publishes the web board jaira, and 'jaira self upgrade' and the install scripts fetch that release."
+context: |-
+  The release workflows only run on master, and the binary, the install scripts and the README name BeMuCa/jaira.
+  Released like that, 'jaira self upgrade' would replace this fork's build with the main repository's and remove the web board.
+  Branches: master stays equal to BeMuCa/jaira; feat/web-board holds the web board; main is both plus the changes of this ticket, and releases are cut there.
+  Versions: 0.8.100, 0.8.101, then 0.9.100 after the main repository's 0.9.x.
+  Left as they are on purpose: the Go module path (renaming it touches every import and makes each sync conflict), the lane market's repository, winget and SignPath.
+  The fork holds none of the main repository's v* tags, and they are not pushed to it, because a pushed v* tag starts a release. The workflows that need them fetch them in the runner.
+definition-of-done: "release-notes, release-tag and ci run on main, and the release pull request is opened in this repository against main"
+tags:
+  - release
+  - ci
+blocked-by: []
+related: []
+commits: []
+created-at: 2026-12-29T12:27:41Z
+updated-at: 2026-12-29T12:27:41Z
+---
+
+# Release this fork's jaira from main
+
+## Definition of Done
+
+- [ ] release-notes, release-tag and ci run on main, and the release pull request is opened in this repository against main
+- [ ] The jobs that need release tags fetch the main repository's and keep only those merged into HEAD
+- [ ] self upgrade, install.sh, install.ps1 and the README's install section use kinan9011/jaira on main
+- [ ] go vet, go test, shipped-history --check and a goreleaser snapshot pass
+
+## Options
+
+- [ ] brainstorm
+- [ ] planning
+
+## Plan
+
+<Steps, in order — filled in by the pre-process step, or by you.>
+
+## Progress
+
