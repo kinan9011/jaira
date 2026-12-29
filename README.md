@@ -143,7 +143,7 @@ mixes committed content with scratch state.
 ## Install
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/BeMuCa/jaira/master/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/kinan9011/jaira/main/scripts/install.sh | sh
 ```
 
 That downloads the latest release for your OS, verifies its checksum, and puts
@@ -154,7 +154,7 @@ what jaira should call you; without a terminal it says how to set the name
 instead. On Windows, in PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/BeMuCa/jaira/master/scripts/install.ps1 | iex
+irm https://raw.githubusercontent.com/kinan9011/jaira/main/scripts/install.ps1 | iex
 ```
 
 That does the same for Windows: `jaira.exe` goes to
@@ -163,7 +163,7 @@ adds to your user `PATH`, asks for your name and sets up the roles the same way 
 and running it again updates in place. Or build from source:
 
 ```bash
-go install github.com/BeMuCa/jaira/cmd/jaira@latest
+git clone https://github.com/kinan9011/jaira && cd jaira && go install ./cmd/jaira
 ```
 
 Or download a binary from the releases page and put it on your `PATH`. Either
@@ -1229,7 +1229,7 @@ useful without jaira too. Install it on its own, without jaira, by typing at a
 Claude Code prompt:
 
 ```
-/plugin install jaira-cockpit --marketplace BeMuCa/jaira
+/plugin install jaira-cockpit --marketplace kinan9011/jaira
 ```
 
 Answer `y` to add the marketplace, then pick a scope.

@@ -109,7 +109,7 @@ pins (or downgrades to) an exact release.`,
 			dev := release.Current == "dev"
 			if dev && !check {
 				return fail(ExitValidation, "dev_build",
-					"a dev build has no published release to upgrade to — build a real release, or install one with `go install github.com/BeMuCa/jaira/cmd/jaira@latest`")
+					"a dev build has no published release to upgrade to — update the checkout it was built from and build it again, or install a release as the README says")
 			}
 
 			kind, instr := selfupdate.Detect(target)

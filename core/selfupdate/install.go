@@ -89,7 +89,7 @@ func detectGoInstall(target string) (Kind, string, bool) {
 	}
 	for _, dir := range candidates {
 		if isWithin(target, dir) {
-			return GoInstall, "this binary was installed with `go install` — run `go install github.com/BeMuCa/jaira/cmd/jaira@latest` instead", true
+			return GoInstall, "this binary was installed with `go install` — update your checkout of github.com/" + repo + " and run `go install ./cmd/jaira` in it instead", true
 		}
 	}
 	return "", "", false

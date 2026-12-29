@@ -31,7 +31,7 @@ import (
 )
 
 // repo is the GitHub repository releases are published under.
-const repo = "BeMuCa/jaira"
+const repo = "kinan9011/jaira"
 
 // apiBase returns the GitHub API root to query for release metadata.
 // JAIRA_RELEASE_API overrides it. This exists so the test suite can serve a
@@ -202,7 +202,7 @@ func (c *Client) Latest(ctx context.Context) (Release, error) {
 	}
 	if payload.TagName == "" {
 		return Release{}, fmt.Errorf(
-			"no release found for %s — install from source instead: go install github.com/%s/cmd/jaira@latest",
+			"no release found for %s — build from source instead: clone https://github.com/%s and run go install ./cmd/jaira in it",
 			repo, repo)
 	}
 	return Release{Tag: payload.TagName, Version: strings.TrimPrefix(payload.TagName, "v")}, nil

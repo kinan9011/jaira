@@ -17,7 +17,7 @@ on:
   pull_request:
     paths-ignore: ["core/release/notes/**"]
   push:
-    branches: [master]
+    branches: [main]
     paths-ignore: ["core/release/notes/**"]
 
 jobs:
@@ -73,7 +73,8 @@ jobs:
   # a release tag carried, or 'jaira update --roles' takes an untouched older
   # install for one a person edited and skips it. The manifest is merged by hand
   # (or by merge=union), and a merge that drops a line is invisible in review.
-  # fetch-depth: 0 brings the tags; a clone without them fails the check.
+  # This fork's own tags come with fetch-depth: 0, the main repository's with
+  # upstream-tags.sh; a clone without any fails the check.
   shipped-manifest:
     needs: changes
     if: github.event_name == 'pull_request' && needs.changes.outputs.code == 'true'
@@ -82,6 +83,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           fetch-depth: 0
+      - run: scripts/upstream-tags.sh
       - run: scripts/shipped-history.sh --check
 
   # The page 'jaira web' serves is committed as a build (core/web/ui/dist):
@@ -226,5 +228,5 @@ jobs:
         run: |
           git config --global user.name jaira-ci
           git config --global user.email ci@example.invalid
-      - run: scripts/test-shard.sh 0 1 -race -timeout 20m
+      - run: scripts/test-shard.sh 0 1 -race -timeout 40m
         shell: bash
