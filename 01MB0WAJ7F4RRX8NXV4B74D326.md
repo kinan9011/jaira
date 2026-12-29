@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T13:26:51Z
+updated-at: 2026-12-29T13:26:54Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -76,3 +76,4 @@ back-count: 2
 - **2026-12-29 13:24 · Kinan** — decision (Kinan 2026-12-29): hunt: correct it, the lane market reads its catalogue from kinan9011/jaira. The ticket's context said to leave it; that was wrong, because the market asks for the tag of the running version and the main repository has no v0.8.100.
 - **2026-12-29 13:26 · Kinan** — bughunt: pre-existing: core/market/market.go:231 - class: a remote body over maxBody (4 MiB) is cut silently and treated as complete (lane file; also the directory listing, which then fails as a JSON error); example: a 5 MiB lane file is adopted as 4194304 bytes, prompt tail gone, exit 0; blame: 0782f6e (before the ticket); ran: 'jaira lanes market adopt dup' against a loopback JAIRA_MARKET_API (exit 0, end marker missing). Far-fetched for real lane files.
 - **2026-12-29 13:26 · Kinan** — bughunt: pre-existing: internal/cli/market.go:112 - class: two catalogue files with one id are both listed and adopt silently picks the last (sort.Slice at core/market/market.go:185 is not stable); example: a.md and b.md both 'id: dup' list twice and adopt installs b.md's prompt, no warning; blame: 0782f6e, 94cc5bb (before the ticket); ran: loopback JAIRA_MARKET_API with two such files (exit 0)
+- **2026-12-29 13:26 · Kinan** — hunt report: 2 findings, both pre-existing, 0 change, as notes on 74D326; the 2-line fix 190bc9c00 is correct (fork contents API answers 200 for lanes?ref=main, market and cli market tests pass) | read whole: core/market/market.go, internal/cli/market.go (new to the list); read as diff: the other listed files had no change since b9913db87 | not checked: the pinned ?ref=v<version> fetch against the fork, which has no tags yet, so it can only be tried after the first release
