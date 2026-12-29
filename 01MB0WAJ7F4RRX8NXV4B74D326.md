@@ -21,7 +21,7 @@ blocked-by: []
 related: []
 commits: []
 created-at: 2026-12-29T12:27:41Z
-updated-at: 2026-12-29T12:28:08Z
+updated-at: 2026-12-29T12:30:58Z
 updated-by: Kinan
 claimed-by: DZQ75T-1436154
 claimed-at: 2026-12-29T12:28:02Z
@@ -31,7 +31,8 @@ claimed-at: 2026-12-29T12:28:02Z
 
 ## Definition of Done
 
-- [ ] release-notes, release-tag and ci run on main, and the release pull request is opened in this repository against main
+- [x] release-notes, release-tag and ci run on main, and the release pull request is opened in this repository against main
+  proof: .github/workflows/release-notes.yaml, release-tag.yaml, ci.yaml
 - [ ] The jobs that need release tags fetch the main repository's and keep only those merged into HEAD
 - [ ] self upgrade, install.sh, install.ps1 and the README's install section use kinan9011/jaira on main
 - [ ] go vet, go test, shipped-history --check and a goreleaser snapshot pass
